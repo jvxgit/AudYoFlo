@@ -21,10 +21,10 @@ private:
 	jvxBool seqRunning = false;;
 	std::string prefix;
 	CjvxMyGlWidget *openGLWidget_pri = nullptr;
-	CjvxMyGlWidget_config glCfg_pri;
+	ayfGlPropertyConnectCongig glCfg_pri;
 
 	CjvxMyGlWidget* openGLWidget_sec = nullptr;
-	CjvxMyGlWidget_config glCfg_sec;
+	ayfGlPropertyConnectCongig glCfg_sec;
 
 public:
 

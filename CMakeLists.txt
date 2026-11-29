@@ -799,6 +799,7 @@ if(NOT JVX_C_LIBRARIES_SDK_ONLY)
       ${JVX_BASE_ROOT}/sources/jvxLibraries/jvx-qt-app-templates
       ${JVX_BASE_ROOT}/sources/jvxLibraries/jvx-qt-measure-ir-app/jvx-qt-measure-ir-1dev-app
       ${JVX_BASE_ROOT}/sources/jvxLibraries/jvx-qt-measure-ir-app/jvx-qt-measure-ir-2dev-app
+	  ${JVX_BASE_ROOT}/sources/jvxLibraries/jvx-qt-opengl-vid
     )
 
     if(JVX_COMPILE_GOD_HOST)

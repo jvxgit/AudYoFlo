@@ -73,7 +73,7 @@ private:
 	IjvxAccessProperties* thePropRef_aun;
 	IjvxAccessProperties* thePropRef_vin;
 
-	CjvxMyGlWidget_config glCfg;
+	ayfGlPropertyConnectCongig glCfg;
 
 	Q_OBJECT
 

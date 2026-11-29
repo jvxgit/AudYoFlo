@@ -10,6 +10,7 @@
 
 #include "MjvxCentralWidgetMacros.h"
 #include "jvxQtCentralWidgets.h" 
+#include "jvxQtOpenGlVideoWidget.h"
 
 #ifdef JVX_PROJECT_NAMESPACE
 namespace JVX_PROJECT_NAMESPACE {
@@ -24,6 +25,12 @@ private:
 	std::string tag_analyze;
 
 	std::map<jvxComponentIdentification, IjvxAccessProperties*> thePropRefs_algo;
+	std::map<jvxComponentIdentification, IjvxAccessProperties*> thePropRefs_vid;
+
+	IjvxQtOpenGlVideoWidget* myWidgetVideoSignal;
+	IjvxAccessProperties* thePropRef_vid = nullptr;
+	// std::string tag_analyze;
+
 
 	Q_OBJECT
 

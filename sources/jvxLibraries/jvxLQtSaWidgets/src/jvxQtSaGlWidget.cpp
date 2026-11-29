@@ -182,10 +182,11 @@ CjvxMyGlWidget::getWidgetReferences(QWidget** myWidgetRef)
 }
 
 void 
-CjvxMyGlWidget::setConnectLinks(IjvxAccessProperties* propRefIn, CjvxMyGlWidget_config* cfgArg, jvx::externalBufferSubType myOperationMode)
+CjvxMyGlWidget::setConnectLinks(IjvxAccessProperties* propRefIn, ayfGlPropertyConnectCongig* cfgArg, jvx::externalBufferSubType myOperationMode)
 {
 	propRef = propRefIn;
-	cfg = cfgArg;
+	if(cfgArg)
+		cfg = *cfgArg;
 	operation_mode = myOperationMode;
 }
 
@@ -193,7 +194,7 @@ void
 CjvxMyGlWidget::clearConnectLinks()
 {
 	propRef = NULL;
-	cfg = nullptr;
+	cfg.reset();
 }
 
 
@@ -213,29 +214,20 @@ CjvxMyGlWidget::inform_about_to_start(std::function<bool(jvxVideoOverlayConfig& 
 	jvxSelectionList selLst;
 	jvxCallManagerProperties callGate;	
 
-	assert(cfg);
-	assert(cfg->prop_frmt);
-	assert(cfg->prop_nbufs);
-	assert(cfg->prop_omode);
-	assert(cfg->prop_rtrgt);
-	assert(cfg->prop_segx);
-	assert(cfg->prop_segy);
-	assert(cfg->prop_sfrmt);
-
-	propStr = cfg->prop_segx;
-	if (cfg->prop_cp_prefix)
+	propStr = cfg.prop_segx;
+	if (!cfg.prop_cp_prefix.empty())
 	{
-		propStr = jvx_makePathExpr(cfg->prop_cp_prefix, propStr);
+		propStr = jvx_makePathExpr(cfg.prop_cp_prefix, propStr);
 	}
 	ident.reset(propStr.c_str());
 	trans.reset(true, 0);
 	res = propRef->get_property(callGate, jPRIO<jvxSize>(seg_x), ident, trans);
 	JVX_ASSERT_PROPERTY_ACCESS_RETURN(res, propStr);
 
-	propStr = cfg->prop_segy;
-	if (cfg->prop_cp_prefix)
+	propStr = cfg.prop_segy;
+	if (!cfg.prop_cp_prefix.empty())
 	{
-		propStr = jvx_makePathExpr(cfg->prop_cp_prefix, propStr);
+		propStr = jvx_makePathExpr(cfg.prop_cp_prefix, propStr);
 	}
 	ident.reset(propStr.c_str());
 	trans.reset(true, 0);
@@ -244,35 +236,54 @@ CjvxMyGlWidget::inform_about_to_start(std::function<bool(jvxVideoOverlayConfig& 
 
 	fsize = seg_x * seg_y;
 
-	propStr = cfg->prop_frmt;
-	if (cfg->prop_cp_prefix)
+	propStr = cfg.prop_frmt;
+	if (!cfg.prop_cp_prefix.empty())
 	{
-		propStr = jvx_makePathExpr(cfg->prop_cp_prefix, propStr);
+		propStr = jvx_makePathExpr(cfg.prop_cp_prefix, propStr);
 	}
 	ident.reset(propStr.c_str());
 	trans.reset(true, 0);
 	res = propRef->get_property(callGate, jPRG(&form, 1, JVX_DATAFORMAT_16BIT_LE), ident, trans);
 	JVX_ASSERT_PROPERTY_ACCESS_RETURN(res, propStr);
 
-	propStr = cfg->prop_sfrmt;
-	if (cfg->prop_cp_prefix)
+	propStr = cfg.prop_sfrmt;
+	if (!cfg.prop_cp_prefix.empty())
 	{
-		propStr = jvx_makePathExpr(cfg->prop_cp_prefix, propStr);
+		propStr = jvx_makePathExpr(cfg.prop_cp_prefix, propStr);
 	}
 	ident.reset(propStr.c_str());
 	trans.reset(true, 0);
 	res = propRef->get_property(callGate, jPRG(&subform, 1, JVX_DATAFORMAT_16BIT_LE), ident, trans);
 	JVX_ASSERT_PROPERTY_ACCESS_RETURN(res, propStr);
 
-	propStr = cfg->prop_omode;
-	if (cfg->prop_cp_prefix)
+	auto operation_mode_component = jvx::JVX_EXTERNAL_BUFFER_SUB_NONE;
+
+	// ==================================================================
+	// This property may not exist in some components!!
+	// ==================================================================
+	propStr = cfg.prop_omode;
+	if (!cfg.prop_cp_prefix.empty())
 	{
-		propStr = jvx_makePathExpr(cfg->prop_cp_prefix, propStr);
+		propStr = jvx_makePathExpr(cfg.prop_cp_prefix, propStr);
 	}
 	ident.reset(propStr.c_str());
 	trans.reset(true, 0);
 	res = propRef->get_property(callGate, jPRG(&selLst, 1, JVX_DATAFORMAT_SELECTION_LIST), ident, trans);
-	JVX_ASSERT_PROPERTY_ACCESS_RETURN(res, propStr);
+	if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
+	{
+		operation_mode_component = jvx::JVX_EXTERNAL_BUFFER_SUB_2D_FULL;
+	}
+	// ==================================================================
+	// ==================================================================
+
+	if (jvx_bitTest(selLst.bitFieldSelected(), 0))
+	{
+		operation_mode_component = jvx::JVX_EXTERNAL_BUFFER_SUB_2D_FULL;
+	}
+	else if (jvx_bitTest(selLst.bitFieldSelected(), 1))
+	{
+		operation_mode_component = jvx::JVX_EXTERNAL_BUFFER_SUB_2D_INC;
+	}
 
 	if (cb_overlay_update_arg)
 	{
@@ -285,62 +296,52 @@ CjvxMyGlWidget::inform_about_to_start(std::function<bool(jvxVideoOverlayConfig& 
 
 	numBuffers = 1;
 
+	// Device options fit to component
+	assert(operation_mode == operation_mode_component);
+
 	switch (operation_mode)
 	{
 	case jvx::JVX_EXTERNAL_BUFFER_SUB_2D_FULL:
-		if (jvx_bitTest(selLst.bitFieldSelected(), 0))
-		{
-			// Triggered Multibuffer Mode
-			propStr = cfg->prop_nbufs;
-			if (cfg->prop_cp_prefix)
-			{
-				propStr = jvx_makePathExpr(cfg->prop_cp_prefix, propStr);
-			}
-			ident.reset(propStr.c_str());
-			trans.reset(true, 0);
-			res = propRef->get_property(callGate, jPRG(&numBuffers, 1, JVX_DATAFORMAT_SIZE), ident, trans);
-			JVX_ASSERT_PROPERTY_ACCESS_RETURN(res, propStr);
 
-			// Check settings!
-			external_link.mySwitchBuffer = jvx_allocate2DFieldExternalBuffer_full(fsize, 1, (jvxDataFormat)form, (jvxDataFormatGroup)subform,
-				jvx_static_lock, jvx_static_try_lock, jvx_static_unlock,
-				&szBuf, numBuffers, seg_x, seg_y);
-			reinitGL(seg_x, seg_y, numBuffers, 1, (jvxDataFormat)form, (jvxDataFormatGroup)subform,
-				external_link.mySwitchBuffer->ptrFld, szBuf);
-
-			external_link.mySwitchBuffer->specific.the2DFieldBuffer_full.report_triggerf = static_report_bufferswitch_trigger;
-			external_link.mySwitchBuffer->specific.the2DFieldBuffer_full.report_trigger_priv = reinterpret_cast<jvxHandle*>(this);
-		}
-		else
+		// Triggered Multibuffer Mode
+		propStr = cfg.prop_nbufs;
+		if (!cfg.prop_cp_prefix.empty())
 		{
-			res = JVX_ERROR_INVALID_SETTING;
+			propStr = jvx_makePathExpr(cfg.prop_cp_prefix, propStr);
 		}
+		ident.reset(propStr.c_str());
+		trans.reset(true, 0);
+		res = propRef->get_property(callGate, jPRG(&numBuffers, 1, JVX_DATAFORMAT_SIZE), ident, trans);
+		JVX_ASSERT_PROPERTY_ACCESS_RETURN(res, propStr);
+
+		// Check settings!
+		external_link.mySwitchBuffer = jvx_allocate2DFieldExternalBuffer_full(fsize, 1, (jvxDataFormat)form, (jvxDataFormatGroup)subform,
+			jvx_static_lock, jvx_static_try_lock, jvx_static_unlock,
+			&szBuf, numBuffers, seg_x, seg_y);
+		reinitGL(seg_x, seg_y, numBuffers, 1, (jvxDataFormat)form, (jvxDataFormatGroup)subform,
+			external_link.mySwitchBuffer->ptrFld, szBuf);
+
+		external_link.mySwitchBuffer->specific.the2DFieldBuffer_full.report_triggerf = static_report_bufferswitch_trigger;
+		external_link.mySwitchBuffer->specific.the2DFieldBuffer_full.report_trigger_priv = reinterpret_cast<jvxHandle*>(this);
 		break;
 	case jvx::JVX_EXTERNAL_BUFFER_SUB_2D_INC:
-		if (jvx_bitTest(selLst.bitFieldSelected(), 1))
-		{
-			// Check settings!
-			numBuffers = 1;
-			external_link.mySwitchBuffer = jvx_allocate2DFieldExternalBuffer_inc(fsize, 1, (jvxDataFormat)form, (jvxDataFormatGroup)subform, jvx_static_lock, jvx_static_try_lock, jvx_static_unlock,
-				&szBuf, numBuffers, seg_x, seg_y);
-			reinitGL(seg_x, seg_y, numBuffers, 1, (jvxDataFormat)form, (jvxDataFormatGroup)subform,
-				external_link.mySwitchBuffer->ptrFld, szBuf, JVX_GL_RENDER_ROTATE_ANGLE_OFFSET_FOLLOW, NULL);
+		// Check settings!
+		numBuffers = 1;
+		external_link.mySwitchBuffer = jvx_allocate2DFieldExternalBuffer_inc(fsize, 1, (jvxDataFormat)form, (jvxDataFormatGroup)subform, jvx_static_lock, jvx_static_try_lock, jvx_static_unlock,
+			&szBuf, numBuffers, seg_x, seg_y);
+		reinitGL(seg_x, seg_y, numBuffers, 1, (jvxDataFormat)form, (jvxDataFormatGroup)subform,
+			external_link.mySwitchBuffer->ptrFld, szBuf, JVX_GL_RENDER_ROTATE_ANGLE_OFFSET_FOLLOW, NULL);
 
-			// This type of buffer is painted in a period timer basis
-		}
-		else
-		{
-			res = JVX_ERROR_INVALID_SETTING;
-		}
+		// This type of buffer is painted in a period timer basis
 		break;
 	default:
 		assert(0);
 	}
 
-	propStr = cfg->prop_rtrgt;
-	if (cfg->prop_cp_prefix)
+	propStr = cfg.prop_rtrgt;
+	if (!cfg.prop_cp_prefix.empty())
 	{
-		propStr = jvx_makePathExpr(cfg->prop_cp_prefix, propStr);
+		propStr = jvx_makePathExpr(cfg.prop_cp_prefix, propStr);
 	}
 	jvx::propertyRawPointerType::CjvxRawPointerTypeExternal<jvxExternalBuffer> ptrRaw(external_link.mySwitchBuffer, &external_link.mySwitchBufferIsValid,
 		external_link.mySwitchBuffer->formFld);
@@ -367,10 +368,10 @@ CjvxMyGlWidget::inform_stopped()
 	std::string propStr;
 	jvxCallManagerProperties callGate;
 	jvxErrorType res = JVX_NO_ERROR;
-	propStr = cfg->prop_rtrgt;
-	if (cfg->prop_cp_prefix)
+	propStr = cfg.prop_rtrgt;
+	if (!cfg.prop_cp_prefix.empty())
 	{
-		propStr = jvx_makePathExpr(cfg->prop_cp_prefix, propStr);
+		propStr = jvx_makePathExpr(cfg.prop_cp_prefix, propStr);
 	}
 
 	jvx::propertyRawPointerType::CjvxRawPointerTypeExternal<jvxExternalBuffer> ptrRaw(

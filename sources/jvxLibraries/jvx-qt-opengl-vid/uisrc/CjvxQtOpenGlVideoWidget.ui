@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>widget_openGlWidget</class>
+ <widget class="QWidget" name="widget_openGlWidget">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1298</width>
+    <height>660</height>
+   </rect>
+  </property>
+  <property name="sizePolicy">
+   <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+    <horstretch>0</horstretch>
+    <verstretch>0</verstretch>
+   </sizepolicy>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>0</width>
+    <height>0</height>
+   </size>
+  </property>
+  <property name="maximumSize">
+   <size>
+    <width>16777215</width>
+    <height>16777215</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <layout class="QHBoxLayout" name="horizontalLayout">
+   <item>
+    <widget class="QGroupBox" name="groupBox_2">
+     <property name="title">
+      <string>Video View</string>
+     </property>
+     <layout class="QHBoxLayout" name="horizontalLayout_2">
+      <item>
+       <widget class="QFrame" name="frame_glW">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>0</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>16777215</width>
+          <height>16777215</height>
+         </size>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::StyledPanel</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Raised</enum>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources>
+  <include location="jvx-opengl.qrc"/>
+ </resources>
+ <connections/>
+ <slots>
+  <slot>selected_waveformType(int)</slot>
+  <slot>changed_lengthSignal()</slot>
+  <slot>changed_silenceStart()</slot>
+  <slot>changed_numberIterations()</slot>
+  <slot>modify_numberIterations()</slot>
+  <slot>selected_transferLine(int)</slot>
+  <slot>clicked_addTransferLane()</slot>
+  <slot>clicked_removeTransferLane()</slot>
+  <slot>changed_descriptionLane()</slot>
+  <slot>selected_channelTest(int)</slot>
+  <slot>selected_channelMeasure(int)</slot>
+  <slot>changed_descriptionMeasure()</slot>
+  <slot>clicked_exportMeasure()</slot>
+  <slot>changed_ymaxother()</slot>
+  <slot>changed_yminother()</slot>
+  <slot>changed_xminother()</slot>
+  <slot>changed_xmaxother()</slot>
+  <slot>toggled_writelogfile(bool)</slot>
+  <slot>changed_prefixLogfile()</slot>
+  <slot>clicked_directoryLogfile()</slot>
+  <slot>toggled_noPause(bool)</slot>
+  <slot>changed_amplitude()</slot>
+  <slot>modify_amplitude()</slot>
+  <slot>changed_countdownBeforeStart()</slot>
+  <slot>selected_output(int)</slot>
+  <slot>clicked_outputallon()</slot>
+  <slot>clicked_outputalloff()</slot>
+  <slot>selected_measurement(int)</slot>
+  <slot>selected_whatToPlot(int)</slot>
+  <slot>changed_ymaxir()</slot>
+  <slot>changed_yminir()</slot>
+  <slot>changed_xmaxir()</slot>
+  <slot>changed_xminir()</slot>
+  <slot>clicked_toggleView()</slot>
+  <slot>clicked_rescaleir()</slot>
+  <slot>clicked_rescaleother()</slot>
+  <slot>clicked_removeMeasurement()</slot>
+  <slot>clicked_rescaleYir()</slot>
+  <slot>changed_silenceStop()</slot>
+  <slot>toggle_store()</slot>
+ </slots>
+</ui>

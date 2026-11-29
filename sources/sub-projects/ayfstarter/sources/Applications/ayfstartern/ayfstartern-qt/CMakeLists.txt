@@ -29,6 +29,7 @@ include_directories(
    ${JVX_BASE_ROOT}/sources/jvxLibraries/jvx-qt-app-templates/src
    ${CMAKE_CURRENT_SOURCE_DIR}/src
    ${SUBPRODUCT_AUDIOTOOLS_LOCAL_QT_LIBS_INCLUDE_DIR}
+   ${SUBPRODUCT_VIDEOTOOLS_LOCAL_QT_LIBS_INCLUDE_DIRS}
  )
 
  # message(FATAL_ERROR "${SUBPRODUCT_AUDIOTOOLS_LOCAL_QT_LIBS_INCLUDE_DIR}")
@@ -38,6 +39,7 @@ set(LOCAL_LIBS
   ayfAuNStarter_static
   jvx-qt-app-templates_static  
   ${SUBPRODUCT_AUDIOTOOLS_LOCAL_QT_LIB}
+  ${SUBPRODUCT_VIDEOTOOLS_LOCAL_QT_LIB}
 )
 
 include(../common/local_config.cmake)

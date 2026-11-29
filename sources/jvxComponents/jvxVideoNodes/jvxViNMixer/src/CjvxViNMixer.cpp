@@ -712,17 +712,21 @@ CjvxViNMixer::activate_connectors()
 			{
 				// Start the video exposure
 				// If we are here, we can move the externalBuffer forward
-				std::string location;
+				std::string location = "Local";
 				if (CjvxViNMixer_genpcg::expose.rendering_target.ptr->associationHint)
 				{
 					location = CjvxViNMixer_genpcg::expose.rendering_target.ptr->associationHint;
+				}
+				auto elmLst = ptrsFromExternal.find(location);
+				if (elmLst == ptrsFromExternal.end())
+				{
 					ptrsFromExternal[location] = CjvxViNMixer_genpcg::expose.rendering_target.ptr;
 					if (location == "Local")
 					{
 						ptrsFromExternal_local = CjvxViNMixer_genpcg::expose.rendering_target.ptr;
 
 #ifdef JVX_OPEN_BMP_FOR_TEST
-						addOneImageToExchangeBuffer_inLock(ptrsFromExternal_local, test.bufRGBA32, test.szBufRGBA32);				
+						addOneImageToExchangeBuffer_inLock(ptrsFromExternal_local, test.bufRGBA32, test.szBufRGBA32);
 #endif
 
 					}
@@ -747,8 +751,13 @@ CjvxViNMixer::activate_connectors()
 						}
 						this->unlock(false, CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::lockId);
 					}
-					CjvxViNMixer_genpcg::expose.rendering_target.ptr = nullptr;
 				}
+				else
+				{
+					return JVX_ERROR_DUPLICATE_ENTRY;
+				}
+				CjvxViNMixer_genpcg::expose.rendering_target.ptr = nullptr;
+
 			}
 			break;
 		case jvxPropertyCallbackPurpose::JVX_PROPERTY_CALLBACK_UNINSTALL_PREHOOK:
@@ -764,7 +773,18 @@ CjvxViNMixer::activate_connectors()
 					if (ptrRawToInstall)
 					{
 						ptrFound = ptrRawToInstall->typedPointer();
-						if ((std::string)elm.second->associationHint == (std::string)ptrFound->associationHint)
+
+						std::string location_passed = "Local";
+						if (ptrFound->associationHint)
+						{
+							location_passed = ptrFound->associationHint;
+						}
+						std::string location_stored = "Local";
+						if (elm.second->associationHint)
+						{
+							location_stored = elm.second->associationHint;
+						}
+						if (location_stored == location_passed)
 						{
 							break;
 						}
@@ -777,7 +797,11 @@ CjvxViNMixer::activate_connectors()
 
 				if (ptrFound)
 				{
-					std::string location = ptrFound->associationHint;
+					std::string location = "Local";
+
+					if (ptrFound->associationHint)
+						location = ptrFound->associationHint;
+				
 					if (location == "Local")
 					{						
 						ptrsFromExternal_local = nullptr;						
@@ -804,6 +828,7 @@ CjvxViNMixer::activate_connectors()
 					if (elm != ptrsFromExternal.end())
 					{
 						CjvxViNMixer_genpcg::expose.rendering_target.ptr = elm->second;
+						ptrsFromExternal.erase(elm);
 					}
 				}
 				else

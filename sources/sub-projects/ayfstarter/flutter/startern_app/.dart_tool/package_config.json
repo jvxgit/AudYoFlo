@@ -95,7 +95,7 @@
       "name": "desktop_drop",
       "rootUri": "file:///C:/Users/Hauke%20Kr%C3%BCger/AppData/Local/Pub/Cache/hosted/pub.dev/desktop_drop-0.4.4",
       "packageUri": "lib/",
-      "languageVersion": "3.0"
+      "languageVersion": "2.12"
     },
     {
       "name": "fake_async",
@@ -356,7 +356,7 @@
       "languageVersion": "3.0"
     }
   ],
-  "generated": "2026-09-02T15:30:37.451242Z",
+  "generated": "2026-11-29T11:06:22.527409Z",
   "generator": "pub",
   "generatorVersion": "3.7.2",
   "flutterRoot": "file:///T:/AudYoFlo/sources/jvxLibraries/third_party/web/flutter/flutter-3.29.3",

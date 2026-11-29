@@ -1,5 +1,6 @@
 #include "myCentralWidget.h"
 #include "jvxQtMeasureAudioWidget.h"
+#include "jvxQtOpenGlVideoWidget.h"
 
 #ifdef JVX_PROJECT_NAMESPACE
 namespace JVX_PROJECT_NAMESPACE {
@@ -20,6 +21,17 @@ myCentralWidget::init_submodule(IjvxHost* theHost)
 	// https://stackoverflow.com/questions/31323749/easiest-way-for-offscreen-rendering-with-qopenglwidget
 	tabWidget->addTab(theQWidget, "Real-time Audio Spectrum");
 
+	myWidgetVideoSignal = NULL;
+	theQWidget = NULL;
+	ayfGlPropertyConnectCongig vidCfg;
+	vidCfg.prop_rtrgt = "/rendering_target";
+
+	init_jvxQtOpenGlVideoWidget(&myWidgetVideoSignal, static_cast<QWidget*>(this));
+	myWidgetVideoSignal->init_cfg(&vidCfg, theHost);
+	myWidgetVideoSignal->getMyQWidget(&theQWidget);
+	// https://stackoverflow.com/questions/31323749/easiest-way-for-offscreen-rendering-with-qopenglwidget
+	tabWidget->addTab(theQWidget, "Video Display");
+
 	JVX_MAIN_CENTRAL_ATTACH_TREE_WIDGET(propertyTreeWidget, tabWidget);
 }
 
@@ -28,8 +40,13 @@ myCentralWidget::terminate_submodule()
 {
 	JVX_MAIN_CENTRAL_DETACH_TREE_WIDGET(propertyTreeWidget, tabWidget);
 
+	myWidgetVideoSignal->terminate();
+	terminate_jvxQtOpenGlVideoWidget(myWidgetVideoSignal);
+	myWidgetVideoSignal = nullptr;
+
 	myWidgetAudioSpectrum->terminate();
 	terminate_jvxQtMeasureAudioSpectrum(myWidgetAudioSpectrum);
+	myWidgetAudioSpectrum = nullptr;
 
 	mainCentral_host_ww::terminate_submodule();
 }
@@ -73,6 +90,30 @@ myCentralWidget::inform_active(const jvxComponentIdentification& tp, IjvxAccessP
 		}
 		break;
 	}
+	// case JVX_COMPONENT_DYNAMIC_NODE:
+	case JVX_COMPONENT_VIDEO_NODE:
+	{
+		auto elm = thePropRefs_vid.find(tp);
+		assert(elm == thePropRefs_vid.end());
+		thePropRefs_vid[tp] = theProps;
+		
+		// if (tp.slotid == 1)
+		if (tp.slotid == 0)
+		{
+			thePropRef_vid = theProps;
+			if (thePropRef_vid)
+			{
+				jvxBool isValidPropRef = false;
+				thePropRef_vid->reference_status(NULL, &isValidPropRef);
+				if (isValidPropRef)
+				{
+					myWidgetVideoSignal->addPropertyReference(thePropRef_vid);
+					myWidgetVideoSignal->activate();
+				}
+			}
+		}
+		break;
+	}
 	default:
 		break;
 	}
@@ -107,6 +148,21 @@ myCentralWidget::inform_inactive(const jvxComponentIdentification& tp, IjvxAcces
 
 		break;
 	}
+	// case JVX_COMPONENT_DYNAMIC_NODE:
+	case JVX_COMPONENT_VIDEO_NODE:
+	{
+		auto elm = thePropRefs_vid.find(tp);
+		assert(elm != thePropRefs_vid.end());
+		
+		// if (tp.slotid == 1)
+		if (tp.slotid == 0)
+		{
+			myWidgetVideoSignal->deactivate();
+				myWidgetVideoSignal->removePropertyReference(thePropRef_vid);
+		}
+		thePropRefs_vid.erase(elm);
+		break;
+	}
 	default:
 		break;
 	}
@@ -120,6 +176,10 @@ myCentralWidget::inform_sequencer_about_to_start()
 	{
 		myWidgetAudioSpectrum->processing_started();		
 	}
+	if (thePropRef_vid)
+	{
+		myWidgetVideoSignal->processing_started();
+	}
 }
 
 void 
@@ -129,6 +189,10 @@ myCentralWidget::inform_sequencer_stopped()
 	if (thePropRef_analyze)
 	{
 		myWidgetAudioSpectrum->processing_stopped();
+	}
+	if (thePropRef_vid)
+	{
+		myWidgetVideoSignal->processing_stopped();
 	}
 }
 
@@ -142,6 +206,10 @@ myCentralWidget::inform_update_window(jvxCBitField prio)
 	if (thePropRef_analyze)
 	{
 		myWidgetAudioSpectrum->update_window();
+	}
+	if (thePropRef_vid)
+	{
+		myWidgetVideoSignal->update_window();
 	}
 	
 	myWidgetWrapper.trigger_updateWindow(tag_analyze);
@@ -157,6 +225,10 @@ myCentralWidget::inform_update_window_periodic()
 	if (thePropRef_analyze)
 	{
 		myWidgetAudioSpectrum->update_window_periodic();
+	}
+	if (thePropRef_vid)
+	{
+		myWidgetVideoSignal->update_window_periodic();
 	}
 	myWidgetWrapper.trigger_updateWindow_periodic(tag_analyze);
 }

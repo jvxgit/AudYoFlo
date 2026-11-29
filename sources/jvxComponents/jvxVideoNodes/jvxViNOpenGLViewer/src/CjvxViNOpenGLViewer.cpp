@@ -241,7 +241,7 @@ CjvxViNOpenGLViewer::process_buffers_icon(jvxSize mt_mask, jvxSize idx_stage)
 				// Not in protected area since we only read - we have a one-read-one-write constellation
 				if (buf->fill_height < buf->specific.the2DFieldBuffer_full.common.number_buffers)
 				{
-					assert(_common_set_icon.theData_in->con_params.buffersize == buf->numElmFldOneChanOneBuf);
+					assert(_common_set_icon.theData_in->con_params.buffersize == buf->specific.the2DFieldBuffer_full.common.szFldOneBuf);
 					assert(_common_set_icon.theData_in->con_params.number_channels == buf->number_channels);
 					assert(_common_set_icon.theData_in->con_params.format == buf->formFld);
 					assert(_common_set_icon.theData_in->con_params.format_group == buf->subFormFld);

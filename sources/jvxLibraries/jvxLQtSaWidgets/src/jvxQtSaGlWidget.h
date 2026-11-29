@@ -37,18 +37,48 @@
 //{
 //
 //};
-class CjvxMyGlWidget_config
+
+// This config is intended for shared library linkage only - therefore std::string
+class ayfGlPropertyConnectCongig
 {
 public:
-	const char* prop_segx = nullptr; // "/system/segmentsizex"
-	const char* prop_segy = nullptr; // "/system/segmentsizey"
-	const char* prop_frmt = nullptr; // "/system/dataformat"
-	const char* prop_sfrmt = nullptr; //  "/system/datasubformat"
-	const char* prop_omode = nullptr; // "/expose_visual_if/operation_mode"
-	const char* prop_nbufs = nullptr;// "/expose_visual_if/number_buffers"
-	const char* prop_rtrgt = nullptr;// "/expose_visual_if/rendering_target"
+	std::string prop_segx = "/inout/system/segmentsizex";
+	std::string prop_segy = "/inout/system/segmentsizey";
+	std::string prop_frmt = "/inout/system/dataformat";
+	std::string prop_sfrmt = "/inout/system/datasubformat";
+	std::string prop_omode = "/expose_visual_if/operation_mode";
+	std::string prop_nbufs = "/expose_visual_if/number_buffers";
+	std::string prop_rtrgt = "/expose_visual_if/rendering_target";
+	std::string prop_cp_prefix = "";
 
-	const char* prop_cp_prefix = nullptr;
+	ayfGlPropertyConnectCongig(const ayfGlPropertyConnectCongig& cfgArg)
+	{
+		prop_segx = cfgArg.prop_segx;
+		prop_segy = cfgArg.prop_segy;
+		prop_frmt = cfgArg.prop_frmt;
+		prop_sfrmt = cfgArg.prop_sfrmt;
+		prop_omode = cfgArg.prop_omode;
+		prop_nbufs = cfgArg.prop_nbufs;
+		prop_rtrgt = cfgArg.prop_rtrgt;
+		prop_cp_prefix = cfgArg.prop_cp_prefix;
+	};
+
+	ayfGlPropertyConnectCongig()
+	{
+		reset();
+	}
+	
+	void reset()
+	{
+		prop_segx = "/inout/system/segmentsizex";
+		prop_segy = "/inout/system/segmentsizey";
+		prop_frmt = "/inout/system/dataformat";
+		prop_sfrmt = "/inout/system/datasubformat";
+		prop_omode = "/expose_visual_if/operation_mode";
+		prop_nbufs = "/expose_visual_if/number_buffers";
+		prop_rtrgt = "/expose_visual_if/rendering_target";
+		prop_cp_prefix = "";
+	}
 };
 
 class CjvxMyGlWidget: public QOpenGLWidget, protected jvxVideoRenderCore_bc
@@ -113,7 +143,7 @@ class CjvxMyGlWidget: public QOpenGLWidget, protected jvxVideoRenderCore_bc
 
 	cfgRenderStraight myVar_straightPaint;
 
-	CjvxMyGlWidget_config* cfg = nullptr;	
+	ayfGlPropertyConnectCongig cfg;
 
 public:
 
@@ -122,7 +152,7 @@ public:
 
 	void getWidgetReferences(QWidget** myWidgetRef);
 
-	void setConnectLinks(IjvxAccessProperties* propRefIn, CjvxMyGlWidget_config* cfgArg, jvx::externalBufferSubType my_operation);
+	void setConnectLinks(IjvxAccessProperties* propRefIn, ayfGlPropertyConnectCongig* cfgArg, jvx::externalBufferSubType my_operation);
 	void clearConnectLinks();
 
 	jvxErrorType inform_about_to_start(std::function<bool(jvxVideoOverlayConfig& ovlConfig, jvxSize ll)> cb_overlay_update_arg = nullptr);
