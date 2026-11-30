@@ -354,7 +354,7 @@ else(JVX_COMPILE_BUILDTOOLS)
 
 	# This part of the code has been moved to an earlier position - otherwise a fail would occur in a
 	# clean build from scratch
-	include(${JVX_CMAKE_DIR}/install-fix-files.cmake)
+	include(${JVX_CMAKE_DIR}/install-template-files.cmake)
 endif(JVX_COMPILE_BUILDTOOLS)
 
 
@@ -488,6 +488,10 @@ find_host_package(Doxygen)
   
 include(${JVX_CMAKE_DIR}/fragments/thrdparty-early.cmake)
 jvx_addSubdirs("Configuring all early 3rd party libraries" "${JVX_BASE_3RDPARTY_LIBS_EARLY}" "${JVX_FOLDER_HIERARCHIE_BASE}/static-libs/3rdparty-early")
+
+## ==========================================================================================
+
+include(${JVX_CMAKE_DIR}/install-template-files-thirdparty.cmake)
 
 set(JVX_BASE_SYSTEM_STATIC_LIBS
 	${JVX_BASE_ROOT}/sources/jvxLibraries/jvx-system-min

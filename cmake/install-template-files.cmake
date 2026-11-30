@@ -42,9 +42,8 @@ if(NOT JVX_RELEASE_SDK)
 
     # Need to copy this header only library
     install(DIRECTORY ${JVX_BASE_ROOT}/sources/jvxLibraries/jvx-helpers-cpp/include DESTINATION ${INSTALL_PATH_RELEASE_ROOT}/include/jvx-helpers-cpp)
+
     if(${JVX_OS} MATCHES "windows")
-      install(FILES ${FFT_LIBRARIES} DESTINATION ${INSTALL_PATH_LIB_STATIC}/${FFTW_INCLUDE_PATH_OSGUESS_PREFIX})
-      install(DIRECTORY ${FFT_INCLUDEDIR}/ DESTINATION ${INSTALL_PATH_INCLUDE_STATIC}/${FFTW_INCLUDE_PATH_OSGUESS_PREFIX} FILES_MATCHING PATTERN "*.h")
       install(DIRECTORY ${JVX_BASE_ROOT}/misc/visualstudio DESTINATION ${INSTALL_PATH_RELEASE_ROOT}/misc)
       install(DIRECTORY ${JVX_BASE_ROOT}/misc/sdk-copy/windows/tools DESTINATION ${INSTALL_PATH_RELEASE_ROOT}/../)
     endif(${JVX_OS} MATCHES "windows")
@@ -58,8 +57,9 @@ if(NOT JVX_RELEASE_SDK)
       add_subdirectory(${JVX_CMAKE_DIR}/post_install/header_insert)
     endif(NOT JVX_RELEASE_SDK_SUPPRESS_HEADER_INSERTION)
 
+
     install(DIRECTORY ${JVX_SUBPRODUCT_ROOT}/cmake/ DESTINATION ${INSTALL_PATH_RELEASE_ROOT}/cmake)
     install(DIRECTORY ${JVX_SUBPRODUCT_ROOT}/software/codeFragments DESTINATION ${INSTALL_PATH_RELEASE_ROOT}/software)
     install(DIRECTORY ${JVX_SUBPRODUCT_ROOT}/software/extensions DESTINATION ${INSTALL_PATH_RELEASE_ROOT}/software)
-
+	
   endif(NOT JVX_RELEASE_SDK)
