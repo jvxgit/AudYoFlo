@@ -90,6 +90,8 @@ public:
 	virtual void updateWindow() = 0;
 	virtual void updateWindow_tools() = 0;
 	virtual void updateWindowSingle(jvxComponentIdentification tp) = 0;
+
+	virtual void trigger_select_menu(jvxComponentType idTp, jvxSize idSelect) = 0;
 };
 
 JVX_QT_WIDGET_INIT_DECLARE(IjvxQtMenuComponentsBridge, jvxQtMenuComponentsBridge);

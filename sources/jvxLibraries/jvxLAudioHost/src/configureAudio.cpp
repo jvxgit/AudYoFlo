@@ -4584,7 +4584,14 @@ configureAudio::trigger_select_device(jvxComponentIdentification id, const std::
 			jvxErrorType res = myParent->involvedHost.hHost->select_component(tpAll[id.tp], i);
 			if (res == JVX_NO_ERROR)
 			{
-				select_device(i);
+				if (id.tp == JVX_COMPONENT_AUDIO_DEVICE)
+				{
+					select_device(i);
+				}
+				else
+				{
+					// To do: activate the non-audio
+				}
 			}
 			break;
 		}

@@ -302,13 +302,36 @@ uMainWindow::request_command_inThread(CjvxReportCommandRequest* request)
 			ptrReqSsId->sswitch(&ss);
 			jvxSize num = 0;
 			jvxApiString astr;
-			jvxApiString nmDev;
+			jvxApiString nmComp;
 			ptrReqSsId->ident(&astr);
 			switch (ss)
 			{
 			case JVX_STATE_SWITCH_SELECT:
 
-				subWidgets.theAudioDialog->trigger_select_device(id, astr.std_str());
+				if (id.tp == JVX_COMPONENT_AUDIO_DEVICE)
+				{
+					subWidgets.theAudioDialog->trigger_select_device(id, astr.std_str());
+				}
+				else
+				{
+					// Here, we select the device as within the component menu
+					jvxSize idSelect = JVX_SIZE_UNSELECTED;
+					involvedHost.hHost->number_components_system(tpAll[id.tp], &num);
+					for (int i = 0; i < num; i++)
+					{
+						involvedHost.hHost->name_component_system(tpAll[id.tp], i, &nmComp);
+						if (jvx_compareStringsWildcard(astr.std_str(), nmComp.std_str()))
+						{
+							idSelect = i;
+							break;
+						}
+					}
+
+					if (JVX_CHECK_SIZE_SELECTED(idSelect))
+					{
+						subWidgets.bridgeMenuComponents->trigger_select_menu(id.tp, idSelect);
+					}
+				}
 				reqHandled = true;
 
 				// Remove the element to avoid memory leakage

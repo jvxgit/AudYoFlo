@@ -891,99 +891,7 @@ jvx_menu_host_bridge_components::action_int_selection_slot()
 					// ==========================
 					if (!host_features_ref->flag_blockModuleEdit[id])
 					{
-						hHost_ref->selection_component(tpAll_ref[id], &idSelectedBefore);
-						if (JVX_CHECK_SIZE_SELECTED(idSelectedBefore) && (idSelectedBefore != idSelect))
-						{
-							// If new selection, unselect old selection first
-							hHost_ref->state_selected_component(tpAll_ref[id], &stat0);
-							stat = stat0;
-							if (stat == JVX_STATE_ACTIVE)
-							{
-								res = hHost_ref->deactivate_selected_component(tpAll_ref[id]);
-								if (res != JVX_NO_ERROR)
-								{
-									if (report)
-									{
-										report->postMessageError((std::string("Failed to deactivate active ") +
-											jvxComponentIdentification_txt(tpAll_ref[id])).c_str());
-										// H this->postMessage_inThread((std::string("Failed to deactivate active ") + jvxComponentIdentification_txt(tpAll[id])).c_str(), Qt::red);
-									}
-								}
-							}
-							hHost_ref->state_selected_component(tpAll_ref[id], &stat0);
-							stat = stat0;
-							if (stat == JVX_STATE_SELECTED)
-							{
-								res = hHost_ref->unselect_selected_component(tpAll_ref[id]);
-								if (res != JVX_NO_ERROR)
-								{
-									if (report)
-									{
-										report->postMessageError((std::string("Failed to unselect selected ") + jvxComponentIdentification_txt(tpAll_ref[id])).c_str());
-										// H this->postMessage_inThread((std::string("Failed to unselect selected ") + jvxComponentIdentification_txt(tpAll[id])).c_str(), Qt::red);
-									}
-								}
-							}
-						}
-
-						// Select the approriate component
-						if (JVX_CHECK_SIZE_SELECTED(idSelect))
-						{
-							// Keep the slot usage compact: always use the first available slot and 
-							// switch the "show" id to the new selection
-							jvxComponentTypeClass cpCls = jvxComponentTypeClass::JVX_COMPONENT_TYPE_NONE;
-							hHost_ref->component_class(tpAll_ref[id].tp, cpCls);
-							switch (cpCls)
-							{
-							case jvxComponentTypeClass::JVX_COMPONENT_TYPE_DEVICE:
-								tpAll_ref[id].slotsubid = JVX_SIZE_DONTCARE;
-								break;
-							case jvxComponentTypeClass::JVX_COMPONENT_TYPE_TECHNOLOGY:
-							case jvxComponentTypeClass::JVX_COMPONENT_TYPE_NODE:
-								tpAll_ref[id].slotid = JVX_SIZE_DONTCARE;
-								tpAll_ref[id].slotsubid = 0;
-								break;
-							default:
-								assert(0);
-							}
-
-							res = hHost_ref->select_component(tpAll_ref[id], idSelect);
-							if (res != JVX_NO_ERROR)
-							{
-								if (report)
-								{
-									report->postMessageError((std::string("Failed to select different ") +
-										jvxComponentIdentification_txt(tpAll_ref[id]) +
-										" (id #" + jvx_size2String(idSelect) + ")").c_str());
-									// H this->postMessage_inThread((std::string("Failed to select different ") + jvxComponentIdentification_txt(tpAll[id]) +
-									//	" (id #" + jvx_size2String(idSelect) + ")").c_str(), Qt::red);
-								}
-							}
-							else
-							{
-								if (*skipStateSelected_ref) // H systemParams.skipStateSelected
-								{
-									res = hHost_ref->activate_selected_component(tpAll_ref[id]);
-									if (res != JVX_NO_ERROR)
-									{
-										if (report)
-										{
-											report->postMessageError((std::string("Failed to activate selected ") + jvxComponentIdentification_txt(tpAll_ref[id])).c_str());
-											// H this->postMessage_inThread((std::string("Failed to activate selected ") + jvxComponentIdentification_txt(tpAll[id])).c_str(), Qt::red);
-										}
-									}
-								}
-							}
-						}
-
-						if (report)
-						{
-							report->updateAllWidgetsOnStateChange();
-							// H this->subWidgets.realtimeViewer.props.theWidget->updateAllWidgetsOnStateChange();
-							// H this->subWidgets.realtimeViewer.plots.theWidget->updateAllWidgetsOnStateChange();
-						}
-
-						jvx_select_next_avail_slot(hHost_ref, tpAll_ref[id].tp, tpAllNext);
+						trigger_select_menu((jvxComponentType)id, idSelect);
 					}
 					break;
 				case 10:
@@ -1342,4 +1250,107 @@ jvx_menu_host_bridge_components::menuUpdate_tools(QMenu* lstNames)
 			}
 		}
 	}
+}
+
+void
+jvx_menu_host_bridge_components::trigger_select_menu(jvxComponentType idTp, jvxSize idSelect)
+{
+	jvxErrorType res = JVX_NO_ERROR;
+	jvxBitField stat = JVX_STATE_NONE;
+	jvxBitField stat_new = JVX_STATE_NONE;
+	jvxState stat0 = JVX_STATE_NONE;
+	jvxSize idSelectedBefore = JVX_SIZE_UNSELECTED;
+	hHost_ref->selection_component(tpAll_ref[(jvxSize)idTp], &idSelectedBefore);
+	if (JVX_CHECK_SIZE_SELECTED(idSelectedBefore) && (idSelectedBefore != idSelect))
+	{
+		// If new selection, unselect old selection first
+		hHost_ref->state_selected_component(tpAll_ref[(jvxSize)idTp], &stat0);
+		stat = stat0;
+		if (stat == JVX_STATE_ACTIVE)
+		{
+			res = hHost_ref->deactivate_selected_component(tpAll_ref[(jvxSize)idTp]);
+			if (res != JVX_NO_ERROR)
+			{
+				if (report)
+				{
+					report->postMessageError((std::string("Failed to deactivate active ") +
+						jvxComponentIdentification_txt(tpAll_ref[(jvxSize)idTp])).c_str());
+					// H this->postMessage_inThread((std::string("Failed to deactivate active ") + jvxComponentIdentification_txt(tpAll[id])).c_str(), Qt::red);
+				}
+			}
+		}
+		hHost_ref->state_selected_component(tpAll_ref[(jvxSize)idTp], &stat0);
+		stat = stat0;
+		if (stat == JVX_STATE_SELECTED)
+		{
+			res = hHost_ref->unselect_selected_component(tpAll_ref[(jvxSize)idTp]);
+			if (res != JVX_NO_ERROR)
+			{
+				if (report)
+				{
+					report->postMessageError((std::string("Failed to unselect selected ") + jvxComponentIdentification_txt(tpAll_ref[(jvxSize)idTp])).c_str());
+					// H this->postMessage_inThread((std::string("Failed to unselect selected ") + jvxComponentIdentification_txt(tpAll[id])).c_str(), Qt::red);
+				}
+			}
+		}
+	}
+
+	// Select the approriate component
+	if (JVX_CHECK_SIZE_SELECTED(idSelect))
+	{
+		// Keep the slot usage compact: always use the first available slot and 
+		// switch the "show" id to the new selection
+		jvxComponentTypeClass cpCls = jvxComponentTypeClass::JVX_COMPONENT_TYPE_NONE;
+		hHost_ref->component_class(tpAll_ref[(jvxSize)idTp].tp, cpCls);
+		switch (cpCls)
+		{
+		case jvxComponentTypeClass::JVX_COMPONENT_TYPE_DEVICE:
+			tpAll_ref[(jvxSize)idTp].slotsubid = JVX_SIZE_DONTCARE;
+			break;
+		case jvxComponentTypeClass::JVX_COMPONENT_TYPE_TECHNOLOGY:
+		case jvxComponentTypeClass::JVX_COMPONENT_TYPE_NODE:
+			tpAll_ref[(jvxSize)idTp].slotid = JVX_SIZE_DONTCARE;
+			tpAll_ref[(jvxSize)idTp].slotsubid = 0;
+			break;
+		default:
+			assert(0);
+		}
+
+		res = hHost_ref->select_component(tpAll_ref[(jvxSize)idTp], idSelect);
+		if (res != JVX_NO_ERROR)
+		{
+			if (report)
+			{
+				report->postMessageError((std::string("Failed to select different ") +
+					jvxComponentIdentification_txt(tpAll_ref[(jvxSize)idTp]) +
+					" (id #" + jvx_size2String(idSelect) + ")").c_str());
+				// H this->postMessage_inThread((std::string("Failed to select different ") + jvxComponentIdentification_txt(tpAll[id]) +
+				//	" (id #" + jvx_size2String(idSelect) + ")").c_str(), Qt::red);
+			}
+		}
+		else
+		{
+			if (*skipStateSelected_ref) // H systemParams.skipStateSelected
+			{
+				res = hHost_ref->activate_selected_component(tpAll_ref[(jvxSize)idTp]);
+				if (res != JVX_NO_ERROR)
+				{
+					if (report)
+					{
+						report->postMessageError((std::string("Failed to activate selected ") + jvxComponentIdentification_txt(tpAll_ref[(jvxSize)idTp])).c_str());
+						// H this->postMessage_inThread((std::string("Failed to activate selected ") + jvxComponentIdentification_txt(tpAll[id])).c_str(), Qt::red);
+					}
+				}
+			}
+		}
+	}
+
+	if (report)
+	{
+		report->updateAllWidgetsOnStateChange();
+		// H this->subWidgets.realtimeViewer.props.theWidget->updateAllWidgetsOnStateChange();
+		// H this->subWidgets.realtimeViewer.plots.theWidget->updateAllWidgetsOnStateChange();
+	}
+
+	jvx_select_next_avail_slot(hHost_ref, tpAll_ref[(jvxSize)idTp].tp, tpAllNext);
 }

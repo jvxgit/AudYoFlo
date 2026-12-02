@@ -12,7 +12,6 @@ set(SUBPRODUCT_VIDEOTOOLS_LOCAL_QT_LIBS_INCLUDE_DIRS
 	${JVX_BASE_ROOT}/sources/jvxLibraries/jvx-opengl-cpp/include
 	${JVX_BASE_ROOT}/sources/jvxLibraries/third_party/web/stb-dejavu/include
 	)
-	
 set(SUBPRODUCT_VIDEOTOOLS_LOCAL_QT_LIB jvx-qt-opengl-vid_static)
 
 

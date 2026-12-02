@@ -156,6 +156,10 @@ extern "C"
 			}
 			cnt++;
 #endif
+
+#ifdef JVX_ADDITIONAL_VIDEO_TECHNOLOGIES
+			JVX_ADDITIONAL_VIDEO_TECHNOLOGIES
+#endif
 			break;
 
 #ifdef JVX_ADDITIONAL_TECHNOLOGIES

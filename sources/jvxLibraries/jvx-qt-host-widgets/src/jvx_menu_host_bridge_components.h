@@ -97,6 +97,8 @@ public:
 	virtual void updateWindow_tools() override;
 	virtual void updateWindowSingle(jvxComponentIdentification tp) override;
 
+	virtual void trigger_select_menu(jvxComponentType idTp, jvxSize idSelect) override;
+
 private:
 
 	void menuUpdate_oneComponentType(QMenu* lstNames, QMenu* lstStates, QMenu* lstProperties, QMenu* lstCommands,

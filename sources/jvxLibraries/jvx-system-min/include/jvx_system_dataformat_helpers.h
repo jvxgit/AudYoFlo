@@ -139,6 +139,8 @@ static jvxTextHelpers jvxDataFormatGroup_str[JVX_DATAFORMAT_GROUP_LIMIT + 1] =
 	JVX_DATAFORMAT_GROUP_STRINGS_PRODUCT
 #endif
 
+	, {"rgba32z", "JVX_DATAFORMAT_GROUP_VIDEO_RGBA32_Z_DEPTH" }
+
 	, {NULL, NULL}
 };
 
