@@ -1043,6 +1043,7 @@ if(NOT JVX_C_LIBRARIES_SDK_ONLY)
 		${JVX_BASE_ROOT}/sources/jvxComponents/jvxVideoNodes/jvxViNCameraConvert
 		${JVX_BASE_ROOT}/sources/jvxComponents/jvxVideoNodes/jvxViNMixer
 		${JVX_BASE_ROOT}/sources/jvxComponents/jvxVideoNodes/jvxViNOpenGLViewer
+		${JVX_BASE_ROOT}/sources/jvxComponents/jvxVideoNodes/jvxViNImageSelect
 		)
 
   if(JVX_USE_GLEW_GLUT)

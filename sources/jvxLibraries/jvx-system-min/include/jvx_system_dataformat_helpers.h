@@ -202,6 +202,7 @@ static jvxSize jvxDataFormatGroup_size[JVX_DATAFORMAT_GROUP_LIMIT + 1] =
 #ifndef JVX_NO_SYSTEM_EXTENSIONS
 	JVX_DATAFORMAT_GROUP_SIZES_PRODUCT
 #endif
+	, (jvxSize)4 // JVX_DATAFORMAT_GROUP_VIDEO_RGBA32_Z_DEPTH: per channel same size as RGBA32
 	, JVX_DATAFORMAT_GROUP_LIMIT // <- this one for a generic test of number of entries
 };
 
@@ -236,6 +237,7 @@ static jvxSize jvxDataFormatGroup_size_div[JVX_DATAFORMAT_GROUP_LIMIT + 1] =
 #ifndef JVX_NO_SYSTEM_EXTENSIONS
 	JVX_DATAFORMAT_GROUP_SIZES_DIV_PRODUCT
 #endif
+	, (jvxSize)1 // JVX_DATAFORMAT_GROUP_VIDEO_RGBA32_Z_DEPTH
 	, JVX_DATAFORMAT_GROUP_LIMIT // <- this one for a generic test of number of entries
 };
 
