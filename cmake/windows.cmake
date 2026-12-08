@@ -85,7 +85,10 @@ if(JVX_FORCE_C_11)
 endif()
 
 ## https://stackoverflow.com/questions/45957830/gdipluspath-throws-ambiguous-byte-for-cstddef-and-rpcndr-h
-set(GLOBAL_COMPILE_DEFINITIONS "${GLOBAL_COMPILE_DEFINITIONS};_HAS_STD_BYTE=0")
+## Qt6 requires std::byte (QtCore/qtypes.h: #error if _HAS_STD_BYTE is 0) - therefore, std::byte remains active with Qt6
+if(NOT (JVX_USE_QT AND JVX_QT_USE_QT6))
+	set(GLOBAL_COMPILE_DEFINITIONS "${GLOBAL_COMPILE_DEFINITIONS};_HAS_STD_BYTE=0")
+endif()
 
 set(JVX_SHARED_EXPORT "__declspec(dllexport)")
 

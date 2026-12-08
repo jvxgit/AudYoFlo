@@ -11,6 +11,13 @@
 
 #include <QMimeData>
 #include <QSignalMapper>
+
+// Signal QSignalMapper::mapped(int) was removed in Qt6 - mappedInt(int) is available since Qt 5.15
+#if QT_VERSION >= QT_VERSION_CHECK(5, 15, 0)
+#define JVX_QSIGNALMAPPER_MAPPED_INT SIGNAL(mappedInt(int))
+#else
+#define JVX_QSIGNALMAPPER_MAPPED_INT SIGNAL(mapped(int))
+#endif
 #include <QDateTime>
 #include <QMimeDatabase>
 // #include <qdebug.h>
@@ -221,7 +228,7 @@ namespace JVX_PROJECT_NAMESPACE {
 
 		// buttons for item selection
 		QSignalMapper *signalMapperButtonItem = new QSignalMapper(this);
-		connect(signalMapperButtonItem, SIGNAL(mapped(int)), this, SIGNAL(buttonItemEvent(int)));
+		connect(signalMapperButtonItem, JVX_QSIGNALMAPPER_MAPPED_INT, this, SIGNAL(buttonItemEvent(int)));
 
 		for (int i = 0; i < this->maxNumOfItems; ++i) {
 			signalMapperButtonItem->setMapping(this->arrayOfButtons[i], i);
@@ -233,7 +240,7 @@ namespace JVX_PROJECT_NAMESPACE {
 
 		// buttons for file selection
 		QSignalMapper *signalMapperButtonFileItem = new QSignalMapper(this);
-		connect(signalMapperButtonFileItem, SIGNAL(mapped(int)), this, SIGNAL(buttonFileItemEvent(int)));
+		connect(signalMapperButtonFileItem, JVX_QSIGNALMAPPER_MAPPED_INT, this, SIGNAL(buttonFileItemEvent(int)));
 
 		for (int i = 0; i < this->maxNumOfItems; ++i) {
 			signalMapperButtonFileItem->setMapping(this->arrayOfFileButtons[i], i);
@@ -245,7 +252,7 @@ namespace JVX_PROJECT_NAMESPACE {
 
 		// buttons for removel of items
 		QSignalMapper *signalMapperButtonRemoveItem = new QSignalMapper(this);
-		connect(signalMapperButtonRemoveItem, SIGNAL(mapped(int)), this, SIGNAL(buttonRemoveItemEvent(int)));
+		connect(signalMapperButtonRemoveItem, JVX_QSIGNALMAPPER_MAPPED_INT, this, SIGNAL(buttonRemoveItemEvent(int)));
 
 		for (int i = 0; i < this->maxNumOfItems; ++i) {
 			signalMapperButtonRemoveItem->setMapping(this->arrayOfRemoveItemButtons[i], i);
@@ -278,7 +285,7 @@ namespace JVX_PROJECT_NAMESPACE {
 
 		// VolumeSpinBox
 		QSignalMapper *signalMapperVolumeSpinBox = new QSignalMapper(this);
-		connect(signalMapperVolumeSpinBox, SIGNAL(mapped(int)), this, SIGNAL(volumeSpinBoxEvent(int)));
+		connect(signalMapperVolumeSpinBox, JVX_QSIGNALMAPPER_MAPPED_INT, this, SIGNAL(volumeSpinBoxEvent(int)));
 
 		for (int i = 0; i < this->maxNumOfItems; ++i) {
 			signalMapperVolumeSpinBox->setMapping(this->arrayOfVolumeSpinBox[i], i);
@@ -290,7 +297,7 @@ namespace JVX_PROJECT_NAMESPACE {
 
 		// VolumeSlider
 		QSignalMapper *signalMapperVolumeSlider = new QSignalMapper(this);
-		connect(signalMapperVolumeSlider, SIGNAL(mapped(int)), this, SIGNAL(volumeSliderEvent(int)));
+		connect(signalMapperVolumeSlider, JVX_QSIGNALMAPPER_MAPPED_INT, this, SIGNAL(volumeSliderEvent(int)));
 
 		for (int i = 0; i < this->maxNumOfItems; ++i) {
 			signalMapperVolumeSlider->setMapping(this->arrayOfVolumeSlider[i], i);
@@ -1132,7 +1139,7 @@ myCentralWidget::inform_inactive(const jvxComponentIdentification& tp, IjvxAcces
 
 	QString	myCentralWidget::createQStringForTime(jvxData durationInSec)
 	{
-		return QDateTime::fromTime_t(durationInSec).toString("mm:ss");
+		return QDateTime::fromSecsSinceEpoch((qint64)durationInSec).toString("mm:ss");
 	}
 
 

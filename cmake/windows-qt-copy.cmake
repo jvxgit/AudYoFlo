@@ -1,99 +1,64 @@
 if(JVX_USE_QT)
 	if(NOT JVX_COMPILE_BUILDTOOLS)
 		if(NOT JVX_RELEASE_SDK AND NOT JVX_USES_SDK)
-		
+
 			#install(DIRECTORY ${QT_INSTALL_PATH}/bin/ DESTINATION ${INSTALL_PATH_RUNTIME_LIBS} FILES_MATCHING PATTERN "*.dll")
 			# We must be careful to copy only a subset of the QT dlls: It may be that we use another qt lib on the
 			# development machine and then forget to copy the dll. In that case, program will run on development machine
 			# but will fail at the customers machine
-			set(JVX_QT_FILE_EXTENSION "")
-			
-					set(JVX_QT_FILE_EXTENSION "d")
-			
-				install(FILES
-					${QT_INSTALL_PATH}/bin/Qt5Core${JVX_QT_FILE_EXTENSION}.dll
-					${QT_INSTALL_PATH}/bin/Qt5Gui${JVX_QT_FILE_EXTENSION}.dll
-					${QT_INSTALL_PATH}/bin/Qt5Widgets${JVX_QT_FILE_EXTENSION}.dll
-					${QT_INSTALL_PATH}/bin/Qt5PrintSupport${JVX_QT_FILE_EXTENSION}.dll
-					${QT_INSTALL_PATH}/bin/Qt5Svg${JVX_QT_FILE_EXTENSION}.dll
-					DESTINATION ${INSTALL_PATH_LIB_SHARED}
-					CONFIGURATIONS Debug UnstableDebug 
-					COMPONENT qtdllsmin)
-				
-				install(FILES
-					${QT_INSTALL_PATH}/bin/libGLESv2${JVX_QT_FILE_EXTENSION}.dll
-					${QT_INSTALL_PATH}/bin/libEGL${JVX_QT_FILE_EXTENSION}.dll
-					${QT_INSTALL_PATH}/bin/Qt5Concurrent${JVX_QT_FILE_EXTENSION}.dll
-					${QT_INSTALL_PATH}/bin/Qt5OpenGL${JVX_QT_FILE_EXTENSION}.dll
-					${QT_INSTALL_PATH}/bin/Qt5Gamepad${JVX_QT_FILE_EXTENSION}.dll				
-					${QT_INSTALL_PATH}/bin/Qt5Network${JVX_QT_FILE_EXTENSION}.dll
-					${QT_INSTALL_PATH}/bin/Qt5Websockets${JVX_QT_FILE_EXTENSION}.dll
-					${QT_INSTALL_PATH}/bin/Qt53DAnimation${JVX_QT_FILE_EXTENSION}.dll
-					${QT_INSTALL_PATH}/bin/Qt53DCore${JVX_QT_FILE_EXTENSION}.dll
-					${QT_INSTALL_PATH}/bin/Qt53DExtras${JVX_QT_FILE_EXTENSION}.dll
-					${QT_INSTALL_PATH}/bin/Qt53DInput${JVX_QT_FILE_EXTENSION}.dll
-					${QT_INSTALL_PATH}/bin/Qt53DLogic${JVX_QT_FILE_EXTENSION}.dll
-					${QT_INSTALL_PATH}/bin/Qt53DQuick${JVX_QT_FILE_EXTENSION}.dll
-					${QT_INSTALL_PATH}/bin/Qt53DQuickAnimation${JVX_QT_FILE_EXTENSION}.dll
-					${QT_INSTALL_PATH}/bin/Qt53DQuickExtras${JVX_QT_FILE_EXTENSION}.dll
-					${QT_INSTALL_PATH}/bin/Qt53DQuickInput${JVX_QT_FILE_EXTENSION}.dll
-					${QT_INSTALL_PATH}/bin/Qt53DQuickRender${JVX_QT_FILE_EXTENSION}.dll
-					${QT_INSTALL_PATH}/bin/Qt53DQuickScene2D${JVX_QT_FILE_EXTENSION}.dll
-					${QT_INSTALL_PATH}/bin/Qt53DRender${JVX_QT_FILE_EXTENSION}.dll				
-				DESTINATION ${INSTALL_PATH_LIB_SHARED}
-				CONFIGURATIONS Debug UnstableDebug 
-				COMPONENT qtdlls)
-			
-				install(FILES
-					${QT_INSTALL_PATH}/bin/Qt5Core.dll
-					${QT_INSTALL_PATH}/bin/Qt5Gui.dll
-					${QT_INSTALL_PATH}/bin/Qt5Widgets.dll
-					${QT_INSTALL_PATH}/bin/Qt5PrintSupport.dll
-					${QT_INSTALL_PATH}/bin/Qt5Svg.dll
-					DESTINATION ${INSTALL_PATH_LIB_SHARED}
-					CONFIGURATIONS Release UnstableRelease
-					COMPONENT qtdllsmin)
-				
-				install(FILES
-					${QT_INSTALL_PATH}/bin/libGLESv2.dll
-					${QT_INSTALL_PATH}/bin/libEGL.dll
-					${QT_INSTALL_PATH}/bin/Qt5Concurrent.dll
-					${QT_INSTALL_PATH}/bin/Qt5OpenGL.dll
-					${QT_INSTALL_PATH}/bin/Qt5Gamepad.dll				
-					${QT_INSTALL_PATH}/bin/Qt5Network.dll
-					${QT_INSTALL_PATH}/bin/Qt5Websockets.dll
-					${QT_INSTALL_PATH}/bin/Qt53DAnimation.dll
-					${QT_INSTALL_PATH}/bin/Qt53DCore.dll
-					${QT_INSTALL_PATH}/bin/Qt53DExtras.dll
-					${QT_INSTALL_PATH}/bin/Qt53DInput.dll
-					${QT_INSTALL_PATH}/bin/Qt53DLogic.dll
-					${QT_INSTALL_PATH}/bin/Qt53DQuick.dll
-					${QT_INSTALL_PATH}/bin/Qt53DQuickAnimation.dll
-					${QT_INSTALL_PATH}/bin/Qt53DQuickExtras.dll
-					${QT_INSTALL_PATH}/bin/Qt53DQuickInput.dll
-					${QT_INSTALL_PATH}/bin/Qt53DQuickRender.dll
-					${QT_INSTALL_PATH}/bin/Qt53DQuickScene2D.dll
-					${QT_INSTALL_PATH}/bin/Qt53DRender.dll				
-				DESTINATION ${INSTALL_PATH_LIB_SHARED}
-				CONFIGURATIONS Release UnstableRelease
-				COMPONENT qtdlls)
-			#install(FILES
-			#	${QT_INSTALL_PATH}/plugins/platforms/qminimald.dll
-			#	${QT_INSTALL_PATH}/plugins/platforms/qoffscreend.dll
-			#	${QT_INSTALL_PATH}/plugins/platforms/qwindowsd.dll
-			#	DESTINATION ${INSTALL_PATH_BIN}/platforms
-			#	CONFIGURATIONS Debug UnstableDebug)
 
-			#install(FILES
-			#	${QT_INSTALL_PATH}/plugins/platforms/qminimal.dll
-			#	${QT_INSTALL_PATH}/plugins/platforms/qoffscreen.dll
-			#	${QT_INSTALL_PATH}/plugins/platforms/qwindows.dll
-			#	DESTINATION ${INSTALL_PATH_BIN}/platforms
-			#	CONFIGURATIONS Release UnstableRelease)
-				
-			#
-			set(JVX_QT_PLUGINS_DIR_COPY "platforms;styles;imageformats")
-			jvx_install_qt_plugins(${QT_INSTALL_PATH} ${INSTALL_PATH_BIN}/plugins "JVX_QT_PLUGINS_DIR_COPY")			
+			if(JVX_QT_USE_QT6)
+				# Qt6: no ANGLE (libGLESv2/libEGL) and no Gamepad module any more.
+				# QOpenGLWidget lives in the new module OpenGLWidgets.
+				set(JVX_QT_DLLS_MIN Core Gui Widgets PrintSupport Svg)
+				set(JVX_QT_DLLS_ADD Concurrent OpenGL OpenGLWidgets Network WebSockets)
+				set(JVX_QT_DLLS_ADD_NOPREFIX "")
+				if(JVX_QT_3D_LIB)
+					set(JVX_QT_DLLS_ADD ${JVX_QT_DLLS_ADD}
+						3DAnimation 3DCore 3DExtras 3DInput 3DLogic 3DQuick 3DQuickAnimation
+						3DQuickExtras 3DQuickInput 3DQuickRender 3DQuickScene2D 3DRender)
+				endif()
+				set(JVX_QT_PLUGINS_DIR_COPY "platforms;styles;imageformats;iconengines;tls")
+			else()
+				set(JVX_QT_DLLS_MIN Core Gui Widgets PrintSupport Svg)
+				set(JVX_QT_DLLS_ADD Concurrent OpenGL Gamepad Network Websockets
+					3DAnimation 3DCore 3DExtras 3DInput 3DLogic 3DQuick 3DQuickAnimation
+					3DQuickExtras 3DQuickInput 3DQuickRender 3DQuickScene2D 3DRender)
+				set(JVX_QT_DLLS_ADD_NOPREFIX libGLESv2 libEGL)
+				set(JVX_QT_PLUGINS_DIR_COPY "platforms;styles;imageformats")
+			endif()
+
+			foreach(JVX_QT_FILE_EXTENSION "d" "")
+				set(JVX_QT_INSTALL_DLLS_MIN "")
+				set(JVX_QT_INSTALL_DLLS_ADD "")
+				foreach(qtdll ${JVX_QT_DLLS_MIN})
+					list(APPEND JVX_QT_INSTALL_DLLS_MIN ${QT_INSTALL_PATH}/bin/${JVX_QT_NS}${qtdll}${JVX_QT_FILE_EXTENSION}.dll)
+				endforeach()
+				foreach(qtdll ${JVX_QT_DLLS_ADD_NOPREFIX})
+					list(APPEND JVX_QT_INSTALL_DLLS_ADD ${QT_INSTALL_PATH}/bin/${qtdll}${JVX_QT_FILE_EXTENSION}.dll)
+				endforeach()
+				foreach(qtdll ${JVX_QT_DLLS_ADD})
+					list(APPEND JVX_QT_INSTALL_DLLS_ADD ${QT_INSTALL_PATH}/bin/${JVX_QT_NS}${qtdll}${JVX_QT_FILE_EXTENSION}.dll)
+				endforeach()
+
+				if(JVX_QT_FILE_EXTENSION STREQUAL "d")
+					set(JVX_QT_INSTALL_CONFIGS Debug UnstableDebug)
+				else()
+					set(JVX_QT_INSTALL_CONFIGS Release UnstableRelease)
+				endif()
+
+				install(FILES ${JVX_QT_INSTALL_DLLS_MIN}
+					DESTINATION ${INSTALL_PATH_LIB_SHARED}
+					CONFIGURATIONS ${JVX_QT_INSTALL_CONFIGS}
+					COMPONENT qtdllsmin)
+
+				install(FILES ${JVX_QT_INSTALL_DLLS_ADD}
+					DESTINATION ${INSTALL_PATH_LIB_SHARED}
+					CONFIGURATIONS ${JVX_QT_INSTALL_CONFIGS}
+					COMPONENT qtdlls)
+			endforeach()
+
+			jvx_install_qt_plugins(${QT_INSTALL_PATH} ${INSTALL_PATH_BIN}/plugins "JVX_QT_PLUGINS_DIR_COPY")
 		endif()
 	endif()
 endif()

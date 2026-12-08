@@ -5,7 +5,6 @@
 #include "uMainWindow.h"
 #include "jvxHost_config.h"
 #include <QtWidgets/QSplashScreen>
-#include <QDesktopWidget>
 #include "jvx-qt-helpers.h"
 #include "uMainWindow_widgets.h"
 

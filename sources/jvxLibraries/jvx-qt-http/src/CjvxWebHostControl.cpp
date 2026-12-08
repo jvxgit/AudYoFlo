@@ -1,5 +1,12 @@
 #include "CjvxWebHostControl.h"	
 
+// Signal QWebSocket::error(QAbstractSocket::SocketError) was renamed to errorOccurred in Qt 6.5
+#if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)
+#define JVX_QWEBSOCKET_ERROR_SIGNAL SIGNAL(errorOccurred(QAbstractSocket::SocketError))
+#else
+#define JVX_QWEBSOCKET_ERROR_SIGNAL SIGNAL(error(QAbstractSocket::SocketError))
+#endif
+
 #define QT_PROP_TAG_GROUP_UID "REF_G_UID"
 #define QT_PROP_TAG_INGROUP_UID "REF_IG_UID"
 #define QT_PROP_TAG_REQUEST_TYPE "REF_REQUEST_TYPE"
@@ -456,7 +463,7 @@ CjvxWebHostControl::open_websocket(jvxSize* uId, IjvxHttpApi_wsreport* rep, jvxH
 		newElm.wso = new QWebSocket(("jvx-qt-websocket_" + jvx_size2String(newElm.uId)).c_str(), QWebSocketProtocol::VersionLatest, this);
 		connect(newElm.wso, SIGNAL(connected()), this, SLOT(onWsConnect()));
 		connect(newElm.wso, SIGNAL(disconnected()), this, SLOT(onWsDisconnect()));
-		connect(newElm.wso, SIGNAL(error(QAbstractSocket::SocketError)), this, SLOT(onWsError(QAbstractSocket::SocketError)));
+		connect(newElm.wso, JVX_QWEBSOCKET_ERROR_SIGNAL, this, SLOT(onWsError(QAbstractSocket::SocketError)));
 		connect(newElm.wso, SIGNAL(stateChanged(QAbstractSocket::SocketState)), this, SLOT(onWsStateChange(QAbstractSocket::SocketState)));
 		//connect(wso, SIGNAL(binaryFrameReceived(const QByteArray &, bool)), this, SLOT(binaryFrameReceived(const QByteArray &, bool)));
 		connect(newElm.wso, SIGNAL(binaryMessageReceived(const QByteArray&)), this, SLOT(binaryMessageReceived(const QByteArray&)));
@@ -496,7 +503,7 @@ CjvxWebHostControl::close_websocket(jvxSize idWs)
 
 		disconnect(elm->second.wso, SIGNAL(connected()));
 		disconnect(elm->second.wso, SIGNAL(disconnected()));
-		disconnect(elm->second.wso, SIGNAL(error(QAbstractSocket::SocketError)));
+		disconnect(elm->second.wso, JVX_QWEBSOCKET_ERROR_SIGNAL);
 		disconnect(elm->second.wso, SIGNAL(stateChanged(QAbstractSocket::SocketState)));
 		disconnect(elm->second.wso, SIGNAL(binaryMessageReceived(const QByteArray &)));
 

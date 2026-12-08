@@ -1,7 +1,7 @@
 #include "jvx-qt-helpers.h"
 
 #include <QLabel>
-#include <QDesktopWidget>
+#include <QGuiApplication>
 #include <QWindow>
 #include <QScreen>
 
@@ -76,9 +76,13 @@ void jvx_undoReplaceInAccessibleDescription(QWidget* fromHere)
 
 QRect jvx_get_screen_geometry_qt()
 {
-	QDesktopWidget widget;
-	QScreen* scr = widget.windowHandle()->screen();
-	QRect desktopRect = scr->geometry();
+	// QDesktopWidget is no longer available in Qt6 - use the primary screen (Qt5 and Qt6)
+	QRect desktopRect;
+	QScreen* scr = QGuiApplication::primaryScreen();
+	if (scr)
+	{
+		desktopRect = scr->geometry();
+	}
 	return desktopRect;
 }
 

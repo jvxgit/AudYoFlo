@@ -6,7 +6,10 @@ REM !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 set FLUTTER_VERSION_STRING=3.29.3
 
 set PATH=%PATH%;%JVX_SRC_PATH%/bin/tools
+REM Select Qt version: FALSE -> Qt5 (5.15.2), TRUE -> Qt6 (6.8.3), both installed via aqt on first build
+set JVX_QT_USE_QT6=FALSE
 set QT_PATH_64=%JVX_SRC_PATH%\sources\jvxLibraries\third_party\web\qt\qt\5.15.2\msvc2019_64
+IF "%JVX_QT_USE_QT6%"=="TRUE" set QT_PATH_64=%JVX_SRC_PATH%\sources\jvxLibraries\third_party\web\qt\qt\6.8.3\msvc2022_64
 set FLUTTER_SDK_PATH=%JVX_SRC_PATH%\sources\jvxLibraries\third_party\web\flutter\flutter-%FLUTTER_VERSION_STRING%
 
 REM set MATLAB_PATH_64=C:\Program Files\MATLAB\R2023b
@@ -161,6 +164,7 @@ echo cmake -DCMAKE_BUILD_TYPE=%JVX_RELEASE_TYPE% %JVX_SRC_PATH% ^
   -DJVX_USE_PART_PAUDIO=TRUE ^
   -DJVX_USE_PART_RS232=TRUE ^
   -DJVX_USE_QT=TRUE ^
+  -DJVX_QT_USE_QT6=%JVX_QT_USE_QT6% ^
   -DJVX_USE_QWT=TRUE ^
   -DJVX_USE_QWT_POLAR=TRUE ^
   -DJVX_USE_PART_CORECONTROL=TRUE ^
@@ -179,6 +183,7 @@ cmake -DCMAKE_BUILD_TYPE=%JVX_RELEASE_TYPE% %JVX_SRC_PATH% ^
   -DJVX_USE_PART_PAUDIO=TRUE ^
   -DJVX_USE_PART_RS232=TRUE ^
   -DJVX_USE_QT=TRUE ^
+  -DJVX_QT_USE_QT6=%JVX_QT_USE_QT6% ^
   -DJVX_USE_QWT=TRUE ^
   -DJVX_USE_QWT_POLAR=TRUE ^
   -DJVX_USE_PART_CORECONTROL=TRUE ^

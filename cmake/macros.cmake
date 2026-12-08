@@ -122,57 +122,176 @@ macro(jvx_genMatProperties targetname componenttype componentprefix localfilelis
 endmacro(jvx_genMatProperties)
 
 
+macro(jvx_qt_select_version)
+	# Derive Qt major version and target namespace from option JVX_QT_USE_QT6
+	if(JVX_QT_USE_QT6)
+		set(JVX_QT_VERSION_MAJOR 6)
+		set(JVX_QT_NS Qt6)
+	else()
+		set(JVX_QT_VERSION_MAJOR 5)
+		set(JVX_QT_NS Qt5)
+	endif()
+endmacro()
+
+# Derive all tokens to download Qt via aqt (aqtinstall) and to find the aqt installation:
+# JVX_QT_VERSION, JVX_QT_ARCH_TOKEN, JVX_QT_DIR_TOKEN, JVX_QT_AQT_VERSION, JVX_QT_AQT_MODULES,
+# JVX_QT_AQT_ROOT_DIR and JVX_QT_AQT_INSTALL_PATH_EXPECTED
+macro(jvx_qt_aqt_tokens)
+	jvx_qt_select_version()
+
+	set(JVX_QT_ARCH_TOKEN "")
+	set(JVX_QT_DIR_TOKEN "")
+	
+	# The aqt download is related to the host system - also if building for another target (e.g. Android)
+	set(JVX_QT_AQT_OS ${JVX_OS})
+	if(NOT (${JVX_OS} MATCHES "windows" OR ${JVX_OS} MATCHES "linux"))
+		if(CMAKE_HOST_WIN32)
+			set(JVX_QT_AQT_OS "windows")
+		elseif(CMAKE_HOST_LINUX)
+			set(JVX_QT_AQT_OS "linux")
+		endif()
+	endif()
+
+	if(JVX_QT_USE_QT6)
+
+		# Qt6 version to be installed - may be overridden
+		set(JVX_QT6_VERSION "6.8.3" CACHE STRING "Qt6 version to be downloaded via aqt if JVX_QT_USE_QT6 is set")
+
+		# Qt6 needs additional add-on modules which are not part of the default aqt installation
+		set(JVX_QT6_AQT_MODULES "qtwebsockets" CACHE STRING "Qt6 add-on modules (space separated) to be installed via aqt")
+
+		# The repository layout of Qt >= 6.8 requires a recent version of aqt
+		set(JVX_QT6_AQT_VERSION "3.3.0" CACHE STRING "Version of aqt (aqtinstall) to download Qt6")
+
+		set(JVX_QT_VERSION ${JVX_QT6_VERSION})
+		set(JVX_QT_AQT_MODULES ${JVX_QT6_AQT_MODULES})
+		set(JVX_QT_AQT_VERSION ${JVX_QT6_AQT_VERSION})
+
+		if("${JVX_QT_AQT_OS}" MATCHES "windows")
+			if(${JVX_PLATFORM} MATCHES "32bit")
+				message(FATAL_ERROR "There is no 32 bit Windows version of Qt6 available. Please deactivate option <JVX_QT_USE_QT6> or use a 64 bit build.")
+			endif()
+			set(JVX_QT_ARCH_TOKEN "win64_msvc2022_64")
+			set(JVX_QT_DIR_TOKEN "msvc2022_64")
+		endif()
+
+		if("${JVX_QT_AQT_OS}" MATCHES "linux")
+			# Since Qt 6.7, the linux desktop arch is called "linux_gcc_64", the installation folder remains "gcc_64"
+			set(JVX_QT_ARCH_TOKEN "linux_gcc_64")
+			set(JVX_QT_DIR_TOKEN "gcc_64")
+		endif()
+
+	else()
+
+		set(JVX_QT_VERSION "5.15.2")
+		set(JVX_QT_AQT_MODULES "")
+		set(JVX_QT_AQT_VERSION "3.1.6")
+
+		if("${JVX_QT_AQT_OS}" MATCHES "windows")
+			set(JVX_QT_ARCH_TOKEN "win64_msvc2019_64")
+			set(JVX_QT_DIR_TOKEN "msvc2019_64")
+			if(${JVX_PLATFORM} MATCHES "32bit")
+				set(JVX_QT_ARCH_TOKEN "win32_msvc2019")
+				set(JVX_QT_DIR_TOKEN "msvc2019")
+			endif()
+		endif()
+
+		if("${JVX_QT_AQT_OS}" MATCHES "linux")
+			set(JVX_QT_ARCH_TOKEN "gcc_64")
+			set(JVX_QT_DIR_TOKEN "gcc_64")
+		endif()
+	endif()
+
+	set(JVX_QT_AQT_ROOT_DIR "${JVX_BASE_ROOT}/sources/jvxLibraries/third_party/web/qt/qt")
+	set(JVX_QT_AQT_INSTALL_PATH_EXPECTED "${JVX_QT_AQT_ROOT_DIR}/${JVX_QT_VERSION}/${JVX_QT_DIR_TOKEN}")
+endmacro()
+
+# Check if a given path is located within the aqt Qt download folder.
+# The result is returned in variable <result>
+macro(jvx_qt_is_aqt_path path result)
+	set(${result} FALSE)
+	if(NOT "${path}" STREQUAL "")
+		file(TO_CMAKE_PATH "${path}" jvx_qt_is_aqt_path_tmp)
+		get_filename_component(jvx_qt_is_aqt_path_tmp "${jvx_qt_is_aqt_path_tmp}" ABSOLUTE)
+		get_filename_component(jvx_qt_is_aqt_path_root "${JVX_BASE_ROOT}/sources/jvxLibraries/third_party/web/qt/qt" ABSOLUTE)
+		string(TOLOWER "${jvx_qt_is_aqt_path_tmp}" jvx_qt_is_aqt_path_tmp)
+		string(TOLOWER "${jvx_qt_is_aqt_path_root}/" jvx_qt_is_aqt_path_root)
+		string(FIND "${jvx_qt_is_aqt_path_tmp}" "${jvx_qt_is_aqt_path_root}" jvx_qt_is_aqt_path_pos)
+		if(jvx_qt_is_aqt_path_pos EQUAL 0)
+			set(${result} TRUE)
+		endif()
+	endif()
+endmacro()
+
 macro(find_qt)
+	jvx_qt_select_version()
+	
 	# qt, if desired test the system for what is required
-	message("--> Looking for Qt5")
+	message("--> Looking for ${JVX_QT_NS}")
 
 	# If we do a cross compile, the moc, uic and rcc must be called from another place
 	# than that at which the libraries and headers exist
 	if(JVX_CROSS_COMPILE)
-		add_executable(Qt5::moc IMPORTED)
-		set(imported_location "moc")
-		set_target_properties(Qt5::moc PROPERTIES
-			IMPORTED_LOCATION ${imported_location}
-		)
-		# For CMake automoc feature
-		get_target_property(QT_MOC_EXECUTABLE Qt5::moc LOCATION)
-
-		add_executable(Qt5::uic IMPORTED)
-		set(imported_location "uic")
-		set_target_properties(Qt5::uic PROPERTIES
-			IMPORTED_LOCATION ${imported_location}
-		)
-		# For CMake automoc feature
-		get_target_property(QT_UIC_EXECUTABLE Qt5::uic LOCATION)
-
-		add_executable(Qt5::rcc IMPORTED)
-		set(imported_location "rcc")
-		set_target_properties(Qt5::rcc PROPERTIES
-			IMPORTED_LOCATION ${imported_location}
-		)
-		# For CMake automoc feature
-		get_target_property(QT_RCC_EXECUTABLE Qt5::rcc LOCATION)
-
-                add_executable(Qt5::qmake IMPORTED)
-		set(imported_location "qmake")
-		set_target_properties(Qt5::qmake PROPERTIES
-			IMPORTED_LOCATION ${imported_location}
-		)
-		# For CMake automoc feature
-		get_target_property(QT_QMAKE_EXECUTABLE Qt5::qmake LOCATION)
-
+		foreach(qttool moc uic rcc qmake)
+			string(TOUPPER ${qttool} qttoolu)
+			if(NOT TARGET ${JVX_QT_NS}::${qttool})
+				add_executable(${JVX_QT_NS}::${qttool} IMPORTED)
+				set_target_properties(${JVX_QT_NS}::${qttool} PROPERTIES
+					IMPORTED_LOCATION ${qttool}
+				)
+			endif()
+			# For CMake automoc feature
+			get_target_property(QT_${qttoolu}_EXECUTABLE ${JVX_QT_NS}::${qttool} LOCATION)
+		endforeach()
 	endif()
 	
+	# If Qt was installed via aqt (JVX_INSTALL_QT_ON_BUILD), use the aqt installation that matches the selected
+	# Qt version. A QT_INSTALL_PATH (or QT_PATH_64 env/cache variable) pointing into the aqt folder - e.g., to the
+	# Qt5 installation after switching to Qt6 - is replaced. A QT_INSTALL_PATH outside of the aqt folder is kept.
+	if(JVX_INSTALL_QT_ON_BUILD AND JVX_QT_AQT_INSTALL_PATH)
+		jvx_qt_is_aqt_path("${QT_INSTALL_PATH}" JVX_QT_INSTALL_PATH_IS_AQT)
+		if(NOT QT_INSTALL_PATH OR JVX_QT_INSTALL_PATH_IS_AQT)
+			if(NOT "${QT_INSTALL_PATH}" STREQUAL "${JVX_QT_AQT_INSTALL_PATH}")
+				message("    Use aqt Qt installation <${JVX_QT_AQT_INSTALL_PATH}> instead of <${QT_INSTALL_PATH}>")
+			endif()
+			set(QT_INSTALL_PATH ${JVX_QT_AQT_INSTALL_PATH})
+		endif()
+	endif()
+
+	# When switching between Qt5 and Qt6 in an existing build folder, the files generated by AUTOMOC/AUTOUIC
+	# (moc_*.cpp, ui_*.h) are not regenerated automatically since the autogen step does not depend on the
+	# moc/uic executables. Therefore, all autogen folders are removed in that case to force regeneration.
+	if(DEFINED JVX_QT_VERSION_MAJOR_LAST_RUN)
+		if(NOT "${JVX_QT_VERSION_MAJOR_LAST_RUN}" STREQUAL "${JVX_QT_VERSION_MAJOR}")
+			message("    Qt major version switched from ${JVX_QT_VERSION_MAJOR_LAST_RUN} to ${JVX_QT_VERSION_MAJOR}: removing all autogen (moc/uic/rcc) folders to force regeneration.")
+			file(GLOB_RECURSE JVX_QT_AUTOGEN_MARKERS LIST_DIRECTORIES false
+				"${CMAKE_BINARY_DIR}/sources/*/mocs_compilation*.cpp"
+				"${CMAKE_BINARY_DIR}/sub-projects/*/mocs_compilation*.cpp")
+			foreach(jvx_qt_autogen_marker ${JVX_QT_AUTOGEN_MARKERS})
+				get_filename_component(jvx_qt_autogen_dir "${jvx_qt_autogen_marker}" DIRECTORY)
+				if(EXISTS "${jvx_qt_autogen_dir}")
+					file(REMOVE_RECURSE "${jvx_qt_autogen_dir}")
+				endif()
+			endforeach()
+		endif()
+	endif()
+	set(JVX_QT_VERSION_MAJOR_LAST_RUN ${JVX_QT_VERSION_MAJOR} CACHE INTERNAL "Qt major version of last cmake run")
+
 	if(QT_INSTALL_PATH)
 		message("Using QT_INSTALL_PATH=${QT_INSTALL_PATH}")
 		set(QT_INSTALL_CMAKE_PATH ${QT_INSTALL_PATH}/lib/cmake)
 		# FIXME: needed under win? set(JVX_QT_RPATH -Wl,-rpath-link,${QT_PATH}/lib)
-		set(CMAKE_PREFIX_PATH "${CMAKE_PREFIX_PATH};${QT_INSTALL_CMAKE_PATH}")
+		set(CMAKE_PREFIX_PATH "${CMAKE_PREFIX_PATH};${QT_INSTALL_PATH};${QT_INSTALL_CMAKE_PATH}")
 	else()
 		message("Warning, no QT installation specified")
 	endif()
 
-	if(JVX_QT_VERSION_6)
+	if(JVX_QT_USE_QT6)
+	
+		if(JVX_FORCE_CPP_14)
+			message(FATAL_ERROR "Qt6 requires at least C++17 - option <JVX_FORCE_CPP_14> can not be used in combination with <JVX_QT_USE_QT6>.")
+		endif()
+		
 		find_package(Qt6Core)
 
 		if(NOT ${Qt6Core_FOUND})
@@ -184,46 +303,74 @@ macro(find_qt)
 			find_package(Qt6Widgets REQUIRED)
 			find_package(Qt6Concurrent REQUIRED)
 			find_package(Qt6PrintSupport REQUIRED)
+			find_package(Qt6Svg REQUIRED)
+			
+			# In Qt6, the OpenGL classes (QOpenGLFunctions_*, QOpenGLShaderProgram, ..) were moved from 
+			# QtGui into module QtOpenGL and QOpenGLWidget was moved from QtWidgets into QtOpenGLWidgets.
+			# We add both to the default libs to remain compatible to the Qt5 setup in which these classes 
+			# were available with Qt5::Gui and Qt5::Widgets.
+			find_package(Qt6OpenGL REQUIRED)
+			find_package(Qt6OpenGLWidgets REQUIRED)
 
-			set(JVX_QT_LIBS Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Concurrent Qt6::PrintSupport)
+			set(JVX_QT_LIBS Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Concurrent Qt6::PrintSupport Qt6::Svg Qt6::OpenGL Qt6::OpenGLWidgets)
 			get_target_property(QT_LIB_PATH Qt6::Core LOCATION)
 
 			find_package(Qt6Network REQUIRED)
-			# find_package(Qt6WebSockets REQUIRED)
-			# set(JVX_QT_NET_LIB Qt6::Network Qt6::WebSockets)
-			set(JVX_QT_NET_LIB Qt6::Network)
+			find_package(Qt6WebSockets REQUIRED)
+			set(JVX_QT_NET_LIB Qt6::Network Qt6::WebSockets)
 
 			find_package(Qt6Qml REQUIRED)
 			set(JVX_QT_QML_LIB Qt6::Qml)
 			
-			#find_package(Qt63DAnimation REQUIRED)
-			#find_package(Qt63DCore REQUIRED)
-			#find_package(Qt63DExtras REQUIRED)
-			#find_package(Qt63DInput REQUIRED)
-			#find_package(Qt63DLogic REQUIRED)
-			#find_package(Qt63DQuick REQUIRED)
-			#find_package(Qt63DQuickAnimation REQUIRED)
-			#find_package(Qt63DQuickExtras REQUIRED)
-			#find_package(Qt63DQuickInput REQUIRED)
-			#find_package(Qt63DQuickRender REQUIRED)
-			#find_package(Qt63DQuickScene2D REQUIRED)
-			#find_package(Qt63DRender REQUIRED)
-			#set(JVX_QT_3D_LIB Qt6::3DAnimation 
-			#	Qt6::3DCore Qt6::3DExtras Qt6::3DInput 
-			#	Qt6::3DLogic Qt6::3DQuick Qt6::3DQuick 
-			#	Qt6::3DQuickAnimation Qt6::3DQuickExtras 
-			#	Qt6::3DQuickInput Qt6::3DQuickRender 
-			#	Qt6::3DQuickScene2D Qt6::3DRender)
+			# Qt3D is an optional add-on module in Qt6. Use it only if available
+			find_package(Qt63DCore QUIET)
+			if(Qt63DCore_FOUND)
+				find_package(Qt63DAnimation REQUIRED)
+				find_package(Qt63DExtras REQUIRED)
+				find_package(Qt63DInput REQUIRED)
+				find_package(Qt63DLogic REQUIRED)
+				find_package(Qt63DQuick REQUIRED)
+				find_package(Qt63DQuickAnimation REQUIRED)
+				find_package(Qt63DQuickExtras REQUIRED)
+				find_package(Qt63DQuickInput REQUIRED)
+				find_package(Qt63DQuickRender REQUIRED)
+				find_package(Qt63DQuickScene2D REQUIRED)
+				find_package(Qt63DRender REQUIRED)
+				set(JVX_QT_3D_LIB Qt6::3DAnimation 
+					Qt6::3DCore Qt6::3DExtras Qt6::3DInput 
+					Qt6::3DLogic Qt6::3DQuick 
+					Qt6::3DQuickAnimation Qt6::3DQuickExtras 
+					Qt6::3DQuickInput Qt6::3DQuickRender 
+					Qt6::3DQuickScene2D Qt6::3DRender)
+			else()
+				message("    Qt6 3D modules not available, JVX_QT_3D_LIB remains empty.")
+				set(JVX_QT_3D_LIB "")
+			endif()
 
-			find_package(Qt6OpenGL REQUIRED)
-			set(JVX_QT_OPENGL_LIB Qt6::OpenGL)
-		
-			find_package(Qt6Svg REQUIRED)
+			# The uic of Qt6 generates connections with pointer-to-member-functions by default. This fails for
+			# slots which are declared in the ui file only (custom slots of the form class). Use string based
+			# connections as with Qt5 instead.
+			list(APPEND CMAKE_AUTOUIC_OPTIONS --connections string)
+
+			set(JVX_QT_OPENGL_LIB Qt6::OpenGL Qt6::OpenGLWidgets)
 			set(JVX_QT_SVG_LIB Qt6::Svg)
+			
+			message("    Qt version: ${Qt6Core_VERSION}")
 		endif()
 		
 	else()
-	
+
+		# Qt6 stores its feature flags as cache variables QT_FEATURE_*. If switching back from Qt6 to Qt5 in an
+		# existing build folder, these entries must be removed: CMake evaluates e.g. QT_FEATURE_zstd for AUTORCC
+		# and would pass option --no-zstd which is unknown to the rcc of Qt5.
+		get_cmake_property(jvx_qt_cache_vars CACHE_VARIABLES)
+		foreach(jvx_qt_cache_var ${jvx_qt_cache_vars})
+			if(jvx_qt_cache_var MATCHES "^QT_FEATURE_")
+				unset(${jvx_qt_cache_var} CACHE)
+				unset(${jvx_qt_cache_var})
+			endif()
+		endforeach()
+
 		find_package(Qt5Core)
 
 		if(NOT ${Qt5Core_FOUND})

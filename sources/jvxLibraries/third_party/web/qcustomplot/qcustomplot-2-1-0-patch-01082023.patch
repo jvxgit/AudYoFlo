@@ -18,9 +18,9 @@ diff -u qcustomplot.orig/qcustomplot.cpp qcustomplot/qcustomplot.cpp
    }
 +
 +  /* BUGFIX TAKEN FROM http://www.qcustomplot.com/index.php/support/forum/1529 */
-+  if (QOpenGLContext::currentContext() != mGlContext.data())
++  if (QOpenGLContext::currentContext() != mGlContext.toStrongRef().data())
 +  {
-+      mGlContext.data()->makeCurrent(mGlContext.data()->surface());
++      mGlContext.toStrongRef().data()->makeCurrent(mGlContext.toStrongRef().data()->surface());
 +  }
 +
    painter->drawImage(0, 0, mGlPBuffer->toImage());
@@ -32,9 +32,9 @@ diff -u qcustomplot.orig/qcustomplot.cpp qcustomplot/qcustomplot.cpp
    }
 +
 +  /* BUGFIX TAKEN FROM http://www.qcustomplot.com/index.php/support/forum/1529 */
-+  if (QOpenGLContext::currentContext() != mGlContext.data())
++  if (QOpenGLContext::currentContext() != mGlContext.toStrongRef().data())
 +  {
-+      mGlContext.data()->makeCurrent(mGlContext.data()->surface());
++      mGlContext.toStrongRef().data()->makeCurrent(mGlContext.toStrongRef().data()->surface());
 +  }
 +
    painter->drawImage(0, 0, mGlFrameBuffer->toImage());

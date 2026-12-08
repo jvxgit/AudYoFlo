@@ -3,7 +3,7 @@
 
 #include <QtWidgets/QDialog>
 #include <QtWidgets/QMenu>
-#include <QtWidgets/QAction>
+#include <QAction> // Qt5: QtWidgets, Qt6: QtGui
 #include <QtWidgets/QWidget>
 
 #include "jvx.h"

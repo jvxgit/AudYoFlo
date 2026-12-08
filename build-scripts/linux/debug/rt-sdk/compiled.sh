@@ -42,7 +42,13 @@ JVX_RELEASE_TYPE=Debug
 FLUTTER_VERSION_STRING=3.29.3
 JVX_SRC_PATH=$PWD/../../AudYoFlo
 export FLUTTER_SDK_PATH=${JVX_SRC_PATH}/sources/jvxLibraries/third_party/web/flutter/flutter-${FLUTTER_VERSION_STRING}
-QT_PATH_64=${JVX_SRC_PATH}/sources/jvxLibraries/third_party/web/qt/qt/5.15.2/gcc_64
+## Select Qt version: FALSE -> Qt5 (5.15.2), TRUE -> Qt6 (6.8.3), both installed via aqt on first build
+JVX_QT_USE_QT6=FALSE
+if [ "$JVX_QT_USE_QT6" == "TRUE" ]; then
+	QT_PATH_64=${JVX_SRC_PATH}/sources/jvxLibraries/third_party/web/qt/qt/6.8.3/gcc_64
+else
+	QT_PATH_64=${JVX_SRC_PATH}/sources/jvxLibraries/third_party/web/qt/qt/5.15.2/gcc_64
+fi
 export PATH=${FLUTTER_SDK_PATH}:${PATH}
 
 ## QT options:
@@ -203,6 +209,7 @@ OPTIONS="-G ${JVX_GENERATOR_TOKEN} ${JVX_GENERATOR_ARCHITECTURE} \
     -DJVX_USE_PART_PAUDIO=TRUE \
     -DJVX_USE_PART_RS232=TRUE \
     -DJVX_USE_QT=TRUE \
+    -DJVX_QT_USE_QT6=${JVX_QT_USE_QT6} \
     -DJVX_USE_QWT=TRUE \
     -DJVX_USE_QWT_POLAR=TRUE \
     -DJVX_USE_PART_CORECONTROL=TRUE \

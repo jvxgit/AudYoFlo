@@ -6,7 +6,7 @@
     <LocalDebuggerCommand>$(TargetPath)</LocalDebuggerCommand>
     <LocalDebuggerCommand_old>@JVX_REPLACE_ME@\bin\$(TargetName).exe</LocalDebuggerCommand_old>
     <LocalDebuggerWorkingDirectory>@JVX_REPLACE_ME@</LocalDebuggerWorkingDirectory>
-    <LocalDebuggerEnvironment>PATH=@JVX_REPLACE_ME@\bin;%GLUT_LIBRARY_PATH%/bin/x64;%GLEW_LIBRARY_PATH%/bin/Release/x64;%OPENCV_LIBRARY_PATH%/bin;%PATH%</LocalDebuggerEnvironment>
+    <LocalDebuggerEnvironment>PATH=@JVX_REPLACE_ME@\bin;%GLUT_LIBRARY_PATH%/bin/x64;%GLEW_LIBRARY_PATH%/bin/Release/x64;%OPENCV_LIBRARY_PATH%/bin;%PATH%@JVX_REPLACE_ME_QT_DEBUG_ENV@</LocalDebuggerEnvironment>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <LocalDebuggerCommandArguments>@JVX_REPLACE_ME_COMMAND_ARGS@</LocalDebuggerCommandArguments>
@@ -14,7 +14,7 @@
     <LocalDebuggerCommand>$(TargetPath)</LocalDebuggerCommand>
     <LocalDebuggerCommand_old>@JVX_REPLACE_ME@\bin\$(TargetName).exe</LocalDebuggerCommand_old>
     <LocalDebuggerWorkingDirectory>@JVX_REPLACE_ME@</LocalDebuggerWorkingDirectory>
-    <LocalDebuggerEnvironment>PATH=@JVX_REPLACE_ME@\bin;%GLUT_LIBRARY_PATH%/bin/x64;%GLEW_LIBRARY_PATH%/bin/Release/x64;%OPENCV_LIBRARY_PATH%/bin;%PATH%</LocalDebuggerEnvironment>
+    <LocalDebuggerEnvironment>PATH=@JVX_REPLACE_ME@\bin;%GLUT_LIBRARY_PATH%/bin/x64;%GLEW_LIBRARY_PATH%/bin/Release/x64;%OPENCV_LIBRARY_PATH%/bin;%PATH%@JVX_REPLACE_ME_QT_DEBUG_ENV@</LocalDebuggerEnvironment>
   </PropertyGroup>
    <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
    <LocalDebuggerCommandArguments>@JVX_REPLACE_ME_COMMAND_ARGS@</LocalDebuggerCommandArguments>
@@ -22,7 +22,7 @@
     <LocalDebuggerCommand>$(TargetPath)</LocalDebuggerCommand>
     <LocalDebuggerCommand_old>@JVX_REPLACE_ME@\bin\$(TargetName).exe</LocalDebuggerCommand_old>
     <LocalDebuggerWorkingDirectory>@JVX_REPLACE_ME@</LocalDebuggerWorkingDirectory>
-    <LocalDebuggerEnvironment>PATH=@JVX_REPLACE_ME@\bin;%GLUT_LIBRARY_PATH%/bin;%GLEW_LIBRARY_PATH%/bin/Release/Win32;%OPENCV_LIBRARY_PATH%/bin;%PATH%</LocalDebuggerEnvironment>
+    <LocalDebuggerEnvironment>PATH=@JVX_REPLACE_ME@\bin;%GLUT_LIBRARY_PATH%/bin;%GLEW_LIBRARY_PATH%/bin/Release/Win32;%OPENCV_LIBRARY_PATH%/bin;%PATH%@JVX_REPLACE_ME_QT_DEBUG_ENV@</LocalDebuggerEnvironment>
   </PropertyGroup>
      <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
    <LocalDebuggerCommandArguments>@JVX_REPLACE_ME_COMMAND_ARGS@</LocalDebuggerCommandArguments>
@@ -30,7 +30,7 @@
     <LocalDebuggerCommand>$(TargetPath)</LocalDebuggerCommand>
     <LocalDebuggerCommand_old>@JVX_REPLACE_ME@\bin\$(TargetName).exe</LocalDebuggerCommand_old>
     <LocalDebuggerWorkingDirectory>@JVX_REPLACE_ME@</LocalDebuggerWorkingDirectory>
-    <LocalDebuggerEnvironment>PATH=@JVX_REPLACE_ME@\bin;%GLUT_LIBRARY_PATH%/bin;%GLEW_LIBRARY_PATH%/bin/Release/Win32;%OPENCV_LIBRARY_PATH%/bin;%PATH%</LocalDebuggerEnvironment>
+    <LocalDebuggerEnvironment>PATH=@JVX_REPLACE_ME@\bin;%GLUT_LIBRARY_PATH%/bin;%GLEW_LIBRARY_PATH%/bin/Release/Win32;%OPENCV_LIBRARY_PATH%/bin;%PATH%@JVX_REPLACE_ME_QT_DEBUG_ENV@</LocalDebuggerEnvironment>
   </PropertyGroup>
 
 </Project>

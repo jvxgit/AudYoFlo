@@ -304,7 +304,17 @@ if(JVX_PREPARE_QT_WORKSPACE_VS)
 		file(TO_NATIVE_PATH "${JVX_REPLACE_ME}" JVX_REPLACE_ME)
 		# message("->JVX_REPLACE_ME_COMMAND_ARGS= ${JVX_REPLACE_ME_COMMAND_ARGS}")
 		set(JVX_REPLACE_ME_QT_PATH ${QT_INSTALL_PATH})
-		set(JVX_REPLACE_ME_COMMAND_ARGS "-platformpluginpath ${JVX_REPLACE_ME_QT_PATH}/plugins/platforms -platformpluginpath ${JVX_REPLACE_ME_QT_PATH}/plugins --jvxdir jvxComponents --config $(TargetName)${JVX_REPLACE_ME_CONFIG_EXT}.jvx --textlog --verbose_dll --textloglev 10")
+		if(JVX_QT_USE_QT6)
+			# Qt6: only the last -platformpluginpath is used and, unlike Qt5, Qt6 does not search its "platforms"
+			# subfolder - hence only pass the platforms folder. All other plugins (styles, imageformats, ...) are
+			# found via QT_PLUGIN_PATH in the debugger environment (Qt5 got these from the second argument).
+			set(JVX_REPLACE_ME_COMMAND_ARGS "-platformpluginpath ${JVX_REPLACE_ME_QT_PATH}/plugins/platforms --jvxdir jvxComponents --config $(TargetName)${JVX_REPLACE_ME_CONFIG_EXT}.jvx --textlog --verbose_dll --textloglev 10")
+			file(TO_NATIVE_PATH "${JVX_REPLACE_ME_QT_PATH}/plugins" JVX_REPLACE_ME_QT_PLUGIN_PATH)
+			set(JVX_REPLACE_ME_QT_DEBUG_ENV "\nQT_PLUGIN_PATH=${JVX_REPLACE_ME_QT_PLUGIN_PATH}")
+		else()
+			set(JVX_REPLACE_ME_COMMAND_ARGS "-platformpluginpath ${JVX_REPLACE_ME_QT_PATH}/plugins/platforms -platformpluginpath ${JVX_REPLACE_ME_QT_PATH}/plugins --jvxdir jvxComponents --config $(TargetName)${JVX_REPLACE_ME_CONFIG_EXT}.jvx --textlog --verbose_dll --textloglev 10")
+			set(JVX_REPLACE_ME_QT_DEBUG_ENV "")
+		endif()
 		if(JVX_REPLACE_ME_COMMAND_ARGS_VS)
 			set(JVX_REPLACE_ME_COMMAND_ARGS ${JVX_REPLACE_ME_COMMAND_ARGS_VS})
 		endif()

@@ -24,7 +24,9 @@ set(LOCAL_SOURCES
 set_source_files_properties(${CMAKE_CURRENT_BINARY_DIR}/grammar.c GENERATED)
 set_source_files_properties(${CMAKE_CURRENT_BINARY_DIR}/grammar.c PROPERTIES LANGUAGE CXX)
 if(JVX_OS MATCHES "windows")
-  set_source_files_properties(${CMAKE_CURRENT_BINARY_DIR}/grammar.c PROPERTIES COMPILE_DEFINITIONS YY_NO_UNISTD_H)
+  # The generated scanner code combines "using namespace std" with windows headers: std::byte would conflict with
+  # the byte type in rpcndr.h. _HAS_STD_BYTE=0 is no longer set globally if Qt6 is used, therefore we set it here.
+  set_source_files_properties(${CMAKE_CURRENT_BINARY_DIR}/grammar.c PROPERTIES COMPILE_DEFINITIONS "YY_NO_UNISTD_H;_HAS_STD_BYTE=0")
 endif()
 set_source_files_properties(${CMAKE_CURRENT_BINARY_DIR}/grammar.tab.c GENERATED)
 set_source_files_properties(${CMAKE_CURRENT_BINARY_DIR}/grammar.tab.c PROPERTIES LANGUAGE CXX)
