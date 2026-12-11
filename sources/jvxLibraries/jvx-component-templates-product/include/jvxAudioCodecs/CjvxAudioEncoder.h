@@ -15,9 +15,7 @@
 #include "CjvxAudioCodec.h"
 #include "jvx_audiocodec_helpers.h"
 
-#ifdef JVX_PROJECT_NAMESPACE
-namespace JVX_PROJECT_NAMESPACE {
-#endif
+namespace AYF {
 
 	class CjvxAudioEncoder : public IjvxAudioEncoder, public CjvxObject, 
 		public IjvxProperties, public CjvxProperties,
@@ -106,8 +104,6 @@ namespace JVX_PROJECT_NAMESPACE {
 #include "codeFragments/simplify/jvxInterfaceReference_simplify.h"
 };
 
-#ifdef JVX_PROJECT_NAMESPACE
 }
-#endif
 
 #endif

@@ -4,7 +4,7 @@
 #include "jvxAudioCodecs/CjvxAudioEncoder.h"
 #include "jvx-ffmpeg-helpers.h"
 
-class CjvxAuCFfmpegAudioEncoder : public CjvxAudioEncoder
+class CjvxAuCFfmpegAudioEncoder : public AYF::CjvxAudioEncoder
 {
 	jvxFfmpegEncoderAudioParameter cParams;
 	jvxBool inThreadInit = false;

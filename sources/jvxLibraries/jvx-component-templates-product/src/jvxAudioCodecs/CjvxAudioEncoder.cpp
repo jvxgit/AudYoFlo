@@ -2,9 +2,7 @@
 #include "jvxAudioCodecs/CjvxAudioEncoder.h"
 #include "jvx-helpers-cpp.h"
 
-#ifdef JVX_PROJECT_NAMESPACE
-namespace JVX_PROJECT_NAMESPACE {
-#endif
+namespace AYF {
 
 CjvxAudioEncoder::CjvxAudioEncoder(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
@@ -191,6 +189,4 @@ CjvxAudioEncoder::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHandle* 
 
 // ===================================================================
 
-#ifdef JVX_PROJECT_NAMESPACE
 }
-#endif

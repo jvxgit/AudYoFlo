@@ -3,7 +3,7 @@
 
 #include "jvxAudioCodecs/CjvxAudioCodec.h"
 
-class CjvxAuCFfmpegAudioCodec : public CjvxAudioCodec
+class CjvxAuCFfmpegAudioCodec : public AYF::CjvxAudioCodec
 {
 	friend class CjvxAuCFfmpegAudioEncoder;
 	friend class CjvxAuCFfmpegAudioDecoder;

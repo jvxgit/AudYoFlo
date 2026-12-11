@@ -6,7 +6,7 @@
 
 class CjvxAuCPcm;
 
-class CjvxAuCPcmDecoder : public CjvxAudioDecoder, public CjvxAudioCodec_genpcg
+class CjvxAuCPcmDecoder : public AYF::CjvxAudioDecoder, public CjvxAudioCodec_genpcg
 
 {
 	CjvxAuCPcm* myParent = nullptr;

@@ -36,7 +36,7 @@ CjvxAuCFfmpegAudioCodec::request_decoder(IjvxAudioDecoder** decoder_on_return)
 	{
 		if (_common_set_min.theState >= JVX_STATE_ACTIVE)
 		{
-			CjvxAudioDecoder* newDecoder = NULL;
+			AYF::CjvxAudioDecoder* newDecoder = NULL;
 			newDecoder = new CjvxAuCFfmpegAudioDecoder(("Ffmpeg Audio Decoder (" + jvx_int2String(uniqueId) + ")").c_str(), false,
 				"ffmpeg_audio_decoder", 0, "sub_module", JVX_COMPONENT_ACCESS_SUB_COMPONENT, JVX_COMPONENT_AUDIO_DECODER, "audio_decoder",
 				NULL);

@@ -16,9 +16,7 @@
 
 #include "jvx_audiocodec_helpers.h"
 
-#ifdef JVX_PROJECT_NAMESPACE
-namespace JVX_PROJECT_NAMESPACE {
-#endif
+namespace AYF {
 
 	class CjvxAudioDecoder : public IjvxAudioDecoder, public CjvxObject, 
 		public IjvxProperties, public CjvxProperties,
@@ -107,8 +105,6 @@ namespace JVX_PROJECT_NAMESPACE {
 
 };
 
-#ifdef JVX_PROJECT_NAMESPACE
 }
-#endif
 
 #endif

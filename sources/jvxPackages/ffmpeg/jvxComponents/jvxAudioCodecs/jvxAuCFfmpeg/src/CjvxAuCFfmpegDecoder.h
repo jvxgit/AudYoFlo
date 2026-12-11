@@ -4,7 +4,7 @@
 #include "jvxAudioCodecs/CjvxAudioDecoder.h"
 #include "jvx-ffmpeg-helpers.h"
 
-class CjvxAuCFfmpegAudioDecoder : public CjvxAudioDecoder
+class CjvxAuCFfmpegAudioDecoder : public AYF::CjvxAudioDecoder
 {
 	struct jvxFfmpegCodecAudioParameter : public jvxFfmpegAudioParameter
 	{

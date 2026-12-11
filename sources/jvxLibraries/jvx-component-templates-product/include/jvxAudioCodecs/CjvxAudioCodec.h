@@ -8,9 +8,7 @@
 
 #include "pcg_CjvxAudioCodec_pcg.h"
 
-#ifdef JVX_PROJECT_NAMESPACE
-namespace JVX_PROJECT_NAMESPACE {
-#endif
+namespace AYF {
 
 class CjvxAudioCodec: public IjvxAudioCodec, public CjvxObject
 {
@@ -74,8 +72,6 @@ public:
 // #include "codeFragments/simplify/jvxInterfaceReference_simplify.h"	
 };
 
-#ifdef JVX_PROJECT_NAMESPACE
 }
-#endif
 
 #endif

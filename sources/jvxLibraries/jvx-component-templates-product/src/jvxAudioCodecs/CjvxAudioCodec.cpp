@@ -3,9 +3,7 @@
 #include "jvxAudioCodecs/CjvxAudioEncoder.h"
 #include "jvxAudioCodecs/CjvxAudioDecoder.h"
 
-#ifdef JVX_PROJECT_NAMESPACE
-namespace JVX_PROJECT_NAMESPACE {
-#endif
+namespace AYF {
 
 CjvxAudioCodec::CjvxAudioCodec(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
@@ -93,6 +91,5 @@ CjvxAudioCodec::return_decoder(IjvxAudioDecoder* decoder_on_return)
 	return(JVX_NO_ERROR);
 }
 
-#ifdef JVX_PROJECT_NAMESPACE
 }
-#endif
+
