@@ -3,6 +3,8 @@
 
 #include "jvx.h"
 
+namespace AYF {
+
 class CjvxMinHost
 {
 public:
@@ -16,5 +18,7 @@ public:
 	jvxErrorType _request_unique_host_id(jvxSize* uId);
 };
 
+
+} // namespace AYF
 #endif
 

@@ -1,5 +1,7 @@
 #include "jvxDevices/CjvxMaster_Ntask.h"
 
+namespace AYF {
+
 CjvxMasterNtask::CjvxMasterNtask(jvxSize ctxId, const char* descr,
 	IjvxConnectionMasterFactory* par,
 	CjvxMasterNtask_report* report, CjvxObject* objRef) : CjvxConnectionMaster()
@@ -199,3 +201,5 @@ CjvxMasterNtask::transfer_chain_forward_master(jvxLinkDataTransferType tp,
 	}
 	return _transfer_chain_forward_master(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 };
+
+} // namespace AYF

@@ -213,7 +213,7 @@ CjvxAppHost::put_configuration(jvxCallManagerConfiguration* callConf,
 						slotid = h;
 						slotsubid = 0;
 						jvxComponentIdentification idTp(_common_set_types.registeredTechnologyTypes[i].selector[0], slotid, slotsubid);
-						put_configuration_technology<technologiesT, std::vector<oneTechnology> >(callConf,
+						put_configuration_technology<AYF::technologiesT, std::vector<AYF::oneTechnology> >(callConf,
 							_common_set_types.registeredTechnologyTypes[i].technologyInstances,
 							_common_set_types.registeredTechnologyTypes[i].technologyInstances.availableTechnologies,
 							processor, datTmp, filename, lineno,
@@ -263,7 +263,7 @@ CjvxAppHost::put_configuration(jvxCallManagerConfiguration* callConf,
 						for (l = 0; l < JVX_PUT_CONFIGURATION_COMPONENT_NUMBER_ITERATIONS_NODES; l++)
 						{
 							jvx_bitZSet(whatToDo, l);
-							put_configuration_component_node<objT<IjvxNode>, std::vector<oneObj<IjvxNode>> >(callConf,
+							put_configuration_component_node<AYF::objT<IjvxNode>, std::vector<AYF::oneObj<IjvxNode>> >(callConf,
 								_common_set_types.registeredNodeTypes[i].instances,
 								_common_set_types.registeredNodeTypes[i].instances.availableEndpoints,
 								processor, datTmp, filename, lineno,
@@ -310,7 +310,7 @@ CjvxAppHost::put_configuration(jvxCallManagerConfiguration* callConf,
 						for (l = 0; l < JVX_PUT_CONFIGURATION_COMPONENT_NUMBER_ITERATIONS_NODES; l++)
 						{
 							jvx_bitZSet(whatToDo, l);
-							put_configuration_component_node<objT<IjvxSimpleComponent>, std::vector<oneObj<IjvxSimpleComponent>> >(callConf,
+							put_configuration_component_node<AYF::objT<IjvxSimpleComponent>, std::vector<AYF::oneObj<IjvxSimpleComponent>> >(callConf,
 								_common_set_types.registeredSimpleTypes[i].instances,
 								_common_set_types.registeredSimpleTypes[i].instances.availableEndpoints,
 								processor, datTmp, filename, lineno,
@@ -485,7 +485,7 @@ CjvxAppHost::get_configuration(jvxCallManagerConfiguration* callConf,
 					{
 						slottoken = "_slot_" + jvx_size2String(h);
 					}
-					get_configuration_technology<technologiesT>(callConf, 
+					get_configuration_technology<AYF::technologiesT>(callConf, 
 						_common_set_types.registeredTechnologyTypes[i].technologyInstances,
 						processor, datTmp,
 						SECTIONNAME_STATE_TECHNOLOGY_PREFIX + _common_set_types.registeredTechnologyTypes[i].tokenInConfigFile + slottoken,
@@ -520,7 +520,7 @@ CjvxAppHost::get_configuration(jvxCallManagerConfiguration* callConf,
 						slottoken = "_slot_" + jvx_size2String(h);
 					}
 					// Components
-					get_configuration_component_node<objT<IjvxNode>>(callConf,
+					get_configuration_component_node<AYF::objT<IjvxNode>>(callConf,
 						_common_set_types.registeredNodeTypes[i].instances,
 						processor,
 						datTmp,
@@ -553,7 +553,7 @@ CjvxAppHost::get_configuration(jvxCallManagerConfiguration* callConf,
 						slottoken = "_slot_" + jvx_size2String(h);
 					}
 					// Components
-					get_configuration_component_node<objT<IjvxSimpleComponent>>(callConf,
+					get_configuration_component_node<AYF::objT<IjvxSimpleComponent>>(callConf,
 						_common_set_types.registeredSimpleTypes[i].instances,
 						processor,
 						datTmp,
@@ -731,13 +731,13 @@ CjvxAppHost::get_configuration(jvxCallManagerConfiguration* callConf,
 		if (callConf->configModeFlags & JVX_CONFIG_MODE_FULL)
 		{
 			// Store connection rule data
-			CjvxDataConnections::get_configuration_dataproc_rules(callConf, processor, sectionWhereToAddAllSubsections);
+			AYF::CjvxDataConnections::get_configuration_dataproc_rules(callConf, processor, sectionWhereToAddAllSubsections);
 		}
 
 		if (callConf->configModeFlags & JVX_CONFIG_MODE_FULL)
 		{
 			// Store connection data
-			CjvxDataConnections::get_configuration_dataproc(callConf, processor, sectionWhereToAddAllSubsections);
+			AYF::CjvxDataConnections::get_configuration_dataproc(callConf, processor, sectionWhereToAddAllSubsections);
 		}
 		return(JVX_NO_ERROR);
 	}

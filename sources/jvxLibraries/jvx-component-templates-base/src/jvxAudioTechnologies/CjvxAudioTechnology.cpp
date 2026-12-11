@@ -3,6 +3,8 @@
 #include "jvxAudioTechnologies/CjvxAudioTechnology.h"
 #include "jvxAudioTechnologies/CjvxAudioDevice.h"
 
+namespace AYF {
+
 CjvxAudioTechnology::CjvxAudioTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	/*CjvxTechnologyDevCaps*/ CjvxTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
 {
@@ -62,5 +64,7 @@ CjvxAudioTechnology::deactivate()
 	}
 	return(res);
 }
+
+} // namespace AYF
 
 

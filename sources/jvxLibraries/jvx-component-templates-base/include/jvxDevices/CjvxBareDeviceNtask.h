@@ -15,6 +15,8 @@
 
 #include "jvxDevices/CjvxMaster_Ntask.h"
 
+namespace AYF {
+
 struct jvxOneMasterDefine
 {
 	jvxSize idMaster;
@@ -109,4 +111,6 @@ protected:
 		JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 };
 
+
+} // namespace AYF
 #endif

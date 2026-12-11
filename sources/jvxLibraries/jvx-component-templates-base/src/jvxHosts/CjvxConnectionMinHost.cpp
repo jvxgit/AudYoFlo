@@ -9,6 +9,8 @@
 /**
  * Constructor: Only those commands required on this class derivation level.
  */
+namespace AYF {
+
 CjvxConnectionMinHost::CjvxConnectionMinHost(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	CjvxDefaultInterfaceFactory<IjvxMinHost>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
@@ -240,3 +242,5 @@ CjvxConnectionMinHost::request_command(const CjvxReportCommandRequest& request)
 	}
 	return res;
 }
+
+} // namespace AYF

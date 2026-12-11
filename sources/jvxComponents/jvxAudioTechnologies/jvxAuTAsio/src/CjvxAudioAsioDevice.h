@@ -16,7 +16,7 @@
 //#define DOUBLE_BUFFERING_PIPELINE_INPUT 3
 
 class CjvxAudioAsioDevice: 
-	public CjvxAudioDevice,  
+	public AYF::CjvxAudioDevice,  
 	public genAsio_device
 {
 	/*

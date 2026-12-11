@@ -6,6 +6,8 @@
 #include "compatibility/IjvxDataProcessor.h"
 #include "compatibility/CjvxDataProcessor.h"
 
+namespace AYF {
+
 class CjvxCompNode1io:
 	public IjvxDataProcessor, public CjvxDataProcessor,
 	public CjvxNodeBase1io
@@ -92,4 +94,6 @@ public:
 
 };
 
+
+} // namespace AYF
 #endif

@@ -10,7 +10,7 @@
 #include "jvxTechnologies/CjvxTemplateTechnology.h"
 #include "CjvxVideoMfWindowsDevice.h"
 
-class CjvxVideoMfWindowsTechnology: public CjvxTemplateTechnology<CjvxVideoMfWindowsDevice>
+class CjvxVideoMfWindowsTechnology: public AYF::CjvxTemplateTechnology<CjvxVideoMfWindowsDevice>
 {
 	IMFActivate** lstDevices;
 	UINT32 numDevices;

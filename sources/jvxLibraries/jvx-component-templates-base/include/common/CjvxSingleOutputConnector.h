@@ -7,6 +7,8 @@
 #include "common/CjvxSingleConnectorCommon.h"
 #include "common/CjvxNegotiate.h"
 
+namespace AYF {
+
 class CjvxSingleOutputConnector;
 
 class CjvxSingleOutputTriggerConnector : public CjvxSingleTriggerConnector<IjvxTriggerInputConnector, IjvxTriggerOutputConnector>
@@ -116,4 +118,6 @@ public:
 };
 
 
+
+} // namespace AYF
 #endif

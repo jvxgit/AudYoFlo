@@ -1,5 +1,7 @@
 #include "jvxHosts/CjvxFullHost.h"
 
+namespace AYF {
+
 typedef enum
 {
 	JVX_SEQUENCER_PROCEDE_NEXT_REGULAR_STEP,
@@ -2319,3 +2321,5 @@ CjvxFullHost::sequencer_stopped(jvxInt64 timestamp_us)
 	}
 	return JVX_NO_ERROR;
 }
+
+} // namespace AYF

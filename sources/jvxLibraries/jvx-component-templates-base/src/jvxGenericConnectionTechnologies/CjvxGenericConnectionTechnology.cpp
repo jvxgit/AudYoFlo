@@ -3,6 +3,8 @@
 #include "jvxGenericConnectionTechnologies/CjvxGenericConnectionTechnology.h"
 #include "jvxGenericRs232Technologies/CjvxGenericRs232Device.h"
 
+namespace AYF {
+
 CjvxGenericConnectionTechnology::CjvxGenericConnectionTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	CjvxTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
 {
@@ -133,4 +135,6 @@ CjvxGenericConnectionTechnology::deactivate()
 
 	return(res);
 }
+
+} // namespace AYF
 

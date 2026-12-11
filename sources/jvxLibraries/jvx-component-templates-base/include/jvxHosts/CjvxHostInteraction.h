@@ -4,6 +4,8 @@
 #include "common/CjvxObject.h"
 #include <map>
 
+namespace AYF {
+
 template <class T> class oneObj
 {
 public:
@@ -241,4 +243,6 @@ protected:
 	virtual void fwd_unload_all_components();
 };
 
+
+} // namespace AYF
 #endif

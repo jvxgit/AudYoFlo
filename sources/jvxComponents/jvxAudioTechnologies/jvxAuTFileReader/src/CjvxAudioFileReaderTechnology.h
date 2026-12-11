@@ -7,7 +7,7 @@
 #include "pcg_exports_technology.h"
 
 class CjvxAudioFileReaderTechnology : 
-	public CjvxTemplateTechnologyVD<CjvxAudioFileReaderDevice>,
+	public AYF::CjvxTemplateTechnologyVD<CjvxAudioFileReaderDevice>,
 	public IjvxConfiguration, public IjvxConfigurationDone,
 	public genFileReader_technology
 {
@@ -42,7 +42,7 @@ public:
 #define JVX_INTERFACE_SUPPORT_CONFIGURATION
 #define JVX_INTERFACE_SUPPORT_CONFIGURATION_DONE
 #define JVX_INTERFACE_SUPPORT_PROPERTIES
-#define JVX_INTERFACE_SUPPORT_BASE_CLASS CjvxTemplateTechnologyVD<CjvxAudioFileReaderDevice>
+#define JVX_INTERFACE_SUPPORT_BASE_CLASS AYF::CjvxTemplateTechnologyVD<CjvxAudioFileReaderDevice>
 #include "codeFragments/simplify/jvxHiddenInterface_simplify.h"
 #undef JVX_INTERFACE_SUPPORT_BASE_CLASS
 #undef JVX_INTERFACE_SUPPORT_CONFIGURATION

@@ -10,7 +10,7 @@
 
 #define JVX_NUM_LANES 2
 
-class CjvxAuNCodec: public CjvxAudioNode, public genEncoderDecoder_node
+class CjvxAuNCodec: public AYF::CjvxAudioNode, public genEncoderDecoder_node
 {
 private:
 

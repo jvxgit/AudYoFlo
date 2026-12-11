@@ -6,6 +6,8 @@
 // =====================================================================================================
 // =====================================================================================================
 
+namespace AYF {
+
 CjvxDataConnectionsProcess::CjvxDataConnectionsProcess(
 	CjvxDataConnections* parentArg,
 	const std::string& nm, 
@@ -1463,3 +1465,5 @@ CjvxDataConnectionsProcess::iterator_chain(IjvxConnectionIterator** it)
 	}
 	return JVX_ERROR_NOT_READY;
 }
+
+} // namespace AYF

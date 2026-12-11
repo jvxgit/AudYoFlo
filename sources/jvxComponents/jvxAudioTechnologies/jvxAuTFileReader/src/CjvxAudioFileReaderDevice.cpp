@@ -4,7 +4,7 @@
 
 
 CjvxAudioFileReaderDevice::CjvxAudioFileReaderDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-		CjvxAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+		AYF::CjvxAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDevice*>(this));
 	_common_set_audio_device.formats.push_back(JVX_DATAFORMAT_BYTE);
@@ -190,7 +190,7 @@ CjvxAudioFileReaderDevice::get_last_error()
 jvxErrorType
 CjvxAudioFileReaderDevice::select(IjvxObject* owner)
 {
-	jvxErrorType res = CjvxAudioDevice::select(owner);
+	jvxErrorType res = AYF::CjvxAudioDevice::select(owner);
 	if (res == JVX_NO_ERROR)
 	{		
 	}
@@ -201,7 +201,7 @@ CjvxAudioFileReaderDevice::select(IjvxObject* owner)
 jvxErrorType
 CjvxAudioFileReaderDevice::unselect()
 {
-	jvxErrorType res = CjvxAudioDevice::unselect();
+	jvxErrorType res = AYF::CjvxAudioDevice::unselect();
 	if (res == JVX_NO_ERROR)
 	{
 	}
@@ -213,7 +213,7 @@ CjvxAudioFileReaderDevice::activate()
 {
 	jvxSize i,j;
 
-	jvxErrorType res = CjvxAudioDevice::activate();
+	jvxErrorType res = AYF::CjvxAudioDevice::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		genFileReader_device::init_all();
@@ -234,17 +234,17 @@ CjvxAudioFileReaderDevice::activate()
 		// 
 		// We show the audio properties here, not the bitstream parameters which are different
 		// 
-		CjvxAudioDevice::properties_active.inputchannelselection.value.entries.clear();
-		jvx_bitFClear(CjvxAudioDevice::properties_active.inputchannelselection.value.selection());
+		AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.entries.clear();
+		jvx_bitFClear(AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.selection());
 		for (i = 0; i < file_params.nchans; i++)
 		{
-			CjvxAudioDevice::properties_active.inputchannelselection.value.entries.push_back("In #" + jvx_size2String(i));
-			jvx_bitSet(CjvxAudioDevice::properties_active.inputchannelselection.value.selection(), i);
+			AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.entries.push_back("In #" + jvx_size2String(i));
+			jvx_bitSet(AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.selection(), i);
 		}
-		CjvxAudioDevice::properties_active.samplerate.value = file_params.srate;
+		AYF::CjvxAudioDevice::properties_active.samplerate.value = file_params.srate;
 		
-		CjvxAudioDevice::properties_active.outputchannelselection.value.entries.clear();
-		jvx_bitFClear(CjvxAudioDevice::properties_active.outputchannelselection.value.selection());
+		AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.entries.clear();
+		jvx_bitFClear(AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.selection());
 
 		this->updateDependentVariables_lock(-1, JVX_PROPERTY_CATEGORY_PREDEFINED, true);
 
@@ -254,16 +254,16 @@ CjvxAudioFileReaderDevice::activate()
 		genFileReader_device::translate__wav_properties__sample_resolution_to(file_params.resolution);
 		genFileReader_device::translate__wav_properties__endian_to(file_params.endian);
 		genFileReader_device::translate__wav_properties__sub_type_to(file_params.sub_type);
-		file_params.bsize = CjvxAudioDevice::properties_active.buffersize.value;
+		file_params.bsize = AYF::CjvxAudioDevice::properties_active.buffersize.value;
 		file_params.fsizemax = jvx_wav_compute_bsize_bytes_pcm(&file_params, JVX_SIZE_UNSELECTED);
 
 		// ==============================================================================
 
-		_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, CjvxAudioDevice::properties_active.outputchannelselection);
-		_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, CjvxAudioDevice::properties_active.inputchannelselection);
-		_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, CjvxAudioDevice::properties_active.samplerate);
+		_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, AYF::CjvxAudioDevice::properties_active.outputchannelselection);
+		_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, AYF::CjvxAudioDevice::properties_active.inputchannelselection);
+		_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, AYF::CjvxAudioDevice::properties_active.samplerate);
 
-		CjvxAudioDevice::properties_active.sourceName.value = jvx_shortenStringName(32, fname);
+		AYF::CjvxAudioDevice::properties_active.sourceName.value = jvx_shortenStringName(32, fname);
 		// ==============================================================================
 		// 
 		wavFileReader.set_loop(genFileReader_device::config.loop.value == c_true);
@@ -278,16 +278,16 @@ CjvxAudioFileReaderDevice::deactivate()
 	jvxErrorType res = _pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
-		_undo_update_property_access_type(CjvxAudioDevice::properties_active.outputchannelselection);
-		_undo_update_property_access_type(CjvxAudioDevice::properties_active.inputchannelselection);
-		_undo_update_property_access_type(CjvxAudioDevice::properties_active.samplerate);
+		_undo_update_property_access_type(AYF::CjvxAudioDevice::properties_active.outputchannelselection);
+		_undo_update_property_access_type(AYF::CjvxAudioDevice::properties_active.inputchannelselection);
+		_undo_update_property_access_type(AYF::CjvxAudioDevice::properties_active.samplerate);
 
 		genFileReader_device::unregister_callbacks(
 			static_cast<CjvxProperties*>(this),
 			nullptr);
 		genFileReader_device::unregister_all(static_cast<CjvxProperties*>(this));
 		genFileReader_device::deallocate_all();
-		res = CjvxAudioDevice::deactivate();
+		res = AYF::CjvxAudioDevice::deactivate();
 
 
 	}
@@ -300,7 +300,7 @@ jvxErrorType
 CjvxAudioFileReaderDevice::prepare()
 {
 	jvxSize i;
-	jvxErrorType res = CjvxAudioDevice::prepare();
+	jvxErrorType res = AYF::CjvxAudioDevice::prepare();
 	jvxErrorType resL = JVX_NO_ERROR;
 
 	if (res == JVX_NO_ERROR)
@@ -313,7 +313,7 @@ CjvxAudioFileReaderDevice::prepare()
 jvxErrorType
 CjvxAudioFileReaderDevice::postprocess()
 {
-	jvxErrorType res = CjvxAudioDevice::postprocess();
+	jvxErrorType res = AYF::CjvxAudioDevice::postprocess();
 	jvxSize numNotDeallocated = 0;
 	jvxErrorType resL;
 	if (res == JVX_NO_ERROR)
@@ -333,7 +333,7 @@ CjvxAudioFileReaderDevice::put_configuration(jvxCallManagerConfiguration* callCo
 	std::vector<std::string> warnings;
 
 	// Read all parameters for base class
-	CjvxAudioDevice::put_configuration(callConf, processor, sectionToContainAllSubsectionsForMe, filename, lineno);
+	AYF::CjvxAudioDevice::put_configuration(callConf, processor, sectionToContainAllSubsectionsForMe, filename, lineno);
 
 	if (this->_common_set_min.theState == JVX_STATE_ACTIVE)
 	{
@@ -346,7 +346,7 @@ jvxErrorType
 CjvxAudioFileReaderDevice::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	// Write all parameters from base class
-    CjvxAudioDevice::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
+    AYF::CjvxAudioDevice::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
 
 	return (JVX_NO_ERROR);
 }
@@ -354,7 +354,7 @@ CjvxAudioFileReaderDevice::get_configuration(jvxCallManagerConfiguration* callCo
 void
 CjvxAudioFileReaderDevice::updateChainOutputParameter()
 {	
-	CjvxAudioDevice::updateChainOutputParameter();
+	AYF::CjvxAudioDevice::updateChainOutputParameter();
 
 	reconfigure_bsize(_common_set_ocon.theData_out.con_params.buffersize);
 }
@@ -362,10 +362,10 @@ CjvxAudioFileReaderDevice::updateChainOutputParameter()
 jvxErrorType 
 CjvxAudioFileReaderDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	jvxErrorType res =  CjvxAudioDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res =  AYF::CjvxAudioDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res == JVX_ERROR_REQUEST_CALL_AGAIN)
 	{
-		res = CjvxAudioDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+		res = AYF::CjvxAudioDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	}
 	return res;
 }
@@ -604,7 +604,7 @@ CjvxAudioFileReaderDevice::transfer_backward_ocon(jvxLinkDataTransferType tp, jv
 		_common_set_ocon.theData_out.con_params.format_spec = jvx_wav_produce_codec_token(&file_params);
 		return JVX_NO_ERROR;
 	default:
-		CjvxAudioDevice::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+		AYF::CjvxAudioDevice::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	}
 	return res;
 }
@@ -615,7 +615,7 @@ CjvxAudioFileReaderDevice::set_property(jvxCallManagerProperties& callGate,
 	const jvx::propertyAddress::IjvxPropertyAddress& ident,
 	const jvx::propertyDetail::CjvxTranferDetail& trans)
 {
-	return CjvxAudioDevice::set_property(callGate,
+	return AYF::CjvxAudioDevice::set_property(callGate,
 		rawPtr, ident, trans);
 }
 

@@ -20,7 +20,7 @@ static jvxDataFormat formatTable[JVX_FORMAT_TABLE_SIZE] =
 // =====================================================================================
 
 CjvxAuNConvert::CjvxAuNConvert(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-	CjvxBareNode1ioRearrange(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxBareNode1ioRearrange(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_NODE_TYPE_SPECIFIER_TYPE);
 	_common_set.theComponentSubTypeDescriptor = JVX_NODE_TYPE_SPECIFIER_DESCRIPTOR;
@@ -40,7 +40,7 @@ CjvxAuNConvert::~CjvxAuNConvert()
 jvxErrorType
 CjvxAuNConvert::activate()
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::activate();
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		genConvert_node::init_all();
@@ -62,13 +62,13 @@ CjvxAuNConvert::activate()
 jvxErrorType
 CjvxAuNConvert::deactivate()
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
 		genConvert_node::unregister_all(this);
 		genConvert_node::deallocate_all();
 
-		CjvxBareNode1ioRearrange::deactivate();
+		AYF::CjvxBareNode1ioRearrange::deactivate();
 	}
 	return res;
 }
@@ -83,7 +83,7 @@ CjvxAuNConvert::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 
 	while (res == JVX_ERROR_REQUEST_CALL_AGAIN)
 	{
-		res = CjvxBareNode1ioRearrange::test_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+		res = AYF::CjvxBareNode1ioRearrange::test_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	}
 
 	if (res == JVX_NO_ERROR)
@@ -102,11 +102,11 @@ CjvxAuNConvert::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 		// auto mode = genConvert_node::translate__config__fixed_rate_location_mode_from();
 		switch (currNegoStat.fixedLocationMode)
 		{
-		case jvxRateLocationMode::JVX_FIXED_RATE_LOCATION_OUTPUT:
+		case AYF::jvxRateLocationMode::JVX_FIXED_RATE_LOCATION_OUTPUT:
 			genConvert_node::resampling.real_rate.value = (jvxData)node_output._common_set_node_params_a_1io.samplerate *
 				(jvxData)currNegoStat.resampling.cc.downsamplingFactor / (jvxData)currNegoStat.resampling.cc.oversamplingFactor;
 			break;
-		case jvxRateLocationMode::JVX_FIXED_RATE_LOCATION_INPUT:
+		case AYF::jvxRateLocationMode::JVX_FIXED_RATE_LOCATION_INPUT:
 			genConvert_node::resampling.real_rate.value = (jvxData)node_inout._common_set_node_params_a_1io.samplerate * 
 				(jvxData)currNegoStat.resampling.cc.oversamplingFactor / (jvxData)currNegoStat.resampling.cc.downsamplingFactor;
 			break;
@@ -165,7 +165,7 @@ CjvxAuNConvert::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHandle* da
 		res = currNegoStat.passFromSuccessor((jvxLinkDataDescriptor*)data, _common_set_ocon.theData_out, _common_set_icon.theData_in JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 		break;
 	default:
-		res = CjvxBareNode1ioRearrange::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+		res = AYF::CjvxBareNode1ioRearrange::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 		break;
 	}
 	return res;
@@ -250,11 +250,11 @@ CjvxAuNConvert::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 
 		switch (currNegoStat.fixedLocationMode)
 		{
-		case jvxRateLocationMode::JVX_FIXED_RATE_LOCATION_OUTPUT:
+		case AYF::jvxRateLocationMode::JVX_FIXED_RATE_LOCATION_OUTPUT:
 			runtime.requiresRebuffering = jvx_bitTest(_common_set_icon.theData_in->con_data.alloc_flags,
 				(int)jvxDataLinkDescriptorAllocFlags::JVX_LINKDATA_ALLOCATION_FLAGS_EXPECT_FHEIGHT_INFO_SHIFT);
 			break;
-		case jvxRateLocationMode::JVX_FIXED_RATE_LOCATION_INPUT:
+		case AYF::jvxRateLocationMode::JVX_FIXED_RATE_LOCATION_INPUT:
 			/*runtime.requiresRebuffering = jvx_bitTest(_common_set_icon.theData_in->con_data.alloc_flags,
 				(int)jvxDataLinkDescriptorAllocFlags::JVX_LINKDATA_ALLOCATION_FLAGS_EXPECT_FHEIGHT_INFO_SHIFT);
 				*/
@@ -288,7 +288,7 @@ CjvxAuNConvert::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 
 		switch (currNegoStat.fixedLocationMode)
 		{
-		case jvxRateLocationMode::JVX_FIXED_RATE_LOCATION_OUTPUT:
+		case AYF::jvxRateLocationMode::JVX_FIXED_RATE_LOCATION_OUTPUT:
 			if (runtime.requiresRebufferHeadroom)
 			{
 				// This module may produce 
@@ -299,7 +299,7 @@ CjvxAuNConvert::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 		}
 	}
 
-	res = CjvxBareNode1ioRearrange::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	res = AYF::CjvxBareNode1ioRearrange::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		jvxSize numBuffersIntermediate = 0;
@@ -308,10 +308,10 @@ CjvxAuNConvert::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 		{
 			switch (currNegoStat.fixedLocationMode)
 			{
-			case jvxRateLocationMode::JVX_FIXED_RATE_LOCATION_OUTPUT:
+			case AYF::jvxRateLocationMode::JVX_FIXED_RATE_LOCATION_OUTPUT:
 				runtime.numResampler = node_output._common_set_node_params_a_1io.number_channels;
 				break;
-			case jvxRateLocationMode::JVX_FIXED_RATE_LOCATION_INPUT:
+			case AYF::jvxRateLocationMode::JVX_FIXED_RATE_LOCATION_INPUT:
 				runtime.numResampler = node_inout._common_set_node_params_a_1io.number_channels;
 				numBuffersIntermediate = runtime.numResampler;
 				break;
@@ -336,11 +336,11 @@ CjvxAuNConvert::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 			{
 				switch (currNegoStat.fixedLocationMode)
 				{
-				case jvxRateLocationMode::JVX_FIXED_RATE_LOCATION_OUTPUT:
+				case AYF::jvxRateLocationMode::JVX_FIXED_RATE_LOCATION_OUTPUT:
 					runtime.lFieldRebuffer = node_inout._common_set_node_params_a_1io.buffersize + 
 						currNegoStat.resampling.cc.downsamplingFactor;
 					break;
-				case jvxRateLocationMode::JVX_FIXED_RATE_LOCATION_INPUT:
+				case AYF::jvxRateLocationMode::JVX_FIXED_RATE_LOCATION_INPUT:
 					runtime.lFieldRebuffer = node_output._common_set_node_params_a_1io.buffersize + 
 						currNegoStat.resampling.cc.oversamplingFactor;
 					break;
@@ -350,10 +350,10 @@ CjvxAuNConvert::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 			{
 				switch (currNegoStat.fixedLocationMode)
 				{
-				case jvxRateLocationMode::JVX_FIXED_RATE_LOCATION_OUTPUT:
+				case AYF::jvxRateLocationMode::JVX_FIXED_RATE_LOCATION_OUTPUT:
 					runtime.lFieldRebuffer = node_inout._common_set_node_params_a_1io.buffersize;
 					break;
-				case jvxRateLocationMode::JVX_FIXED_RATE_LOCATION_INPUT:
+				case AYF::jvxRateLocationMode::JVX_FIXED_RATE_LOCATION_INPUT:
 					runtime.lFieldRebuffer = node_output._common_set_node_params_a_1io.buffersize;
 					break;
 				}
@@ -415,7 +415,7 @@ jvxErrorType
 CjvxAuNConvert::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
 	jvxSize i;
-	jvxErrorType res = CjvxBareNode1ioRearrange::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 
 	if (runtime.active_retype_input)
 	{
@@ -506,7 +506,7 @@ CjvxAuNConvert::process_start_icon(
 {
 	jvxSize idx_stage_local = JVX_SIZE_UNSELECTED;
 	jvxSize space = 0;
-	jvxErrorType res = CjvxBareNode1ioRearrange::process_start_icon(
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::process_start_icon(
 		pipeline_offset, idx_stage, tobeAccessedByStage, clbk, priv_ptr);
 	if (res == JVX_NO_ERROR)
 	{
@@ -516,7 +516,7 @@ CjvxAuNConvert::process_start_icon(
 			// samples - otherwise the buffersize can not be fulfilled in average
 			switch (currNegoStat.fixedLocationMode)
 			{
-			case jvxRateLocationMode::JVX_FIXED_RATE_LOCATION_INPUT:
+			case AYF::jvxRateLocationMode::JVX_FIXED_RATE_LOCATION_INPUT:
 
 				// Compute the number of samples we would need to fill the internal buffer
 				idx_stage_local = jvx_process_icon_extract_stage(_common_set_icon.theData_in, JVX_SIZE_UNSELECTED);
@@ -553,7 +553,7 @@ CjvxAuNConvert::process_buffers_icon(jvxSize mt_mask, jvxSize idx_stage)
 	// If we do nothing, bypass with zerocopy - no data processing!
 	if(zeroCopyBuffering_rt)
 	{ 
-		return CjvxBareNode1ioRearrange::process_buffers_icon(mt_mask, idx_stage);
+		return AYF::CjvxBareNode1ioRearrange::process_buffers_icon(mt_mask, idx_stage);
 	}
 
 	// Options: 
@@ -723,7 +723,7 @@ CjvxAuNConvert::process_buffers_icon(jvxSize mt_mask, jvxSize idx_stage)
 
 		switch (currNegoStat.fixedLocationMode)
 		{
-		case jvxRateLocationMode::JVX_FIXED_RATE_LOCATION_OUTPUT:
+		case AYF::jvxRateLocationMode::JVX_FIXED_RATE_LOCATION_OUTPUT:
 
 			// This case: Converter forwards variable buffersizes!!
 
@@ -843,7 +843,7 @@ CjvxAuNConvert::process_buffers_icon(jvxSize mt_mask, jvxSize idx_stage)
 			_common_set_ocon.theData_out.con_data.fHeights[idx_stage_local_out].x = numOutSamples;
 
 			break;
-		case jvxRateLocationMode::JVX_FIXED_RATE_LOCATION_INPUT:
+		case AYF::jvxRateLocationMode::JVX_FIXED_RATE_LOCATION_INPUT:
 
 			// This case: Converter expects variable buffersizes on the input!!
 			// Control of the number of samples is in process_icon_start!!
@@ -1037,7 +1037,7 @@ CjvxAuNConvert::put_configuration(jvxCallManagerConfiguration* callMan,
 	jvxInt32 lineno)
 {
 	jvxSize i;
-	jvxErrorType res = CjvxBareNode1ioRearrange::put_configuration(callMan, processor, sectionToContainAllSubsectionsForMe, filename, lineno);
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::put_configuration(callMan, processor, sectionToContainAllSubsectionsForMe, filename, lineno);
 	if (_common_set_min.theState == JVX_STATE_ACTIVE)
 	{
 		genConvert_node::put_configuration_all(callMan, processor, sectionToContainAllSubsectionsForMe);
@@ -1057,7 +1057,7 @@ CjvxAuNConvert::get_configuration(jvxCallManagerConfiguration* callMan,
 	genConvert_node::translate__config__fixed_rate_location_mode_to(currNegoStat.fixedLocationMode);
 	genConvert_node::translate__config__resampler_quality_to(resamplerQuality);
 
-	res = CjvxBareNode1ioRearrange::get_configuration(callMan, processor, sectionWhereToAddAllSubsections);
+	res = AYF::CjvxBareNode1ioRearrange::get_configuration(callMan, processor, sectionWhereToAddAllSubsections);
 	genConvert_node::get_configuration_all(callMan, processor, sectionWhereToAddAllSubsections);
 	
 	return res;

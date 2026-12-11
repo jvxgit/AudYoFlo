@@ -5,7 +5,7 @@
 //#define JVX_DARWIN_VERBOSE
 
 CjvxExampleTechnology::CjvxExampleTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxCustomTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxCustomTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 #ifdef JVX_DARWIN_VERBOSE
   std::cout << "::" << __FUNCTION__ << ": " << "constructor " << _common_set.theDescriptor << " technology component" << std::endl;
@@ -26,7 +26,7 @@ CjvxExampleTechnology::activate()
   std::cout << "::" << __FUNCTION__ << ": " << "activate " << _common_set.theDescriptor << " technology component" <<std::endl;
 #endif
 	jvxErrorType res = JVX_NO_ERROR;
-	res = CjvxCustomTechnology::activate();
+	res = AYF::CjvxCustomTechnology::activate();
 	if (res == JVX_NO_ERROR)
 	{
 #ifdef JVX_DARWIN_VERBOSE
@@ -52,7 +52,7 @@ CjvxExampleTechnology::deactivate()
 #endif
 	jvxSize i;
 	jvxErrorType res = JVX_NO_ERROR;
-	res = CjvxCustomTechnology::deactivate();
+	res = AYF::CjvxCustomTechnology::deactivate();
 	if (res == JVX_NO_ERROR)
 	{
 		auto elm = _common_tech_set.lstDevices.begin();

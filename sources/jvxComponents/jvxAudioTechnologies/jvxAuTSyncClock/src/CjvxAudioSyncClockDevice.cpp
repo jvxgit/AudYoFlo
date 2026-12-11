@@ -68,7 +68,7 @@ static int cnt = 0;
 
 
 CjvxAudioSyncClockDevice::CjvxAudioSyncClockDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-		CjvxAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+		AYF::CjvxAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set_properties.moduleReference = _common_set.theModuleName;
 
@@ -105,7 +105,7 @@ CjvxAudioSyncClockDevice::activate()
 {
 	jvxSize i;
 	jvxBitField bf;
-	jvxErrorType res = CjvxAudioDevice::activate();
+	jvxErrorType res = AYF::CjvxAudioDevice::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		// Should all be zeroed
@@ -113,24 +113,24 @@ CjvxAudioSyncClockDevice::activate()
 		for (i = 0; i < numInChannelsMax; i++)
 		{
 			std::string nmToken = "Input Channel #" + jvx_size2String(i);
-			CjvxAudioDevice::properties_active.inputchannelselection.value.entries.push_back(nmToken.c_str());
+			AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.entries.push_back(nmToken.c_str());
 			jvx_bitSet(bf, i);
 		}
-		CjvxAudioDevice::properties_active.inputchannelselection.value.selection() = bf;
-		CjvxAudioDevice::properties_active.numberinputchannels.value = numInChannelsMax;
+		AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.selection() = bf;
+		AYF::CjvxAudioDevice::properties_active.numberinputchannels.value = numInChannelsMax;
 
 		jvx_bitFClear(bf);
 		for (i = 0; i < numOutChannelsMax; i++)
 		{
 			std::string nmToken = "Output Channel #" + jvx_size2String(i);
-			CjvxAudioDevice::properties_active.outputchannelselection.value.entries.push_back(nmToken.c_str());
+			AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.entries.push_back(nmToken.c_str());
 			jvx_bitSet(bf, i);
 		}
-		CjvxAudioDevice::properties_active.outputchannelselection.value.selection() = bf;
-		CjvxAudioDevice::properties_active.numberoutputchannels.value = numOutChannelsMax;
+		AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.selection() = bf;
+		AYF::CjvxAudioDevice::properties_active.numberoutputchannels.value = numOutChannelsMax;
 
-		CjvxAudioDevice::properties_active.samplerate.value = 48000;
-		CjvxAudioDevice::properties_active.buffersize.value = 1024;
+		AYF::CjvxAudioDevice::properties_active.samplerate.value = 48000;
+		AYF::CjvxAudioDevice::properties_active.buffersize.value = 1024;
 
 #ifndef JVX_SYNCED_CLOCK_WINDOWS
 		threads = reqInstTool<IjvxThreads, IjvxToolsHost>(_common_set.theToolsHost, JVX_COMPONENT_THREADS);
@@ -138,7 +138,7 @@ CjvxAudioSyncClockDevice::activate()
 		AYF_ITHREAD_INITIALIZE(threads.cpPtr, this, "CjvxAudioSyncClockDevice");
 		// threads.cpPtr->initialize(this);
 #endif
-		CjvxAudioDevice::properties_active.allow_operate_zero_channels.value = c_true;
+		AYF::CjvxAudioDevice::properties_active.allow_operate_zero_channels.value = c_true;
 			
 		return JVX_NO_ERROR;
 	}
@@ -148,7 +148,7 @@ CjvxAudioSyncClockDevice::activate()
 jvxErrorType
 CjvxAudioSyncClockDevice::deactivate()
 {
-	jvxErrorType res = CjvxAudioDevice::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxAudioDevice::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
 #ifndef JVX_SYNCED_CLOCK_WINDOWS
@@ -157,16 +157,16 @@ CjvxAudioSyncClockDevice::deactivate()
 		threads.cpPtr = nullptr;
 		threads.objPtr = nullptr;
 #endif
-		CjvxAudioDevice::properties_active.buffersize.value = 1024;
-		CjvxAudioDevice::properties_active.samplerate.value = 48000;
-		CjvxAudioDevice::properties_active.inputchannelselection.value.entries.clear();
-		CjvxAudioDevice::properties_active.inputchannelselection.value.selection() = 0;
-		CjvxAudioDevice::properties_active.inputchannelselection.value.exclusive = 0;
-		CjvxAudioDevice::properties_active.outputchannelselection.value.entries.clear();
-		CjvxAudioDevice::properties_active.outputchannelselection.value.selection() = 0;
-		CjvxAudioDevice::properties_active.outputchannelselection.value.exclusive = 0;
+		AYF::CjvxAudioDevice::properties_active.buffersize.value = 1024;
+		AYF::CjvxAudioDevice::properties_active.samplerate.value = 48000;
+		AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.entries.clear();
+		AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.selection() = 0;
+		AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.exclusive = 0;
+		AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.entries.clear();
+		AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.selection() = 0;
+		AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.exclusive = 0;
 
-		res = CjvxAudioDevice::deactivate();
+		res = AYF::CjvxAudioDevice::deactivate();
 	}
 	return res;
 }
@@ -181,7 +181,7 @@ CjvxAudioSyncClockDevice::set_property(jvxCallManagerProperties& callGate,
 {
 	jvxBool report_update = false;
 
-	jvxErrorType res = CjvxAudioDevice::set_property(callGate, rawPtr, ident, trans);
+	jvxErrorType res = AYF::CjvxAudioDevice::set_property(callGate, rawPtr, ident, trans);
 	if (res == JVX_NO_ERROR)
 	{
 		JVX_TRANSLATE_PROP_ADDRESS_IDX_CAT(ident, propId, category);
@@ -198,10 +198,10 @@ CjvxAudioSyncClockDevice::set_property(jvxCallManagerProperties& callGate,
 jvxErrorType 
 CjvxAudioSyncClockDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	jvxErrorType res =  CjvxAudioDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res =  AYF::CjvxAudioDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res == JVX_ERROR_REQUEST_CALL_AGAIN)
 	{
-		res = CjvxAudioDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+		res = AYF::CjvxAudioDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	}
 	return res;
 }
@@ -219,7 +219,7 @@ void myCallback(UINT uTimerID, UINT uMsg, DWORD_PTR dwUser, DWORD_PTR dw1,DWORD_
 jvxErrorType
 CjvxAudioSyncClockDevice::start_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	jvxErrorType res = CjvxAudioDevice::start_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxAudioDevice::start_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		jvxData timeOutBuffer_secs = (jvxData)_common_set_ocon.theData_out.con_params.buffersize / (jvxData)_common_set_ocon.theData_out.con_params.rate;
@@ -257,7 +257,7 @@ CjvxAudioSyncClockDevice::start_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 jvxErrorType
 CjvxAudioSyncClockDevice::stop_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	jvxErrorType res = CjvxAudioDevice::stop_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxAudioDevice::stop_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 	}
@@ -275,7 +275,7 @@ CjvxAudioSyncClockDevice::stop_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 jvxErrorType
 CjvxAudioSyncClockDevice::process_buffers_icon(jvxSize mt_mask, jvxSize idx_stage)
 {
-	return CjvxAudioDevice::process_buffers_icon(mt_mask, idx_stage);
+	return AYF::CjvxAudioDevice::process_buffers_icon(mt_mask, idx_stage);
 }
 
 jvxErrorType
@@ -284,7 +284,7 @@ CjvxAudioSyncClockDevice::process_start_icon(jvxSize pipeline_offset, jvxSize* i
 					callback_process_start_in_lock clbk,
 					jvxHandle* priv_ptr)
 {
-	return CjvxAudioDevice::process_start_icon(
+	return AYF::CjvxAudioDevice::process_start_icon(
 		pipeline_offset, idx_stage,
 		tobeAccessedByStage, clbk, priv_ptr);
 }
@@ -295,7 +295,7 @@ CjvxAudioSyncClockDevice::process_stop_icon(jvxSize idx_stage, jvxBool shift_fwd
 	    callback_process_stop_in_lock clbk,
 	    jvxHandle* priv_ptr)
 {
-	return CjvxAudioDevice::process_stop_icon(
+	return AYF::CjvxAudioDevice::process_stop_icon(
 		idx_stage, shift_fwd,
 		tobeAccessedByStage, clbk, priv_ptr);
 }

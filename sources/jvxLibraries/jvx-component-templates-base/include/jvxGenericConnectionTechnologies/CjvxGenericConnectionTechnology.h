@@ -6,6 +6,8 @@
 #include "common/CjvxProperties.h"
 #include "common/CjvxTechnology.h"
 
+namespace AYF {
+
 class CjvxGenericConnectionDevice;
 
 class CjvxGenericConnectionTechnology: public IjvxTechnology, public CjvxTechnology,
@@ -51,4 +53,6 @@ public:
 	virtual jvxErrorType initializeConnectionCoreModule(IjvxConnection* conn) = 0;
 };
 
+
+} // namespace AYF
 #endif

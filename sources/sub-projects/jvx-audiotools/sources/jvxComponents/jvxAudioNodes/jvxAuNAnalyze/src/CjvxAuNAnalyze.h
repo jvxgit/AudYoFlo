@@ -15,7 +15,7 @@
 
 // =========================================================================
 
-class CjvxAuNAnalyze: public CjvxBareNode1io /*CjvxAudioNode_logfile*/, 
+class CjvxAuNAnalyze: public AYF::CjvxBareNode1io /*CjvxAudioNode_logfile*/, 
 	public genAnalyzeAudio_node
 {
 	jvxSpectralPlot theSpectrumMatHdl;

@@ -4,11 +4,10 @@
 #include "jvx.h"
 #include "pcg_CjvxVideoNode_pcg.h"
 
-#ifdef JVX_PROJECT_NAMESPACE
-namespace JVX_PROJECT_NAMESPACE {
-#endif
 
 // CjvxBareNode1io
+
+namespace AYF {
 
 template <class T>
 class CjvxVideoNodeTpl : public T, public CjvxVideoNode_genpcg
@@ -67,8 +66,7 @@ public:
 	};
 };
 
-#ifdef JVX_PROJECT_NAMESPACE
-}
-#endif
 
+
+} // namespace AYF
 #endif

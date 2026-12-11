@@ -1,5 +1,7 @@
 #include "common/CjvxSingleOutputConnector.h"
 
+namespace AYF {
+
 jvxErrorType
 CjvxSingleOutputTriggerConnector::trigger(jvxTriggerConnectorPurpose purp, jvxHandle* data JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
@@ -533,3 +535,5 @@ CjvxSingleOutputConnectorMulti::return_connected_ocon(IjvxOutputConnector* ocon,
 	}
 	return CjvxConnectorMulti< IjvxOutputConnector, CjvxSingleOutputConnector>::return_connected_ocon(ocon, sel, ctxt);
 }
+
+} // namespace AYF

@@ -1,6 +1,8 @@
 #include "jvx.h"
 #include "jvxNodes/CjvxBareNode1io_logtofile.h"
 
+namespace AYF {
+
 Cjvx_logfile_core::Cjvx_logfile_core()
 {
 	propRef = NULL;
@@ -212,4 +214,6 @@ Cjvx_logfile_core::lfc_set_property(
 	}
 	return JVX_NO_ERROR;
 }
+
+} // namespace AYF
 

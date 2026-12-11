@@ -7,7 +7,7 @@
 #include "jvx_beampattern/jvx_beampattern.h"
 #include "pcg_CjvxRichAudioNode.h"
 
-class CjvxRichAudioNode : public CjvxAudioNode
+class CjvxRichAudioNode : public AYF::CjvxAudioNode
 {
  protected:
 

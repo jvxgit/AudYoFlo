@@ -4,7 +4,7 @@
 // =========================================================================================
 
 CjvxAudioWindowsTechnology::CjvxAudioWindowsTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxTemplateTechnology<CjvxAudioWindowsDevice>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxTemplateTechnology<CjvxAudioWindowsDevice>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	this->numberDevicesInit = 0;
 	this->deviceNamePrefix = "AudioDevice";
@@ -21,7 +21,7 @@ jvxErrorType
 CjvxAudioWindowsTechnology::activate()
 {
 	// "Jump" over the base class implementation 
-	jvxErrorType res = CjvxTemplateTechnology<CjvxAudioWindowsDevice>::activate();
+	jvxErrorType res = AYF::CjvxTemplateTechnology<CjvxAudioWindowsDevice>::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		genWindows_technology::init_all();
@@ -38,7 +38,7 @@ CjvxAudioWindowsTechnology::activate()
 jvxErrorType
 CjvxAudioWindowsTechnology::deactivate()
 {
-	jvxErrorType res = CjvxTemplateTechnology<CjvxAudioWindowsDevice>::deactivate();
+	jvxErrorType res = AYF::CjvxTemplateTechnology<CjvxAudioWindowsDevice>::deactivate();
 	deactivate_windows_audio_technology();
 	genWindows_technology::unregister_all(static_cast<CjvxProperties*>(this)); 
 	genWindows_technology::deallocate_all();	

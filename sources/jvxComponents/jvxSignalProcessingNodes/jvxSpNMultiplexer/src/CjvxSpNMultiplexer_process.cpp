@@ -19,7 +19,7 @@ CjvxSpNMultiplexer::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 
 	// The base class allocates the pipeline and a full set of buffers on the input side. The output connector
 	// "default" is not connected. Therefore, the base class always runs in "no zerocopy" mode.
-	jvxErrorType res = CjvxBareNode1ioRearrange::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		jvxLinkDataDescriptor* datIn = _common_set_icon.theData_in;
@@ -77,7 +77,7 @@ CjvxSpNMultiplexer::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 	runtime.szChannelBytes = 0;
 	update_monitor();
 
-	return CjvxBareNode1ioRearrange::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	return AYF::CjvxBareNode1ioRearrange::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 }
 
 void
@@ -150,7 +150,7 @@ CjvxSpNMultiplexer::unlink_buffers_output_connector(CjvxSpNMultiplexerOutputConn
 jvxErrorType
 CjvxSpNMultiplexer::start_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::start_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::start_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		for (auto& elm : outputConnectors)
@@ -187,7 +187,7 @@ CjvxSpNMultiplexer::stop_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 		}
 		elm->inCycle = false;
 	}
-	return CjvxBareNode1ioRearrange::stop_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	return AYF::CjvxBareNode1ioRearrange::stop_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 }
 
 // =====================================================================================
@@ -224,7 +224,7 @@ CjvxSpNMultiplexer::process_start_icon(
 
 	if (res == JVX_NO_ERROR)
 	{
-		res = CjvxBareNode1ioRearrange::process_start_icon(pipeline_offset, idx_stage, tobeAccessedByStage, clbk, priv_ptr);
+		res = AYF::CjvxBareNode1ioRearrange::process_start_icon(pipeline_offset, idx_stage, tobeAccessedByStage, clbk, priv_ptr);
 	}
 
 	if (res != JVX_NO_ERROR)
@@ -286,7 +286,7 @@ CjvxSpNMultiplexer::process_buffers_icon(jvxSize mt_mask, jvxSize idx_stage)
 	}
 
 	// The base class has nothing to copy since the output connector "default" is not connected
-	jvxErrorType resL = CjvxBareNode1ioRearrange::process_buffers_icon(mt_mask, idx_stage);
+	jvxErrorType resL = AYF::CjvxBareNode1ioRearrange::process_buffers_icon(mt_mask, idx_stage);
 	if (res == JVX_NO_ERROR)
 	{
 		res = resL;
@@ -310,5 +310,5 @@ CjvxSpNMultiplexer::process_stop_icon(
 			elm->inCycle = false;
 		}
 	}
-	return CjvxBareNode1ioRearrange::process_stop_icon(idx_stage, operate_first_call, tobeAccessedByStage, clbk, priv_ptr);
+	return AYF::CjvxBareNode1ioRearrange::process_stop_icon(idx_stage, operate_first_call, tobeAccessedByStage, clbk, priv_ptr);
 }

@@ -5,6 +5,8 @@
 // ==================================================================================================
 // ==================================================================================================
 
+namespace AYF {
+
 CjvxGenericSocketDevice::CjvxGenericSocketDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 	CjvxGenericConnectionDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 	// , embLog.jvxrtst_local(&embLog.jvxrtst_bkp_local.jvxos)
@@ -116,3 +118,5 @@ CjvxGenericSocketDevice::deactivate_connection_port()
 	CjvxGenericSocketDevice_pcg::deallocate_all();
 	return JVX_NO_ERROR;
 }
+
+} // namespace AYF

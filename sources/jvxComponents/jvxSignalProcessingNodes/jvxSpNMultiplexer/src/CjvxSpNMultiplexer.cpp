@@ -1,7 +1,7 @@
 #include "CjvxSpNMultiplexer.h"
 
 CjvxSpNMultiplexer::CjvxSpNMultiplexer(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-	CjvxBareNode1ioRearrange(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxBareNode1ioRearrange(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_SIGNAL_PROCESSING_NODE);
 	_common_set.theComponentSubTypeDescriptor = "signal_processing_node";
@@ -24,7 +24,7 @@ CjvxSpNMultiplexer::~CjvxSpNMultiplexer()
 jvxErrorType
 CjvxSpNMultiplexer::activate()
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::activate();
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		genMultiplexer_node::init_all();
@@ -51,7 +51,7 @@ CjvxSpNMultiplexer::activate()
 jvxErrorType
 CjvxSpNMultiplexer::deactivate()
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
 		// Remove all output connectors
@@ -67,7 +67,7 @@ CjvxSpNMultiplexer::deactivate()
 		genMultiplexer_node::unregister_all(this);
 		genMultiplexer_node::deallocate_all();
 
-		res = CjvxBareNode1ioRearrange::deactivate();
+		res = AYF::CjvxBareNode1ioRearrange::deactivate();
 	}
 	return res;
 }
@@ -213,7 +213,7 @@ CjvxSpNMultiplexer::put_configuration(jvxCallManagerConfiguration* callMan,
 	const char* filename,
 	jvxInt32 lineno)
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::put_configuration(callMan,
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::put_configuration(callMan,
 		processor, sectionToContainAllSubsectionsForMe,
 		filename, lineno);
 	if (res == JVX_NO_ERROR)
@@ -239,7 +239,7 @@ CjvxSpNMultiplexer::get_configuration(jvxCallManagerConfiguration* callMan,
 	IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::get_configuration(callMan,
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::get_configuration(callMan,
 		processor, sectionWhereToAddAllSubsections);
 	if (res == JVX_NO_ERROR)
 	{

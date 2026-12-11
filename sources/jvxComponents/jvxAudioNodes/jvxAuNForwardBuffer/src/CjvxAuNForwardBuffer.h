@@ -54,7 +54,7 @@ public:
 
 // =====================================================================
 
-class CjvxAuNForwardBuffer: public CjvxBareNode1ioRearrange, 
+class CjvxAuNForwardBuffer: public AYF::CjvxBareNode1ioRearrange, 
 	public IjvxThreads_report, public CjvxAudioStackBuffer,
 	public genForwardBuffer_node
 {

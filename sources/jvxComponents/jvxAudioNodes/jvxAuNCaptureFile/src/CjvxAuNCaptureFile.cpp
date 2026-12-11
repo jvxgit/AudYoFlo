@@ -1,7 +1,7 @@
 #include "CjvxAuNCaptureFile.h"
 
 CjvxAuNCaptureFile::CjvxAuNCaptureFile(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-	CjvxBareNode1io(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxBareNode1io(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_NODE_TYPE_SPECIFIER_TYPE);
 	_common_set.theComponentSubTypeDescriptor = JVX_NODE_TYPE_SPECIFIER_DESCRIPTOR;
@@ -20,7 +20,7 @@ CjvxAuNCaptureFile::~CjvxAuNCaptureFile()
 jvxErrorType 
 CjvxAuNCaptureFile::select(IjvxObject* owner)
 {
-	jvxErrorType res = CjvxBareNode1io::select(owner);
+	jvxErrorType res = AYF::CjvxBareNode1io::select(owner);
 	if (res == JVX_NO_ERROR)
 	{
 		// Need to allocate properties on selected to allow modification of prefix
@@ -37,7 +37,7 @@ CjvxAuNCaptureFile::select(IjvxObject* owner)
 jvxErrorType 
 CjvxAuNCaptureFile::unselect()
 {
-	jvxErrorType res = CjvxBareNode1io::unselect();
+	jvxErrorType res = AYF::CjvxBareNode1io::unselect();
 	if (res == JVX_NO_ERROR)
 	{
 		genCaptureFile_node::unregister_callbacks(static_cast<CjvxProperties*>(this), NULL);
@@ -52,7 +52,7 @@ CjvxAuNCaptureFile::unselect()
 jvxErrorType
 CjvxAuNCaptureFile::activate()
 {
-	jvxErrorType res = CjvxBareNode1io::activate();
+	jvxErrorType res = AYF::CjvxBareNode1io::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		wavFileResolution = genCaptureFile_node::translate__capture__wav_file_resolution_from();
@@ -68,7 +68,7 @@ CjvxAuNCaptureFile::activate()
 jvxErrorType
 CjvxAuNCaptureFile::deactivate()
 {
-	jvxErrorType res = CjvxBareNode1io::deactivate();
+	jvxErrorType res = AYF::CjvxBareNode1io::deactivate();
 	if (res == JVX_NO_ERROR)
 	{
 		capture_output.terminate();
@@ -81,7 +81,7 @@ CjvxAuNCaptureFile::deactivate()
 jvxErrorType
 CjvxAuNCaptureFile::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	jvxErrorType res = CjvxBareNode1io::test_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxBareNode1io::test_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	return res;
 }
 
@@ -90,7 +90,7 @@ CjvxAuNCaptureFile::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 jvxErrorType
 CjvxAuNCaptureFile::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	jvxErrorType res = CjvxBareNode1io::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxBareNode1io::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	jvxErrorType resL = JVX_NO_ERROR;
 	if (res == JVX_NO_ERROR)
 	{
@@ -108,7 +108,7 @@ jvxErrorType
 CjvxAuNCaptureFile::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
 	jvxErrorType resL = JVX_NO_ERROR;
-	jvxErrorType res = CjvxBareNode1io::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxBareNode1io::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		capture_output.reset_parameters();
@@ -137,7 +137,7 @@ CjvxAuNCaptureFile::process_buffers_icon(jvxSize mt_mask, jvxSize idx_stage)
 	}
 	
 	// Forward the processed data to next chain element
-	res = CjvxBareNode1io::process_buffers_icon(mt_mask, idx_stage);
+	res = AYF::CjvxBareNode1io::process_buffers_icon(mt_mask, idx_stage);
 	return res;
 }
 
@@ -154,7 +154,7 @@ CjvxAuNCaptureFile::put_configuration(jvxCallManagerConfiguration* callMan,
 {
 	jvxSize i;
 	std::vector<std::string> warns;
-	jvxErrorType res = CjvxBareNode1io::put_configuration(callMan,
+	jvxErrorType res = AYF::CjvxBareNode1io::put_configuration(callMan,
 		processor, sectionToContainAllSubsectionsForMe,
 		filename, lineno);
 	if (res == JVX_NO_ERROR)
@@ -185,7 +185,7 @@ CjvxAuNCaptureFile::get_configuration(jvxCallManagerConfiguration* callMan,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	std::vector<std::string> warns;
-	jvxErrorType res = CjvxBareNode1io::get_configuration(callMan,
+	jvxErrorType res = AYF::CjvxBareNode1io::get_configuration(callMan,
 		processor, sectionWhereToAddAllSubsections);
 	if (res == JVX_NO_ERROR)
 	{

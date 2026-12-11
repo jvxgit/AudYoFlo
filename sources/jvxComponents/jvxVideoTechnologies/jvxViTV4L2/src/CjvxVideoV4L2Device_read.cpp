@@ -271,7 +271,7 @@ CjvxVideoV4L2Device::read_frame()
 
 	stoptt = JVX_GET_TICKCOUNT_US_GET_CURRENT(&tStamp);
 	deltat = stoptt - startt;
-	CjvxVideoDevice::rt_info_vd.delta_t_copy.value = CjvxVideoDevice::rt_info_vd.delta_t_copy.value * ALPHA +
+	AYF::CjvxVideoDevice::rt_info_vd.delta_t_copy.value = AYF::CjvxVideoDevice::rt_info_vd.delta_t_copy.value * ALPHA +
 		(1 - ALPHA) * deltat;
 
 	FrameMarkStart(sl_read_frame_poll);

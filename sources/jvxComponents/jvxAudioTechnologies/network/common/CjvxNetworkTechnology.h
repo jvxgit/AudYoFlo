@@ -11,7 +11,7 @@ namespace JVX_PROJECT_NAMESPACE {
 #endif
 
 class CjvxNetworkTechnology: 
-	public CjvxAudioTechnology, 
+	public AYF::CjvxAudioTechnology, 
 	public IjvxConfiguration, 
 	public CjvxComponentTempConfig,
 	public genNetworkMaster_technology

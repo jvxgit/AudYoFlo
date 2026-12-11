@@ -16,7 +16,7 @@
 #include "CjvxWebControlNodeWsHandle.h"
 
 
-class CjvxWebControlNode: public CjvxApplicationControllerNode,
+class CjvxWebControlNode: public AYF::CjvxApplicationControllerNode,
 	public IjvxProperties, public CjvxProperties,
 	public IjvxWebServerHost_hooks,
 	public IjvxSchedule,
@@ -96,7 +96,7 @@ public:
 	virtual jvxErrorType hook_ws_started() override;
 	virtual jvxErrorType hook_ws_stopped() override;
 
-#define JVX_INTERFACE_SUPPORT_BASE_CLASS CjvxApplicationControllerNode
+#define JVX_INTERFACE_SUPPORT_BASE_CLASS AYF::CjvxApplicationControllerNode
 #define JVX_INTERFACE_SUPPORT_PROPERTIES
 // #define JVX_INTERFACE_SUPPORT_CONFIGURATION
 #define JVX_INTERFACE_SUPPORT_SCHEDULE

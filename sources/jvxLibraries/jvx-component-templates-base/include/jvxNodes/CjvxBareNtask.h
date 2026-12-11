@@ -12,8 +12,8 @@
 
 #define JVX_NBARETASK_ATTACH_TASK(id, nm, master) \
 { \
-	jvxOneConnectorTask theTask; \
-	jvxOneConnectorDefine theConnector; \
+	AYF::jvxOneConnectorTask theTask; \
+	AYF::jvxOneConnectorDefine theConnector; \
 	theConnector.assocMaster = static_cast<IjvxConnectionMaster*>(master); \
 	/* Add the secondary plugs which are linked to the master functionality. */ \
 	theConnector.idCon = id; \
@@ -26,6 +26,8 @@
 }
 
 // Make this mode an audio node
+namespace AYF {
+
 class CjvxBareNtask : public CjvxNodeBaseNtask, public IjvxInputOutputConnectorNtask
 {
 protected:
@@ -171,4 +173,6 @@ public:
 #undef JVX_INTERFACE_SUPPORT_CONNECTOR_FACTORY
 };
 
+
+} // namespace AYF
 #endif

@@ -1,5 +1,7 @@
 #include "CjvxNodeBaseNio.h"
 
+namespace AYF {
+
 jvxErrorType
 CjvxNodeBaseNio::activate()
 {
@@ -644,3 +646,5 @@ CjvxNodeBaseNio::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHandle* d
 };
 
 #endif
+
+} // namespace AYF

@@ -4,6 +4,8 @@
 #include "jvxHosts/CjvxComponentHost.h"
 #include "jvxHosts/CjvxHostInteractionTools.h"
 
+namespace AYF {
+
 class CjvxComponentHostTools : public CjvxHostInteractionTools<CjvxComponentHost>
 {
 public:
@@ -46,4 +48,6 @@ public:
 		IjvxObject* theObject);
 };
 
+
+} // namespace AYF
 #endif

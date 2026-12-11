@@ -1,5 +1,7 @@
 #include "jvxNodes/CjvxInputOutputConnector_Vtask.h"
 
+namespace AYF {
+
 CjvxCommonVtask::CjvxCommonVtask(jvxSize ctxId, const char* descr, IjvxConnectorFactory* par, IjvxInputOutputConnectorVtask* report,
 	IjvxConnectionMaster* aM, IjvxObject* objRef, jvxSize ctxtSubId,
 	CjvxCommonVtask::vTaskConnectiorRole role ):
@@ -694,4 +696,6 @@ CjvxOutputConnectorVtask::return_references_ocon(IjvxOutputConnectorMulti* ocon,
 	}
 	return JVX_ERROR_ELEMENT_NOT_FOUND;
 }
+
+} // namespace AYF
 

@@ -6,6 +6,8 @@
 #include "pcg_CjvxFullMasterDevice_pcg.h"
 #include "common/CjvxNegotiate.h"
 
+namespace AYF {
+
 class CjvxFullMasterDevice : public CjvxSimpleMasterDevice, 
 	public IjvxProperties, public CjvxProperties,
 	public IjvxConfiguration,
@@ -64,4 +66,6 @@ public:
 #undef JVX_INTERFACE_SUPPORT_CONFIGURATION
 };
 
+
+} // namespace AYF
 #endif

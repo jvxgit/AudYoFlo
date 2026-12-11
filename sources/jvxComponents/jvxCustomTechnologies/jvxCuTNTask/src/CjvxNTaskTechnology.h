@@ -7,7 +7,7 @@
 namespace JVX_PROJECT_NAMESPACE {
 #endif
 
-class CjvxNTaskTechnology : public CjvxCustomTechnology
+class CjvxNTaskTechnology : public AYF::CjvxCustomTechnology
 {
 protected:
 

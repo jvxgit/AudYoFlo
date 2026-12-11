@@ -11,6 +11,8 @@
 /**
  * Check entries in list to detect existing entries
  */
+namespace AYF {
+
 static bool
 isInList(std::vector<std::string> lst, std::string entry)
 {
@@ -672,6 +674,8 @@ CjvxFullHost::unload_dynamic_objects()
 // ================================================================
 // Interface IjvxToolsHost
 // ================================================================
+
+} // namespace AYF
 
 
 

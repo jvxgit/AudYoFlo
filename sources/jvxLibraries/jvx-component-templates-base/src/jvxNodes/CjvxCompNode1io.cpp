@@ -1,5 +1,7 @@
 #include "jvxNodes/CjvxCompNode1io.h"
 
+namespace AYF {
+
 CjvxCompNode1io::CjvxCompNode1io(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	CjvxNodeBase1io(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
@@ -203,4 +205,6 @@ CjvxCompNode1io::before_postprocess_receiver_to_sender(jvxLinkDataDescriptor* th
 
 	return(res);
 };
+
+} // namespace AYF
 

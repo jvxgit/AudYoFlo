@@ -6,9 +6,9 @@ namespace JVX_PROJECT_NAMESPACE {
 #endif
 
 CjvxViNImageSelect::CjvxViNImageSelect(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-	CjvxVideoNodeTpl<CjvxBareNode1ioRearrange>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxVideoNodeTpl<AYF::CjvxBareNode1ioRearrange>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
-	neg_output.negBehavior = CjvxNegotiate_common::negBehaviorType::JVX_BEHAVIOR_VIDEO;
+	neg_output.negBehavior = AYF::CjvxNegotiate_common::negBehaviorType::JVX_BEHAVIOR_VIDEO;
 }
 
 CjvxViNImageSelect::~CjvxViNImageSelect()
@@ -18,7 +18,7 @@ CjvxViNImageSelect::~CjvxViNImageSelect()
 jvxErrorType
 CjvxViNImageSelect::activate()
 {
-	jvxErrorType res = CjvxVideoNodeTpl<CjvxBareNode1ioRearrange>::activate();
+	jvxErrorType res = AYF::CjvxVideoNodeTpl<AYF::CjvxBareNode1ioRearrange>::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		genImageSelect_node::init_all();
@@ -33,7 +33,7 @@ CjvxViNImageSelect::activate()
 jvxErrorType
 CjvxViNImageSelect::deactivate()
 {
-	jvxErrorType res = CjvxVideoNodeTpl<CjvxBareNode1ioRearrange>::deactivate();
+	jvxErrorType res = AYF::CjvxVideoNodeTpl<AYF::CjvxBareNode1ioRearrange>::deactivate();
 	if (res == JVX_NO_ERROR)
 	{
 		genImageSelect_node::unregister_callbacks(static_cast<CjvxProperties*>(this));
@@ -48,7 +48,7 @@ CjvxViNImageSelect::deactivate()
 jvxErrorType
 CjvxViNImageSelect::accept_input_parameters_start(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	jvxErrorType res = CjvxVideoNodeTpl<CjvxBareNode1ioRearrange>::accept_input_parameters_start(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxVideoNodeTpl<AYF::CjvxBareNode1ioRearrange>::accept_input_parameters_start(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		const jvxLinkDataDescriptor_con_params& parIn = _common_set_icon.theData_in->con_params;
@@ -76,7 +76,7 @@ void
 CjvxViNImageSelect::from_input_to_output()
 {
 	// Start with the input parameters: image size, rate, format and data flow are kept
-	CjvxBareNode1ioRearrange::update_output_params_from_input_params();
+	AYF::CjvxBareNode1ioRearrange::update_output_params_from_input_params();
 
 	// Output is always one RGBA32 image
 	jvxLinkDataDescriptor_con_params parOut = _common_set_icon.theData_in->con_params;
@@ -127,13 +127,13 @@ CjvxViNImageSelect::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 
 	update_config_runtime();
 
-	return CjvxVideoNodeTpl<CjvxBareNode1ioRearrange>::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	return AYF::CjvxVideoNodeTpl<AYF::CjvxBareNode1ioRearrange>::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 }
 
 jvxErrorType
 CjvxViNImageSelect::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	jvxErrorType res = CjvxVideoNodeTpl<CjvxBareNode1ioRearrange>::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxVideoNodeTpl<AYF::CjvxBareNode1ioRearrange>::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	runtime.width = 0;
 	runtime.height = 0;
 	runtime.numChannelsIn = 0;

@@ -1929,8 +1929,8 @@ CjvxAudioAlsaDevice::updateCurrentProperties(jvxBool initRun, jvxBool updateRate
 
 	if(initRun)
 	{
-		CjvxAudioDevice::properties_active.samplerate.value = -1;
-		CjvxAudioDevice::properties_active.buffersize.value = -1;
+		AYF::CjvxAudioDevice::properties_active.samplerate.value = -1;
+		AYF::CjvxAudioDevice::properties_active.buffersize.value = -1;
 	}
 	// ==================================================================
 	// Display all properties
@@ -2066,11 +2066,11 @@ CjvxAudioAlsaDevice::updateCurrentProperties(jvxBool initRun, jvxBool updateRate
 	detectedProps.output.numChannelMax = 0;
 
 	// ==========================================================================
-	CjvxAudioDevice::properties_active.inputchannelselection.value.entries.clear();
+	AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.entries.clear();
 	if(initRun)
 	{
-	  CjvxAudioDevice::properties_active.inputchannelselection.value.selection() = 0;
-		CjvxAudioDevice::properties_active.inputchannelselection.value.exclusive = 0;
+	  AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.selection() = 0;
+		AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.exclusive = 0;
 	}
 	if (runtime.inAction.input.params_hw)
 	{
@@ -2089,19 +2089,19 @@ CjvxAudioAlsaDevice::updateCurrentProperties(jvxBool initRun, jvxBool updateRate
 
 		for (i = 0; i < detectedProps.input.numChannelMax; i++)
 		{
-			CjvxAudioDevice::properties_active.inputchannelselection.value.entries.push_back(("In #" + jvx_int2String(i) + ":" + _common_set_min.theDescription).c_str());
+			AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.entries.push_back(("In #" + jvx_int2String(i) + ":" + _common_set_min.theDescription).c_str());
 			if(initRun)
 			{
-			  CjvxAudioDevice::properties_active.inputchannelselection.value.selection() |= ((jvxUInt64) 1 << i);
+			  AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.selection() |= ((jvxUInt64) 1 << i);
 			}
 		}
 	}
 
-	CjvxAudioDevice::properties_active.outputchannelselection.value.entries.clear();
+	AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.entries.clear();
 	if(initRun)
 	{
-	  CjvxAudioDevice::properties_active.outputchannelselection.value.selection() = 0;
-		CjvxAudioDevice::properties_active.outputchannelselection.value.exclusive = 0;
+	  AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.selection() = 0;
+		AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.exclusive = 0;
 	}
 	if (runtime.inAction.output.params_hw)
 	{
@@ -2120,21 +2120,21 @@ CjvxAudioAlsaDevice::updateCurrentProperties(jvxBool initRun, jvxBool updateRate
 
 		for (i = 0; i < detectedProps.output.numChannelMax; i++)
 		{
-			CjvxAudioDevice::properties_active.outputchannelselection.value.entries.push_back(("Out #" + jvx_int2String(i) + ":" + _common_set_min.theDescription).c_str());
+			AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.entries.push_back(("Out #" + jvx_int2String(i) + ":" + _common_set_min.theDescription).c_str());
 			if(initRun)
 			{
-			  CjvxAudioDevice::properties_active.outputchannelselection.value.selection() |= ((jvxUInt64) 1 << i);
+			  AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.selection() |= ((jvxUInt64) 1 << i);
 			}
 		}
 	}
 
 	if(!initRun)
 	{
-	  CjvxAudioDevice::properties_active.inputchannelselection.value.selection() &=
-				((jvxBitField)1 << CjvxAudioDevice::properties_active.inputchannelselection.value.entries.size()) -1;
+	  AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.selection() &=
+				((jvxBitField)1 << AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.entries.size()) -1;
 
-	  CjvxAudioDevice::properties_active.outputchannelselection.value.selection() &=
-				((jvxBitField)1 << CjvxAudioDevice::properties_active.outputchannelselection.value.entries.size()) -1;
+	  AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.selection() &=
+				((jvxBitField)1 << AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.entries.size()) -1;
 	}
 
 
@@ -2314,13 +2314,13 @@ CjvxAudioAlsaDevice::updateCurrentProperties(jvxBool initRun, jvxBool updateRate
 	}
 
 	genAlsa_device::properties_active.ratesselection.value.selection() = 0;
-	if(CjvxAudioDevice::properties_active.samplerate.value > 0)
+	if(AYF::CjvxAudioDevice::properties_active.samplerate.value > 0)
 	{
 		jvxInt32 dist, distMin = INT32_MAX;
 		jvxSize idxMin = JVX_SIZE_UNSELECTED;
 		for(i = 0; i < this->runtime.samplerates.size(); i++)
 		{
-			dist = abs(CjvxAudioDevice::properties_active.samplerate.value - runtime.samplerates[i]);
+			dist = abs(AYF::CjvxAudioDevice::properties_active.samplerate.value - runtime.samplerates[i]);
 			if(dist < distMin)
 			{
 				distMin = dist;
@@ -2334,7 +2334,7 @@ CjvxAudioAlsaDevice::updateCurrentProperties(jvxBool initRun, jvxBool updateRate
 	if(genAlsa_device::properties_active.ratesselection.value.selection() == 0)
 	{
 		assert(runtime.samplerates.size());
-		CjvxAudioDevice::properties_active.samplerate.value = runtime.samplerates[0];
+		AYF::CjvxAudioDevice::properties_active.samplerate.value = runtime.samplerates[0];
 		genAlsa_device::properties_active.ratesselection.value.selection() = (1 << 0);
 	}
 
@@ -2505,13 +2505,13 @@ CjvxAudioAlsaDevice::updateCurrentProperties(jvxBool initRun, jvxBool updateRate
 #endif
 
 	genAlsa_device::properties_active.sizesselection.value.selection() = 0;
-	if(CjvxAudioDevice::properties_active.buffersize.value > 0)
+	if(AYF::CjvxAudioDevice::properties_active.buffersize.value > 0)
 	{
 		jvxInt32 dist, distMin = INT32_MAX;
 		jvxSize idxMin = JVX_SIZE_UNSELECTED;
 		for(i = 0; i < runtime.sizesBuffers.size(); i++)
 		{
-			dist = abs(runtime.sizesBuffers[i] - CjvxAudioDevice::properties_active.buffersize.value);
+			dist = abs(runtime.sizesBuffers[i] - AYF::CjvxAudioDevice::properties_active.buffersize.value);
 			if(dist < distMin)
 			{
 				distMin = dist;
@@ -3516,9 +3516,9 @@ CjvxAudioAlsaDevice::prepareAlsa()
 	}
 
 	inProcessing.map_input_chans.clear();
-    for (i = 0; i < CjvxAudioDevice::properties_active.inputchannelselection.value.entries.size(); i++)
+    for (i = 0; i < AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.entries.size(); i++)
     {
-      if (jvx_bitTest(CjvxAudioDevice::properties_active.inputchannelselection.value.selection(), i))
+      if (jvx_bitTest(AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.selection(), i))
         {
         	inProcessing.map_input_chans.push_back(i);
         }
@@ -3526,9 +3526,9 @@ CjvxAudioAlsaDevice::prepareAlsa()
     assert(inProcessing.map_input_chans.size() == _inproc.numInputs);
 
 	inProcessing.map_output_chans.clear();
-    for (i = 0; i < CjvxAudioDevice::properties_active.outputchannelselection.value.entries.size(); i++)
+    for (i = 0; i < AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.entries.size(); i++)
     {
-      if (jvx_bitTest(CjvxAudioDevice::properties_active.outputchannelselection.value.selection(), i))
+      if (jvx_bitTest(AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.selection(), i))
         {
         	inProcessing.map_output_chans.push_back(i);
         }

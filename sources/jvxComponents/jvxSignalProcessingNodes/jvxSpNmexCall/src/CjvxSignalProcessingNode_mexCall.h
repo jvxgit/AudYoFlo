@@ -7,7 +7,7 @@
 
 #define JVX_OFFLINE_STACK_DEPTH 2
 
-class CjvxSignalProcessingNode_mexCall: public CjvxSignalProcessingNode, public CjvxMexCalls
+class CjvxSignalProcessingNode_mexCall: public AYF::CjvxSignalProcessingNode, public CjvxMexCalls
 {
 public:
 

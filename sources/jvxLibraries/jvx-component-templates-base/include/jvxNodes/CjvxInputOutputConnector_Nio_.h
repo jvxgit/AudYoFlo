@@ -3,6 +3,8 @@
 
 #include "jvx.h"
 
+namespace AYF {
+
 #if 0 // <- currently not ready
 
 class CjvxInputConnectorNio;
@@ -137,4 +139,6 @@ public:
 };
 
 #endif
+
+} // namespace AYF
 #endif

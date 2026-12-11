@@ -2,6 +2,8 @@
 #include "jvxHosts/CjvxFullHost.h"
 #include <sstream>
 
+namespace AYF {
+
 jvxErrorType
 CjvxFullHost::connection_factory_to_be_added(
 	jvxComponentIdentification tp_activated,
@@ -144,4 +146,6 @@ CjvxFullHost::connection_factory_to_be_removed(
 	}
 	return res;
 }
+
+} // namespace AYF
 

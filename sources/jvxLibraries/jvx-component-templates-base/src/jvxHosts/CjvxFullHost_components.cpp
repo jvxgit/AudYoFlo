@@ -8,6 +8,8 @@
 // Control sub components
 // ================================================================
 
+namespace AYF {
+
 jvxErrorType
 CjvxFullHost::system_ready()
 {
@@ -680,3 +682,5 @@ CjvxFullHost::release_config_content_module(const char* modName, jvxConfigData* 
 	}
 	return res;
 }
+
+} // namespace AYF

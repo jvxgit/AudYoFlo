@@ -2,7 +2,7 @@
 #include "jvx-helpers-cpp.h"
 
 CjvxSpNSpeakerEqualizer::CjvxSpNSpeakerEqualizer(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-	CjvxBareNode1io(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxBareNode1io(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	idSelectChannel = JVX_SIZE_UNSELECTED;
 	forward_complain = true;
@@ -16,7 +16,7 @@ CjvxSpNSpeakerEqualizer::~CjvxSpNSpeakerEqualizer()
 jvxErrorType
 CjvxSpNSpeakerEqualizer::select(IjvxObject* owner)
 {
-	jvxErrorType res = CjvxBareNode1io::select(owner);
+	jvxErrorType res = AYF::CjvxBareNode1io::select(owner);
 	if (res == JVX_NO_ERROR)
 	{
 		genSpeakerEqualizer_node::init_all();
@@ -35,7 +35,7 @@ CjvxSpNSpeakerEqualizer::select(IjvxObject* owner)
 jvxErrorType
 CjvxSpNSpeakerEqualizer::unselect()
 {
-	jvxErrorType res = CjvxBareNode1io::unselect();
+	jvxErrorType res = AYF::CjvxBareNode1io::unselect();
 	if (res == JVX_NO_ERROR)
 	{
 		genSpeakerEqualizer_node::unregister_all(static_cast<CjvxProperties*>(this));
@@ -48,7 +48,7 @@ CjvxSpNSpeakerEqualizer::unselect()
 jvxErrorType
 CjvxSpNSpeakerEqualizer::activate()
 {
-	jvxErrorType res = CjvxBareNode1io::activate();
+	jvxErrorType res = AYF::CjvxBareNode1io::activate();
 	if (res == JVX_NO_ERROR)
 	{	
 		_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
@@ -65,13 +65,13 @@ CjvxSpNSpeakerEqualizer::activate()
 jvxErrorType
 CjvxSpNSpeakerEqualizer::deactivate()
 {
-	jvxErrorType res = CjvxBareNode1io::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxBareNode1io::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
 		_undo_update_property_access_type(
 			genSpeakerEqualizer_node::mode.slave_mode);
 
-		CjvxBareNode1io::deactivate();
+		AYF::CjvxBareNode1io::deactivate();
 	}
 	return res;
 }
@@ -90,7 +90,7 @@ CjvxSpNSpeakerEqualizer::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 		neg_input._update_parameters_fixed(_common_set_icon.theData_in->con_params.number_channels);
 	}
 	*/
-	res = CjvxBareNode1io::test_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	res = AYF::CjvxBareNode1io::test_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		/*
@@ -155,7 +155,7 @@ CjvxSpNSpeakerEqualizer::transfer_forward_icon(jvxLinkDataTransferType tp, jvxHa
 		}
 		break;
 	}
-	return CjvxBareNode1io::transfer_forward_icon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	return AYF::CjvxBareNode1io::transfer_forward_icon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 }
 
 jvxErrorType 
@@ -271,7 +271,7 @@ CjvxSpNSpeakerEqualizer::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxH
 		return res;
 		break;
 	}*/
-	res = CjvxBareNode1io::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	res = AYF::CjvxBareNode1io::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	return res;
 }
 
@@ -280,7 +280,7 @@ CjvxSpNSpeakerEqualizer::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxH
 jvxErrorType
 CjvxSpNSpeakerEqualizer::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	jvxErrorType res = CjvxBareNode1io::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxBareNode1io::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		proc_eq_involved = false;
@@ -299,7 +299,7 @@ jvxErrorType
 CjvxSpNSpeakerEqualizer::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
 	jvxSize i;
-	jvxErrorType res = CjvxBareNode1io::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxBareNode1io::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		if (proc_eq_involved)
@@ -340,7 +340,7 @@ CjvxSpNSpeakerEqualizer::put_configuration(jvxCallManagerConfiguration* callMan,
 	const char* filename,
 	jvxInt32 lineno)
 {
-	jvxErrorType res = CjvxBareNode1io::put_configuration(
+	jvxErrorType res = AYF::CjvxBareNode1io::put_configuration(
 		callMan,
 		processor,
 		sectionToContainAllSubsectionsForMe,
@@ -376,7 +376,7 @@ CjvxSpNSpeakerEqualizer::get_configuration(jvxCallManagerConfiguration* callMan,
 	IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
-	jvxErrorType res = CjvxBareNode1io::get_configuration(
+	jvxErrorType res = AYF::CjvxBareNode1io::get_configuration(
 		callMan,
 		processor,
 		sectionWhereToAddAllSubsections);

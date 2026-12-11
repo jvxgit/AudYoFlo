@@ -148,7 +148,7 @@ CjvxAuN2AudioMixer::put_configuration(jvxCallManagerConfiguration* callConf, Ijv
 	std::vector<std::string> warns;
 	jvxConfigData* datSecStorage = nullptr, *datSecStorageTmp = nullptr;
 	jvxSize cnt = 0;
-	jvxErrorType res = CjvxNVTasks::put_configuration(callConf, processor, sectionToContainAllSubsectionsForMe,
+	jvxErrorType res = AYF::CjvxNVTasks::put_configuration(callConf, processor, sectionToContainAllSubsectionsForMe,
 		filename,  lineno);
 	if (res == JVX_NO_ERROR)
 	{
@@ -294,7 +294,7 @@ CjvxAuN2AudioMixer::get_configuration(jvxCallManagerConfiguration* callConf, Ijv
 	jvxConfigData* datSecStorage = nullptr;
 	jvxConfigData* datSecStorageName = nullptr;
 	
-	jvxErrorType res = CjvxNVTasks::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
+	jvxErrorType res = AYF::CjvxNVTasks::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
 	if (res == JVX_NO_ERROR)
 	{
 		if (_common_set_min.theState >= JVX_STATE_SELECTED)

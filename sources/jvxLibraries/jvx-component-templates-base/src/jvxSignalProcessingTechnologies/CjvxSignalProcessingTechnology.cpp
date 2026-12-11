@@ -3,6 +3,8 @@
 #include "jvxSignalProcessingTechnologies/CjvxSignalProcessingTechnology.h"
 #include "jvxSignalProcessingTechnologies/CjvxSignalProcessingDevice.h"
 
+namespace AYF {
+
 CjvxSignalProcessingTechnology::CjvxSignalProcessingTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
 	CjvxTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
 {
@@ -53,3 +55,5 @@ CjvxSignalProcessingTechnology::deactivate()
 	}
 	return(res);
 }
+
+} // namespace AYF

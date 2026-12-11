@@ -2,7 +2,7 @@
 #include "CjvxAuNMyAlgorithm.h"
 
 CjvxAuNMyAlgorithm::CjvxAuNMyAlgorithm(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxAudioNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxAudioNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_AUDIO_NODE);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
@@ -18,7 +18,7 @@ CjvxAuNMyAlgorithm::~CjvxAuNMyAlgorithm()
 jvxErrorType 
 CjvxAuNMyAlgorithm::activate()
 {
-	jvxErrorType res = CjvxAudioNode::activate();
+	jvxErrorType res = AYF::CjvxAudioNode::activate();
 	if(res == JVX_NO_ERROR)
 	{
 		genSimple_node::init__properties_active();
@@ -31,7 +31,7 @@ CjvxAuNMyAlgorithm::activate()
 jvxErrorType 
 CjvxAuNMyAlgorithm::deactivate()
 {
-	jvxErrorType res = CjvxAudioNode::deactivate();
+	jvxErrorType res = AYF::CjvxAudioNode::deactivate();
 	if(res == JVX_NO_ERROR)
 	{
 		genSimple_node::unregister__properties_active(static_cast<CjvxProperties*>(this));

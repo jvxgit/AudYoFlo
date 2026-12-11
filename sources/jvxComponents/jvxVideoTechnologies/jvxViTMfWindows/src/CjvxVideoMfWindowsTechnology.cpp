@@ -2,7 +2,7 @@
 #include <ROApi.h>
 
 CjvxVideoMfWindowsTechnology::CjvxVideoMfWindowsTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
-	CjvxTemplateTechnology<CjvxVideoMfWindowsDevice>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxTemplateTechnology<CjvxVideoMfWindowsDevice>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	this->numberDevicesInit = 0;
 	this->deviceNamePrefix = "VideoDevice";
@@ -13,7 +13,7 @@ CjvxVideoMfWindowsTechnology::CjvxVideoMfWindowsTechnology(JVX_CONSTRUCTOR_ARGUM
 jvxErrorType
 CjvxVideoMfWindowsTechnology::activate()
 {
-	jvxErrorType res = CjvxTemplateTechnology<CjvxVideoMfWindowsDevice>::activate();
+	jvxErrorType res = AYF::CjvxTemplateTechnology<CjvxVideoMfWindowsDevice>::activate();
 
 	if(res == JVX_NO_ERROR)
 	{

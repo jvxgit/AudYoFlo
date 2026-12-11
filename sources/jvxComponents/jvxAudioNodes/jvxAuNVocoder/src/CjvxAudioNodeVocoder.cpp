@@ -3,7 +3,7 @@
 //#include "jvxWavFiles/jvxWavReader.h"
 
 CjvxAudioNodeVocoder::CjvxAudioNodeVocoder(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxAudioNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxAudioNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_AUDIO_NODE);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
@@ -29,7 +29,7 @@ CjvxAudioNodeVocoder::~CjvxAudioNodeVocoder()
 jvxErrorType
 CjvxAudioNodeVocoder::activate()
 {
-	jvxErrorType res = CjvxAudioNode::activate();
+	jvxErrorType res = AYF::CjvxAudioNode::activate();
 	jvxErrorType resL = JVX_NO_ERROR;
 	if(res == JVX_NO_ERROR)
 	{
@@ -48,7 +48,7 @@ CjvxAudioNodeVocoder::activate()
 jvxErrorType
 CjvxAudioNodeVocoder::deactivate()
 {
-	jvxErrorType res = CjvxAudioNode::deactivate();
+	jvxErrorType res = AYF::CjvxAudioNode::deactivate();
 	if(res == JVX_NO_ERROR)
 	{
 		genVocoder_node::unregister__properties_vocoder(static_cast<CjvxProperties*>(this));
@@ -85,13 +85,13 @@ CjvxAudioNodeVocoder::process_buffer(jvxHandle** buffers_input, jvxHandle** buff
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	if(
-		((jvxSize)bSize == CjvxAudioNode::_common_set_node_params_1io.preferred.buffersize.min) &&
-		((jvxSize)samplerate == CjvxAudioNode::_common_set_node_params_1io.preferred.samplerate.min) &&
-		(format == CjvxAudioNode::_common_set_node_params_1io.preferred.format.min) &&
-		((jvxSize)(jvxInt16)numChans_input <= CjvxAudioNode::_common_set_node_params_1io.preferred.number_input_channels.max) &&
-		((jvxSize)numChans_input >= CjvxAudioNode::_common_set_node_params_1io.preferred.number_input_channels.min) &&
-		((jvxSize)numChans_output >= CjvxAudioNode::_common_set_node_params_1io.preferred.number_output_channels.min) &&
-		((jvxSize)numChans_output <= CjvxAudioNode::_common_set_node_params_1io.preferred.number_output_channels.max))
+		((jvxSize)bSize == AYF::CjvxAudioNode::_common_set_node_params_1io.preferred.buffersize.min) &&
+		((jvxSize)samplerate == AYF::CjvxAudioNode::_common_set_node_params_1io.preferred.samplerate.min) &&
+		(format == AYF::CjvxAudioNode::_common_set_node_params_1io.preferred.format.min) &&
+		((jvxSize)(jvxInt16)numChans_input <= AYF::CjvxAudioNode::_common_set_node_params_1io.preferred.number_input_channels.max) &&
+		((jvxSize)numChans_input >= AYF::CjvxAudioNode::_common_set_node_params_1io.preferred.number_input_channels.min) &&
+		((jvxSize)numChans_output >= AYF::CjvxAudioNode::_common_set_node_params_1io.preferred.number_output_channels.min) &&
+		((jvxSize)numChans_output <= AYF::CjvxAudioNode::_common_set_node_params_1io.preferred.number_output_channels.max))
 	{
 		if(numChans_input == 1)
 		{
@@ -126,7 +126,7 @@ CjvxAudioNodeVocoder::set_property(
 	const jvx::propertyAddress::IjvxPropertyAddress& ident,
 	const jvx::propertyDetail::CjvxTranferDetail& trans)
 {
-	jvxErrorType res = CjvxAudioNode::set_property(callGate, rawPtr, ident, trans);
+	jvxErrorType res = AYF::CjvxAudioNode::set_property(callGate, rawPtr, ident, trans);
 	if(res == JVX_NO_ERROR)
 	{
 		JVX_TRANSLATE_PROP_ADDRESS_IDX_CAT(ident, propId, category);
@@ -424,13 +424,13 @@ CjvxAudioNodeVocoder::get_property(jvxCallManagerProperties& callGate,
 		genVocoder_node::properties_vocoder.formantWarp.value = dblVal;
 	}
 
-	return(CjvxAudioNode::get_property(callGate, rawPtr,  ident, trans	));
+	return(AYF::CjvxAudioNode::get_property(callGate, rawPtr,  ident, trans	));
 }
 
 jvxErrorType
 CjvxAudioNodeVocoder::prepare()
 {
-	jvxErrorType res = CjvxAudioNode::prepare();
+	jvxErrorType res = AYF::CjvxAudioNode::prepare();
 	if(res == JVX_NO_ERROR)
 	{
 		if(_common_set_node_params_1io.processing.number_input_channels == 1)
@@ -450,7 +450,7 @@ CjvxAudioNodeVocoder::prepare()
 jvxErrorType
 CjvxAudioNodeVocoder::postprocess()
 {
-	jvxErrorType res = CjvxAudioNode::postprocess();
+	jvxErrorType res = AYF::CjvxAudioNode::postprocess();
 	if(res == JVX_NO_ERROR)
 	{
 		if(_common_set_node_params_1io.processing.number_input_channels == 1)

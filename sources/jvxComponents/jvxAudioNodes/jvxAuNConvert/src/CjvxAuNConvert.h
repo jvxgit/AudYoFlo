@@ -23,7 +23,7 @@ enum class jvxResamplerQuality
 
 #include "pcg_exports_node.h"
 
-class CjvxAuNConvert: public CjvxBareNode1ioRearrange, 
+class CjvxAuNConvert: public AYF::CjvxBareNode1ioRearrange, 
 	public genConvert_node
 {
 private:
@@ -89,7 +89,7 @@ private:
 
 	jvxCBitField checkRequestUpdate = 0;
 
-	CjvxInputOutputSettings currNegoStat;
+	AYF::CjvxInputOutputSettings currNegoStat;
 
 public:
 

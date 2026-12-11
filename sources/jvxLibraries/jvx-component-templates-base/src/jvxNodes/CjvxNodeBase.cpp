@@ -1,5 +1,7 @@
 #include "jvxNodes/CjvxNodeBase.h"
 
+namespace AYF {
+
 CjvxNodeBase::CjvxNodeBase(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) : 
 	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
 {
@@ -113,3 +115,5 @@ CjvxNodeBase::get_manipulate_value(jvxSize id, jvxVariant* varray)
 	}
 	return res;
 }
+
+} // namespace AYF

@@ -4,6 +4,8 @@
 // =====================================================================================================
 // =====================================================================================================
 
+namespace AYF {
+
 CjvxDataConnectionsGroup_external::CjvxDataConnectionsGroup_external()
 {
 	refObject = NULL;
@@ -174,4 +176,6 @@ CjvxDataConnectionsGroup_external::return_reference_output_connector(IjvxOutputC
 	}
 	return JVX_ERROR_ELEMENT_NOT_FOUND;
 }
+
+} // namespace AYF
 

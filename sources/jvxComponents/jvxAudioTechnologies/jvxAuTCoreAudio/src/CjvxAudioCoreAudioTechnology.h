@@ -5,7 +5,7 @@
 #include "jvxAudioTechnologies/CjvxAudioTechnology.h"
 #include "CjvxAudioCoreAudioDevice.h"
 
-class CjvxAudioCoreAudioTechnology: public CjvxAudioTechnology
+class CjvxAudioCoreAudioTechnology: public AYF::CjvxAudioTechnology
 {
 private:
 	struct

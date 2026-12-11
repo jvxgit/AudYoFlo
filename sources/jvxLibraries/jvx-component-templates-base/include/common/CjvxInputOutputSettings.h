@@ -8,6 +8,8 @@
 
 // #define AYF_IOSETTINGS_PROTOCOL_CREATE
 
+namespace AYF {
+
 enum class jvxRateLocationMode
 {
 	// In this case the source to drive the converter must request the information about required sample number 
@@ -147,5 +149,7 @@ public:
 	void copyOutputArgs(CjvxSimpleParameters& args);
 };
 
+
+} // namespace AYF
 #endif
 

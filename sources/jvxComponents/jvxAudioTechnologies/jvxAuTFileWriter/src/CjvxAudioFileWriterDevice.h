@@ -16,7 +16,7 @@ enum class jvxAudioFileWriteFiletype
 class CjvxAudioFileWriterTechnology;
 
 class CjvxAudioFileWriterDevice :
-	public CjvxAudioDevice,
+	public AYF::CjvxAudioDevice,
     public genFileWriter_device
 {
 	friend class CjvxAudioFileWriterTechnology;

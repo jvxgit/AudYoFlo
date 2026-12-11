@@ -12,7 +12,7 @@
 #define ALPHA_SMOOTH_DELTA_T 0.995
 
 class CjvxAudioCoreAudioDevice:
-    public CjvxAudioDevice,
+    public AYF::CjvxAudioDevice,
     public genCoreAudio_device
 {
     friend class CjvxAudioCoreAudioTechnology;

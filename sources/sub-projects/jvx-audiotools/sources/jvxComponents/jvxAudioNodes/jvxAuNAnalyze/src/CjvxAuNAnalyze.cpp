@@ -2,7 +2,7 @@
 #include "CjvxAuNAnalyze.h"
 
 CjvxAuNAnalyze::CjvxAuNAnalyze(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
-	CjvxBareNode1io(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxBareNode1io(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_AUDIO_NODE);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
@@ -35,7 +35,7 @@ CjvxAuNAnalyze::~CjvxAuNAnalyze()
 jvxErrorType
 CjvxAuNAnalyze::activate()
 {
-	jvxErrorType res = CjvxBareNode1io::activate();
+	jvxErrorType res = AYF::CjvxBareNode1io::activate();
 	if(res == JVX_NO_ERROR)
 	{
 		genAnalyzeAudio_node::init_all();
@@ -71,14 +71,14 @@ CjvxAuNAnalyze::activate()
 jvxErrorType
 CjvxAuNAnalyze::deactivate()
 {
-	jvxErrorType res = CjvxBareNode1io::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxBareNode1io::_pre_check_deactivate();
 	if(res == JVX_NO_ERROR)
 	{
 		genAnalyzeAudio_node::deassociate__expose_plot__visual_data_plot(this);
 		genAnalyzeAudio_node::unregister_callbacks(this);
 		genAnalyzeAudio_node::unregister_all(static_cast<CjvxProperties*>(this));
 		genAnalyzeAudio_node::deallocate_all();
-		CjvxBareNode1io::deactivate();
+		AYF::CjvxBareNode1io::deactivate();
 	}
 	return(res);
 };
@@ -256,7 +256,7 @@ jvxErrorType
 CjvxAuNAnalyze::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb)) 
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	res = CjvxBareNode1io::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	res = AYF::CjvxBareNode1io::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if(res == JVX_NO_ERROR)
 	{
 		theSpectrumMatHdl.initParam.hopSize = _common_set_icon.theData_in->con_params.buffersize;		
@@ -277,7 +277,7 @@ jvxErrorType
 CjvxAuNAnalyze::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	res = CjvxBareNode1io::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	res = AYF::CjvxBareNode1io::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if(res == JVX_NO_ERROR)
 	{
 		jvx_waveform_plot_terminate(&theWaveformMatHdl);
@@ -295,7 +295,7 @@ CjvxAuNAnalyze::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(var))
 {
 	jvxErrorType res = JVX_NO_ERROR;
 
-	res = CjvxBareNode1io::test_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(var));
+	res = AYF::CjvxBareNode1io::test_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(var));
 	if (res == JVX_NO_ERROR)
 	{
 		update_plot_part2();
@@ -308,7 +308,7 @@ CjvxAuNAnalyze::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHandle* da
 {
 	jvxSize i;
 
-	jvxErrorType res = CjvxBareNode1io::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	jvxErrorType res = AYF::CjvxBareNode1io::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		update_plot_part2();
@@ -325,7 +325,7 @@ CjvxAuNAnalyze::put_configuration(jvxCallManagerConfiguration* callMan,
 	const char* filename,
 	jvxInt32 lineno)
 {
-	jvxErrorType res = CjvxBareNode1io::put_configuration(callMan, processor,
+	jvxErrorType res = AYF::CjvxBareNode1io::put_configuration(callMan, processor,
 		sectionToContainAllSubsectionsForMe, filename, lineno);
 	if (res == JVX_NO_ERROR)
 	{
@@ -343,7 +343,7 @@ CjvxAuNAnalyze::get_configuration(jvxCallManagerConfiguration* callMan,
 	IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
-	jvxErrorType res = CjvxBareNode1io::get_configuration(callMan, processor, sectionWhereToAddAllSubsections);
+	jvxErrorType res = AYF::CjvxBareNode1io::get_configuration(callMan, processor, sectionWhereToAddAllSubsections);
 	if (res == JVX_NO_ERROR)
 	{
 		if (_common_set_min.theState == JVX_STATE_ACTIVE)

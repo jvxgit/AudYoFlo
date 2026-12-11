@@ -51,7 +51,7 @@
 */
 
 CjvxSpNLevelControl::CjvxSpNLevelControl(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-	CjvxBareNode1io(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxBareNode1io(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	forward_complain = true;
 	_common_set_node_base_1io.involveStateSwitchHost = true;
@@ -64,7 +64,7 @@ CjvxSpNLevelControl::~CjvxSpNLevelControl()
 jvxErrorType
 CjvxSpNLevelControl::activate()
 {
-	jvxErrorType res = CjvxBareNode1io::activate();
+	jvxErrorType res = AYF::CjvxBareNode1io::activate();
 	if (res == JVX_NO_ERROR)
 	{					
 		genLevelMeter_node::init_all();
@@ -78,14 +78,14 @@ CjvxSpNLevelControl::activate()
 jvxErrorType
 CjvxSpNLevelControl::deactivate()
 {
-	jvxErrorType res = CjvxBareNode1io::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxBareNode1io::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
 		genLevelMeter_node::unregister_callbacks(static_cast<CjvxProperties*>(this));
 		genLevelMeter_node::unregister_all(static_cast<CjvxProperties*>(this));
 		genLevelMeter_node::deallocate_all();
 
-		CjvxBareNode1io::deactivate();
+		AYF::CjvxBareNode1io::deactivate();
 	}
 	return res;
 }
@@ -97,7 +97,7 @@ jvxErrorType
 CjvxSpNLevelControl::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
 	jvxSize i;
-	jvxErrorType res = CjvxBareNode1io::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxBareNode1io::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		// Attach the level meter buffer
@@ -156,7 +156,7 @@ jvxErrorType
 CjvxSpNLevelControl::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
 	jvxSize i;
-	jvxErrorType res = CjvxBareNode1io::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxBareNode1io::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		// ==================================================================================
@@ -268,7 +268,7 @@ CjvxSpNLevelControl::put_configuration(jvxCallManagerConfiguration* callMan,
 	const char* filename,
 	jvxInt32 lineno)
 {
-	jvxErrorType res = CjvxBareNode1io::put_configuration(
+	jvxErrorType res = AYF::CjvxBareNode1io::put_configuration(
 		callMan,
 		processor,
 		sectionToContainAllSubsectionsForMe,
@@ -295,7 +295,7 @@ CjvxSpNLevelControl::get_configuration(jvxCallManagerConfiguration* callMan,
 	IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
-	jvxErrorType res = CjvxBareNode1io::get_configuration(
+	jvxErrorType res = AYF::CjvxBareNode1io::get_configuration(
 		callMan,
 		processor,
 		sectionWhereToAddAllSubsections);

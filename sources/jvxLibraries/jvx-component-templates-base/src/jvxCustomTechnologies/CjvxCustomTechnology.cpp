@@ -3,9 +3,8 @@
 #include "jvxCustomTechnologies/CjvxCustomTechnology.h"
 #include "jvxCustomTechnologies/CjvxCustomDevice.h"
 
-#ifdef JVX_PROJECT_NAMESPACE
-namespace JVX_PROJECT_NAMESPACE {
-#endif
+
+namespace AYF {
 
 CjvxCustomTechnology::CjvxCustomTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	CjvxTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
@@ -62,6 +61,4 @@ CjvxCustomTechnology::deactivate()
 	return(res);
 }
 
-#ifdef JVX_PROJECT_NAMESPACE
-}
-#endif
+} // namespace AYF

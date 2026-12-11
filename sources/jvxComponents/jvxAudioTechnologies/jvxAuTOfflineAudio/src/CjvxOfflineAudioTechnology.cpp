@@ -2,7 +2,7 @@
 
 
 CjvxOfflineAudioTechnology::CjvxOfflineAudioTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxAudioTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxAudioTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxTechnology*>(this));
 	_common_set.thisisme = static_cast<IjvxObject*>(this);
@@ -16,7 +16,7 @@ jvxErrorType
 CjvxOfflineAudioTechnology::activate()
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	res = CjvxAudioTechnology::activate();
+	res = AYF::CjvxAudioTechnology::activate();
 	if(res == JVX_NO_ERROR)
 	{
 		std::string device_name = "The Offline Device";
@@ -35,7 +35,7 @@ jvxErrorType
 CjvxOfflineAudioTechnology::deactivate()
 {
 	jvxSize i;
-	jvxErrorType res = CjvxAudioTechnology::deactivate();
+	jvxErrorType res = AYF::CjvxAudioTechnology::deactivate();
 	if(res == JVX_NO_ERROR)
 	{
 		auto elm = _common_tech_set.lstDevices.begin();

@@ -7,6 +7,8 @@
 #include "common/CjvxProperties.h"
 #include "pcg_CjvxPacketFilterRule_pcg.h"
 
+namespace AYF {
+
 class CjvxPacketFilterRule: public IjvxPacketFilterRule, public CjvxObject, 
 	public IjvxProperties, public CjvxProperties, public CjvxPacketFilterRules_genpcg
 {
@@ -45,4 +47,6 @@ public:
 #include "codeFragments/simplify/jvxInterfaceReference_simplify.h"
 };
 
+
+} // namespace AYF
 #endif

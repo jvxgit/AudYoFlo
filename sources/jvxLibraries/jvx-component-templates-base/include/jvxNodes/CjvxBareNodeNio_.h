@@ -3,6 +3,8 @@
 
 #include "CjvxNodeBaseNio.h"
 
+namespace AYF {
+
 #if 0 // <- module not ready currently
 struct jvxOneConnectorDefine
 {
@@ -66,4 +68,6 @@ public:
 };
 
 #endif
+
+} // namespace AYF
 #endif

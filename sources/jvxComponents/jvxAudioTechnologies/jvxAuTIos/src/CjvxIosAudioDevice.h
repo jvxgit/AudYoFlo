@@ -15,7 +15,7 @@
 
 class CjvxIosAudioTechnology;
 
-class CjvxIosAudioDevice: public CjvxAudioDevice,  
+class CjvxIosAudioDevice: public AYF::CjvxAudioDevice,  
 	public genIosAudio_device
 {
     friend class CjvxIosAudioTechnology;

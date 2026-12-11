@@ -8,6 +8,8 @@
 
 #include "common/CjvxDataChainInterceptor.h"
 
+namespace AYF {
+
 class CjvxDataConnections;
 
 class CjvxDataConnectionCommon: public CjvxObject
@@ -121,4 +123,6 @@ public:
 
 };
 
+
+} // namespace AYF
 #endif

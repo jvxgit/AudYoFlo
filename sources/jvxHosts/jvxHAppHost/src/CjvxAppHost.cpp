@@ -3,7 +3,7 @@
 #include "jvx-helpers.h"
 
 CjvxAppHost::CjvxAppHost(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
-	CjvxFullHost(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxFullHost(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxHost*>(this));
 	_common_set.thisisme = static_cast<IjvxObject*>(this);
@@ -18,7 +18,7 @@ CjvxAppHost::activate()
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	_common_set_min.theHostRef = static_cast<IjvxHiddenInterface*>(this);
-	CjvxFullHost::activate();
+	AYF::CjvxFullHost::activate();
 	if(res == JVX_NO_ERROR)
 	{
 		_init_sequences();
@@ -41,7 +41,7 @@ CjvxAppHost::deactivate()
 		prerun_stateswitch(JVX_STATE_SWITCH_UNSELECT, _common_set.theComponentType);
 
 		_terminate_sequences();
-		res = CjvxFullHost::deactivate();
+		res = AYF::CjvxFullHost::deactivate();
 		_common_set_min.theHostRef = NULL;
 	}
 	return(res);
@@ -106,7 +106,7 @@ CjvxAppHost::request_hidden_interface(jvxInterfaceType tp, jvxHandle** hdl)
 		}
 		return(JVX_NO_ERROR); 
 	}
-	return(CjvxFullHost::request_hidden_interface(tp, hdl));
+	return(AYF::CjvxFullHost::request_hidden_interface(tp, hdl));
 }
 
 jvxErrorType
@@ -153,13 +153,13 @@ CjvxAppHost::return_hidden_interface(jvxInterfaceType tp, jvxHandle* hdl)
 		}
 		return(JVX_ERROR_INVALID_ARGUMENT);
 	}
-	return(CjvxFullHost::return_hidden_interface(tp, hdl));
+	return(AYF::CjvxFullHost::return_hidden_interface(tp, hdl));
 }
 
 jvxErrorType
 CjvxAppHost::activate_selected_component(const jvxComponentIdentification& tp)
 {
-	jvxErrorType res = CjvxFullHost::activate_selected_component(tp);
+	jvxErrorType res = AYF::CjvxFullHost::activate_selected_component(tp);
 	if(res == JVX_NO_ERROR)
 	{
 		// Whenever a component becomes active, run the configuration lines

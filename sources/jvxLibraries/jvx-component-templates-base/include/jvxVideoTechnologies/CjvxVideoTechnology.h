@@ -6,9 +6,8 @@
 #include "common/CjvxProperties.h"
 #include "common/CjvxTechnology.h"
 
-#ifdef JVX_PROJECT_NAMESPACE
-namespace JVX_PROJECT_NAMESPACE {
-#endif
+
+namespace AYF {
 
 class CjvxVideoTechnology: public IjvxTechnology, public CjvxTechnology,
 	public IjvxProperties, public CjvxProperties
@@ -64,8 +63,7 @@ public:
 
 };
 
-#ifdef JVX_PROJECT_NAMESPACE
-}
-#endif
 
+
+} // namespace AYF
 #endif

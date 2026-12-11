@@ -4,7 +4,7 @@
 #include "jvxAppCtrTech/CjvxAppCtrDevice.h"
 #include "pcg_exports_device.h"
 
-class CjvxCoreControllerDevice: public CjvxApplicationControllerDevice, public genAppController_device
+class CjvxCoreControllerDevice: public AYF::CjvxApplicationControllerDevice, public genAppController_device
 {
 	struct
 	{

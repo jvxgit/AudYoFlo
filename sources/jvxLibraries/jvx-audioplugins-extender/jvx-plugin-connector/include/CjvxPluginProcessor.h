@@ -36,8 +36,8 @@ protected:
 	// This object holds the chain
 	AyfConnection::CayfConnection theConnection;
 
-	CjvxNegotiate_input neg_input;
-	CjvxNegotiate_output neg_output;
+	AYF::CjvxNegotiate_input neg_input;
+	AYF::CjvxNegotiate_output neg_output;
 	jvxLinkDataDescriptor descr_conn_in;
 	jvxLinkDataDescriptor descr_conn_out;
 	std::list< oneComponentDescriptor> registeredComponents;

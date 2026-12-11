@@ -2,7 +2,7 @@
 #include "CjvxAuNCodec.h"
 
 CjvxAuNCodec::CjvxAuNCodec(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxAudioNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxAudioNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	jvxSize i;
 	_common_set.theComponentType.unselected(JVX_COMPONENT_AUDIO_NODE);
@@ -30,7 +30,7 @@ CjvxAuNCodec::activate()
 	jvxApiString descror;
 	jvxErrorType resL = JVX_NO_ERROR;
 
-	jvxErrorType res = CjvxAudioNode::activate();
+	jvxErrorType res = AYF::CjvxAudioNode::activate();
 	
 	if(res == JVX_NO_ERROR)
 	{
@@ -496,7 +496,7 @@ jvxErrorType
 CjvxAuNCodec::deactivate()
 {
 	jvxSize i,j;
-	jvxErrorType res = CjvxAudioNode::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxAudioNode::_pre_check_deactivate();
 	jvxErrorType resL = JVX_NO_ERROR;
 	if(res == JVX_NO_ERROR)
 	{
@@ -533,7 +533,7 @@ CjvxAuNCodec::deactivate()
 
 			// theToolsHostRef->return_object_reference(&theToolsHostObj); -> does not exist
 		}
-		CjvxAudioNode::deactivate();
+		AYF::CjvxAudioNode::deactivate();
 	}
 	return(res);
 };
@@ -653,7 +653,7 @@ CjvxAuNCodec::prepare_sender_to_receiver(jvxLinkDataDescriptor* theData JVX_CONN
 {
 	jvxSize i;
 	jvxInt32 valI32 = 0;
-	jvxErrorType res = CjvxAudioNode::prepare_sender_to_receiver(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	jvxErrorType res = AYF::CjvxAudioNode::prepare_sender_to_receiver(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	jvxErrorType resL;
 	if (res == JVX_NO_ERROR)
 	{
@@ -737,7 +737,7 @@ jvxErrorType
 CjvxAuNCodec::start_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
 	jvxSize i;
-	jvxErrorType res = CjvxAudioNode::start_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxAudioNode::start_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		for (i = 0; i < JVX_NUM_LANES; i++)
@@ -753,7 +753,7 @@ jvxErrorType
 CjvxAuNCodec::stop_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
 	jvxSize i;
-	jvxErrorType res = CjvxAudioNode::stop_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxAudioNode::stop_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		for (i = 0; i < JVX_NUM_LANES; i++)
@@ -770,7 +770,7 @@ CjvxAuNCodec::prepare_complete_receiver_to_sender(jvxLinkDataDescriptor* theData
 {
 	jvxSize i;
 	jvxInt32 valI32 = 0;
-	jvxErrorType res = CjvxAudioNode::prepare_complete_receiver_to_sender(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	jvxErrorType res = AYF::CjvxAudioNode::prepare_complete_receiver_to_sender(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	jvxErrorType resL;
 	if (res == JVX_NO_ERROR)
 	{
@@ -824,7 +824,7 @@ CjvxAuNCodec::postprocess_sender_to_receiver(jvxLinkDataDescriptor* theData JVX_
 {
 	jvxSize i;
 	jvxInt32 valI32 = 0;
-	jvxErrorType res = CjvxAudioNode::postprocess_sender_to_receiver(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	jvxErrorType res = AYF::CjvxAudioNode::postprocess_sender_to_receiver(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	jvxErrorType resL;
 	if (res == JVX_NO_ERROR)
 	{
@@ -888,7 +888,7 @@ CjvxAuNCodec::before_postprocess_receiver_to_sender(jvxLinkDataDescriptor* theDa
 		theDataEnc[i].con_compat.from_receiver_buffer_allocated_by_sender = NULL;
 	}
 #endif
-	res =  CjvxAudioNode::before_postprocess_receiver_to_sender(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	res =  AYF::CjvxAudioNode::before_postprocess_receiver_to_sender(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	return res;
 }
 
@@ -905,7 +905,7 @@ CjvxAuNCodec::set_property(
 	jvxBool anyChangeAtAll = false;
 	jvxAccessProtocol accProtLoc = JVX_ACCESS_PROTOCOL_OK;
 
-	jvxErrorType res = CjvxAudioNode::set_property(
+	jvxErrorType res = AYF::CjvxAudioNode::set_property(
 		callGate, rawPtr, ident, trans);
 
 	JVX_PROPERTY_CHECK_RESULT(res, callGate)
@@ -970,7 +970,7 @@ CjvxAuNCodec::set_property(
 		if (anyChangeAtAll)
 		{
 			updateDependentProperties(true);
-			CjvxAudioNode::reportPreferredParameters(JVX_PROPERTY_CATEGORY_UNKNOWN, JVX_SIZE_UNSELECTED);
+			AYF::CjvxAudioNode::reportPreferredParameters(JVX_PROPERTY_CATEGORY_UNKNOWN, JVX_SIZE_UNSELECTED);
 			_report_command_request((jvxCBitField)1 << JVX_REPORT_REQUEST_UPDATE_PROPERTY_VIEWER_FULL_SHIFT);
 		}
 	}
@@ -984,7 +984,7 @@ jvxErrorType
 CjvxAuNCodec::prepare()
 {
 	jvxSize i;
-	jvxErrorType res = CjvxAudioNode::prepare();
+	jvxErrorType res = AYF::CjvxAudioNode::prepare();
 	jvxErrorType resL = JVX_NO_ERROR;
 	if (res == JVX_NO_ERROR)
 	{
@@ -1004,7 +1004,7 @@ jvxErrorType
 CjvxAuNCodec::start()
 {
 	jvxSize i;
-	jvxErrorType res = CjvxAudioNode::start();
+	jvxErrorType res = AYF::CjvxAudioNode::start();
 	jvxErrorType resL = JVX_NO_ERROR;
 	if (res == JVX_NO_ERROR)
 	{
@@ -1024,7 +1024,7 @@ jvxErrorType
 CjvxAuNCodec::stop()
 {
 	jvxSize i;
-	jvxErrorType res = CjvxAudioNode::stop();
+	jvxErrorType res = AYF::CjvxAudioNode::stop();
 	jvxErrorType resL = JVX_NO_ERROR;
 	if (res == JVX_NO_ERROR)
 	{
@@ -1044,7 +1044,7 @@ jvxErrorType
 CjvxAuNCodec::postprocess()
 {
 	jvxSize i;
-	jvxErrorType res = CjvxAudioNode::postprocess();
+	jvxErrorType res = AYF::CjvxAudioNode::postprocess();
 	jvxErrorType resL = JVX_NO_ERROR;
 	if (res == JVX_NO_ERROR)
 	{

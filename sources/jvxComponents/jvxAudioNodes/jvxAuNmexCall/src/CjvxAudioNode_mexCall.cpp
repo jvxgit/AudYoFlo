@@ -3,7 +3,7 @@
 //#include "mcg_exports_matlab.h"
 
 CjvxAudioNode_mexCall::CjvxAudioNode_mexCall(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
-	CjvxAudioNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxAudioNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_AUDIO_NODE);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
@@ -30,7 +30,7 @@ JVX_MEXCALL_PUT_CONFIGURATION_NO_BASE(CjvxPmexCallDevice)
 JVX_MEXCALL_GET_CONFIGURATION_NO_BASE(CjvxPmexCallDevice)
 */
 
-JVX_MEXCALL_SELECT(CjvxAudioNode_mexCall, CjvxAudioNode, _theExtCallObjectName)
+JVX_MEXCALL_SELECT(CjvxAudioNode_mexCall, AYF::CjvxAudioNode, _theExtCallObjectName)
 /*
 jvxErrorType
 CjvxAudioNode_mexCall::select()
@@ -45,7 +45,7 @@ CjvxAudioNode_mexCall::select()
 }
 */
 
-JVX_MEXCALL_UNSELECT(CjvxAudioNode_mexCall, CjvxAudioNode, _theExtCallObjectName)
+JVX_MEXCALL_UNSELECT(CjvxAudioNode_mexCall, AYF::CjvxAudioNode, _theExtCallObjectName)
 /*
 jvxErrorType
 CjvxAudioNode_mexCall::unselect()
@@ -60,7 +60,7 @@ CjvxAudioNode_mexCall::unselect()
 }
 */
 
-JVX_MEXCALL_ACTIVATE(CjvxAudioNode_mexCall, CjvxAudioNode)
+JVX_MEXCALL_ACTIVATE(CjvxAudioNode_mexCall, AYF::CjvxAudioNode)
 /*
 jvxErrorType
 CjvxAudioNode_mexCall::activate()
@@ -74,7 +74,7 @@ CjvxAudioNode_mexCall::activate()
 };
 */
 
-JVX_MEXCALL_DEACTIVATE(CjvxAudioNode_mexCall, CjvxAudioNode)
+JVX_MEXCALL_DEACTIVATE(CjvxAudioNode_mexCall, AYF::CjvxAudioNode)
 /*
 jvxErrorType
 CjvxAudioNode_mexCall::deactivate()
@@ -88,7 +88,7 @@ CjvxAudioNode_mexCall::deactivate()
 };
 */
 
-JVX_MEXCALL_PREPARE(CjvxAudioNode_mexCall, CjvxAudioNode)
+JVX_MEXCALL_PREPARE(CjvxAudioNode_mexCall, AYF::CjvxAudioNode)
 /*
 jvxErrorType
 CjvxAudioNode_mexCall::prepare(IjvxDataProcessor** theEndpoint, jvxSize numEndpoints)
@@ -102,7 +102,7 @@ CjvxAudioNode_mexCall::prepare(IjvxDataProcessor** theEndpoint, jvxSize numEndpo
 }
 */
 
-JVX_MEXCALL_PREPARE_SENDER_TO_RECEIVER(CjvxAudioNode_mexCall, CjvxAudioNode)
+JVX_MEXCALL_PREPARE_SENDER_TO_RECEIVER(CjvxAudioNode_mexCall, AYF::CjvxAudioNode)
 /*
 jvxErrorType
 CjvxAudioNode_mexCall::prepare_sender_to_receiver(jvxLinkDataDescriptor* theData)
@@ -116,7 +116,7 @@ CjvxAudioNode_mexCall::prepare_sender_to_receiver(jvxLinkDataDescriptor* theData
 }
 */
 
-JVX_MEXCALL_PREPARE_COMPLETE_RECEIVER_TO_SENDER(CjvxAudioNode_mexCall, CjvxAudioNode, &_common_set_ocon.theData_out)
+JVX_MEXCALL_PREPARE_COMPLETE_RECEIVER_TO_SENDER(CjvxAudioNode_mexCall, AYF::CjvxAudioNode, &_common_set_ocon.theData_out)
 /*
 jvxErrorType
 CjvxAudioNode_mexCall::prepare_complete_receiver_to_sender(jvxLinkDataDescriptor* theData)
@@ -130,7 +130,7 @@ CjvxAudioNode_mexCall::prepare_complete_receiver_to_sender(jvxLinkDataDescriptor
 }
 */
 
-JVX_MEXCALL_POSTPROCESS_SENDER_TO_RECEIVER(CjvxAudioNode_mexCall, CjvxAudioNode)
+JVX_MEXCALL_POSTPROCESS_SENDER_TO_RECEIVER(CjvxAudioNode_mexCall, AYF::CjvxAudioNode)
 /*
 jvxErrorType
 CjvxAudioNode_mexCall::postprocess_sender_to_receiver(jvxLinkDataDescriptor* theData)
@@ -145,7 +145,7 @@ CjvxAudioNode_mexCall::postprocess_sender_to_receiver(jvxLinkDataDescriptor* the
 */
 
 
-JVX_MEXCALL_BEFORE_POSTPROCESS_RECEIVER_TO_SENDER(CjvxAudioNode_mexCall, CjvxAudioNode)
+JVX_MEXCALL_BEFORE_POSTPROCESS_RECEIVER_TO_SENDER(CjvxAudioNode_mexCall, AYF::CjvxAudioNode)
 /*
 jvxErrorType
 CjvxAudioNode_mexCall::before_postprocess_receiver_to_sender(jvxLinkDataDescriptor* theData)
@@ -159,7 +159,7 @@ CjvxAudioNode_mexCall::before_postprocess_receiver_to_sender(jvxLinkDataDescript
 }
 */
 
-JVX_MEXCALL_POSTPROCESS(CjvxAudioNode_mexCall, CjvxAudioNode)
+JVX_MEXCALL_POSTPROCESS(CjvxAudioNode_mexCall, AYF::CjvxAudioNode)
 /*
 jvxErrorType
 CjvxAudioNode_mexCall::postprocess()
@@ -173,7 +173,7 @@ CjvxAudioNode_mexCall::postprocess()
 }
 */
 
-JVX_MEXCALL_PROCESS(CjvxAudioNode_mexCall, CjvxAudioNode)
+JVX_MEXCALL_PROCESS(CjvxAudioNode_mexCall, AYF::CjvxAudioNode)
 /*
 jvxErrorType
 CjvxAudioNode_mexCall::process_st(jvxLinkDataDescriptor* theData, jvxSize idx_sender_to_receiver, jvxSize idx_receiver_to_sender)

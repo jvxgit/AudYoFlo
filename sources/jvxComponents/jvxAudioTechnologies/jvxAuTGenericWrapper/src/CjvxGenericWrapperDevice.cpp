@@ -650,7 +650,7 @@ CjvxGenericWrapperDevice::feature_class(jvxBitField* ft)
 jvxErrorType
 CjvxGenericWrapperDevice::is_ready(jvxBool* suc, jvxApiString* reasonIfNot)
 {
-	jvxErrorType res = CjvxAudioDevice::is_ready(suc, reasonIfNot);
+	jvxErrorType res = AYF::CjvxAudioDevice::is_ready(suc, reasonIfNot);
 	if(res == JVX_NO_ERROR)
 	{
 		assert(suc);
@@ -1108,7 +1108,7 @@ CjvxGenericWrapperDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 	else
 	{
 		updateSWSamplerateAndBuffersize_nolock(NULL, NULL JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
-		res = CjvxAudioDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+		res = AYF::CjvxAudioDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	}
 
 	return res;
@@ -1120,7 +1120,7 @@ CjvxGenericWrapperDevice::connect_connect_icon(jvxLinkDataDescriptor* theData JV
 	jvxErrorType res = JVX_NO_ERROR;
 
 	// Terminate local processing chain
-	res = CjvxAudioDevice::connect_connect_icon(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	res = AYF::CjvxAudioDevice::connect_connect_icon(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 
 	if (onInit.connectedDevice)
 	{
@@ -1143,7 +1143,7 @@ CjvxGenericWrapperDevice::disconnect_connect_icon(jvxLinkDataDescriptor* theData
 		assert(res == JVX_NO_ERROR);
 	}
 	// Disconnect local chaning side
-	res = CjvxAudioDevice::disconnect_connect_icon(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	res = AYF::CjvxAudioDevice::disconnect_connect_icon(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	return res;
 }
 
@@ -1389,7 +1389,7 @@ CjvxGenericWrapperDevice::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 		return res;
 
 	// Terminate local processing chain
-	CjvxAudioDevice::_test_connect_icon(false JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	AYF::CjvxAudioDevice::_test_connect_icon(false JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 
 	if (onInit.connectedDevice)
 	{
@@ -1405,7 +1405,7 @@ CjvxGenericWrapperDevice::transfer_forward_icon(jvxLinkDataTransferType tp, jvxH
 	jvxErrorType res = JVX_NO_ERROR;
 
 	// Terminate local processing chain
-	res = CjvxAudioDevice::transfer_forward_icon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	res = AYF::CjvxAudioDevice::transfer_forward_icon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 
 	switch (tp)
 	{
@@ -1698,7 +1698,7 @@ CjvxGenericWrapperDevice::transfer_backward_ocon(jvxLinkDataTransferType tp, jvx
 		break;
 	default:
 		// Terminate local processing chain
-		res = CjvxAudioDevice::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+		res = AYF::CjvxAudioDevice::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 
 		switch (tp)
 		{

@@ -23,6 +23,8 @@
 // =====================================================================================
 // ====================================================================================================
 
+namespace AYF {
+
 class CjvxDataConnectionsGroup: public IjvxDataConnectionGroup, public CjvxDataConnectionCommon,
 	public IjvxProperties, public CjvxProperties, 
 	public IjvxConfiguration,
@@ -198,4 +200,6 @@ public:
 	JVX_PROPERTIES_FORWARD_C_CALLBACK_DECLARE(get_chain_prehook);
 };
 
+
+} // namespace AYF
 #endif

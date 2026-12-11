@@ -19,7 +19,7 @@ namespace JVX_PROJECT_NAMESPACE {
 
 
 CjvxNetworkSlaveDevice::CjvxNetworkSlaveDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set_audio_device.formats.push_back(JVX_DATAFORMAT_DATA);
 	parentRef = NULL;
@@ -84,7 +84,7 @@ CjvxNetworkSlaveDevice::~CjvxNetworkSlaveDevice()
 {
 	JVX_TERMINATE_MUTEX(inConnection.channel.safeAccessChannel);
 	JVX_TERMINATE_MUTEX(timingToFile.safeWriteLog);
-	CjvxAudioDevice::terminate();
+	AYF::CjvxAudioDevice::terminate();
 }
 
 void 
@@ -98,7 +98,7 @@ CjvxNetworkSlaveDevice::setReferences(CjvxNetworkSlaveTechnology* par, jvxSize i
 jvxErrorType
 CjvxNetworkSlaveDevice::activate()
 {
-	jvxErrorType res = CjvxAudioDevice::activate();
+	jvxErrorType res = AYF::CjvxAudioDevice::activate();
 	jvxErrorType resL = JVX_NO_ERROR;
 	if(res == JVX_NO_ERROR)
 	{
@@ -202,7 +202,7 @@ CjvxNetworkSlaveDevice::activate()
 jvxErrorType
 CjvxNetworkSlaveDevice::select(IjvxObject* theOwner)
 {
-	jvxErrorType res = CjvxAudioDevice::select( theOwner);
+	jvxErrorType res = AYF::CjvxAudioDevice::select( theOwner);
 	if (res == JVX_NO_ERROR)
 	{
 
@@ -217,7 +217,7 @@ CjvxNetworkSlaveDevice::select(IjvxObject* theOwner)
 jvxErrorType
 CjvxNetworkSlaveDevice::unselect()
 {
-	jvxErrorType res = CjvxAudioDevice::_pre_check_unselect();
+	jvxErrorType res = AYF::CjvxAudioDevice::_pre_check_unselect();
 	if (res == JVX_NO_ERROR)
 	{
 
@@ -225,7 +225,7 @@ CjvxNetworkSlaveDevice::unselect()
 		{
 			parentRef->informDeviceUnselected();
 		}
-		res = CjvxAudioDevice::_unselect();
+		res = AYF::CjvxAudioDevice::_unselect();
 	}
 	return res;
 }
@@ -233,7 +233,7 @@ CjvxNetworkSlaveDevice::unselect()
 jvxErrorType
 CjvxNetworkSlaveDevice::deactivate()
 {
-	jvxErrorType res = CjvxAudioDevice::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxAudioDevice::_pre_check_deactivate();
 	if(res == JVX_NO_ERROR)
 	{
 		// Important: shutdown the socket in a clean way!
@@ -290,7 +290,7 @@ CjvxNetworkSlaveDevice::deactivate()
 		theEventLoop = NULL;
 
 		terminate_tc();
-		CjvxAudioDevice::deactivate();
+		AYF::CjvxAudioDevice::deactivate();
 
 	}
 	return(res);
@@ -312,7 +312,7 @@ CjvxNetworkSlaveDevice::set_property(
 	jvxHandle* ptrStart = NULL;
 	jvxConnectionPrivateTypeEnum fldTypeStart = JVX_CONNECT_PRIVATE_ARG_TYPE_NONE;
 
-	jvxErrorType res = CjvxAudioDevice::set_property(
+	jvxErrorType res = AYF::CjvxAudioDevice::set_property(
 		callGate,
 		rawPtr, ident, trans);
 
@@ -463,13 +463,13 @@ CjvxNetworkSlaveDevice::set_property(
 		if((genNetworkSlave_device::properties_active.ratesselection.globalIdx == propId) &&
 			(genNetworkSlave_device::properties_active.ratesselection.category == category))
 		{
-			CjvxAudioDevice::properties_active.samplerate.value = inConnection.toConnectedPartner.srate;
+			AYF::CjvxAudioDevice::properties_active.samplerate.value = inConnection.toConnectedPartner.srate;
 		}
 
 		if((genNetworkSlave_device::properties_active.sizesselection.globalIdx == propId) &&
 			(genNetworkSlave_device::properties_active.sizesselection.category == category))
 		{
-			CjvxAudioDevice::properties_active.buffersize.value = inConnection.toConnectedPartner.bsize;
+			AYF::CjvxAudioDevice::properties_active.buffersize.value = inConnection.toConnectedPartner.bsize;
 		}
 	}
 	return(res);
@@ -488,7 +488,7 @@ CjvxNetworkSlaveDevice::put_configuration(jvxCallManagerConfiguration* callConf,
 	jvxCallManagerProperties callGate;
 	if (callConf->call_purpose != JVX_CONFIGURATION_PURPOSE_CONFIG_ON_COMPONENT_STARTSTOP)
 	{
-		res = CjvxAudioDevice::put_configuration(callConf, processor, sectionToContainAllSubsectionsForMe, filename, lineno);
+		res = AYF::CjvxAudioDevice::put_configuration(callConf, processor, sectionToContainAllSubsectionsForMe, filename, lineno);
 	}
 
 	if(_common_set_min.theState == JVX_STATE_ACTIVE)
@@ -531,7 +531,7 @@ CjvxNetworkSlaveDevice::get_configuration(jvxCallManagerConfiguration* callConf,
 	jvxErrorType res = JVX_NO_ERROR;
 	if (callConf->call_purpose != JVX_CONFIGURATION_PURPOSE_CONFIG_ON_COMPONENT_STARTSTOP)
 	{
-		res = CjvxAudioDevice::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
+		res = AYF::CjvxAudioDevice::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
 	}
 	if(_common_set_min.theState == JVX_STATE_ACTIVE)
 	{
@@ -752,7 +752,7 @@ jvxErrorType
 CjvxNetworkSlaveDevice::is_ready(jvxBool* suc, jvxApiString* reasonIfNot)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	res = CjvxAudioDevice::is_ready(suc, reasonIfNot);
+	res = AYF::CjvxAudioDevice::is_ready(suc, reasonIfNot);
 	if(res == JVX_NO_ERROR)
 	{
 		assert(suc);
@@ -865,7 +865,7 @@ CjvxNetworkSlaveDevice::prepare()
 jvxErrorType 
 CjvxNetworkSlaveDevice::start()
 {
-	jvxErrorType res = CjvxAudioDevice::start();
+	jvxErrorType res = AYF::CjvxAudioDevice::start();
 	if(res == JVX_NO_ERROR)
 	{
 		// 
@@ -879,7 +879,7 @@ CjvxNetworkSlaveDevice::stop()
 	jvxProtocolHeader* theHeaderOut = NULL;
 	jvxSize sz;
 	jvxErrorType resL = JVX_NO_ERROR;
-	jvxErrorType res = CjvxAudioDevice::stop(); // <- this should lead to no more messages from IP link since state is switched
+	jvxErrorType res = AYF::CjvxAudioDevice::stop(); // <- this should lead to no more messages from IP link since state is switched
 	if(res == JVX_NO_ERROR)
 	{
 	}
@@ -1977,7 +1977,7 @@ CjvxNetworkSlaveDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 	jvxErrorType res = JVX_NO_ERROR;
 	if (connectionEstablished)
 	{
-		res = CjvxAudioDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+		res = AYF::CjvxAudioDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	}
 	else
 	{

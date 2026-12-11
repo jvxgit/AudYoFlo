@@ -1,6 +1,8 @@
 #ifndef __CJVXCONNECTORBRIDGE_H__
 #define __CJVXCONNECTORBRIDGE_H__
 
+namespace AYF {
+
 template <typename T>
 class CjvxConnectorBridge : public IjvxConnectorBridge
 {
@@ -398,4 +400,6 @@ public:
 	}
 };
 
+
+} // namespace AYF
 #endif

@@ -6,6 +6,8 @@
 #include "common/CjvxProperties.h"
 #include "pcg_CjvxHost_pcg.h"
 
+namespace AYF {
+
 template <class T>
 class CjvxInterfaceFactory : public CjvxDefaultInterfaceFactory<T>,
 		public IjvxToolsHost, public IjvxProperties, public CjvxProperties,
@@ -28,4 +30,6 @@ public:
 
 };
 
+
+} // namespace AYF
 #endif

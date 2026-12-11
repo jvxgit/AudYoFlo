@@ -5,7 +5,7 @@ namespace JVX_PROJECT_NAMESPACE {
 #endif
 
 CjvxNetworkTechnology::CjvxNetworkTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxAudioTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxAudioTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	tp = JVX_CONNECT_SOCKET_TYPE_NONE;
 	numReqDevices = 0;
@@ -21,7 +21,7 @@ jvxErrorType
 CjvxNetworkTechnology::select(IjvxObject* theOwner)
 {
 	jvxErrorType resL = JVX_NO_ERROR;
-	jvxErrorType res = CjvxAudioTechnology::select(theOwner);
+	jvxErrorType res = AYF::CjvxAudioTechnology::select(theOwner);
 
 	if(res == JVX_NO_ERROR)
 	{
@@ -59,7 +59,7 @@ CjvxNetworkTechnology::unselect()
 	{
 		genNetworkMaster_technology::unregister_all(static_cast<CjvxProperties*>(this));
 		genNetworkMaster_technology::deallocate_all();
-		res = CjvxAudioTechnology::unselect();
+		res = AYF::CjvxAudioTechnology::unselect();
 	}
 	return(res);
 }
@@ -70,7 +70,7 @@ CjvxNetworkTechnology::activate()
 	int i;
 	
 	jvxErrorType resL = JVX_NO_ERROR;
-	jvxErrorType res = CjvxAudioTechnology::activate();
+	jvxErrorType res = AYF::CjvxAudioTechnology::activate();
 	
 	int cnt = 0;
 	if(res == JVX_NO_ERROR)
@@ -168,7 +168,7 @@ CjvxNetworkTechnology::set_property(jvxCallManagerProperties& callGate,
 	const jvx::propertyAddress::IjvxPropertyAddress& ident,
 	const jvx::propertyDetail::CjvxTranferDetail& trans)
 {
-	jvxErrorType res = CjvxAudioTechnology::set_property(
+	jvxErrorType res = AYF::CjvxAudioTechnology::set_property(
 		callGate,
 		rawPtr, ident, trans);
 	

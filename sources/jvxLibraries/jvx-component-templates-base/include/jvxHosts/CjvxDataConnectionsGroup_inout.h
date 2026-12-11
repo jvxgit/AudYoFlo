@@ -9,6 +9,8 @@
 #include "jvxHosts/CjvxDataConnectionsGroup_types.h"
 
 // ================================================================================================
+namespace AYF {
+
 template<class T> class oneIOConnector  
 {
 public:
@@ -57,4 +59,6 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_output_connector(IjvxOutputConnectorSelect* ref) override;
 };
 
+
+} // namespace AYF
 #endif

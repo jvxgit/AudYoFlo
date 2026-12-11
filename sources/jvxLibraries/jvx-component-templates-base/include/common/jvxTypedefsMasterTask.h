@@ -1,6 +1,8 @@
 #ifndef __JVXTYPEDEFSMASTERTASK_H__
 #define __JVXTYPEDEFSMASTERTASK_H__
 
+namespace AYF {
+
 struct jvxOneMasterTask
 	{
 		std::string nmMaster;
@@ -24,4 +26,6 @@ struct jvxOneMasterTask
 		// std::vector<jvxOneVariableConnectorTaskDefinition> variableTasksDefines;
 	} jvxOneMasterCollection;
 	
+
+} // namespace AYF
 #endif

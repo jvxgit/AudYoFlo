@@ -6,9 +6,9 @@
 // class CayfViNCameraConvert
 
 CayfViNCameraConvert::CayfViNCameraConvert(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
-	CjvxVideoNodeTpl<CjvxBareNode1ioRearrange>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxVideoNodeTpl<AYF::CjvxBareNode1ioRearrange>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
-	neg_output.negBehavior = CjvxNegotiate_common::negBehaviorType::JVX_BEHAVIOR_VIDEO;
+	neg_output.negBehavior = AYF::CjvxNegotiate_common::negBehaviorType::JVX_BEHAVIOR_VIDEO;
 }
 
 CayfViNCameraConvert::~CayfViNCameraConvert()
@@ -18,7 +18,7 @@ CayfViNCameraConvert::~CayfViNCameraConvert()
 jvxErrorType 
 CayfViNCameraConvert::activate()
 {
-	jvxErrorType res = CjvxVideoNodeTpl<CjvxBareNode1ioRearrange>::activate();
+	jvxErrorType res = AYF::CjvxVideoNodeTpl<AYF::CjvxBareNode1ioRearrange>::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		genCameraConvert_node::init_all();
@@ -34,7 +34,7 @@ CayfViNCameraConvert::activate()
 jvxErrorType 
 CayfViNCameraConvert::deactivate()
 {
-	jvxErrorType res = CjvxVideoNodeTpl<CjvxBareNode1ioRearrange>::deactivate();
+	jvxErrorType res = AYF::CjvxVideoNodeTpl<AYF::CjvxBareNode1ioRearrange>::deactivate();
 	if (res == JVX_NO_ERROR)
 	{
 		genCameraConvert_node::unregister_callbacks(this);
@@ -60,7 +60,7 @@ CayfViNCameraConvert::connect_connect_icon(jvxLinkDataDescriptor* theData JVX_CO
 jvxErrorType 
 CayfViNCameraConvert::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(var))
 {
-	jvxErrorType res = CjvxVideoNodeTpl<CjvxBareNode1ioRearrange>::test_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(var));
+	jvxErrorType res = AYF::CjvxVideoNodeTpl<AYF::CjvxBareNode1ioRearrange>::test_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(var));
 	neg_output._pop_constraints();
 	return res;
 }
@@ -68,7 +68,7 @@ CayfViNCameraConvert::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(var))
 jvxErrorType 
 CayfViNCameraConvert::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHandle* data JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
-	jvxErrorType res = CjvxVideoNodeTpl<CjvxBareNode1ioRearrange>::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));	
+	jvxErrorType res = AYF::CjvxVideoNodeTpl<AYF::CjvxBareNode1ioRearrange>::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));	
 	return res;
 }
 
@@ -146,7 +146,7 @@ CayfViNCameraConvert::from_input_to_output()
 		neg_output._update_parameter_fixed(jvxAddressLinkDataEntry::JVX_ADDRESS_NUM_CHANNELS_SHIFT, node_inout._common_set_node_params_a_1io.number_channels);
 		neg_output._update_parameter_fixed(jvxAddressLinkDataEntry::JVX_ADDRESS_SAMPLERATE_SHIFT, node_inout._common_set_node_params_a_1io.samplerate);
 		neg_output._update_parameter_fixed(jvxAddressLinkDataEntry::JVX_ADDRESS_DATAFLOW_SHIFT, node_inout._common_set_node_params_a_1io.data_flow);
-		CjvxVideoNodeTpl<CjvxBareNode1ioRearrange>::update_output_params_from_input_params();
+		AYF::CjvxVideoNodeTpl<AYF::CjvxBareNode1ioRearrange>::update_output_params_from_input_params();
 	}
 }
 

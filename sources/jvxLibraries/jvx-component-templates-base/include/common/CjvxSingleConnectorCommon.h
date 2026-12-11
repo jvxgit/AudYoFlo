@@ -1,6 +1,8 @@
 #ifndef __CJVXSINGLECONNECTORCOMMON_H__
 #define __CJVXSINGLECONNECTORCOMMON_H__
 
+namespace AYF {
+
 class CjvxConnectorOffsetAndMaxChans
 {
 public:
@@ -146,4 +148,6 @@ public:
 	}
 };
 
+
+} // namespace AYF
 #endif

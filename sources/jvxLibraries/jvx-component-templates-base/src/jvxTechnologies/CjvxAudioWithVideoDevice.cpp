@@ -1,5 +1,7 @@
 #include "jvxTechnologies/CjvxAudioWithVideoDevice.h"
 
+namespace AYF {
+
 CjvxAudioWithVideoDevice::CjvxAudioWithVideoDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 	CjvxAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
@@ -197,3 +199,5 @@ CjvxAudioWithVideoDevice::before_connect_chain()
 {
 
 }
+
+} // namespace AYF

@@ -6,6 +6,8 @@
 #include "common/CjvxProperties.h"
 #include "common/CjvxTechnology.h"
 
+namespace AYF {
+
 class CjvxApplicationControllerTechnology: public IjvxTechnology, public CjvxTechnology
 	//, public CjvxProperties
 {
@@ -58,4 +60,6 @@ public:
 
 };
 
+
+} // namespace AYF
 #endif

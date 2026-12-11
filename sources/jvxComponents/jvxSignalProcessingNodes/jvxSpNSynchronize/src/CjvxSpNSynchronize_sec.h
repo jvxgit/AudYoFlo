@@ -25,9 +25,9 @@ enum class jvxSynchronizeBufferMode
 class CjvxSpNSynchronize;
 
 class CjvxSpNSynchronize_sec: 
-	public CjvxSingleInputConnector, public CjvxSingleOutputConnector,
-	public CjvxSingleConnector_report<CjvxSingleInputConnector>,
-	public CjvxSingleConnector_report<CjvxSingleOutputConnector>,
+	public AYF::CjvxSingleInputConnector, public AYF::CjvxSingleOutputConnector,
+	public AYF::CjvxSingleConnector_report<AYF::CjvxSingleInputConnector>,
+	public AYF::CjvxSingleConnector_report<AYF::CjvxSingleOutputConnector>,
 	public IjvxConnectionMaster, public CjvxConnectionMaster,
 	public IjvxConnectionMasterFactory, public CjvxConnectionMasterFactory
 {
@@ -35,8 +35,8 @@ class CjvxSpNSynchronize_sec:
 protected:
 	CjvxSpNSynchronize* referencePtr = nullptr;
 
-	CjvxSimplePropsPars node_output;
-	CjvxSimplePropsPars node_input;
+	AYF::CjvxSimplePropsPars node_output;
+	AYF::CjvxSimplePropsPars node_input;
 
 	jvxBool outputConnectorConnected = false;
 	jvxBool inputConnectorConnected = false;
@@ -131,32 +131,32 @@ public:
 	// Callbacks for input connector
 	// ================================================================================
 
-	jvxErrorType report_selected_connector(CjvxSingleInputConnector* iconn) override;
-	void request_unique_id_start(CjvxSingleInputConnector* iconn, jvxSize* uId) override;
-	jvxErrorType report_started_connector(CjvxSingleInputConnector* iconn) override;
+	jvxErrorType report_selected_connector(AYF::CjvxSingleInputConnector* iconn) override;
+	void request_unique_id_start(AYF::CjvxSingleInputConnector* iconn, jvxSize* uId) override;
+	jvxErrorType report_started_connector(AYF::CjvxSingleInputConnector* iconn) override;
 
-	jvxErrorType report_stopped_connector(CjvxSingleInputConnector* iconn) override;
-	void release_unique_id_stop(CjvxSingleInputConnector* iconn, jvxSize uId) override;
-	jvxErrorType report_unselected_connector(CjvxSingleInputConnector* iconn) override;
+	jvxErrorType report_stopped_connector(AYF::CjvxSingleInputConnector* iconn) override;
+	void release_unique_id_stop(AYF::CjvxSingleInputConnector* iconn, jvxSize uId) override;
+	jvxErrorType report_unselected_connector(AYF::CjvxSingleInputConnector* iconn) override;
 
-	jvxErrorType report_test_connector(CjvxSingleOutputConnector* iconn  JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))override;
-	jvxErrorType report_test_connector(CjvxSingleInputConnector* iconn  JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
+	jvxErrorType report_test_connector(AYF::CjvxSingleOutputConnector* iconn  JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))override;
+	jvxErrorType report_test_connector(AYF::CjvxSingleInputConnector* iconn  JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 
-	void report_process_buffers(CjvxSingleInputConnector* iconn, jvxLinkDataDescriptor& datLink, jvxSize idx_select) override;
+	void report_process_buffers(AYF::CjvxSingleInputConnector* iconn, jvxLinkDataDescriptor& datLink, jvxSize idx_select) override;
 
 	// ================================================================================
 	// Callbacks for output connector
 	// ================================================================================
 
-	jvxErrorType report_selected_connector(CjvxSingleOutputConnector* oconn) override;
-	void request_unique_id_start(CjvxSingleOutputConnector* oconn, jvxSize* uId) override;
-	jvxErrorType report_started_connector(CjvxSingleOutputConnector* oconn) override;
+	jvxErrorType report_selected_connector(AYF::CjvxSingleOutputConnector* oconn) override;
+	void request_unique_id_start(AYF::CjvxSingleOutputConnector* oconn, jvxSize* uId) override;
+	jvxErrorType report_started_connector(AYF::CjvxSingleOutputConnector* oconn) override;
 
-	jvxErrorType report_stopped_connector(CjvxSingleOutputConnector* ioconn) override;
-	void release_unique_id_stop(CjvxSingleOutputConnector* oconn, jvxSize uId) override;
-	jvxErrorType report_unselected_connector(CjvxSingleOutputConnector* oconn) override;
+	jvxErrorType report_stopped_connector(AYF::CjvxSingleOutputConnector* ioconn) override;
+	void release_unique_id_stop(AYF::CjvxSingleOutputConnector* oconn, jvxSize uId) override;
+	jvxErrorType report_unselected_connector(AYF::CjvxSingleOutputConnector* oconn) override;
 
-	void report_process_buffers(CjvxSingleOutputConnector* oconn, jvxLinkDataDescriptor& datLink, jvxSize idx_select) override;
+	void report_process_buffers(AYF::CjvxSingleOutputConnector* oconn, jvxLinkDataDescriptor& datLink, jvxSize idx_select) override;
 
 	// =====================================================================
 	// Link to default master factory and master implementations

@@ -1,14 +1,14 @@
 #include "CjvxSpNMixChainEnterLeave.h"
 
 jvxErrorType
-CjvxSpNMixChainEnterLeave::report_selected_connector(CjvxSingleInputConnector* iconn)
+CjvxSpNMixChainEnterLeave::report_selected_connector(AYF::CjvxSingleInputConnector* iconn)
 {
-	oneConnectorPlusName<CjvxSingleInputConnector> addme;
+	oneConnectorPlusName<AYF::CjvxSingleInputConnector> addme;
 	addme.ioconn = iconn;
 	addme.nmUnique = _common_set_min.theDescription + "-" + 
-		CjvxConnectorCollection < CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::conName + "_" + jvx_size2String(uIdGen++);
+		CjvxConnectorCollection < AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::conName + "_" + jvx_size2String(uIdGen++);
 
-	CjvxConnectorCollection < CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::selectedConnectors[iconn] = addme;
+	CjvxConnectorCollection < AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::selectedConnectors[iconn] = addme;
 	if (_common_set_icon.theData_in)
 	{
 		// All parameters as desired
@@ -25,10 +25,10 @@ CjvxSpNMixChainEnterLeave::report_selected_connector(CjvxSingleInputConnector* i
 }
 
 void
-CjvxSpNMixChainEnterLeave::request_unique_id_start(CjvxSingleInputConnector* iconn, jvxSize* uId)
+CjvxSpNMixChainEnterLeave::request_unique_id_start(AYF::CjvxSingleInputConnector* iconn, jvxSize* uId)
 {
-	auto elm = CjvxConnectorCollection < CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::selectedConnectors.find(iconn);
-	if (elm != CjvxConnectorCollection < CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::selectedConnectors.end())
+	auto elm = CjvxConnectorCollection < AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::selectedConnectors.find(iconn);
+	if (elm != CjvxConnectorCollection < AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::selectedConnectors.end())
 	{
 		if (_common_set.theUniqueId)
 		{
@@ -38,10 +38,10 @@ CjvxSpNMixChainEnterLeave::request_unique_id_start(CjvxSingleInputConnector* ico
 }
 
 void
-CjvxSpNMixChainEnterLeave::release_unique_id_stop(CjvxSingleInputConnector* iconn, jvxSize uId)
+CjvxSpNMixChainEnterLeave::release_unique_id_stop(AYF::CjvxSingleInputConnector* iconn, jvxSize uId)
 {
-	auto elm = CjvxConnectorCollection < CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::selectedConnectors.find(iconn);
-	if (elm != CjvxConnectorCollection < CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::selectedConnectors.end())
+	auto elm = CjvxConnectorCollection < AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::selectedConnectors.find(iconn);
+	if (elm != CjvxConnectorCollection < AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::selectedConnectors.end())
 	{
 		if (_common_set.theUniqueId)
 		{
@@ -52,7 +52,7 @@ CjvxSpNMixChainEnterLeave::release_unique_id_stop(CjvxSingleInputConnector* icon
 
 // This function is called for each single connection. We may search for the entry in the map
 void 
-CjvxSpNMixChainEnterLeave::report_process_buffers(CjvxSingleInputConnector* iconn, jvxHandle** bufferPtrs, const jvxLinkDataDescriptor_con_params& params)
+CjvxSpNMixChainEnterLeave::report_process_buffers(AYF::CjvxSingleInputConnector* iconn, jvxHandle** bufferPtrs, const jvxLinkDataDescriptor_con_params& params)
 {
 	jvxSize i;
 	

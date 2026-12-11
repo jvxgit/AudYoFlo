@@ -20,7 +20,7 @@ oneEntryFileSubtypeWav jvxWavDifferentSubTypes[JVX_WAV_DIFFERENT_TYPES] =
 // =========================================================================================
 
 CjvxAudioFFMpegWriterTechnology::CjvxAudioFFMpegWriterTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
-	CjvxTemplateTechnologyVD<CjvxAudioFFMpegWriterDevice>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxTemplateTechnologyVD<CjvxAudioFFMpegWriterDevice>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	this->numberDevicesInit = 0;
 	this->deviceNamePrefix = "Output File";
@@ -34,7 +34,7 @@ jvxErrorType
 CjvxAudioFFMpegWriterTechnology::activate()
 {
 	// "Jump" over the base class implementation 
-	jvxErrorType res = CjvxTemplateTechnology<CjvxAudioFFMpegWriterDevice>::activate();
+	jvxErrorType res = AYF::CjvxTemplateTechnology<CjvxAudioFFMpegWriterDevice>::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		genFFMpegWriter_technology::init_all();
@@ -50,7 +50,7 @@ CjvxAudioFFMpegWriterTechnology::activate()
 jvxErrorType
 CjvxAudioFFMpegWriterTechnology::deactivate()
 {
-	jvxErrorType res = CjvxTemplateTechnology<CjvxAudioFFMpegWriterDevice>::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxTemplateTechnology<CjvxAudioFFMpegWriterDevice>::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
 		genFFMpegWriter_technology::unregister_callbacks(static_cast<CjvxProperties*>(this), nullptr);
@@ -58,7 +58,7 @@ CjvxAudioFFMpegWriterTechnology::deactivate()
 		genFFMpegWriter_technology::unregister_all(static_cast<CjvxProperties*>(this));
 		genFFMpegWriter_technology::deallocate_all();
 
-		CjvxTemplateTechnology<CjvxAudioFFMpegWriterDevice>::deactivate();
+		AYF::CjvxTemplateTechnology<CjvxAudioFFMpegWriterDevice>::deactivate();
 	}
 	return res;
 }
@@ -67,7 +67,7 @@ jvxErrorType
 CjvxAudioFFMpegWriterTechnology::return_device(IjvxDevice* dev)
 {
 	// If we are here, the device was returned. We ay remove it here!
-	jvxErrorType res = CjvxTemplateTechnologyVD<CjvxAudioFFMpegWriterDevice>::return_device(dev);
+	jvxErrorType res = AYF::CjvxTemplateTechnologyVD<CjvxAudioFFMpegWriterDevice>::return_device(dev);
 	if (res == JVX_NO_ERROR)
 	{
 		auto elm = lstDevType.find(dev);

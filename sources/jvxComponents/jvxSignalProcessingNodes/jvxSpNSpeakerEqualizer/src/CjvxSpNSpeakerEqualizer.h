@@ -3,7 +3,7 @@
 #include "pcg_exports_node.h"
 #include "jvxAudioFftEqualizer/CjvxAudioFftEqualizer.h"
 
-class CjvxSpNSpeakerEqualizer : public CjvxBareNode1io, public CjvxAudioFftEqualizer, public genSpeakerEqualizer_node
+class CjvxSpNSpeakerEqualizer : public AYF::CjvxBareNode1io, public CjvxAudioFftEqualizer, public genSpeakerEqualizer_node
 {
 
 private:

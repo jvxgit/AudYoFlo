@@ -15,7 +15,7 @@
 #include "pcg_exports_device.h"
 
 class CjvxPortAudioDevice: 
-	public CjvxAudioDevice,  
+	public AYF::CjvxAudioDevice,  
 	public genPortAudio_device
 {
 	/*

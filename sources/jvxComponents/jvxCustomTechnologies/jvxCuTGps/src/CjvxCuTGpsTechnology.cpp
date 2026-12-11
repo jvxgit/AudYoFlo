@@ -2,7 +2,7 @@
 #include "CjvxCuTGpsDevice.h"
 
 CjvxCuTGpsTechnology::CjvxCuTGpsTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-	CjvxGenericRs232Technology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxGenericRs232Technology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_CUSTOM_TECHNOLOGY);
 	// numPortsPolled = 20;
@@ -14,7 +14,7 @@ CjvxCuTGpsTechnology::~CjvxCuTGpsTechnology()
 {
 }
 
-CjvxGenericConnectionDevice*
+AYF::CjvxGenericConnectionDevice*
 CjvxCuTGpsTechnology::allocate_device(const std::string& pName, jvxSize id)
 {
 	std::string devName = "Gps device at port <" + pName + ">";

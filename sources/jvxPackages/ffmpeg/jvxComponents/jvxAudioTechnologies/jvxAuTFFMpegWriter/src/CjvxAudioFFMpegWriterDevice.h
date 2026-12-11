@@ -27,7 +27,7 @@ enum class jvxAudioFFMpegWriteFiletype
 class CjvxAudioFFMpegWriterTechnology;
 
 class CjvxAudioFFMpegWriterDevice :
-	public CjvxAudioDevice,
+	public AYF::CjvxAudioDevice,
     public genFFMpegWriter_device
 {
 	friend class CjvxAudioFFMpegWriterTechnology;

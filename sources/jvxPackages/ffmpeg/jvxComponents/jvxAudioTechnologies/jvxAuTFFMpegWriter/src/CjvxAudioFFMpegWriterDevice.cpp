@@ -6,7 +6,7 @@
 
 
 CjvxAudioFFMpegWriterDevice::CjvxAudioFFMpegWriterDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-		CjvxAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+		AYF::CjvxAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDevice*>(this));
 	_common_set_audio_device.formats.push_back(JVX_DATAFORMAT_BYTE);
@@ -246,7 +246,7 @@ CjvxAudioFFMpegWriterDevice::get_last_error()
 jvxErrorType
 CjvxAudioFFMpegWriterDevice::select(IjvxObject* owner)
 {
-	jvxErrorType res = CjvxAudioDevice::select(owner);
+	jvxErrorType res = AYF::CjvxAudioDevice::select(owner);
 	if (res == JVX_NO_ERROR)
 	{		
 			
@@ -258,7 +258,7 @@ CjvxAudioFFMpegWriterDevice::select(IjvxObject* owner)
 jvxErrorType
 CjvxAudioFFMpegWriterDevice::unselect()
 {
-	jvxErrorType res = CjvxAudioDevice::unselect();
+	jvxErrorType res = AYF::CjvxAudioDevice::unselect();
 	if (res == JVX_NO_ERROR)
 	{
 	}
@@ -269,7 +269,7 @@ jvxErrorType
 CjvxAudioFFMpegWriterDevice::activate()
 {
 	jvxSize cnt = 0;
-	jvxErrorType res = CjvxAudioDevice::activate();
+	jvxErrorType res = AYF::CjvxAudioDevice::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		genFFMpegWriter_device::init_all();
@@ -364,7 +364,7 @@ CjvxAudioFFMpegWriterDevice::deactivate()
 			nullptr);
 		genFFMpegWriter_device::unregister_all(static_cast<CjvxProperties*>(this));
 		genFFMpegWriter_device::deallocate_all();
-		res = CjvxAudioDevice::deactivate();
+		res = AYF::CjvxAudioDevice::deactivate();
 
 
 	}
@@ -397,7 +397,7 @@ this->updateDependentVariables_lock(-1, JVX_PROPERTY_CATEGORY_PREDEFINED, true);
 jvxErrorType
 CjvxAudioFFMpegWriterDevice::prepare()
 {
-	jvxErrorType res = CjvxAudioDevice::prepare();
+	jvxErrorType res = AYF::CjvxAudioDevice::prepare();
 
 	if (res == JVX_NO_ERROR)
 	{        		
@@ -409,7 +409,7 @@ CjvxAudioFFMpegWriterDevice::prepare()
 jvxErrorType
 CjvxAudioFFMpegWriterDevice::postprocess()
 {
-	jvxErrorType res = CjvxAudioDevice::postprocess();
+	jvxErrorType res = AYF::CjvxAudioDevice::postprocess();
 	jvxSize numNotDeallocated = 0;
 	jvxErrorType resL;
 	if (res == JVX_NO_ERROR)
@@ -428,7 +428,7 @@ CjvxAudioFFMpegWriterDevice::put_configuration(jvxCallManagerConfiguration* call
 	std::vector<std::string> warnings;
 
 	// Read all parameters for base class
-	CjvxAudioDevice::put_configuration(callConf, processor, sectionToContainAllSubsectionsForMe, filename, lineno);
+	AYF::CjvxAudioDevice::put_configuration(callConf, processor, sectionToContainAllSubsectionsForMe, filename, lineno);
 
 	if (this->_common_set_min.theState == JVX_STATE_ACTIVE)
 	{
@@ -441,7 +441,7 @@ jvxErrorType
 CjvxAudioFFMpegWriterDevice::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	// Write all parameters from base class
-    CjvxAudioDevice::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
+    AYF::CjvxAudioDevice::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
 
 	return (JVX_NO_ERROR);
 }
@@ -449,10 +449,10 @@ CjvxAudioFFMpegWriterDevice::get_configuration(jvxCallManagerConfiguration* call
 jvxErrorType 
 CjvxAudioFFMpegWriterDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	jvxErrorType res =  CjvxAudioDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res =  AYF::CjvxAudioDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res == JVX_ERROR_REQUEST_CALL_AGAIN)
 	{
-		res = CjvxAudioDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+		res = AYF::CjvxAudioDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	}
 	return res;
 }
@@ -943,7 +943,7 @@ CjvxAudioFFMpegWriterDevice::transfer_forward_icon(jvxLinkDataTransferType tp, j
 		assert(inThreadInit);
 		writer_allocate_core();
 	}
-	res = CjvxAudioDevice::transfer_forward_icon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	res = AYF::CjvxAudioDevice::transfer_forward_icon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		if (tp == JVX_LINKDATA_TRANSFER_REQUEST_THREAD_TERM_POSTRUN)
@@ -987,7 +987,7 @@ CjvxAudioFFMpegWriterDevice::set_property(jvxCallManagerProperties& callGate,
 	const jvx::propertyAddress::IjvxPropertyAddress& ident,
 	const jvx::propertyDetail::CjvxTranferDetail& trans)
 {
-	return CjvxAudioDevice::set_property(callGate,
+	return AYF::CjvxAudioDevice::set_property(callGate,
 		rawPtr, ident, trans);	
 }
 

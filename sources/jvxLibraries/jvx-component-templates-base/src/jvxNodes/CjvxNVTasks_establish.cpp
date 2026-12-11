@@ -3,6 +3,8 @@
 
 // =================================================================================
 
+namespace AYF {
+
 jvxErrorType 
 CjvxNVTasks::report_select_input_vtask(
 	jvxSize ctxtIdx,
@@ -537,3 +539,5 @@ CjvxNVTasks::attach_single_output_connector(
 }
 
 // ====================================================================================
+
+} // namespace AYF

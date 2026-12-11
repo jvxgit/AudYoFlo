@@ -47,7 +47,7 @@ extern "C"
  *
  */
 class JVX_ASYNCIO_CLASSNAME:
-	public CjvxBareNtask, public IjvxManipulate,
+	public AYF::CjvxBareNtask, public IjvxManipulate,
 	public IjvxConnectionMaster, public CjvxConnectionMaster,
 	public IjvxConnectionMasterFactory, public CjvxConnectionMasterFactory,
 	public genSPAsyncio_node
@@ -68,8 +68,8 @@ private:
 
 	autoConfigurationMode auto_mode = autoConfigurationMode::JVX_ASYNC_MODE_PRIMARY_MASTER;
 
-	CjvxNegotiate_input neg_secondary_input ;
-	CjvxNegotiate_output neg_secondary_output;
+	AYF::CjvxNegotiate_input neg_secondary_input ;
+	AYF::CjvxNegotiate_output neg_secondary_output;
 
 	/*
 	jvxCommonSetNodeParams _common_set_node_params_sec;
@@ -121,8 +121,8 @@ private:
 	} inProcessing;
 
 #ifdef JVX_NTASK_ENABLE_LOGFILE
-	Cjvx_logfile_core logWriter_main_signal;
-	Cjvx_logfile_core logWriter_timing;
+	AYF::Cjvx_logfile_core logWriter_main_signal;
+	AYF::Cjvx_logfile_core logWriter_timing;
 	jvxSize idMainIn = JVX_SIZE_UNSELECTED;
 	jvxSize idMainOut = JVX_SIZE_UNSELECTED;
 	jvxSize idTiming = JVX_SIZE_UNSELECTED;
@@ -161,23 +161,23 @@ public:
 	virtual jvxErrorType test_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb)) override;
 
 	jvxErrorType test_connect_icon_ntask(jvxLinkDataDescriptor* theData_in, jvxLinkDataDescriptor* theData_out, jvxSize idCtxt,
-		CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
+		AYF::CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 	jvxErrorType test_connect_ocon_ntask(jvxLinkDataDescriptor* theData_out,
 		jvxSize idCtxt, IjvxInputConnector* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 
 	jvxErrorType transfer_backward_ocon_ntask(jvxLinkDataTransferType tp, jvxHandle* data, jvxLinkDataDescriptor* theData_out,
-			jvxLinkDataDescriptor* theData_in, jvxSize idCtxt, CjvxInputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))override;
+			jvxLinkDataDescriptor* theData_in, jvxSize idCtxt, AYF::CjvxInputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))override;
 	jvxErrorType transfer_forward_icon_ntask(jvxLinkDataTransferType tp, jvxHandle* data, jvxLinkDataDescriptor* theData_in,
-			jvxLinkDataDescriptor* theData_out, jvxSize idCtxt, CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))override;
+			jvxLinkDataDescriptor* theData_out, jvxSize idCtxt, AYF::CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))override;
 
 	jvxErrorType prepare_connect_icon_ntask(jvxLinkDataDescriptor* theData_in, jvxLinkDataDescriptor* theData_out, jvxSize idCtxt,
-		CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
+		AYF::CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 	jvxErrorType start_connect_icon_ntask(jvxLinkDataDescriptor* theData_in, jvxLinkDataDescriptor* theData_out, jvxSize idCtxt,
-		CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
+		AYF::CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 	jvxErrorType stop_connect_icon_ntask(jvxLinkDataDescriptor* theData_in, jvxLinkDataDescriptor* theData_out, jvxSize idCtxt,
-		CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
+		AYF::CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 	jvxErrorType postprocess_connect_icon_ntask(jvxLinkDataDescriptor* theData_in, jvxLinkDataDescriptor* theData_out, jvxSize idCtxt,
-		CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
+		AYF::CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 
 #include "codeFragments/simplify/jvxConnectorMasterFactory_simplify.h"
 	// =====================================================================
@@ -217,7 +217,7 @@ public:
 	// =====================================================================
 
 	jvxErrorType process_buffers_icon_ntask(jvxLinkDataDescriptor* theData_in, jvxLinkDataDescriptor* theData_out, jvxSize idCtxt,
-		CjvxOutputConnectorNtask* refto, jvxSize mt_mask, jvxSize idx_stage) override;
+		AYF::CjvxOutputConnectorNtask* refto, jvxSize mt_mask, jvxSize idx_stage) override;
 
 	// =====================================================================================
 	// =====================================================================================

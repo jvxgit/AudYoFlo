@@ -1,13 +1,13 @@
 #include "CjvxSpNMixChainEnterLeave.h"
 
 jvxErrorType
-CjvxSpNMixChainEnterLeave::report_selected_connector(CjvxSingleOutputConnector* oconn)
+CjvxSpNMixChainEnterLeave::report_selected_connector(AYF::CjvxSingleOutputConnector* oconn)
 {
-	oneConnectorPlusName<CjvxSingleOutputConnector> addme;
+	AYF::oneConnectorPlusName<AYF::CjvxSingleOutputConnector> addme;
 	addme.ioconn = oconn;
-	addme.nmUnique = _common_set_min.theDescription + "-" + CjvxConnectorCollection < CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::conName + "_" + jvx_size2String(uIdGen++);
+	addme.nmUnique = _common_set_min.theDescription + "-" + AYF::CjvxConnectorCollection < AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::conName + "_" + jvx_size2String(uIdGen++);
 
-	CjvxConnectorCollection < CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::selectedConnectors[oconn] = addme;
+	AYF::CjvxConnectorCollection < AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::selectedConnectors[oconn] = addme;
 	if (_common_set_icon.theData_in)
 	{
 		// All parameters as desired
@@ -24,7 +24,7 @@ CjvxSpNMixChainEnterLeave::report_selected_connector(CjvxSingleOutputConnector* 
 }
 
 jvxErrorType
-CjvxSpNMixChainEnterLeave::report_test_connector(CjvxSingleOutputConnector* oconn JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
+CjvxSpNMixChainEnterLeave::report_test_connector(AYF::CjvxSingleOutputConnector* oconn JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxComponentIdentification cpId;
 	jvxErrorType res = JVX_ERROR_ELEMENT_NOT_FOUND;
@@ -44,7 +44,7 @@ CjvxSpNMixChainEnterLeave::report_test_connector(CjvxSingleOutputConnector* ocon
 // This function is called for each single connection. We may search for the entry in the map.
 // The output field is passed in bufferPtrs and the corresponding parameters in params.
 void
-CjvxSpNMixChainEnterLeave::report_process_buffers(CjvxSingleOutputConnector* oconn, jvxLinkDataDescriptor& datOutThisConnector, jvxSize idxStage)
+CjvxSpNMixChainEnterLeave::report_process_buffers(AYF::CjvxSingleOutputConnector* oconn, jvxLinkDataDescriptor& datOutThisConnector, jvxSize idxStage)
 {
 	jvxSize i;
 
@@ -91,7 +91,7 @@ CjvxSpNMixChainEnterLeave::transfer_backward_ocon(jvxLinkDataTransferType tp, jv
 			return JVX_NO_ERROR;
 		}
 	}
-	return CjvxBareNode1ioRearrange::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	return AYF::CjvxBareNode1ioRearrange::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 }
 
 jvxErrorType 
@@ -106,5 +106,5 @@ CjvxSpNMixChainEnterLeave::transfer_forward_icon(jvxLinkDataTransferType tp, jvx
 			return JVX_NO_ERROR;
 		}
 	}
-	return CjvxBareNode1ioRearrange::transfer_forward_icon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	return AYF::CjvxBareNode1ioRearrange::transfer_forward_icon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 }

@@ -1,6 +1,8 @@
 #include "jvxDevices/CjvxBareDeviceNtask.h"
 #include "jvxDevices/CjvxMaster_Ntask.h"
 
+namespace AYF {
+
 CjvxBareDeviceNtask::CjvxBareDeviceNtask(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
@@ -355,4 +357,6 @@ CjvxBareDeviceNtask::is_ready_master_id(jvxBool* is_ready, jvxApiString* reasoni
 {
 	return this->is_ready(is_ready, reasonifnot);
 }
+
+} // namespace AYF
 

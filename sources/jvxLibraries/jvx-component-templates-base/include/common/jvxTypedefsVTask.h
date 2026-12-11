@@ -2,6 +2,8 @@
 #define __JVXTYPEDEFSVTASL_H__
 
 #include "common/CjvxNegotiate.h"
+namespace AYF {
+
 	class CjvxInputConnectorVtask;
 	class CjvxOutputConnectorVtask;
 	JVX_INTERFACE IjvxInputOutputConnectorVtask;
@@ -74,5 +76,7 @@
 		};
 	};	
 	
+
+} // namespace AYF
 #endif
 	

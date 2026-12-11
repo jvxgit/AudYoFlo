@@ -4,6 +4,8 @@
 #include "jvx.h"
 #include "jvxNodes/CjvxInputOutputConnector_NVtask.h"
 
+namespace AYF {
+
 JVX_INTERFACE IjvxInputMultiConnectorVtask
 {
 public:
@@ -381,4 +383,6 @@ public:
 	virtual jvxErrorType return_connected_ocon(IjvxOutputConnector* ocon, jvxConnectorSelectType sel = jvxConnectorSelectType::JVX_CONNECTOR_SELECT_CONNECTABLE, jvxHandle* ctxt = nullptr) override;
 };
 
+
+} // namespace AYF
 #endif

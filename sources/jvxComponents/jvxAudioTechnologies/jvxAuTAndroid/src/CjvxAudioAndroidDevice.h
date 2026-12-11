@@ -11,7 +11,7 @@
 
 class CjvxAudioAndroidTechnology;
 
-class CjvxAudioAndroidDevice : public CjvxAudioDevice, public IjvxConfigurationDone,
+class CjvxAudioAndroidDevice : public AYF::CjvxAudioDevice, public IjvxConfigurationDone,
 	public genAndroid_device
 #ifndef JVX_USE_PART_ANDROIDAUDIO_NO_API
 	, public oboe::AudioStreamDataCallback
@@ -135,7 +135,7 @@ public:
 	void timerCallback();
 
 #define JVX_INTERFACE_SUPPORT_CONFIGURATION_DONE
-#define JVX_INTERFACE_SUPPORT_BASE_CLASS CjvxAudioDevice
+#define JVX_INTERFACE_SUPPORT_BASE_CLASS AYF::CjvxAudioDevice
 
 #include "codeFragments/simplify/jvxHiddenInterface_simplify.h"
 

@@ -2,6 +2,8 @@
 
 #include "jvxAppCtrNodes/CjvxAppCtrNode.h"
 
+namespace AYF {
+
 CjvxApplicationControllerNode::CjvxApplicationControllerNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 	CjvxTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
@@ -57,4 +59,6 @@ CjvxApplicationControllerTechnology::deactivate()
 	}
 	return(res);
 }
+
+} // namespace AYF
 

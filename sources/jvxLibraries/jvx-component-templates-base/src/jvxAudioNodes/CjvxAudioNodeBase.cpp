@@ -1,5 +1,7 @@
 #include "jvxAudioNodes/CjvxAudioNodeBase.h"
 
+namespace AYF {
+
 CjvxAudioNodeBase::CjvxAudioNodeBase(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
 {
@@ -648,4 +650,6 @@ CjvxAudioNodeBase::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHandle*
 	}
 	return res;
 };
+
+} // namespace AYF
 

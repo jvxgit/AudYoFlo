@@ -15,9 +15,8 @@
 #include "jvxHosts/CjvxInterfaceHostTpl.h"
 #include "jvx-helpers.h"
 
-#ifdef JVX_PROJECT_NAMESPACE
-namespace JVX_PROJECT_NAMESPACE {
-#endif
+
+namespace AYF {
 
 template <class T>
 class CjvxFactoryHostTpl : public T
@@ -731,4 +730,6 @@ public:
 #include "codeFragments/simplify/jvxInterfaceReference_simplify.h"
 };
 
+
+} // namespace AYF
 #endif

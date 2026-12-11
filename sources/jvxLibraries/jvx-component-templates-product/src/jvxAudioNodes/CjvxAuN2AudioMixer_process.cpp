@@ -4,9 +4,9 @@
 
 jvxErrorType
 CjvxAuN2AudioMixer::prepare_connect_icon_ntask(jvxLinkDataDescriptor* theData_in, jvxLinkDataDescriptor* theData_out,
-	jvxSize idCtxt, CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
+	jvxSize idCtxt, AYF::CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
-	jvxErrorType res = CjvxNVTasks::prepare_connect_icon_ntask(theData_in, theData_out,
+	jvxErrorType res = AYF::CjvxNVTasks::prepare_connect_icon_ntask(theData_in, theData_out,
 		idCtxt, refto JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	if (res == JVX_NO_ERROR)
 	{
@@ -47,9 +47,9 @@ CjvxAuN2AudioMixer::prepare_connect_icon_ntask(jvxLinkDataDescriptor* theData_in
 
 jvxErrorType
 CjvxAuN2AudioMixer::postprocess_connect_icon_ntask(jvxLinkDataDescriptor* theData_in, jvxLinkDataDescriptor* theData_out,
-	jvxSize idCtxt, CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
+	jvxSize idCtxt, AYF::CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
-	jvxErrorType res = CjvxNVTasks::postprocess_connect_icon_ntask(theData_in, theData_out,
+	jvxErrorType res = AYF::CjvxNVTasks::postprocess_connect_icon_ntask(theData_in, theData_out,
 		idCtxt, refto JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	if (res == JVX_NO_ERROR)
 	{
@@ -211,7 +211,7 @@ CjvxAuN2AudioMixer::copy_data_from_mix_buffers(jvxSize uidconn, const oneBufferD
 
 jvxErrorType
 CjvxAuN2AudioMixer::process_buffers_icon_ntask(jvxLinkDataDescriptor* theData_in, jvxLinkDataDescriptor* theData_out, jvxSize idCtxt,
-	CjvxOutputConnectorNtask* refto, jvxSize mt_mask, jvxSize idx_stage)
+	AYF::CjvxOutputConnectorNtask* refto, jvxSize mt_mask, jvxSize idx_stage)
 {
 	jvxErrorType res = JVX_ERROR_ELEMENT_NOT_FOUND;
 	jvxSize i;

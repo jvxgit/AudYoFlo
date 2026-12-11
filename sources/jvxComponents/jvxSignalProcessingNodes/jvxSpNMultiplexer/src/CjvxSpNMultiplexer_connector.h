@@ -10,7 +10,7 @@ class CjvxSpNMultiplexer;
  * base class, this connector is not the start of a secondary chain but is driven by the
  * multiplexer in the SAME chain as the input connector ("default").
  */
-class CjvxSpNMultiplexerOutputConnector : public CjvxSingleOutputConnector
+class CjvxSpNMultiplexerOutputConnector : public AYF::CjvxSingleOutputConnector
 {
 public:
 	CjvxSpNMultiplexer* parent = nullptr;

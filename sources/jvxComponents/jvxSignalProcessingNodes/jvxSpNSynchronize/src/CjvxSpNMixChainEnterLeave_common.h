@@ -36,7 +36,7 @@ public:
 };
 
 template <class T1, class T2>
-class CjvxConnectorCollection: public CjvxSingleConnector_report<T1>
+class CjvxConnectorCollection: public AYF::CjvxSingleConnector_report<T1>
 {
 public:
 	T2* extra_iocon_gen = nullptr;

@@ -2,7 +2,7 @@
 #include "jvx-helpers-cpp.h"
 
 CjvxAuNChannelRearrange::CjvxAuNChannelRearrange(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-	CjvxBareNode1ioRearrange(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxBareNode1ioRearrange(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_NODE_TYPE_SPECIFIER_TYPE);
 	_common_set.theComponentSubTypeDescriptor = JVX_NODE_TYPE_SPECIFIER_DESCRIPTOR;
@@ -17,7 +17,7 @@ CjvxAuNChannelRearrange::~CjvxAuNChannelRearrange()
 jvxErrorType
 CjvxAuNChannelRearrange::activate()
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::activate();
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		genChannelRearrange_node::init_all();
@@ -32,11 +32,11 @@ CjvxAuNChannelRearrange::activate()
 jvxErrorType
 CjvxAuNChannelRearrange::deactivate()
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{		
 		
-		CjvxBareNode1ioRearrange::deactivate();
+		AYF::CjvxBareNode1ioRearrange::deactivate();
 	}
 	return res;
 }
@@ -45,7 +45,7 @@ CjvxAuNChannelRearrange::deactivate()
 jvxErrorType
 CjvxAuNChannelRearrange::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::test_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::test_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if(res == JVX_NO_ERROR)
 	{
 	}
@@ -55,7 +55,7 @@ CjvxAuNChannelRearrange::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 jvxErrorType 
 CjvxAuNChannelRearrange::accept_input_parameters_start(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::accept_input_parameters_start(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::accept_input_parameters_start(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		// This is important: input and output parameters must be identical except for the 
@@ -75,13 +75,13 @@ CjvxAuNChannelRearrange::accept_input_parameters_start(JVX_CONNECTION_FEEDBACK_T
 jvxErrorType
 CjvxAuNChannelRearrange::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	return CjvxBareNode1ioRearrange::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	return AYF::CjvxBareNode1ioRearrange::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 }
 
 jvxErrorType
 CjvxAuNChannelRearrange::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	return CjvxBareNode1ioRearrange::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	return AYF::CjvxBareNode1ioRearrange::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 }
 
 // ===========================================================================
@@ -191,11 +191,11 @@ CjvxAuNChannelRearrange::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxH
 	case JVX_LINKDATA_TRANSFER_COMPLAIN_DATA_SETTINGS:
 
 		// Forward call to base class
-		return CjvxBareNode1ioRearrange::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+		return AYF::CjvxBareNode1ioRearrange::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 		break;
 
 	default:
-		res = CjvxBareNode1ioRearrange::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+		res = AYF::CjvxBareNode1ioRearrange::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	}
 	return res;
 }
@@ -212,7 +212,7 @@ CjvxAuNChannelRearrange::put_configuration(jvxCallManagerConfiguration* callMan,
 {
 	jvxSize i;
 	std::vector<std::string> warns;
-	jvxErrorType res = CjvxBareNode1ioRearrange::put_configuration(callMan,
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::put_configuration(callMan,
 		processor, sectionToContainAllSubsectionsForMe,
 		filename, lineno);
 	if (res == JVX_NO_ERROR)
@@ -234,7 +234,7 @@ CjvxAuNChannelRearrange::get_configuration(jvxCallManagerConfiguration* callMan,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	std::vector<std::string> warns;
-	jvxErrorType res = CjvxBareNode1ioRearrange::get_configuration(callMan, processor, sectionWhereToAddAllSubsections);;
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::get_configuration(callMan, processor, sectionWhereToAddAllSubsections);;
 	if (res == JVX_NO_ERROR)
 	{
 		genChannelRearrange_node::get_configuration_all(callMan, processor, sectionWhereToAddAllSubsections);

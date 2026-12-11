@@ -1,5 +1,7 @@
 #include "jvxAudioTechnologies/CjvxAudioMasterDevice.h"
 
+namespace AYF {
+
 CjvxAudioMasterDevice::CjvxAudioMasterDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 	CjvxSimpleMasterDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
 {
@@ -616,3 +618,5 @@ CjvxAudioMasterDevice::try_match_settings_backward_ocon(jvxLinkDataDescriptor* l
 	}
 	return res;
 }
+
+} // namespace AYF

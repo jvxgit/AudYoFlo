@@ -1,9 +1,8 @@
 #include "jvx.h"
 #include "jvxSignalProcessingNodes/CjvxSignalProcessingNode.h"
 
-#ifdef JVX_PROJECT_NAMESPACE
-namespace JVX_PROJECT_NAMESPACE {
-#endif
+
+namespace AYF {
 
 JVX_PROCESSINGNODE_CLASSNAME::JVX_PROCESSINGNODE_CLASSNAME(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
@@ -826,6 +825,5 @@ JVX_PROCESSINGNODE_CLASSNAME::log_write_all_channels(jvxLinkDataDescriptor* theD
 }
 #endif
 
-#ifdef JVX_PROJECT_NAMESPACE
-}
-#endif
+} // namespace AYF
+

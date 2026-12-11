@@ -14,9 +14,8 @@
 #include "pcg_CjvxCustomDevice_pcg.h"
 
 
-#ifdef JVX_PROJECT_NAMESPACE
-namespace JVX_PROJECT_NAMESPACE {
-#endif
+
+namespace AYF {
 
 class CjvxCustomDevice: public IjvxDevice, public CjvxDevice, public CjvxObject, 
 	public IjvxProperties, public CjvxProperties,
@@ -144,8 +143,7 @@ public:
 #include "codeFragments/simplify/jvxDevice_simplify.h"
 };
 
-#ifdef JVX_PROJECT_NAMESPACE
-}
-#endif
 
+
+} // namespace AYF
 #endif

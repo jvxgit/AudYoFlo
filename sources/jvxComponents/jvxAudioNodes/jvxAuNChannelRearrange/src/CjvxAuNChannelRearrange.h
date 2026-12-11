@@ -5,7 +5,7 @@
 #include "jvxNodes/CjvxBareNode1ioRearrange.h"
 #include "pcg_exports_node.h"
 
-class CjvxAuNChannelRearrange: public CjvxBareNode1ioRearrange, 
+class CjvxAuNChannelRearrange: public AYF::CjvxBareNode1ioRearrange, 
 	
 	public genChannelRearrange_node
 {

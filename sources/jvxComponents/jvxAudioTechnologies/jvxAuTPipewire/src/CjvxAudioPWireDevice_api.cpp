@@ -190,6 +190,6 @@ CjvxAudioPWireDevice::try_match_settings_backward_ocon(jvxLinkDataDescriptor *ld
                                            &_common_set_ocon.theData_out);
     }
 
-    return CjvxMixDevicesAudioDevice<CjvxAudioPWireDevice>::try_match_settings_backward_ocon(ld_con JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+    return AYF::CjvxMixDevicesAudioDevice<CjvxAudioPWireDevice>::try_match_settings_backward_ocon(ld_con JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 }
 

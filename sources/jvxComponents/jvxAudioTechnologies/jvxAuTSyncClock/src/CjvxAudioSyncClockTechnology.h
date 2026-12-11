@@ -8,7 +8,7 @@
 #include "pcg_exports_technology.h"
 
 class CjvxAudioSyncClockTechnology;
-#define LOCAL_TEMPLATE_BASE_CLASS CjvxTemplateTechnologyInit<CjvxAudioSyncClockDevice, CjvxAudioSyncClockTechnology*>
+#define LOCAL_TEMPLATE_BASE_CLASS AYF::CjvxTemplateTechnologyInit<CjvxAudioSyncClockDevice, CjvxAudioSyncClockTechnology*>
 
 class CjvxAudioSyncClockTechnology :
 	public LOCAL_TEMPLATE_BASE_CLASS,

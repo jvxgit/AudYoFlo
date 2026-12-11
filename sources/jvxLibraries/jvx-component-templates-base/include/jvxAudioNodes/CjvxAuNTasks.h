@@ -8,6 +8,8 @@
 
 #define JVX_SHIFT_OFFSET_SUBMODULE_AUNTASKS 256
 
+namespace AYF {
+
 class CjvxAuNTasks : public CjvxBareNtask, public CjvxAuNTasks_pcg
 {
 
@@ -91,4 +93,6 @@ private:
 	
 };
 
+
+} // namespace AYF
 #endif

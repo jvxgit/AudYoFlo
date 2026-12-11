@@ -4,6 +4,8 @@
 #include "jvx.h"
 #include "jvxNodes/CjvxInputOutputConnector_NVtask.h"
 
+namespace AYF {
+
 class CjvxInputConnectorNtask;
 class CjvxOutputConnectorNtask;
 
@@ -238,4 +240,6 @@ public:
 
 };
 
+
+} // namespace AYF
 #endif

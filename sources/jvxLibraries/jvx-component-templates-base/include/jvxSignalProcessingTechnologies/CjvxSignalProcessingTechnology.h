@@ -7,6 +7,8 @@
 #include "common/CjvxSequencerControl.h"
 #include "common/CjvxTechnology.h"
 
+namespace AYF {
+
 class CjvxSignalProcessingTechnology: public IjvxTechnology, public CjvxTechnology, 
 	public IjvxProperties, public CjvxProperties, 
 	public IjvxSequencerControl, public CjvxSequencerControl
@@ -87,4 +89,6 @@ public:
 
 };
 
+
+} // namespace AYF
 #endif

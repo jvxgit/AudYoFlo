@@ -8,10 +8,10 @@ CjvxAuN2AudioMixer::test_connect_icon_ntask(
 	jvxLinkDataDescriptor* theData_in,
 	jvxLinkDataDescriptor* theData_out,
 	jvxSize idCtxt,
-	CjvxOutputConnectorNtask* refto
+	AYF::CjvxOutputConnectorNtask* refto
 	JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
-	jvxErrorType res = CjvxNVTasks::test_connect_icon_ntask(
+	jvxErrorType res = AYF::CjvxNVTasks::test_connect_icon_ntask(
 		theData_in,
 		theData_out,
 		idCtxt,
@@ -31,7 +31,7 @@ CjvxAuN2AudioMixer::test_connect_icon_vtask(
 	JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 
-	jvxErrorType res = CjvxNVTasks::test_connect_icon_vtask(
+	jvxErrorType res = AYF::CjvxNVTasks::test_connect_icon_vtask(
 		ctxtId,
 		ctxtSubId
 		JVX_CONNECTION_FEEDBACK_CALL_A_NULL);
@@ -39,8 +39,8 @@ CjvxAuN2AudioMixer::test_connect_icon_vtask(
 	{
 		jvxErrorType res = JVX_ERROR_ELEMENT_NOT_FOUND;
 
-		std::list<oneConnectorVTask_use<CjvxOutputConnectorVtask, CjvxNegotiate_output>* > ocon;
-		oneConnectorVTask_use<CjvxInputConnectorVtask, CjvxNegotiate_input>* icon = NULL;
+		std::list<AYF::oneConnectorVTask_use<AYF::CjvxOutputConnectorVtask, AYF::CjvxNegotiate_output>* > ocon;
+		AYF::oneConnectorVTask_use<AYF::CjvxInputConnectorVtask, AYF::CjvxNegotiate_input>* icon = NULL;
 
 		res = find_i_map(ctxtId, ctxtSubId, icon, ocon);
 		if (res == JVX_NO_ERROR)

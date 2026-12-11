@@ -9,7 +9,7 @@
 // ===============================================================================
 
 CjvxAudioCoreAudioDevice::CjvxAudioCoreAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-		CjvxAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+		AYF::CjvxAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDevice*>(this));
 
@@ -65,7 +65,7 @@ CjvxAudioCoreAudioDevice::initialize(std::string description, jvxSize idx, Audio
 jvxErrorType
 CjvxAudioCoreAudioDevice::select(IjvxObject* theOwner)
 {
-	jvxErrorType res = CjvxAudioDevice::select(theOwner);
+	jvxErrorType res = AYF::CjvxAudioDevice::select(theOwner);
 	if (res == JVX_NO_ERROR)
 	{
 	}
@@ -81,7 +81,7 @@ CjvxAudioCoreAudioDevice::select(IjvxObject* theOwner)
 jvxErrorType
 CjvxAudioCoreAudioDevice::unselect()
 {
-	jvxErrorType res = CjvxAudioDevice::unselect();
+	jvxErrorType res = AYF::CjvxAudioDevice::unselect();
 	if (res == JVX_NO_ERROR)
 	{
 	}
@@ -99,7 +99,7 @@ CjvxAudioCoreAudioDevice::activate()
 {
 	jvxSize i,j;
 
-	jvxErrorType res = CjvxAudioDevice::activate();
+	jvxErrorType res = AYF::CjvxAudioDevice::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		genCoreAudio_device::init__properties_active();
@@ -115,7 +115,7 @@ CjvxAudioCoreAudioDevice::activate()
 
 		if (res == JVX_NO_ERROR)
 		{
-			CjvxAudioDevice::updateDependentVariables_lock(1, JVX_PROPERTY_CATEGORY_PREDEFINED, true);
+			AYF::CjvxAudioDevice::updateDependentVariables_lock(1, JVX_PROPERTY_CATEGORY_PREDEFINED, true);
 			updateDependentVariables(-1, JVX_PROPERTY_CATEGORY_PREDEFINED, true);
 		}
 		else
@@ -140,7 +140,7 @@ jvxErrorType
 CjvxAudioCoreAudioDevice::prepare()
 {
 	jvxSize i;
-	jvxErrorType res = CjvxAudioDevice::prepare();
+	jvxErrorType res = AYF::CjvxAudioDevice::prepare();
 	jvxErrorType resL = JVX_NO_ERROR;
 
 	if (res == JVX_NO_ERROR)
@@ -172,7 +172,7 @@ CjvxAudioCoreAudioDevice::prepare()
 jvxErrorType
 CjvxAudioCoreAudioDevice::postprocess()
 {
-	jvxErrorType res = CjvxAudioDevice::postprocess();
+	jvxErrorType res = AYF::CjvxAudioDevice::postprocess();
 	jvxSize numNotDeallocated = 0;
 	//jvxErrorType resL;
 	if (res == JVX_NO_ERROR)
@@ -206,7 +206,7 @@ CjvxAudioCoreAudioDevice::prepare_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb)
     _common_set_ldslave.theData_out.con_data.buffers = NULL;
     _common_set_ldslave.theData_out.con_data.number_buffers = 1;
     _common_set_ldslave.theData_out.con_params.number_channels = _inproc.numInputs;
-    _common_set_ldslave.theData_out.con_params.rate = CjvxAudioDevice::properties_active.samplerate.value;
+    _common_set_ldslave.theData_out.con_params.rate = AYF::CjvxAudioDevice::properties_active.samplerate.value;
 
     // New type of connection by propagating through linked elements
     res = _prepare_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
@@ -368,7 +368,7 @@ CjvxAudioCoreAudioDevice::process_stop_icon(jvxSize idx_stage, jvxBool shift_fwd
 jvxErrorType 
 CjvxAudioCoreAudioDevice::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHandle* data JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
-	return CjvxAudioDevice::transfer_backward_ocon_match_setting(tp, data,
+	return AYF::CjvxAudioDevice::transfer_backward_ocon_match_setting(tp, data,
 								     &genCoreAudio_device::properties_active.ratesselection,
 								     &genCoreAudio_device::properties_active.sizesselection
 								     JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
@@ -384,7 +384,7 @@ CjvxAudioCoreAudioDevice::transfer_backward_ocon(jvxLinkDataTransferType tp, jvx
 jvxErrorType
 CjvxAudioCoreAudioDevice::deactivate()
 {
-	jvxErrorType res = CjvxAudioDevice::deactivate();
+	jvxErrorType res = AYF::CjvxAudioDevice::deactivate();
 	if (res == JVX_NO_ERROR)
 	{
 		this->deactivateCoreAudioProperties();
@@ -423,7 +423,7 @@ CjvxAudioCoreAudioDevice::set_property(jvxCallManagerProperties& callGate,
 	jvxSize i;
 	jvxBool report_update = false;
     Boolean locRes = false;
-	jvxErrorType res = CjvxAudioDevice::set_property(callGate, 
+	jvxErrorType res = AYF::CjvxAudioDevice::set_property(callGate, 
 							 rawPtr, ident, trans);
 
     jvxErrorType resLocal = JVX_NO_ERROR;
@@ -483,7 +483,7 @@ CjvxAudioCoreAudioDevice::put_configuration(jvxCallManagerConfiguration* callCon
 	std::vector<std::string> warnings;
 
 // Read all parameters for base class
-	CjvxAudioDevice::put_configuration(callConf, processor, sectionToContainAllSubsectionsForMe, filename, lineno);
+	AYF::CjvxAudioDevice::put_configuration(callConf, processor, sectionToContainAllSubsectionsForMe, filename, lineno);
 
 	if (this->_common_set_min.theState == JVX_STATE_ACTIVE)
 	{
@@ -513,7 +513,7 @@ CjvxAudioCoreAudioDevice::get_configuration(jvxCallManagerConfiguration* callCon
 	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 // Write all parameters from base class
-	CjvxAudioDevice::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
+	AYF::CjvxAudioDevice::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
 
 // Write all parameters from this class
 	genCoreAudio_device::get_configuration__properties_active(callConf, processor, sectionWhereToAddAllSubsections);
@@ -541,7 +541,7 @@ CjvxAudioCoreAudioDevice::updateDependentVariables(jvxSize propId, jvxPropertyCa
 	if (category == JVX_PROPERTY_CATEGORY_PREDEFINED)
 	{
 		if ((propId == genCoreAudio_device::properties_active.ratesselection.globalIdx) ||
-		    (propId == CjvxAudioDevice::properties_active.samplerate.globalIdx) || updateAll)
+		    (propId == AYF::CjvxAudioDevice::properties_active.samplerate.globalIdx) || updateAll)
 		{
 			for (i = 0; i < (int) genCoreAudio_device::properties_active.ratesselection.value.entries.size(); i++)
 			{
@@ -551,10 +551,10 @@ CjvxAudioCoreAudioDevice::updateDependentVariables(jvxSize propId, jvxPropertyCa
 					break;
 				}
 			}
-			CjvxAudioDevice::properties_active.samplerate.value = newValue;
+			AYF::CjvxAudioDevice::properties_active.samplerate.value = newValue;
 
 			_report_property_has_changed(JVX_PROPERTY_CATEGORY_PREDEFINED,
-						     CjvxAudioDevice::properties_active.samplerate.globalIdx, true,0,1,
+						     AYF::CjvxAudioDevice::properties_active.samplerate.globalIdx, true,0,1,
 				JVX_COMPONENT_UNKNOWN, callPurp);
 			_report_property_has_changed(JVX_PROPERTY_CATEGORY_PREDEFINED,
 						     genCoreAudio_device::properties_active.ratesselection.globalIdx, true, 0,1,
@@ -563,7 +563,7 @@ CjvxAudioCoreAudioDevice::updateDependentVariables(jvxSize propId, jvxPropertyCa
 
 		// =================================================================================================
 		if ((propId == genCoreAudio_device::properties_active.sizesselection.globalIdx) ||
-		    (propId == CjvxAudioDevice::properties_active.buffersize.globalIdx) || updateAll)
+		    (propId == AYF::CjvxAudioDevice::properties_active.buffersize.globalIdx) || updateAll)
 		{
 			for (i = 0; i < (int) genCoreAudio_device::properties_active.sizesselection.value.entries.size(); i++)
 			{
@@ -573,13 +573,13 @@ CjvxAudioCoreAudioDevice::updateDependentVariables(jvxSize propId, jvxPropertyCa
 					break;
 				}
 			}
-			CjvxAudioDevice::properties_active.buffersize.value = newValue;
+			AYF::CjvxAudioDevice::properties_active.buffersize.value = newValue;
 
 			this->_report_property_has_changed(JVX_PROPERTY_CATEGORY_PREDEFINED,
 							   genCoreAudio_device::properties_active.sizesselection.globalIdx, true, 0, 1,
 				JVX_COMPONENT_UNKNOWN, callPurp);
 			_report_property_has_changed(JVX_PROPERTY_CATEGORY_PREDEFINED,
-						     CjvxAudioDevice::properties_active.buffersize.globalIdx, true, 0, 1,
+						     AYF::CjvxAudioDevice::properties_active.buffersize.globalIdx, true, 0, 1,
 				JVX_COMPONENT_UNKNOWN, callPurp);
 
 		}

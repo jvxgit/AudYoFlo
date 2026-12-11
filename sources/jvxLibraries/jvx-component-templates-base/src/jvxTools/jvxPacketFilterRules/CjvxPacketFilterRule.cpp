@@ -1,5 +1,7 @@
 #include "jvxTools/jvxPacketFilterRules/CjvxPacketFilterRule.h"
 
+namespace AYF {
+
 CjvxPacketFilterRule::CjvxPacketFilterRule(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
 {
@@ -71,3 +73,5 @@ CjvxPacketFilterRule::terminate()
 {
 	return(JVX_NO_ERROR);
 }
+
+} // namespace AYF

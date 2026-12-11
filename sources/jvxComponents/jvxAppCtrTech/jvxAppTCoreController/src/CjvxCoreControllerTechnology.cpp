@@ -2,7 +2,7 @@
 #include "CjvxCoreControllerDevice.h"
 
 CjvxCoreControllerTechnology::CjvxCoreControllerTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxApplicationControllerTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxApplicationControllerTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxTechnology*>(this));
 	_common_set.thisisme = static_cast<IjvxObject*>(this);	

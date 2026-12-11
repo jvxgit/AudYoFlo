@@ -1,5 +1,7 @@
 #include "jvxGenericRs232Technologies/CjvxGenericRs232Technology.h"
 
+namespace AYF {
+
 CjvxGenericRs232Technology::CjvxGenericRs232Technology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 	CjvxGenericConnectionTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL) 
 {
@@ -51,3 +53,5 @@ CjvxGenericRs232Technology::initializeConnectionCoreModule(IjvxConnection* conn)
 	}
 	return res;
 }
+
+} // namespace AYF

@@ -3,6 +3,8 @@
 
 #include "jvx.h"
 
+namespace AYF {
+
 class CjvxUniqueId
 {
 protected:
@@ -16,4 +18,6 @@ public:
 	jvxErrorType _descriptor_unique_id(jvxSize idOnReturn, jvxApiString* onRet);
 };
 	
+
+} // namespace AYF
 #endif

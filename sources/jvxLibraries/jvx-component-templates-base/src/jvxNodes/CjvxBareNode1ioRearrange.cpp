@@ -1,5 +1,7 @@
 #include "jvxNodes/CjvxBareNode1ioRearrange.h"
 
+namespace AYF {
+
 CjvxBareNode1ioRearrange::CjvxBareNode1ioRearrange(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 	CjvxBareNode1io(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
@@ -226,3 +228,5 @@ CjvxBareNode1ioRearrange::from_input_to_output()
 	// Copy output properties from input properties
 	update_output_params_from_input_params();
 }
+
+} // namespace AYF

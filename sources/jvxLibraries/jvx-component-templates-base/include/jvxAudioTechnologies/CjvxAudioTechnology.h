@@ -6,6 +6,8 @@
 #include "common/CjvxProperties.h"
 #include "common/CjvxTechnology.h"
 
+namespace AYF {
+
 class CjvxAudioTechnology: 
 	public IjvxTechnology, public CjvxTechnology, 
 	public IjvxProperties, public CjvxProperties
@@ -65,4 +67,6 @@ public:
 
 };
 
+
+} // namespace AYF
 #endif

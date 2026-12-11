@@ -37,6 +37,8 @@
 	_common_set_conn_factory.output_connectors[newElmOut.theConnector] = newElmOut;
 */
 
+namespace AYF {
+
 CjvxNVTasks::CjvxNVTasks(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): CjvxBareNtask(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	CjvxVTaskDefinition theVarTask;
@@ -1071,3 +1073,5 @@ CjvxNVTasks::return_connected_ocon(IjvxOutputConnector* oconArg, jvxSize ctxtIdx
 
 	return res;
 }
+
+} // namespace AYF

@@ -1,5 +1,7 @@
 #include "jvxHosts/CjvxFullHost.h"
 
+namespace AYF {
+
 JVX_PROPERTIES_FORWARD_C_CALLBACK_EXECUTE_FULL(CjvxFullHost, cb_command_post_set)
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -220,3 +222,5 @@ CjvxFullHost::detach_property_submodule(IjvxProperties* props)
 	}
 	return JVX_ERROR_INVALID_ARGUMENT;
 }
+
+} // namespace AYF

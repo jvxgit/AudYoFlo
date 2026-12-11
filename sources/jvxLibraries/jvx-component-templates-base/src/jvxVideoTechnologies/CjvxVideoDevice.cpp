@@ -1,8 +1,7 @@
 #include "jvxVideoTechnologies/CjvxVideoDevice.h"
 
-#ifdef JVX_PROJECT_NAMESPACE
-namespace JVX_PROJECT_NAMESPACE {
-#endif
+
+namespace AYF {
 
 CjvxVideoDevice::CjvxVideoDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
 	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
@@ -233,6 +232,5 @@ CjvxVideoDevice::updateDependentVariables_nolock(jvxSize propId, jvxPropertyCate
 	}
 }
 
-#ifdef JVX_PROJECT_NAMESPACE
-}
-#endif
+} // namespace AYF
+

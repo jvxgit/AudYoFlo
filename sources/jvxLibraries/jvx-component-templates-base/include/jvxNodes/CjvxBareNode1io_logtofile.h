@@ -7,6 +7,8 @@
 #include "compatibility/CjvxDataProcessor.h"
 #include "jvxNodes/Cjvx_logfile_core.h"
 
+namespace AYF {
+
 class CjvxBareNode1io_logfile: public CjvxBareNode1ioRearrange
 {
 protected:
@@ -56,4 +58,6 @@ public:
 	jvxErrorType log_postprocess_all_channels();
 };
 
+
+} // namespace AYF
 #endif

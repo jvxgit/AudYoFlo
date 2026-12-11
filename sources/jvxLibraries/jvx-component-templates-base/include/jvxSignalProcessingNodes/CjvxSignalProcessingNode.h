@@ -18,9 +18,6 @@
 #include "CjvxLogSignalsToFile.h"
 #endif
 
-#ifdef JVX_PROJECT_NAMESPACE
-namespace JVX_PROJECT_NAMESPACE {
-#endif
 
 #ifdef JVX_ALL_AUDIO_TO_LOGFILE
 #define JVX_PROCESSINGNODE_CLASSNAME CjvxSignalProcessingNode_logfile
@@ -29,6 +26,8 @@ namespace JVX_PROJECT_NAMESPACE {
 #define JVX_PROCESSINGNODE_CLASSNAME CjvxSignalProcessingNode
 #define JVX_PROCESSINGNODE_CLASSNAME_GEN CjvxSignalProcessingNode_genpcg
 #endif
+
+namespace AYF {
 
 class JVX_PROCESSINGNODE_CLASSNAME: 
 	public IjvxNode, public CjvxObject, 
@@ -188,8 +187,7 @@ virtual jvxErrorType JVX_CALLINGCONVENTION set_property(jvxHandle* fld,
 
 };
 
-#ifdef JVX_PROJECT_NAMESPACE
-}
-#endif
 
+
+} // namespace AYF
 #endif

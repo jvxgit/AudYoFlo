@@ -16,7 +16,7 @@ CjvxAudioSyncClockTechnology::~CjvxAudioSyncClockTechnology()
 jvxErrorType
 CjvxAudioSyncClockTechnology::select(IjvxObject* owner)
 {
-	jvxErrorType res = CjvxTemplateTechnology<CjvxAudioSyncClockDevice>::select(owner);
+	jvxErrorType res = AYF::CjvxTemplateTechnology<CjvxAudioSyncClockDevice>::select(owner);
 	if (res == JVX_NO_ERROR)
 	{
 		genSyncClock_technology::init_all();
@@ -29,12 +29,12 @@ CjvxAudioSyncClockTechnology::select(IjvxObject* owner)
 jvxErrorType
 CjvxAudioSyncClockTechnology::unselect()
 {
-	jvxErrorType res = CjvxTemplateTechnology<CjvxAudioSyncClockDevice>::_pre_check_unselect();
+	jvxErrorType res = AYF::CjvxTemplateTechnology<CjvxAudioSyncClockDevice>::_pre_check_unselect();
 	if (res == JVX_NO_ERROR)
 	{
 		genSyncClock_technology::unregister_all(static_cast<CjvxProperties*>(this));
 		genSyncClock_technology::deallocate_all();
-		res = CjvxTemplateTechnology<CjvxAudioSyncClockDevice>::unselect();
+		res = AYF::CjvxTemplateTechnology<CjvxAudioSyncClockDevice>::unselect();
 	}
 	return res;
 }
@@ -48,7 +48,7 @@ CjvxAudioSyncClockTechnology::activate()
 	{
 		numberDevicesInit = genSyncClock_technology::config_select.number_exposed.value;
 		deviceNamePrefix = "SyncClockDevice";
-		res = CjvxTemplateTechnology<CjvxAudioSyncClockDevice>::activate();
+		res = AYF::CjvxTemplateTechnology<CjvxAudioSyncClockDevice>::activate();
 	}
 	return(res);
 };
@@ -56,10 +56,10 @@ CjvxAudioSyncClockTechnology::activate()
 jvxErrorType
 CjvxAudioSyncClockTechnology::deactivate()
 {
-	jvxErrorType res = CjvxTemplateTechnology<CjvxAudioSyncClockDevice>::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxTemplateTechnology<CjvxAudioSyncClockDevice>::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
-		CjvxTemplateTechnology<CjvxAudioSyncClockDevice>::deactivate();
+		AYF::CjvxTemplateTechnology<CjvxAudioSyncClockDevice>::deactivate();
 	}
 	return res;
 }

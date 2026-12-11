@@ -1,5 +1,7 @@
 #include "jvxGenericSocketTechnologies/CjvxGenericSocketTechnology.h"
 
+namespace AYF {
+
 CjvxGenericSocketTechnology::CjvxGenericSocketTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 	CjvxGenericConnectionTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL) 
 {
@@ -146,3 +148,5 @@ CjvxGenericSocketTechnology::get_configuration(jvxCallManagerConfiguration* call
 	}
 	return JVX_NO_ERROR;
 }
+
+} // namespace AYF

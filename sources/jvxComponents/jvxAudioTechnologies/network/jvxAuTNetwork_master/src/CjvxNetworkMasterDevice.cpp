@@ -19,7 +19,7 @@ namespace JVX_PROJECT_NAMESPACE {
 
 
 CjvxNetworkMasterDevice::CjvxNetworkMasterDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set_audio_device.formats.push_back(JVX_DATAFORMAT_DATA);
 	parentRef = NULL;
@@ -86,7 +86,7 @@ CjvxNetworkMasterDevice::~CjvxNetworkMasterDevice()
 {
 	JVX_TERMINATE_MUTEX(inConnection.channel.safeAccessChannel);
 	JVX_TERMINATE_MUTEX(timingToFile.safeWriteLog);
-	CjvxAudioDevice::terminate();
+	AYF::CjvxAudioDevice::terminate();
 }
 
 void 
@@ -100,7 +100,7 @@ CjvxNetworkMasterDevice::setReferences(CjvxNetworkMasterTechnology* par, jvxSize
 jvxErrorType
 CjvxNetworkMasterDevice::activate()
 {
-	jvxErrorType res = CjvxAudioDevice::activate();
+	jvxErrorType res = AYF::CjvxAudioDevice::activate();
 	jvxErrorType resL = JVX_NO_ERROR;
 	if(res == JVX_NO_ERROR)
 	{
@@ -186,7 +186,7 @@ CjvxNetworkMasterDevice::activate()
 jvxErrorType
 CjvxNetworkMasterDevice::select(IjvxObject* theOwner)
 {
-	jvxErrorType res = CjvxAudioDevice::select( theOwner);
+	jvxErrorType res = AYF::CjvxAudioDevice::select( theOwner);
 	if (res == JVX_NO_ERROR)
 	{
 
@@ -201,7 +201,7 @@ CjvxNetworkMasterDevice::select(IjvxObject* theOwner)
 jvxErrorType
 CjvxNetworkMasterDevice::unselect()
 {
-	jvxErrorType res = CjvxAudioDevice::_pre_check_unselect();
+	jvxErrorType res = AYF::CjvxAudioDevice::_pre_check_unselect();
 	if (res == JVX_NO_ERROR)
 	{
 
@@ -209,7 +209,7 @@ CjvxNetworkMasterDevice::unselect()
 		{
 			parentRef->informDeviceUnselected();
 		}
-		res = CjvxAudioDevice::_unselect();
+		res = AYF::CjvxAudioDevice::_unselect();
 	}
 	return res;
 }
@@ -217,7 +217,7 @@ CjvxNetworkMasterDevice::unselect()
 jvxErrorType
 CjvxNetworkMasterDevice::deactivate()
 {
-	jvxErrorType res = CjvxAudioDevice::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxAudioDevice::_pre_check_deactivate();
 	if(res == JVX_NO_ERROR)
 	{
 		// Important: shutdown the socket in a clean way!
@@ -265,7 +265,7 @@ CjvxNetworkMasterDevice::deactivate()
 		theEventLoop = NULL;
 
 		terminate_tc();
-		CjvxAudioDevice::deactivate();
+		AYF::CjvxAudioDevice::deactivate();
 
 	}
 	return(res);
@@ -285,7 +285,7 @@ CjvxNetworkMasterDevice::set_property(jvxCallManagerProperties& callGate,
 	jvxHandle* ptrStart = NULL;
 	jvxConnectionPrivateTypeEnum fldTypeStart = JVX_CONNECT_PRIVATE_ARG_TYPE_NONE;
 
-	jvxErrorType res = CjvxAudioDevice::set_property(
+	jvxErrorType res = AYF::CjvxAudioDevice::set_property(
 		callGate,rawPtr, ident, trans);
 	if(res == JVX_NO_ERROR)
 	{
@@ -378,13 +378,13 @@ CjvxNetworkMasterDevice::set_property(jvxCallManagerProperties& callGate,
 		if((genNetworkMaster_device::properties_active.ratesselection.globalIdx == propId) &&
 			(genNetworkMaster_device::properties_active.ratesselection.category == category))
 		{
-			CjvxAudioDevice::properties_active.samplerate.value = inConnection.connectedPartner.srate;
+			AYF::CjvxAudioDevice::properties_active.samplerate.value = inConnection.connectedPartner.srate;
 		}
 
 		if((genNetworkMaster_device::properties_active.sizesselection.globalIdx == propId) &&
 			(genNetworkMaster_device::properties_active.sizesselection.category == category))
 		{
-			CjvxAudioDevice::properties_active.buffersize.value = inConnection.connectedPartner.bsize;
+			AYF::CjvxAudioDevice::properties_active.buffersize.value = inConnection.connectedPartner.bsize;
 		}
 	}
 	return(res);
@@ -404,7 +404,7 @@ CjvxNetworkMasterDevice::put_configuration(jvxCallManagerConfiguration* callConf
 	jvxCallManagerProperties callGateLoc;
 	if (callConf->call_purpose != JVX_CONFIGURATION_PURPOSE_CONFIG_ON_COMPONENT_STARTSTOP)
 	{
-		res = CjvxAudioDevice::put_configuration(callConf, processor, sectionToContainAllSubsectionsForMe, filename, lineno);
+		res = AYF::CjvxAudioDevice::put_configuration(callConf, processor, sectionToContainAllSubsectionsForMe, filename, lineno);
 	}
 
 	if(_common_set_min.theState == JVX_STATE_ACTIVE)
@@ -442,7 +442,7 @@ CjvxNetworkMasterDevice::get_configuration(jvxCallManagerConfiguration* callConf
 	jvxErrorType res = JVX_NO_ERROR;
 	if (callConf->call_purpose != JVX_CONFIGURATION_PURPOSE_CONFIG_ON_COMPONENT_STARTSTOP)
 	{
-		res = CjvxAudioDevice::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
+		res = AYF::CjvxAudioDevice::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
 	}
 	if(_common_set_min.theState == JVX_STATE_ACTIVE)
 	{
@@ -623,7 +623,7 @@ jvxErrorType
 CjvxNetworkMasterDevice::is_ready(jvxBool* suc, jvxApiString* reasonIfNot)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	res = CjvxAudioDevice::is_ready(suc, reasonIfNot);
+	res = AYF::CjvxAudioDevice::is_ready(suc, reasonIfNot);
 	if(res == JVX_NO_ERROR)
 	{
 		assert(suc);
@@ -740,7 +740,7 @@ CjvxNetworkMasterDevice::prepare()
 jvxErrorType 
 CjvxNetworkMasterDevice::start()
 {
-	jvxErrorType res = CjvxAudioDevice::start();
+	jvxErrorType res = AYF::CjvxAudioDevice::start();
 	if(res == JVX_NO_ERROR)
 	{
 		// 
@@ -754,7 +754,7 @@ CjvxNetworkMasterDevice::stop()
 	jvxProtocolHeader* theHeaderOut = NULL;
 	jvxSize sz;
 	jvxErrorType resL = JVX_NO_ERROR;
-	jvxErrorType res = CjvxAudioDevice::stop(); // <- this should lead to no more messages from IP link since state is switched
+	jvxErrorType res = AYF::CjvxAudioDevice::stop(); // <- this should lead to no more messages from IP link since state is switched
 	if(res == JVX_NO_ERROR)
 	{
 	}
@@ -797,35 +797,35 @@ CjvxNetworkMasterDevice::constructPropertiesAfterConnect()
 
 	for(i = 0; i < inConnection.connectedPartner.inChannels; i++)
 	{
-		CjvxAudioDevice::properties_active.inputchannelselection.value.entries.push_back(
+		AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.entries.push_back(
 			inConnection.connectedPartner.description +" #" + jvx_size2String(i));
 
-		jvx_bitSet(CjvxAudioDevice::properties_active.inputchannelselection.value.selection(), i);
-		CjvxAudioDevice::properties_active.inputchannelselection.value.exclusive = (jvxBitField)(-1);
+		jvx_bitSet(AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.selection(), i);
+		AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.exclusive = (jvxBitField)(-1);
 	}
 
 	for(i = 0; i < inConnection.connectedPartner.outChannels; i++)
 	{
-		CjvxAudioDevice::properties_active.outputchannelselection.value.entries.push_back(
+		AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.entries.push_back(
 			inConnection.connectedPartner.description +" #" + jvx_size2String(i));
 
-		jvx_bitSet(CjvxAudioDevice::properties_active.outputchannelselection.value.selection(), i);
-		CjvxAudioDevice::properties_active.outputchannelselection.value.exclusive = (jvxBitField)(-1);
+		jvx_bitSet(AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.selection(), i);
+		AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.exclusive = (jvxBitField)(-1);
 	}
 
 	genNetworkMaster_device::properties_active.sizesselection.value.entries.push_back(jvx_int2String(inConnection.connectedPartner.bsize));
 	genNetworkMaster_device::properties_active.sizesselection.value.selection() = 0x1;
 	genNetworkMaster_device::properties_active.sizesselection.isValid = true;
-	CjvxAudioDevice::properties_active.buffersize.value = inConnection.connectedPartner.bsize;
+	AYF::CjvxAudioDevice::properties_active.buffersize.value = inConnection.connectedPartner.bsize;
 
 	genNetworkMaster_device::properties_active.ratesselection.value.entries.push_back(jvx_int2String(inConnection.connectedPartner.srate));
 	genNetworkMaster_device::properties_active.ratesselection.value.selection() = 1;
 	genNetworkMaster_device::properties_active.ratesselection.isValid = true;
-	CjvxAudioDevice::properties_active.samplerate.value = inConnection.connectedPartner.srate;
+	AYF::CjvxAudioDevice::properties_active.samplerate.value = inConnection.connectedPartner.srate;
 
-	CjvxAudioDevice::properties_active.formatselection.value.entries.push_back(jvxDataFormat_txt(inConnection.connectedPartner.format));
-	CjvxAudioDevice::properties_active.formatselection.value.selection() = 1;
-	CjvxAudioDevice::properties_active.formatselection.isValid = true;
+	AYF::CjvxAudioDevice::properties_active.formatselection.value.entries.push_back(jvxDataFormat_txt(inConnection.connectedPartner.format));
+	AYF::CjvxAudioDevice::properties_active.formatselection.value.selection() = 1;
+	AYF::CjvxAudioDevice::properties_active.formatselection.isValid = true;
 
 	this->_unlock_properties_local();
 
@@ -846,30 +846,30 @@ CjvxNetworkMasterDevice::resetPropertiesAfterDisonnect()
 {
 	this->_lock_properties_local();
 
-	CjvxAudioDevice::properties_active.inputchannelselection.value.entries.clear();
-	CjvxAudioDevice::properties_active.inputchannelselection.value.selection() = 0;
-	CjvxAudioDevice::properties_active.inputchannelselection.value.exclusive = 0;
+	AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.entries.clear();
+	AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.selection() = 0;
+	AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.exclusive = 0;
 
-	CjvxAudioDevice::properties_active.outputchannelselection.value.entries.clear();
-	CjvxAudioDevice::properties_active.outputchannelselection.value.selection() = 0;
-	CjvxAudioDevice::properties_active.outputchannelselection.value.exclusive = 0;
+	AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.entries.clear();
+	AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.selection() = 0;
+	AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.exclusive = 0;
 
-	CjvxAudioDevice::properties_active.formatselection.value.selection() = 0;
-	CjvxAudioDevice::properties_active.formatselection.isValid = false;
-	CjvxAudioDevice::properties_active.formatselection.value.entries.clear();
+	AYF::CjvxAudioDevice::properties_active.formatselection.value.selection() = 0;
+	AYF::CjvxAudioDevice::properties_active.formatselection.isValid = false;
+	AYF::CjvxAudioDevice::properties_active.formatselection.value.entries.clear();
 
 	genNetworkMaster_device::properties_active.sizesselection.value.selection() = 0;
 	genNetworkMaster_device::properties_active.sizesselection.isValid = false;
 	genNetworkMaster_device::properties_active.sizesselection.value.entries.clear();
-	CjvxAudioDevice::properties_active.buffersize.value = 1024;
+	AYF::CjvxAudioDevice::properties_active.buffersize.value = 1024;
 
 	genNetworkMaster_device::properties_active.ratesselection.value.selection() = 0;
 	genNetworkMaster_device::properties_active.ratesselection.isValid = false;
 	genNetworkMaster_device::properties_active.ratesselection.value.entries.clear();
-	CjvxAudioDevice::properties_active.samplerate.value = 48000;
+	AYF::CjvxAudioDevice::properties_active.samplerate.value = 48000;
 
 
-	CjvxAudioDevice::properties_active.format.value = JVX_DATAFORMAT_DATA;
+	AYF::CjvxAudioDevice::properties_active.format.value = JVX_DATAFORMAT_DATA;
 
 	this->_unlock_properties_local();
 }

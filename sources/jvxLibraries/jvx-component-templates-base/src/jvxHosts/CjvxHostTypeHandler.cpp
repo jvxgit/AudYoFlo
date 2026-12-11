@@ -2,6 +2,8 @@
 
 
 
+namespace AYF {
+
 template <class T> void
 t_remove_external_component(IjvxObject* theObj, std::vector<oneObjType<T>>& registeredObj,
 	std::map<IjvxObject*, std::string>& staticModulesRem)
@@ -754,4 +756,6 @@ CjvxHostTypeHandler::_remove_all_host_types()
 	_common_set_types.registeredSimpleTypes.clear();
 	return(JVX_NO_ERROR);
 }
+
+} // namespace AYF
 

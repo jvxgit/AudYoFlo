@@ -7,6 +7,8 @@
 #include "common/CjvxSingleConnectorCommon.h"
 #include "common/CjvxNegotiate.h"
 
+namespace AYF {
+
 class CjvxSingleInputConnector;
 
 // ==================================================================================
@@ -130,4 +132,6 @@ public:
 
 
 
+
+} // namespace AYF
 #endif

@@ -1,5 +1,7 @@
 #include "jvxAudioTechnologies/CjvxAudioDevice.h"
 
+namespace AYF {
+
 CjvxAudioDevice::CjvxAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	CjvxSimpleMasterDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
 {
@@ -1093,3 +1095,5 @@ CjvxAudioDevice::adaptNumberInputChannels(jvxSize numChannels)
 return JVX_ERROR_NOT_READY;
 }
 */
+
+} // namespace AYF

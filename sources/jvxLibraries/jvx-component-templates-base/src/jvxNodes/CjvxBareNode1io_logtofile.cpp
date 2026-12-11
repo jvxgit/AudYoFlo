@@ -1,6 +1,8 @@
 #include "jvx.h"
 #include "jvxNodes/CjvxBareNode1io_logtofile.h"
 
+namespace AYF {
+
 CjvxBareNode1io_logfile::CjvxBareNode1io_logfile(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	CjvxBareNode1ioRearrange(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
@@ -194,4 +196,6 @@ CjvxBareNode1io_logfile::set_property(
 	}
 	return res;
 }
+
+} // namespace AYF
 

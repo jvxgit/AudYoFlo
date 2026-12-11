@@ -15,7 +15,7 @@
 class CjvxAudioWindowsTechnology;
 
 class CjvxAudioWindowsDevice: 
-	public CjvxAudioDevice,
+	public AYF::CjvxAudioDevice,
     public genWindows_device
 {
 

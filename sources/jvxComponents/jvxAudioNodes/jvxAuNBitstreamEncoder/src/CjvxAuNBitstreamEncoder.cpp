@@ -25,7 +25,7 @@ CjvxAuNBitstreamEncoder::~CjvxAuNBitstreamEncoder()
 jvxErrorType
 CjvxAuNBitstreamEncoder::select(IjvxObject* parent)
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::select(parent);
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::select(parent);
 	if (res == JVX_NO_ERROR)
 	{
 		genBitstreamEncoder_node_select::init_all();
@@ -40,7 +40,7 @@ CjvxAuNBitstreamEncoder::select(IjvxObject* parent)
 jvxErrorType
 CjvxAuNBitstreamEncoder::unselect()
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::_pre_check_unselect();
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::_pre_check_unselect();
 	if (res == JVX_NO_ERROR)
 	{
 		genBitstreamEncoder_node_select::ext_tools_host.ex_interface.ptr = nullptr;
@@ -48,7 +48,7 @@ CjvxAuNBitstreamEncoder::unselect()
 		genBitstreamEncoder_node_select::unregister_all(this);
 		genBitstreamEncoder_node_select::deallocate_all();
 
-		res = CjvxBareNode1ioRearrange::unselect();
+		res = AYF::CjvxBareNode1ioRearrange::unselect();
 	}
 	return res;
 }
@@ -112,7 +112,7 @@ CjvxAuNBitstreamEncoder::uninstall(IjvxPropertyExtenderSimpleToolsHost* uninstal
 jvxErrorType
 CjvxAuNBitstreamEncoder::activate()
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::activate();
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		jvxSize num = 0;
@@ -163,7 +163,7 @@ CjvxAuNBitstreamEncoder::activate()
 jvxErrorType
 CjvxAuNBitstreamEncoder::deactivate()
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{		
 		// Close any existing connection
@@ -192,7 +192,7 @@ CjvxAuNBitstreamEncoder::deactivate()
 		}
 
 		lstCodecInstances.clear();
-		CjvxBareNode1ioRearrange::deactivate();
+		AYF::CjvxBareNode1ioRearrange::deactivate();
 	}
 	return res;
 }

@@ -1,7 +1,10 @@
 #ifndef __CJVXHOSTINTERACTIONTOOLS_H__
+#define __CJVXHOSTINTERACTIONTOOLS_H__
 
 #include "jvx.h"
 #include "jvxHosts/CjvxHostInteraction.h"
+
+namespace AYF {
 
 template <class T>
 class CjvxHostInteractionTools : public T
@@ -335,5 +338,7 @@ public:
 	}
 
 };
+
+} // namespace AYF
 
 #endif

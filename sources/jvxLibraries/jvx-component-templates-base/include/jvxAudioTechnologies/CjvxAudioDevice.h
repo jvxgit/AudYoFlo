@@ -8,6 +8,8 @@
 #include "pcg_CjvxAudioDevice_pcg.h"
 // #include "pcg_CjvxDeviceCaps_pcg.h"
 
+namespace AYF {
+
 class CjvxAudioDevice: public CjvxSimpleMasterDevice,
 	public IjvxProperties, public CjvxProperties,
 	public IjvxSequencerControl, public CjvxSequencerControl,
@@ -159,4 +161,6 @@ public:
 
 };
 
+
+} // namespace AYF
 #endif

@@ -8,6 +8,8 @@
 #include "jvxHosts/CjvxMinHost.h"
 #include "jvxHosts/CjvxUniqueId.h"
 
+namespace AYF {
+
 class CjvxConnectionMinHost: 
 	public CjvxDefaultInterfaceFactory<IjvxMinHost>,
 	public IjvxDataConnections, public CjvxDataConnections,
@@ -52,4 +54,6 @@ public:
 
 };
 
+
+} // namespace AYF
 #endif

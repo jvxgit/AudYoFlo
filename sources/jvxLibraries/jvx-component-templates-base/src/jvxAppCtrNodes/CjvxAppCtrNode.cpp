@@ -2,6 +2,8 @@
 
 #include "jvxAppCtrNodes/CjvxAppCtrNode.h"
 
+namespace AYF {
+
 CjvxApplicationControllerNode::CjvxApplicationControllerNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
@@ -12,5 +14,7 @@ CjvxApplicationControllerNode::~CjvxApplicationControllerNode()
 {
 	terminate();
 }
+
+} // namespace AYF
 
 

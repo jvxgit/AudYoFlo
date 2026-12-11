@@ -2,7 +2,7 @@
 #include "jvxNodes/CjvxBareNode1io.h"
 #include "pcg_exports_node.h"
 
-class CjvxSpNSimpleZeroCopy : public CjvxBareNode1io, public genSimpleZeroCopy_node
+class CjvxSpNSimpleZeroCopy : public AYF::CjvxBareNode1io, public genSimpleZeroCopy_node
 {
 	 
 private:

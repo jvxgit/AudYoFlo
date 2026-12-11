@@ -7,7 +7,7 @@
 #endif
 
 CjvxPortAudioTechnology::CjvxPortAudioTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxAudioTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxAudioTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxTechnology*>(this));
 	_common_set.thisisme = static_cast<IjvxObject*>(this);
@@ -21,7 +21,7 @@ jvxErrorType
 CjvxPortAudioTechnology::select(IjvxObject* theOwner)
 {
 	jvxSize i;
-	jvxErrorType res = CjvxAudioTechnology::select( theOwner);
+	jvxErrorType res = AYF::CjvxAudioTechnology::select( theOwner);
 	if(res == JVX_NO_ERROR)
 	{
 		genPortAudio_technology::allocate__properties_selected();
@@ -51,7 +51,7 @@ CjvxPortAudioTechnology::activate()
 {
 	jvxSize i;
 	jvxErrorType res = JVX_NO_ERROR;
-	res = CjvxAudioTechnology::activate();
+	res = AYF::CjvxAudioTechnology::activate();
 	if(res == JVX_NO_ERROR)
 	{
 		// For each available device, allocate one object. The device specific part is handled in device objects
@@ -89,7 +89,7 @@ jvxErrorType
 CjvxPortAudioTechnology::deactivate()
 {
 	jvxSize i;
-	jvxErrorType res = CjvxAudioTechnology::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxAudioTechnology::_pre_check_deactivate();
 	if(res == JVX_NO_ERROR)
 	{
 		auto elm = _common_tech_set.lstDevices.begin();
@@ -98,7 +98,7 @@ CjvxPortAudioTechnology::deactivate()
 			delete(elm->hdlDev);
 		}
 		_common_tech_set.lstDevices.clear();
-		CjvxAudioTechnology::deactivate();
+		AYF::CjvxAudioTechnology::deactivate();
 	}
 	return(res);
 }
@@ -110,7 +110,7 @@ CjvxPortAudioTechnology::unselect()
 	if(_common_set_min.theState == JVX_STATE_SELECTED)
 	{
 		Pa_Terminate();
-		res = CjvxAudioTechnology::unselect();
+		res = AYF::CjvxAudioTechnology::unselect();
 	}
 	return(res);
 }

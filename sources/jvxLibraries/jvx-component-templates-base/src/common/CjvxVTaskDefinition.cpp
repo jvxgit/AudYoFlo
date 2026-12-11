@@ -1,6 +1,8 @@
 #include "common/CjvxVTaskDefinition.h"
 #include "jvxNodes/CjvxInputOutputConnector_Vtask.h"
 
+namespace AYF {
+
 CjvxVTaskDefinition::CjvxVTaskDefinition()
 {
 	name = "no_name_set";
@@ -156,4 +158,6 @@ CjvxVTaskDefinition::return_connected_icon(IjvxInputConnector* iconArg, jvxConne
 	}
 	return res;
 }
+
+} // namespace AYF
 

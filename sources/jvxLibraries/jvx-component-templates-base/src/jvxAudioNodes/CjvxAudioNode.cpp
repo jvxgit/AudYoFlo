@@ -1,6 +1,8 @@
 #include "jvx.h"
 #include "jvxAudioNodes/CjvxAudioNode.h"
 
+namespace AYF {
+
 CjvxAudioNode::CjvxAudioNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	CjvxAudioNodeBase(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
@@ -226,4 +228,6 @@ CjvxAudioNode::before_postprocess_receiver_to_sender(jvxLinkDataDescriptor* theD
 
 	return(res);
 };
+
+} // namespace AYF
 

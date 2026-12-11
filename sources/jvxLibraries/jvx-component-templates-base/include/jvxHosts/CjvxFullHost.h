@@ -35,6 +35,8 @@
 
 // ========================================================================================
 
+namespace AYF {
+
 class CjvxFullHost: public CjvxComConHostTpl< CjvxInterfaceHostTplConnections<IjvxHost, CjvxComponentHostTools>>,
 	public IjvxSequencer, public CjvxSequencer,
 	public IjvxPropertyAttach, public IjvxComponentHostExt
@@ -132,4 +134,6 @@ private:
 	
 };
 
+
+} // namespace AYF
 #endif

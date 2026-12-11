@@ -2,6 +2,8 @@
 
 #define JVX_SIZE_GENERIC_CONNECTION_MESSAGE 128
 
+namespace AYF {
+
 CjvxGenericConnectionDevice::CjvxGenericConnectionDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
 	// , embLog.embLog.jvxrtst_local(&embLog.embLog.jvxrtst_bkp_local.jvxos)
@@ -999,3 +1001,5 @@ CjvxGenericConnectionDevice::unlock_channel()
 {
 	JVX_UNLOCK_MUTEX(safeAccessChannel);
 }
+
+} // namespace AYF

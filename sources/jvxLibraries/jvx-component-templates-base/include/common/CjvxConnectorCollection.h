@@ -1,6 +1,8 @@
 #ifndef __CJVXCONNECTORCOLLECTION_H__
 #define __CJVXCONNECTORCOLLECTION_H__
 
+namespace AYF {
+
 JVX_INTERFACE CjvxConnectorCollection_lock
 {
 public:
@@ -133,4 +135,6 @@ public:
 	}
 };
 
+
+} // namespace AYF
 #endif

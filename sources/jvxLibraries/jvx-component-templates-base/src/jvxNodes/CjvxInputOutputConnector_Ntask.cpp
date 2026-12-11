@@ -5,6 +5,8 @@
 // =======================================================================
 // =======================================================================
 
+namespace AYF {
+
 CjvxCommonNtask::CjvxCommonNtask(jvxSize ctxId, const char* descr, IjvxConnectorFactory* par, IjvxInputOutputConnectorNtask* report,
 	IjvxConnectionMaster* aM,
 	IjvxObject* objRef,
@@ -980,3 +982,5 @@ CjvxOutputConnectorNtask::connected_icon(IjvxInputConnector** icon)
 	}
 	return JVX_NO_ERROR;
 }
+
+} // namespace AYF

@@ -16,7 +16,7 @@ class oneDevice;
 class CjvxAudioPWireTechnology;
 
 
-class CjvxAudioPWireDevice: public CjvxMixDevicesAudioDevice<CjvxAudioPWireDevice>, public genPWire_device
+class CjvxAudioPWireDevice: public AYF::CjvxMixDevicesAudioDevice<CjvxAudioPWireDevice>, public genPWire_device
 {
 protected:
 	oneDevice* theDevicehandle = nullptr;

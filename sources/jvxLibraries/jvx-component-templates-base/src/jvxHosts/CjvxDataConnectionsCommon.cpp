@@ -1,5 +1,7 @@
 #include "jvxHosts/CjvxDataConnectionsCommon.h"
 
+namespace AYF {
+
 CjvxDataConnectionCommon::CjvxDataConnectionCommon(
 	CjvxDataConnections* parentArg, 
 	const std::string& nm, 
@@ -703,3 +705,5 @@ CjvxDataConnectionCommon::_remove_dependency(IjvxDataConnectionCommon* dependent
 	dependencies.erase(elm);
 	return JVX_NO_ERROR;
 }
+
+} // namespace AYF

@@ -10,6 +10,8 @@
 
 // #include "pcg_CjvxDeviceCaps_pcg.h"
 
+namespace AYF {
+
 class CjvxAudioMasterDevice : public CjvxSimpleMasterDevice,
 	public IjvxProperties, public CjvxProperties,
 	public IjvxConfiguration,
@@ -146,4 +148,6 @@ public:
 
 };
 
+
+} // namespace AYF
 #endif

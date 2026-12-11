@@ -74,7 +74,7 @@ enum class jvxOperationModeMixChain
 
 #include "pcg_exports_node.h"
 
-class chanOffsetAndMaxChans: public CjvxConnectorOffsetAndMaxChans
+class chanOffsetAndMaxChans: public AYF::CjvxConnectorOffsetAndMaxChans
 {
 public:
 	jvxComponentIdentification cpId;
@@ -82,9 +82,9 @@ public:
 	jvxBool linkIo = false;
 };
 
-class CjvxSpNMixChainEnterLeave : public CjvxBareNode1ioRearrange, 
-	public CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>,
-	public CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>,
+class CjvxSpNMixChainEnterLeave : public AYF::CjvxBareNode1ioRearrange, 
+	public AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>,
+	public AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>,
 	public CjvxSpNMixChainEnterLeaveCommon, public genMixChain
 {
 	jvxSize uIdGen = 1;
@@ -172,15 +172,15 @@ public:
 	JVX_PROPERTIES_FORWARD_C_CALLBACK_DECLARE(specify_one_definition);
 	JVX_PROPERTIES_FORWARD_C_CALLBACK_DECLARE(remove_one_definition);
 
-	jvxErrorType report_selected_connector(CjvxSingleInputConnector* iconn) override;
-	jvxErrorType report_test_connector(CjvxSingleInputConnector* oconn JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
+	jvxErrorType report_selected_connector(AYF::CjvxSingleInputConnector* iconn) override;
+	jvxErrorType report_test_connector(AYF::CjvxSingleInputConnector* oconn JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 
-	void report_process_buffers(CjvxSingleInputConnector* iconn, jvxLinkDataDescriptor& datOutThisConnector, jvxSize idxStage) override;
+	void report_process_buffers(AYF::CjvxSingleInputConnector* iconn, jvxLinkDataDescriptor& datOutThisConnector, jvxSize idxStage) override;
 
 	// =============================================================================
 
-	jvxErrorType report_selected_connector(CjvxSingleOutputConnector* iconn) override;
-	jvxErrorType report_test_connector(CjvxSingleOutputConnector* iconn JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
+	jvxErrorType report_selected_connector(AYF::CjvxSingleOutputConnector* iconn) override;
+	jvxErrorType report_test_connector(AYF::CjvxSingleOutputConnector* iconn JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 
 
 	/*
@@ -193,14 +193,14 @@ public:
 	void release_unique_id_stop(CjvxSingleOutputConnector* iconn, jvxSize uId) override;
 	*/
 
-	virtual void report_process_buffers(CjvxSingleOutputConnector* oconn, jvxLinkDataDescriptor& datOutThisConnector, jvxSize idxStage = JVX_SIZE_UNSELECTED) override;
+	virtual void report_process_buffers(AYF::CjvxSingleOutputConnector* oconn, jvxLinkDataDescriptor& datOutThisConnector, jvxSize idxStage = JVX_SIZE_UNSELECTED) override;
 
 	static void correct_order_channel_route(jvxSize* ptrChannelRoutes, jvxSize szChannelRoutes);
 
 	bool check_positive_zero_copy()override;
 
 	void offset_channels_to_property();
-	jvxErrorType check_preset_channels(CjvxConnectorOffsetAndMaxChans& conParams, jvxBool& linkIoActive, jvxComponentIdentification cpId);
+	jvxErrorType check_preset_channels(AYF::CjvxConnectorOffsetAndMaxChans& conParams, jvxBool& linkIoActive, jvxComponentIdentification cpId);
 	// jvxErrorType check_linkage_sources(jvxBool& linkInOut, jvxComponentIdentification cpId);
 
 	jvxErrorType transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHandle* data JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))override;

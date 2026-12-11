@@ -20,7 +20,7 @@
 #include "pcg_exports_device.h"
 class CjvxVideoMfWindowsTechnology;
 
-class CjvxVideoMfWindowsDevice: public CjvxVideoDevice,  
+class CjvxVideoMfWindowsDevice: public AYF::CjvxVideoDevice,  
 	public IMFSourceReaderCallback, 
 #ifdef JVX_USE_GLEW_GLUT
 	public jvxVideoRenderCore_nobc,

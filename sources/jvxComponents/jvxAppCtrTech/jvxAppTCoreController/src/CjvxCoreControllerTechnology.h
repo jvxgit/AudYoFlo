@@ -3,7 +3,7 @@
 
 #include "jvxAppCtrTech/CjvxAppCtrTechnology.h"
 
-class CjvxCoreControllerTechnology: public CjvxApplicationControllerTechnology
+class CjvxCoreControllerTechnology: public AYF::CjvxApplicationControllerTechnology
 {
 
 public:

@@ -14,6 +14,8 @@
 #include <sstream>
 
 #define JVX_NUM_MESSAGE_SEP_TOKENS 5
+namespace AYF {
+
 static const char* message_separator_token[JVX_NUM_MESSAGE_SEP_TOKENS] =
 {
 	"\r",
@@ -680,4 +682,6 @@ public:
 
 };
 
+
+} // namespace AYF
 #endif

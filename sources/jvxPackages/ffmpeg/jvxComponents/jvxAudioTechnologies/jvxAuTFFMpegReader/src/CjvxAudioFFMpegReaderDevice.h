@@ -20,7 +20,7 @@ enum class processingState
 class CjvxAudioFFMpegReaderTechnology;
 
 class CjvxAudioFFMpegReaderDevice :
-	public CjvxAudioDevice,
+	public AYF::CjvxAudioDevice,
     public genFFMpegReader_device
 {
 	friend class CjvxAudioFFMpegReaderTechnology;

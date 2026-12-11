@@ -13,6 +13,8 @@
 #include "common/CjvxSimplePropsPars.h"
 #include "pcg_CjvxNode_pcg.h"
 
+namespace AYF {
+
 class CjvxNodeBase1io : public IjvxNode, public CjvxObject,
 	public IjvxProperties, public CjvxProperties,
 	public IjvxSequencerControl, public CjvxSequencerControl,
@@ -145,7 +147,7 @@ jvxErrorType classname::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(var)) \
 jvxErrorType classname::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHandle* data JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) \
 { \
 	jvxSize i; \
-	jvxErrorType res = CjvxNodeBase1io::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb)); \
+	jvxErrorType res = AYF::CjvxNodeBase1io::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb)); \
 	if (res == JVX_NO_ERROR) \
 	{ \
 		update_interfaces(); \
@@ -154,4 +156,6 @@ jvxErrorType classname::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHa
 } \
 void classname::update_interfaces() 
 */
+
+} // namespace AYF
 #endif

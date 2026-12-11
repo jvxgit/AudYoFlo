@@ -14,7 +14,7 @@ namespace JVX_PROJECT_NAMESPACE {
 #define JVX_LOCK_ID_OUTPUT 2
 
 	CjvxViNMixer::CjvxViNMixer(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-		CjvxVideoNodeTpl<CjvxBareNode1io>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+		AYF::CjvxVideoNodeTpl<AYF::CjvxBareNode1io>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 	{
 		// Currently, this is all fixed. We may allow different settngs lateron
 		video_input.node._common_set_node_params_a_1io.number_channels = 1;
@@ -35,11 +35,11 @@ namespace JVX_PROJECT_NAMESPACE {
 		video_output.node._common_set_node_params_a_1io.samplerate = 30;
 		video_output.node.derive_buffersize();
 
-		CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::cbRef = this;
-		CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::lockId = JVX_LOCK_ID_INPUT;
+		AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::cbRef = this;
+		AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::lockId = JVX_LOCK_ID_INPUT;
 
-		CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::cbRef = this;
-		CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::lockId = JVX_LOCK_ID_OUTPUT;
+		AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::cbRef = this;
+		AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::lockId = JVX_LOCK_ID_OUTPUT;
 
 #ifdef RW_MUTEX
 		JVX_INITIALIZE_RW_MUTEX(safeCall);
@@ -122,17 +122,17 @@ CjvxViNMixer::activate_connectors()
 	newElmIn.theConnector = static_cast<IjvxInputConnectorSelect*>(this);
 	_common_set_conn_factory.input_connectors[newElmIn.theConnector] = newElmIn;
 
-	CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::conName = "mix-in";
-	CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::cbStartStop = this;
-	CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::theUniqueId = _common_set.theUniqueId;
-	JVX_SAFE_ALLOCATE_OBJECT((CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::extra_iocon_gen),
-		CjvxSingleInputConnectorMulti(true));
-	CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::extra_iocon_gen->activate(this, this,
-		CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::conName, this, 0);
-	newElmIn.theConnector = CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::extra_iocon_gen;
+	AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::conName = "mix-in";
+	AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::cbStartStop = this;
+	AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::theUniqueId = _common_set.theUniqueId;
+	JVX_SAFE_ALLOCATE_OBJECT((AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::extra_iocon_gen),
+		AYF::CjvxSingleInputConnectorMulti(true));
+	AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::extra_iocon_gen->activate(this, this,
+		AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::conName, this, 0);
+	newElmIn.theConnector = AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::extra_iocon_gen;
 
 	// Functional part "CjvxConnectorFactory"
-	_common_set_conn_factory.input_connectors[CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::extra_iocon_gen] = newElmIn;
+	_common_set_conn_factory.input_connectors[AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::extra_iocon_gen] = newElmIn;
 
 	// ===================================================================
 
@@ -141,15 +141,15 @@ CjvxViNMixer::activate_connectors()
 	newElmOut.theConnector = static_cast<IjvxOutputConnectorSelect*>(this);
 	_common_set_conn_factory.output_connectors[newElmOut.theConnector] = newElmOut;
 
-	CjvxConnectorCollection < CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::conName = "mix-out";
-	CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::cbStartStop = this; 
-	CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::theUniqueId = _common_set.theUniqueId;
-	JVX_SAFE_ALLOCATE_OBJECT((CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::extra_iocon_gen), CjvxSingleOutputConnectorMulti(true));
-	CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::extra_iocon_gen->activate(this, this,
-		CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::conName, this, 0);
-	newElmOut.theConnector = CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::extra_iocon_gen;
+	AYF::CjvxConnectorCollection < AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::conName = "mix-out";
+	AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::cbStartStop = this; 
+	AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::theUniqueId = _common_set.theUniqueId;
+	JVX_SAFE_ALLOCATE_OBJECT((AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::extra_iocon_gen), AYF::CjvxSingleOutputConnectorMulti(true));
+	AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::extra_iocon_gen->activate(this, this,
+		AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::conName, this, 0);
+	newElmOut.theConnector = AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::extra_iocon_gen;
 	// Functional part "CjvxConnectorFactory"
-	_common_set_conn_factory.output_connectors[CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::extra_iocon_gen] = newElmOut;
+	_common_set_conn_factory.output_connectors[AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::extra_iocon_gen] = newElmOut;
 	// ===================================================================
 
 	CjvxInputOutputConnector::lds_activate(nullptr, static_cast<IjvxObject*>(this),
@@ -168,11 +168,11 @@ CjvxViNMixer::activate_connectors()
 		_common_set_conn_factory.output_connectors.clear();
 		CjvxInputOutputConnector::lds_deactivate();
 
-		CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::extra_iocon_gen->deactivate();
-		JVX_SAFE_DELETE_OBJECT((CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::extra_iocon_gen));
+		AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::extra_iocon_gen->deactivate();
+		JVX_SAFE_DELETE_OBJECT((AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::extra_iocon_gen));
 
-		CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::extra_iocon_gen->deactivate();
-		JVX_SAFE_DELETE_OBJECT((CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::extra_iocon_gen));
+		AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::extra_iocon_gen->deactivate();
+		JVX_SAFE_DELETE_OBJECT((AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::extra_iocon_gen));
 	}
 
 	//  ===================================================================================================
@@ -183,7 +183,7 @@ CjvxViNMixer::activate_connectors()
 		CjvxViNMixer::select(IjvxObject* owner)
 	{
 
-		jvxErrorType res = CjvxVideoNodeTpl<CjvxBareNode1io>::select(owner);
+		jvxErrorType res = AYF::CjvxVideoNodeTpl<AYF::CjvxBareNode1io>::select(owner);
 		if (res == JVX_NO_ERROR)
 		{
 			CjvxViNMixer_selected::init_all();
@@ -208,7 +208,7 @@ CjvxViNMixer::activate_connectors()
 	jvxErrorType 
 		CjvxViNMixer::unselect()
 	{
-		jvxErrorType res = CjvxVideoNodeTpl<CjvxBareNode1io>::unselect();
+		jvxErrorType res = AYF::CjvxVideoNodeTpl<AYF::CjvxBareNode1io>::unselect();
 		if (res == JVX_NO_ERROR)
 		{
 			CjvxViNMixer_selected::unregister_all(this);
@@ -224,7 +224,7 @@ CjvxViNMixer::activate_connectors()
 	jvxErrorType
 		CjvxViNMixer::activate()
 	{
-		jvxErrorType res = CjvxVideoNodeTpl<CjvxBareNode1io>::activate();
+		jvxErrorType res = AYF::CjvxVideoNodeTpl<AYF::CjvxBareNode1io>::activate();
 		if (res == JVX_NO_ERROR)
 		{
 			
@@ -280,7 +280,7 @@ CjvxViNMixer::activate_connectors()
 	jvxErrorType
 		CjvxViNMixer::deactivate()
 	{
-		jvxErrorType res = CjvxVideoNodeTpl<CjvxBareNode1io>::deactivate();
+		jvxErrorType res = AYF::CjvxVideoNodeTpl<AYF::CjvxBareNode1io>::deactivate();
 		if (res == JVX_NO_ERROR)
 		{
 			video_output.node.terminate();
@@ -299,9 +299,9 @@ CjvxViNMixer::activate_connectors()
 	//  ===================================================================================================
 
 	jvxErrorType
-	CjvxViNMixer::report_selected_connector(CjvxSingleInputConnector* iconn)
+	CjvxViNMixer::report_selected_connector(AYF::CjvxSingleInputConnector* iconn)
 	{
-		oneConnectorPlusName<CjvxSingleInputConnector> addme;
+		AYF::oneConnectorPlusName<AYF::CjvxSingleInputConnector> addme;
 
 		oneConnectorPrivateData* newPrivateData = nullptr;
 		JVX_SAFE_ALLOCATE_OBJECT(newPrivateData, oneConnectorPrivateData);
@@ -311,7 +311,7 @@ CjvxViNMixer::activate_connectors()
 		while(foundId)
 		{ 
 			foundId = false;
-			for (auto& elm : CjvxConnectorCollection < CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::selectedConnectors)
+			for (auto& elm : AYF::CjvxConnectorCollection < AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::selectedConnectors)
 			{
 				oneConnectorPrivateData* dat = (oneConnectorPrivateData*)elm.second.privData;
 				if (dat->uId == cnt)
@@ -330,12 +330,12 @@ CjvxViNMixer::activate_connectors()
 		// Add another entry in list of selected connectors
 		addme.ioconn = iconn;
 		addme.nmUnique = _common_set_min.theDescription + "-" +
-			CjvxConnectorCollection < CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::conName + "_" + jvx_size2String(uIdGen++);
+			AYF::CjvxConnectorCollection < AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::conName + "_" + jvx_size2String(uIdGen++);
 
 		newPrivateData->reset();
 		addme.privData = newPrivateData;
 
-		CjvxConnectorCollection < CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::selectedConnectors[iconn] = addme;
+		AYF::CjvxConnectorCollection < AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::selectedConnectors[iconn] = addme;
 		if (_common_set_icon.theData_in)
 		{
 			// All parameters as desired
@@ -348,7 +348,7 @@ CjvxViNMixer::activate_connectors()
 	}
 
 	jvxErrorType
-	CjvxViNMixer::report_test_connector(CjvxSingleInputConnector* iconn JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
+	CjvxViNMixer::report_test_connector(AYF::CjvxSingleInputConnector* iconn JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 	{
 		// We derive the settings from the main line settings. However, not all parameters match, therefore ...
 		video_input.node.prepare_negotiate(iconn->neg_input);
@@ -361,17 +361,17 @@ CjvxViNMixer::activate_connectors()
 	}
 
 	jvxErrorType
-	CjvxViNMixer::report_unselected_connector(CjvxSingleInputConnector* iconn)
+	CjvxViNMixer::report_unselected_connector(AYF::CjvxSingleInputConnector* iconn)
 	{
-		auto elm = CjvxConnectorCollection < CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::selectedConnectors.find(iconn);
-		if (elm != CjvxConnectorCollection < CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::selectedConnectors.end())
+		auto elm = AYF::CjvxConnectorCollection < AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::selectedConnectors.find(iconn);
+		if (elm != AYF::CjvxConnectorCollection < AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::selectedConnectors.end())
 		{
 			oneConnectorPrivateData* newPrivateData = reinterpret_cast<oneConnectorPrivateData*>(elm->second.privData);
 			if (newPrivateData)
 			{
 				JVX_SAFE_DELETE_OBJ(newPrivateData);
 			}
-			CjvxConnectorCollection < CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::selectedConnectors.erase(elm);
+			AYF::CjvxConnectorCollection < AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::selectedConnectors.erase(elm);
 
 			updateExposedProperties();
 
@@ -382,7 +382,7 @@ CjvxViNMixer::activate_connectors()
 	}
 
 	void
-	CjvxViNMixer::report_started_connector_in_lock(CjvxSingleInputConnector* iconnPlus, jvxHandle* priv)
+	CjvxViNMixer::report_started_connector_in_lock(AYF::CjvxSingleInputConnector* iconnPlus, jvxHandle* priv)
 	{
 		oneConnectorPrivateData* myPrivateData = reinterpret_cast<oneConnectorPrivateData*>(priv);
 		if(myPrivateData)
@@ -397,7 +397,7 @@ CjvxViNMixer::activate_connectors()
 	}
 
 	void
-	CjvxViNMixer::report_before_stop_connector_in_lock(CjvxSingleInputConnector* iconnPlus, jvxHandle* priv)
+	CjvxViNMixer::report_before_stop_connector_in_lock(AYF::CjvxSingleInputConnector* iconnPlus, jvxHandle* priv)
 	{
 		oneConnectorPrivateData* myPrivateData = reinterpret_cast<oneConnectorPrivateData*>(priv);
 		if (myPrivateData)
@@ -408,7 +408,7 @@ CjvxViNMixer::activate_connectors()
 	}
 
 	void
-	CjvxViNMixer::report_process_buffers(CjvxSingleInputConnector* iconn, jvxLinkDataDescriptor& datThisConnector, jvxSize idx_stage)
+	CjvxViNMixer::report_process_buffers(AYF::CjvxSingleInputConnector* iconn, jvxLinkDataDescriptor& datThisConnector, jvxSize idx_stage)
 	{
 		// Here, we can receive the input data
 		jvxByte** imageDataFrom = jvx_process_icon_extract_output_buffers<jvxByte>(datThisConnector);
@@ -418,8 +418,8 @@ CjvxViNMixer::activate_connectors()
 		// this->lock(false, CjvxConnectorCollection < CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::lockId);
 		/* <-we must not hold the lock here!If we come along here, the mixer has triggered the data within the lock!! */
 		
-		auto elm = CjvxConnectorCollection < CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::selectedConnectors.find(iconn);
-		if (elm != CjvxConnectorCollection < CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::selectedConnectors.end())
+		auto elm = AYF::CjvxConnectorCollection < AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::selectedConnectors.find(iconn);
+		if (elm != AYF::CjvxConnectorCollection < AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::selectedConnectors.end())
 		{
 			oneConnectorPrivateData* localData = (oneConnectorPrivateData*)elm->second.privData;
 			if (localData)
@@ -450,9 +450,9 @@ CjvxViNMixer::activate_connectors()
 	// ===========================================================================================
 
 	jvxErrorType
-	CjvxViNMixer::report_selected_connector(CjvxSingleOutputConnector* oconn)
+	CjvxViNMixer::report_selected_connector(AYF::CjvxSingleOutputConnector* oconn)
 	{
-		oneConnectorPlusName<CjvxSingleOutputConnector> addme;
+		AYF::oneConnectorPlusName<AYF::CjvxSingleOutputConnector> addme;
 
 		oneConnectorPrivateData* newPrivateData = nullptr;
 		JVX_SAFE_ALLOCATE_OBJECT(newPrivateData, oneConnectorPrivateData);
@@ -460,10 +460,10 @@ CjvxViNMixer::activate_connectors()
 		// Add another entry in list of selected connectors
 		addme.ioconn = oconn;
 		addme.nmUnique = _common_set_min.theDescription + "-" +
-			CjvxConnectorCollection < CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::conName + "_" + jvx_size2String(uIdGen++);
+			AYF::CjvxConnectorCollection < AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::conName + "_" + jvx_size2String(uIdGen++);
 		addme.privData = newPrivateData;
 
-		CjvxConnectorCollection < CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::selectedConnectors[oconn] = addme;
+		AYF::CjvxConnectorCollection < AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::selectedConnectors[oconn] = addme;
 		if (_common_set_icon.theData_in)
 		{
 			// All parameters as desired
@@ -476,27 +476,27 @@ CjvxViNMixer::activate_connectors()
 	}
 
 	jvxErrorType
-	CjvxViNMixer::report_test_connector(CjvxSingleOutputConnector* oconn JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
+	CjvxViNMixer::report_test_connector(AYF::CjvxSingleOutputConnector* oconn JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 	{
 		video_output.node.prepare_negotiate(oconn->neg_output);
 		return JVX_NO_ERROR;
 	}
 
 	jvxErrorType
-	CjvxViNMixer::report_unselected_connector(CjvxSingleOutputConnector* iconn)
+	CjvxViNMixer::report_unselected_connector(AYF::CjvxSingleOutputConnector* iconn)
 	{
 		return JVX_NO_ERROR;
 	}
 
 	void
-	CjvxViNMixer::report_process_buffers(CjvxSingleOutputConnector* iconn, jvxLinkDataDescriptor& datThisConnector, jvxSize idx_stage)
+	CjvxViNMixer::report_process_buffers(AYF::CjvxSingleOutputConnector* iconn, jvxLinkDataDescriptor& datThisConnector, jvxSize idx_stage)
 	{
 	}
 
 	jvxErrorType
 		CjvxViNMixer::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 	{
-		jvxErrorType res = CjvxVideoNodeTpl<CjvxBareNode1io>::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+		jvxErrorType res = AYF::CjvxVideoNodeTpl<AYF::CjvxBareNode1io>::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 		if (res == JVX_NO_ERROR)
 		{
 			CjvxViNMixer_genpcg::expose.lost_frames.value = 0;
@@ -508,7 +508,7 @@ CjvxViNMixer::activate_connectors()
 	jvxErrorType
 		CjvxViNMixer::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb)) 
 	{
-		jvxErrorType res = CjvxVideoNodeTpl<CjvxBareNode1io>::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+		jvxErrorType res = AYF::CjvxVideoNodeTpl<AYF::CjvxBareNode1io>::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 		if (res == JVX_NO_ERROR)
 		{
 #ifdef JVX_OPEN_BMP_FOR_TEST
@@ -545,8 +545,8 @@ CjvxViNMixer::activate_connectors()
 
 		}
 #endif
-		this->lock(false, CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::lockId);
-		for (auto& elm : CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::processingConnectors)
+		this->lock(false, AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::lockId);
+		for (auto& elm : AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::processingConnectors)
 		{
 			// All connected outputs should have been "buffer started"
 			if (elm.second.ioconn->_common_set_ocon.theData_out.con_params.buffersize == _common_set_icon.theData_in->con_params.buffersize)
@@ -555,25 +555,25 @@ CjvxViNMixer::activate_connectors()
 				memcpy(bufsOutLoc[0], bufsIn[0], elm.second.ioconn->_common_set_ocon.theData_out.con_params.buffersize);
 			}
 		}
-		this->unlock(false, CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::lockId);
+		this->unlock(false, AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::lockId);
 
-		this->lock(false, CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::lockId);
-		for (auto& elm : CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::processingConnectors)
+		this->lock(false, AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::lockId);
+		for (auto& elm : AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::processingConnectors)
 		{
 			elm.second.ioconn->transfer_backward_icon(jvxLinkDataTransferType::JVX_LINKDATA_TRANSFER_REQUEST_DATA, nullptr JVX_CONNECTION_FEEDBACK_CALL_A_NULL);
 		}
-		this->unlock(false, CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::lockId);
+		this->unlock(false, AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::lockId);
 
 		// Forward the input video to the output connections
-		this->lock(false, CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::lockId);
-		for (auto& elm : CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::processingConnectors)
+		this->lock(false, AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::lockId);
+		for (auto& elm : AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::processingConnectors)
 		{
 			if (elm.second.ioconn->_common_set_ocon.theData_out.con_link.connect_to)
 			{
 				elm.second.ioconn->_common_set_ocon.theData_out.con_link.connect_to->process_buffers_icon();
 			}
 		}
-		this->unlock(false, CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::lockId);
+		this->unlock(false, AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::lockId);
 
 		// Forward to next chain
 		return fwd_process_buffers_icon(mt_mask, idx_stage);
@@ -631,17 +631,17 @@ CjvxViNMixer::activate_connectors()
 	
 
 	void 
-	CjvxViNMixer::report_started_connector_in_lock(CjvxSingleOutputConnector* oconnPlus, jvxHandle* priv)
+	CjvxViNMixer::report_started_connector_in_lock(AYF::CjvxSingleOutputConnector* oconnPlus, jvxHandle* priv)
 	{
 	}
 
 	void 
-		CjvxViNMixer::report_before_stop_connector_in_lock(CjvxSingleOutputConnector* oconnPlus, jvxHandle* priv)
+		CjvxViNMixer::report_before_stop_connector_in_lock(AYF::CjvxSingleOutputConnector* oconnPlus, jvxHandle* priv)
 	{
 	}
 
 	void 
-	CjvxViNMixer::report_real_master_connect(CjvxSingleInputConnector* ioconn)
+	CjvxViNMixer::report_real_master_connect(AYF::CjvxSingleInputConnector* ioconn)
 	{
 		std::string newName = "";		
 		IjvxComponentHost* hh = nullptr;
@@ -651,7 +651,7 @@ CjvxViNMixer::activate_connectors()
 		{
 			jvxApiString fName;
 			var.objPtr->name(nullptr, &fName);		
-			auto elm = CjvxConnectorCollection < CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::selectedConnectors.find(ioconn);
+			auto elm = AYF::CjvxConnectorCollection < AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::selectedConnectors.find(ioconn);
 			oneConnectorPrivateData* privateData = reinterpret_cast<oneConnectorPrivateData * >(elm->second.privData);
 			if (privateData)
 			{
@@ -663,7 +663,7 @@ CjvxViNMixer::activate_connectors()
 	}
 
 	void
-		CjvxViNMixer::report_real_master_disconnect(CjvxSingleInputConnector* ioconn)
+		CjvxViNMixer::report_real_master_disconnect(AYF::CjvxSingleInputConnector* ioconn)
 	{
 		std::string newName = "";
 		IjvxComponentHost* hh = nullptr;
@@ -671,7 +671,7 @@ CjvxViNMixer::activate_connectors()
 		auto var = reqRefTool<IjvxDevice>(_common_set.theToolsHost, ioconn->cpIdRealMaster, JVX_SIZE_SLOT_RETAIN);
 		if (var.objPtr)
 		{
-			auto elm = CjvxConnectorCollection < CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::selectedConnectors.find(ioconn);
+			auto elm = AYF::CjvxConnectorCollection < AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::selectedConnectors.find(ioconn);
 			oneConnectorPrivateData* privateData = reinterpret_cast<oneConnectorPrivateData*>(elm->second.privData);
 			if (privateData)
 			{
@@ -688,7 +688,7 @@ CjvxViNMixer::activate_connectors()
 		// _lock_properties_local(); <- locks not required, all happening in the main thread!!
 		CjvxViNMixer_genpcg::config.current_inputs.value.entries.clear();
 		CjvxViNMixer_genpcg::config.current_inputs.value.entries.push_back("Local");
-		for (auto& elm : CjvxConnectorCollection < CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::selectedConnectors)
+		for (auto& elm : AYF::CjvxConnectorCollection < AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::selectedConnectors)
 		{
 			std::string nm = "unknown";
 			oneConnectorPrivateData* privateData = reinterpret_cast<oneConnectorPrivateData*>(elm.second.privData);
@@ -733,8 +733,8 @@ CjvxViNMixer::activate_connectors()
 					else
 					{
 						std::cout << "Trying to connect widget for token <" << location << ">." << std::endl;
-						this->lock(false, CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::lockId);
-						for (auto& elm : CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::selectedConnectors)
+						this->lock(false, AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::lockId);
+						for (auto& elm : AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::selectedConnectors)
 						{
 							oneConnectorPrivateData* privateData = reinterpret_cast<oneConnectorPrivateData*>(elm.second.privData);
 							if (privateData)
@@ -749,7 +749,7 @@ CjvxViNMixer::activate_connectors()
 								}
 							}
 						}
-						this->unlock(false, CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::lockId);
+						this->unlock(false, AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::lockId);
 					}
 				}
 				else
@@ -809,8 +809,8 @@ CjvxViNMixer::activate_connectors()
 					else
 					{
 						std::cout << "Trying to disconnect widget for token <" << location << ">." << std::endl;
-						this->lock(false, CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::lockId);
-						for (auto& elm : CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::selectedConnectors)
+						this->lock(false, AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::lockId);
+						for (auto& elm : AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::selectedConnectors)
 						{
 							oneConnectorPrivateData* privateData = reinterpret_cast<oneConnectorPrivateData*>(elm.second.privData);
 							if (privateData)
@@ -822,7 +822,7 @@ CjvxViNMixer::activate_connectors()
 								}
 							}
 						}
-						this->unlock(false, CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::lockId);
+						this->unlock(false, AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::lockId);
 					}
 					auto elm = ptrsFromExternal.find(location);
 					if (elm != ptrsFromExternal.end())

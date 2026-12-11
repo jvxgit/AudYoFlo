@@ -5,6 +5,8 @@
 
 // =======================================================================
 
+namespace AYF {
+
 CjvxAuNTasks::CjvxAuNTasks(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): CjvxBareNtask(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	JVX_NBARETASK_ATTACH_TASK(JVX_DEFAULT_CON_VAR_OFF, "async-secondary-n", NULL);
@@ -523,4 +525,6 @@ CjvxAuNTasks::process_io(jvxLinkDataDescriptor* pri_in, jvxSize idx_stage_pri_in
 	}
 	return res;
 }
+
+} // namespace AYF
 

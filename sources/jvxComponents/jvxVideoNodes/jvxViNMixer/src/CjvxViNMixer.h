@@ -17,12 +17,12 @@
 namespace JVX_PROJECT_NAMESPACE {
 #endif
 
-class CjvxViNMixer: public CjvxVideoNodeTpl<CjvxBareNode1io>,
-	public CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>,
-	public CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>, 
-	public CjvxConnectorCollection_fwd_in_lock<CjvxSingleInputConnector>,
-	public CjvxConnectorCollection_fwd_in_lock<CjvxSingleOutputConnector>,
-	public CjvxConnectorCollection_lock,
+class CjvxViNMixer: public AYF::CjvxVideoNodeTpl<AYF::CjvxBareNode1io>,
+	public AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>,
+	public AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>, 
+	public AYF::CjvxConnectorCollection_fwd_in_lock<AYF::CjvxSingleInputConnector>,
+	public AYF::CjvxConnectorCollection_fwd_in_lock<AYF::CjvxSingleOutputConnector>,
+	public AYF::CjvxConnectorCollection_lock,
 	public CjvxViNMixer_genpcg, CjvxViNMixer_selected
 {
 private:
@@ -45,12 +45,12 @@ protected:
 	
 	struct
 	{
-		CjvxSimplePropsPars node;
+		AYF::CjvxSimplePropsPars node;
 	} video_input;
 
 	struct
 	{
-		CjvxSimplePropsPars node;
+		AYF::CjvxSimplePropsPars node;
 	} video_output;
 
 #ifdef RW_MUTEX
@@ -107,9 +107,9 @@ public:
 
 	// This function MUST be implemented here since in <CjvxConnectorCollection>, this call is not implemented.
 	// We need this call here to set the processing arguments
-	jvxErrorType report_selected_connector(CjvxSingleInputConnector* iconn) override;
+	jvxErrorType report_selected_connector(AYF::CjvxSingleInputConnector* iconn) override;
 
-	jvxErrorType report_test_connector(CjvxSingleInputConnector* iconn JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
+	jvxErrorType report_test_connector(AYF::CjvxSingleInputConnector* iconn JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 
 	// The following two functions can be used to extend the implementation in the <CjvxConnectorCollection> class.
 	// There, we should always refer the base class implementation as well to use the given functionality.
@@ -117,16 +117,16 @@ public:
 	// -> jvxErrorType report_started_connector(CjvxSingleInputConnector* iconn) override;
 	//-> jvxErrorType report_stopped_connector(CjvxSingleInputConnector* iconn) override;
 
-	jvxErrorType report_unselected_connector(CjvxSingleInputConnector* iconn) override;
+	jvxErrorType report_unselected_connector(AYF::CjvxSingleInputConnector* iconn) override;
 
-	void report_process_buffers(CjvxSingleInputConnector* iconn, jvxLinkDataDescriptor& datThisConnector, jvxSize idx_stage) override;
+	void report_process_buffers(AYF::CjvxSingleInputConnector* iconn, jvxLinkDataDescriptor& datThisConnector, jvxSize idx_stage) override;
 
 	// ===========================================================================================
 
 	// This function MUST be implemented here since in <CjvxConnectorCollection>, this call is not implemented.
 	// We need this call here to set the processing arguments
-	jvxErrorType report_selected_connector(CjvxSingleOutputConnector* iconn) override;
-	jvxErrorType report_test_connector(CjvxSingleOutputConnector* iconn JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
+	jvxErrorType report_selected_connector(AYF::CjvxSingleOutputConnector* iconn) override;
+	jvxErrorType report_test_connector(AYF::CjvxSingleOutputConnector* iconn JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 	
 	// The following two functions can be used to extend the implementation in the <CjvxConnectorCollection> class.
 	// There, we should always refer the base class implementation as well to use the given functionality.
@@ -134,12 +134,12 @@ public:
 	// -> jvxErrorType report_started_connector(CjvxSingleOutputConnector* iconn) override;
 	// -> jvxErrorType report_stopped_connector(CjvxSingleOutputConnector* iconn) override;
 
-	jvxErrorType report_unselected_connector(CjvxSingleOutputConnector* iconn) override;
+	jvxErrorType report_unselected_connector(AYF::CjvxSingleOutputConnector* iconn) override;
 
-	void report_process_buffers(CjvxSingleOutputConnector* iconn, jvxLinkDataDescriptor& datThisConnector, jvxSize idx_stage) override;
+	void report_process_buffers(AYF::CjvxSingleOutputConnector* iconn, jvxLinkDataDescriptor& datThisConnector, jvxSize idx_stage) override;
 
-	void report_real_master_connect(CjvxSingleInputConnector* ioconn) override;
-	void report_real_master_disconnect(CjvxSingleInputConnector* ioconn) override;
+	void report_real_master_connect(AYF::CjvxSingleInputConnector* ioconn) override;
+	void report_real_master_disconnect(AYF::CjvxSingleInputConnector* ioconn) override;
 
 	//=======================================================================================================
 	
@@ -155,11 +155,11 @@ public:
 	virtual void lock(jvxBool rwExclusive = true, jvxSize idLock = JVX_SIZE_UNSELECTED) override;
 	virtual void unlock(jvxBool rwExclusive = true, jvxSize idLock = JVX_SIZE_UNSELECTED) override;
 	
-	virtual void report_started_connector_in_lock(CjvxSingleInputConnector* iconnPlus, jvxHandle* priv) override;
-	virtual void report_before_stop_connector_in_lock(CjvxSingleInputConnector* iconnPlus, jvxHandle* priv) override;
+	virtual void report_started_connector_in_lock(AYF::CjvxSingleInputConnector* iconnPlus, jvxHandle* priv) override;
+	virtual void report_before_stop_connector_in_lock(AYF::CjvxSingleInputConnector* iconnPlus, jvxHandle* priv) override;
 
-	virtual void report_started_connector_in_lock(CjvxSingleOutputConnector* oconnPlus, jvxHandle* priv) override;
-	virtual void report_before_stop_connector_in_lock(CjvxSingleOutputConnector* oconnPlus, jvxHandle* priv) override;
+	virtual void report_started_connector_in_lock(AYF::CjvxSingleOutputConnector* oconnPlus, jvxHandle* priv) override;
+	virtual void report_before_stop_connector_in_lock(AYF::CjvxSingleOutputConnector* oconnPlus, jvxHandle* priv) override;
 
 	void updateExposedProperties();
 	

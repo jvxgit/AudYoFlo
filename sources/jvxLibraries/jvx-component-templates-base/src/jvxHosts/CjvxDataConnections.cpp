@@ -1,5 +1,7 @@
 #include "jvxHosts/CjvxDataConnections.h"
 
+namespace AYF {
+
 CjvxDataConnections::CjvxDataConnections()
 {
 	_common_set_data_connection.unique_id = 1;
@@ -1504,3 +1506,5 @@ CjvxDataConnections::_set_ready_handler(IjvxDataConnections_checkready* ptr)
 	checkReadyRef = ptr;
 	return JVX_NO_ERROR;
 }
+
+} // namespace AYF

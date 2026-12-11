@@ -1,6 +1,8 @@
 
 #include "jvxAppCtrTech/CjvxAppCtrDevice.h"
 
+namespace AYF {
+
 CjvxApplicationControllerDevice::CjvxApplicationControllerDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
 	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
 {
@@ -51,3 +53,5 @@ CjvxApplicationControllerDevice::deactivate()
 	}
 	return(res);
 }
+
+} // namespace AYF

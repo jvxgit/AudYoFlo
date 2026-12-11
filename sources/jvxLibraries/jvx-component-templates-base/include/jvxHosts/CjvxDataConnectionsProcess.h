@@ -8,6 +8,8 @@
 
 // ====================================================================================================
 
+namespace AYF {
+
 class CjvxDataConnectionsProcess: public IjvxDataConnectionProcess, public CjvxDataConnectionCommon,
 	public IjvxConfiguration, public IjvxProperties, public CjvxProperties, public IjvxDataChainInterceptorReport,
 	public CjvxDataConnectionProcess_genpcg
@@ -156,4 +158,6 @@ public:
 
 };
 
+
+} // namespace AYF
 #endif

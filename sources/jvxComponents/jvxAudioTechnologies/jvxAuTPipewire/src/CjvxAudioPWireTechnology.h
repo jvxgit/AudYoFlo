@@ -150,7 +150,7 @@ public:
 	}
 };
 
-class CjvxAudioPWireTechnology: public CjvxMixedDevicesAudioTechnology<CjvxAudioPWireDevice>,
+class CjvxAudioPWireTechnology: public AYF::CjvxMixedDevicesAudioTechnology<CjvxAudioPWireDevice>,
 	public genPWire_technology
 {
 	friend class CjvxAudioPWireDevice;

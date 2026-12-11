@@ -16,9 +16,8 @@
 /*
 Format YUY2 422: https://en.wikipedia.org/wiki/YUV
  */
-#ifdef JVX_PROJECT_NAMESPACE
-namespace JVX_PROJECT_NAMESPACE {
-#endif
+
+namespace AYF {
 
 class CjvxVideoDevice: public IjvxDevice, public CjvxDevice, public CjvxObject, 
 	public IjvxProperties, public CjvxProperties,
@@ -167,8 +166,7 @@ protected:
 	void updateDependentVariables_nolock(jvxSize propId, jvxPropertyCategoryType category, jvxBool updateAll, jvxPropertyCallPurpose callPurpose);
 };
 
-#ifdef JVX_PROJECT_NAMESPACE
-}
-#endif
 
+
+} // namespace AYF
 #endif

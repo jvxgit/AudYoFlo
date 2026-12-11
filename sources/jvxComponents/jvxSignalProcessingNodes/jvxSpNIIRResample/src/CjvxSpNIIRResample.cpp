@@ -44,7 +44,7 @@ std::string designFilters[(int)jvxIIRResamplerFilterTechnology::JVX_IIR_RESAMPLE
 // =====================================================================================
 
 CjvxSpNIIRResample::CjvxSpNIIRResample(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-	CjvxBareNode1ioRearrange(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxBareNode1ioRearrange(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_NODE_TYPE_SPECIFIER_TYPE);
 	_common_set.theComponentSubTypeDescriptor = JVX_NODE_TYPE_SPECIFIER_DESCRIPTOR;
@@ -61,7 +61,7 @@ CjvxSpNIIRResample::~CjvxSpNIIRResample()
 jvxErrorType
 CjvxSpNIIRResample::activate()
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::activate();
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		genIIRResample_node::init_all();
@@ -86,13 +86,13 @@ CjvxSpNIIRResample::activate()
 jvxErrorType
 CjvxSpNIIRResample::deactivate()
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
 		genIIRResample_node::unregister_all(this);
 		genIIRResample_node::deallocate_all();
 
-		CjvxBareNode1ioRearrange::deactivate();
+		AYF::CjvxBareNode1ioRearrange::deactivate();
 	}
 	return res;
 }
@@ -106,8 +106,8 @@ jvxErrorType
 CjvxSpNIIRResample::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
 	jvxErrorType res = JVX_ERROR_REQUEST_CALL_AGAIN;
-	jvxRateLocationMode locMode = genIIRResample_node::translate__config__fixed_rate_location_mode_from();
-	if (locMode == jvxRateLocationMode::JVX_FIXED_RATE_LOCATION_OUTPUT)
+	AYF::jvxRateLocationMode locMode = genIIRResample_node::translate__config__fixed_rate_location_mode_from();
+	if (locMode == AYF::jvxRateLocationMode::JVX_FIXED_RATE_LOCATION_OUTPUT)
 	{
 		// We force the samplerate to a specific value - to prevent that a previous module does the resampling
 		//neg_input._update_parameters_fixed(JVX_SIZE_UNSELECTED, JVX_SIZE_UNSELECTED, genIIRResample_node::config.force_samplerate.value);
@@ -122,7 +122,7 @@ CjvxSpNIIRResample::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 
 	while (res == JVX_ERROR_REQUEST_CALL_AGAIN)
 	{
-		res = CjvxBareNode1ioRearrange::test_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+		res = AYF::CjvxBareNode1ioRearrange::test_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	}
 
 	if (res == JVX_NO_ERROR)
@@ -182,7 +182,7 @@ CjvxSpNIIRResample::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHandle
 		res = currNegoStat.passFromSuccessor((jvxLinkDataDescriptor*)data, _common_set_ocon.theData_out, _common_set_icon.theData_in JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 		break;
 	default:
-		res = CjvxBareNode1ioRearrange::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+		res = AYF::CjvxBareNode1ioRearrange::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 		break;
 	}
 	return res;
@@ -266,7 +266,7 @@ CjvxSpNIIRResample::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 
 	if (res == JVX_NO_ERROR)
 	{
-		res = CjvxBareNode1ioRearrange::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+		res = AYF::CjvxBareNode1ioRearrange::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	}
 
 	if (res == JVX_NO_ERROR)
@@ -346,7 +346,7 @@ CjvxSpNIIRResample::destroy_filter(CjvxDigitalFilter& filt, jvxBool postprocessA
 jvxErrorType
 CjvxSpNIIRResample::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 
 	if (runtime.resampler_involved)
 	{
@@ -474,7 +474,7 @@ CjvxSpNIIRResample::put_configuration(jvxCallManagerConfiguration* callMan,
 	const char* filename,
 	jvxInt32 lineno)
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::put_configuration(callMan, processor, sectionToContainAllSubsectionsForMe, filename, lineno);
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::put_configuration(callMan, processor, sectionToContainAllSubsectionsForMe, filename, lineno);
 	if (_common_set_min.theState == JVX_STATE_ACTIVE)
 	{
 		genIIRResample_node::put_configuration_all(callMan, processor, sectionToContainAllSubsectionsForMe);
@@ -495,7 +495,7 @@ CjvxSpNIIRResample::get_configuration(jvxCallManagerConfiguration* callMan,
 	// genIIRResample_node::translate__config__fixed_rate_location_mode_to(currNegoStat.fixedLocationMode);
 	// genIIRResample_node::translate__config__filter_technology_to(filterTechnology);
 
-	res = CjvxBareNode1ioRearrange::get_configuration(callMan, processor, sectionWhereToAddAllSubsections);
+	res = AYF::CjvxBareNode1ioRearrange::get_configuration(callMan, processor, sectionWhereToAddAllSubsections);
 	genIIRResample_node::get_configuration_all(callMan, processor, sectionWhereToAddAllSubsections);
 
 	return res;

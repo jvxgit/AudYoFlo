@@ -1,7 +1,7 @@
 #include "CjvxSignalProcessingDeviceDeploy.h"
 
 CjvxSignalProcessingDeviceDeploy::CjvxSignalProcessingDeviceDeploy(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-	CjvxFullMasterDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxFullMasterDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	interactRef = NULL;
 	JVX_INITIALIZE_MUTEX(safeAccessChain);
@@ -15,7 +15,7 @@ CjvxSignalProcessingDeviceDeploy::~CjvxSignalProcessingDeviceDeploy()
 jvxErrorType 
 CjvxSignalProcessingDeviceDeploy::activate()
 {
-	jvxErrorType res = CjvxFullMasterDevice::activate();
+	jvxErrorType res = AYF::CjvxFullMasterDevice::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		CjvxSignalProcessingDeviceDeploy_genpcg::init_all();
@@ -31,14 +31,14 @@ CjvxSignalProcessingDeviceDeploy::activate()
 jvxErrorType 
 CjvxSignalProcessingDeviceDeploy::deactivate()
 {
-	jvxErrorType res = CjvxFullMasterDevice::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxFullMasterDevice::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
 		CjvxSignalProcessingDeviceDeploy_genpcg::unregister_callbacks(static_cast<CjvxProperties*>(this), NULL);
 		CjvxSignalProcessingDeviceDeploy_genpcg::unregister_all(static_cast<CjvxProperties*>(this));
 		CjvxSignalProcessingDeviceDeploy_genpcg::deallocate_all();
 
-		res = CjvxFullMasterDevice::deactivate();
+		res = AYF::CjvxFullMasterDevice::deactivate();
 	}
 	return res;
 }
@@ -48,7 +48,7 @@ CjvxSignalProcessingDeviceDeploy::deactivate()
 jvxErrorType
 CjvxSignalProcessingDeviceDeploy::prepare()
 {
-	jvxErrorType res = CjvxFullMasterDevice::prepare();
+	jvxErrorType res = AYF::CjvxFullMasterDevice::prepare();
 	if (res == JVX_NO_ERROR)
 	{
 		jvxLinkDataAttachedLostFrames_allocateRuntime(
@@ -64,7 +64,7 @@ CjvxSignalProcessingDeviceDeploy::prepare()
 jvxErrorType
 CjvxSignalProcessingDeviceDeploy::postprocess()
 {
-	jvxErrorType res = CjvxFullMasterDevice::postprocess();
+	jvxErrorType res = AYF::CjvxFullMasterDevice::postprocess();
 	if (res == JVX_NO_ERROR)
 	{
 		jvxLinkDataAttachedLostFrames_deallocateRuntime(
@@ -79,7 +79,7 @@ jvxErrorType
 CjvxSignalProcessingDeviceDeploy::test_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	res = CjvxFullMasterDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	res = AYF::CjvxFullMasterDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	return res;
 }
 
@@ -88,7 +88,7 @@ CjvxSignalProcessingDeviceDeploy::start_chain_master(JVX_CONNECTION_FEEDBACK_TYP
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	JVX_LOCK_MUTEX(safeAccessChain);
-	res = CjvxFullMasterDevice::start_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	res = AYF::CjvxFullMasterDevice::start_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	JVX_UNLOCK_MUTEX(safeAccessChain);
 	return res;
 }
@@ -98,7 +98,7 @@ CjvxSignalProcessingDeviceDeploy::stop_chain_master(JVX_CONNECTION_FEEDBACK_TYPE
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	JVX_LOCK_MUTEX(safeAccessChain);
-	res = CjvxFullMasterDevice::stop_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	res = AYF::CjvxFullMasterDevice::stop_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	JVX_UNLOCK_MUTEX(safeAccessChain);
 	return res;
 }
@@ -106,7 +106,7 @@ CjvxSignalProcessingDeviceDeploy::stop_chain_master(JVX_CONNECTION_FEEDBACK_TYPE
 jvxErrorType
 CjvxSignalProcessingDeviceDeploy::process_buffers_icon(jvxSize mt_mask, jvxSize idx_stage)
 {
-	jvxErrorType res = CjvxFullMasterDevice::process_buffers_icon(mt_mask, idx_stage);
+	jvxErrorType res = AYF::CjvxFullMasterDevice::process_buffers_icon(mt_mask, idx_stage);
 	if (res == JVX_NO_ERROR)
 	{
 		JVX_PROCESS_BUFFERS_EXTRACT_IDX_INPUT(idx_stage_in, idx_stage, _common_set_icon.theData_in);

@@ -5,6 +5,8 @@
 // =====================================================================================================
 // =====================================================================================================
 
+namespace AYF {
+
 CjvxDataConnectionsGroup::CjvxDataConnectionsGroup(
 	CjvxDataConnections* parentArg,
 	const std::string& nm, 
@@ -1334,3 +1336,5 @@ CjvxDataConnectionsGroup::write_single_instance(jvxSize id_write)
 }
 
 #endif
+
+} // namespace AYF

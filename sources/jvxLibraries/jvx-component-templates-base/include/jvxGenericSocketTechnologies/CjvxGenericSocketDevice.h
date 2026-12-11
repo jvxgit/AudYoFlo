@@ -5,6 +5,8 @@
 
 #include "pcg_CjvxGenericSocketDevice_pcg.h"
 
+namespace AYF {
+
 class CjvxGenericSocketDevice : public CjvxGenericConnectionDevice,
 	public CjvxGenericSocketDevice_pcg
 {
@@ -26,4 +28,6 @@ public:
 	jvxErrorType deactivate_connection_port() override;
 };
 
+
+} // namespace AYF
 #endif

@@ -28,8 +28,8 @@ namespace AYF {
 
 	protected:
 
-		CjvxNegotiate_input neg_input;
-		CjvxNegotiate_output neg_output;
+		AYF::CjvxNegotiate_input neg_input;
+		AYF::CjvxNegotiate_output neg_output;
 
 		// std::string encode_hint_transferred;
 		jvxBool lendian = false;

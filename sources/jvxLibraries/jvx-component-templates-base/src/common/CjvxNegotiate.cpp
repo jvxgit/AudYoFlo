@@ -99,6 +99,8 @@
 		ldat = JVX_MIN(neg.max, ldat); \
 	}
 
+namespace AYF {
+
 CjvxNegotiate_common::CjvxNegotiate_common()
 {
 	//_common_set_node_params_neg.acceptOnlyExactMatchLinkDataInput = false;
@@ -1135,5 +1137,7 @@ CjvxNegotiate_input::_negotiate_connect_icon(jvxLinkDataDescriptor* theData_in,
 CjvxNegotiate_output::CjvxNegotiate_output()
 {
 }
+
+} // namespace AYF
 
 

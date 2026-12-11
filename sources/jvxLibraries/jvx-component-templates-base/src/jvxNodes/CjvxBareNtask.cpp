@@ -1,5 +1,7 @@
 #include "jvxNodes/CjvxBareNtask.h"
 
+namespace AYF {
+
 CjvxBareNtask::CjvxBareNtask(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	CjvxNodeBaseNtask(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
@@ -956,3 +958,5 @@ CjvxBareNtask::process_buffers_icon_ntask_attached(
 {
 	return JVX_NO_ERROR;
 }
+
+} // namespace AYF

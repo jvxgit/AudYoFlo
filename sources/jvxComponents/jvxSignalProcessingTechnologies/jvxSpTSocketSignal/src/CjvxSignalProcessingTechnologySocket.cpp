@@ -103,7 +103,7 @@ CjvxSignalProcessingTechnologySocket::deactivate()
 jvxErrorType
 CjvxSignalProcessingTechnologySocket::return_device(IjvxDevice* dev)
 {
-	jvxErrorType res = CjvxTemplateTechnology<CjvxSignalProcessingDeviceSocket>::return_device(dev);
+	jvxErrorType res = AYF::CjvxTemplateTechnology<CjvxSignalProcessingDeviceSocket>::return_device(dev);
 	if(res == JVX_NO_ERROR)
 	{
 		jvxBool stillWaiting = true;
@@ -228,7 +228,7 @@ CjvxSignalProcessingTechnologySocket::request_hidden_interface(jvxInterfaceType 
 		*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxSchedule*>(this));
 		return JVX_NO_ERROR;
 	}
-	return CjvxTemplateTechnology<CjvxSignalProcessingDeviceSocket>::request_hidden_interface(tp, hdl);
+	return AYF::CjvxTemplateTechnology<CjvxSignalProcessingDeviceSocket>::request_hidden_interface(tp, hdl);
 };
 
 jvxErrorType 
@@ -246,7 +246,7 @@ CjvxSignalProcessingTechnologySocket::return_hidden_interface(jvxInterfaceType t
 		}
 	}
 
-	return CjvxTemplateTechnology<CjvxSignalProcessingDeviceSocket>::return_hidden_interface(tp, hdl);
+	return AYF::CjvxTemplateTechnology<CjvxSignalProcessingDeviceSocket>::return_hidden_interface(tp, hdl);
 };
 
 jvxErrorType 

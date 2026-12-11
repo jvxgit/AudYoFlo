@@ -20,6 +20,8 @@
 #define JVX_NODE_TYPE_SPECIFIER_DESCRIPTOR "signal_processing_node/audio_node"
 #endif
 
+namespace AYF {
+
 class CjvxNodeBaseNio : public IjvxNode, public CjvxObject,
 	public IjvxProperties, public CjvxProperties,
 	public IjvxSequencerControl, public CjvxSequencerControl,
@@ -86,4 +88,6 @@ public:
 };
 
 
+
+} // namespace AYF
 #endif

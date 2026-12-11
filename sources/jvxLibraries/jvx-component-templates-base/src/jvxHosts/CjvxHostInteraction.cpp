@@ -1,6 +1,8 @@
 #include "jvxHosts/CjvxHostInteraction.h"
 
 
+namespace AYF {
+
 CjvxHostInteraction::CjvxHostInteraction()
 {
 	_common_set_host.reportUnit = NULL;
@@ -1239,4 +1241,6 @@ void
 CjvxHostInteraction::fwd_unload_all_components()
 {
 }
+
+} // namespace AYF
 

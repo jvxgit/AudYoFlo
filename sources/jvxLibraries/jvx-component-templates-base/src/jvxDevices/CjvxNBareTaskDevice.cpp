@@ -2,12 +2,10 @@
 
 #define TIMEOUT_THREAD 3000
 
-#ifdef JVX_PROJECT_NAMESPACE
-namespace JVX_PROJECT_NAMESPACE
-{
-#endif
 
 #define strsize 32
+namespace AYF {
+
 static char str[strsize] = { 0 };
 #define JVX_DARWIN_VERBOSE
 #define JVX_TIMEOUT_EREIGNIS_GET_MS 200
@@ -118,7 +116,6 @@ CjvxNBareTaskDevice::process_buffers_ocon_ntask(jvxSize idTask, jvxSize mt_mask,
 
 // ======================================================================================================
 
-#ifdef JVX_PROJECT_NAMESPACE
-}
-#endif
+} // namespace AYF
+
 

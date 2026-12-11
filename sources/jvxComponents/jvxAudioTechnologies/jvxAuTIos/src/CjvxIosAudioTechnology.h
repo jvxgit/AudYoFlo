@@ -5,7 +5,7 @@
 #include "jvxAudioTechnologies/CjvxAudioTechnology.h"
 #include "CjvxIosAudioDevice.h"
 
-class CjvxIosAudioTechnology: public CjvxAudioTechnology
+class CjvxIosAudioTechnology: public AYF::CjvxAudioTechnology
 {
     friend class CjvxIosAudioDevice;
 

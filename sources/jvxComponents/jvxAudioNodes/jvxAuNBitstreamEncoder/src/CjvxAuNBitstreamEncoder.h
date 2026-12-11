@@ -9,7 +9,7 @@
 #include "HjvxMicroConnection.h"
 #include "CayfAuNFixedConnection.h"
 
-#define JVX_LOCAL_BASE_CLASS AyfConnection::CayfAuNFixedConnection<CjvxBareNode1ioRearrange>
+#define JVX_LOCAL_BASE_CLASS AyfConnection::CayfAuNFixedConnection<AYF::CjvxBareNode1ioRearrange>
 
 class CjvxAuNBitstreamEncoder: 
 	public JVX_LOCAL_BASE_CLASS,

@@ -4,7 +4,7 @@
 
 #include "jvxAudioFixedFftN1Filter/CjvxAudioFixedFftN1Filter.h"
 
-class CjvxSpNSpeaker2Binaural : public CjvxBareNode1ioRearrange, public genSpeaker2Binaural_node
+class CjvxSpNSpeaker2Binaural : public AYF::CjvxBareNode1ioRearrange, public genSpeaker2Binaural_node
 {
 
 private:

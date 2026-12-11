@@ -54,10 +54,10 @@ CayfAuNMatlab::~CayfAuNMatlab()
 }
 
 #ifdef JVX_EXTERNAL_CALL_ENABLED
-JVX_MEXCALL_SELECT_REGISTER(CayfAuNMatlab, CjvxBareNode1ioRearrange, _theExtCallObjectName)
-JVX_MEXCALL_UNSELECT_UNREGISTER(CayfAuNMatlab, CjvxBareNode1ioRearrange, _theExtCallObjectName)
-JVX_MEXCALL_PREPARE(CayfAuNMatlab, CjvxBareNode1ioRearrange)
-JVX_MEXCALL_POSTPROCESS(CayfAuNMatlab, CjvxBareNode1ioRearrange)
+JVX_MEXCALL_SELECT_REGISTER(CayfAuNMatlab, AYF::CjvxBareNode1ioRearrange, _theExtCallObjectName)
+JVX_MEXCALL_UNSELECT_UNREGISTER(CayfAuNMatlab, AYF::CjvxBareNode1ioRearrange, _theExtCallObjectName)
+JVX_MEXCALL_PREPARE(CayfAuNMatlab, AYF::CjvxBareNode1ioRearrange)
+JVX_MEXCALL_POSTPROCESS(CayfAuNMatlab, AYF::CjvxBareNode1ioRearrange)
 #endif
 
 jvxErrorType

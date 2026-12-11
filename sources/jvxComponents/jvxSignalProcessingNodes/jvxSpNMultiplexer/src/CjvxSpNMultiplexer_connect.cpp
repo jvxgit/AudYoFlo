@@ -9,7 +9,7 @@ jvxErrorType
 CjvxSpNMultiplexer::connect_connect_icon(jvxLinkDataDescriptor* theData JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	// The base class forwards to the output connector "default" which accepts to be not connected
-	jvxErrorType res = CjvxBareNode1ioRearrange::connect_connect_icon(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::connect_connect_icon(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		for (auto& elm : outputConnectors)
@@ -40,7 +40,7 @@ CjvxSpNMultiplexer::connect_connect_icon(jvxLinkDataDescriptor* theData JVX_CONN
 					elm->inChain = false;
 				}
 			}
-			CjvxBareNode1ioRearrange::disconnect_connect_icon(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+			AYF::CjvxBareNode1ioRearrange::disconnect_connect_icon(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 		}
 		update_monitor();
 	}
@@ -59,7 +59,7 @@ CjvxSpNMultiplexer::disconnect_connect_icon(jvxLinkDataDescriptor* theData JVX_C
 		}
 	}
 	update_monitor();
-	return CjvxBareNode1ioRearrange::disconnect_connect_icon(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	return AYF::CjvxBareNode1ioRearrange::disconnect_connect_icon(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 }
 
 // =====================================================================================
@@ -95,7 +95,7 @@ void
 CjvxSpNMultiplexer::from_input_to_output()
 {
 	// All output parameters are identical to the input parameters..
-	CjvxBareNode1ioRearrange::from_input_to_output();
+	AYF::CjvxBareNode1ioRearrange::from_input_to_output();
 
 	// .. except for the number of channels. The output properties show the channel bundle of the first connector
 	update_channel_assignment();
@@ -136,7 +136,7 @@ jvxErrorType
 CjvxSpNMultiplexer::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
 	// Negotiate the input side, the output connector "default" is not connected
-	jvxErrorType res = CjvxBareNode1ioRearrange::test_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::test_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		jvxSize cntRuns = 0;
@@ -260,7 +260,7 @@ CjvxSpNMultiplexer::negotiate_one_output_connector(CjvxSpNMultiplexerOutputConne
 jvxErrorType
 CjvxSpNMultiplexer::transfer_forward_icon(jvxLinkDataTransferType tp, jvxHandle* data JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::transfer_forward_icon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::transfer_forward_icon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		for (auto& elm : outputConnectors)
@@ -326,28 +326,28 @@ CjvxSpNMultiplexer::reference_next_handle(jvxSize idx, IjvxConnectionIterator** 
 // =====================================================================================
 
 jvxErrorType
-CjvxSpNMultiplexer::report_selected_connector(CjvxSingleOutputConnector* oconn)
+CjvxSpNMultiplexer::report_selected_connector(AYF::CjvxSingleOutputConnector* oconn)
 {
 	// Only in use for multi-connectors
 	return JVX_NO_ERROR;
 }
 
 jvxErrorType
-CjvxSpNMultiplexer::report_unselected_connector(CjvxSingleOutputConnector* oconn)
+CjvxSpNMultiplexer::report_unselected_connector(AYF::CjvxSingleOutputConnector* oconn)
 {
 	// Only in use for multi-connectors
 	return JVX_NO_ERROR;
 }
 
 jvxErrorType
-CjvxSpNMultiplexer::report_test_connector(CjvxSingleOutputConnector* oconn JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
+CjvxSpNMultiplexer::report_test_connector(AYF::CjvxSingleOutputConnector* oconn JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	// The output parameters have been setup before the test was started
 	return JVX_NO_ERROR;
 }
 
 void
-CjvxSpNMultiplexer::request_unique_id_start(CjvxSingleOutputConnector* oconn, jvxSize* uId)
+CjvxSpNMultiplexer::request_unique_id_start(AYF::CjvxSingleOutputConnector* oconn, jvxSize* uId)
 {
 	if (_common_set.theUniqueId)
 	{
@@ -358,7 +358,7 @@ CjvxSpNMultiplexer::request_unique_id_start(CjvxSingleOutputConnector* oconn, jv
 }
 
 void
-CjvxSpNMultiplexer::release_unique_id_stop(CjvxSingleOutputConnector* oconn, jvxSize uId)
+CjvxSpNMultiplexer::release_unique_id_stop(AYF::CjvxSingleOutputConnector* oconn, jvxSize uId)
 {
 	if (_common_set.theUniqueId)
 	{
@@ -367,27 +367,27 @@ CjvxSpNMultiplexer::release_unique_id_stop(CjvxSingleOutputConnector* oconn, jvx
 }
 
 jvxErrorType
-CjvxSpNMultiplexer::report_started_connector(CjvxSingleOutputConnector* oconn)
+CjvxSpNMultiplexer::report_started_connector(AYF::CjvxSingleOutputConnector* oconn)
 {
 	static_cast<CjvxSpNMultiplexerOutputConnector*>(oconn)->isStarted = true;
 	return JVX_NO_ERROR;
 }
 
 jvxErrorType
-CjvxSpNMultiplexer::report_stopped_connector(CjvxSingleOutputConnector* oconn)
+CjvxSpNMultiplexer::report_stopped_connector(AYF::CjvxSingleOutputConnector* oconn)
 {
 	static_cast<CjvxSpNMultiplexerOutputConnector*>(oconn)->isStarted = false;
 	return JVX_NO_ERROR;
 }
 
 void
-CjvxSpNMultiplexer::report_process_buffers(CjvxSingleOutputConnector* oconn, jvxLinkDataDescriptor& datThisConnector, jvxSize idx_stage)
+CjvxSpNMultiplexer::report_process_buffers(AYF::CjvxSingleOutputConnector* oconn, jvxLinkDataDescriptor& datThisConnector, jvxSize idx_stage)
 {
 	// Not in use: the output buffers are filled in <process_buffers_icon>
 }
 
 jvxErrorType
-CjvxSpNMultiplexer::report_transfer_connector(CjvxSingleOutputConnector* oconn, jvxLinkDataTransferType tp, jvxHandle* data JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
+CjvxSpNMultiplexer::report_transfer_connector(AYF::CjvxSingleOutputConnector* oconn, jvxLinkDataTransferType tp, jvxHandle* data JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxErrorType res = JVX_ERROR_UNSUPPORTED;
 	switch (tp)

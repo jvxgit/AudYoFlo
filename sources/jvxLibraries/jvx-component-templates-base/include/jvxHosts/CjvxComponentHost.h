@@ -4,6 +4,8 @@
 
 #include "jvxHosts/CjvxHostTypeHandler.h"
 
+namespace AYF {
+
 class CjvxComponentHost: public CjvxHostTypeHandler
 {
 protected:
@@ -120,5 +122,7 @@ public:
 		IjvxCoreStateMachine* theObjectSm, jvxComponentType tpRemapped = JVX_COMPONENT_UNKNOWN);
 };
 
+
+} // namespace AYF
 #endif
 

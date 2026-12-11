@@ -1,6 +1,8 @@
 #ifndef _CJVXSIMPLEPARAMETERS_H__
 #define _CJVXSIMPLEPARAMETERS_H__
 
+namespace AYF {
+
 class CjvxSimpleParameters
 {
 public:
@@ -39,4 +41,6 @@ public:
 	};
 };
 
+
+} // namespace AYF
 #endif

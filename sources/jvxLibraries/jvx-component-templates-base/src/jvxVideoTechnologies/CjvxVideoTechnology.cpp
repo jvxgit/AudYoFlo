@@ -3,9 +3,8 @@
 #include "jvxVideoTechnologies/CjvxVideoTechnology.h"
 #include "jvxVideoTechnologies/CjvxVideoDevice.h"
 
-#ifdef JVX_PROJECT_NAMESPACE
-namespace JVX_PROJECT_NAMESPACE {
-#endif
+
+namespace AYF {
 
 CjvxVideoTechnology::CjvxVideoTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
 	CjvxTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
@@ -62,6 +61,4 @@ CjvxVideoTechnology::deactivate()
 	return(res);
 }
 
-#ifdef JVX_PROJECT_NAMESPACE
-}
-#endif
+} // namespace AYF

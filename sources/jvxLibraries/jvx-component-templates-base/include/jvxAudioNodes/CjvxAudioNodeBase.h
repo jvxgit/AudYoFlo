@@ -11,6 +11,8 @@
 // Important: Put this header INTO the name space, otherwise, we get name clashes
 #include "pcg_CjvxAudioNode_pcg.h"
 
+namespace AYF {
+
 class CjvxAudioNodeBase : 
 	public IjvxNode, public CjvxObject,
 	public IjvxProperties, public CjvxProperties,
@@ -107,4 +109,6 @@ jvxErrorType classname::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHa
 } \
 void classname::update_interfaces() 
 
+
+} // namespace AYF
 #endif

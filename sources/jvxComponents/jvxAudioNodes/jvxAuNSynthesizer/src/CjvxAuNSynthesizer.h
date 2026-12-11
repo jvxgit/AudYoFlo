@@ -8,7 +8,7 @@
 
 // =========================================================================
 
-class CjvxAuNSynthesizer: public CjvxAudioNode
+class CjvxAuNSynthesizer: public AYF::CjvxAudioNode
 {
 	IjvxIntegrateWaveGenerators* myWaveGenerators;
 	struct

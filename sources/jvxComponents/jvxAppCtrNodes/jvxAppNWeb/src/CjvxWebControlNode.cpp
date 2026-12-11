@@ -6,7 +6,7 @@
 #define JVX_WS_READY_COMMAND "show(system, compact)"
 
 CjvxWebControlNode::CjvxWebControlNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
-	CjvxApplicationControllerNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
+	AYF::CjvxApplicationControllerNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
 {
 	JVX_INITIALIZE_RW_MUTEX(safeAccessWebConnection);
 }
@@ -39,7 +39,7 @@ CjvxWebControlNode::right_before_start()
 jvxErrorType
 CjvxWebControlNode::select(IjvxObject* owner)
 {
-	jvxErrorType res = CjvxApplicationControllerNode::select(owner);
+	jvxErrorType res = AYF::CjvxApplicationControllerNode::select(owner);
 	if (res == JVX_NO_ERROR)
 	{
 		genAppCtrWeb_device::init__werbserver_config();
@@ -53,7 +53,7 @@ CjvxWebControlNode::select(IjvxObject* owner)
 jvxErrorType
 CjvxWebControlNode::unselect()
 {
-	jvxErrorType res = CjvxApplicationControllerNode::unselect();
+	jvxErrorType res = AYF::CjvxApplicationControllerNode::unselect();
 	if (res == JVX_NO_ERROR)
 	{
 		genAppCtrWeb_device::unregister__werbserver_config(static_cast<CjvxProperties*>(this));
@@ -68,7 +68,7 @@ CjvxWebControlNode::unselect()
 jvxErrorType
 CjvxWebControlNode::activate()
 {
-	jvxErrorType res = CjvxApplicationControllerNode::activate();
+	jvxErrorType res = AYF::CjvxApplicationControllerNode::activate();
 	if(res == JVX_NO_ERROR)
 	{		
 		cmdInterpreter = reqInterface<IjvxCommandInterpreter>(_common_set_min.theHostRef);
@@ -95,7 +95,7 @@ jvxErrorType
 CjvxWebControlNode::deactivate()
 {
 	jvxSize i;
-	jvxErrorType res = CjvxApplicationControllerNode::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxApplicationControllerNode::_pre_check_deactivate();
 	if(res == JVX_NO_ERROR)
 	{
 		acceptNewEvents = false;
@@ -179,7 +179,7 @@ restart_end_loop_conn:
 			retInterface<IjvxCommandInterpreter>(_common_set_min.theHostRef, cmdInterpreter);
 			cmdInterpreter = nullptr;
 		}
-		res = CjvxApplicationControllerNode::deactivate();
+		res = AYF::CjvxApplicationControllerNode::deactivate();
 		
 	}
 	return(res);

@@ -39,7 +39,7 @@ namespace JVX_PROJECT_NAMESPACE {
 
 
 CjvxViNOpenGLViewer::CjvxViNOpenGLViewer(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
-	CjvxVideoNodeTpl<CjvxBareNode1io>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxVideoNodeTpl<AYF::CjvxBareNode1io>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 }
 
@@ -51,7 +51,7 @@ jvxErrorType
 CjvxViNOpenGLViewer::activate()
 {
 	jvxSize i;
-	jvxErrorType res = CjvxVideoNodeTpl<CjvxBareNode1io>::activate();
+	jvxErrorType res = AYF::CjvxVideoNodeTpl<AYF::CjvxBareNode1io>::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		genOpenGl_node::init_all();
@@ -67,7 +67,7 @@ CjvxViNOpenGLViewer::activate()
 jvxErrorType
 CjvxViNOpenGLViewer::deactivate()
 {
-	jvxErrorType res = CjvxVideoNodeTpl<CjvxBareNode1io>::deactivate();
+	jvxErrorType res = AYF::CjvxVideoNodeTpl<AYF::CjvxBareNode1io>::deactivate();
 	if (res == JVX_NO_ERROR)
 	{
 		genOpenGl_node::unregister_all(static_cast<CjvxProperties*>(this));
@@ -87,7 +87,7 @@ CjvxViNOpenGLViewer::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 	jvxExternalBuffer* ptrExt = NULL;
 
 	// This will forward the propcessing pipeline. We shpould use a zero-copy here!!
-	res = CjvxVideoNodeTpl<CjvxBareNode1io>::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	res = AYF::CjvxVideoNodeTpl<AYF::CjvxBareNode1io>::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		nativeGl.reset();
@@ -195,7 +195,7 @@ CjvxViNOpenGLViewer::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 		break;
 	}
 
-	res = CjvxVideoNodeTpl<CjvxBareNode1io>::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	res = AYF::CjvxVideoNodeTpl<AYF::CjvxBareNode1io>::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		switch (nativeGl.renderingTarget)

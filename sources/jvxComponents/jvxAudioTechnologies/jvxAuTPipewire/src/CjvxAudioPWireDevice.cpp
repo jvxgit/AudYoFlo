@@ -5,7 +5,7 @@
 #include <pipewire/filter.h>
 
 CjvxAudioPWireDevice::CjvxAudioPWireDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-	CjvxMixDevicesAudioDevice<CjvxAudioPWireDevice>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxMixDevicesAudioDevice<CjvxAudioPWireDevice>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDevice*>(this));
 	_common_set.thisisme = static_cast<IjvxObject*>(this);
@@ -26,25 +26,25 @@ CjvxAudioPWireDevice::~CjvxAudioPWireDevice()
 jvxErrorType 
 CjvxAudioPWireDevice::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	return CjvxMixDevicesAudioDevice<CjvxAudioPWireDevice>::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	return AYF::CjvxMixDevicesAudioDevice<CjvxAudioPWireDevice>::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 }
 	
 jvxErrorType 
 CjvxAudioPWireDevice::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {	
-	return CjvxMixDevicesAudioDevice<CjvxAudioPWireDevice>::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	return AYF::CjvxMixDevicesAudioDevice<CjvxAudioPWireDevice>::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 }
 	
 jvxErrorType 
 CjvxAudioPWireDevice::start_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb)) 
 {
-	return CjvxMixDevicesAudioDevice<CjvxAudioPWireDevice>::start_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb)) ;
+	return AYF::CjvxMixDevicesAudioDevice<CjvxAudioPWireDevice>::start_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb)) ;
 }
 	
 jvxErrorType 
 CjvxAudioPWireDevice::stop_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	return CjvxMixDevicesAudioDevice<CjvxAudioPWireDevice>::stop_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	return AYF::CjvxMixDevicesAudioDevice<CjvxAudioPWireDevice>::stop_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 }
 
 jvxErrorType 
@@ -55,13 +55,13 @@ CjvxAudioPWireDevice::prepare_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 	loop_dev = pw_thread_loop_new(str.c_str(), NULL /* properties */);
 	pw_thread_loop_start(loop_dev);
 	_common_set_ocon.theData_out.con_data.number_buffers = 1;
-	return CjvxMixDevicesAudioDevice<CjvxAudioPWireDevice>::prepare_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	return AYF::CjvxMixDevicesAudioDevice<CjvxAudioPWireDevice>::prepare_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 }
 	
 jvxErrorType 
 CjvxAudioPWireDevice::postprocess_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	return CjvxMixDevicesAudioDevice<CjvxAudioPWireDevice>::postprocess_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	return AYF::CjvxMixDevicesAudioDevice<CjvxAudioPWireDevice>::postprocess_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	_common_set_ocon.theData_out.con_data.number_buffers = 0;
 	pw_thread_loop_stop(loop_dev);
 	pw_thread_loop_destroy(loop_dev);
@@ -71,7 +71,7 @@ jvxErrorType
 CjvxAudioPWireDevice::start_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
 	jvxSize i;
-	jvxErrorType res = CjvxMixDevicesAudioDevice<CjvxAudioPWireDevice>::start_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxMixDevicesAudioDevice<CjvxAudioPWireDevice>::start_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 		
 	// Limitation: I can not provide a samplerate on the filter object as it seems!
 	// https://gitlab.freedesktop.org/pipewire/pipewire/-/issues/4410
@@ -124,7 +124,7 @@ CjvxAudioPWireDevice::start_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 jvxErrorType 
 CjvxAudioPWireDevice::stop_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	jvxErrorType res =  CjvxMixDevicesAudioDevice<CjvxAudioPWireDevice>::stop_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res =  AYF::CjvxMixDevicesAudioDevice<CjvxAudioPWireDevice>::stop_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 
 	switch(theDevicehandle->opMode)
 	{
@@ -154,7 +154,7 @@ CjvxAudioPWireDevice::process_buffers_icon(jvxSize mt_mask, jvxSize idx_stage)
 			res = process_buffer_icon_output(mt_mask, idx_stage);
 			break;
 		default:
-			res = CjvxMixDevicesAudioDevice<CjvxAudioPWireDevice>::process_buffers_icon(mt_mask, idx_stage) ;
+			res = AYF::CjvxMixDevicesAudioDevice<CjvxAudioPWireDevice>::process_buffers_icon(mt_mask, idx_stage) ;
 			break;
 	}
 	return res;

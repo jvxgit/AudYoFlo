@@ -3,7 +3,7 @@
 #include "jvx_circbuffer/jvx_circbuffer.h"
 #include "pcg_exports_node.h"
 
-class CjvxAuNPlayChannelId : public CjvxBareNode1io, public genChannelPlayback_node
+class CjvxAuNPlayChannelId : public AYF::CjvxBareNode1io, public genChannelPlayback_node
 {
 private:
 

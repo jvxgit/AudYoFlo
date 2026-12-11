@@ -657,7 +657,7 @@ CjvxGenericWrapperDevice::updateChannelInternal_nolock()
 void
 CjvxGenericWrapperDevice::updateDependentVariables_lock(jvxSize propId, jvxPropertyCategoryType category, jvxBool updateAll, jvxPropertyCallPurpose callpurp)
 {
-	CjvxAudioDevice::updateDependentVariables_lock(propId, category, updateAll, callpurp);
+	AYF::CjvxAudioDevice::updateDependentVariables_lock(propId, category, updateAll, callpurp);
 };
 
 /*
@@ -1916,7 +1916,7 @@ CjvxGenericWrapperDevice::get_property_extended_info(
 jvxErrorType
 CjvxGenericWrapperDevice::stop_property_group(jvxCallManagerProperties& callGate)
 {
-	jvxErrorType res = CjvxAudioDevice::stop_property_group(callGate);
+	jvxErrorType res = AYF::CjvxAudioDevice::stop_property_group(callGate);
 	if (res == JVX_NO_ERROR)
 	{
 		if (onInit.connectedDevice)
@@ -1939,7 +1939,7 @@ CjvxGenericWrapperDevice::stop_property_group(jvxCallManagerProperties& callGate
 jvxErrorType
 CjvxGenericWrapperDevice::start_property_group(jvxCallManagerProperties& callGate)
 {
-	jvxErrorType res = CjvxAudioDevice::start_property_group(callGate);
+	jvxErrorType res = AYF::CjvxAudioDevice::start_property_group(callGate);
 	if (res == JVX_NO_ERROR)
 	{
 		if (onInit.connectedDevice)

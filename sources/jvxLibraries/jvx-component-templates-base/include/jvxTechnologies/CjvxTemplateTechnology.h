@@ -30,6 +30,8 @@
  * All requests to member functions must be thread safe - all from within main thread OR within a global lock.
  * 
  */
+namespace AYF {
+
 template <class T> class CjvxTemplateTechnology: 
 	public IjvxTechnology, public CjvxTechnology,
 	public IjvxProperties, public CjvxProperties
@@ -701,4 +703,6 @@ public:
 	*/
 };
 
+
+} // namespace AYF
 #endif

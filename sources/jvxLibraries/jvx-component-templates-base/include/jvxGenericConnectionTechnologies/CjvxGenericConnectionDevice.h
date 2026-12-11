@@ -28,6 +28,8 @@
 // #define JVX_RS232_OUTPUT_MESSAGE_TIMING 
 class CjvxTechnology;
 
+namespace AYF {
+
 class CjvxGenericConnectionDevice : public IjvxDevice, public CjvxDevice,
 	public CjvxObject, public IjvxProperties,
 	public CjvxProperties, public IjvxSequencerControl,
@@ -195,4 +197,6 @@ public:
 	void unlock_channel();
 };
 
+
+} // namespace AYF
 #endif

@@ -4,7 +4,7 @@
 // =========================================================================================
 
 CjvxAudioFFMpegReaderTechnology::CjvxAudioFFMpegReaderTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
-	CjvxTemplateTechnologyVD<CjvxAudioFFMpegReaderDevice>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxTemplateTechnologyVD<CjvxAudioFFMpegReaderDevice>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	this->numberDevicesInit = 0;
 	this->deviceNamePrefix = "Input File";
@@ -18,7 +18,7 @@ jvxErrorType
 CjvxAudioFFMpegReaderTechnology::activate()
 {
 	// "Jump" over the base class implementation 
-	jvxErrorType res = CjvxTemplateTechnology<CjvxAudioFFMpegReaderDevice>::activate();
+	jvxErrorType res = AYF::CjvxTemplateTechnology<CjvxAudioFFMpegReaderDevice>::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		genFileReader_technology::init_all();
@@ -34,7 +34,7 @@ CjvxAudioFFMpegReaderTechnology::activate()
 jvxErrorType
 CjvxAudioFFMpegReaderTechnology::deactivate()
 {
-	jvxErrorType res = CjvxTemplateTechnology<CjvxAudioFFMpegReaderDevice>::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxTemplateTechnology<CjvxAudioFFMpegReaderDevice>::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
 		genFileReader_technology::unregister_callbacks(static_cast<CjvxProperties*>(this), nullptr);
@@ -42,7 +42,7 @@ CjvxAudioFFMpegReaderTechnology::deactivate()
 		genFileReader_technology::unregister_all(static_cast<CjvxProperties*>(this));
 		genFileReader_technology::deallocate_all();
 
-		CjvxTemplateTechnology<CjvxAudioFFMpegReaderDevice>::deactivate();
+		AYF::CjvxTemplateTechnology<CjvxAudioFFMpegReaderDevice>::deactivate();
 	}
 	return res;
 }
@@ -51,7 +51,7 @@ jvxErrorType
 CjvxAudioFFMpegReaderTechnology::return_device(IjvxDevice* dev)
 {
 	// If we are here, the device was returned. We ay remove it here!
-	jvxErrorType res = CjvxTemplateTechnologyVD<CjvxAudioFFMpegReaderDevice>::return_device(dev);
+	jvxErrorType res = AYF::CjvxTemplateTechnologyVD<CjvxAudioFFMpegReaderDevice>::return_device(dev);
 	if (res == JVX_NO_ERROR)
 	{
 		auto elm = lstDevType.find(dev);

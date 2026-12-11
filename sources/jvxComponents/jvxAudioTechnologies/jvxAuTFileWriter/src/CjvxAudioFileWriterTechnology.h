@@ -9,7 +9,7 @@
 #include "pcg_exports_technology.h"
 
 class CjvxAudioFileWriterTechnology : 
-	public CjvxTemplateTechnologyVD<CjvxAudioFileWriterDevice>,
+	public AYF::CjvxTemplateTechnologyVD<CjvxAudioFileWriterDevice>,
 	public IjvxConfiguration, public IjvxConfigurationDone,
 	public genFileWriter_technology
 {
@@ -56,7 +56,7 @@ public:
 #define JVX_INTERFACE_SUPPORT_CONFIGURATION
 #define JVX_INTERFACE_SUPPORT_CONFIGURATION_DONE
 #define JVX_INTERFACE_SUPPORT_PROPERTIES
-#define JVX_INTERFACE_SUPPORT_BASE_CLASS CjvxTemplateTechnologyVD<CjvxAudioFileWriterDevice>
+#define JVX_INTERFACE_SUPPORT_BASE_CLASS AYF::CjvxTemplateTechnologyVD<CjvxAudioFileWriterDevice>
 #include "codeFragments/simplify/jvxHiddenInterface_simplify.h"
 #undef JVX_INTERFACE_SUPPORT_BASE_CLASS
 #undef JVX_INTERFACE_SUPPORT_CONFIGURATION

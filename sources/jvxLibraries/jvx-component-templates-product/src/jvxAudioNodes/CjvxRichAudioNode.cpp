@@ -2,7 +2,7 @@
 #include "jvxAudioNodes/CjvxRichAudioNode.h"
 
 CjvxRichAudioNode::CjvxRichAudioNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
-	CjvxAudioNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxAudioNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
      spectrumAnalyzer.active = false;
      beampatternSimulator.active = false;
@@ -16,7 +16,7 @@ CjvxRichAudioNode::~CjvxRichAudioNode()
 jvxErrorType
 CjvxRichAudioNode::prepare()
 {
-     return CjvxAudioNode::prepare();
+     return AYF::CjvxAudioNode::prepare();
 }
 
 jvxErrorType
@@ -24,7 +24,7 @@ CjvxRichAudioNode::process_st(jvxLinkDataDescriptor* theData,
                               jvxSize idx_sender_to_receiver,
                               jvxSize idx_receiver_to_sender)
 {
-	jvxErrorType res = CjvxAudioNode::process_st(theData, idx_sender_to_receiver, idx_receiver_to_sender);
+	jvxErrorType res = AYF::CjvxAudioNode::process_st(theData, idx_sender_to_receiver, idx_receiver_to_sender);
 	if(res != JVX_NO_ERROR)
 		return res;
 
@@ -46,7 +46,7 @@ CjvxRichAudioNode::process_st(jvxLinkDataDescriptor* theData,
 jvxErrorType
 CjvxRichAudioNode::postprocess()
 {
-     jvxErrorType res = CjvxAudioNode::postprocess();
+     jvxErrorType res = AYF::CjvxAudioNode::postprocess();
      if(res != JVX_NO_ERROR)
           return res;
 
@@ -66,7 +66,7 @@ CjvxRichAudioNode::postprocess()
 jvxErrorType
 CjvxRichAudioNode::activate()
 {
-     jvxErrorType res = CjvxAudioNode::activate();
+     jvxErrorType res = AYF::CjvxAudioNode::activate();
 
      if(res != JVX_NO_ERROR)
           return res;
@@ -126,7 +126,7 @@ CjvxRichAudioNode::activate()
 jvxErrorType
 CjvxRichAudioNode::deactivate()
 {
-     jvxErrorType res = CjvxAudioNode::deactivate();
+     jvxErrorType res = AYF::CjvxAudioNode::deactivate();
 
      if(res != JVX_NO_ERROR)
           return res;
@@ -163,7 +163,7 @@ CjvxRichAudioNode::put_configuration(jvxCallManagerConfiguration* callConf, Ijvx
                                      jvxInt32 lineno)
 {
      std::vector<std::string> warnings;
-     jvxErrorType res = CjvxAudioNode::put_configuration(callConf, processor,
+     jvxErrorType res = AYF::CjvxAudioNode::put_configuration(callConf, processor,
          sectionToContainAllSubsectionsForMe, filename, lineno);
      if (res == JVX_NO_ERROR)
      {
@@ -180,7 +180,7 @@ jvxErrorType
 CjvxRichAudioNode::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
                                      jvxHandle* sectionWhereToAddAllSubsections)
 {
-    jvxErrorType res = CjvxAudioNode::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
+    jvxErrorType res = AYF::CjvxAudioNode::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
     if (res == JVX_NO_ERROR)
     {
         if (_common_set_min.theState >= JVX_STATE_ACTIVE)
@@ -210,7 +210,7 @@ CjvxRichAudioNode::get_property(jvxCallManagerProperties& callGate,
                             return res;
                   }
 
-	res = CjvxAudioNode::get_property(callGate, rawPtr, ident, trans);
+	res = AYF::CjvxAudioNode::get_property(callGate, rawPtr, ident, trans);
 	return res;
 }
 
@@ -220,7 +220,7 @@ CjvxRichAudioNode::set_property(jvxCallManagerProperties& callGate,
     const jvx::propertyAddress::IjvxPropertyAddress& ident,
     const jvx::propertyDetail::CjvxTranferDetail& trans)
 {
-     jvxErrorType res = CjvxAudioNode::set_property(callGate,
+     jvxErrorType res = AYF::CjvxAudioNode::set_property(callGate,
 		 rawPtr, ident, trans);
 
      if(res != JVX_NO_ERROR)

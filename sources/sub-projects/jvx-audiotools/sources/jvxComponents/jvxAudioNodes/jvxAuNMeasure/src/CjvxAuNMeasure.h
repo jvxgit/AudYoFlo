@@ -24,7 +24,7 @@ extern "C"
 namespace JVX_PROJECT_NAMESPACE {
 #endif
 
-class CjvxAuNMeasure: public CjvxAudioNode_logfile, public genMeasure_node, public CjvxMaStatAnalysis_report
+class CjvxAuNMeasure: public AYF::CjvxAudioNode_logfile, public genMeasure_node, public CjvxMaStatAnalysis_report
 {
 	typedef struct
 	{

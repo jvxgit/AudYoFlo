@@ -21,7 +21,7 @@
 #define VERBOSEOUT
 
 // Create a local data connections object if required
-class myLocalHost : public IjvxDataConnections, public CjvxDataConnections, public IjvxHiddenInterface
+class myLocalHost : public IjvxDataConnections, public AYF::CjvxDataConnections, public IjvxHiddenInterface
 {
 public:
 

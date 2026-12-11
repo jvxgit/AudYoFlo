@@ -17,7 +17,7 @@
 #include "pcg_exports_device.h"
 class CjvxVideoV4L2Technology;
 
-class CjvxVideoV4L2Device: public CjvxVideoDevice,
+class CjvxVideoV4L2Device: public AYF::CjvxVideoDevice,
 	public genV4L2_device
 {
 	typedef struct

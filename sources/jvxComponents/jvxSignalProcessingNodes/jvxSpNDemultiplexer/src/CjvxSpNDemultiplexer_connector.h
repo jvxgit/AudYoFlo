@@ -10,7 +10,7 @@ class CjvxSpNDemultiplexer;
  * base class, this connector is not the end of a secondary chain: all calls are passed to
  * the demultiplexer which continues the chain on its output connector "default".
  */
-class CjvxSpNDemultiplexerInputConnector : public CjvxSingleInputConnector
+class CjvxSpNDemultiplexerInputConnector : public AYF::CjvxSingleInputConnector
 {
 public:
 	CjvxSpNDemultiplexer* parent = nullptr;

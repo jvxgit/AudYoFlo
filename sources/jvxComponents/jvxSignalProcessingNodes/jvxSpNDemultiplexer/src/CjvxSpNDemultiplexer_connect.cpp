@@ -64,7 +64,7 @@ CjvxSpNDemultiplexer::icon_test(CjvxSpNDemultiplexerInputConnector* iconn JVX_CO
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxBool isFirst = true;
 	jvxBool allSeen = true;
-	CjvxNegotiate_input negNeutral;
+	AYF::CjvxNegotiate_input negNeutral;
 
 	if (iconn->seenTest)
 	{
@@ -338,28 +338,28 @@ CjvxSpNDemultiplexer::icon_reference_next_handle(jvxSize idx, IjvxConnectionIter
 // =====================================================================================
 
 jvxErrorType
-CjvxSpNDemultiplexer::report_selected_connector(CjvxSingleInputConnector* iconn)
+CjvxSpNDemultiplexer::report_selected_connector(AYF::CjvxSingleInputConnector* iconn)
 {
 	// Only in use for multi-connectors
 	return JVX_NO_ERROR;
 }
 
 jvxErrorType
-CjvxSpNDemultiplexer::report_unselected_connector(CjvxSingleInputConnector* iconn)
+CjvxSpNDemultiplexer::report_unselected_connector(AYF::CjvxSingleInputConnector* iconn)
 {
 	// Only in use for multi-connectors
 	return JVX_NO_ERROR;
 }
 
 jvxErrorType
-CjvxSpNDemultiplexer::report_test_connector(CjvxSingleInputConnector* iconn JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
+CjvxSpNDemultiplexer::report_test_connector(AYF::CjvxSingleInputConnector* iconn JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	// The constraints for the negotiation have been setup before the test was started
 	return JVX_NO_ERROR;
 }
 
 void
-CjvxSpNDemultiplexer::request_unique_id_start(CjvxSingleInputConnector* iconn, jvxSize* uId)
+CjvxSpNDemultiplexer::request_unique_id_start(AYF::CjvxSingleInputConnector* iconn, jvxSize* uId)
 {
 	if (_common_set.theUniqueId)
 	{
@@ -370,7 +370,7 @@ CjvxSpNDemultiplexer::request_unique_id_start(CjvxSingleInputConnector* iconn, j
 }
 
 void
-CjvxSpNDemultiplexer::release_unique_id_stop(CjvxSingleInputConnector* iconn, jvxSize uId)
+CjvxSpNDemultiplexer::release_unique_id_stop(AYF::CjvxSingleInputConnector* iconn, jvxSize uId)
 {
 	if (_common_set.theUniqueId)
 	{
@@ -379,27 +379,27 @@ CjvxSpNDemultiplexer::release_unique_id_stop(CjvxSingleInputConnector* iconn, jv
 }
 
 jvxErrorType
-CjvxSpNDemultiplexer::report_started_connector(CjvxSingleInputConnector* iconn)
+CjvxSpNDemultiplexer::report_started_connector(AYF::CjvxSingleInputConnector* iconn)
 {
 	static_cast<CjvxSpNDemultiplexerInputConnector*>(iconn)->isStarted = true;
 	return JVX_NO_ERROR;
 }
 
 jvxErrorType
-CjvxSpNDemultiplexer::report_stopped_connector(CjvxSingleInputConnector* iconn)
+CjvxSpNDemultiplexer::report_stopped_connector(AYF::CjvxSingleInputConnector* iconn)
 {
 	static_cast<CjvxSpNDemultiplexerInputConnector*>(iconn)->isStarted = false;
 	return JVX_NO_ERROR;
 }
 
 void
-CjvxSpNDemultiplexer::report_process_buffers(CjvxSingleInputConnector* iconn, jvxLinkDataDescriptor& datThisConnector, jvxSize idx_stage)
+CjvxSpNDemultiplexer::report_process_buffers(AYF::CjvxSingleInputConnector* iconn, jvxLinkDataDescriptor& datThisConnector, jvxSize idx_stage)
 {
 	// Not in use: the input buffers are processed in <icon_process_buffers>
 }
 
 jvxErrorType
-CjvxSpNDemultiplexer::report_transfer_connector(CjvxSingleInputConnector* iconn, jvxLinkDataTransferType tp, jvxHandle* data JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
+CjvxSpNDemultiplexer::report_transfer_connector(AYF::CjvxSingleInputConnector* iconn, jvxLinkDataTransferType tp, jvxHandle* data JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	if (tp == JVX_LINKDATA_TRANSFER_ASK_COMPONENTS_READY)
 	{

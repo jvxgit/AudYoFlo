@@ -18,10 +18,10 @@
 
 #ifdef JVX_ZEROCOPY_BASE_CLASS
 #include "jvxNodes/CjvxBareNode1io.h"
-#define JVX_LOCAL_BASE_CLASS CjvxBareNode1io
+#define JVX_LOCAL_BASE_CLASS AYF::CjvxBareNode1io
 #else
 #include "jvxNodes/CjvxBareNode1ioRearrange.h"
-#define JVX_LOCAL_BASE_CLASS CjvxBareNode1ioRearrange
+#define JVX_LOCAL_BASE_CLASS AYF::CjvxBareNode1ioRearrange
 #endif
 // #include "jvxAudioNodes/CjvxAudioNode.h"
 

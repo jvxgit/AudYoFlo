@@ -1,6 +1,8 @@
 #include "jvx.h"
 #include "jvxAudioNodes/CjvxAudioNode_logfile.h"
 
+namespace AYF {
+
 CjvxAudioNode_logfile::CjvxAudioNode_logfile(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	CjvxAudioNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
@@ -220,4 +222,6 @@ CjvxAudioNode_logfile::set_property(
 	}
 	return res;
 }
+
+} // namespace AYF
 

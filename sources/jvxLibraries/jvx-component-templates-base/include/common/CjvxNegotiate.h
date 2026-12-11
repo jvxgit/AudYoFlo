@@ -3,6 +3,8 @@
 
 class CjvxObjectLog;
 
+namespace AYF {
+
 typedef enum
 {
 	JVX_NEGOTIATE_CONSTRAINT_NO_CHANGE,
@@ -212,4 +214,6 @@ public:
 	CjvxNegotiate_output();	
 };
 
+
+} // namespace AYF
 #endif

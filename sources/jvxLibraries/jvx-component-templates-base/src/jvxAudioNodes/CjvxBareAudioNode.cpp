@@ -2,6 +2,8 @@
 #include "jvxAudioNodes/CjvxBareAudioNode.h"
 
 
+namespace AYF {
+
 CjvxBareAudioNode::CjvxBareAudioNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	CjvxAudioNodeBase(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
@@ -282,3 +284,5 @@ CjvxBareAudioNode::process_buffers_icon(jvxSize mt_mask, jvxSize idx_stage)
 	// Forward to next chain
 	return _process_buffers_icon( mt_mask,  idx_stage);
 };
+
+} // namespace AYF

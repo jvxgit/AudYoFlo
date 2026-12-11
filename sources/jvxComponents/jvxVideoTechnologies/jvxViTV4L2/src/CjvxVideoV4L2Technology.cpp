@@ -288,7 +288,7 @@ void print_video_capabilities(const struct v4l2_capability& cap)
 #endif
 
 CjvxVideoV4L2Technology::CjvxVideoV4L2Technology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
-	CjvxTemplateTechnology<CjvxVideoV4L2Device>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxTemplateTechnology<CjvxVideoV4L2Device>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	this->numberDevicesInit = 0;
 	this->deviceNamePrefix = "VideoDevice";
@@ -299,7 +299,7 @@ CjvxVideoV4L2Technology::CjvxVideoV4L2Technology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO
 jvxErrorType
 CjvxVideoV4L2Technology::activate()
 {
-	jvxErrorType res = CjvxTemplateTechnology<CjvxVideoV4L2Device>::activate();
+	jvxErrorType res = AYF::CjvxTemplateTechnology<CjvxVideoV4L2Device>::activate();
 
 	if (res == JVX_NO_ERROR)
 	{

@@ -1,5 +1,7 @@
 #include "jvxNodes/CjvxNodeBaseNtask.h"
 
+namespace AYF {
+
 jvxErrorType
 CjvxNodeBaseNtask::activate()
 {
@@ -74,4 +76,6 @@ CjvxNodeBaseNtask::get_configuration(jvxCallManagerConfiguration* callConf, Ijvx
 
 	return JVX_NO_ERROR;
 }
+
+} // namespace AYF
 

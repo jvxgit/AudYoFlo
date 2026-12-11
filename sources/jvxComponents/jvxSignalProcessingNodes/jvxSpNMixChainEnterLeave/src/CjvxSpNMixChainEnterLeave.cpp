@@ -1,32 +1,32 @@
 #include "CjvxSpNMixChainEnterLeave.h"
 
 CjvxSpNMixChainEnterLeave::CjvxSpNMixChainEnterLeave(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-	CjvxBareNode1ioRearrange(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxBareNode1ioRearrange(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	forward_complain = true;
 	_common_set_ldslave.zeroCopyBuffering_cfg = true;
 
-	CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::cbRef = this;
-	CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::cbRef = this;
+	AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::cbRef = this;
+	AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::cbRef = this;
 }
 
 CjvxSpNMixChainEnterLeave::~CjvxSpNMixChainEnterLeave()
 {
 	
 
-	assert((CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::selectedConnectors).size() == 0);
-	assert((CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::processingConnectors).size() == 0);
-	assert((CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::extra_iocon_gen) == nullptr);
+	assert((AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::selectedConnectors).size() == 0);
+	assert((AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::processingConnectors).size() == 0);
+	assert((AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::extra_iocon_gen) == nullptr);
 
-	assert((CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::selectedConnectors).size() == 0);
-	assert((CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::processingConnectors).size() == 0);
-	assert((CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::extra_iocon_gen) == nullptr);
+	assert((AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::selectedConnectors).size() == 0);
+	assert((AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::processingConnectors).size() == 0);
+	assert((AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::extra_iocon_gen) == nullptr);
 }
 
 jvxErrorType 
 CjvxSpNMixChainEnterLeave::select(IjvxObject* owner)
 {
-	auto res = CjvxBareNode1ioRearrange::select(owner);
+	auto res = AYF::CjvxBareNode1ioRearrange::select(owner);
 	if (res == JVX_NO_ERROR)
 	{
 		genMixChain::init__config();
@@ -53,7 +53,7 @@ CjvxSpNMixChainEnterLeave::select(IjvxObject* owner)
 jvxErrorType 
 CjvxSpNMixChainEnterLeave::unselect()
 {
-	auto res = CjvxBareNode1ioRearrange::_pre_check_unselect();
+	auto res = AYF::CjvxBareNode1ioRearrange::_pre_check_unselect();
 	if (res == JVX_NO_ERROR)
 	{
 		genMixChain::unregister_callbacks(this);
@@ -67,7 +67,7 @@ CjvxSpNMixChainEnterLeave::unselect()
 		genMixChain::unregister__config(this);
 		genMixChain::deallocate__config();
 		
-		CjvxBareNode1ioRearrange::unselect();
+		AYF::CjvxBareNode1ioRearrange::unselect();
 	}
 	return res;
 }
@@ -76,7 +76,7 @@ CjvxSpNMixChainEnterLeave::unselect()
 jvxErrorType
 CjvxSpNMixChainEnterLeave::activate()
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::activate();
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		CjvxConnectorFactory::oneInputConnectorElement elmIn;
@@ -94,30 +94,30 @@ CjvxSpNMixChainEnterLeave::activate()
 			genMixChain::allocate__display_input();
 			genMixChain::register__display_input(this);
 
-			CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::conName = "mix-in";
-			CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::theUniqueId = _common_set.theUniqueId;
-			JVX_SAFE_ALLOCATE_OBJECT((CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::extra_iocon_gen), 
-				CjvxSingleInputConnectorMulti(true));
-			CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::extra_iocon_gen->activate(this, this, 
-				CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::conName, this, 0);
-			elmIn.theConnector = CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::extra_iocon_gen;
+			AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::conName = "mix-in";
+			AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::theUniqueId = _common_set.theUniqueId;
+			JVX_SAFE_ALLOCATE_OBJECT((AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::extra_iocon_gen), 
+				AYF::CjvxSingleInputConnectorMulti(true));
+			AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::extra_iocon_gen->activate(this, this, 
+				AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::conName, this, 0);
+			elmIn.theConnector = AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::extra_iocon_gen;
 
 			// Functional part "CjvxConnectorFactory"
-			_common_set_conn_factory.input_connectors[CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::extra_iocon_gen] = elmIn;
+			_common_set_conn_factory.input_connectors[AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::extra_iocon_gen] = elmIn;
 			break;
 		case jvxOperationModeMixChain::JVX_OPERTION_MODE_MIX_CHAIN_OUTPUT:
 			genMixChain::init__display_output();
 			genMixChain::allocate__display_output();
 			genMixChain::register__display_output(this);
 
-			CjvxConnectorCollection < CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::conName = "mix-out";
-			CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::theUniqueId = _common_set.theUniqueId;
-			JVX_SAFE_ALLOCATE_OBJECT((CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::extra_iocon_gen), CjvxSingleOutputConnectorMulti(true));
-			CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::extra_iocon_gen->activate(this, this, 
-				CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::conName, this, 0);
-			elmOut.theConnector = CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::extra_iocon_gen;
+			AYF::CjvxConnectorCollection < AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::conName = "mix-out";
+			AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::theUniqueId = _common_set.theUniqueId;
+			JVX_SAFE_ALLOCATE_OBJECT((AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::extra_iocon_gen), AYF::CjvxSingleOutputConnectorMulti(true));
+			AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::extra_iocon_gen->activate(this, this, 
+				AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::conName, this, 0);
+			elmOut.theConnector = AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::extra_iocon_gen;
 			// Functional part "CjvxConnectorFactory"
-			_common_set_conn_factory.output_connectors[CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::extra_iocon_gen] = elmOut;
+			_common_set_conn_factory.output_connectors[AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::extra_iocon_gen] = elmOut;
 			break;
 		}
 	}
@@ -129,7 +129,7 @@ CjvxSpNMixChainEnterLeave::deactivate()
 {
 	std::map<IjvxInputConnectorSelect*, oneInputConnectorElement>::iterator elmI;
 	std::map<IjvxOutputConnectorSelect*, oneOutputConnectorElement>::iterator elmO;
-	jvxErrorType res = CjvxBareNode1ioRearrange::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
 		switch (operationMode)
@@ -137,14 +137,14 @@ CjvxSpNMixChainEnterLeave::deactivate()
 		case jvxOperationModeMixChain::JVX_OPERTION_MODE_MIX_CHAIN_INPUT:
 			
 			// Functional part "CjvxConnectorFactory"
-			elmI = _common_set_conn_factory.input_connectors.find(CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::extra_iocon_gen);
+			elmI = _common_set_conn_factory.input_connectors.find(AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::extra_iocon_gen);
 			if (elmI != _common_set_conn_factory.input_connectors.end())
 			{
 				_common_set_conn_factory.input_connectors.erase(elmI);
 			}
 
-			CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::extra_iocon_gen->deactivate();
-			JVX_SAFE_DELETE_OBJECT((CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::extra_iocon_gen));
+			AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::extra_iocon_gen->deactivate();
+			JVX_SAFE_DELETE_OBJECT((AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::extra_iocon_gen));
 
 			genMixChain::unregister__display_input(this);
 			genMixChain::deallocate__display_input();
@@ -153,14 +153,14 @@ CjvxSpNMixChainEnterLeave::deactivate()
 		case jvxOperationModeMixChain::JVX_OPERTION_MODE_MIX_CHAIN_OUTPUT:
 			
 			// Functional part "CjvxConnectorFactory"
-			elmO = _common_set_conn_factory.output_connectors.find(CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::extra_iocon_gen);
+			elmO = _common_set_conn_factory.output_connectors.find(AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::extra_iocon_gen);
 			if (elmO != _common_set_conn_factory.output_connectors.end())
 			{
 				_common_set_conn_factory.output_connectors.erase(elmO);
 			}
 
-			CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::extra_iocon_gen->deactivate();
-			JVX_SAFE_DELETE_OBJECT((CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::extra_iocon_gen));
+			AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::extra_iocon_gen->deactivate();
+			JVX_SAFE_DELETE_OBJECT((AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::extra_iocon_gen));
 
 			genMixChain::unregister__display_output(this);
 			genMixChain::deallocate__display_output();
@@ -169,7 +169,7 @@ CjvxSpNMixChainEnterLeave::deactivate()
 		_undo_update_property_access_type(genMixChain::config.number_channels_side);
 		_undo_update_property_access_type(genMixChain::config.operation_mode);
 
-		res = CjvxBareNode1ioRearrange::deactivate();
+		res = AYF::CjvxBareNode1ioRearrange::deactivate();
 	}
 	return res;
 }
@@ -177,7 +177,7 @@ CjvxSpNMixChainEnterLeave::deactivate()
 jvxErrorType 
 CjvxSpNMixChainEnterLeave::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::test_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::test_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		jvxSize numChansMax = JVX_MAX(
@@ -316,7 +316,7 @@ CjvxSpNMixChainEnterLeave::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 void
 CjvxSpNMixChainEnterLeave::from_input_to_output()
 {
-	CjvxBareNode1ioRearrange::from_input_to_output();
+	AYF::CjvxBareNode1ioRearrange::from_input_to_output();
 
 	switch (operationMode)
 	{
@@ -360,7 +360,7 @@ CjvxSpNMixChainEnterLeave::accept_negotiate_output(jvxLinkDataTransferType tp, j
 		}
 
 		// Use default implementation
-		return CjvxNodeBase1io::accept_negotiate_output(tp, &ld_loc JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+		return AYF::CjvxNodeBase1io::accept_negotiate_output(tp, &ld_loc JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	}
 
 	// If the number of output channels is too small, try to insist on the previous number and return it as a "compromise"
@@ -371,7 +371,7 @@ jvxErrorType
 CjvxSpNMixChainEnterLeave::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
 	jvxSize i,j;
-	auto res = CjvxBareNode1ioRearrange::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	auto res = AYF::CjvxBareNode1ioRearrange::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		// Lock some of the properties
@@ -539,7 +539,7 @@ CjvxSpNMixChainEnterLeave::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE
 	// Unlock some of the properties
 	_update_properties_on_stop();
 
-	res = CjvxBareNode1ioRearrange::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	res = AYF::CjvxBareNode1ioRearrange::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	return res;
 }
 
@@ -562,7 +562,7 @@ CjvxSpNMixChainEnterLeave::process_buffers_icon(jvxSize mt_mask, jvxSize idx_sta
 		}
 
 		lock();		
-		for (auto& elm : CjvxConnectorCollection<CjvxSingleInputConnector, CjvxSingleInputConnectorMulti>::processingConnectors)
+		for (auto& elm : AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::processingConnectors)
 		{
 			elm.second.ioconn->setLatestResultGetData(elm.second.ioconn->trigger_get_data());
 		}
@@ -576,7 +576,7 @@ CjvxSpNMixChainEnterLeave::process_buffers_icon(jvxSize mt_mask, jvxSize idx_sta
 		}
 
 		lock();
-		for (auto& elm : CjvxConnectorCollection<CjvxSingleOutputConnector, CjvxSingleOutputConnectorMulti>::processingConnectors)
+		for (auto& elm : AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::processingConnectors)
 		{
 			jvxErrorType resOther = resOther = elm.second.ioconn->resultFromInputConnector();			
 			if (
@@ -594,7 +594,7 @@ CjvxSpNMixChainEnterLeave::process_buffers_icon(jvxSize mt_mask, jvxSize idx_sta
 		break;
 	}
 
-	auto res = CjvxBareNode1ioRearrange::process_buffers_icon(mt_mask, idx_stage);
+	auto res = AYF::CjvxBareNode1ioRearrange::process_buffers_icon(mt_mask, idx_stage);
 	return res;
 }
 
@@ -721,7 +721,7 @@ CjvxSpNMixChainEnterLeave::request_hidden_interface(jvxInterfaceType tp, jvxHand
 	default:
 		break;
 	}
-	return CjvxBareNode1ioRearrange::request_hidden_interface(tp, hdl);
+	return AYF::CjvxBareNode1ioRearrange::request_hidden_interface(tp, hdl);
 }
 
 jvxErrorType 
@@ -738,7 +738,7 @@ CjvxSpNMixChainEnterLeave::return_hidden_interface(jvxInterfaceType tp, jvxHandl
 	default:
 		break;
 	}
-	return CjvxBareNode1ioRearrange::return_hidden_interface(tp, hdl);
+	return AYF::CjvxBareNode1ioRearrange::return_hidden_interface(tp, hdl);
 }
 
 
@@ -754,7 +754,7 @@ CjvxSpNMixChainEnterLeave::check_positive_zero_copy()
 }
 
 jvxErrorType
-CjvxSpNMixChainEnterLeave::check_preset_channels(CjvxConnectorOffsetAndMaxChans& conParams, jvxBool& linkIoActive, jvxComponentIdentification cpId)
+CjvxSpNMixChainEnterLeave::check_preset_channels(AYF::CjvxConnectorOffsetAndMaxChans& conParams, jvxBool& linkIoActive, jvxComponentIdentification cpId)
 {
 	jvxErrorType res = JVX_ERROR_ELEMENT_NOT_FOUND;
 	for (auto& elm : presets_io_routing)
@@ -769,7 +769,7 @@ CjvxSpNMixChainEnterLeave::check_preset_channels(CjvxConnectorOffsetAndMaxChans&
 					(elm.first.slotsubid == JVX_SIZE_DONTCARE) ||
 					(elm.first.slotsubid == cpId.slotsubid))
 				{
-					conParams = static_cast<CjvxConnectorOffsetAndMaxChans> (elm.second);
+					conParams = static_cast<AYF::CjvxConnectorOffsetAndMaxChans> (elm.second);
 					linkIoActive = elm.second.linkIo;
 					res = JVX_NO_ERROR;
 					break;

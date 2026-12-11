@@ -8,6 +8,8 @@
 #include "common/CjvxVTaskDefinition.h"
 
 // Define some constants
+namespace AYF {
+
 namespace {
 	constexpr jvxSize JVX_NVTASK_OFFSET_VARIABLE_TASKS = 1024;
 };
@@ -384,4 +386,6 @@ private:
 	void show_properties_io_task(jvxBool* trigger_ui_task);
 };
 
+
+} // namespace AYF
 #endif

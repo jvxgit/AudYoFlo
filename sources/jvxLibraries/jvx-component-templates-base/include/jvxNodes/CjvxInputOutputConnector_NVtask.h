@@ -3,6 +3,8 @@
 
 #include "jvx.h"
 
+namespace AYF {
+
 class CjvxCommonNVtask
 {
 public:
@@ -163,4 +165,6 @@ public:
 	virtual jvxErrorType return_connected_ocon(IjvxOutputConnector* ocon, jvxConnectorSelectType sel, jvxHandle* ctxt) override;
 
 };
+
+} // namespace AYF
 #endif

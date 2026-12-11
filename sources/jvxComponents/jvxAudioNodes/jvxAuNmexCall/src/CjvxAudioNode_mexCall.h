@@ -7,7 +7,7 @@
 
 #define JVX_OFFLINE_STACK_DEPTH 2
 
-class CjvxAudioNode_mexCall: public CjvxAudioNode, public CjvxMexCalls
+class CjvxAudioNode_mexCall: public AYF::CjvxAudioNode, public CjvxMexCalls
 {
 	JVX_MEXCALL_DEFINE_COMPONENT_NAME
 public:

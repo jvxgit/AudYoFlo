@@ -3,6 +3,8 @@
 #include "jvxAppCtrTech/CjvxAppCtrTechnology.h"
 #include "jvxAppCtrTech/CjvxAppCtrDevice.h"
 
+namespace AYF {
+
 CjvxApplicationControllerTechnology::CjvxApplicationControllerTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
 	CjvxTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
@@ -57,4 +59,6 @@ CjvxApplicationControllerTechnology::deactivate()
 	}
 	return(res);
 }
+
+} // namespace AYF
 

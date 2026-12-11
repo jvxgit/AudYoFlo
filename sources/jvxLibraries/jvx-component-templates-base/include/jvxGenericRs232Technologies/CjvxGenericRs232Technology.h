@@ -5,6 +5,8 @@
 
 #include "pcg_CjvxGenericRs232Technology_pcg.h"
 
+namespace AYF {
+
 class CjvxGenericRs232Technology : public CjvxGenericConnectionTechnology, public CjvxGenericRs232Technology_pcg
 {
 protected:
@@ -20,4 +22,6 @@ public:
 	jvxErrorType initializeConnectionCoreModule(IjvxConnection* conn) override;
 };
 
+
+} // namespace AYF
 #endif

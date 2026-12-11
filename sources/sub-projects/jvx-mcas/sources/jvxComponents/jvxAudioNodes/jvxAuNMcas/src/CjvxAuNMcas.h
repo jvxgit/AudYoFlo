@@ -11,7 +11,7 @@
 #include "CjvxMexCalls.h"
 #endif
 
-class CjvxAuNMcas: public CjvxAudioNode, public genSimple_node
+class CjvxAuNMcas: public AYF::CjvxAudioNode, public genSimple_node
 #ifdef JVX_EXTERNAL_CALL_ENABLED
     , public CjvxMexCalls
 #endif

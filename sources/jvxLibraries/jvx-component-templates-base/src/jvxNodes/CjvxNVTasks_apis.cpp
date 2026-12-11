@@ -3,6 +3,8 @@
 
 #define JVX_ALPHA_RATE 0.95
 
+namespace AYF {
+
 void
 CjvxNVTasks::accept_input_settings_vtask_start(jvxLinkDataDescriptor* datIn, 
 	oneConnectorVTask_use<CjvxInputConnectorVtask, CjvxNegotiate_input>* & icon,
@@ -753,4 +755,6 @@ CjvxNVTasks::postprocess_connect_icon_vtask_core(
 	}
 	return res;
 }
+
+} // namespace AYF
 

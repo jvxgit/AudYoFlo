@@ -9,7 +9,7 @@
 #include "CjvxMexCalls.h"
 #endif
 
-class CjvxOfflineAudioDevice: public CjvxAudioDevice
+class CjvxOfflineAudioDevice: public AYF::CjvxAudioDevice
 #ifdef JVX_EXTERNAL_CALL_ENABLED
 	, public CjvxMexCallsMin
 #endif

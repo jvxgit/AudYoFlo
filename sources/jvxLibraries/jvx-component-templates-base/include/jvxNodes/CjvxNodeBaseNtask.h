@@ -95,6 +95,8 @@
 	prop_to.segmentsize_y.value = prop_from.segmentsize_y.value; \
 	prop_to.subformat.value = prop_from.subformat.value; 
 
+namespace AYF {
+
 class CjvxNodeBaseNtask : public IjvxNode, public CjvxObject,
 	public IjvxProperties, public CjvxProperties,
 	public IjvxSequencerControl, public CjvxSequencerControl,
@@ -165,4 +167,6 @@ public:
 };
 
 
+
+} // namespace AYF
 #endif

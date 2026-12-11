@@ -18,11 +18,11 @@ static char str[strsize] = { 0 };
 // =====================================================================
 
 CjvxNTaskDevice::CjvxNTaskDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-	CjvxNBareTaskDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxNBareTaskDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
-	jvxOneConnectorTask theConnectorTask;
-	jvxOneConnectorDefine theConnector;
-	jvxOneMasterTask theMasterTask;
+	AYF::jvxOneConnectorTask theConnectorTask;
+	AYF::jvxOneConnectorDefine theConnector;
+	AYF::jvxOneMasterTask theMasterTask;
 
 	jvxSize logLev = jvxLogLevel2Id(jvxLogLevel::JVX_LOGLEVEL_4_DEBUG_OPERATION_WITH_AVRG_DEGREE_DEBUG);
 	if (embLog.jvxrtst_bkp.theTextLogger_hdl && embLog.jvxrtst_bkp.theTextLogger_hdl->check_log_output(nullptr, logLev))
@@ -65,7 +65,7 @@ CjvxNTaskDevice::~CjvxNTaskDevice()
 jvxErrorType
 CjvxNTaskDevice::activate()
 {
-	jvxErrorType res = CjvxBareDeviceNtask::activate();
+	jvxErrorType res = AYF::CjvxBareDeviceNtask::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		jvxSize logLev = jvxLogLevel2Id(jvxLogLevel::JVX_LOGLEVEL_4_DEBUG_OPERATION_WITH_AVRG_DEGREE_DEBUG);
@@ -95,7 +95,7 @@ CjvxNTaskDevice::deactivate()
 			jvx_unlock_text_log(embLog JVX_TEXT_LOG_LOCK_ORIGIN_DEFAULT_ADD);
 		}
 
-		res = CjvxBareDeviceNtask::deactivate();
+		res = AYF::CjvxBareDeviceNtask::deactivate();
 		assert(res == JVX_NO_ERROR);
 	}
 	return res;
@@ -103,7 +103,7 @@ CjvxNTaskDevice::deactivate()
 
 jvxErrorType
 CjvxNTaskDevice::test_connect_icon_ntask(jvxLinkDataDescriptor* theData_in, jvxLinkDataDescriptor* theData_out,
-	jvxSize idTask, CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
+	jvxSize idTask, AYF::CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	switch (idTask)
@@ -122,7 +122,7 @@ CjvxNTaskDevice::test_connect_icon_ntask(jvxLinkDataDescriptor* theData_in, jvxL
 
 jvxErrorType
 CjvxNTaskDevice::prepare_connect_icon_ntask(jvxLinkDataDescriptor* theData_in, 
-	jvxLinkDataDescriptor* theData_out, jvxSize idTask, CjvxOutputConnectorNtask* refto 
+	jvxLinkDataDescriptor* theData_out, jvxSize idTask, AYF::CjvxOutputConnectorNtask* refto 
 	JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) 
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -141,7 +141,7 @@ CjvxNTaskDevice::prepare_connect_icon_ntask(jvxLinkDataDescriptor* theData_in,
 
 jvxErrorType
 CjvxNTaskDevice::postprocess_connect_icon_ntask(jvxLinkDataDescriptor* theData_in, jvxLinkDataDescriptor* theData_out, 
-	jvxSize idTask, CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) 
+	jvxSize idTask, AYF::CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) 
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	switch (idTask)
@@ -158,7 +158,7 @@ CjvxNTaskDevice::postprocess_connect_icon_ntask(jvxLinkDataDescriptor* theData_i
 
 jvxErrorType
 CjvxNTaskDevice::process_buffers_icon_ntask(jvxLinkDataDescriptor* theData_in, 
-	jvxLinkDataDescriptor* theData_out, jvxSize idTask, CjvxOutputConnectorNtask* refto,
+	jvxLinkDataDescriptor* theData_out, jvxSize idTask, AYF::CjvxOutputConnectorNtask* refto,
 	jvxSize mt_mask, jvxSize idx_stage)
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -180,7 +180,7 @@ CjvxNTaskDevice::process_buffers_icon_ntask(jvxLinkDataDescriptor* theData_in,
 
 jvxErrorType
 CjvxNTaskDevice::test_chain_master_id(jvxLinkDataDescriptor* theData_in,
-	jvxLinkDataDescriptor* theData_out, jvxSize idCtxt, CjvxMasterNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
+	jvxLinkDataDescriptor* theData_out, jvxSize idCtxt, AYF::CjvxMasterNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	switch (idCtxt)

@@ -6,6 +6,8 @@
 
 // CjvxAudioPWireDevice
 
+namespace AYF {
+
 template <class T> class CjvxMixedDevicesAudioTechnology :
 	public CjvxTemplateTechnologyVD<T>, 
 	public IjvxConfiguration
@@ -152,4 +154,6 @@ public:
 #include "codeFragments/simplify/jvxInterfaceReference_simplify.h"
 };
 
+
+} // namespace AYF
 #endif

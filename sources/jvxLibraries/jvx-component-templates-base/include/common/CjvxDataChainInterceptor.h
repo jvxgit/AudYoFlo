@@ -3,6 +3,8 @@
 
 #include "common/CjvxInputOutputConnector.h"
 
+namespace AYF {
+
 typedef enum
 {
 	JVX_PROCESS_MARK_INOUT_CONNECTOR,
@@ -345,4 +347,6 @@ public:
 	jvxErrorType read_connect_parameters_ocon(jvxConnectionParams* str) override;
 };
 
+
+} // namespace AYF
 #endif

@@ -1,7 +1,7 @@
 #include "CjvxHrtfDispenser.h"
 
 CjvxHrtfDispenser::CjvxHrtfDispenser(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxNodeBase(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxNodeBase(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	
 }
@@ -11,7 +11,7 @@ CjvxHrtfDispenser::CjvxHrtfDispenser(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 jvxErrorType
 CjvxHrtfDispenser::select(IjvxObject* owner)
 {
-	jvxErrorType res = CjvxNodeBase::select(owner);
+	jvxErrorType res = AYF::CjvxNodeBase::select(owner);
 	if (res == JVX_NO_ERROR)
 	{
 		genHrtfDispenser_node::init__binaural_rendering_select();
@@ -23,12 +23,12 @@ CjvxHrtfDispenser::select(IjvxObject* owner)
 jvxErrorType
 CjvxHrtfDispenser::unselect()
 {
-	jvxErrorType res = CjvxNodeBase::_pre_check_unselect();
+	jvxErrorType res = AYF::CjvxNodeBase::_pre_check_unselect();
 	if (res == JVX_NO_ERROR)
 	{
 		genHrtfDispenser_node::unregister__binaural_rendering_select(this);
 		genHrtfDispenser_node::deallocate__binaural_rendering_select();
-		res = CjvxNodeBase::unselect();
+		res = AYF::CjvxNodeBase::unselect();
 	}
 	return res;
 }
@@ -39,7 +39,7 @@ jvxErrorType
 CjvxHrtfDispenser::activate()
 {
 	jvxSize i;
-	jvxErrorType res = CjvxNodeBase::activate();
+	jvxErrorType res = AYF::CjvxNodeBase::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		genHrtfDispenser_node::init__binaural_rendering_active();
@@ -120,7 +120,7 @@ CjvxHrtfDispenser::activate()
 jvxErrorType 
 CjvxHrtfDispenser::deactivate()
 {
-	jvxErrorType res = CjvxNodeBase::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxNodeBase::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
 		theDispenser->stop();
@@ -135,7 +135,7 @@ CjvxHrtfDispenser::deactivate()
 		genHrtfDispenser_node::unregister__binaural_rendering_active(this);
 		genHrtfDispenser_node::deallocate__binaural_rendering_active();
 		
-		res = CjvxNodeBase::deactivate();
+		res = AYF::CjvxNodeBase::deactivate();
 	}
 	return res;
 }
@@ -178,7 +178,7 @@ CjvxHrtfDispenser::put_configuration(
 	jvxInt32 lineno)
 {
 	jvxSize i, j;
-	jvxErrorType res = CjvxNodeBase::put_configuration(
+	jvxErrorType res = AYF::CjvxNodeBase::put_configuration(
 		callMan, processor,
 		sectionToContainAllSubsectionsForMe, filename, lineno);
 	if (res == JVX_NO_ERROR)
@@ -284,7 +284,7 @@ CjvxHrtfDispenser::get_configuration(
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxSize i;
-	jvxErrorType res = CjvxNodeBase::get_configuration(
+	jvxErrorType res = AYF::CjvxNodeBase::get_configuration(
 		callMan, processor, sectionWhereToAddAllSubsections);
 	if (res == JVX_NO_ERROR)
 	{

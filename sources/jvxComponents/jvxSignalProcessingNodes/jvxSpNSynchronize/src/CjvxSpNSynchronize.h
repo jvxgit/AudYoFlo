@@ -6,7 +6,7 @@
 
 #include "pcg_exports_node.h"
 
-class CjvxSpNSynchronize : public CjvxBareNode1ioRearrange, public genSynchronize
+class CjvxSpNSynchronize : public AYF::CjvxBareNode1ioRearrange, public genSynchronize
 {
 	friend class CjvxSpNSynchronize_sec;
 protected:

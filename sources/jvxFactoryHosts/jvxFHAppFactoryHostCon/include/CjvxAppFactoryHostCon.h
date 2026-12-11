@@ -8,7 +8,7 @@
 #include "jvxHosts/CjvxFactoryHostTpl.h"
 
 
-class CjvxAppFactoryHostCon : public CjvxFactoryHostTpl< CjvxInterfaceHostTplConnections < IjvxFactoryHost, CjvxHostInteractionTools<CjvxHostInteraction> > >
+class CjvxAppFactoryHostCon : public AYF::CjvxFactoryHostTpl< AYF::CjvxInterfaceHostTplConnections < IjvxFactoryHost, AYF::CjvxHostInteractionTools<AYF::CjvxHostInteraction> > >
 {
 public:
 	JVX_CALLINGCONVENTION CjvxAppFactoryHostCon(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE);

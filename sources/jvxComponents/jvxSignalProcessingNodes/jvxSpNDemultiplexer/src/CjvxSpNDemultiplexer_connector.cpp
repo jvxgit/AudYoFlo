@@ -1,7 +1,7 @@
 #include "CjvxSpNDemultiplexer.h"
 
 CjvxSpNDemultiplexerInputConnector::CjvxSpNDemultiplexerInputConnector(CjvxSpNDemultiplexer* parentArg, jvxSize idxArg) :
-	CjvxSingleInputConnector(false), parent(parentArg), idx(idxArg)
+	AYF::CjvxSingleInputConnector(false), parent(parentArg), idx(idxArg)
 {
 	// Each connector can be connected exactly once
 	allowSingleConnect = true;
@@ -13,7 +13,7 @@ CjvxSpNDemultiplexerInputConnector::available_to_connect_icon()
 	jvxErrorType res = parent->check_input_connector_available(this, nullptr);
 	if (res == JVX_NO_ERROR)
 	{
-		res = CjvxSingleInputConnector::available_to_connect_icon();
+		res = AYF::CjvxSingleInputConnector::available_to_connect_icon();
 	}
 	return res;
 }
@@ -25,7 +25,7 @@ CjvxSpNDemultiplexerInputConnector::select_connect_icon(IjvxConnectorBridge* obj
 	jvxErrorType res = parent->check_input_connector_available(this, ass_connection_common);
 	if (res == JVX_NO_ERROR)
 	{
-		res = CjvxSingleInputConnector::select_connect_icon(obj, master, ass_connection_common, replace_connector);
+		res = AYF::CjvxSingleInputConnector::select_connect_icon(obj, master, ass_connection_common, replace_connector);
 	}
 	return res;
 }

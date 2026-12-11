@@ -11,7 +11,7 @@
 class CjvxAudioFileReaderTechnology;
 
 class CjvxAudioFileReaderDevice :
-	public CjvxAudioDevice, public genFileReader_device
+	public AYF::CjvxAudioDevice, public genFileReader_device
 {
 	friend class CjvxAudioFileReaderTechnology;
 

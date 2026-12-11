@@ -5,6 +5,8 @@
 #include "common/CjvxObject.h"
 #include "common/CjvxProperties.h"
 
+namespace AYF {
+
 class CjvxNodeBase : public IjvxNode, public CjvxObject,
 	public IjvxProperties, public CjvxProperties,
 	public IjvxConfiguration, public IjvxManipulate
@@ -65,4 +67,6 @@ public:
 
 };
 
+
+} // namespace AYF
 #endif

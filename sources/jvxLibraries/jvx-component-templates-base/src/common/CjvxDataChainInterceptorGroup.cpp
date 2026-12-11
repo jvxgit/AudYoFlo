@@ -26,6 +26,8 @@
 #define LOG_BUF_WRITE(INSTANCE, OPER, SUC, PROC, IDF, IDT)
 #endif
 
+namespace AYF {
+
 CjvxDataChainInterceptorGroup::CjvxDataChainInterceptorGroup(
 	IjvxConnectorFactory* myParentRef, IjvxObject* objPar, 
 		const std::string& name_connection,
@@ -1447,3 +1449,5 @@ CjvxDataChainInterceptorGroup::description_bridge(jvxApiString* astr)
 		astr->assign(this->nm_bridge);
 	}
 }
+
+} // namespace AYF

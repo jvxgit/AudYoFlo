@@ -2,13 +2,13 @@
 #include "CjvxSpNSynchronize.h"
 
 CjvxSpNSynchronize_sec::CjvxSpNSynchronize_sec(CjvxSpNSynchronize* reference) :
-	CjvxSingleInputConnector(false),
-	CjvxSingleOutputConnector(false)
+	AYF::CjvxSingleInputConnector(false),
+	AYF::CjvxSingleOutputConnector(false)
 {
-	CjvxSingleInputConnector::report = this;
-	CjvxSingleOutputConnector::report = this;
+	AYF::CjvxSingleInputConnector::report = this;
+	AYF::CjvxSingleOutputConnector::report = this;
 
-	CjvxSingleConnector_report<CjvxSingleInputConnector>* reportRefIn;
+	AYF::CjvxSingleConnector_report<AYF::CjvxSingleInputConnector>* reportRefIn;
 	referencePtr = reference;
 	safeAccessRWConnectionStatus.v = 0;
 	safeAccessConnectionBuffering.v = 0;
@@ -25,19 +25,19 @@ void
 CjvxSpNSynchronize_sec::activate()
 {
 	// Activate the input connector
-	CjvxSingleInputConnector::activate(
+	AYF::CjvxSingleInputConnector::activate(
 		static_cast<IjvxObject*>(referencePtr),
 		static_cast<IjvxConnectorFactory*>(referencePtr),
 		"sec-audio-in", 
-		static_cast<CjvxSingleConnector_report<CjvxSingleInputConnector>*>(this), 
+		static_cast<AYF::CjvxSingleConnector_report<AYF::CjvxSingleInputConnector>*>(this), 
 		0);
 	
 	// Activate the output connector
-	CjvxSingleOutputConnector::activate(
+	AYF::CjvxSingleOutputConnector::activate(
 		static_cast<IjvxObject*>(referencePtr), 
 		static_cast<IjvxConnectorFactory*>(referencePtr),
 		"sec-audio-out", 
-		static_cast<CjvxSingleConnector_report<CjvxSingleOutputConnector>*>(this), 
+		static_cast<AYF::CjvxSingleConnector_report<AYF::CjvxSingleOutputConnector>*>(this), 
 		0);
 	
 	// Activate the master function
@@ -69,8 +69,8 @@ CjvxSpNSynchronize_sec::deactivate()
 	_common_set_conn_master_factory.masters.erase(this);
 	CjvxConnectionMaster::_terminate_master();
 
-	CjvxSingleInputConnector::deactivate();
-	CjvxSingleOutputConnector::deactivate();
+	AYF::CjvxSingleInputConnector::deactivate();
+	AYF::CjvxSingleOutputConnector::deactivate();
 }
 
 jvxErrorType 
@@ -166,7 +166,7 @@ CjvxSpNSynchronize_sec::available_to_connect_icon()
 jvxErrorType
 CjvxSpNSynchronize_sec::connect_connect_icon(jvxLinkDataDescriptor* theData JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
-	jvxErrorType res = CjvxSingleInputConnector::connect_connect_icon(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	jvxErrorType res = AYF::CjvxSingleInputConnector::connect_connect_icon(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		inputConnectorConnected = true;
@@ -177,7 +177,7 @@ CjvxSpNSynchronize_sec::connect_connect_icon(jvxLinkDataDescriptor* theData JVX_
 jvxErrorType
 CjvxSpNSynchronize_sec::disconnect_connect_icon(jvxLinkDataDescriptor* theData JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
-	jvxErrorType res = CjvxSingleInputConnector::disconnect_connect_icon(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	jvxErrorType res = AYF::CjvxSingleInputConnector::disconnect_connect_icon(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		inputConnectorConnected = false;
@@ -230,15 +230,15 @@ CjvxSpNSynchronize_sec::test_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 jvxErrorType
 CjvxSpNSynchronize_sec::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	jvxErrorType res = CjvxSingleInputConnector::test_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));	
+	jvxErrorType res = AYF::CjvxSingleInputConnector::test_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));	
 	return res;
 }
 
 void 
 CjvxSpNSynchronize_sec::updateFixedProcessingArgsInOut(jvxBool triggerTestChain)
 {
-	CjvxSingleInputConnector::updateFixedProcessingArgs(referencePtr->_common_set_ocon.theData_out.con_params, false);
-	CjvxSingleOutputConnector::updateFixedProcessingArgs(referencePtr->_common_set_icon.theData_in->con_params); 
+	AYF::CjvxSingleInputConnector::updateFixedProcessingArgs(referencePtr->_common_set_ocon.theData_out.con_params, false);
+	AYF::CjvxSingleOutputConnector::updateFixedProcessingArgs(referencePtr->_common_set_icon.theData_in->con_params); 
 	if (triggerTestChain)
 	{
 		trigger_request_secondary_chain();

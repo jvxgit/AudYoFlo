@@ -9,7 +9,7 @@ namespace JVX_PROJECT_NAMESPACE {
 #endif
 
 CjvxAuNMeasure::CjvxAuNMeasure(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
-	CjvxAudioNode_logfile(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxAudioNode_logfile(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected( JVX_COMPONENT_AUDIO_NODE);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
@@ -23,7 +23,7 @@ CjvxAuNMeasure::CjvxAuNMeasure(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	viewStruct_channel.theCircBufferHeader = NULL;
 	viewStruct_timing.theCircBufferHeader = NULL;
 
-	CjvxAudioNode_logfile::logger_prop_prefix = "jvxAuNMeasure";
+	AYF::CjvxAudioNode_logfile::logger_prop_prefix = "jvxAuNMeasure";
 
 	CjvxAudioNode_logfile_genpcg::init__audiologtofile__properties_logtofile();
 }
@@ -36,7 +36,7 @@ jvxErrorType
 CjvxAuNMeasure::activate()
 {
 	jvxBool updateUi1 = false;
-	jvxErrorType res = CjvxAudioNode_logfile::activate();
+	jvxErrorType res = AYF::CjvxAudioNode_logfile::activate();
 	if(res == JVX_NO_ERROR)
 	{
 		genMeasure_node::init__properties_mode();
@@ -117,7 +117,7 @@ CjvxAuNMeasure::activate()
 jvxErrorType
 CjvxAuNMeasure::deactivate()
 {
-	jvxErrorType res = CjvxAudioNode_logfile::deactivate();
+	jvxErrorType res = AYF::CjvxAudioNode_logfile::deactivate();
 	jvxErrorType resL = JVX_NO_ERROR;
 	if(res == JVX_NO_ERROR)
 	{
@@ -189,7 +189,7 @@ CjvxAuNMeasure::set_property(jvxCallManagerProperties& callGate,
 	jvxApiString fldStr;
 	jvxSize i;
 	std::string path;
-	jvxErrorType res = CjvxAudioNode_logfile::set_property(callGate, rawPtr, ident, trans);
+	jvxErrorType res = AYF::CjvxAudioNode_logfile::set_property(callGate, rawPtr, ident, trans);
 
 	if(res == JVX_NO_ERROR)
 	{
@@ -475,7 +475,7 @@ CjvxAuNMeasure::get_property(jvxCallManagerProperties& callGate,
 	const jvx::propertyAddress::IjvxPropertyAddress& ident,
 	const jvx::propertyDetail::CjvxTranferDetail& trans)
 {
-	return(CjvxAudioNode_logfile::get_property(callGate,
+	return(AYF::CjvxAudioNode_logfile::get_property(callGate,
 		rawPtr, ident, trans));
 }
 
@@ -614,7 +614,7 @@ CjvxAuNMeasure::process_st(jvxLinkDataDescriptor* theData, jvxSize idx_sender_to
 	}
 
 	// Write all channels
-	CjvxAudioNode_logfile::log_write_all_channels(theData, idx_sender_to_receiver, idx_receiver_to_sender);
+	AYF::CjvxAudioNode_logfile::log_write_all_channels(theData, idx_sender_to_receiver, idx_receiver_to_sender);
 	/*
 	JVX_AUDIONODE_CLASSNAME::theLogger.process_logging_try(uniqueMyId, 
 		thePointer, 
@@ -640,7 +640,7 @@ CjvxAuNMeasure::prepare_sender_to_receiver(jvxLinkDataDescriptor* theData JVX_CO
 	jvxInt32 valI32;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxCallManagerProperties callGate;
-	res = CjvxAudioNode_logfile::prepare_sender_to_receiver(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	res = AYF::CjvxAudioNode_logfile::prepare_sender_to_receiver(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	if(res == JVX_NO_ERROR)
 	{
 		res = myWaveGenerators->startAll();
@@ -738,7 +738,7 @@ CjvxAuNMeasure::postprocess_sender_to_receiver(jvxLinkDataDescriptor* theData JV
 {
 	jvxSize i;
 	jvxErrorType res = JVX_NO_ERROR;
-	res = CjvxAudioNode_logfile::postprocess_sender_to_receiver(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	res = AYF::CjvxAudioNode_logfile::postprocess_sender_to_receiver(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	if(res == JVX_NO_ERROR)
 	{
 		std::string description = "description";
@@ -1304,10 +1304,10 @@ CjvxAuNMeasure::reportUpdate(jvxSize line)
 jvxErrorType 
 CjvxAuNMeasure::prepare()
 {
-	jvxErrorType res = CjvxAudioNode_logfile::prepare();
+	jvxErrorType res = AYF::CjvxAudioNode_logfile::prepare();
 	if(res == JVX_NO_ERROR)
 	{
-		CjvxAudioNode_logfile::log_prepare_all_channels();
+		AYF::CjvxAudioNode_logfile::log_prepare_all_channels();
 
 		// We may put the other logfile lanes here..
 		/*
@@ -1316,7 +1316,7 @@ CjvxAuNMeasure::prepare()
 		_common_set_node_params_1io.processing.format,
 		"Whatever", myDataDescriptor, uniqueMyId);
 		*/
-		CjvxAudioNode_logfile::log_start_all_channels();
+		AYF::CjvxAudioNode_logfile::log_start_all_channels();
 	}
 	return(res);
 }
@@ -1324,11 +1324,11 @@ CjvxAuNMeasure::prepare()
 jvxErrorType
 CjvxAuNMeasure::postprocess()
 {
-	jvxErrorType res = CjvxAudioNode_logfile::postprocess();
+	jvxErrorType res = AYF::CjvxAudioNode_logfile::postprocess();
 	if(res == JVX_NO_ERROR)
 	{
-		CjvxAudioNode_logfile::log_stop_all_channels();
-		CjvxAudioNode_logfile::log_postprocess_all_channels();
+		AYF::CjvxAudioNode_logfile::log_stop_all_channels();
+		AYF::CjvxAudioNode_logfile::log_postprocess_all_channels();
 	}
 	return(res);
 }
@@ -1381,7 +1381,7 @@ JVX_PROPERTIES_FORWARD_C_CALLBACK_EXECUTE_FULL(CjvxAuNMeasure, set_buffer_pre)
 	return JVX_NO_ERROR;
 }
 
-JVX_OS_REACT_INTERFACE_PARAMETERS_DEFINE(CjvxAuNMeasure, CjvxAudioNode_logfile)
+JVX_OS_REACT_INTERFACE_PARAMETERS_DEFINE(CjvxAuNMeasure, AYF::CjvxAudioNode_logfile)
 {
 	jvxBool updateUi1 = false;
 	jvxSize i;

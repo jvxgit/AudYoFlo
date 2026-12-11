@@ -2,7 +2,7 @@
 #include "jvxNodes/CjvxBareNode1io.h"
 #include "pcg_exports_node.h"
 
-class CjvxSpNLevelControl : public CjvxBareNode1io, public genLevelMeter_node
+class CjvxSpNLevelControl : public AYF::CjvxBareNode1io, public genLevelMeter_node
 {
 
 private:

@@ -5,7 +5,7 @@
 //#define JVX_DARWIN_VERBOSE
 
 CjvxNTaskTechnology::CjvxNTaskTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxCustomTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxCustomTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 }
 
@@ -17,7 +17,7 @@ jvxErrorType
 CjvxNTaskTechnology::activate()
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	res = CjvxCustomTechnology::activate();
+	res = AYF::CjvxCustomTechnology::activate();
 	if (res == JVX_NO_ERROR)
 	{
 
@@ -39,7 +39,7 @@ CjvxNTaskTechnology::deactivate()
 
 	jvxSize i;
 	jvxErrorType res = JVX_NO_ERROR;
-	res = CjvxCustomTechnology::deactivate();
+	res = AYF::CjvxCustomTechnology::deactivate();
 	if (res == JVX_NO_ERROR)
 	{
 		auto elm = _common_tech_set.lstDevices.begin();

@@ -1,5 +1,7 @@
 #include "common/CjvxDataChainInterceptor.h"
 
+namespace AYF {
+
 CjvxDataChainInterceptor::CjvxDataChainInterceptor(
 	IjvxConnectorFactory* myParentRef, IjvxObject* objPar, 
 	const std::string& name_connection, 
@@ -777,3 +779,5 @@ CjvxDataChainInterceptor::return_trigger_otcon(IjvxTriggerOutputConnector* otcon
 {
 	return JVX_ERROR_UNSUPPORTED;
 }
+
+} // namespace AYF

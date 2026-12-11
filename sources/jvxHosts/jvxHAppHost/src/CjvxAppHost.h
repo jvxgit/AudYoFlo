@@ -9,7 +9,7 @@ class CjvxAppHost :
 	public IjvxConfigurationDone, public IjvxConfigurationLine,
 	public IjvxConfigurationAttach,
 	public IjvxPropertyPool, public CjvxPropertyPool,
-	public CjvxFullHost, public CjvxConfigurationLine
+	public AYF::CjvxFullHost, public CjvxConfigurationLine
 {
 protected:
 	

@@ -10,7 +10,7 @@
 
 #include "CjvxGenericWrapperTechnology_hostRelocator.h"
 
-#define JVX_MY_BASE_CLASS_T  CjvxTemplateTechnology<CjvxGenericWrapperDevice>
+#define JVX_MY_BASE_CLASS_T  AYF::CjvxTemplateTechnology<CjvxGenericWrapperDevice>
 // CjvxAudioTechnology
 
 enum class jvxWavFileType
@@ -42,7 +42,7 @@ private:
 	struct oneTechnologyElement
 	{
 		IjvxObject* theObj = nullptr;
-		CjvxAudioTechnology* theTech = nullptr;
+		AYF::CjvxAudioTechnology* theTech = nullptr;
 		std::string name;
 		jvxSize id = JVX_SIZE_UNSELECTED;
 	} ;

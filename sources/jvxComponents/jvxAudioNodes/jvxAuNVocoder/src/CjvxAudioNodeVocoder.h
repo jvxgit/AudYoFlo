@@ -6,7 +6,7 @@
 #include "pcg_exports_node.h"
 #include "jvxVocoder/vocoder.h"
 
-class CjvxAudioNodeVocoder: public CjvxAudioNode, public genVocoder_node
+class CjvxAudioNodeVocoder: public AYF::CjvxAudioNode, public genVocoder_node
 {
 private:
 	vocoder theVocoder;

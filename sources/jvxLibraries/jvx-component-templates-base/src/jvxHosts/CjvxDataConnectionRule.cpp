@@ -1,6 +1,8 @@
 #include "jvxHosts/CjvxDataConnectionRule.h"
 #include <sstream>
 
+namespace AYF {
+
 CjvxDataConnectionRule::CjvxDataConnectionRule(jvxDataConnectionRuleParameters* params, jvxSize id_category)
 {
 	reset_master();
@@ -1452,3 +1454,5 @@ CjvxDataConnectionRule::ready_for_start(jvxApiString* reason_if_not)
 	}
 	return JVX_NO_ERROR;
 }
+
+} // namespace AYF

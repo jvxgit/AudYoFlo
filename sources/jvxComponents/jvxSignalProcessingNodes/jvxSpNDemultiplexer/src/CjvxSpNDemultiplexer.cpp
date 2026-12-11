@@ -1,7 +1,7 @@
 #include "CjvxSpNDemultiplexer.h"
 
 CjvxSpNDemultiplexer::CjvxSpNDemultiplexer(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-	CjvxBareNode1ioRearrange(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxBareNode1ioRearrange(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_SIGNAL_PROCESSING_NODE);
 	_common_set.theComponentSubTypeDescriptor = "signal_processing_node";
@@ -24,7 +24,7 @@ CjvxSpNDemultiplexer::~CjvxSpNDemultiplexer()
 jvxErrorType
 CjvxSpNDemultiplexer::activate()
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::activate();
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		genDemultiplexer_node::init_all();
@@ -50,7 +50,7 @@ CjvxSpNDemultiplexer::activate()
 jvxErrorType
 CjvxSpNDemultiplexer::deactivate()
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
 		// Remove all input connectors
@@ -66,7 +66,7 @@ CjvxSpNDemultiplexer::deactivate()
 		genDemultiplexer_node::unregister_all(this);
 		genDemultiplexer_node::deallocate_all();
 
-		res = CjvxBareNode1ioRearrange::deactivate();
+		res = AYF::CjvxBareNode1ioRearrange::deactivate();
 	}
 	return res;
 }
@@ -219,7 +219,7 @@ CjvxSpNDemultiplexer::put_configuration(jvxCallManagerConfiguration* callMan,
 	const char* filename,
 	jvxInt32 lineno)
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::put_configuration(callMan,
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::put_configuration(callMan,
 		processor, sectionToContainAllSubsectionsForMe,
 		filename, lineno);
 	if (res == JVX_NO_ERROR)
@@ -245,7 +245,7 @@ CjvxSpNDemultiplexer::get_configuration(jvxCallManagerConfiguration* callMan,
 	IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::get_configuration(callMan,
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::get_configuration(callMan,
 		processor, sectionWhereToAddAllSubsections);
 	if (res == JVX_NO_ERROR)
 	{

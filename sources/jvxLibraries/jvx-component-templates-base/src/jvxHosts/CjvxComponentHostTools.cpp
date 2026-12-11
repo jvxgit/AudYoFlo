@@ -1,6 +1,8 @@
 #include "jvxHosts/CjvxComponentHostTools.h"
 #include "jvxHosts/CjvxHost-tpl.h"
 
+namespace AYF {
+
 CjvxComponentHostTools::CjvxComponentHostTools()
 {
 }
@@ -1018,4 +1020,6 @@ CjvxComponentHostTools::map_return_reference_tool(const jvxComponentIdentificati
 {
 	return _return_reference_tool(tp, theObject);
 }
+
+} // namespace AYF
 

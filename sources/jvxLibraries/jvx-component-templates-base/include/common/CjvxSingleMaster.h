@@ -3,6 +3,8 @@
 
 #include "jvx.h"
 
+namespace AYF {
+
 class CjvxSingleMaster;
 
 JVX_INTERFACE CjvxSingleMaster_report
@@ -75,4 +77,6 @@ public:
 
 };
 
+
+} // namespace AYF
 #endif

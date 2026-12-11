@@ -44,7 +44,7 @@ public:
 	jvxSize loadId = JVX_SIZE_UNSELECTED;
 };
 
-class CjvxAuNBinauralRender : public CjvxBareNode1ioRearrange, 
+class CjvxAuNBinauralRender : public AYF::CjvxBareNode1ioRearrange, 
 	public IjvxPropertyExtender, public IjvxPropertyExtenderSpatialDirectionDirect,
 	public IjvxPropertyExtenderHrtfDispenser_report, public IjvxThreads_report,
 	public genBinauralRender_node

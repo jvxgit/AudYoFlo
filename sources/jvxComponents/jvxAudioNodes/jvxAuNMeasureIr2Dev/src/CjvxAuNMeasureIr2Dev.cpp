@@ -1,7 +1,7 @@
 #include "CjvxAuNMeasureIr2Dev.h"
 
 CjvxAuNMeasureIr2Dev::CjvxAuNMeasureIr2Dev(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
-	CjvxAuNTasks(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxAuNTasks(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	theObjDeployHdl = NULL;
 	theObjDeployId = JVX_COMPONENT_UNKNOWN;
@@ -26,7 +26,7 @@ CjvxAuNMeasureIr2Dev::~CjvxAuNMeasureIr2Dev()
 jvxErrorType 
 CjvxAuNMeasureIr2Dev::activate()
 {
-	jvxErrorType res = CjvxAuNTasks::activate();
+	jvxErrorType res = AYF::CjvxAuNTasks::activate();
 	if (res == JVX_NO_ERROR)
 	{
 	}
@@ -106,7 +106,7 @@ CjvxAuNMeasureIr2Dev::system_about_to_shutdown()
 jvxErrorType 
 CjvxAuNMeasureIr2Dev::deactivate()
 {
-	return CjvxAuNTasks::deactivate();
+	return AYF::CjvxAuNTasks::deactivate();
 }
 
 jvxErrorType
@@ -124,9 +124,9 @@ CjvxAuNMeasureIr2Dev::process_request_data_stop(jvxLinkDataDescriptor* dataIn)
 jvxErrorType
 CjvxAuNMeasureIr2Dev::test_connect_icon_ntask(jvxLinkDataDescriptor* theData_in,
 	jvxLinkDataDescriptor* theData_out, jvxSize idCtxt,
-	CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
+	AYF::CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
-	jvxErrorType res = CjvxAuNTasks::test_connect_icon_ntask(theData_in,
+	jvxErrorType res = AYF::CjvxAuNTasks::test_connect_icon_ntask(theData_in,
 		theData_out, idCtxt,
 		refto JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	if (res == JVX_NO_ERROR)
@@ -332,7 +332,7 @@ CjvxAuNMeasureIr2Dev::process_io(
 jvxErrorType 
 CjvxAuNMeasureIr2Dev::prepare() 
 {
-	jvxErrorType res = CjvxAuNTasks::prepare();
+	jvxErrorType res = AYF::CjvxAuNTasks::prepare();
 	if (res == JVX_NO_ERROR)
 	{
 		inProcessing.bufs_received_num = params_receive.number_channels;
@@ -363,7 +363,7 @@ CjvxAuNMeasureIr2Dev::prepare()
 jvxErrorType
 CjvxAuNMeasureIr2Dev::postprocess()
 {
-	jvxErrorType res = CjvxAuNTasks::postprocess();
+	jvxErrorType res = AYF::CjvxAuNTasks::postprocess();
 	if (res == JVX_NO_ERROR)
 	{
 		JVX_DSP_SAFE_DELETE_FIELD(inProcessing.bufs_received_fld);
@@ -385,5 +385,5 @@ CjvxAuNMeasureIr2Dev::postprocess()
 jvxErrorType
 CjvxAuNMeasureIr2Dev::is_ready(jvxBool* isReady, jvxApiString* reason)
 {
-	return CjvxAuNTasks::is_ready(isReady, reason);
+	return AYF::CjvxAuNTasks::is_ready(isReady, reason);
 }

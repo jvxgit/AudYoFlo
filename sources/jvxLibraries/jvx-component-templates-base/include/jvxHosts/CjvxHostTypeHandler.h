@@ -6,6 +6,8 @@
 
 	// >>>>>>>>>>>>>>>>>>>>>>>>
 
+namespace AYF {
+
 	struct oneTechnology
 	{
 		jvxOneComponentModuleWrap common;
@@ -176,4 +178,6 @@ public:
 
 };
 
+
+} // namespace AYF
 #endif

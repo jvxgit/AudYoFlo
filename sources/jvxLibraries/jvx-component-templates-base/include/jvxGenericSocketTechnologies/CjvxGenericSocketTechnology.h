@@ -5,6 +5,8 @@
 
 #include "pcg_CjvxGenericSocketTechnology_pcg.h"
 
+namespace AYF {
+
 class CjvxGenericSocketTechnology : public CjvxGenericConnectionTechnology, 
 	public IjvxConfiguration,
 	public CjvxGenericSocketTechnology_pcg
@@ -39,4 +41,6 @@ public:
 
 };
 
+
+} // namespace AYF
 #endif

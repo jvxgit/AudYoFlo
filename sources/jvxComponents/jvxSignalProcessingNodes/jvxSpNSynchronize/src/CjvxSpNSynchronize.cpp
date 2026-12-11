@@ -1,7 +1,7 @@
 #include "CjvxSpNSynchronize.h"
 
 CjvxSpNSynchronize::CjvxSpNSynchronize(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-	CjvxBareNode1ioRearrange(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL),
+	AYF::CjvxBareNode1ioRearrange(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL),
 	sec_master(this)
 {
 	forward_complain = true;
@@ -16,7 +16,7 @@ CjvxSpNSynchronize::~CjvxSpNSynchronize()
 jvxErrorType 
 CjvxSpNSynchronize::select(IjvxObject* owner)
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::select(owner);
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::select(owner);
 	if (res == JVX_NO_ERROR)
 	{
 		genSynchronize::init__config_general();
@@ -29,7 +29,7 @@ CjvxSpNSynchronize::select(IjvxObject* owner)
 jvxErrorType 
 CjvxSpNSynchronize::unselect()
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::unselect();
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::unselect();
 	if (res == JVX_NO_ERROR)
 	{
 		genSynchronize::unregister__config_general(this);
@@ -41,7 +41,7 @@ CjvxSpNSynchronize::unselect()
 jvxErrorType
 CjvxSpNSynchronize::activate()
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::activate();
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		sec_master.activate();
@@ -73,7 +73,7 @@ CjvxSpNSynchronize::activate()
 jvxErrorType
 CjvxSpNSynchronize::deactivate()
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
 		CjvxProperties::_undo_update_property_access_type(genSynchronize::config_general.mode);
@@ -89,15 +89,15 @@ CjvxSpNSynchronize::deactivate()
 		_common_set_conn_factory.output_connectors.erase(&sec_master);
 
 		sec_master.deactivate();
-		res = CjvxBareNode1ioRearrange::deactivate();
+		res = AYF::CjvxBareNode1ioRearrange::deactivate();
 	}
 	return res;
 }
 
 jvxErrorType CjvxSpNSynchronize::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::test_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
-	jvxConstraintSetResult resS = jvxConstraintSetResult::JVX_NEGOTIATE_CONSTRAINT_NO_CHANGE;
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::test_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	AYF::jvxConstraintSetResult resS = AYF::jvxConstraintSetResult::JVX_NEGOTIATE_CONSTRAINT_NO_CHANGE;
 	jvxBool triggerUpdate = false;
 	jvxDataflow flow_sec = JVX_DATAFLOW_PUSH_ON_PULL;
 	if (res == JVX_NO_ERROR)
@@ -117,7 +117,7 @@ jvxErrorType CjvxSpNSynchronize::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(
 				(jvxDataFormat)node_inout._common_set_node_params_a_1io.format,
 				(jvxDataFormatGroup)node_inout._common_set_node_params_a_1io.subformat,
 				JVX_DATAFLOW_PUSH_ACTIVE);
-			triggerUpdate = (resS == jvxConstraintSetResult::JVX_NEGOTIATE_CONSTRAINT_CHANGE) || triggerUpdate;
+			triggerUpdate = (resS == AYF::jvxConstraintSetResult::JVX_NEGOTIATE_CONSTRAINT_CHANGE) || triggerUpdate;
 			
 			resS = sec_master.neg_input._update_parameters_fixed(
 				node_output._common_set_node_params_a_1io.number_channels,
@@ -127,7 +127,7 @@ jvxErrorType CjvxSpNSynchronize::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(
 				(jvxDataFormatGroup)node_output._common_set_node_params_a_1io.subformat,
 				flow_sec);
 			//(jvxDataflow)node_output._common_set_node_params_a_1io.data_flow);
-			triggerUpdate = (resS == jvxConstraintSetResult::JVX_NEGOTIATE_CONSTRAINT_CHANGE) || triggerUpdate;
+			triggerUpdate = (resS == AYF::jvxConstraintSetResult::JVX_NEGOTIATE_CONSTRAINT_CHANGE) || triggerUpdate;
 			break;
 		case jvxSynchronizeBufferMode::JVX_SYNCHRONIZE_BUFFERED_PULL:
 
@@ -142,7 +142,7 @@ jvxErrorType CjvxSpNSynchronize::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(
 				(jvxDataFormat)node_inout._common_set_node_params_a_1io.format,
 				(jvxDataFormatGroup)node_inout._common_set_node_params_a_1io.subformat,
 				(jvxDataflow)node_inout._common_set_node_params_a_1io.data_flow);
-			triggerUpdate = (resS == jvxConstraintSetResult::JVX_NEGOTIATE_CONSTRAINT_CHANGE) || triggerUpdate;
+			triggerUpdate = (resS == AYF::jvxConstraintSetResult::JVX_NEGOTIATE_CONSTRAINT_CHANGE) || triggerUpdate;
 
 			resS = sec_master.neg_input._update_parameters_fixed(
 				node_output._common_set_node_params_a_1io.number_channels,
@@ -151,7 +151,7 @@ jvxErrorType CjvxSpNSynchronize::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(
 				(jvxDataFormat)node_output._common_set_node_params_a_1io.format,
 				(jvxDataFormatGroup)node_output._common_set_node_params_a_1io.subformat,
 				(jvxDataflow)node_output._common_set_node_params_a_1io.data_flow);
-			triggerUpdate = (resS == jvxConstraintSetResult::JVX_NEGOTIATE_CONSTRAINT_CHANGE) || triggerUpdate;
+			triggerUpdate = (resS == AYF::jvxConstraintSetResult::JVX_NEGOTIATE_CONSTRAINT_CHANGE) || triggerUpdate;
 
 			break;
 		}
@@ -164,7 +164,7 @@ jvxErrorType CjvxSpNSynchronize::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(
 jvxErrorType 
 CjvxSpNSynchronize::start_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	auto res = CjvxBareNode1ioRearrange::start_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	auto res = AYF::CjvxBareNode1ioRearrange::start_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		sec_master.try_allocate_runtime_sync_data(0);
@@ -175,7 +175,7 @@ CjvxSpNSynchronize::start_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 jvxErrorType 
 CjvxSpNSynchronize::stop_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	auto res = CjvxBareNode1ioRearrange::stop_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	auto res = AYF::CjvxBareNode1ioRearrange::stop_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		sec_master.try_deallocate_runtime_sync_data(0);
@@ -215,7 +215,7 @@ CjvxSpNSynchronize::request_hidden_interface(jvxInterfaceType tp, jvxHandle** hd
 		break;
 
 	default:
-		res = CjvxBareNode1ioRearrange::request_hidden_interface(tp, hdl);
+		res = AYF::CjvxBareNode1ioRearrange::request_hidden_interface(tp, hdl);
 	}
 	return(res);
 };
@@ -240,7 +240,7 @@ CjvxSpNSynchronize::return_hidden_interface(jvxInterfaceType tp, jvxHandle* hdl)
 		break;
 
 	default:
-		res = CjvxBareNode1ioRearrange::return_hidden_interface(tp, hdl);
+		res = AYF::CjvxBareNode1ioRearrange::return_hidden_interface(tp, hdl);
 	}
 	return(res);
 }
@@ -266,7 +266,7 @@ CjvxSpNSynchronize::fwd_report_process_buffers(jvxLinkDataDescriptor& datLink, j
 jvxErrorType 
 CjvxSpNSynchronize::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	return CjvxBareNode1ioRearrange::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	return AYF::CjvxBareNode1ioRearrange::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 }
 
 /*

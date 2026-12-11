@@ -1,7 +1,7 @@
 #include "CjvxCoreControllerDevice.h"
 
 CjvxCoreControllerDevice::CjvxCoreControllerDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxApplicationControllerDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxApplicationControllerDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDevice*>(this));
 	_common_set.thisisme = static_cast<IjvxObject*>(this);
@@ -19,7 +19,7 @@ CjvxCoreControllerDevice::~CjvxCoreControllerDevice()
 	jvxErrorType 
 CjvxCoreControllerDevice::activate()
 {
-	jvxErrorType res = CjvxApplicationControllerDevice::activate();
+	jvxErrorType res = AYF::CjvxApplicationControllerDevice::activate();
 	jvxErrorType resL = JVX_NO_ERROR;
 	if(res == JVX_NO_ERROR)
 	{
@@ -63,7 +63,7 @@ CjvxCoreControllerDevice::activate()
 jvxErrorType 
 CjvxCoreControllerDevice::prepare()
 {
-	jvxErrorType res = CjvxApplicationControllerDevice::prepare();
+	jvxErrorType res = AYF::CjvxApplicationControllerDevice::prepare();
 	if(res == JVX_NO_ERROR)
 	{
 		if(runtime.subModuleLoaded)
@@ -81,7 +81,7 @@ CjvxCoreControllerDevice::prepare()
 jvxErrorType 
 CjvxCoreControllerDevice::postprocess()
 {
-	jvxErrorType res = CjvxApplicationControllerDevice::postprocess();
+	jvxErrorType res = AYF::CjvxApplicationControllerDevice::postprocess();
 	if(res == JVX_NO_ERROR)
 	{
 		if(runtime.subModuleLoaded)
@@ -99,7 +99,7 @@ CjvxCoreControllerDevice::postprocess()
 jvxErrorType 
 CjvxCoreControllerDevice::deactivate()
 {
-	jvxErrorType res = CjvxApplicationControllerDevice::deactivate();
+	jvxErrorType res = AYF::CjvxApplicationControllerDevice::deactivate();
 	jvxErrorType resL = JVX_NO_ERROR;
 	if(res == JVX_NO_ERROR)
 	{

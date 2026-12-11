@@ -8,7 +8,7 @@
 jvxErrorType
 CjvxAuNNtaskLog::activate()
 {
-	jvxErrorType res = CjvxAuNTasks::activate();
+	jvxErrorType res = AYF::CjvxAuNTasks::activate();
 
 	if (res == JVX_NO_ERROR)
 	{
@@ -27,12 +27,12 @@ CjvxAuNNtaskLog::activate()
 jvxErrorType
 CjvxAuNNtaskLog::deactivate()
 {
-	jvxErrorType res = CjvxAuNTasks::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxAuNTasks::_pre_check_deactivate();
 
 	if (res == JVX_NO_ERROR)
 	{
 		jvxErrorType resL = logWriter_main_signal.lfc_deactivate();
-		res = CjvxAuNTasks::deactivate();
+		res = AYF::CjvxAuNTasks::deactivate();
 	}
 	return res;
 }
@@ -42,12 +42,12 @@ CjvxAuNNtaskLog::deactivate()
 
 jvxErrorType
 CjvxAuNNtaskLog::prepare_connect_icon_id(jvxLinkDataDescriptor* theData_in, jvxLinkDataDescriptor* theData_out, jvxSize idCtxt,
-	CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
+	AYF::CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxErrorType resL = JVX_NO_ERROR;
 	jvxErrorType res = JVX_ERROR_UNSUPPORTED;
 
-	res = CjvxAuNTasks::prepare_connect_icon_id(theData_in, theData_out, idCtxt, refto JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	res = AYF::CjvxAuNTasks::prepare_connect_icon_id(theData_in, theData_out, idCtxt, refto JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 
 	if (res != JVX_NO_ERROR)
 	{
@@ -81,7 +81,7 @@ CjvxAuNNtaskLog::prepare_connect_icon_id(jvxLinkDataDescriptor* theData_in, jvxL
 
 jvxErrorType
 CjvxAuNNtaskLog::postprocess_connect_icon_id(jvxLinkDataDescriptor* theData_in, jvxLinkDataDescriptor* theData_out, jvxSize idCtxt,
-	CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
+	AYF::CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxErrorType res = JVX_ERROR_UNSUPPORTED;
 	jvxErrorType resL = JVX_NO_ERROR;
@@ -92,7 +92,7 @@ CjvxAuNNtaskLog::postprocess_connect_icon_id(jvxLinkDataDescriptor* theData_in, 
 		resL = logWriter_main_signal.lfc_postprocess_all_channels();
 	}
 
-	res = CjvxAuNTasks::postprocess_connect_icon_id(theData_in, theData_out, idCtxt, refto JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	res = AYF::CjvxAuNTasks::postprocess_connect_icon_id(theData_in, theData_out, idCtxt, refto JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	assert(res == JVX_NO_ERROR);
 
 	return res;
@@ -103,7 +103,7 @@ CjvxAuNNtaskLog::postprocess_connect_icon_id(jvxLinkDataDescriptor* theData_in, 
 jvxErrorType
 CjvxAuNNtaskLog::process_buffers_icon_id(jvxLinkDataDescriptor* theData_in,
 	jvxLinkDataDescriptor* theData_out, jvxSize idCtxt,
-	CjvxOutputConnectorNtask* refto,
+	AYF::CjvxOutputConnectorNtask* refto,
 	jvxSize mt_mask, jvxSize idx_stage)
 {
 	jvxErrorType resL = JVX_NO_ERROR;
@@ -123,7 +123,7 @@ CjvxAuNNtaskLog::process_buffers_icon_id(jvxLinkDataDescriptor* theData_in,
 			theData_in->con_params.format, idMainIn);
 	}
 
-	res = CjvxAuNTasks::process_buffers_icon_id(
+	res = AYF::CjvxAuNTasks::process_buffers_icon_id(
 		theData_in,
 		theData_out,
 		idCtxt,
@@ -152,7 +152,7 @@ CjvxAuNNtaskLog::put_configuration(jvxCallManagerConfiguration* callConf, IjvxCo
 {
 	jvxSize i;
 	std::vector<std::string> warns;
-	jvxErrorType res = CjvxAuNTasks::put_configuration(callConf, processor,
+	jvxErrorType res = AYF::CjvxAuNTasks::put_configuration(callConf, processor,
 		sectionToContainAllSubsectionsForMe, 
 		filename,
 		lineno);
@@ -223,7 +223,7 @@ CjvxAuNNtaskLog::set_property(jvxCallManagerProperties* callGate,
 }
 
 CjvxAuNNtaskLog::CjvxAuNNtaskLog(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-	CjvxAuNTasks(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxAuNTasks(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	idMainIn = JVX_SIZE_UNSELECTED;
 	idMainOut = JVX_SIZE_UNSELECTED;
@@ -245,11 +245,11 @@ CjvxAuNNtaskLog::~CjvxAuNNtaskLog()
 
 #include "mcg_export_project.h"
 
-JVX_MEXCALL_SELECT_REGISTER(CjvxAuNNtaskm, CjvxAuNTasks, _theExtCallObjectName)
-JVX_MEXCALL_UNSELECT_UNREGISTER(CjvxAuNNtaskm, CjvxAuNTasks, _theExtCallObjectName)
+JVX_MEXCALL_SELECT_REGISTER(CjvxAuNNtaskm, AYF::CjvxAuNTasks, _theExtCallObjectName)
+JVX_MEXCALL_UNSELECT_UNREGISTER(CjvxAuNNtaskm, AYF::CjvxAuNTasks, _theExtCallObjectName)
 
 CjvxAuNNtaskm::CjvxAuNNtaskm(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-	CjvxAuNTasks(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxAuNTasks(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_append_compile_option("JVX_EXTERNAL_CALL_ENABLED");
 	jvxDspBaseErrorType resL = jvx_audio_stack_sample_dispenser_cont_initCfg(&myAudioDispenser);
@@ -270,7 +270,7 @@ CjvxAuNNtaskm::~CjvxAuNNtaskm()
 jvxErrorType
 CjvxAuNNtaskm::activate()
 {
-	jvxErrorType res = CjvxAuNTasks::activate();
+	jvxErrorType res = AYF::CjvxAuNTasks::activate();
 
 	if (res == JVX_NO_ERROR)
 	{
@@ -282,19 +282,19 @@ CjvxAuNNtaskm::activate()
 jvxErrorType
 CjvxAuNNtaskm::deactivate()
 {
-	jvxErrorType res = CjvxAuNTasks::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxAuNTasks::_pre_check_deactivate();
 
 	if (res == JVX_NO_ERROR)
 	{
 		res = CjvxMexCalls::deactivate();
-		res = CjvxAuNTasks::deactivate();
+		res = AYF::CjvxAuNTasks::deactivate();
 	}
 	return res;
 }
 
 jvxErrorType
 CjvxAuNNtaskm::prepare_connect_icon_id(jvxLinkDataDescriptor* theData_in, jvxLinkDataDescriptor* theData_out, jvxSize idCtxt,
-	CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
+	AYF::CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxErrorType res = JVX_ERROR_UNSUPPORTED;
 
@@ -303,7 +303,7 @@ CjvxAuNNtaskm::prepare_connect_icon_id(jvxLinkDataDescriptor* theData_in, jvxLin
 		res = CjvxMexCalls::prepare_connect_icon_enter(theData_in);
 	}
 
-	res = CjvxAuNTasks::prepare_connect_icon_id(theData_in, theData_out, idCtxt, refto JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	res = AYF::CjvxAuNTasks::prepare_connect_icon_id(theData_in, theData_out, idCtxt, refto JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 
 	if (res != JVX_NO_ERROR)
 	{
@@ -321,7 +321,7 @@ CjvxAuNNtaskm::prepare_connect_icon_id(jvxLinkDataDescriptor* theData_in, jvxLin
 
 jvxErrorType
 CjvxAuNNtaskm::postprocess_connect_icon_id(jvxLinkDataDescriptor* theData_in, jvxLinkDataDescriptor* theData_out, jvxSize idCtxt,
-	CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
+	AYF::CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxErrorType res = JVX_ERROR_UNSUPPORTED;
 
@@ -331,7 +331,7 @@ CjvxAuNNtaskm::postprocess_connect_icon_id(jvxLinkDataDescriptor* theData_in, jv
 		assert(res == JVX_NO_ERROR);
 	}
 
-	res = CjvxAuNTasks::postprocess_connect_icon_id(theData_in, theData_out, idCtxt, refto JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	res = AYF::CjvxAuNTasks::postprocess_connect_icon_id(theData_in, theData_out, idCtxt, refto JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	assert(res == JVX_NO_ERROR);
 
 	if (idCtxt == JVX_DEFAULT_CON_ID)
@@ -350,7 +350,7 @@ CjvxAuNNtaskm::put_configuration(jvxCallManagerConfiguration* callConf, IjvxConf
 {
 	jvxSize i;
 	std::vector<std::string> warns;
-	jvxErrorType res = CjvxAuNTasks::put_configuration(callConf, processor,
+	jvxErrorType res = AYF::CjvxAuNTasks::put_configuration(callConf, processor,
 		sectionToContainAllSubsectionsForMe,
 		filename,
 		lineno);

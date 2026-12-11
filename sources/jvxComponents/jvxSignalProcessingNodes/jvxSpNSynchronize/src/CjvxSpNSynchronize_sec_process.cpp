@@ -50,7 +50,7 @@ CjvxSpNSynchronize_sec::prepare_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 jvxErrorType
 CjvxSpNSynchronize_sec::prepare_connect_ocon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	jvxErrorType res = CjvxSingleOutputConnector::prepare_connect_ocon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxSingleOutputConnector::prepare_connect_ocon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 	}
@@ -60,7 +60,7 @@ CjvxSpNSynchronize_sec::prepare_connect_ocon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 jvxErrorType
 CjvxSpNSynchronize_sec::postprocess_connect_ocon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	jvxErrorType res = CjvxSingleOutputConnector::postprocess_connect_ocon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxSingleOutputConnector::postprocess_connect_ocon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 
@@ -72,7 +72,7 @@ CjvxSpNSynchronize_sec::postprocess_connect_ocon(JVX_CONNECTION_FEEDBACK_TYPE(fd
 jvxErrorType
 CjvxSpNSynchronize_sec::process_buffers_icon(jvxSize mt_mask, jvxSize idx_stage)
 {
-	auto res = CjvxSingleInputConnector::process_buffers_icon(mt_mask, idx_stage);
+	auto res = AYF::CjvxSingleInputConnector::process_buffers_icon(mt_mask, idx_stage);
 	return res;
 }
 
@@ -168,7 +168,7 @@ CjvxSpNSynchronize_sec::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHa
 		break;
 	default:
 		// What to do here?
-		res = CjvxSingleOutputConnector::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+		res = AYF::CjvxSingleOutputConnector::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 		break;
 	}
 
@@ -210,7 +210,7 @@ CjvxSpNSynchronize_sec::transfer_forward_icon(jvxLinkDataTransferType tp, jvxHan
 		break;
 	default:
 		// What to do here?
-		res = CjvxSingleInputConnector::transfer_forward_icon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+		res = AYF::CjvxSingleInputConnector::transfer_forward_icon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 		break;
 	}
 	return res;
@@ -669,7 +669,7 @@ CjvxSpNSynchronize_sec::process_start_icon(
 	callback_process_start_in_lock clbk ,
 	jvxHandle* priv_ptr ) 
 {
-	return CjvxSingleInputConnector::process_start_icon(
+	return AYF::CjvxSingleInputConnector::process_start_icon(
 		pipeline_offset, idx_stage, tobeAccessedByStage,
 		clbk, priv_ptr);
 }
@@ -681,7 +681,7 @@ CjvxSpNSynchronize_sec::process_stop_icon(jvxSize idx_stage,
 	callback_process_stop_in_lock clbk,
 	jvxHandle* priv_ptr)
 {
-	return CjvxSingleInputConnector::process_stop_icon(
+	return AYF::CjvxSingleInputConnector::process_stop_icon(
 		idx_stage, shift_fwd, tobeAccessedByStage,
 		clbk, priv_ptr);
 }

@@ -1,6 +1,8 @@
 #include "jvxHosts/CjvxComponentHost.h"
 #include "jvxHosts/CjvxHost_components-tpl.h"
 
+namespace AYF {
+
 jvxErrorType
 CjvxComponentHost::static_local_select(IjvxHiddenInterface* theHinterface,
 	IjvxCoreStateMachine* theObjectSm,
@@ -4142,3 +4144,5 @@ CjvxComponentHost::_return_object_selected_component(const jvxComponentIdentific
 
 	return(res);
 }
+
+} // namespace AYF

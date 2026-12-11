@@ -4,6 +4,8 @@
 #include "pcg_CjvxNode_logfile_pcg.h"
 #include "CjvxLogSignalsToFile.h"
 
+namespace AYF {
+
 class Cjvx_logfile_core: public CjvxNode_logfile_genpcg
 {
 protected:
@@ -69,4 +71,6 @@ public:
 	//jvxSize lookup_uid(const std::string& description);
 };
 
+
+} // namespace AYF
 #endif

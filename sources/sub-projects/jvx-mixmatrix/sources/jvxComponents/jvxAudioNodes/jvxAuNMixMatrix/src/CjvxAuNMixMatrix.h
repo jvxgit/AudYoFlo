@@ -6,7 +6,7 @@
 #include "pcg_exports_node.h"
 #include "IjvxMixMatrix.h"
 
-class CjvxAuNMixMatrix: public CjvxAudioNode, public genMixMatrix_node
+class CjvxAuNMixMatrix: public AYF::CjvxAudioNode, public genMixMatrix_node
 {
 private:
 	IjvxMixMatrix* theMixerCore;

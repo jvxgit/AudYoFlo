@@ -3,6 +3,8 @@
 
 #include "jvx.h"
 
+namespace AYF {
+
 class CjvxDataConnectionRule: public IjvxDataConnectionRule
 {
 protected:
@@ -166,4 +168,6 @@ public:
 	jvxErrorType get_configuration(IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section, jvxFlagTag flagtag);
 };
 
+
+} // namespace AYF
 #endif

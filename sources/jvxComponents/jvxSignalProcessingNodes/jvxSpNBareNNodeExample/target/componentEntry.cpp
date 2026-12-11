@@ -2,7 +2,7 @@
 
 #include "jvxNodes/CjvxBareNtask.h"
 
-#define COMPONENT_TYPE CjvxBareNtask
+#define COMPONENT_TYPE AYF::CjvxBareNtask
 #define COMPONENT_DESCRIPTION "JVX Node Ntask (skeleton - link template)" 
 /*#define _JVX_ALLOW_MULTIPLE_INSTANCES*/
 

@@ -8,9 +8,8 @@
 #include <fcntl.h>
 #endif
 
-#ifdef JVX_PROJECT_NAMESPACE
-namespace JVX_PROJECT_NAMESPACE {
-#endif
+
+namespace AYF {
 
 class CjvxNBareTaskDevice : public CjvxBareDeviceNtask,
 	public IjvxProperties, public CjvxProperties,
@@ -97,7 +96,7 @@ public:
 
 #define JVX_INTERFACE_SUPPORT_PROPERTIES
 #define JVX_INTERFACE_SUPPORT_CONFIGURATION
-#define JVX_INTERFACE_SUPPORT_BASE_CLASS CjvxBareDeviceNtask
+#define JVX_INTERFACE_SUPPORT_BASE_CLASS AYF::CjvxBareDeviceNtask
 #include "codeFragments/simplify/jvxHiddenInterface_simplify.h"
 #undef JVX_INTERFACE_SUPPORT_BASE_CLASS
 #undef JVX_INTERFACE_SUPPORT_PROPERTIES
@@ -106,10 +105,9 @@ public:
 	// =======================================================================================
 };
 
-#ifdef JVX_PROJECT_NAMESPACE
-}
-#endif
 
+
+} // namespace AYF
 #endif
 
 

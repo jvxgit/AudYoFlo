@@ -4,7 +4,7 @@
 // =========================================================================================
 
 CjvxAudioFileReaderTechnology::CjvxAudioFileReaderTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
-	CjvxTemplateTechnologyVD<CjvxAudioFileReaderDevice>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxTemplateTechnologyVD<CjvxAudioFileReaderDevice>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	this->numberDevicesInit = 0;
 	this->deviceNamePrefix = "Input File";
@@ -18,7 +18,7 @@ jvxErrorType
 CjvxAudioFileReaderTechnology::activate()
 {
 	// "Jump" over the base class implementation 
-	jvxErrorType res = CjvxTemplateTechnology<CjvxAudioFileReaderDevice>::activate();
+	jvxErrorType res = AYF::CjvxTemplateTechnology<CjvxAudioFileReaderDevice>::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		genFileReader_technology::init_all();
@@ -34,7 +34,7 @@ CjvxAudioFileReaderTechnology::activate()
 jvxErrorType
 CjvxAudioFileReaderTechnology::deactivate()
 {
-	jvxErrorType res = CjvxTemplateTechnology<CjvxAudioFileReaderDevice>::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxTemplateTechnology<CjvxAudioFileReaderDevice>::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
 		genFileReader_technology::unregister_callbacks(static_cast<CjvxProperties*>(this), nullptr);
@@ -42,7 +42,7 @@ CjvxAudioFileReaderTechnology::deactivate()
 		genFileReader_technology::unregister_all(static_cast<CjvxProperties*>(this));
 		genFileReader_technology::deallocate_all();
 
-		CjvxTemplateTechnology<CjvxAudioFileReaderDevice>::deactivate();
+		AYF::CjvxTemplateTechnology<CjvxAudioFileReaderDevice>::deactivate();
 	}
 	return res;
 }
@@ -51,7 +51,7 @@ jvxErrorType
 CjvxAudioFileReaderTechnology::return_device(IjvxDevice* dev)
 {
 	// If we are here, the device was returned. We ay remove it here!
-	jvxErrorType res = CjvxTemplateTechnologyVD<CjvxAudioFileReaderDevice>::return_device(dev);
+	jvxErrorType res = AYF::CjvxTemplateTechnologyVD<CjvxAudioFileReaderDevice>::return_device(dev);
 	if (res == JVX_NO_ERROR)
 	{
 		auto elm = lstDevType.find(dev);

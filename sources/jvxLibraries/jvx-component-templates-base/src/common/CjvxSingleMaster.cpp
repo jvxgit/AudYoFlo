@@ -4,6 +4,8 @@
 #include "CjvxJson.h"
 #endif
 
+namespace AYF {
+
 CjvxSingleMaster::CjvxSingleMaster()
 {
 }
@@ -470,3 +472,5 @@ CjvxSingleMaster::return_reference_component(IjvxObject* ptrObjRet)
 {
 	return JVX_NO_ERROR;
 }
+
+} // namespace AYF

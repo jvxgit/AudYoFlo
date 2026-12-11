@@ -21,6 +21,8 @@
 // ========================================================================================================
 // ========================================================================================================
 
+namespace AYF {
+
 class CjvxDataConnections
 {
 	friend class CjvxDataConnectionsCommon;
@@ -197,4 +199,6 @@ public:
 		IjvxConnectionMasterFactory* and_this);
 };
 
+
+} // namespace AYF
 #endif

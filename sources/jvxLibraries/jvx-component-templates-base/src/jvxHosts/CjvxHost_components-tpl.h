@@ -1,3 +1,5 @@
+namespace AYF {
+
 template <class T> void shrinkGridList(std::vector<oneSelectedObj<T>>& inOutList)
 {
 	int h;
@@ -540,3 +542,5 @@ CjvxComponentHost::t_unselect_component(std::vector<oneObjType<T>>& registeredOb
 	}
 	return res;
 }
+
+} // namespace AYF

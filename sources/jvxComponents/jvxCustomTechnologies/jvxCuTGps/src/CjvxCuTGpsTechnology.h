@@ -3,7 +3,7 @@
 
 #include "jvxGenericRs232Technologies/CjvxGenericRs232Technology.h"
 
-class CjvxCuTGpsTechnology : public CjvxGenericRs232Technology
+class CjvxCuTGpsTechnology : public AYF::CjvxGenericRs232Technology
 {
 
 public:
@@ -11,7 +11,7 @@ public:
 
 	virtual JVX_CALLINGCONVENTION ~CjvxCuTGpsTechnology();
 
-	virtual CjvxGenericConnectionDevice* allocate_device(const std::string& pName, jvxSize id) override;
+	virtual AYF::CjvxGenericConnectionDevice* allocate_device(const std::string& pName, jvxSize id) override;
 
 };
 

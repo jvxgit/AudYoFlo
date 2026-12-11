@@ -17,7 +17,7 @@ oneEntryFileSubtypeWav jvxWavDifferentSubTypes[JVX_WAV_DIFFERENT_TYPES] =
 // =========================================================================================
 
 CjvxAudioFileWriterTechnology::CjvxAudioFileWriterTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
-	CjvxTemplateTechnologyVD<CjvxAudioFileWriterDevice>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxTemplateTechnologyVD<CjvxAudioFileWriterDevice>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	this->numberDevicesInit = 0;
 	this->deviceNamePrefix = "Output File";	
@@ -31,7 +31,7 @@ jvxErrorType
 CjvxAudioFileWriterTechnology::activate()
 {
 	// "Jump" over the base class implementation 
-	jvxErrorType res = CjvxTemplateTechnology<CjvxAudioFileWriterDevice>::activate();
+	jvxErrorType res = AYF::CjvxTemplateTechnology<CjvxAudioFileWriterDevice>::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		genFileWriter_technology::init_all();
@@ -47,7 +47,7 @@ CjvxAudioFileWriterTechnology::activate()
 jvxErrorType
 CjvxAudioFileWriterTechnology::deactivate()
 {
-	jvxErrorType res = CjvxTemplateTechnology<CjvxAudioFileWriterDevice>::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxTemplateTechnology<CjvxAudioFileWriterDevice>::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
 		genFileWriter_technology::unregister_callbacks(static_cast<CjvxProperties*>(this), nullptr);
@@ -55,7 +55,7 @@ CjvxAudioFileWriterTechnology::deactivate()
 		genFileWriter_technology::unregister_all(static_cast<CjvxProperties*>(this));
 		genFileWriter_technology::deallocate_all();
 
-		CjvxTemplateTechnology<CjvxAudioFileWriterDevice>::deactivate();
+		AYF::CjvxTemplateTechnology<CjvxAudioFileWriterDevice>::deactivate();
 	}
 	return res;
 }
@@ -64,7 +64,7 @@ jvxErrorType
 CjvxAudioFileWriterTechnology::return_device(IjvxDevice* dev)
 {
 	// If we are here, the device was returned. We ay remove it here!
-	jvxErrorType res = CjvxTemplateTechnologyVD<CjvxAudioFileWriterDevice>::return_device(dev);
+	jvxErrorType res = AYF::CjvxTemplateTechnologyVD<CjvxAudioFileWriterDevice>::return_device(dev);
 	if (res == JVX_NO_ERROR)
 	{
 		auto elm = lstDevType.find(dev);

@@ -5,7 +5,7 @@
 #include "jvxAudioTechnologies/CjvxAudioTechnology.h"
 #include "CjvxAudioAsioDevice.h"
 
-class CjvxAudioAsioTechnology: public CjvxAudioTechnology
+class CjvxAudioAsioTechnology: public AYF::CjvxAudioTechnology
 {
 public:
 	JVX_CALLINGCONVENTION CjvxAudioAsioTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE);

@@ -1,6 +1,8 @@
 #include "jvxNodes/CjvxInputOutputConnector_NVtask.h"
 #include "CjvxJson.h"
 
+namespace AYF {
+
 CjvxCommonNVtask::CjvxCommonNVtask(
 	jvxSize ctxId, 
 	const char* descr, 
@@ -604,6 +606,8 @@ CjvxOutputConnectorNVtask::return_connected_ocon(IjvxOutputConnector* icon, jvxC
 		res = JVX_NO_ERROR;
 	return res;
 }
+
+} // namespace AYF
 
 
 

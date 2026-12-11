@@ -18,7 +18,7 @@
 namespace JVX_PROJECT_NAMESPACE {
 #endif
 
-class CjvxExampleDevice: public CjvxCustomDevice, public genExample
+class CjvxExampleDevice: public AYF::CjvxCustomDevice, public genExample
 {
 private:
 	

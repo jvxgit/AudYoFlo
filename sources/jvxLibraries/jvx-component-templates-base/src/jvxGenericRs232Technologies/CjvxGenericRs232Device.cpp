@@ -2,6 +2,8 @@
 #include "jvxGenericRs232Technologies/CjvxGenericRs232Device.h"
 
 #define STAT_LST_BAUDRATES_NUM 5
+namespace AYF {
+
 static jvxSize stat_lst_baudrates[STAT_LST_BAUDRATES_NUM] = { 9600, 19200, 38400, 57600, 115200 };
 
 #define STAT_LST_BITS4BYTES_NUM 5
@@ -275,3 +277,5 @@ CjvxGenericRs232Device::deactivate_connection_port()
 	CjvxGenericRs232Device_pcg::deallocate_all();
 	return JVX_NO_ERROR;
 }
+
+} // namespace AYF

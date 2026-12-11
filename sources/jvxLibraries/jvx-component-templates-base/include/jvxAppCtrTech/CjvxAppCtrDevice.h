@@ -9,6 +9,8 @@
 
 #include "pcg_CjvxAppCtrDevice_pcg.h"
 
+namespace AYF {
+
 class CjvxApplicationControllerDevice: public IjvxDevice, public CjvxDevice, public CjvxObject, 
 	public IjvxProperties, public CjvxProperties, 
 	public IjvxSequencerControl, public CjvxSequencerControl, 
@@ -77,4 +79,6 @@ public:
 
 };
 
+
+} // namespace AYF
 #endif

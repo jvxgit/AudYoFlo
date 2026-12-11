@@ -6,6 +6,8 @@
 
 // Template "H" represents the host type, template "A" represents the hostinteraction specialization
 // Constraint: T must be derived from CjvxHostInteraction!!
+namespace AYF {
+
 template <class H, class A>
 class CjvxInterfaceHostTpl : public CjvxInterfaceFactory<H>, 
 	public IjvxConfiguration, public IjvxConfigurationExtender, public A
@@ -142,7 +144,9 @@ public:
 	};
 };
 
+} // namespace AYF
 #include "jvxHosts/CjvxDataConnections.h"
+namespace AYF {
 
 template <class H, class A>
 class CjvxInterfaceHostTplConnections : public CjvxInterfaceHostTpl<H, A>,
@@ -206,4 +210,6 @@ public:
 	};
 #include "codeFragments/simplify/jvxDataConnections_simplify.h"
 };
+
+} // namespace AYF
 #endif

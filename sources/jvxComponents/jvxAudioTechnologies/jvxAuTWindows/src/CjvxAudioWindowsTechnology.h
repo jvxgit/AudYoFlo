@@ -6,7 +6,7 @@
 #include "CjvxAudioWindowsDevice.h"
 #include "pcg_exports_technology.h"
 
-class CjvxAudioWindowsTechnology : public CjvxTemplateTechnology<CjvxAudioWindowsDevice>, 
+class CjvxAudioWindowsTechnology : public AYF::CjvxTemplateTechnology<CjvxAudioWindowsDevice>, 
 	public IjvxConfiguration, public genWindows_technology
 {
 private:

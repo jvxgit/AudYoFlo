@@ -5,7 +5,7 @@
 #include "ayf-hrtf.h"
 #include "pcg_exports_node.h"
 
-class CjvxHrtfDispenser : public CjvxNodeBase, public genHrtfDispenser_node,
+class CjvxHrtfDispenser : public AYF::CjvxNodeBase, public genHrtfDispenser_node,
 	public IjvxPropertyExtender
 {
 public:

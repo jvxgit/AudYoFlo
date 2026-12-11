@@ -4,6 +4,8 @@
 #include "jvx.h"
 #include "common/jvxTypedefsVTask.h"
 
+namespace AYF {
+
 class CjvxVTaskDefinition: public IjvxInputConnectorMulti
 {
 public:
@@ -32,5 +34,7 @@ public:
 	virtual jvxErrorType return_connected_icon(IjvxInputConnector* icon, jvxConnectorSelectType sel = jvxConnectorSelectType::JVX_CONNECTOR_SELECT_CONNECTABLE, jvxHandle* ctxt = nullptr) override;
 } ;
 
+
+} // namespace AYF
 #endif
 

@@ -2,6 +2,8 @@
 #include "common/CjvxSingleInputConnector.h"
 
 
+namespace AYF {
+
 jvxErrorType
 CjvxSingleInputTriggerConnector::trigger(jvxTriggerConnectorPurpose purp, jvxHandle* data JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
@@ -624,3 +626,5 @@ CjvxSingleInputConnectorMulti::return_connected_icon(IjvxInputConnector* icon, j
 	}
 	return CjvxConnectorMulti< IjvxInputConnector, CjvxSingleInputConnector>::return_connected_icon(icon, sel, ctx);
 }
+
+} // namespace AYF

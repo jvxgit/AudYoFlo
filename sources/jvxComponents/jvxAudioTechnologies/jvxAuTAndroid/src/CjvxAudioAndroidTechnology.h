@@ -24,7 +24,7 @@ struct JvxAndroidDeviceInfo
 };
 
 class CjvxAudioAndroidTechnology;
-#define LOCAL_TEMPLATE_BASE_CLASS CjvxTemplateTechnologyInit<CjvxAudioAndroidDevice, CjvxAudioAndroidTechnology*>
+#define LOCAL_TEMPLATE_BASE_CLASS AYF::CjvxTemplateTechnologyInit<CjvxAudioAndroidDevice, CjvxAudioAndroidTechnology*>
 
 class CjvxAudioAndroidTechnology :
 	public LOCAL_TEMPLATE_BASE_CLASS,

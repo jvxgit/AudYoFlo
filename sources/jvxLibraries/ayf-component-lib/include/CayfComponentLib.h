@@ -245,8 +245,8 @@ private:
 		}
 	};
 	_procParams procParams;
-	CjvxNegotiate_input neg_input;
-	CjvxNegotiate_output neg_output;
+	AYF::CjvxNegotiate_input neg_input;
+	AYF::CjvxNegotiate_output neg_output;
 
 	std::string txtMessageCollect;
 	std::string txtMessageResponse;

@@ -2,6 +2,8 @@
 #define CJVXCOMCONHOSTTPL_H__
 
 // ========================================================================================
+namespace AYF {
+
 template <class T>
 class CjvxComConHostTpl : public T
 {
@@ -103,4 +105,6 @@ public:
 
 };
 
+
+} // namespace AYF
 #endif

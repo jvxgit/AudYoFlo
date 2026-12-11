@@ -20,7 +20,7 @@
 
 class CjvxGenericWrapperTechnology;
 
-#define JVX_MY_BASE_CLASS_D  CjvxAudioDevice
+#define JVX_MY_BASE_CLASS_D  AYF::CjvxAudioDevice
 #define JVX_ASYNC_BUFFER_DEBUG_CNT 1024
 
 // Skip first and last element in chain with generic wrapper devide

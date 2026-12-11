@@ -18,7 +18,7 @@
  * Class to drive a flow control rs-232 device. Each device sorresponds to one rs-232 connection.
  * Flow control devices do not send any messages but accept incoming messages.
  */
-class CjvxCuTGpsDevice : public CjvxFlexibleConnectionTextDevice<CjvxGenericConnectionTextDevice<CjvxGenericRs232Device>>,
+class CjvxCuTGpsDevice : public CjvxFlexibleConnectionTextDevice<AYF::CjvxGenericConnectionTextDevice<AYF::CjvxGenericRs232Device>>,
 	public genGpsRs232_device
 {
 

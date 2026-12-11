@@ -1,5 +1,7 @@
 #include "CjvxBareNodeNio.h"
 
+namespace AYF {
+
 CjvxBareNodeNio::CjvxBareNodeNio(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 	CjvxNodeBaseNio(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
@@ -100,3 +102,5 @@ CjvxBareNodeNio::deactivate()
 	return res;
 
 }
+
+} // namespace AYF

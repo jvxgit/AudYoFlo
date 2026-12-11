@@ -11,6 +11,8 @@
 // Use a MUTEX or an atmonic to synchronize complete threads
 #define JVX_IC_GROUP_USE_ATOMIC_SYNC
 
+namespace AYF {
+
 class CjvxDataConnectionsGroup;
 
 class CjvxDataChainInterceptorGroup: public CjvxDataChainInterceptor, 
@@ -235,4 +237,6 @@ public:
 	virtual void description_bridge(jvxApiString* astr) override;
 };
 
+
+} // namespace AYF
 #endif

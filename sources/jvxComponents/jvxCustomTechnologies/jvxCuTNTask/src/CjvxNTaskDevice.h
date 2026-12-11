@@ -12,7 +12,7 @@
 namespace JVX_PROJECT_NAMESPACE {
 #endif
 
-class CjvxNTaskDevice: public CjvxNBareTaskDevice
+class CjvxNTaskDevice: public AYF::CjvxNBareTaskDevice
 {
 private:
 	
@@ -30,16 +30,16 @@ public:
 	// =======================================================================================
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION test_chain_master_id(jvxLinkDataDescriptor* theData_in,
-		jvxLinkDataDescriptor* theData_out, jvxSize idCtxt, CjvxMasterNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
+		jvxLinkDataDescriptor* theData_out, jvxSize idCtxt, AYF::CjvxMasterNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION test_connect_icon_ntask(jvxLinkDataDescriptor* theData_in,
-		jvxLinkDataDescriptor* theData_out, jvxSize idTask, CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
+		jvxLinkDataDescriptor* theData_out, jvxSize idTask, AYF::CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION prepare_connect_icon_ntask(jvxLinkDataDescriptor* theData_in,
-		jvxLinkDataDescriptor* theData_out, jvxSize idTask, CjvxOutputConnectorNtask* refto	JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
+		jvxLinkDataDescriptor* theData_out, jvxSize idTask, AYF::CjvxOutputConnectorNtask* refto	JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION postprocess_connect_icon_ntask(jvxLinkDataDescriptor* theData_in,
-		jvxLinkDataDescriptor* theData_out, jvxSize idTask, CjvxOutputConnectorNtask* refto	JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
+		jvxLinkDataDescriptor* theData_out, jvxSize idTask, AYF::CjvxOutputConnectorNtask* refto	JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION process_buffers_icon_ntask(jvxLinkDataDescriptor* theData_in,
-		jvxLinkDataDescriptor* theData_out, jvxSize idTask, CjvxOutputConnectorNtask* refto,
+		jvxLinkDataDescriptor* theData_out, jvxSize idTask, AYF::CjvxOutputConnectorNtask* refto,
 		jvxSize mt_mask, jvxSize idx_stage) override;
 
 	

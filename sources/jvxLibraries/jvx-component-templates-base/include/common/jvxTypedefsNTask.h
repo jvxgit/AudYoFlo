@@ -1,6 +1,8 @@
 #ifndef _JVXTYPEDEFSNTASK_H__
 #define _JVXTYPEDEFSNTASK_H__
 
+namespace AYF {
+
 struct jvxOneConnectorDefine
 	{
 		jvxSize idCon;
@@ -33,5 +35,7 @@ struct jvxOneConnectorDefine
 	} ;
 
 	
+
+} // namespace AYF
 #endif
 	

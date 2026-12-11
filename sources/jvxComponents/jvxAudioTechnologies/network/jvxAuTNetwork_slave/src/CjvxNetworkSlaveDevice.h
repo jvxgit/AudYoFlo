@@ -77,7 +77,7 @@ namespace JVX_PROJECT_NAMESPACE {
 
 class CjvxNetworkSlaveTechnology;
 
-class CjvxNetworkSlaveDevice: public CjvxAudioDevice, 
+class CjvxNetworkSlaveDevice: public AYF::CjvxAudioDevice, 
 	public HjvxDataLogger, public HjvxDataLogger_Otf,
 	public IjvxDataLogger_Otf_report, 
 	public IjvxEventLoop_backend,

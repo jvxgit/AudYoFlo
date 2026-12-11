@@ -8,6 +8,8 @@
 #include "pcg_CjvxAudioNode_logfile_pcg.h"
 #include "CjvxLogSignalsToFile.h"
 
+namespace AYF {
+
 class CjvxAudioNode_logfile: public CjvxAudioNode, public CjvxAudioNode_logfile_genpcg
 {
 
@@ -58,4 +60,6 @@ public:
 	jvxErrorType log_postprocess_all_channels();
 };
 
+
+} // namespace AYF
 #endif

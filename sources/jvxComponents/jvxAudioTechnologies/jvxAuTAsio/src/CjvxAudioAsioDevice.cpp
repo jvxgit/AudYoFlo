@@ -145,7 +145,7 @@ HWND GetConsoleHwnd()
 
 
 CjvxAudioAsioDevice::CjvxAudioAsioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
-	CjvxAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDevice*>(this));
 	resetAsio();
@@ -187,7 +187,7 @@ CjvxAudioAsioDevice::~CjvxAudioAsioDevice()
 jvxErrorType
 CjvxAudioAsioDevice::select(IjvxObject* theOwner)
 {
-	jvxErrorType res = CjvxAudioDevice::select(theOwner);
+	jvxErrorType res = AYF::CjvxAudioDevice::select(theOwner);
 	if(res == JVX_NO_ERROR)
 	{
 	}
@@ -197,7 +197,7 @@ CjvxAudioAsioDevice::select(IjvxObject* theOwner)
 jvxErrorType
 CjvxAudioAsioDevice::unselect()
 {
-	jvxErrorType res = CjvxAudioDevice::unselect();
+	jvxErrorType res = AYF::CjvxAudioDevice::unselect();
 	if(res == JVX_NO_ERROR)
 	{
 	}
@@ -207,7 +207,7 @@ CjvxAudioAsioDevice::unselect()
 jvxErrorType
 CjvxAudioAsioDevice::activate()
 {
-	jvxErrorType res = CjvxAudioDevice::activate();
+	jvxErrorType res = AYF::CjvxAudioDevice::activate();
 	if(res == JVX_NO_ERROR)
 	{
 		genAsio_device::init__properties_active();
@@ -222,7 +222,7 @@ CjvxAudioAsioDevice::activate()
 		res = activateAsioProperties();
 		if(res == JVX_NO_ERROR)
 		{
-			CjvxAudioDevice::updateDependentVariables_lock(1, JVX_PROPERTY_CATEGORY_PREDEFINED, true);
+			AYF::CjvxAudioDevice::updateDependentVariables_lock(1, JVX_PROPERTY_CATEGORY_PREDEFINED, true);
 			updateDependentVariables(-1, JVX_PROPERTY_CATEGORY_PREDEFINED, true);
 		}
 		else
@@ -237,7 +237,7 @@ CjvxAudioAsioDevice::activate()
 jvxErrorType
 CjvxAudioAsioDevice::prepare()
 {
-	jvxErrorType res = CjvxAudioDevice::prepare();
+	jvxErrorType res = AYF::CjvxAudioDevice::prepare();
 	
 
 	if(res == JVX_NO_ERROR)
@@ -277,7 +277,7 @@ CjvxAudioAsioDevice::prepare()
 jvxErrorType
 CjvxAudioAsioDevice::postprocess()
 {
-	jvxErrorType res = CjvxAudioDevice::postprocess();
+	jvxErrorType res = AYF::CjvxAudioDevice::postprocess();
 	if(res == JVX_NO_ERROR)
 	{
 		CjvxProperties::_lock_properties_local();
@@ -314,7 +314,7 @@ CjvxAudioAsioDevice::postprocess()
 jvxErrorType
 CjvxAudioAsioDevice::start()
 {
-	jvxErrorType res = CjvxAudioDevice::start();
+	jvxErrorType res = AYF::CjvxAudioDevice::start();
 	if(res == JVX_NO_ERROR)
 	{
 		//res = start_master(&inProcessing.theData_to_queue);
@@ -325,7 +325,7 @@ CjvxAudioAsioDevice::start()
 jvxErrorType
 CjvxAudioAsioDevice::stop()
 {
-	jvxErrorType res = CjvxAudioDevice::stop();
+	jvxErrorType res = AYF::CjvxAudioDevice::stop();
 	if(res == JVX_NO_ERROR)
 	{
 		//res = stop_master(&inProcessing.theData_to_queue);
@@ -336,7 +336,7 @@ CjvxAudioAsioDevice::stop()
 jvxErrorType
 CjvxAudioAsioDevice::deactivate()
 {
-	jvxErrorType res = CjvxAudioDevice::deactivate();
+	jvxErrorType res = AYF::CjvxAudioDevice::deactivate();
 	if(res == JVX_NO_ERROR)
 	{
 		this->deactivateAsioProperties();
@@ -448,9 +448,9 @@ CjvxAudioAsioDevice::activateAsioProperties()
 		// Determine available input channels!
 		infoChannels.isInput = ASIOTrue;
 
-		CjvxAudioDevice::properties_active.inputchannelselection.value.entries.clear();
-		CjvxAudioDevice::properties_active.inputchannelselection.value.selection() = 0;
-		CjvxAudioDevice::properties_active.inputchannelselection.value.exclusive = 0;
+		AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.entries.clear();
+		AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.selection() = 0;
+		AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.exclusive = 0;
 
 		for(i = 0; i < (int)num_chans_in; i++)
 		{
@@ -458,8 +458,8 @@ CjvxAudioAsioDevice::activateAsioProperties()
 			if((resAsio = runtime.ptrToDriver->getChannelInfo(&infoChannels)) == ASE_OK)
 			{
 				// CjvxAudioDevice::properties_active.inputchannelselection.value.entries.push_back(("In #" + jvx_int2String(i) + ":" + infoChannels.name).c_str());
-				CjvxAudioDevice::properties_active.inputchannelselection.value.entries.push_back(infoChannels.name);
-				jvx_bitSet(CjvxAudioDevice::properties_active.inputchannelselection.value.selection(), i);
+				AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.entries.push_back(infoChannels.name);
+				jvx_bitSet(AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.selection(), i);
 
 				if(foundFirstSampleType == false)
 				{
@@ -485,9 +485,9 @@ CjvxAudioAsioDevice::activateAsioProperties()
 		// Prepare for output channels
 		infoChannels.isInput = ASIOFalse;
 
-		CjvxAudioDevice::properties_active.outputchannelselection.value.entries.clear();
-		CjvxAudioDevice::properties_active.outputchannelselection.value.selection() = 0;
-		CjvxAudioDevice::properties_active.outputchannelselection.value.exclusive = 0;
+		AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.entries.clear();
+		AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.selection() = 0;
+		AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.exclusive = 0;
 
 		for(i=0; i < (int)num_chans_out; i++)
 		{
@@ -495,8 +495,8 @@ CjvxAudioAsioDevice::activateAsioProperties()
 			if(resAsio = runtime.ptrToDriver->getChannelInfo(&infoChannels) == ASE_OK)
 			{
 				// CjvxAudioDevice::properties_active.outputchannelselection.value.entries.push_back(("Out #" + jvx_int2String(i) + ":" + infoChannels.name).c_str());
-				CjvxAudioDevice::properties_active.outputchannelselection.value.entries.push_back(infoChannels.name);
-				jvx_bitSet(CjvxAudioDevice::properties_active.outputchannelselection.value.selection(), i);
+				AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.entries.push_back(infoChannels.name);
+				jvx_bitSet(AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.selection(), i);
 
 				if(foundFirstSampleType == false)
 				{
@@ -616,7 +616,7 @@ CjvxAudioAsioDevice::activateAsioProperties()
 				}
 			}
 
-			CjvxAudioDevice::properties_active.buffersize.value = runtime.preferredSizeBuffers;
+			AYF::CjvxAudioDevice::properties_active.buffersize.value = runtime.preferredSizeBuffers;
 
 			if(runtime.sizesBuffers.size() == 0)
 			{
@@ -639,7 +639,7 @@ CjvxAudioAsioDevice::activateAsioProperties()
 
 				genAsio_device::properties_active.sizesselection.value.selection() = (jvxBitField)1 << idxDeltaMin;
 			}
-			this->_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, CjvxAudioDevice::properties_active.buffersize);
+			this->_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, AYF::CjvxAudioDevice::properties_active.buffersize);
 		}
 		else
 		{
@@ -671,9 +671,9 @@ CjvxAudioAsioDevice::activateAsioProperties()
 
 		if(runtime.samplerates.size() > 0)
 		{
-			CjvxAudioDevice::properties_active.samplerate.value = runtime.samplerates[0];
+			AYF::CjvxAudioDevice::properties_active.samplerate.value = runtime.samplerates[0];
 			genAsio_device::properties_active.ratesselection.value.selection() = (1 << 0);
-			this->_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,  CjvxAudioDevice::properties_active.samplerate);
+			this->_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,  AYF::CjvxAudioDevice::properties_active.samplerate);
 		}
 		else
 		{
@@ -780,13 +780,13 @@ CjvxAudioAsioDevice::resetAsio()
 	genAsio_device::properties_active.clocksourceselection.value.exclusive = 0;
 	runtime.theClockSources.clear();
 
-	CjvxAudioDevice::properties_active.samplerate.value = -1;
+	AYF::CjvxAudioDevice::properties_active.samplerate.value = -1;
 	genAsio_device::properties_active.ratesselection.value.entries.clear();
 	genAsio_device::properties_active.ratesselection.value.set_all(0);
 	genAsio_device::properties_active.ratesselection.value.exclusive = 0;
 	this->runtime.samplerates.clear();
 
-	CjvxAudioDevice::properties_active.buffersize.value = -1;
+	AYF::CjvxAudioDevice::properties_active.buffersize.value = -1;
 	genAsio_device::properties_active.sizesselection.value.entries.clear();
 	genAsio_device::properties_active.sizesselection.value.set_all(0);
 	genAsio_device::properties_active.sizesselection.value.exclusive = 0;
@@ -844,22 +844,22 @@ CjvxAudioAsioDevice::prepareAsio()
 	if (res == JVX_NO_ERROR)
 	{
 		_lock_properties_local();
-		_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,  CjvxAudioDevice::properties_active.inputchannelselection);
-		_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,  CjvxAudioDevice::properties_active.outputchannelselection);
+		_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,  AYF::CjvxAudioDevice::properties_active.inputchannelselection);
+		_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,  AYF::CjvxAudioDevice::properties_active.outputchannelselection);
 		_unlock_properties_local();
 
 
-		for (i = 0; i < CjvxAudioDevice::properties_active.inputchannelselection.value.entries.size(); i++)
+		for (i = 0; i < AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.entries.size(); i++)
 		{
-			if (jvx_bitTest(CjvxAudioDevice::properties_active.inputchannelselection.value.selection(), i))
+			if (jvx_bitTest(AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.selection(), i))
 			{
 				this->inProcessing.input.numberChannelsUsed++;
 			}
 		}
 
-		for (i = 0; i < CjvxAudioDevice::properties_active.outputchannelselection.value.entries.size(); i++)
+		for (i = 0; i < AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.entries.size(); i++)
 		{
-			if (jvx_bitTest(CjvxAudioDevice::properties_active.outputchannelselection.value.selection(), i))
+			if (jvx_bitTest(AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.selection(), i))
 			{
 				this->inProcessing.output.numberChannelsUsed++;
 			}
@@ -871,9 +871,9 @@ CjvxAudioAsioDevice::prepareAsio()
 
 			inProcessing.asioBufferField = new ASIOBufferInfo[(this->inProcessing.input.numberChannelsUsed + this->inProcessing.output.numberChannelsUsed)];
 
-			for (i = 0; i < CjvxAudioDevice::properties_active.inputchannelselection.value.entries.size(); i++)
+			for (i = 0; i < AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.entries.size(); i++)
 			{
-				if (jvx_bitTest(CjvxAudioDevice::properties_active.inputchannelselection.value.selection(), i))
+				if (jvx_bitTest(AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.selection(), i))
 				{
 					assert(cnt < (this->inProcessing.input.numberChannelsUsed + this->inProcessing.output.numberChannelsUsed));
 					inProcessing.asioBufferField[cnt].channelNum = (long)i;
@@ -882,9 +882,9 @@ CjvxAudioAsioDevice::prepareAsio()
 				}
 			}
 
-			for (i = 0; i < CjvxAudioDevice::properties_active.outputchannelselection.value.entries.size(); i++)
+			for (i = 0; i < AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.entries.size(); i++)
 			{
-				if (jvx_bitTest(CjvxAudioDevice::properties_active.outputchannelselection.value.selection(), i))
+				if (jvx_bitTest(AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.selection(), i))
 				{
 					assert(cnt < (this->inProcessing.input.numberChannelsUsed + this->inProcessing.output.numberChannelsUsed));
 					inProcessing.asioBufferField[cnt].channelNum = (long)i;
@@ -895,13 +895,13 @@ CjvxAudioAsioDevice::prepareAsio()
 
 			assert(cnt == (this->inProcessing.input.numberChannelsUsed + this->inProcessing.output.numberChannelsUsed));
 
-			if (runtime.ptrToDriver->setSampleRate(CjvxAudioDevice::properties_active.samplerate.value) != ASE_OK)
+			if (runtime.ptrToDriver->setSampleRate(AYF::CjvxAudioDevice::properties_active.samplerate.value) != ASE_OK)
 			{
 				res = JVX_ERROR_CALL_SUB_COMPONENT_FAILED;
 			}
 
 			if (runtime.ptrToDriver->createBuffers(inProcessing.asioBufferField, (this->inProcessing.input.numberChannelsUsed + this->inProcessing.output.numberChannelsUsed),
-				CjvxAudioDevice::properties_active.buffersize.value, &allHandlers[inProcessing.bSwitchId].theCallbacks) != ASE_OK)
+				AYF::CjvxAudioDevice::properties_active.buffersize.value, &allHandlers[inProcessing.bSwitchId].theCallbacks) != ASE_OK)
 			{
 				res = JVX_ERROR_CALL_SUB_COMPONENT_FAILED;
 			}
@@ -992,8 +992,8 @@ CjvxAudioAsioDevice::postProcessAsio()
 	this->inProcessing.output.numberChannelsUsed = 0;
 
 	_lock_properties_local();
-	_update_property_access_type(JVX_PROPERTY_ACCESS_READ_AND_WRITE_CONTENT,  CjvxAudioDevice::properties_active.inputchannelselection);
-	_update_property_access_type(JVX_PROPERTY_ACCESS_READ_AND_WRITE_CONTENT,  CjvxAudioDevice::properties_active.outputchannelselection);
+	_update_property_access_type(JVX_PROPERTY_ACCESS_READ_AND_WRITE_CONTENT,  AYF::CjvxAudioDevice::properties_active.inputchannelselection);
+	_update_property_access_type(JVX_PROPERTY_ACCESS_READ_AND_WRITE_CONTENT,  AYF::CjvxAudioDevice::properties_active.outputchannelselection);
 	_unlock_properties_local();
 	return(JVX_NO_ERROR); // <- what would we do in case of an error?
 }
@@ -1093,7 +1093,7 @@ CjvxAudioAsioDevice::bufferSwitch(long doubleBufferIndex, ASIOBool directProcess
 						inProcessing.asioBufferField[ii].buffers[doubleBufferIndex],
 						_common_set_ocon.theData_out.con_data.buffers[
 							*_common_set_ocon.theData_out.con_pipeline.idx_stage_ptr][ii],
-						jvxDataFormat_size[CjvxAudioDevice::properties_active.format.value],
+						jvxDataFormat_size[AYF::CjvxAudioDevice::properties_active.format.value],
 						_common_set_ocon.theData_out.con_params.buffersize);
 				}
 				break;
@@ -1153,7 +1153,7 @@ CjvxAudioAsioDevice::bufferSwitch(long doubleBufferIndex, ASIOBool directProcess
 					(jvxInt8*)inProcessing.asioBufferField[ii].buffers[doubleBufferIndex],
 					(jvxInt8*)_common_set_ocon.theData_out.con_data.buffers[
 						*_common_set_ocon.theData_out.con_pipeline.idx_stage_ptr][ii],
-					jvxDataFormat_size[CjvxAudioDevice::properties_active.format.value], _common_set_ocon.theData_out.con_params.buffersize);
+					jvxDataFormat_size[AYF::CjvxAudioDevice::properties_active.format.value], _common_set_ocon.theData_out.con_params.buffersize);
 			}
 			break;
 		}
@@ -1212,7 +1212,7 @@ CjvxAudioAsioDevice::bufferSwitch(long doubleBufferIndex, ASIOBool directProcess
 				{
 					jvx_samples_clear(_common_set_icon.theData_in->con_data.buffers[
 						*_common_set_icon.theData_in->con_pipeline.idx_stage_ptr][ii],
-							jvxDataFormat_size[CjvxAudioDevice::properties_active.format.value], _common_set_icon.theData_in->con_params.buffersize);
+							jvxDataFormat_size[AYF::CjvxAudioDevice::properties_active.format.value], _common_set_icon.theData_in->con_params.buffersize);
 				}
 			}
 
@@ -1309,7 +1309,7 @@ CjvxAudioAsioDevice::bufferSwitch(long doubleBufferIndex, ASIOBool directProcess
 						_common_set_icon.theData_in->con_data.buffers[
 							*_common_set_icon.theData_in->con_pipeline.idx_stage_ptr][ii],
 						inProcessing.asioBufferField[ii + inProcessing.input.numberChannelsUsed].buffers[doubleBufferIndex],
-						jvxDataFormat_size[CjvxAudioDevice::properties_active.format.value], _common_set_icon.theData_in->con_params.buffersize);
+						jvxDataFormat_size[AYF::CjvxAudioDevice::properties_active.format.value], _common_set_icon.theData_in->con_params.buffersize);
 				}
 				break;
 			case ASIOSTInt24LSB:
@@ -1368,7 +1368,7 @@ CjvxAudioAsioDevice::bufferSwitch(long doubleBufferIndex, ASIOBool directProcess
 					(jvxInt32*)_common_set_icon.theData_in->con_data.buffers[
 						*_common_set_icon.theData_in->con_pipeline.idx_stage_ptr][ii],
 					(jvxInt32*)inProcessing.asioBufferField[ii + inProcessing.input.numberChannelsUsed].buffers[doubleBufferIndex],
-					jvxDataFormat_size[CjvxAudioDevice::properties_active.format.value], _common_set_icon.theData_in->con_params.buffersize);
+					jvxDataFormat_size[AYF::CjvxAudioDevice::properties_active.format.value], _common_set_icon.theData_in->con_params.buffersize);
 			}
 			break;
 
@@ -1494,7 +1494,7 @@ CjvxAudioAsioDevice::set_property(jvxCallManagerProperties& callGate,
 {
 	jvxBool report_update = false;
 
-	jvxErrorType res = CjvxAudioDevice::set_property(callGate, rawPtr, ident, trans);
+	jvxErrorType res = AYF::CjvxAudioDevice::set_property(callGate, rawPtr, ident, trans);
 	if(res == JVX_NO_ERROR)
 	{
 		JVX_TRANSLATE_PROP_ADDRESS_IDX_CAT(ident, propId, category);
@@ -1556,7 +1556,7 @@ CjvxAudioAsioDevice::put_configuration(jvxCallManagerConfiguration* callConf,
 	std::vector<std::string> warnings;
 
 	// Read all parameters for base class
-	CjvxAudioDevice::put_configuration(callConf, processor, sectionToContainAllSubsectionsForMe, filename, lineno );
+	AYF::CjvxAudioDevice::put_configuration(callConf, processor, sectionToContainAllSubsectionsForMe, filename, lineno );
 
 	if(this->_common_set_min.theState == JVX_STATE_ACTIVE)
 	{
@@ -1587,7 +1587,7 @@ CjvxAudioAsioDevice::get_configuration(jvxCallManagerConfiguration* callConf,
 	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	// Write all parameters from base class
-	CjvxAudioDevice::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
+	AYF::CjvxAudioDevice::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
 
 	if (_common_set_min.theState >= JVX_STATE_ACTIVE)
 	{
@@ -1611,7 +1611,7 @@ CjvxAudioAsioDevice::updateDependentVariables(jvxSize propId, jvxPropertyCategor
 	{
 		if(
 			(propId == genAsio_device::properties_active.ratesselection.globalIdx) ||
-			(propId == CjvxAudioDevice::properties_active.samplerate.globalIdx) ||
+			(propId == AYF::CjvxAudioDevice::properties_active.samplerate.globalIdx) ||
 			updateAll)
 		{
 			for(i = 0; i < (int)genAsio_device::properties_active.ratesselection.value.entries.size(); i++)
@@ -1622,7 +1622,7 @@ CjvxAudioAsioDevice::updateDependentVariables(jvxSize propId, jvxPropertyCategor
 					break;
 				}
 			}
-			CjvxAudioDevice::properties_active.samplerate.value = newValue;
+			AYF::CjvxAudioDevice::properties_active.samplerate.value = newValue;
 			report_update = true;
 
 		}
@@ -1631,7 +1631,7 @@ CjvxAudioAsioDevice::updateDependentVariables(jvxSize propId, jvxPropertyCategor
 		// =================================================================================================
 		if(
 			(propId == genAsio_device::properties_active.sizesselection.globalIdx) ||
-			(propId == CjvxAudioDevice::properties_active.buffersize.globalIdx) ||
+			(propId == AYF::CjvxAudioDevice::properties_active.buffersize.globalIdx) ||
 			updateAll)
 		{
 			for(i = 0; i < (int)genAsio_device::properties_active.sizesselection.value.entries.size(); i++)
@@ -1642,7 +1642,7 @@ CjvxAudioAsioDevice::updateDependentVariables(jvxSize propId, jvxPropertyCategor
 					break;
 				}
 			}
-			CjvxAudioDevice::properties_active.buffersize.value = newValue;
+			AYF::CjvxAudioDevice::properties_active.buffersize.value = newValue;
 			report_update = true;
 
 		}
@@ -1961,12 +1961,12 @@ CjvxAudioAsioDevice::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHandl
 	// Call a specific version of this function to find a parameter setting
 	if (tp == JVX_LINKDATA_TRANSFER_COMPLAIN_DATA_SETTINGS)
 	{
-		res = CjvxAudioDevice::transfer_backward_ocon_match_setting(tp, data, &genAsio_device::properties_active.ratesselection, &genAsio_device::properties_active.sizesselection JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+		res = AYF::CjvxAudioDevice::transfer_backward_ocon_match_setting(tp, data, &genAsio_device::properties_active.ratesselection, &genAsio_device::properties_active.sizesselection JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 		if (res != JVX_NO_ERROR)
 		{
 			return res;
 		}
 	}
-	return CjvxAudioDevice::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	return AYF::CjvxAudioDevice::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 }
 

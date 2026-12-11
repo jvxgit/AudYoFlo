@@ -3,7 +3,7 @@
 #include "mcg_export_project.h"
 
 CjvxAuNmyNewProject::CjvxAuNmyNewProject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxAudioNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxAudioNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set_node_params_1io.preferred.format.min = JVX_DATAFORMAT_DATA;
 	_common_set_node_params_1io.preferred.format.max = JVX_DATAFORMAT_32BIT_LE;
@@ -19,14 +19,14 @@ CjvxAuNmyNewProject::~CjvxAuNmyNewProject()
 }
 
 #ifdef JVX_EXTERNAL_CALL_ENABLED
-JVX_MEXCALL_SELECT_REGISTER(CjvxAuNmyNewProject, CjvxAudioNode, _theExtCallObjectName)
-JVX_MEXCALL_UNSELECT_UNREGISTER(CjvxAuNmyNewProject, CjvxAudioNode, _theExtCallObjectName)
-JVX_MEXCALL_PREPARE(CjvxAuNmyNewProject, CjvxAudioNode)
-JVX_MEXCALL_POSTPROCESS(CjvxAuNmyNewProject, CjvxAudioNode)
-JVX_MEXCALL_PREPARE_SENDER_TO_RECEIVER(CjvxAuNmyNewProject, CjvxAudioNode)
-JVX_MEXCALL_PREPARE_COMPLETE_RECEIVER_TO_SENDER(CjvxAuNmyNewProject, CjvxAudioNode, &_common_set_ocon.theData_out)
-JVX_MEXCALL_POSTPROCESS_SENDER_TO_RECEIVER(CjvxAuNmyNewProject, CjvxAudioNode)
-JVX_MEXCALL_BEFORE_POSTPROCESS_RECEIVER_TO_SENDER(CjvxAuNmyNewProject, CjvxAudioNode)
+JVX_MEXCALL_SELECT_REGISTER(CjvxAuNmyNewProject, AYF::CjvxAudioNode, _theExtCallObjectName)
+JVX_MEXCALL_UNSELECT_UNREGISTER(CjvxAuNmyNewProject, AYF::CjvxAudioNode, _theExtCallObjectName)
+JVX_MEXCALL_PREPARE(CjvxAuNmyNewProject, AYF::CjvxAudioNode)
+JVX_MEXCALL_POSTPROCESS(CjvxAuNmyNewProject, AYF::CjvxAudioNode)
+JVX_MEXCALL_PREPARE_SENDER_TO_RECEIVER(CjvxAuNmyNewProject, AYF::CjvxAudioNode)
+JVX_MEXCALL_PREPARE_COMPLETE_RECEIVER_TO_SENDER(CjvxAuNmyNewProject, AYF::CjvxAudioNode, &_common_set_ocon.theData_out)
+JVX_MEXCALL_POSTPROCESS_SENDER_TO_RECEIVER(CjvxAuNmyNewProject, AYF::CjvxAudioNode)
+JVX_MEXCALL_BEFORE_POSTPROCESS_RECEIVER_TO_SENDER(CjvxAuNmyNewProject, AYF::CjvxAudioNode)
 
 jvxErrorType
 CjvxAuNmyNewProject::put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
@@ -34,7 +34,7 @@ CjvxAuNmyNewProject::put_configuration(jvxCallManagerConfiguration* callConf, Ij
 	jvxInt32 lineno)
 {
 	std::vector<std::string> warnings;
-	jvxErrorType res = CjvxAudioNode::put_configuration(callConf, processor, sectionToContainAllSubsectionsForMe, filename, lineno);
+	jvxErrorType res = AYF::CjvxAudioNode::put_configuration(callConf, processor, sectionToContainAllSubsectionsForMe, filename, lineno);
 	if (res != JVX_NO_ERROR)
 		return res;
 	res = CjvxMexCalls::put_configuration(callConf, processor, this->_common_set_min.theState, sectionToContainAllSubsectionsForMe, filename, lineno);
@@ -49,7 +49,7 @@ jvxErrorType
 CjvxAuNmyNewProject::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
-	jvxErrorType res = CjvxAudioNode::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
+	jvxErrorType res = AYF::CjvxAudioNode::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
 	if (res != JVX_NO_ERROR)
 		return res;
 	res = CjvxMexCalls::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
@@ -65,7 +65,7 @@ CjvxAuNmyNewProject::put_configuration(IjvxConfigProcessor* processor,
 	jvxInt32 lineno)
 {
 	std::vector<std::string> warnings_properties;
-	jvxErrorType res = CjvxAudioNode::put_configuration(processor,
+	jvxErrorType res = AYF::CjvxAudioNode::put_configuration(processor,
 		sectionToContainAllSubsectionsForMe,
 		filename,
 		lineno);
@@ -80,7 +80,7 @@ jvxErrorType
 CjvxAuNmyNewProject::get_configuration(IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
-	jvxErrorType res = CjvxAudioNode::get_configuration(processor,
+	jvxErrorType res = AYF::CjvxAudioNode::get_configuration(processor,
 		sectionWhereToAddAllSubsections);
 
 	if (res == JVX_NO_ERROR)
@@ -95,7 +95,7 @@ CjvxAuNmyNewProject::get_configuration(IjvxConfigProcessor* processor,
 jvxErrorType 
 CjvxAuNmyNewProject::activate()
 {
-	jvxErrorType res = CjvxAudioNode::activate();
+	jvxErrorType res = AYF::CjvxAudioNode::activate();
 	if(res == JVX_NO_ERROR)
 	{
 		this->myNewProject = new jvx_myNewProject;
@@ -117,7 +117,7 @@ CjvxAuNmyNewProject::activate()
 jvxErrorType 
 CjvxAuNmyNewProject::deactivate()
 {
-	jvxErrorType res = CjvxAudioNode::deactivate();
+	jvxErrorType res = AYF::CjvxAudioNode::deactivate();
 	if(res == JVX_NO_ERROR)
 	{
 		genSimple_node::unregister__properties_active(static_cast<CjvxProperties*>(this));
@@ -172,7 +172,7 @@ CjvxAuNmyNewProject::process_st(jvxLinkDataDescriptor* theData, jvxSize idx_send
 		}
 		else
 		{
-			res = CjvxAudioNode::process_st(theData, idx_sender_to_receiver, idx_receiver_to_sender);
+			res = AYF::CjvxAudioNode::process_st(theData, idx_sender_to_receiver, idx_receiver_to_sender);
 		}
 #ifdef JVX_EXTERNAL_CALL_ENABLED
 	}

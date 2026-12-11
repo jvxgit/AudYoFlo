@@ -6,6 +6,8 @@
 #include "compatibility/IjvxDataProcessor.h"
 #include "compatibility/CjvxDataProcessor.h"
 
+namespace AYF {
+
 class CjvxAudioNode:
 	public IjvxDataProcessor, public CjvxDataProcessor,
 	public CjvxAudioNodeBase
@@ -94,4 +96,6 @@ public:
 
 };
 
+
+} // namespace AYF
 #endif

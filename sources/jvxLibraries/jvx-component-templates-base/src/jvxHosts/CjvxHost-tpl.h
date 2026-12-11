@@ -10,6 +10,8 @@
  *		- otherwise: Module name matches the string in filter_token
  */
 
+namespace AYF {
+
 template <class T> jvxErrorType
 CjvxComponentHostTools::t_reference_tool(std::vector<oneObjType<T>>& registeredTypes,
 	const jvxComponentIdentification& tp,
@@ -222,3 +224,5 @@ CjvxComponentHostTools::t_return_reference_tool(std::vector<oneObjType<T>>& regi
 	}
 	return res;
 }
+
+} // namespace AYF

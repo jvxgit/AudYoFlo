@@ -2,6 +2,8 @@
 
 
 
+namespace AYF {
+
 CjvxNodeBase1io::CjvxNodeBase1io(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) : 
 	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
 {
@@ -584,3 +586,5 @@ CjvxNodeBase1io::deactivate_connectors()
 {
 	JVX_DEACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS();
 }
+
+} // namespace AYF

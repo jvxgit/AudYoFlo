@@ -5,6 +5,8 @@
 
 #include "pcg_CjvxGenericRs232Device_pcg.h"
 
+namespace AYF {
+
 class CjvxGenericRs232Device : public CjvxGenericConnectionDevice,
 	public CjvxGenericRs232Device_pcg
 {
@@ -26,4 +28,6 @@ public:
 	jvxErrorType deactivate_connection_port() override;
 };
 
+
+} // namespace AYF
 #endif

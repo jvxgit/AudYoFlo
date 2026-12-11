@@ -1,5 +1,7 @@
 #include "jvxTechnologies/CjvxFullMasterDevice.h"
 
+namespace AYF {
+
 CjvxFullMasterDevice::CjvxFullMasterDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 	CjvxSimpleMasterDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
 {
@@ -170,3 +172,5 @@ CjvxFullMasterDevice::get_configuration(jvxCallManagerConfiguration* callMan,
 {
 	return JVX_NO_ERROR;
 }
+
+} // namespace AYF

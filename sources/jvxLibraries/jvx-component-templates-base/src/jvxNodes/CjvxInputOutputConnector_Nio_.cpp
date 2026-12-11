@@ -1,6 +1,8 @@
 #include "CjvxInputOutputConnector_Nio.h"
 #include "CjvxJson.h"
 
+namespace AYF {
+
 CjvxCommonNio::CjvxCommonNio(jvxSize ctxId, const char* descr, IjvxConnectorFactory* par, CjvxCommonNio_report* report, IjvxConnectionMaster* aM)
 {
 	_common_set_comnio.detectLoop = false;
@@ -1193,5 +1195,7 @@ CjvxOutputConnectorNio::transfer_forward_ocon(jvxLinkDataTransferType tp, jvxHan
 
 	return res;
 }
+
+} // namespace AYF
 
 
