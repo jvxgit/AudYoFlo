@@ -22,7 +22,7 @@
  * Constructor: Set all into uninitialized.
  *///===================================================
 CjvxSimpleDotfuscation::CjvxSimpleDotfuscation(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_CRYPT);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxCrypt*>(this));
@@ -37,7 +37,7 @@ jvxErrorType
 CjvxSimpleDotfuscation::initialize(IjvxHiddenInterface* theHost)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	res = CjvxObject::_initialize(theHost);
+	res = AYF::CjvxObject::_initialize(theHost);
 	if(res == JVX_NO_ERROR)
 	{
 		

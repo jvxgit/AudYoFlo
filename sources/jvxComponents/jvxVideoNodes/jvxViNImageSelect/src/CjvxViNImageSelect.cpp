@@ -23,8 +23,8 @@ CjvxViNImageSelect::activate()
 	{
 		genImageSelect_node::init_all();
 		genImageSelect_node::allocate_all();
-		genImageSelect_node::register_all(static_cast<CjvxProperties*>(this));
-		genImageSelect_node::register_callbacks(static_cast<CjvxProperties*>(this), set_config, this, nullptr);
+		genImageSelect_node::register_all(static_cast<AYF::CjvxProperties*>(this));
+		genImageSelect_node::register_callbacks(static_cast<AYF::CjvxProperties*>(this), set_config, this, nullptr);
 		update_config_runtime();
 	}
 	return res;
@@ -36,8 +36,8 @@ CjvxViNImageSelect::deactivate()
 	jvxErrorType res = AYF::CjvxVideoNodeTpl<AYF::CjvxBareNode1ioRearrange>::deactivate();
 	if (res == JVX_NO_ERROR)
 	{
-		genImageSelect_node::unregister_callbacks(static_cast<CjvxProperties*>(this));
-		genImageSelect_node::unregister_all(static_cast<CjvxProperties*>(this));
+		genImageSelect_node::unregister_callbacks(static_cast<AYF::CjvxProperties*>(this));
+		genImageSelect_node::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genImageSelect_node::deallocate_all();
 	}
 	return res;

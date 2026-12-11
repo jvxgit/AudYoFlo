@@ -72,7 +72,7 @@ jvxIosCppHost::configureFromFile(const char* fName)
 									res = JVX_ERROR_ELEMENT_NOT_FOUND;
 								}
 
-								this->rtv_put_configuration(cfgProc, datTmp1, theSystemRefs.hHost, fName, 0, warnings, viewer_props, JVX_REALTIME_VIEWER_VIEW_PROPERTIES);
+								this->rtv_put_configuration(cfgProc, datTmp1, theSystemRefs.hHost, fName, 0, warnings, viewer_props, AYF::JVX_REALTIME_VIEWER_VIEW_PROPERTIES);
 								for(i = 0; i < warnings.size(); i++)
 								{
 									this->postMessage_outThread(("Warning when reading configuration for real-time viewer: " + warnings[i]).c_str(), JVX_REPORT_PRIORITY_WARNING);
@@ -80,7 +80,7 @@ jvxIosCppHost::configureFromFile(const char* fName)
 
 								//this->subWidgets.realtimeViewer.props.theWidget->createAllWidgetsFromConfiguration();
 
-								this->rtv_put_configuration(cfgProc, datTmp1, theSystemRefs.hHost, fName, 0, warnings, viewer_plots, JVX_REALTIME_VIEWER_VIEW_PLOTS);
+								this->rtv_put_configuration(cfgProc, datTmp1, theSystemRefs.hHost, fName, 0, warnings, viewer_plots, AYF::JVX_REALTIME_VIEWER_VIEW_PLOTS);
 								for(i = 0; i < warnings.size(); i++)
 								{
 									this->postMessage_outThread(("Warning when reading configuration for real-time viewer: " + warnings[i]).c_str(), JVX_REPORT_PRIORITY_WARNING);
@@ -197,7 +197,7 @@ jvxIosCppHost::configurationToFile(const char* fName)
 					cfgProc->addSubsectionToSection(datTmp1, datTmp2);
 					theSystemRefs.hHost->return_hidden_interface(JVX_INTERFACE_CONFIGURATION, (jvxHandle*)cfg);
 
-					this->rtv_get_configuration(cfgProc, datTmp1, theSystemRefs.hHost, viewer_props, JVX_REALTIME_VIEWER_VIEW_PROPERTIES);
+					this->rtv_get_configuration(cfgProc, datTmp1, theSystemRefs.hHost, viewer_props, AYF::JVX_REALTIME_VIEWER_VIEW_PROPERTIES);
 
 					fldStr = NULL;
 					res = cfgProc->printConfiguration(datTmp1, &fldStr, JVX_QT_HOST_1_PRINT_COMPACT_FORM);
@@ -207,7 +207,7 @@ jvxIosCppHost::configurationToFile(const char* fName)
 						cfgProc->deallocate(fldStr);
 					}
 
-					this->rtv_get_configuration(cfgProc, datTmp1, theSystemRefs.hHost, viewer_plots, JVX_REALTIME_VIEWER_VIEW_PLOTS);
+					this->rtv_get_configuration(cfgProc, datTmp1, theSystemRefs.hHost, viewer_plots, AYF::JVX_REALTIME_VIEWER_VIEW_PLOTS);
 
 					fldStr = NULL;
 					res = cfgProc->printConfiguration(datTmp1, &fldStr, JVX_QT_HOST_1_PRINT_COMPACT_FORM);
@@ -244,15 +244,15 @@ jvxIosCppHost::configurationToFile(const char* fName)
 }
 
 jvxErrorType
-jvxIosCppHost::rtv_get_configuration(IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost, CjvxRealtimeViewer& theViewer, jvxRealtimeViewerType configurationType)
+jvxIosCppHost::rtv_get_configuration(IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost, AYF::CjvxRealtimeViewer& theViewer, AYF::jvxRealtimeViewerType configurationType)
 {
     std::string postfix = "";
     switch(configurationType)
     {
-        case JVX_REALTIME_VIEWER_VIEW_PROPERTIES:
+        case AYF::JVX_REALTIME_VIEWER_VIEW_PROPERTIES:
             postfix = "props";
             break;
-        case JVX_REALTIME_VIEWER_VIEW_PLOTS:
+        case AYF::JVX_REALTIME_VIEWER_VIEW_PLOTS:
             postfix = "plots";
             break;
         default:
@@ -262,15 +262,15 @@ jvxIosCppHost::rtv_get_configuration(IjvxConfigProcessor* theReader, jvxHandle* 
 };
 
 jvxErrorType
-jvxIosCppHost::rtv_put_configuration(IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost, const char* fName, int lineno, std::vector<std::string>& warnings, CjvxRealtimeViewer& theViewer, jvxRealtimeViewerType configurationType)
+jvxIosCppHost::rtv_put_configuration(IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost, const char* fName, int lineno, std::vector<std::string>& warnings, AYF::CjvxRealtimeViewer& theViewer, AYF::jvxRealtimeViewerType configurationType)
 {
     std::string postfix = "";
     switch(configurationType)
     {
-        case JVX_REALTIME_VIEWER_VIEW_PROPERTIES:
+        case AYF::JVX_REALTIME_VIEWER_VIEW_PROPERTIES:
             postfix = "props";
             break;
-        case JVX_REALTIME_VIEWER_VIEW_PLOTS:
+        case AYF::JVX_REALTIME_VIEWER_VIEW_PLOTS:
             postfix = "plots";
             break;
         default:

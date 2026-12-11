@@ -1,5 +1,7 @@
 #include "common/CjvxObjectMin.h"
 
+namespace AYF {
+
 CjvxObjectMin::CjvxObjectMin(const std::string& theDescription)
 {
 	_common_set_min.theDescription = theDescription;
@@ -150,3 +152,5 @@ CjvxObjectMin::report_properties_modified(const char* props_set)
 	std::cout << __FUNCTION__ << ": Modified properties were reported. This report will not be forwarded!" << std::endl;
 	return JVX_NO_ERROR;
 }
+
+} // namespace AYF

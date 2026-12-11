@@ -10,7 +10,7 @@ namespace CayfAutomationModules
 		CayfAutomationModulesCommon::activate(IjvxReport* report,
 			IjvxHost* host,
 			jvxSize purpId,
-			CjvxObjectLog* ptrLog)
+			AYF::CjvxObjectLog* ptrLog)
 	{
 		reportRefPtr = report;
 		refHostRefPtr = host;

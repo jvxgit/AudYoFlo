@@ -19,7 +19,7 @@ class realtimeViewerPlots: public QWidget, public Ui::Form_realtimeViewerPlots, 
 
 public:
 	
-	realtimeViewerPlots(QWidget* parent, CjvxRealtimeViewer* theRef, IjvxHost* hostRef, std::string& descr, jvxSize idInsert, IjvxReport* report,
+	realtimeViewerPlots(QWidget* parent, AYF::CjvxRealtimeViewer* theRef, IjvxHost* hostRef, std::string& descr, jvxSize idInsert, IjvxReport* report,
 		jvxComponentIdentification* tpAll);
 
 	// Two functions for init and removal of subcomponents

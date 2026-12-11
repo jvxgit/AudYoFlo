@@ -20,7 +20,7 @@ public:
 			initExternalCall();
 
 			// Run mex call base classes function to init matlab call handles
-			res = CjvxMexCalls::select(this->_common_set_min.theHostRef, static_cast<CjvxProperties*>(this), "",
+			res = CjvxMexCalls::select(this->_common_set_min.theHostRef, static_cast<AYF::CjvxProperties*>(this), "",
 				_theExtCallObjectName.c_str());
 		}
 		return(res);

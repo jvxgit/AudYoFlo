@@ -41,7 +41,7 @@ CjvxPortAudioTechnology::select(IjvxObject* theOwner)
 		genPortAudio_technology::properties_selected.platformFilters.value.exclusive = 0;
 		genPortAudio_technology::properties_selected.platformFilters.value.selection() = ((jvxBitField)1 << numApis) - 1; // Select all!
 
-		genPortAudio_technology::register__properties_selected(static_cast<CjvxProperties*>(this));
+		genPortAudio_technology::register__properties_selected(static_cast<AYF::CjvxProperties*>(this));
 	}
 	return(res);
 }
@@ -74,7 +74,7 @@ CjvxPortAudioTechnology::activate()
 					CjvxPortAudioDevice* ptrDev = new CjvxPortAudioDevice(device_name.c_str(), false, _common_set.theDescriptor.c_str(), _common_set.theFeatureClass,
 						_common_set.theModuleName.c_str(), JVX_COMPONENT_ACCESS_SUB_COMPONENT, JVX_COMPONENT_AUDIO_DEVICE, "", NULL);
 					ptrDev->props_init(i, deviceInfo);
-					CjvxTechnology::oneDeviceWrapper elm;
+					AYF::CjvxTechnology::oneDeviceWrapper elm;
 					elm.hdlDev = ptrDev;
 					_common_tech_set.lstDevices.push_back(elm);
 				}

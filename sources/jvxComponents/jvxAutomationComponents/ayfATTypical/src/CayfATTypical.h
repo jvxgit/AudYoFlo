@@ -11,7 +11,7 @@
 #include "pcg_exports_automation.h"
 
 class CayfATTypical : public CjvxAutomationReportConnect,
-	public IjvxProperties, public CjvxProperties, 
+	public IjvxProperties, public AYF::CjvxProperties, 
 	public IjvxConfiguration,
 	public genATTypical
 {

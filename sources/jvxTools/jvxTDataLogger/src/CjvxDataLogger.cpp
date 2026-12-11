@@ -48,7 +48,7 @@ namespace _myJvxTools {
  * Constructor: Set all into uninitialized.
  *///===================================================
 CjvxDataLogger::CjvxDataLogger(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_DATALOGGER);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDataLogger*>(this));
@@ -90,7 +90,7 @@ jvxErrorType
 CjvxDataLogger::initialize(jvxSize numberBytesBuffer,  jvxSize numBytesWriteAtOnce, IjvxHiddenInterface* hostRef)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	res = CjvxObject::_initialize(hostRef);
+	res = AYF::CjvxObject::_initialize(hostRef);
 	if(res == JVX_NO_ERROR)
 	{
 		config.bytesBuffer = numberBytesBuffer;
@@ -114,7 +114,7 @@ CjvxDataLogger::terminate()
 	{
 		this->deactivate();
 	}
-	CjvxObject::_terminate();
+	AYF::CjvxObject::_terminate();
 
 	// Deassociate all handles!
 	while(config.listDataSets.size())
@@ -134,10 +134,10 @@ CjvxDataLogger::activate(const char* fileNameOutput, jvxBool append)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 
-	res = CjvxObject::_select();
+	res = AYF::CjvxObject::_select();
 	if(res == JVX_NO_ERROR)
 	{
-		res = CjvxObject::_activate();
+		res = AYF::CjvxObject::_activate();
 		if(res == JVX_NO_ERROR)
 		{
 			fileHandle.fName = fileNameOutput;
@@ -155,14 +155,14 @@ CjvxDataLogger::activate(const char* fileNameOutput, jvxBool append)
 				res = JVX_ERROR_OPEN_FILE_FAILED;
 
 				// Reset states
-				res = CjvxObject::_deactivate();
-				res = CjvxObject::_unselect();
+				res = AYF::CjvxObject::_deactivate();
+				res = AYF::CjvxObject::_unselect();
 
 			}
 		}
 		else
 		{
-			CjvxObject::_unselect();
+			AYF::CjvxObject::_unselect();
 		}
 	}
 	return(res);
@@ -188,10 +188,10 @@ CjvxDataLogger::filename(jvxApiString* fName)
 jvxErrorType
 CjvxDataLogger::deactivate()
 {
-	jvxErrorType res = CjvxObject::_deactivate();
+	jvxErrorType res = AYF::CjvxObject::_deactivate();
 	if(res == JVX_NO_ERROR)
 	{
-		res = CjvxObject::_unselect();
+		res = AYF::CjvxObject::_unselect();
 		if(res == JVX_NO_ERROR)
 		{
 
@@ -214,10 +214,10 @@ CjvxDataLogger::start(bool applyPrioBoost)
 	jvxSize i;
 	jvxUInt16 valI16 = 0;
 	jvxUInt16* numTags = NULL;
-	res = CjvxObject::_prepare();
+	res = AYF::CjvxObject::_prepare();
 	if(res == JVX_NO_ERROR)
 	{
-		res = CjvxObject::_start();
+		res = AYF::CjvxObject::_start();
 		if(res == JVX_NO_ERROR)
 		{
 			memset(&runtime.headerStruct, 0, sizeof(runtime.headerStruct));
@@ -311,7 +311,7 @@ CjvxDataLogger::start(bool applyPrioBoost)
 		}
 		else
 		{
-			CjvxObject::_postprocess();
+			AYF::CjvxObject::_postprocess();
 		}
 	}
 	return(res);
@@ -328,10 +328,10 @@ jvxErrorType
 CjvxDataLogger::stop(jvxSize* byteCounterFromAppl, jvxSize* byteCounterToFile, int timeoutStop)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	res = CjvxObject::_stop();
+	res = AYF::CjvxObject::_stop();
 	if(res == JVX_NO_ERROR)
 	{
-		res = CjvxObject::_postprocess();
+		res = AYF::CjvxObject::_postprocess();
 		if(res == JVX_NO_ERROR)
 		{
 			/* 

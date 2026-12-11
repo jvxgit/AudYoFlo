@@ -42,7 +42,7 @@
 
 class mexJvxHost: public CjvxCToMatlabConverter, public CjvxPropertiesToMatlabConverter,
 	public IjvxReport,
-	public IjvxSequencer_report, public CjvxReportMessageQueue, 
+	public IjvxSequencer_report, public AYF::CjvxReportMessageQueue, 
 	public IjvxPrintf , public JVX_APPHOST_PRODUCT_CLASSNAME
 {
 	//! Reference to underlying fileReader functionality module
@@ -82,11 +82,11 @@ class mexJvxHost: public CjvxCToMatlabConverter, public CjvxPropertiesToMatlabCo
 		char** ptrTokens_cchar;
 	} runtime;
 
-	CjvxRealtimeViewer viewer_plots;
-	CjvxRealtimeViewer viewer_props;
+	AYF::CjvxRealtimeViewer viewer_plots;
+	AYF::CjvxRealtimeViewer viewer_props;
 
 	jvxComponentIdentification tpAll[JVX_COMPONENT_ALL_LIMIT];
-	CjvxCommandLine commLine;
+	AYF::CjvxCommandLine commLine;
 
 	configureHost_features theHostFeatures;
 

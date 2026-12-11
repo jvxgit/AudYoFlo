@@ -211,7 +211,7 @@ private:
 
 	IjvxFlexibleTextControlDevice_interact* interact;
 	std::string fname;
-	CjvxProperties* propRef = nullptr;
+	AYF::CjvxProperties* propRef = nullptr;
 	jvxBool verbose_out;
 
 	std::map<std::string, oneDefinitionPropRef> lst_proprefs;
@@ -247,7 +247,7 @@ public:
 		IjvxConfigProcessor* confProc, 
 		const std::string& fname_config, 
 		IjvxFlexibleTextControlDevice_interact* report, 
-		CjvxProperties* propRef,
+		AYF::CjvxProperties* propRef,
 		std::vector<std::string>& errs, jvxSize* desired_mqueue_size,
 		jvxBool verbose_out,
 		oneDefinitionSeperatorChar* elms_sep = NULL, 
@@ -279,7 +279,7 @@ public:
 
 private:
 	jvxErrorType parse_input(IjvxConfigProcessor* confProc, std::vector<std::string>& errs);
-	jvxErrorType process_input(CjvxProperties* propRef, std::vector<std::string>& errs);
+	jvxErrorType process_input(AYF::CjvxProperties* propRef, std::vector<std::string>& errs);
 	jvxErrorType link_references(std::vector<std::string>& errs);
 
 	bool check_sep_character(char c, const std::list<oneDefinitionSeperatorChar> & lst_seps, std::string& replace);

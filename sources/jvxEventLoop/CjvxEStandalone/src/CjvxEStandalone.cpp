@@ -15,7 +15,7 @@ JVX_THREAD_ENTRY_FUNCTION(theThreadEntry, param)
 }
 
 CjvxEStandalone::CjvxEStandalone(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
-	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_EVENTLOOP);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxEventLoopObject*>(this));
@@ -41,15 +41,15 @@ CjvxEStandalone::initialize(
 {
 	jvxErrorType res = JVX_NO_ERROR;
 
-	res = CjvxObject::_initialize(theHost);
+	res = AYF::CjvxObject::_initialize(theHost);
 	if (res != JVX_NO_ERROR)
 		return res;
 	
 	maxTimerWait = maxNumberWait_msec; // 1sec
-	res = CjvxObject::_select();
+	res = AYF::CjvxObject::_select();
 	if (res != JVX_NO_ERROR)
 		return res;
-	res = CjvxObject::_activate();
+	res = AYF::CjvxObject::_activate();
 	return res;
 }
 
@@ -57,10 +57,10 @@ jvxErrorType
 CjvxEStandalone::start()
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	res = CjvxObject::_prepare();
+	res = AYF::CjvxObject::_prepare();
 	if (res != JVX_NO_ERROR)
 		return res;
-	res = CjvxObject::_start();
+	res = AYF::CjvxObject::_start();
 	if (res != JVX_NO_ERROR)
 		return res;
 
@@ -526,8 +526,8 @@ CjvxEStandalone::stop()
 #endif
 			JVX_TERMINATE_THREAD(inThread.theThreadHdl, -1);
 		}
-		CjvxObject::_stop();
-		CjvxObject::_postprocess();
+		AYF::CjvxObject::_stop();
+		AYF::CjvxObject::_postprocess();
 
 		// Clear the blacklists
 		lstBlockedFrontends.clear();
@@ -551,8 +551,8 @@ CjvxEStandalone::wait_stop(jvxSize timeout_msec)
 #endif
 			JVX_TERMINATE_THREAD(inThread.theThreadHdl, -1);
 		}
-		CjvxObject::_stop();
-		CjvxObject::_postprocess();
+		AYF::CjvxObject::_stop();
+		AYF::CjvxObject::_postprocess();
 
 		// Clear the blacklists
 		lstBlockedFrontends.clear();
@@ -574,9 +574,9 @@ CjvxEStandalone::terminate()
 	if (_common_set_min.theState == JVX_STATE_ACTIVE)
 	{
 		jvxErrorType res = JVX_NO_ERROR;
-		res = CjvxObject::_deactivate();
-		res = CjvxObject::_unselect();
-		res = CjvxObject::_terminate();
+		res = AYF::CjvxObject::_deactivate();
+		res = AYF::CjvxObject::_unselect();
+		res = AYF::CjvxObject::_terminate();
 		_common_set_min.theHostRef = NULL;
 
 		maxTimerWait = JVX_SIZE_UNSELECTED; // 1sec

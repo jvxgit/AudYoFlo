@@ -6,6 +6,8 @@
 #include <iostream>
 //#define CJVXPROPERTIESSIMPLIFY_VERBOSE_OUTPUT
 
+namespace AYF {
+
 class CjvxPropertiesSimple
 {
 public:
@@ -87,4 +89,6 @@ private:
 
 };
 
+
+} // namespace AYF
 #endif

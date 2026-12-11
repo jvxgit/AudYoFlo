@@ -23,6 +23,8 @@ static const char* JVX_CHAR_REPLACE_BY[JVX_NUMBER_CHAR_REPLACE] =
 };
 */
 
+namespace AYF {
+
 class IjvxWebServerHost_hooks
 {
 public:
@@ -220,4 +222,6 @@ public:
 	virtual jvxErrorType check_status_all_websockets_closed();
 };
 
+
+} // namespace AYF
 #endif

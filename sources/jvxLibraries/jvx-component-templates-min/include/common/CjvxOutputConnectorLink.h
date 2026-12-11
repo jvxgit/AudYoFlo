@@ -5,6 +5,8 @@
 #include "common/CjvxOutputConnectorCore.h"
 #include "common/CjvxInputOutputConnectorCore.h"
 
+namespace AYF {
+
 class CjvxOutputConnectorLink :
 	public CjvxOutputConnectorCore,
 	public CjvxInputOutputConnectorCore
@@ -16,4 +18,6 @@ public:
 	jvxErrorType _transfer_backward_backward(jvxLinkDataTransferType, jvxHandle* JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))override;
 };
 
+
+} // namespace AYF
 #endif

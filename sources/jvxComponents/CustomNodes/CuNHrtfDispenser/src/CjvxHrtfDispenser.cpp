@@ -57,7 +57,7 @@ CjvxHrtfDispenser::activate()
 
 		jvxSize idxSlot = jvx_bitfieldSelection2Id(genHrtfDispenser_node::binaural_rendering_select.slot_definition);
 
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_AND_WRITE_CONTENT, genHrtfDispenser_node::binaural_rendering_select.slot_definition);
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_AND_WRITE_CONTENT, genHrtfDispenser_node::binaural_rendering_select.slot_definition);
 		jvxSize num = genHrtfDispenser_node::binaural_rendering_select.slot_definition.value.entries.size();
 		if (num == 0)
 		{
@@ -110,7 +110,7 @@ CjvxHrtfDispenser::activate()
 		jvx_bitZSet(genHrtfDispenser_node::binaural_rendering_active.select_sofa_db.value.selection(0), selDatabase);
 
 		genHrtfDispenser_node::binaural_rendering_active.select_sofa_db.value.resize(genHrtfDispenser_node::binaural_rendering_select.slot_definition.value.entries.size());
-		CjvxProperties::_update_property_size(genHrtfDispenser_node::binaural_rendering_active.select_sofa_db.value.num, 
+		AYF::CjvxProperties::_update_property_size(genHrtfDispenser_node::binaural_rendering_active.select_sofa_db.value.num, 
 			genHrtfDispenser_node::binaural_rendering_active.select_sofa_db.category, genHrtfDispenser_node::binaural_rendering_active.select_sofa_db.globalIdx, false);
 		structToProperty();
 	}
@@ -126,7 +126,7 @@ CjvxHrtfDispenser::deactivate()
 		theDispenser->stop();
 		genHrtfDispenser_node::binaural_rendering_active.select_sofa_db.value.entries.clear();
 
-		CjvxProperties::_undo_update_property_access_type(genHrtfDispenser_node::binaural_rendering_select.slot_definition);
+		AYF::CjvxProperties::_undo_update_property_access_type(genHrtfDispenser_node::binaural_rendering_select.slot_definition);
 
 		genHrtfDispenser_node::unregister_callbacks(this);
 		genHrtfDispenser_node::unregister__extend_if(this);

@@ -29,8 +29,8 @@ CayfAuNMixer::select(IjvxObject* owner)
 	{
 		genMixer_node::init__mixer_config();
 		genMixer_node::allocate__mixer_config();
-		genMixer_node::register__mixer_config(static_cast<CjvxProperties*>(this));
-		genMixer_node::register_callbacks(static_cast<CjvxProperties*>(this), cb_async_set, set_mixing, this);
+		genMixer_node::register__mixer_config(static_cast<AYF::CjvxProperties*>(this));
+		genMixer_node::register_callbacks(static_cast<AYF::CjvxProperties*>(this), cb_async_set, set_mixing, this);
 	}
 	return res;
 }
@@ -41,8 +41,8 @@ CayfAuNMixer::unselect()
 	jvxErrorType res = AYF_AUDIO_NODE_BASE_CLASS::unselect();
 	if (res == JVX_NO_ERROR)
 	{
-		genMixer_node::unregister_callbacks(static_cast<CjvxProperties*>(this));
-		genMixer_node::unregister__mixer_config(static_cast<CjvxProperties*>(this));
+		genMixer_node::unregister_callbacks(static_cast<AYF::CjvxProperties*>(this));
+		genMixer_node::unregister__mixer_config(static_cast<AYF::CjvxProperties*>(this));
 		genMixer_node::deallocate__mixer_config();
 	}
 
@@ -61,9 +61,9 @@ CayfAuNMixer::activate()
 		// Added for step III
 		genMixer_node::init__properties();
 		genMixer_node::allocate__properties();
-		genMixer_node::register__properties(static_cast<CjvxProperties*>(this));
+		genMixer_node::register__properties(static_cast<AYF::CjvxProperties*>(this));
 
-		genMixer_node::associate__properties(static_cast<CjvxProperties*>(this),
+		genMixer_node::associate__properties(static_cast<AYF::CjvxProperties*>(this),
 			&processing_lib.prmAsync.volume, 1
 
 #ifdef USE_ORC
@@ -72,7 +72,7 @@ CayfAuNMixer::activate()
 		);
 
 #ifdef JVX_EXTERNAL_CALL_ENABLED
-		genMixer_node::associate__develop__config(static_cast<CjvxProperties*>(this), 
+		genMixer_node::associate__develop__config(static_cast<AYF::CjvxProperties*>(this), 
 			&config.skip_involve_ccode, 1,
 			&config.matlab_profiling_enabled, 1,
 			&processing_lib.prmInit.bsize, 1);
@@ -89,11 +89,11 @@ CayfAuNMixer::deactivate()
 	if (res == JVX_NO_ERROR)
 	{
 #ifdef JVX_EXTERNAL_CALL_ENABLED
-		genMixer_node::deassociate__develop__config(static_cast<CjvxProperties*>(this));
+		genMixer_node::deassociate__develop__config(static_cast<AYF::CjvxProperties*>(this));
 #endif
 		// Added for step III
-		genMixer_node::deassociate__properties(static_cast<CjvxProperties*>(this));
-		genMixer_node::unregister__properties(static_cast<CjvxProperties*>(this));
+		genMixer_node::deassociate__properties(static_cast<AYF::CjvxProperties*>(this));
+		genMixer_node::unregister__properties(static_cast<AYF::CjvxProperties*>(this));
 		genMixer_node::deallocate__properties();
 			
 		res = AYF_AUDIO_NODE_BASE_CLASS::deactivate();

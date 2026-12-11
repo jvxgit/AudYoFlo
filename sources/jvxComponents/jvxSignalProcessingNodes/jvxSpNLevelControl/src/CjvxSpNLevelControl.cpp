@@ -69,8 +69,8 @@ CjvxSpNLevelControl::activate()
 	{					
 		genLevelMeter_node::init_all();
 		genLevelMeter_node::allocate_all();
-		genLevelMeter_node::register_all(static_cast<CjvxProperties*>(this));
-		genLevelMeter_node::register_callbacks(static_cast<CjvxProperties*>(this), update_level_set, update_level_get, reinterpret_cast<jvxHandle*>(this));
+		genLevelMeter_node::register_all(static_cast<AYF::CjvxProperties*>(this));
+		genLevelMeter_node::register_callbacks(static_cast<AYF::CjvxProperties*>(this), update_level_set, update_level_get, reinterpret_cast<jvxHandle*>(this));
 	}
 	return res;
 }
@@ -81,8 +81,8 @@ CjvxSpNLevelControl::deactivate()
 	jvxErrorType res = AYF::CjvxBareNode1io::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
-		genLevelMeter_node::unregister_callbacks(static_cast<CjvxProperties*>(this));
-		genLevelMeter_node::unregister_all(static_cast<CjvxProperties*>(this));
+		genLevelMeter_node::unregister_callbacks(static_cast<AYF::CjvxProperties*>(this));
+		genLevelMeter_node::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genLevelMeter_node::deallocate_all();
 
 		AYF::CjvxBareNode1io::deactivate();
@@ -138,7 +138,7 @@ CjvxSpNLevelControl::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 				mixer.fldMute[i] = false;
 			}
 
-			genLevelMeter_node::associate__level_control(static_cast<CjvxProperties*>(this),
+			genLevelMeter_node::associate__level_control(static_cast<AYF::CjvxProperties*>(this),
 				mixer.fldGain, mixer.lenField,
 				mixer.fldMute, mixer.lenField,
 				mixer.fldClip, mixer.lenField,
@@ -160,7 +160,7 @@ CjvxSpNLevelControl::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 	if (res == JVX_NO_ERROR)
 	{
 		// ==================================================================================
-		genLevelMeter_node::deassociate__level_control(static_cast<CjvxProperties*>(this));
+		genLevelMeter_node::deassociate__level_control(static_cast<AYF::CjvxProperties*>(this));
 		if (mixer.fldMax)
 		{
 			JVX_DSP_SAFE_DELETE_FIELD(mixer.fldMax);

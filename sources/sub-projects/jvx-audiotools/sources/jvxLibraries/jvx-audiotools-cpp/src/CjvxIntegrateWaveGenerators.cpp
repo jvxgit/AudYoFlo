@@ -35,7 +35,7 @@ CjvxIntegrateWaveGenerators::~CjvxIntegrateWaveGenerators()
 }
 
 jvxErrorType
-CjvxIntegrateWaveGenerators::activate(CjvxProperties* theProps, const char* prefix)
+CjvxIntegrateWaveGenerators::activate(AYF::CjvxProperties* theProps, const char* prefix)
 {
 	this->propRef = theProps;
 	this->propPrefix = prefix;

@@ -21,13 +21,13 @@ class realtimeViewerProperties: public QWidget, public Ui::Form_realtimeViewerPr
 		int numberEntriesPerLine;
 	} selectionUser;
 
-	callbackStruct_section myCallback;
+	AYF::callbackStruct_section myCallback;
 	jvxComponentIdentification* tpAll;
 	Q_OBJECT
 
 public:
 	
-	realtimeViewerProperties(QWidget* parent, CjvxRealtimeViewer* theRef, IjvxHost* theHostRef, std::string& descr, jvxSize sectionId, IjvxReport* report,
+	realtimeViewerProperties(QWidget* parent, AYF::CjvxRealtimeViewer* theRef, IjvxHost* theHostRef, std::string& descr, jvxSize sectionId, IjvxReport* report,
 		jvxComponentIdentification*);
 	~realtimeViewerProperties();
 

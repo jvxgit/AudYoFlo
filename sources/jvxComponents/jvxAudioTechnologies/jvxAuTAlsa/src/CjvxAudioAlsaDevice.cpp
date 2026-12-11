@@ -91,11 +91,11 @@ CjvxAudioAlsaDevice::activate()
 	{
 		genAlsa_device::init__properties_active();
 		genAlsa_device::allocate__properties_active();
-		genAlsa_device::register__properties_active(static_cast<CjvxProperties*>(this));
+		genAlsa_device::register__properties_active(static_cast<AYF::CjvxProperties*>(this));
 
 		genAlsa_device::init__properties_active_higher();
 		genAlsa_device::allocate__properties_active_higher();
-		genAlsa_device::register__properties_active_higher(static_cast<CjvxProperties*>(this));
+		genAlsa_device::register__properties_active_higher(static_cast<AYF::CjvxProperties*>(this));
 		genAlsa_device::properties_active_higher.loadpercent.isValid = false;
 
 		res = activateAlsaProperties();
@@ -357,24 +357,24 @@ CjvxAudioAlsaDevice::prepare()
 
 	if (res == JVX_NO_ERROR)
 	{        
-		CjvxProperties::_lock_properties_local();
+		AYF::CjvxProperties::_lock_properties_local();
 
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, 
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, 
 				genAlsa_device::properties_active.ratesselection);
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, 
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, 
 				genAlsa_device::properties_active.sizesselection);
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, 
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, 
 				genAlsa_device::properties_active.accessType);
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, 
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, 
 				genAlsa_device::properties_active.formatType);
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, 
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, 
 				genAlsa_device::properties_active.periodsInput);
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, 
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, 
 				genAlsa_device::properties_active.periodsOutput);
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, 
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, 
 				genAlsa_device::properties_active.controlThreads);
 
-		CjvxProperties::_unlock_properties_local();
+		AYF::CjvxProperties::_unlock_properties_local();
 	}
 	return (res);
 }
@@ -388,24 +388,24 @@ CjvxAudioAlsaDevice::postprocess()
 	jvxErrorType resL;
 	if (res == JVX_NO_ERROR)
 	{
-		CjvxProperties::_lock_properties_local();
+		AYF::CjvxProperties::_lock_properties_local();
 
-		CjvxProperties::_undo_update_property_access_type(
+		AYF::CjvxProperties::_undo_update_property_access_type(
 				genAlsa_device::properties_active.ratesselection);
-		CjvxProperties::_undo_update_property_access_type(
+		AYF::CjvxProperties::_undo_update_property_access_type(
 				genAlsa_device::properties_active.sizesselection);
-		CjvxProperties::_undo_update_property_access_type(
+		AYF::CjvxProperties::_undo_update_property_access_type(
 				genAlsa_device::properties_active.accessType);
-		CjvxProperties::_undo_update_property_access_type(
+		AYF::CjvxProperties::_undo_update_property_access_type(
 				genAlsa_device::properties_active.formatType);
-		CjvxProperties::_undo_update_property_access_type(
+		AYF::CjvxProperties::_undo_update_property_access_type(
 				genAlsa_device::properties_active.periodsInput);
-		CjvxProperties::_undo_update_property_access_type(
+		AYF::CjvxProperties::_undo_update_property_access_type(
 				genAlsa_device::properties_active.periodsOutput);
-		CjvxProperties::_undo_update_property_access_type(
+		AYF::CjvxProperties::_undo_update_property_access_type(
 				genAlsa_device::properties_active.controlThreads);
 
-		CjvxProperties::_unlock_properties_local();
+		AYF::CjvxProperties::_unlock_properties_local();
 	}
 	return (res);
 }
@@ -422,10 +422,10 @@ CjvxAudioAlsaDevice::deactivate()
 
 		this->deactivateAlsaProperties();
 
-		genAlsa_device::unregister__properties_active_higher(static_cast<CjvxProperties*>(this));
+		genAlsa_device::unregister__properties_active_higher(static_cast<AYF::CjvxProperties*>(this));
 		genAlsa_device::deallocate__properties_active_higher();
 
-		genAlsa_device::unregister__properties_active(static_cast<CjvxProperties*>(this));
+		genAlsa_device::unregister__properties_active(static_cast<AYF::CjvxProperties*>(this));
 		genAlsa_device::deallocate__properties_active();
 	}
 	return (res);

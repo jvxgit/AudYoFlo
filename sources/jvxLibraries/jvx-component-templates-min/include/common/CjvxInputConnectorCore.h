@@ -3,6 +3,8 @@
 
 #include "jvx.h"
 
+namespace AYF {
+
 class CjvxInputOutputConnectorCore;
 
 class CjvxInputConnectorCore: public IjvxInputConnectorMulti
@@ -141,4 +143,6 @@ public:
 		virtual jvxErrorType return_connected_icon(IjvxInputConnector* icon, jvxConnectorSelectType sel, jvxHandle* ctxt) override;
 };
 
+
+} // namespace AYF
 #endif

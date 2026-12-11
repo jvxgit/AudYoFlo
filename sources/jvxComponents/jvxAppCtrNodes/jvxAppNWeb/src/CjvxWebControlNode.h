@@ -17,10 +17,10 @@
 
 
 class CjvxWebControlNode: public AYF::CjvxApplicationControllerNode,
-	public IjvxProperties, public CjvxProperties,
-	public IjvxWebServerHost_hooks,
+	public IjvxProperties, public AYF::CjvxProperties,
+	public AYF::IjvxWebServerHost_hooks,
 	public IjvxSchedule,
-	public CjvxWebServerHost,
+	public AYF::CjvxWebServerHost,
 	public genAppCtrWeb_device
 	// public IjvxConfiguration
 {

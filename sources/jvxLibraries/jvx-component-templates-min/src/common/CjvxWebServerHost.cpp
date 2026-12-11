@@ -1,5 +1,7 @@
 #include "common/CjvxWebServerHost.h"
 
+namespace AYF {
+
 CjvxWebServerHost::CjvxWebServerHost()
 {
 	hdl = NULL;
@@ -2890,3 +2892,4 @@ jvxErrorType CjvxWebServerHost::check_status_all_websockets_closed()
 	return(JVX_ERROR_NOT_READY);
 };
 
+} // namespace AYF

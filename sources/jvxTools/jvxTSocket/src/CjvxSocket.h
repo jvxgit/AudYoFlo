@@ -7,7 +7,7 @@
 #include "jvx_connect_client_st.h"
 #include "jvx_connect_server_st.h"
 
-class CjvxSocket: public IjvxConnection, public CjvxObject
+class CjvxSocket: public IjvxConnection, public AYF::CjvxObject
 {
 private:
 

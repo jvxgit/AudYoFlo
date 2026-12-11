@@ -26,7 +26,7 @@
  * Constructor: Allocate all internal data.
  *///==========================================================
 CjvxRemoteCall::CjvxRemoteCall(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_REMOTE_CALL);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxRemoteCall*>(this));
@@ -473,7 +473,7 @@ CjvxRemoteCall::terminate()
 	
 	if (_common_set_min.theState == JVX_STATE_INIT)
 	{
-		CjvxObject::_terminate();
+		AYF::CjvxObject::_terminate();
 	}
 
 	return(JVX_NO_ERROR);

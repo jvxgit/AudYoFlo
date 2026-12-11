@@ -1,9 +1,10 @@
 #ifndef __CJVXNEGOTIATE_H__
 #define __CJVXNEGOTIATE_H__
 
-class CjvxObjectLog;
 
 namespace AYF {
+
+class CjvxObjectLog;
 
 typedef enum
 {

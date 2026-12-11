@@ -40,7 +40,7 @@ JVX_PROPERTIES_FORWARD_C_CALLBACK_EXECUTE_FULL(CjvxSpNSpeaker2Binaural, set_spea
 		jvx_bitZSet(prio, JVX_REPORT_REQUEST_UPDATE_PROPERTY_VIEWER_SHIFT);
 
 		idSelectChannel = newSelect;
-		CjvxObject::_report_command_request(prio);
+		AYF::CjvxObject::_report_command_request(prio);
 	}
 
 	return JVX_NO_ERROR;

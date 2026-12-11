@@ -14,7 +14,7 @@
 * Konstruktor: Initialize most common values
 *///==================================================
 CjvxResampler::CjvxResampler(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_RESAMPLER);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxResampler*>(this));
@@ -49,14 +49,14 @@ CjvxResampler::~CjvxResampler()
 jvxErrorType
 CjvxResampler::initialize(IjvxHiddenInterface* hostRef)
 {
-	jvxErrorType res = CjvxObject::_initialize(hostRef);
+	jvxErrorType res = AYF::CjvxObject::_initialize(hostRef);
 	if(res == JVX_NO_ERROR)
 	{
-		res = CjvxObject::_select();
+		res = AYF::CjvxObject::_select();
 	}
 	if(res == JVX_NO_ERROR)
 	{
-		res = CjvxObject::_activate();
+		res = AYF::CjvxObject::_activate();
 	}
 
 	return res;
@@ -80,7 +80,7 @@ CjvxResampler::prepare(jvxSize size_input,
 	jvxData stopBandAtten,
 	jvxData socket)
 {
-	jvxErrorType res = CjvxObject::_prepare();
+	jvxErrorType res = AYF::CjvxObject::_prepare();
 
 #ifdef JVX_RESAMPLER_DSP_LIB
 	jvxDspBaseErrorType resD = JVX_DSP_NO_ERROR;
@@ -89,7 +89,7 @@ CjvxResampler::prepare(jvxSize size_input,
 
 	if (res == JVX_NO_ERROR)
 	{
-		res = CjvxObject::_start();
+		res = AYF::CjvxObject::_start();
 	}
 
 	if (res == JVX_NO_ERROR)
@@ -293,11 +293,11 @@ CjvxResampler::prepare(jvxData freqMin,
 		       jvxData stopBandAtten,
 		       jvxData socket )
 {
-	jvxErrorType res = CjvxObject::_prepare(NULL, 0);
+	jvxErrorType res = AYF::CjvxObject::_prepare(NULL, 0);
 
 	if(res == JVX_NO_ERROR)
 	{
-		res = CjvxObject::_start();
+		res = AYF::CjvxObject::_start();
 	}
 	if(res == JVX_NO_ERROR)
 	{
@@ -822,11 +822,11 @@ CjvxResampler::process(jvxHandle* inputPart1,
 jvxErrorType
 CjvxResampler::postprocess()
 {
-	jvxErrorType res = CjvxObject::_stop();
+	jvxErrorType res = AYF::CjvxObject::_stop();
 
 	if(res == JVX_NO_ERROR)
 	{
-		CjvxObject::_postprocess();
+		AYF::CjvxObject::_postprocess();
 	}
 	if(res == JVX_NO_ERROR)
 	{
@@ -865,9 +865,9 @@ CjvxResampler::terminate()
 
 	if(_common_set_min.theState == JVX_STATE_ACTIVE)
 	{
-		CjvxObject::_deactivate();
-		CjvxObject::_unselect();
-		CjvxObject::_terminate();
+		AYF::CjvxObject::_deactivate();
+		AYF::CjvxObject::_unselect();
+		AYF::CjvxObject::_terminate();
 	}
 	return JVX_NO_ERROR;
 }

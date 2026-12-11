@@ -31,7 +31,7 @@ CjvxMixMatrix::~CjvxMixMatrix()
 }
 
 jvxErrorType
-CjvxMixMatrix::activate(CjvxProperties* theProps, const char* prefix)
+CjvxMixMatrix::activate(AYF::CjvxProperties* theProps, const char* prefix)
 {
 	this->propRef = theProps;
 	this->propPrefix = prefix;

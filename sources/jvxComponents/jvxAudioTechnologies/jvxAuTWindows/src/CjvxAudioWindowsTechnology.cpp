@@ -26,7 +26,7 @@ CjvxAudioWindowsTechnology::activate()
 	{
 		genWindows_technology::init_all();
 		genWindows_technology::allocate_all();
-		genWindows_technology::register_all(static_cast<CjvxProperties*>(this));
+		genWindows_technology::register_all(static_cast<AYF::CjvxProperties*>(this));
 
 		activate_windows_audio_technology();
 
@@ -40,7 +40,7 @@ CjvxAudioWindowsTechnology::deactivate()
 {
 	jvxErrorType res = AYF::CjvxTemplateTechnology<CjvxAudioWindowsDevice>::deactivate();
 	deactivate_windows_audio_technology();
-	genWindows_technology::unregister_all(static_cast<CjvxProperties*>(this)); 
+	genWindows_technology::unregister_all(static_cast<AYF::CjvxProperties*>(this)); 
 	genWindows_technology::deallocate_all();	
 	return res;
 }

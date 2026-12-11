@@ -1,5 +1,7 @@
 #include "common/CjvxOutputConnectorLink.h"
 
+namespace AYF {
+
 CjvxOutputConnectorLink::CjvxOutputConnectorLink()
 {
 
@@ -17,3 +19,4 @@ CjvxOutputConnectorLink::_transfer_backward_backward(jvxLinkDataTransferType, jv
 	return JVX_NO_ERROR;
 }
 
+} // namespace AYF

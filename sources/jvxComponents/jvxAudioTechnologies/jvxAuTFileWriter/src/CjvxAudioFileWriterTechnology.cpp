@@ -36,9 +36,9 @@ CjvxAudioFileWriterTechnology::activate()
 	{
 		genFileWriter_technology::init_all();
 		genFileWriter_technology::allocate_all();
-		genFileWriter_technology::register_all(static_cast<CjvxProperties*>(this));
+		genFileWriter_technology::register_all(static_cast<AYF::CjvxProperties*>(this));
 		
-		genFileWriter_technology::register_callbacks(static_cast<CjvxProperties*>(this),
+		genFileWriter_technology::register_callbacks(static_cast<AYF::CjvxProperties*>(this),
 			control_fileio, modify_wav_file_params, reinterpret_cast<jvxHandle*>(this), nullptr);
 	}
 	return(res);
@@ -50,9 +50,9 @@ CjvxAudioFileWriterTechnology::deactivate()
 	jvxErrorType res = AYF::CjvxTemplateTechnology<CjvxAudioFileWriterDevice>::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
-		genFileWriter_technology::unregister_callbacks(static_cast<CjvxProperties*>(this), nullptr);
+		genFileWriter_technology::unregister_callbacks(static_cast<AYF::CjvxProperties*>(this), nullptr);
 
-		genFileWriter_technology::unregister_all(static_cast<CjvxProperties*>(this));
+		genFileWriter_technology::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genFileWriter_technology::deallocate_all();
 
 		AYF::CjvxTemplateTechnology<CjvxAudioFileWriterDevice>::deactivate();

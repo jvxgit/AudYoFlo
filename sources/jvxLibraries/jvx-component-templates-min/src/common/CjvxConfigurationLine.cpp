@@ -1,6 +1,8 @@
 
 #include "common/CjvxConfigurationLine.h"
 
+namespace AYF {
+
 CjvxConfigurationLine::CjvxConfigurationLine()
 {
 	
@@ -783,3 +785,5 @@ CjvxConfigurationLine::_report_property_was_set(const jvxComponentIdentification
 		_common_configurationline.theLines.clear();
 		return(JVX_NO_ERROR);
 	}
+
+} // namespace AYF

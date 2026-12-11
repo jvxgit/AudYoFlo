@@ -47,7 +47,7 @@ class realtimeViewerOneProperty: public QWidget, public Ui::Form_oneProperty, pu
 
 public:
 	
-	realtimeViewerOneProperty(realtimeViewerProperties* parent, IjvxHost* hostRef, CjvxRealtimeViewer* rtvRef, IjvxReport* report, jvxSize sectionId, jvxSize groupId, jvxSize itemId);
+	realtimeViewerOneProperty(realtimeViewerProperties* parent, IjvxHost* hostRef, AYF::CjvxRealtimeViewer* rtvRef, IjvxReport* report, jvxSize sectionId, jvxSize groupId, jvxSize itemId);
 
 	~realtimeViewerOneProperty();
 

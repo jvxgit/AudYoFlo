@@ -5,7 +5,7 @@
 #define JVX_SOCKET_PORT_NAME 1024
 
 CjvxSocket::CjvxSocket(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_CONNECTION);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxConnection*>(this));
@@ -52,7 +52,7 @@ CjvxSocket::~CjvxSocket()
 jvxErrorType 
 CjvxSocket::initialize(IjvxHiddenInterface* hostRef, jvxHandle* priv, jvxConnectionPrivateTypeEnum whatsthis)
 {	
-	jvxErrorType res = CjvxObject::_initialize();
+	jvxErrorType res = AYF::CjvxObject::_initialize();
 	jvxSize numPorts = 0;
 	if(res == JVX_NO_ERROR)
 	{
@@ -744,7 +744,7 @@ CjvxSocket::terminate()
 			break;
 		}
 		_common_set.theComponentSubTypeDescriptor = JVX_CONNECTION_TAG_SOCKET;
-		jvxErrorType res = CjvxObject::_terminate();
+		jvxErrorType res = AYF::CjvxObject::_terminate();
 		assert(res == JVX_NO_ERROR);
 	}
 	return JVX_NO_ERROR;

@@ -104,11 +104,11 @@ CjvxIosAudioDevice::activate()
 	{
 		genIosAudio_device::init__properties_active();
 		genIosAudio_device::allocate__properties_active();
-		genIosAudio_device::register__properties_active(static_cast<CjvxProperties*>(this));
+		genIosAudio_device::register__properties_active(static_cast<AYF::CjvxProperties*>(this));
 
 		genIosAudio_device::init__properties_active_higher();
 		genIosAudio_device::allocate__properties_active_higher();
-		genIosAudio_device::register__properties_active_higher(static_cast<CjvxProperties*>(this));
+		genIosAudio_device::register__properties_active_higher(static_cast<AYF::CjvxProperties*>(this));
 
         // Activate this device
         theProcHandle->initializeDevice(device.inputPortId);
@@ -300,13 +300,13 @@ CjvxIosAudioDevice::prepare()
 
 	if (res == JVX_NO_ERROR)
 	{
-		CjvxProperties::_lock_properties_local();
+		AYF::CjvxProperties::_lock_properties_local();
 
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, genIosAudio_device::properties_active.ratesselection.cat, genIosAudio_device::properties_active.ratesselection.id);
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, genIosAudio_device::properties_active.sizesselection.cat, genIosAudio_device::properties_active.sizesselection.id);
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, genIosAudio_device::properties_active.ratesselection.cat, genIosAudio_device::properties_active.ratesselection.id);
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, genIosAudio_device::properties_active.sizesselection.cat, genIosAudio_device::properties_active.sizesselection.id);
 		//CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, genIosAudio_device::properties_active.controlThreads.cat, genIosAudio_device::properties_active.controlThreads.id);
 
-		CjvxProperties::_unlock_properties_local();
+		AYF::CjvxProperties::_unlock_properties_local();
 
 	}
 	return (res);
@@ -371,13 +371,13 @@ CjvxIosAudioDevice::postprocess()
 	if (res == JVX_NO_ERROR)
 	{
 
-		CjvxProperties::_lock_properties_local();
+		AYF::CjvxProperties::_lock_properties_local();
 
-		CjvxProperties::_undo_update_property_access_type(genIosAudio_device::properties_active.ratesselection.cat, genIosAudio_device::properties_active.ratesselection.id);
-		CjvxProperties::_undo_update_property_access_type(genIosAudio_device::properties_active.sizesselection.cat, genIosAudio_device::properties_active.sizesselection.id);
+		AYF::CjvxProperties::_undo_update_property_access_type(genIosAudio_device::properties_active.ratesselection.cat, genIosAudio_device::properties_active.ratesselection.id);
+		AYF::CjvxProperties::_undo_update_property_access_type(genIosAudio_device::properties_active.sizesselection.cat, genIosAudio_device::properties_active.sizesselection.id);
 		//CjvxProperties::_undo_update_property_access_type(genIosAudio_device::properties_active.controlThreads.cat, genIosAudio_device::properties_active.controlThreads.id);
 
-		CjvxProperties::_unlock_properties_local();
+		AYF::CjvxProperties::_unlock_properties_local();
 	}
 	return (res);
 }
@@ -608,10 +608,10 @@ CjvxIosAudioDevice::deactivate()
 
 		updateDependentVariables(-1, JVX_PROPERTY_CATEGORY_PREDEFINED, true);
 
-		genIosAudio_device::unregister__properties_active_higher(static_cast<CjvxProperties*>(this));
+		genIosAudio_device::unregister__properties_active_higher(static_cast<AYF::CjvxProperties*>(this));
 		genIosAudio_device::deallocate__properties_active_higher();
 
-		genIosAudio_device::unregister__properties_active(static_cast<CjvxProperties*>(this));
+		genIosAudio_device::unregister__properties_active(static_cast<AYF::CjvxProperties*>(this));
 		genIosAudio_device::deallocate__properties_active();
 	}
 	return (res);

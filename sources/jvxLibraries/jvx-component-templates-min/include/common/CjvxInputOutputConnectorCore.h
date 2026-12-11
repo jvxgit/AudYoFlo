@@ -3,6 +3,8 @@
 
 #include "jvx.h"
 
+namespace AYF {
+
 class CjvxInputOutputConnectorCore
 {
 public:
@@ -34,4 +36,6 @@ public:
 	jvxErrorType deactivate();
 };
 
+
+} // namespace AYF
 #endif

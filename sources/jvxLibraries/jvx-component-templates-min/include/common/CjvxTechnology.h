@@ -6,6 +6,8 @@
 #include "common/CjvxObject.h"
 #include "common/CjvxDevice.h"
 
+namespace AYF {
+
 class CjvxTechnology: public CjvxObject, public IjvxDevice_report
 {
 protected:
@@ -70,4 +72,6 @@ public:
 
 };
 
+
+} // namespace AYF
 #endif

@@ -65,7 +65,7 @@ CjvxSpNSynchronize::activate()
 		genSynchronize::register_all(this);
 
 		genSynchronize::translate__config_general__mode_to(bufferMode);
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, genSynchronize::config_general.mode);
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, genSynchronize::config_general.mode);
 	}
 	return res;
 }
@@ -76,7 +76,7 @@ CjvxSpNSynchronize::deactivate()
 	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
-		CjvxProperties::_undo_update_property_access_type(genSynchronize::config_general.mode);
+		AYF::CjvxProperties::_undo_update_property_access_type(genSynchronize::config_general.mode);
 
 		genSynchronize::unregister_all(this);
 		genSynchronize::deallocate_all();	

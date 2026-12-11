@@ -3,6 +3,8 @@
 
 #include "jvx.h"
 
+namespace AYF {
+
 class CjvxObjectMin : public IjvxProperties_report
 {
 protected:
@@ -40,4 +42,6 @@ public:
 	// Interface for reports from the property reference
 };
 
+
+} // namespace AYF
 #endif

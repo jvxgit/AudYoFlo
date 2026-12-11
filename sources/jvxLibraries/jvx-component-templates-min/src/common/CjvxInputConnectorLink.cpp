@@ -1,5 +1,7 @@
 #include "common/CjvxInputConnectorLink.h"
 
+namespace AYF {
+
 CjvxInputConnectorLink::CjvxInputConnectorLink()
 {
 
@@ -88,3 +90,5 @@ CjvxInputConnectorLink::_process_buffers_forward(jvxSize, jvxSize)
 {
 	return JVX_NO_ERROR;
 }
+
+} // namespace AYF

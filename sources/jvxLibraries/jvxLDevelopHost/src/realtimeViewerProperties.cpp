@@ -27,7 +27,7 @@ setMargins(QLayout* layout)
 /**
  * Set the margins for shown properties.
  *///===========================================================
-realtimeViewerProperties::realtimeViewerProperties(QWidget* parent, CjvxRealtimeViewer* theRef, IjvxHost* hostRef, std::string& descr, 
+realtimeViewerProperties::realtimeViewerProperties(QWidget* parent, AYF::CjvxRealtimeViewer* theRef, IjvxHost* hostRef, std::string& descr, 
 	jvxSize sectionId, IjvxReport* report, jvxComponentIdentification*tpAllI): QWidget(parent),
 	realtimeViewer_base("realtimeViewerOneProperty", hostRef, theRef, report), tpAll(tpAllI)
 {
@@ -101,7 +101,7 @@ void realtimeViewerProperties::cleanBeforeDelete()
 {
 	jvxRealtimeViewerPropertySection* myPropSec = NULL;
 	jvxSize szPropSec = 0;
-	jvxRealtimePrivateMemoryDecoderEnum decIdSec = JVX_REALTIME_PRIVATE_MEMORY_DECODER_NONE;
+	AYF::jvxRealtimePrivateMemoryDecoderEnum decIdSec = AYF::JVX_REALTIME_PRIVATE_MEMORY_DECODER_NONE;
 
 	references.theRef->_request_property_section(references.sectionId, reinterpret_cast<jvxHandle**>(&myPropSec), &szPropSec, (jvxInt16*)&decIdSec);
 	if(myPropSec)
@@ -393,7 +393,7 @@ realtimeViewerProperties::updateScroll_delayed()
 {
 	jvxRealtimeViewerPropertySection* myPropSec = NULL;
 	jvxSize szPropSec = 0;
-	jvxRealtimePrivateMemoryDecoderEnum decIdSec = JVX_REALTIME_PRIVATE_MEMORY_DECODER_NONE;
+	AYF::jvxRealtimePrivateMemoryDecoderEnum decIdSec = AYF::JVX_REALTIME_PRIVATE_MEMORY_DECODER_NONE;
 
 	references.theRef->_request_property_section(references.sectionId, reinterpret_cast<jvxHandle**>(&myPropSec), &szPropSec, (jvxInt16*)&decIdSec);
 	if(myPropSec)
@@ -497,12 +497,12 @@ realtimeViewerProperties::addElement()
 	{
 		// Try to add an item and if successful, update all windows
 		jvxRealtimeViewerPropertyItem theItem;
-		static_initData(&theItem, sizeof(jvxRealtimeViewerPropertyItem),  JVX_REALTIME_PRIVATE_MEMORY_PROPERTY_ITEM);
+		static_initData(&theItem, sizeof(jvxRealtimeViewerPropertyItem),  AYF::JVX_REALTIME_PRIVATE_MEMORY_PROPERTY_ITEM);
 
 		updateWindow_detach_ui();
 
 		res = references.theRef->_insert_item_in_group_in_section(references.sectionId, idGroup, selectionUser.tpV, selectionUser.propertyIdComponent, 
-			JVX_SIZE_UNSELECTED, descr, &theItem, sizeof(jvxRealtimeViewerPropertyItem),  JVX_REALTIME_PRIVATE_MEMORY_PROPERTY_ITEM);
+			JVX_SIZE_UNSELECTED, descr, &theItem, sizeof(jvxRealtimeViewerPropertyItem),  AYF::JVX_REALTIME_PRIVATE_MEMORY_PROPERTY_ITEM);
 		if(res != JVX_NO_ERROR)
 		{
 			references.report->report_simple_text_message("Failed to call <_insert_item_in_group_in_section> in <realtimeViewerProperties::removeGroup>", JVX_REPORT_PRIORITY_ERROR);
@@ -530,7 +530,7 @@ realtimeViewerProperties::addGroup()
 	this->updateWindow_detach_ui();
 		
 	// Try to add a group and if successful, update all windows
-	res = references.theRef->_insert_group_in_section(references.sectionId, JVX_SIZE_UNSELECTED, "property-group", JVX_REALTIME_VIEWER_GROUP_PROPERTY, NULL, 0, JVX_REALTIME_PRIVATE_MEMORY_DECODER_NONE);
+	res = references.theRef->_insert_group_in_section(references.sectionId, JVX_SIZE_UNSELECTED, "property-group", AYF::JVX_REALTIME_VIEWER_GROUP_PROPERTY, NULL, 0, AYF::JVX_REALTIME_PRIVATE_MEMORY_DECODER_NONE);
 	if(res != JVX_NO_ERROR)
 	{
 		references.report->report_simple_text_message("Failed to call <_insert_group_in_section> in <realtimeViewerProperties::removeGroup>", JVX_REPORT_PRIORITY_ERROR);
@@ -742,13 +742,13 @@ realtimeViewerProperties::buttonPushed_showall()
 				if((cnt % selectionUser.numberEntriesPerLine) == 0)
 				{
 					numGroups++;
-					res = references.theRef->_insert_group_in_section(references.sectionId, JVX_SIZE_UNSELECTED, "property-group", JVX_REALTIME_VIEWER_GROUP_PROPERTY, NULL, 0, JVX_REALTIME_PRIVATE_MEMORY_DECODER_NONE);
+					res = references.theRef->_insert_group_in_section(references.sectionId, JVX_SIZE_UNSELECTED, "property-group", AYF::JVX_REALTIME_VIEWER_GROUP_PROPERTY, NULL, 0, AYF::JVX_REALTIME_PRIVATE_MEMORY_DECODER_NONE);
 				}
 
 				jvxRealtimeViewerPropertyItem theItem;
-				static_initData(&theItem, sizeof(jvxRealtimeViewerPropertyItem),  JVX_REALTIME_PRIVATE_MEMORY_PROPERTY_ITEM);
+				static_initData(&theItem, sizeof(jvxRealtimeViewerPropertyItem),  AYF::JVX_REALTIME_PRIVATE_MEMORY_PROPERTY_ITEM);
 				res = references.theRef->_insert_item_in_group_in_section(references.sectionId, numGroups, selectionUser.tpV, 
-					i, JVX_SIZE_UNSELECTED, descr, &theItem, sizeof(jvxRealtimeViewerPropertyItem),  JVX_REALTIME_PRIVATE_MEMORY_PROPERTY_ITEM);
+					i, JVX_SIZE_UNSELECTED, descr, &theItem, sizeof(jvxRealtimeViewerPropertyItem),  AYF::JVX_REALTIME_PRIVATE_MEMORY_PROPERTY_ITEM);
 				cnt++;
 			}
 		}// for(i = 0; i < num; i++)	

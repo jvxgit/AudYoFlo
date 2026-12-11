@@ -3,6 +3,8 @@
 
 #include "jvx.h"
 
+namespace AYF {
+
 JVX_INTERFACE IjvxDevice_report
 {
 public:
@@ -33,4 +35,6 @@ public:
 	jvxErrorType _capabilities_device(jvxDeviceCapabilities& caps);
 };
 
+
+} // namespace AYF
 #endif

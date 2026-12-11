@@ -12,6 +12,8 @@ public:
 };
 */
 
+namespace AYF {
+
 class CjvxConnectorFactory
 {
 private:
@@ -91,10 +93,10 @@ protected:
 		/* newElmOut.report = NULL;*/ \
 		_common_set_conn_factory.input_connectors[newElmIn.theConnector] = newElmIn; \
 		_common_set_conn_factory.output_connectors[newElmOut.theConnector] = newElmOut; \
-		CjvxInputOutputConnector::lds_activate(dataProc, obj, \
+		AYF::CjvxInputOutputConnector::lds_activate(dataProc, obj, \
 			static_cast<IjvxConnectorFactory*>(this), master_ptr, \
 			name, newElmIn.theConnector, newElmOut.theConnector, dbg_hint); \
-		CjvxConnectorFactory::_activate_factory(obj); \
+		AYF::CjvxConnectorFactory::_activate_factory(obj); \
 	}
 #else
 #define JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(dataProc, obj, name, master_ptr, dbg_hint) \
@@ -107,23 +109,25 @@ protected:
 		/* newElmOut.report = NULL; */ \
 		_common_set_conn_factory.input_connectors[newElmIn.theConnector] = newElmIn; \
 		_common_set_conn_factory.output_connectors[newElmOut.theConnector] = newElmOut; \
-		CjvxInputOutputConnector::lds_activate(dataProc, obj, \
+		AYF::CjvxInputOutputConnector::lds_activate(dataProc, obj, \
 			static_cast<IjvxConnectorFactory*>(this), master_ptr, \
 			name, static_cast<IjvxInputConnector*>(this), \
 			static_cast<IjvxOutputConnector*>(this)); \
-		CjvxConnectorFactory::_activate_factory(obj); \
+		AYF::CjvxConnectorFactory::_activate_factory(obj); \
 	}
 #endif
 // 		newElmIn.connectsto.push_back(newElmOut.theConnector); \
 
 #define JVX_DEACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS() \
 	{ \
-		CjvxConnectorFactory::_deactivate_factory(); \
+		AYF::CjvxConnectorFactory::_deactivate_factory(); \
 		_common_set_conn_factory.input_connectors.clear(); \
 		_common_set_conn_factory.output_connectors.clear(); \
-		CjvxInputOutputConnector::lds_deactivate(); \
+		AYF::CjvxInputOutputConnector::lds_deactivate(); \
 }
 
 
 
+
+} // namespace AYF
 #endif

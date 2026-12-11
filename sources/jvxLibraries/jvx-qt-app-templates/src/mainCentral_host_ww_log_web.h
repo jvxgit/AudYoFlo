@@ -6,7 +6,7 @@
 #include <QTimer>
 
 class mainCentral_host_ww_log_web: public mainCentral_host_ww_log,
-	public CjvxWebServerHost, public IjvxWebServerHost_hooks
+	public AYF::CjvxWebServerHost, public AYF::IjvxWebServerHost_hooks
 {
 
 private:

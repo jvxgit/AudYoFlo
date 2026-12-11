@@ -5,7 +5,7 @@
 #include "CayfAutomationModules.h"
 #include "CayfAutomationModuleHandler.h"
 
-class CjvxObjectLog;
+namespace AYF { class CjvxObjectLog; }
 
 namespace CayfAutomationModules
 {
@@ -137,7 +137,7 @@ namespace CayfAutomationModules
 			ayfAutoConnect_callbacks* cb,
 			jvxSize purpId,
 			const ayfConnectConfigSrc2Snk& cfg,
-			CjvxObjectLog* ptrLog = nullptr);
+			AYF::CjvxObjectLog* ptrLog = nullptr);
 		jvxErrorType deactivate();
 
 		/* Build the chain as follows:

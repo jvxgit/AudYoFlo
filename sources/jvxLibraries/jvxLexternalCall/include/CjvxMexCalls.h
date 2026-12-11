@@ -25,7 +25,7 @@ public:
 
 	~CjvxMexCalls();
 
-	jvxErrorType select(IjvxHiddenInterface* theHost, CjvxProperties* theProps, const char* c_postfix = "", const char* component_specified = NULL);
+	jvxErrorType select(IjvxHiddenInterface* theHost, AYF::CjvxProperties* theProps, const char* c_postfix = "", const char* component_specified = NULL);
 
 	jvxErrorType unselect();
 
@@ -84,7 +84,7 @@ public:
 		res = baseclassname::select(theOwner); \
 		if(res == JVX_NO_ERROR) \
 		{ \
-			res = CjvxMexCalls::select(_common_set.theHostRef, static_cast<CjvxProperties*>(this), "", #classname); \
+			res = CjvxMexCalls::select(_common_set.theHostRef, static_cast<AYF::CjvxProperties*>(this), "", #classname); \
 		} \
 		return(res); \
 	}
@@ -96,7 +96,7 @@ public:
 		res = baseclassname::select(theOwner); \
 		if(res == JVX_NO_ERROR) \
 		{ \
-			res = CjvxMexCalls::select(_common_set_min.theHostRef, static_cast<CjvxProperties*>(this), "", compNameStr.c_str()); \
+			res = CjvxMexCalls::select(_common_set_min.theHostRef, static_cast<AYF::CjvxProperties*>(this), "", compNameStr.c_str()); \
 		} \
 		return(res); \
 	}
@@ -110,7 +110,7 @@ public:
 		{ \
 			requestExternalCallHandle(_common_set_min.theHostRef, &_theExtCallHandler); \
 			initExternalCallhandler(_theExtCallHandler, static_cast<IjvxExternalCallTarget*>(this), compNameStr); \
-			res = CjvxMexCalls::select(_common_set_min.theHostRef, static_cast<CjvxProperties*>(this), "", compNameStr.c_str()); \
+			res = CjvxMexCalls::select(_common_set_min.theHostRef, static_cast<AYF::CjvxProperties*>(this), "", compNameStr.c_str()); \
 		} \
 		return(res); \
 	}

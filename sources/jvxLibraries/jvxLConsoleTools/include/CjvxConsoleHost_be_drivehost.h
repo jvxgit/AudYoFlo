@@ -82,7 +82,7 @@ class CjvxConsoleHost_be_drivehost :
 	public JVX_APPHOST_PRODUCT_CLASSNAME, public CjvxHandleRequestCommands_callbacks,
 	public IjvxConfigurationExtender_report, 
 	public IjvxConfiguration,
-	public IjvxProperties, public CjvxProperties, public CjvxObjectMin,
+	public IjvxProperties, public AYF::CjvxProperties, public AYF::CjvxObjectMin,
 	public genConsoleHost
 {
 private:

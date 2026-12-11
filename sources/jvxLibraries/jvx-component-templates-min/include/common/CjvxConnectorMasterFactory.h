@@ -4,6 +4,8 @@
 #include "jvx.h"
 #include <map>
 
+namespace AYF {
+
 class CjvxConnectionMasterFactory
 {
 private:
@@ -45,21 +47,23 @@ protected:
 
 #define JVX_ACTIVATE_DEFAULT_ONE_CONNECTOR_MASTER(obj, name) \
 	{ \
-		CjvxConnectionMaster::_init_master(obj, name, static_cast<IjvxConnectionMasterFactory*>(this)); \
+		AYF::CjvxConnectionMaster::_init_master(obj, name, static_cast<IjvxConnectionMasterFactory*>(this)); \
 		oneMasterElement newElm; \
 		newElm.descror = "default"; \
 		newElm.theMaster = static_cast<IjvxConnectionMaster*>(this); \
 		_common_set_conn_master_factory.masters[newElm.theMaster] = newElm; \
-		CjvxConnectionMasterFactory::_activate_master_factory(static_cast<IjvxObject*>(this)); \
+		AYF::CjvxConnectionMasterFactory::_activate_master_factory(static_cast<IjvxObject*>(this)); \
 	}
 
 
 #define JVX_DEACTIVATE_DEFAULT_ONE_CONNECTOR_MASTER() \
 	{ \
-		CjvxConnectionMasterFactory::_deactivate_master_factory(); \
+		AYF::CjvxConnectionMasterFactory::_deactivate_master_factory(); \
 		_common_set_conn_master_factory.masters.clear(); \
-		CjvxConnectionMaster::_terminate_master(); \
+		AYF::CjvxConnectionMaster::_terminate_master(); \
 	}
 
 
+
+} // namespace AYF
 #endif

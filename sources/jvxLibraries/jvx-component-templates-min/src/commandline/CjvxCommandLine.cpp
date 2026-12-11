@@ -1,6 +1,8 @@
 
 #include "commandline/CjvxCommandLine.h"
 
+namespace AYF {
+
 typedef enum
 {
 	JVX_COMMANDLINE_STATUS_START,
@@ -516,3 +518,5 @@ CjvxCommandLine::single_unmatched_index(jvxSize id, jvxApiString* retStr)
 	}
 	return JVX_ERROR_ID_OUT_OF_BOUNDS;
 }
+
+} // namespace AYF

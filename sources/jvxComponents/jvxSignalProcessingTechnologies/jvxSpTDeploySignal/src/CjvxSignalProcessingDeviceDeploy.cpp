@@ -20,8 +20,8 @@ CjvxSignalProcessingDeviceDeploy::activate()
 	{
 		CjvxSignalProcessingDeviceDeploy_genpcg::init_all();
 		CjvxSignalProcessingDeviceDeploy_genpcg::allocate_all();
-		CjvxSignalProcessingDeviceDeploy_genpcg::register_all(static_cast<CjvxProperties*>(this));
-		CjvxSignalProcessingDeviceDeploy_genpcg::register_callbacks(static_cast<CjvxProperties*>(this),
+		CjvxSignalProcessingDeviceDeploy_genpcg::register_all(static_cast<AYF::CjvxProperties*>(this));
+		CjvxSignalProcessingDeviceDeploy_genpcg::register_callbacks(static_cast<AYF::CjvxProperties*>(this),
 			get_interface_ptr, reinterpret_cast<jvxHandle*>(this),
 			NULL);
 	}
@@ -34,8 +34,8 @@ CjvxSignalProcessingDeviceDeploy::deactivate()
 	jvxErrorType res = AYF::CjvxFullMasterDevice::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
-		CjvxSignalProcessingDeviceDeploy_genpcg::unregister_callbacks(static_cast<CjvxProperties*>(this), NULL);
-		CjvxSignalProcessingDeviceDeploy_genpcg::unregister_all(static_cast<CjvxProperties*>(this));
+		CjvxSignalProcessingDeviceDeploy_genpcg::unregister_callbacks(static_cast<AYF::CjvxProperties*>(this), NULL);
+		CjvxSignalProcessingDeviceDeploy_genpcg::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		CjvxSignalProcessingDeviceDeploy_genpcg::deallocate_all();
 
 		res = AYF::CjvxFullMasterDevice::deactivate();

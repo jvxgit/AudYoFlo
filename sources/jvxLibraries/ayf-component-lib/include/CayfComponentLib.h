@@ -23,7 +23,7 @@
 class myLocalHost;
 class CayfComponentLibContainer;
 
-class CjvySimpleConnectorFactory : public IjvxConnectorFactory, public CjvxConnectorFactory
+class CjvySimpleConnectorFactory : public IjvxConnectorFactory, public AYF::CjvxConnectorFactory
 {
 private:
 	IjvxObject* objRef = nullptr;
@@ -40,12 +40,12 @@ public:
 
 		_common_set_conn_factory.input_connectors[newElmIn.theConnector] = newElmIn;
 		_common_set_conn_factory.output_connectors[newElmOut.theConnector] = newElmOut;
-		CjvxConnectorFactory::_activate_factory(objRef); 
+		AYF::CjvxConnectorFactory::_activate_factory(objRef); 
 	};
 
 	void deactivate()
 	{
-		CjvxConnectorFactory::_deactivate_factory();
+		AYF::CjvxConnectorFactory::_deactivate_factory();
 		_common_set_conn_factory.input_connectors.clear();
 		_common_set_conn_factory.output_connectors.clear();
 	};
@@ -71,7 +71,7 @@ public:
 	};
 };
 
-class CjvxSimpleConnectionMasterFactory: public IjvxConnectionMasterFactory, public CjvxConnectionMasterFactory
+class CjvxSimpleConnectionMasterFactory: public IjvxConnectionMasterFactory, public AYF::CjvxConnectionMasterFactory
 {
 private:
 	IjvxObject * objRef = nullptr;
@@ -116,16 +116,16 @@ public:
 
 class CayfComponentLib :
 	public IjvxNode,
-	public CjvxObject,
+	public AYF::CjvxObject,
 
 	// Input connector, output connector
 	public IjvxInputConnector, public IjvxOutputConnector, 
-	public CjvxInputOutputConnector,
+	public AYF::CjvxInputOutputConnector,
 
 	// master
-	public IjvxConnectionMaster, public CjvxConnectionMaster,
+	public IjvxConnectionMaster, public AYF::CjvxConnectionMaster,
 
-	public IjvxProperties, public CjvxProperties,
+	public IjvxProperties, public AYF::CjvxProperties,
 
 	//public IjvxComponentLib,
 

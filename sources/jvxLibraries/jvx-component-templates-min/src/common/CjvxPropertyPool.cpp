@@ -1,5 +1,7 @@
 #include "common/CjvxPropertyPool.h"
 
+namespace AYF {
+
 CjvxPropertyPool::CjvxPropertyPool()
 {
 }
@@ -353,3 +355,5 @@ CjvxPropertyPool::_report_property_changed(
 		} // if (category == JVX_PROPERTY_CATEGORY_PREDEFINED)
 	return JVX_ERROR_INVALID_ARGUMENT;
 }
+
+} // namespace AYF

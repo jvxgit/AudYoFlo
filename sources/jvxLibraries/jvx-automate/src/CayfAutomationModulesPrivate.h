@@ -8,7 +8,7 @@
 #include "CayfAutomationModulesSyncedIo.h"
 #include "CayfAutomationModulesSrc2SnkPreChain.h"
 
-class CjvxObjectLog;
+namespace AYF { class CjvxObjectLog; }
 
 namespace CayfAutomationModules
 {

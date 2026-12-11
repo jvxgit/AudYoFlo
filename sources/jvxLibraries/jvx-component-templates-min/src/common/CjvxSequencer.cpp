@@ -1,5 +1,7 @@
 #include "common/CjvxSequencer.h"
 
+namespace AYF {
+
 CjvxSequencer::CjvxSequencer()
 {
 
@@ -2509,3 +2511,4 @@ CjvxSequencer::_remove_sequencer_task(jvxSize uIdTask)
 	return JVX_ERROR_ELEMENT_NOT_FOUND;
 }
 
+} // namespace AYF

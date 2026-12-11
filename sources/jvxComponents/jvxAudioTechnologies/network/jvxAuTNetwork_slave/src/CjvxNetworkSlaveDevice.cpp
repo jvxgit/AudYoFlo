@@ -108,27 +108,27 @@ CjvxNetworkSlaveDevice::activate()
 
 		genNetworkSlave_device::init__integrateiplink__local_audio_config();
 		genNetworkSlave_device::allocate__integrateiplink__local_audio_config();
-		genNetworkSlave_device::register__integrateiplink__local_audio_config(static_cast<CjvxProperties*>(this));
+		genNetworkSlave_device::register__integrateiplink__local_audio_config(static_cast<AYF::CjvxProperties*>(this));
 
 		genNetworkSlave_device::init__integrateiplink__local_audio_state();
 		genNetworkSlave_device::allocate__integrateiplink__local_audio_state();
-		genNetworkSlave_device::register__integrateiplink__local_audio_state(static_cast<CjvxProperties*>(this));
+		genNetworkSlave_device::register__integrateiplink__local_audio_state(static_cast<AYF::CjvxProperties*>(this));
 
 		genNetworkSlave_device::init__profiling();
 		genNetworkSlave_device::allocate__profiling();
-		genNetworkSlave_device::register__profiling(static_cast<CjvxProperties*>(this));
+		genNetworkSlave_device::register__profiling(static_cast<AYF::CjvxProperties*>(this));
 
 		genNetworkSlave_device::init__integrateiplink__properties_running();
 		genNetworkSlave_device::allocate__integrateiplink__properties_running();
-		genNetworkSlave_device::register__integrateiplink__properties_running(static_cast<CjvxProperties*>(this));
+		genNetworkSlave_device::register__integrateiplink__properties_running(static_cast<AYF::CjvxProperties*>(this));
 
 		genNetworkSlave_device::init__properties_active();
 		genNetworkSlave_device::allocate__properties_active();
-		genNetworkSlave_device::register__properties_active(static_cast<CjvxProperties*>(this));
+		genNetworkSlave_device::register__properties_active(static_cast<AYF::CjvxProperties*>(this));
 
 		genNetworkSlave_device::init__timinglogtofile__properties_logtofile();
 		genNetworkSlave_device::allocate__timinglogtofile__properties_logtofile();
-		genNetworkSlave_device::register__timinglogtofile__properties_logtofile(static_cast<CjvxProperties*>(this), "jvxAuTMasterNetwork");
+		genNetworkSlave_device::register__timinglogtofile__properties_logtofile(static_cast<AYF::CjvxProperties*>(this), "jvxAuTMasterNetwork");
 
 		update_exposed_properties_no_lock();
 #if 0
@@ -267,22 +267,22 @@ CjvxNetworkSlaveDevice::deactivate()
 		get_configuration_tc(static_cast<IjvxConfiguration*>(this),
 			(_common_set_min.theDescription + genNetworkSlave_device::integrateiplink.properties_running.connectionType.value).c_str());
 
-		genNetworkSlave_device::unregister__timinglogtofile__properties_logtofile(static_cast<CjvxProperties*>(this));
+		genNetworkSlave_device::unregister__timinglogtofile__properties_logtofile(static_cast<AYF::CjvxProperties*>(this));
 		genNetworkSlave_device::deallocate__timinglogtofile__properties_logtofile();
 
-		genNetworkSlave_device::unregister__properties_active(static_cast<CjvxProperties*>(this));
+		genNetworkSlave_device::unregister__properties_active(static_cast<AYF::CjvxProperties*>(this));
 		genNetworkSlave_device::deallocate__properties_active();
 
-		genNetworkSlave_device::unregister__integrateiplink__properties_running(static_cast<CjvxProperties*>(this));
+		genNetworkSlave_device::unregister__integrateiplink__properties_running(static_cast<AYF::CjvxProperties*>(this));
 		genNetworkSlave_device::deallocate__integrateiplink__properties_running();
 
-		genNetworkSlave_device::unregister__profiling(static_cast<CjvxProperties*>(this));
+		genNetworkSlave_device::unregister__profiling(static_cast<AYF::CjvxProperties*>(this));
 		genNetworkSlave_device::deallocate__profiling();
 
-		genNetworkSlave_device::unregister__integrateiplink__local_audio_state(static_cast<CjvxProperties*>(this));
+		genNetworkSlave_device::unregister__integrateiplink__local_audio_state(static_cast<AYF::CjvxProperties*>(this));
 		genNetworkSlave_device::deallocate__integrateiplink__local_audio_state();
 		
-		genNetworkSlave_device::unregister__integrateiplink__local_audio_config(static_cast<CjvxProperties*>(this));
+		genNetworkSlave_device::unregister__integrateiplink__local_audio_config(static_cast<AYF::CjvxProperties*>(this));
 		genNetworkSlave_device::deallocate__integrateiplink__local_audio_config();
 
 		theEventLoop->event_clear(JVX_SIZE_UNSELECTED, NULL, static_cast<IjvxEventLoop_backend*>(this));
@@ -776,7 +776,7 @@ CjvxNetworkSlaveDevice::prepare()
 	if (res == JVX_NO_ERROR)
 	{
 
-		CjvxProperties::_update_properties_on_start();
+		AYF::CjvxProperties::_update_properties_on_start();
 		this->HjvxDataLogger_Otf::start();
 
 		// Set the processing parameters
@@ -899,7 +899,7 @@ CjvxNetworkSlaveDevice::postprocess()
 	{
 		this->HjvxDataLogger_Otf::stop();
 
-		CjvxProperties::_update_properties_on_stop();
+		AYF::CjvxProperties::_update_properties_on_stop();
 
 		this->_unlock_state();
 	}
@@ -1124,19 +1124,19 @@ CjvxNetworkSlaveDevice::procedeStateMachine(jvxProtocolHeader* hdr, jvxHandle* p
 
 				_lock_properties_local();
 
-				CjvxProperties::_update_property_access_type(
+				AYF::CjvxProperties::_update_property_access_type(
 					JVX_PROPERTY_ACCESS_READ_ONLY, 
 					genNetworkSlave_device::integrateiplink.local_audio_config.buffersize);
-				CjvxProperties::_update_property_access_type(
+				AYF::CjvxProperties::_update_property_access_type(
 					JVX_PROPERTY_ACCESS_READ_ONLY,
 					genNetworkSlave_device::integrateiplink.local_audio_config.samplerate);
-				CjvxProperties::_update_property_access_type(
+				AYF::CjvxProperties::_update_property_access_type(
 					JVX_PROPERTY_ACCESS_READ_ONLY,
 					genNetworkSlave_device::integrateiplink.local_audio_config.numberinputchannels);
-				CjvxProperties::_update_property_access_type(
+				AYF::CjvxProperties::_update_property_access_type(
 					JVX_PROPERTY_ACCESS_READ_ONLY,
 					genNetworkSlave_device::integrateiplink.local_audio_config.numberoutputchannels);
-				CjvxProperties::_update_property_access_type(
+				AYF::CjvxProperties::_update_property_access_type(
 					JVX_PROPERTY_ACCESS_READ_ONLY,
 					genNetworkSlave_device::integrateiplink.local_audio_config.audioformat);
 
@@ -1545,10 +1545,10 @@ CjvxNetworkSlaveDevice::start_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 	jvxProtocolHeader* theHeaderOut = NULL;
 	jvxSize sz;
 
-	res = CjvxConnectionMaster::_start_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	res = AYF::CjvxConnectionMaster::_start_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res != JVX_NO_ERROR)
 	{
-		resL = CjvxConnectionMaster::_stop_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+		resL = AYF::CjvxConnectionMaster::_stop_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 		assert(resL == JVX_NO_ERROR);
 		goto leave_error;
 	}
@@ -1684,7 +1684,7 @@ CjvxNetworkSlaveDevice::stop_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 		assert(0);
 	}
 
-	res = CjvxConnectionMaster::_stop_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	res = AYF::CjvxConnectionMaster::_stop_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res != JVX_NO_ERROR)
 	{
 		std::cout << "Stopping chain failed." << std::endl;

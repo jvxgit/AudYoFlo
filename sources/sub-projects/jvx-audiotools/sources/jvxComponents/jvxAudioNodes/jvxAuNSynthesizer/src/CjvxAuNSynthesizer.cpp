@@ -23,7 +23,7 @@ CjvxAuNSynthesizer::activate()
 	if(res == JVX_NO_ERROR)
 	{
 		jvx_factory_allocate_jvxIntegrateWaveGenerators(&myWaveGenerators);
-		res = myWaveGenerators->activate(static_cast<CjvxProperties*>(this), "WaveGenerators");
+		res = myWaveGenerators->activate(static_cast<AYF::CjvxProperties*>(this), "WaveGenerators");
 		myWaveGenerators->setParameters(
 				CjvxAudioNode_genpcg::properties_parameters.samplerate.value,
 				CjvxAudioNode_genpcg::properties_parameters.buffersize.value,

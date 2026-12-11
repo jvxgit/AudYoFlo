@@ -9,7 +9,7 @@
 
 #define JVX_SIMPLE_CRYPT_TOKEN "CRYP0"
 
-class CjvxSimpleDotfuscation: public IjvxCrypt, public CjvxObject
+class CjvxSimpleDotfuscation: public IjvxCrypt, public AYF::CjvxObject
 {
 public:
 

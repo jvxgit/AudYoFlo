@@ -296,9 +296,9 @@ CjvxAudioFFMpegReaderDevice::activate()
 	{
 		genFFMpegReader_device::init_all();
 		genFFMpegReader_device::allocate_all();
-		genFFMpegReader_device::register_all(static_cast<CjvxProperties*>(this));
+		genFFMpegReader_device::register_all(static_cast<AYF::CjvxProperties*>(this));
 		genFFMpegReader_device::register_callbacks(
-			static_cast<CjvxProperties*>(this),
+			static_cast<AYF::CjvxProperties*>(this),
 			set_config,
 			trigger_command,
 			reinterpret_cast<jvxHandle*>(this),
@@ -382,9 +382,9 @@ CjvxAudioFFMpegReaderDevice::deactivate()
 		}
 
 		genFFMpegReader_device::unregister_callbacks(
-			static_cast<CjvxProperties*>(this),
+			static_cast<AYF::CjvxProperties*>(this),
 			nullptr);
-		genFFMpegReader_device::unregister_all(static_cast<CjvxProperties*>(this));
+		genFFMpegReader_device::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genFFMpegReader_device::deallocate_all();
 		res = AYF::CjvxAudioDevice::deactivate();
 
@@ -641,9 +641,9 @@ CjvxAudioFFMpegReaderDevice::start_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb
 	statusOutput = processingState::JVX_STATUS_RUNNING;
 	genFFMpegReader_device::translate__monitor__file_status_to(statusOutput);
 
-	CjvxProperties::_start_property_report_collect(callMan);
-	CjvxProperties::add_property_report_collect(genFFMpegReader_device::monitor.file_status.descriptor.std_str());
-	CjvxProperties::_stop_property_report_collect(callMan);
+	AYF::CjvxProperties::_start_property_report_collect(callMan);
+	AYF::CjvxProperties::add_property_report_collect(genFFMpegReader_device::monitor.file_status.descriptor.std_str());
+	AYF::CjvxProperties::_stop_property_report_collect(callMan);
 
 	return res;
 leave_error:
@@ -660,9 +660,9 @@ CjvxAudioFFMpegReaderDevice::stop_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb)
 	genFFMpegReader_device::translate__monitor__file_status_to(statusOutput);
 
 	jvxCallManagerProperties callMan;
-	CjvxProperties::_start_property_report_collect(callMan);
-	CjvxProperties::add_property_report_collect(genFFMpegReader_device::monitor.file_status.descriptor.std_str());
-	CjvxProperties::_stop_property_report_collect(callMan);
+	AYF::CjvxProperties::_start_property_report_collect(callMan);
+	AYF::CjvxProperties::add_property_report_collect(genFFMpegReader_device::monitor.file_status.descriptor.std_str());
+	AYF::CjvxProperties::_stop_property_report_collect(callMan);
 
 
 	res = _stop_chain_master(JVX_CONNECTION_FEEDBACK_CALL_NULL);
@@ -966,7 +966,7 @@ JVX_PROPERTIES_FORWARD_C_CALLBACK_EXECUTE_FULL(CjvxAudioFFMpegReaderDevice, trig
 		}
 		genFFMpegReader_device::translate__monitor__file_status_to(statusOutput);
 		genFFMpegReader_device::command.togpause.value = false;
-		CjvxProperties::add_property_report_collect(genFFMpegReader_device::monitor.file_status.descriptor.std_str());
+		AYF::CjvxProperties::add_property_report_collect(genFFMpegReader_device::monitor.file_status.descriptor.std_str());
 	}
 
 	if (JVX_PROPERTY_CHECK_ID_CAT(ident.id, ident.cat, genFFMpegReader_device::command.close))

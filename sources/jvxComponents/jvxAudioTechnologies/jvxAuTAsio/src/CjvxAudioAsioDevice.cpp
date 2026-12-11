@@ -212,11 +212,11 @@ CjvxAudioAsioDevice::activate()
 	{
 		genAsio_device::init__properties_active();
 		genAsio_device::allocate__properties_active();
-		genAsio_device::register__properties_active(static_cast<CjvxProperties*>(this));
+		genAsio_device::register__properties_active(static_cast<AYF::CjvxProperties*>(this));
 
 		genAsio_device::init__properties_active_higher();
 		genAsio_device::allocate__properties_active_higher();
-		genAsio_device::register__properties_active_higher(static_cast<CjvxProperties*>(this));
+		genAsio_device::register__properties_active_higher(static_cast<AYF::CjvxProperties*>(this));
 		genAsio_device::properties_active_higher.loadpercent.isValid = false;
 
 		res = activateAsioProperties();
@@ -242,33 +242,33 @@ CjvxAudioAsioDevice::prepare()
 
 	if(res == JVX_NO_ERROR)
 	{
-		CjvxProperties::_lock_properties_local();
+		AYF::CjvxProperties::_lock_properties_local();
 
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
 			genAsio_device::properties_active.ratesselection);
 
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
 			genAsio_device::properties_active.sizesselection);
 
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
 			genAsio_device::properties_active.openasiocontrolpanel);
 
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
 			genAsio_device::properties_active.clocksourceselection);
 
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
 			genAsio_device::properties_active.latencyin);
 
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
 			genAsio_device::properties_active.latencyout);
 
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
 			genAsio_device::properties_active.supportstimeinfo);
 
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
 			genAsio_device::properties_active.controlThreads);
 
-		CjvxProperties::_unlock_properties_local();
+		AYF::CjvxProperties::_unlock_properties_local();
 
 	}
 	return(res);
@@ -280,33 +280,33 @@ CjvxAudioAsioDevice::postprocess()
 	jvxErrorType res = AYF::CjvxAudioDevice::postprocess();
 	if(res == JVX_NO_ERROR)
 	{
-		CjvxProperties::_lock_properties_local();
+		AYF::CjvxProperties::_lock_properties_local();
 
-		CjvxProperties::_undo_update_property_access_type(
+		AYF::CjvxProperties::_undo_update_property_access_type(
 			genAsio_device::properties_active.ratesselection);
 
-		CjvxProperties::_undo_update_property_access_type(
+		AYF::CjvxProperties::_undo_update_property_access_type(
 			genAsio_device::properties_active.sizesselection);
 
-		CjvxProperties::_undo_update_property_access_type(
+		AYF::CjvxProperties::_undo_update_property_access_type(
 			genAsio_device::properties_active.openasiocontrolpanel);
 
-		CjvxProperties::_undo_update_property_access_type(
+		AYF::CjvxProperties::_undo_update_property_access_type(
 			genAsio_device::properties_active.clocksourceselection);
 
-		CjvxProperties::_undo_update_property_access_type(
+		AYF::CjvxProperties::_undo_update_property_access_type(
 			genAsio_device::properties_active.latencyin);
 
-		CjvxProperties::_undo_update_property_access_type(
+		AYF::CjvxProperties::_undo_update_property_access_type(
 			genAsio_device::properties_active.latencyout);
 
-		CjvxProperties::_undo_update_property_access_type(
+		AYF::CjvxProperties::_undo_update_property_access_type(
 			genAsio_device::properties_active.supportstimeinfo);
 
-		CjvxProperties::_undo_update_property_access_type(
+		AYF::CjvxProperties::_undo_update_property_access_type(
 			genAsio_device::properties_active.controlThreads);
 
-		CjvxProperties::_unlock_properties_local();
+		AYF::CjvxProperties::_unlock_properties_local();
 	}
 	return(res);
 }
@@ -343,10 +343,10 @@ CjvxAudioAsioDevice::deactivate()
 
 		updateDependentVariables(-1, JVX_PROPERTY_CATEGORY_PREDEFINED, true);
 
-		genAsio_device::unregister__properties_active_higher(static_cast<CjvxProperties*>(this));
+		genAsio_device::unregister__properties_active_higher(static_cast<AYF::CjvxProperties*>(this));
 		genAsio_device::deallocate__properties_active_higher();
 
-		genAsio_device::unregister__properties_active(static_cast<CjvxProperties*>(this));
+		genAsio_device::unregister__properties_active(static_cast<AYF::CjvxProperties*>(this));
 		genAsio_device::deallocate__properties_active();
 	}
 	return(res);
@@ -1817,10 +1817,10 @@ CjvxAudioAsioDevice::start_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 	resL = start_chain_master_autostate(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	assert(resL == JVX_NO_ERROR);
 
-	res = CjvxConnectionMaster::_start_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	res = AYF::CjvxConnectionMaster::_start_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res != JVX_NO_ERROR)
 	{
-		resL = CjvxConnectionMaster::_stop_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+		resL = AYF::CjvxConnectionMaster::_stop_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 		assert(resL == JVX_NO_ERROR);
 		goto leave_error;
 	}
@@ -1858,7 +1858,7 @@ CjvxAudioAsioDevice::stop_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 	genAsio_device::properties_active_higher.loadpercent.value = 0;
 	genAsio_device::properties_active_higher.loadpercent.isValid = false;
 
-	res = CjvxConnectionMaster::_stop_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	res = AYF::CjvxConnectionMaster::_stop_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res != JVX_NO_ERROR)
 	{
 		std::cout << "Stopping chain failed." << std::endl;

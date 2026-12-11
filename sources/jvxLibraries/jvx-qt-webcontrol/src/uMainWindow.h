@@ -161,7 +161,7 @@ private:
 	IjvxHttpApi* httpRef;
 
 	QTimer* runTimer;
-	CjvxCommandLine commLine;
+	AYF::CjvxCommandLine commLine;
 
 	CjvxMainWindowControl theControl;
 

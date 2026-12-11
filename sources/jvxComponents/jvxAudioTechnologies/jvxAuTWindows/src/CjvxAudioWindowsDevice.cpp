@@ -32,7 +32,7 @@ CjvxAudioWindowsDevice::select(IjvxObject* owner)
 	{
 		genWindows_device::init__properties_selected();
 		genWindows_device::allocate__properties_selected();
-		genWindows_device::register__properties_selected(static_cast<CjvxProperties*>(this));
+		genWindows_device::register__properties_selected(static_cast<AYF::CjvxProperties*>(this));
 		_common_set_device.caps.selectable = false;
 
 		if (isInput)
@@ -60,7 +60,7 @@ CjvxAudioWindowsDevice::unselect()
 	jvxErrorType res = AYF::CjvxAudioDevice::unselect();
 	if (res == JVX_NO_ERROR)
 	{
-		genWindows_device::unregister__properties_selected(static_cast<CjvxProperties*>(this));
+		genWindows_device::unregister__properties_selected(static_cast<AYF::CjvxProperties*>(this));
 		genWindows_device::deallocate__properties_selected();
 		_common_set_device.caps.selectable = true;
 		if (_common_set_device.report)
@@ -83,14 +83,14 @@ CjvxAudioWindowsDevice::activate()
 	{
 		genWindows_device::init__properties_active();
 		genWindows_device::allocate__properties_active();
-		genWindows_device::register__properties_active(static_cast<CjvxProperties*>(this));
+		genWindows_device::register__properties_active(static_cast<AYF::CjvxProperties*>(this));
 
 		genWindows_device::init__properties_active_higher();
 		genWindows_device::allocate__properties_active_higher();
-		genWindows_device::register__properties_active_higher(static_cast<CjvxProperties*>(this));
+		genWindows_device::register__properties_active_higher(static_cast<AYF::CjvxProperties*>(this));
 		genWindows_device::properties_active_higher.loadpercent.isValid = false;
 
-		genWindows_device::register_callbacks(static_cast<CjvxProperties*>(this),
+		genWindows_device::register_callbacks(static_cast<AYF::CjvxProperties*>(this),
 			set_new_rate, reinterpret_cast<jvxHandle*>(this), nullptr);
 
 		// Start with 2 buffers on inputand 3 buffers on output side
@@ -119,7 +119,7 @@ CjvxAudioWindowsDevice::prepare()
 
 	if (res == JVX_NO_ERROR)
 	{        
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, genWindows_device::properties_active.ratesselection);
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, genWindows_device::properties_active.ratesselection);
 
 		//CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, genAlsa_device::properties_active.accessType.cat, genAlsa_device::properties_active.accessType.id);
 		//CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, genAlsa_device::properties_active.formatType.cat, genAlsa_device::properties_active.accessType.id);
@@ -139,7 +139,7 @@ CjvxAudioWindowsDevice::postprocess()
 	jvxErrorType resL;
 	if (res == JVX_NO_ERROR)
 	{
-		CjvxProperties::_undo_update_property_access_type(genWindows_device::properties_active.ratesselection);
+		AYF::CjvxProperties::_undo_update_property_access_type(genWindows_device::properties_active.ratesselection);
 		/*
 		CjvxProperties::_undo_update_property_access_type(genAlsa_device::properties_active.sizesselection.cat, genAlsa_device::properties_active.sizesselection.id);
 		CjvxProperties::_undo_update_property_access_type(genAlsa_device::properties_active.accessType.cat, genAlsa_device::properties_active.accessType.id);
@@ -161,12 +161,12 @@ CjvxAudioWindowsDevice::deactivate()
 		res = deactivate_wasapi_device();
 		assert(res == JVX_NO_ERROR);
 
-		genWindows_device::unregister__properties_active_higher(static_cast<CjvxProperties*>(this));
+		genWindows_device::unregister__properties_active_higher(static_cast<AYF::CjvxProperties*>(this));
 		genWindows_device::deallocate__properties_active_higher();
 
-		genWindows_device::unregister_callbacks(static_cast<CjvxProperties*>(this), nullptr);
+		genWindows_device::unregister_callbacks(static_cast<AYF::CjvxProperties*>(this), nullptr);
 
-		genWindows_device::unregister__properties_active(static_cast<CjvxProperties*>(this));
+		genWindows_device::unregister__properties_active(static_cast<AYF::CjvxProperties*>(this));
 		genWindows_device::deallocate__properties_active();
 
 		res = AYF::CjvxAudioDevice::deactivate();

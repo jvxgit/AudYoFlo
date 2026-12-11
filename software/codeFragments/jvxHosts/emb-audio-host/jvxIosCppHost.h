@@ -24,7 +24,7 @@ typedef jvxErrorType (*callback)(jvxIosBwdReportEvent commandId, void* priv_data
 class jvxIosCppHost: public IjvxReport, public IjvxReportOnConfig,
     public JVX_APPHOST_PRODUCT_CLASSNAME, public IjvxSequencer_report
 {
-    CjvxCommandLine commLine;
+    AYF::CjvxCommandLine commLine;
     struct
     {
         callback cb_entry;
@@ -52,8 +52,8 @@ class jvxIosCppHost: public IjvxReport, public IjvxReportOnConfig,
         jvxData progress;
     } stateRun;
     
-    CjvxRealtimeViewer viewer_props;
-    CjvxRealtimeViewer viewer_plots;
+    AYF::CjvxRealtimeViewer viewer_props;
+    AYF::CjvxRealtimeViewer viewer_plots;
     
 public:
 
@@ -114,10 +114,10 @@ public:
     jvxErrorType configureFromFile(const char* fName_config);
     
     jvxErrorType rtv_get_configuration(IjvxConfigProcessor* theReader, jvxHandle* ir, jvxFlagTag flagtag, IjvxHost* theHost, 
-		CjvxRealtimeViewer& theViewer, jvxRealtimeViewerType configurationType);
+		AYF::CjvxRealtimeViewer& theViewer, AYF::jvxRealtimeViewerType configurationType);
     
     jvxErrorType rtv_put_configuration(IjvxConfigProcessor* theReader, jvxHandle* ir, jvxFlagTag flagtag, IjvxHost* theHost, const char* fName, 
-		int lineno, std::vector<std::string>& warnings, CjvxRealtimeViewer& theViewer, jvxRealtimeViewerType configurationType);
+		int lineno, std::vector<std::string>& warnings, AYF::CjvxRealtimeViewer& theViewer, AYF::jvxRealtimeViewerType configurationType);
     
     jvxErrorType configurationToFile(const char* fName_config);
     

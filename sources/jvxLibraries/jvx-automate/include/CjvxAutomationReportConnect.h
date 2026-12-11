@@ -8,7 +8,7 @@
 class CjvxAutomationReportConnect :
 	public CjvxAutomationReport, public IjvxAutoDataConnect,
 	public CayfAutomationModules::CayfAutomationModuleHandler,
-	public IjvxSimpleComponent, public CjvxObject
+	public IjvxSimpleComponent, public AYF::CjvxObject
 {
 protected:
 

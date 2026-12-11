@@ -9,7 +9,7 @@
 
 #include "jvx_threads.h"
 
-class CjvxThreadController: public IjvxThreadController, public CjvxObject
+class CjvxThreadController: public IjvxThreadController, public AYF::CjvxObject
 {
 public:
 

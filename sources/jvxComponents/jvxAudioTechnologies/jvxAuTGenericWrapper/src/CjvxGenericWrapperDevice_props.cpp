@@ -2017,10 +2017,10 @@ CjvxGenericWrapperDevice::forwardPropertyRequest(
 	jvxErrorType resL = onInit.connectedDevice->request_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle**>(&theProps));
 	if ((resL == JVX_NO_ERROR) && theProps)
 	{
-		CjvxProperties::propAddressing addresses;
+		AYF::CjvxProperties::propAddressing addresses;
 		addresses.cast(&idProp);
 
-		propDescriptors descrs;
+		AYF::propDescriptors descrs;
 		descrs.cast(descr);
 
 		if (addresses.addrDescr)

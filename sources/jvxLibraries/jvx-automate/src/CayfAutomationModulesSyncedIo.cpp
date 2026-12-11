@@ -11,7 +11,7 @@ namespace CayfAutomationModules
 		const ayfConnectConfigSyncIo& cfgArg,
 		jvxBool allowPostConnection, 
 		jvxCBitField targetConnect, 
-		CjvxObjectLog* ptrLog)
+		AYF::CjvxObjectLog* ptrLog)
 	{
 		jvxErrorType res = CayfAutomationModulesCommon::activate(report, host, purpId, ptrLog);
 		cbPtr = cb;	

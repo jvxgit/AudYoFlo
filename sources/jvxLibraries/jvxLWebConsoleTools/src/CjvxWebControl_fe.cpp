@@ -302,7 +302,7 @@ CjvxWebControl_fe::report_process_event(TjvxEventLoopElement* theQueueElement)
 		}
 
 		assert(myWebServer.hdl);
-		resStart = start_webserver(myWebServer.hdl, myHostRef, static_cast<IjvxWebServerHost_hooks*>(this));
+		resStart = start_webserver(myWebServer.hdl, myHostRef, static_cast<AYF::IjvxWebServerHost_hooks*>(this));
 
 		// Request log file stream
 		jvx_init_text_log(embLog);

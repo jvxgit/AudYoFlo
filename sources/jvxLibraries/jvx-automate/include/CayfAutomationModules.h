@@ -2,7 +2,7 @@
 #define __CAYFAUTOMATIONMODULES_H__
 
 #include "jvx.h"
-class CjvxObjectLog;
+namespace AYF { class CjvxObjectLog; }
 
 #include "CayfAutomationModulesTypes.h"
 #include "CayfAutomationModulesHelper.h"
@@ -100,7 +100,7 @@ namespace CayfAutomationModules
 	public:
 		IjvxReport* reportRefPtr = nullptr;
 		IjvxHost* refHostRefPtr = nullptr;
-		CjvxObjectLog* objLogRefPtr = nullptr;
+		AYF::CjvxObjectLog* objLogRefPtr = nullptr;
 		jvxSize purposeId = JVX_SIZE_UNSELECTED;
 		jvxBool lockOperation = false;
 
@@ -112,7 +112,7 @@ namespace CayfAutomationModules
 		jvxErrorType activate(IjvxReport* report,
 			IjvxHost* host,
 			jvxSize purpId,
-			CjvxObjectLog* ptrLog);
+			AYF::CjvxObjectLog* ptrLog);
 
 		jvxErrorType deactivate();
 

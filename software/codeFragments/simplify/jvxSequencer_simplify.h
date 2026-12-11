@@ -5,35 +5,35 @@
 		// Return the current status of the sequencer
 	virtual jvxErrorType JVX_CALLINGCONVENTION state_sequencer(jvxState * stat)override
 	{
-		return(CjvxSequencer::_state_sequencer(stat));
+		return(AYF::CjvxSequencer::_state_sequencer(stat));
 	};
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION current_step_depth(jvxSize* stackDepth)override
 	{
-		return CjvxSequencer::_current_step_depth(stackDepth);
+		return AYF::CjvxSequencer::_current_step_depth(stackDepth);
 	};
 
 	// Reset all sequences
 	virtual jvxErrorType JVX_CALLINGCONVENTION reset_sequences()override
 	{
-		return(CjvxSequencer::_reset_sequences());
+		return(AYF::CjvxSequencer::_reset_sequences());
 	};
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION update_config_sequences()override
 	{
-		return(CjvxSequencer::_update_config_sequences());
+		return(AYF::CjvxSequencer::_update_config_sequences());
 	};
 
 	// Add a new - then empty - sequence
 	virtual jvxErrorType JVX_CALLINGCONVENTION add_sequence(const char* description, const char* label)override
 	{
-		return(CjvxSequencer::_add_sequence(description, label));
+		return(AYF::CjvxSequencer::_add_sequence(description, label));
 	};
 
 	// Remove a previously added sequence
 	virtual jvxErrorType JVX_CALLINGCONVENTION remove_sequence(jvxSize handleId)override
 	{
-		return(CjvxSequencer::_remove_sequence(handleId));
+		return(AYF::CjvxSequencer::_remove_sequence(handleId));
 	};
 
 	// Add a step element which is run
@@ -52,7 +52,7 @@
 		jvxCBitField assoc_mode = (jvxCBitField)-1,
 		jvxSize position = JVX_SIZE_UNSELECTED) override
 	{
-		return(CjvxSequencer::_insert_step_sequence_at(in_handleId_sequence,
+		return(AYF::CjvxSequencer::_insert_step_sequence_at(in_handleId_sequence,
 			tp, in_elementType, in_targetComponentType, description,in_functionId, timeout_ms, 
 			in_label_step, in_label_cond1, in_label_cond2, break_active, assoc_mode, position));
 	};
@@ -86,18 +86,18 @@
 	// Switch the order of two steps
 	virtual jvxErrorType JVX_CALLINGCONVENTION switch_steps_sequence(jvxSize in_handleId_sequence, jvxSequencerQueueType tp, jvxSize idx1, jvxSize idx2)override
 	{
-		return(CjvxSequencer::_switch_steps_sequence(in_handleId_sequence, tp, idx1, idx2));
+		return(AYF::CjvxSequencer::_switch_steps_sequence(in_handleId_sequence, tp, idx1, idx2));
 	};
 
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION trigger_abort_process()override
 	{
-		return(CjvxSequencer::_trigger_abort_process());
+		return(AYF::CjvxSequencer::_trigger_abort_process());
 	};
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION trigger_abort_sequence()override
 	{
-		return(CjvxSequencer::_trigger_abort_sequence());
+		return(AYF::CjvxSequencer::_trigger_abort_sequence());
 	};
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION enable_loop_process(jvxBool enable)override
@@ -108,24 +108,24 @@
 	// Wait for a certain process to complete
 	virtual jvxErrorType JVX_CALLINGCONVENTION acknowledge_completion_process()override
 	{
-		return(CjvxSequencer::_acknowledge_completion_process());
+		return(AYF::CjvxSequencer::_acknowledge_completion_process());
 	};
 
 	// Return the current status of the sequencer
 	virtual jvxErrorType JVX_CALLINGCONVENTION status_process(jvxSequencerStatus * status,jvxSize * seqId, jvxSequencerQueueType* qTp, 
 	jvxSize * stepId,jvxBool* loop_enabled)override
 	{
-		return(CjvxSequencer::_status_process(status, seqId,qTp, stepId,loop_enabled));
+		return(AYF::CjvxSequencer::_status_process(status, seqId,qTp, stepId,loop_enabled));
 	};
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION set_stepping_mode(jvxBool stepping_active, jvxBool stepping_break_active) override
 	{
-		return CjvxSequencer::_set_stepping_mode(stepping_active, stepping_break_active);
+		return AYF::CjvxSequencer::_set_stepping_mode(stepping_active, stepping_break_active);
 	};
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_stepping_mode(jvxBool* stepping_active, jvxBool* stepping_break_active) override
 	{
-		return CjvxSequencer::_get_stepping_mode(stepping_active, stepping_break_active);
+		return AYF::CjvxSequencer::_get_stepping_mode(stepping_active, stepping_break_active);
 	};
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION set_processing_mode(jvxCBitField mode)override
@@ -140,7 +140,7 @@
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION trigger_step_continue() override
 	{
-		return CjvxSequencer::_trigger_step_continue();
+		return AYF::CjvxSequencer::_trigger_step_continue();
 	};
 
 	// Browse registered sequences
@@ -178,7 +178,7 @@
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION set_sequence_default(jvxSize in_idxsequence) override
 	{
-		return(CjvxSequencer::_set_sequence_default(in_idxsequence));
+		return(AYF::CjvxSequencer::_set_sequence_default(in_idxsequence));
 	};
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION switch_sequences(jvxSize idx1, jvxSize idx2)override

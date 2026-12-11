@@ -66,7 +66,7 @@ namespace CayfAutomationModules
 			ayfAutoConnect_callbacks* cb,
 			jvxSize purpId,
 			const ayfConnectConfigSrc2SnkPreChain& cfg,
-			CjvxObjectLog* ptrLog = nullptr);
+			AYF::CjvxObjectLog* ptrLog = nullptr);
 
 		void create_bridges(
 			IjvxDataConnectionRule* theDataConnectionDefRuleHdl,

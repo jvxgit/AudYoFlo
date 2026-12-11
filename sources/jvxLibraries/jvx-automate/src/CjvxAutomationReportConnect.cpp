@@ -1,7 +1,7 @@
 #include "CjvxAutomationReportConnect.h"
 
 CjvxAutomationReportConnect::CjvxAutomationReportConnect(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxSimpleComponent*>(this));
 	_common_set.thisisme = static_cast<IjvxObject*>(this);
@@ -18,7 +18,7 @@ CjvxAutomationReportConnect::~CjvxAutomationReportConnect()
 jvxErrorType
 CjvxAutomationReportConnect::initialize(IjvxHiddenInterface* hostRef)
 {
-	return (CjvxObject::_initialize(hostRef));
+	return (AYF::CjvxObject::_initialize(hostRef));
 }
 
 jvxErrorType 

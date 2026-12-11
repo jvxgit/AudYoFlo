@@ -6,7 +6,7 @@
 #include "CjvxSockets.h"
 
 class CjvxNewSocket: public IjvxSocketsClient_report, public IjvxSocketsConnection_report, 
-	public IjvxConnection, public CjvxObject
+	public IjvxConnection, public AYF::CjvxObject
 {
 private:
 	CjvxSocketsClientFactory sFac;

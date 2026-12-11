@@ -1,22 +1,22 @@
 	virtual jvxErrorType JVX_CALLINGCONVENTION add_external_component(IjvxObject* theObj, IjvxGlobalInstance* theGlob, const char* locationDescription, 
 		jvxBool allowMultipleInstance, jvxInitObject_tp funcInit, jvxTerminateObject_tp funcTerm) override
 	{
-		return this->_add_external_component(static_cast<CjvxObject*>(this), theObj, theGlob, locationDescription, allowMultipleInstance, funcInit, funcTerm);
+		return this->_add_external_component(static_cast<AYF::CjvxObject*>(this), theObj, theGlob, locationDescription, allowMultipleInstance, funcInit, funcTerm);
 	};
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION remove_external_component(IjvxObject* theObj) override
 	{
-		return this->_remove_external_component(static_cast<CjvxObject*>(this), theObj);
+		return this->_remove_external_component(static_cast<AYF::CjvxObject*>(this), theObj);
 	};
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION set_external_report_target(IjvxReport* hdl) override
 	{
-		return this->_set_external_report_target(static_cast<CjvxObject*>(this), hdl);
+		return this->_set_external_report_target(static_cast<AYF::CjvxObject*>(this), hdl);
 	};
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION set_external_report_on_config(IjvxReportOnConfig* callbackStruct) override
 	{
-		return this->_set_external_report_on_config(static_cast<CjvxObject*>(this), callbackStruct);
+		return this->_set_external_report_on_config(static_cast<AYF::CjvxObject*>(this), callbackStruct);
 	};
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION add_external_report_state_switch(IjvxReportStateSwitch* callbackStruct, const char* tag) override
@@ -31,22 +31,22 @@
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION add_external_interface(jvxHandle* theHdl, jvxInterfaceType theIFacetype) override
 	{
-		return this->_add_external_interface(static_cast<CjvxObject*>(this), theHdl, theIFacetype);
+		return this->_add_external_interface(static_cast<AYF::CjvxObject*>(this), theHdl, theIFacetype);
 	};
 	 
 	virtual jvxErrorType JVX_CALLINGCONVENTION remove_external_interface(jvxHandle* theHdl, jvxInterfaceType theIFacetype) override
 	{
-		return this->_remove_external_interface(static_cast<CjvxObject*>(this), theHdl, theIFacetype);
+		return this->_remove_external_interface(static_cast<AYF::CjvxObject*>(this), theHdl, theIFacetype);
 	};
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION add_component_load_blacklist(jvxComponentType theTp, jvxBool targetBlacklist) override
 	{
-		return this->_add_component_load_blacklist(static_cast<CjvxObject*>(this), theTp, targetBlacklist);
+		return this->_add_component_load_blacklist(static_cast<AYF::CjvxObject*>(this), theTp, targetBlacklist);
 	};
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION remove_component_load_blacklist(jvxComponentType theTp, jvxBool targetBlacklist) override
 	{
-		return this->_remove_component_load_blacklist(static_cast<CjvxObject*>(this), theTp, targetBlacklist);
+		return this->_remove_component_load_blacklist(static_cast<AYF::CjvxObject*>(this), theTp, targetBlacklist);
 	};
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION set_component_load_filter_function(jvxLoadModuleFilterCallback regme, jvxHandle* priv) override

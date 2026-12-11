@@ -62,7 +62,7 @@ static bool matchesAny(const std::string& filename)
 }
 
 CjvxRs232::CjvxRs232(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected( JVX_COMPONENT_CONNECTION);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxConnection*>(this));
@@ -78,7 +78,7 @@ CjvxRs232::~CjvxRs232()
 {
 	// If we reach here, all ports MUST be closed
 	this->terminate();
-	CjvxObject::_terminate();
+	AYF::CjvxObject::_terminate();
 }
 
 jvxErrorType 
@@ -945,7 +945,7 @@ CjvxRs232::terminate()
 #endif
 			}
 			_system.thePorts.clear();
-			CjvxObject::_terminate(); // This modifies the state to NONE
+			AYF::CjvxObject::_terminate(); // This modifies the state to NONE
 		}
 		_system.refCount--;
 	}

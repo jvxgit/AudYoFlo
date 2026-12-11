@@ -1,5 +1,7 @@
 #include "common/CjvxRealtimeViewer.h"
 
+namespace AYF {
+
 CjvxRealtimeViewer::CjvxRealtimeViewer(allocateHandler theAllocater, deallocateHandler theDeallocater, copyHandler theCopier)
 	{
 		_content.theState = JVX_STATE_ACTIVE;
@@ -1762,3 +1764,5 @@ CjvxRealtimeViewer::~CjvxRealtimeViewer()
 		}
 		return(JVX_NO_ERROR);
 	};
+
+} // namespace AYF

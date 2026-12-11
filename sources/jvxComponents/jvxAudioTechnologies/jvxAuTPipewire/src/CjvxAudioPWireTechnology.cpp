@@ -24,7 +24,7 @@ CjvxAudioPWireTechnology::activate()
 	{
 		genPWire_technology::init_all();
 		genPWire_technology::allocate_all();
-		genPWire_technology::register_all(static_cast<CjvxProperties*>(this));
+		genPWire_technology::register_all(static_cast<AYF::CjvxProperties*>(this));
 	}
 	return res;
 }
@@ -35,7 +35,7 @@ CjvxAudioPWireTechnology::deactivate()
 	jvxErrorType res = AYF::CjvxMixedDevicesAudioTechnology<CjvxAudioPWireDevice>::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
-		genPWire_technology::unregister_all(static_cast<CjvxProperties*>(this));
+		genPWire_technology::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genPWire_technology::deallocate_all();
 		
 		AYF::CjvxMixedDevicesAudioTechnology<CjvxAudioPWireDevice>::deactivate();

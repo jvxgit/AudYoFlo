@@ -23,6 +23,8 @@
 
 #define ALLOW_TRIGGER_IN_STATE_ACTIVE
 
+namespace AYF {
+
 typedef enum
 {
 	JVX_REALTIME_VIEWER_VIEW_NONE = 0,
@@ -216,4 +218,6 @@ public:
 	
 };
 
+
+} // namespace AYF
 #endif

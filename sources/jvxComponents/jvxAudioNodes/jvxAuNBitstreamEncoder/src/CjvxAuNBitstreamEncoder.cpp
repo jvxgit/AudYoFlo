@@ -311,7 +311,7 @@ CjvxAuNBitstreamEncoder::activate_encoder()
 	theEncoderProps = reqInterface<IjvxProperties>(theEncoder);
 	if (theEncoderProps)
 	{
-		CjvxProperties::_register_sub_module(
+		AYF::CjvxProperties::_register_sub_module(
 			theEncoderProps,
 			1024,
 			"encoder",
@@ -335,7 +335,7 @@ CjvxAuNBitstreamEncoder::deactivate_encoder()
 		detach_component_chain("Encoder");
 		if (theEncoderProps)
 		{
-			CjvxProperties::_unregister_sub_module("encoder");
+			AYF::CjvxProperties::_unregister_sub_module("encoder");
 			retInterface<IjvxProperties>(theEncoder, theEncoderProps);
 		}
 		

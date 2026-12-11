@@ -3,6 +3,8 @@
 
 #include "jvx.h"
 
+namespace AYF {
+
 class CjvxObject;
 class CjvxConnectionMaster;
 
@@ -196,4 +198,6 @@ protected:
 };
 
 
+
+} // namespace AYF
 #endif

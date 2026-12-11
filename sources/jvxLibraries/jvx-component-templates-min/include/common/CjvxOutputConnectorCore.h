@@ -3,6 +3,8 @@
 
 #include "jvx.h"
 
+namespace AYF {
+
 class CjvxInputOutputConnectorCore;
 
 class CjvxOutputConnectorCore : public IjvxOutputConnectorMulti
@@ -113,4 +115,6 @@ public:
 	_common_set_ocon.theData_out.con_params.stat.latest_mess_hint = txt; \
 	_common_set_ocon.theData_out.con_params.stat.latest_test = res;
 
+
+} // namespace AYF
 #endif

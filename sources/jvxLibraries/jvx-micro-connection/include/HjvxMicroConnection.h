@@ -137,11 +137,11 @@ public:
 };
 
 class HjvxMicroConnection :	
-	public IjvxObject, protected CjvxObject,
-	public IjvxConnectorFactory, protected CjvxConnectorFactory,
-	public IjvxInputConnector, protected IjvxOutputConnector, protected CjvxInputOutputConnector,
-	public IjvxConnectionMaster, protected CjvxConnectionMaster,
-	public IjvxConnectionMasterFactory, protected CjvxConnectionMasterFactory
+	public IjvxObject, protected AYF::CjvxObject,
+	public IjvxConnectorFactory, protected AYF::CjvxConnectorFactory,
+	public IjvxInputConnector, protected IjvxOutputConnector, protected AYF::CjvxInputOutputConnector,
+	public IjvxConnectionMaster, protected AYF::CjvxConnectionMaster,
+	public IjvxConnectionMasterFactory, protected AYF::CjvxConnectionMasterFactory
 {
 public:
 

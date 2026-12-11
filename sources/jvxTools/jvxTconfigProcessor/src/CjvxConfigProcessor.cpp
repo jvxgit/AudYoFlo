@@ -26,7 +26,7 @@ FILE* logParseErrors = NULL;
 //=======================================================
 
 CjvxConfigProcessor::CjvxConfigProcessor(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_CONFIG_PROCESSOR);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxConfigProcessor*>(this));

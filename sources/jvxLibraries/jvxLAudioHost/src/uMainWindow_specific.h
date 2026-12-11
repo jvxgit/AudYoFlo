@@ -11,7 +11,7 @@ class configureHost_features;
 
 class uMainWindow_specific: 
 	public QMainWindow, // , public IjvxAutoDataConnect
-	public IjvxProperties, public CjvxProperties, public CjvxObjectMin,
+	public IjvxProperties, public AYF::CjvxProperties, public AYF::CjvxObjectMin,
 	public IjvxConfiguration, public genQtAudioHost
 {
 public:

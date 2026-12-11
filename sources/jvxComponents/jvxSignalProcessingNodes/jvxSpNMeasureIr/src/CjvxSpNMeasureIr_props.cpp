@@ -95,7 +95,7 @@ CjvxSpNMeasureIr::reconstruct_properties(jvxSize selMeasuresNew, jvxBool trigger
 	{
 		jvxCBitField prio = 0;
 		jvx_bitZSet(prio, JVX_REPORT_REQUEST_UPDATE_PROPERTY_VIEWER_FULL_SHIFT);
-		CjvxObject::_report_command_request(prio);
+		AYF::CjvxObject::_report_command_request(prio);
 	}
 }
 

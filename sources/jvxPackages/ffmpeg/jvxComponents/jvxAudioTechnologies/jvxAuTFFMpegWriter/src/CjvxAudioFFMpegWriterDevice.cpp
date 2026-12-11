@@ -274,9 +274,9 @@ CjvxAudioFFMpegWriterDevice::activate()
 	{
 		genFFMpegWriter_device::init_all();
 		genFFMpegWriter_device::allocate_all();
-		genFFMpegWriter_device::register_all(static_cast<CjvxProperties*>(this));
+		genFFMpegWriter_device::register_all(static_cast<AYF::CjvxProperties*>(this));
 		genFFMpegWriter_device::register_callbacks(
-			static_cast<CjvxProperties*>(this),
+			static_cast<AYF::CjvxProperties*>(this),
 			set_fixed, set_file_type,
 			reinterpret_cast<jvxHandle*>(this),
 			nullptr);
@@ -360,9 +360,9 @@ CjvxAudioFFMpegWriterDevice::deactivate()
 	if (res == JVX_NO_ERROR)
 	{
 		genFFMpegWriter_device::unregister_callbacks(
-			static_cast<CjvxProperties*>(this),
+			static_cast<AYF::CjvxProperties*>(this),
 			nullptr);
-		genFFMpegWriter_device::unregister_all(static_cast<CjvxProperties*>(this));
+		genFFMpegWriter_device::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genFFMpegWriter_device::deallocate_all();
 		res = AYF::CjvxAudioDevice::deactivate();
 

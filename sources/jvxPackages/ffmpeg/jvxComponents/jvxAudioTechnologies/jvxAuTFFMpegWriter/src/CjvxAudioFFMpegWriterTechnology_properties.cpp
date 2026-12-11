@@ -210,9 +210,9 @@ CjvxAudioFFMpegWriterTechnology::update_local_properties(jvxBool trig_host, jvxS
 		this->_request_command(CjvxReportCommandRequest_id(
 			jvxReportCommandRequest::JVX_REPORT_COMMAND_REQUEST_UPDATE_PROPERTY,
 			_common_set.theComponentType,
-			CjvxProperties::property_changed_descriptor_tag_add(lval < std::string>( genFFMpegWriter_technology::file_params.file_sub_type.descriptor.std_str())).c_str()));
+			AYF::CjvxProperties::property_changed_descriptor_tag_add(lval < std::string>( genFFMpegWriter_technology::file_params.file_sub_type.descriptor.std_str())).c_str()));
 
-		CjvxProperties::add_property_report_collect(genFFMpegWriter_technology::file_params.file_sub_type.descriptor.std_str(), true);
+		AYF::CjvxProperties::add_property_report_collect(genFFMpegWriter_technology::file_params.file_sub_type.descriptor.std_str(), true);
 
 		this->_report_command_request((jvxCBitField)1 << JVX_REPORT_REQUEST_UPDATE_WINDOW_SHIFT);
 		this->_report_property_has_changed(

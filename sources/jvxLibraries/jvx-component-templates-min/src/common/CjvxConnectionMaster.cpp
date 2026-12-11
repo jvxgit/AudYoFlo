@@ -5,6 +5,8 @@
 #include "CjvxJson.h"
 #endif
 
+namespace AYF {
+
 CjvxConnectionMaster::CjvxConnectionMaster()
 	{
 		_common_set_ld_master.object = NULL;
@@ -817,3 +819,5 @@ CjvxConnectionMaster::~CjvxConnectionMaster()
 	}
 
 	
+
+} // namespace AYF

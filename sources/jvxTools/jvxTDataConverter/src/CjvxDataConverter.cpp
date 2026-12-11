@@ -6,7 +6,7 @@
 #define QUANT_DOUBLE(a) (a>0.0?a+0.5:a-0.5)
 
 CjvxDataConverter::CjvxDataConverter(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_DATACONVERTER);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDataConverter*>(this));
@@ -23,15 +23,15 @@ CjvxDataConverter::~CjvxDataConverter()
 jvxErrorType 
 	CjvxDataConverter::initialize(IjvxHiddenInterface* hostRef)
 {
-	jvxErrorType res = CjvxObject::_initialize(hostRef);
+	jvxErrorType res = AYF::CjvxObject::_initialize(hostRef);
 	if(res == JVX_NO_ERROR)
 	{
-		res = CjvxObject::_select();
+		res = AYF::CjvxObject::_select();
 	}
 
 	if(res == JVX_NO_ERROR)
 	{
-		res = CjvxObject::_activate();
+		res = AYF::CjvxObject::_activate();
 	}
 	return(res);
 }
@@ -40,10 +40,10 @@ jvxErrorType
 jvxErrorType
 CjvxDataConverter::prepare(jvxDataFormat inForm, jvxDataFormat outForm)
 {
-	jvxErrorType res = CjvxObject::_prepare();
+	jvxErrorType res = AYF::CjvxObject::_prepare();
 	if(res == JVX_NO_ERROR)
 	{
-		res = CjvxObject::_start();
+		res = AYF::CjvxObject::_start();
 	}
 
 	if(res == JVX_NO_ERROR)
@@ -193,10 +193,10 @@ CjvxDataConverter::process(const jvxHandle* fldIn, jvxHandle* fldOut, jvxSize nu
 jvxErrorType 
 CjvxDataConverter::postprocess()
 {
-	jvxErrorType res = CjvxObject::_stop();
+	jvxErrorType res = AYF::CjvxObject::_stop();
 	if(res == JVX_NO_ERROR)
 	{
-		res = CjvxObject::_postprocess();
+		res = AYF::CjvxObject::_postprocess();
 	}
 
 	if(res == JVX_NO_ERROR)
@@ -217,9 +217,9 @@ CjvxDataConverter::terminate()
 
 	if(_common_set_min.theState == JVX_STATE_ACTIVE)
 	{
-		CjvxObject::_deactivate();
-		CjvxObject::_unselect();
-		CjvxObject::_terminate();
+		AYF::CjvxObject::_deactivate();
+		AYF::CjvxObject::_unselect();
+		AYF::CjvxObject::_terminate();
 	}
 	return(JVX_NO_ERROR);
 }

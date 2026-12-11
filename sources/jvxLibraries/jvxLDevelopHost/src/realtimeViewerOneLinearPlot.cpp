@@ -8,7 +8,7 @@
 /**
  * Constructor: Set section and group id and also the realtime update callbacks.
  *///==================================================================================================
-realtimeViewerOneLinearPlot::realtimeViewerOneLinearPlot(realtimeViewerPlots* parent, IjvxHost* hostRef, CjvxRealtimeViewer* rtvRef, IjvxReport* report, 
+realtimeViewerOneLinearPlot::realtimeViewerOneLinearPlot(realtimeViewerPlots* parent, IjvxHost* hostRef, AYF::CjvxRealtimeViewer* rtvRef, IjvxReport* report, 
 	jvxSize sectionId, jvxSize groupId, jvxComponentIdentification* tpAllI):
 	QWidget(parent), realtimeViewer_base("realtimeViewerOneProperty", hostRef, rtvRef, report), tpAll(tpAllI)
 {
@@ -493,7 +493,7 @@ realtimeViewerOneLinearPlot::addPlot_core()
 	jvx_propertyReferenceTriple theTriple;
 	jvxCallManagerProperties callGate;
 
-	static_initData(&propsItem, sizeof(jvxRealtimeViewerPropertyPlotItem), JVX_REALTIME_PRIVATE_MEMORY_LINEAR_PLOT_ITEM);
+	static_initData(&propsItem, sizeof(jvxRealtimeViewerPropertyPlotItem), AYF::JVX_REALTIME_PRIVATE_MEMORY_LINEAR_PLOT_ITEM);
 
 	propsItem.color = selection.plotColorId;
 	propsItem.width = selection.plotWidthId;
@@ -545,7 +545,7 @@ realtimeViewerOneLinearPlot::addPlot_core()
 			}
 			res = references.theRef->_insert_item_in_group_in_section(references.sectionId, references.groupId, selection.tpV, 
 				selection.y.inPropIdComponent, selection.plotSelection, selection.description,
-				&propsItem, sizeof(jvxRealtimeViewerPropertyPlotItem), JVX_REALTIME_PRIVATE_MEMORY_LINEAR_PLOT_ITEM);
+				&propsItem, sizeof(jvxRealtimeViewerPropertyPlotItem), AYF::JVX_REALTIME_PRIVATE_MEMORY_LINEAR_PLOT_ITEM);
 			if(res != JVX_NO_ERROR)
 			{
 				references.report->report_simple_text_message("Failed to call <_insert_item_in_group_in_section> in <realtimeViewerOneLinearPlot::buttonPushed_edit_plot>", JVX_REPORT_PRIORITY_ERROR);

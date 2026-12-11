@@ -138,7 +138,7 @@ public:
 			jvxSize desired_mq_size = 0;
 			resL = theControl.init(hdlProcObj, fname_config,
 				static_cast<IjvxFlexibleTextControlDevice_interact*>(this),
-				static_cast<CjvxProperties*>(this), errs,
+				static_cast<AYF::CjvxProperties*>(this), errs,
 				&desired_mq_size, true);
 			if (resL == JVX_NO_ERROR)
 			{

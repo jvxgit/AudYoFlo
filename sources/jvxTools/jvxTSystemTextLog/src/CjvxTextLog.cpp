@@ -49,7 +49,7 @@ static void prefilterEntriesJson(CjvxJsonElementList& elmLst, std::string& txtSt
 /**
  * Constructor: Set all variables to zero
  *///==============================================
-CjvxTextLog::CjvxTextLog(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+CjvxTextLog::CjvxTextLog(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_SYSTEM_TEXT_LOG);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxTextLog*>(this));

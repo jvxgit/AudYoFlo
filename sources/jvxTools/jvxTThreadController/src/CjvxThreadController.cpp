@@ -9,7 +9,7 @@
  * Constructor: Set all into uninitialized.
  *///===================================================
 CjvxThreadController::CjvxThreadController(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected( JVX_COMPONENT_THREADCONTROLLER);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxThreadController*>(this));
@@ -37,7 +37,7 @@ CjvxThreadController::initialize(IjvxHiddenInterface* hostRef)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	JVX_AFFINITY_MASK procAffMask = 0, systemAffinityMask = 0;
-	res = CjvxObject::_initialize(hostRef);
+	res = AYF::CjvxObject::_initialize(hostRef);
 	if(res == JVX_NO_ERROR)
 	{
 		runtime.myHandle = JVX_INVALID_HANDLE_VALUE;
@@ -107,10 +107,10 @@ CjvxThreadController::activate()
 	std::vector<oneThreadObject> newListTs;
 	std::string errMessage;
 
-	res = CjvxObject::_select();
+	res = AYF::CjvxObject::_select();
 	if(res == JVX_NO_ERROR)
 	{
-		res = CjvxObject::_activate();
+		res = AYF::CjvxObject::_activate();
 		if(res == JVX_NO_ERROR)
 		{
 			HKEY key;
@@ -424,7 +424,7 @@ CjvxThreadController::prepare()
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	std::string errMessage;
-	res = CjvxObject::_prepare();
+	res = AYF::CjvxObject::_prepare();
 	if(res == JVX_NO_ERROR)
 	{
 		//BOOL resL = SetPriorityClass(runtime.myHandle, HIGH_PRIORITY_CLASS);
@@ -585,7 +585,7 @@ CjvxThreadController::post_process()
 	std::vector<oneThreadObject> lstThreadsNew;
 	std::string err;
 
-	res = CjvxObject::_postprocess();
+	res = AYF::CjvxObject::_postprocess();
 	if(res == JVX_NO_ERROR)
 	{
 		SetPriorityClass(runtime.myHandle, NORMAL_PRIORITY_CLASS);
@@ -656,7 +656,7 @@ CjvxThreadController::deactivate()
 	jvxErrorType res = JVX_ERROR_WRONG_STATE;
 	JVX_PROCESS_HANDLE hdl;
 	JVX_GET_PROCESS_AFFINITY_RESULT result = JVX_GET_PROCESS_AFFINITY_SUCCESS;
-	res = CjvxObject::_deactivate();
+	res = AYF::CjvxObject::_deactivate();
 	if(res == JVX_NO_ERROR)
 	{
 		for(i = 0; i < runtime.lstProcesses.size(); i++)
@@ -683,7 +683,7 @@ CjvxThreadController::terminate()
 	{
 		this->_unselect();
 	}
-	CjvxObject::_terminate();
+	AYF::CjvxObject::_terminate();
 	return(JVX_NO_ERROR);
 }
 

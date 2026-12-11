@@ -80,8 +80,8 @@ private:
 	} subWidgets;
 
 
-	CjvxRealtimeViewer viewer_props;
-	CjvxRealtimeViewer viewer_plots;
+	AYF::CjvxRealtimeViewer viewer_props;
+	AYF::CjvxRealtimeViewer viewer_plots;
 
 	configureQtAudioHost_features theHostFeatures;
 
@@ -93,7 +93,7 @@ private:
 	jvxInt32 progress;
 	jvxTimeStampData tstamp;
 
-	CjvxCommandLine commLine;
+	AYF::CjvxCommandLine commLine;
 
 	CjvxMainWindowControl theControl;
 	CjvxQtEventLoop theEventLoop;
@@ -182,9 +182,9 @@ public:
 	*/
 
 	jvxErrorType rtv_get_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost, CjvxRealtimeViewer& theViewer, jvxRealtimeViewerType configurationType);
+		IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost, AYF::CjvxRealtimeViewer& theViewer, AYF::jvxRealtimeViewerType configurationType);
 	jvxErrorType rtv_put_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost, const char* fName, int lineno, std::vector<std::string>& warnings, CjvxRealtimeViewer& theViewer, jvxRealtimeViewerType configurationType);
+		IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost, const char* fName, int lineno, std::vector<std::string>& warnings, AYF::CjvxRealtimeViewer& theViewer, AYF::jvxRealtimeViewerType configurationType);
 
 	virtual void report_widget_closed(QWidget* theClosedWidget) override;
 	virtual void report_widget_specific(jvxSize id, jvxHandle* spec) override;

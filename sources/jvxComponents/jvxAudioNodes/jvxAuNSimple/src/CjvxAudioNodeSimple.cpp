@@ -23,7 +23,7 @@ CjvxAudioNodeSimple::activate()
 	{
 		genSimple_node::init__properties_active();
 		genSimple_node::allocate__properties_active();
-		genSimple_node::register__properties_active(static_cast<CjvxProperties*>(this));
+		genSimple_node::register__properties_active(static_cast<AYF::CjvxProperties*>(this));
 	}
 	return(res);
 };
@@ -34,7 +34,7 @@ CjvxAudioNodeSimple::deactivate()
 	jvxErrorType res = AYF::CjvxAudioNode::deactivate();
 	if(res == JVX_NO_ERROR)
 	{
-		genSimple_node::unregister__properties_active(static_cast<CjvxProperties*>(this));
+		genSimple_node::unregister__properties_active(static_cast<AYF::CjvxProperties*>(this));
 		genSimple_node::deallocate__properties_active();
 	}
 	return(res);

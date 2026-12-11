@@ -41,21 +41,21 @@ CjvxSpNSynchronize_sec::activate()
 		0);
 	
 	// Activate the master function
-	CjvxConnectionMaster::_init_master(static_cast<CjvxObject*>(referencePtr), 
+	AYF::CjvxConnectionMaster::_init_master(static_cast<AYF::CjvxObject*>(referencePtr), 
 		"sec-audio-master", static_cast<IjvxConnectionMasterFactory*>(this)); 
 	oneMasterElement newElm; 
 	newElm.descror = "sec-audio-master";
 	newElm.theMaster = static_cast<IjvxConnectionMaster*>(this); 
 	_common_set_conn_master_factory.masters[newElm.theMaster] = newElm; 
-	CjvxConnectionMasterFactory::_activate_master_factory(referencePtr); 
+	AYF::CjvxConnectionMasterFactory::_activate_master_factory(referencePtr); 
 
 	// Note: the connection between master and output connector will be established on first connect
 
 	// Register properties on the synchronous side. Add prefix AND register as non-system properties
 	node_input.initialize(
-		static_cast<CjvxProperties*>(referencePtr), "sec-in", true);
+		static_cast<AYF::CjvxProperties*>(referencePtr), "sec-in", true);
 	node_output.initialize(
-		static_cast<CjvxProperties*>(referencePtr), "sec-out", true);
+		static_cast<AYF::CjvxProperties*>(referencePtr), "sec-out", true);
 
 }
 
@@ -65,9 +65,9 @@ CjvxSpNSynchronize_sec::deactivate()
 	node_input.terminate();
 	node_output.terminate();
 
-	CjvxConnectionMasterFactory::_deactivate_master_factory();
+	AYF::CjvxConnectionMasterFactory::_deactivate_master_factory();
 	_common_set_conn_master_factory.masters.erase(this);
-	CjvxConnectionMaster::_terminate_master();
+	AYF::CjvxConnectionMaster::_terminate_master();
 
 	AYF::CjvxSingleInputConnector::deactivate();
 	AYF::CjvxSingleOutputConnector::deactivate();

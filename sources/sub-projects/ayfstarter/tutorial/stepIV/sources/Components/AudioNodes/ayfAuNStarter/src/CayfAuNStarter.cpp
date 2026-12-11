@@ -31,15 +31,15 @@ CayfAuNStarter::activate()
 		// Added for step III
 		genStarter_node::init_all();
 		genStarter_node::allocate_all();
-		genStarter_node::register_all(static_cast<CjvxProperties*>(this));
+		genStarter_node::register_all(static_cast<AYF::CjvxProperties*>(this));
 
-		genStarter_node::associate__properties(static_cast<CjvxProperties*>(this),
+		genStarter_node::associate__properties(static_cast<AYF::CjvxProperties*>(this),
 			&processing_lib.prmAsync.volume, 1);
 
-		genStarter_node::register_callbacks(static_cast<CjvxProperties*>(this), cb_async_set, this);
+		genStarter_node::register_callbacks(static_cast<AYF::CjvxProperties*>(this), cb_async_set, this);
 
 #ifdef JVX_EXTERNAL_CALL_ENABLED
-		genStarter_node::associate__develop__config(static_cast<CjvxProperties*>(this), 
+		genStarter_node::associate__develop__config(static_cast<AYF::CjvxProperties*>(this), 
 			&config.skip_involve_ccode, 1,
 			&config.matlab_profiling_enabled, 1,
 			&processing_lib.prmInit.bsize, 1);
@@ -56,12 +56,12 @@ CayfAuNStarter::deactivate()
 	if (res == JVX_NO_ERROR)
 	{
 #ifdef JVX_EXTERNAL_CALL_ENABLED
-		genStarter_node::deassociate__develop__config(static_cast<CjvxProperties*>(this));
+		genStarter_node::deassociate__develop__config(static_cast<AYF::CjvxProperties*>(this));
 #endif
 		// Added for step III
-		genStarter_node::unregister_callbacks(static_cast<CjvxProperties*>(this));
-		genStarter_node::deassociate__properties(static_cast<CjvxProperties*>(this));
-		genStarter_node::unregister_all(static_cast<CjvxProperties*>(this));
+		genStarter_node::unregister_callbacks(static_cast<AYF::CjvxProperties*>(this));
+		genStarter_node::deassociate__properties(static_cast<AYF::CjvxProperties*>(this));
+		genStarter_node::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genStarter_node::deallocate_all();
 			
 		res = AYF_AUDIO_NODE_BASE_CLASS::deactivate();

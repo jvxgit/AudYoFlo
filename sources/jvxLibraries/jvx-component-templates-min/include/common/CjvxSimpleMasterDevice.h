@@ -10,6 +10,8 @@
 #include "common/CjvxInputOutputConnector.h"
 #include "common/CjvxConnectorFactory.h"
 
+namespace AYF {
+
 class CjvxSimpleMasterDevice :
 	public IjvxDevice, public CjvxDevice, public CjvxObject,
 	public IjvxConnectorFactory, public CjvxConnectorFactory,
@@ -115,5 +117,7 @@ public:
 	// =====================================================================
 #include "codeFragments/simplify/jvxDevice_simplify.h"
 };
+
+} // namespace AYF
 
 #endif

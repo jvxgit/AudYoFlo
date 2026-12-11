@@ -6,7 +6,7 @@
 
 class CjvxSectionOriginList;
 
-class CjvxConfigProcessor: public IjvxConfigProcessor, public CjvxObject
+class CjvxConfigProcessor: public IjvxConfigProcessor, public AYF::CjvxObject
 {
 public:
 

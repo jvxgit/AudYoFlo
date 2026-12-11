@@ -47,7 +47,7 @@ protected:
 
 	jvxSize uniqueId;
 
-	CjvxProperties* propRef;
+	AYF::CjvxProperties* propRef;
 	std::string propPrefix;
 
 public:
@@ -55,7 +55,7 @@ public:
 
 	~CjvxIntegrateWaveGenerators();
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION activate(CjvxProperties* theProps, const char* propertyPrefix)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION activate(AYF::CjvxProperties* theProps, const char* propertyPrefix)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION  deactivate()override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION  setParameters(jvxInt32 rate_param, jvxSize bSize_param, jvxInt32 numchans_param,

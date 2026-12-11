@@ -19,7 +19,7 @@
 // ============================================================================
 
 class CjvxWebControl_fe: public IjvxEventLoop_frontend_ctrl,
-	public CjvxWebServerHost, public IjvxWebServerHost_hooks,
+	public AYF::CjvxWebServerHost, public AYF::IjvxWebServerHost_hooks,
 	public IjvxEventLoop_backend, public IjvxReport, public IjvxConfigurationExtender_report,
 	public IjvxReportSystemForward	
 	//public IjvxEventLoop_threadcleanup

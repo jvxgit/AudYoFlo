@@ -117,7 +117,7 @@ private:
 
 	configureQtDevelopHost_features theHostFeatures;
 
-	CjvxCommandLine commLine;
+	AYF::CjvxCommandLine commLine;
 	CjvxMainWindowControl theControl;
 	CjvxQtEventLoop theEventLoop;
 	

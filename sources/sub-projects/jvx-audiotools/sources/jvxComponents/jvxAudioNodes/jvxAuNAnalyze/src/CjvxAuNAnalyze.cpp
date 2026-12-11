@@ -40,7 +40,7 @@ CjvxAuNAnalyze::activate()
 	{
 		genAnalyzeAudio_node::init_all();
 		genAnalyzeAudio_node::allocate_all();
-		genAnalyzeAudio_node::register_all(static_cast<CjvxProperties*>(this));
+		genAnalyzeAudio_node::register_all(static_cast<AYF::CjvxProperties*>(this));
 
 		genAnalyzeAudio_node::associate__expose_plot__visual_data_plot(this, 
 
@@ -76,7 +76,7 @@ CjvxAuNAnalyze::deactivate()
 	{
 		genAnalyzeAudio_node::deassociate__expose_plot__visual_data_plot(this);
 		genAnalyzeAudio_node::unregister_callbacks(this);
-		genAnalyzeAudio_node::unregister_all(static_cast<CjvxProperties*>(this));
+		genAnalyzeAudio_node::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genAnalyzeAudio_node::deallocate_all();
 		AYF::CjvxBareNode1io::deactivate();
 	}

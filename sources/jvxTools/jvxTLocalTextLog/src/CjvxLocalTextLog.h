@@ -4,7 +4,7 @@
 #include "jvx.h"
 #include "common/CjvxObject.h"
 
-class CjvxLocalTextLog: public IjvxLocalTextLog, public CjvxObject
+class CjvxLocalTextLog: public IjvxLocalTextLog, public AYF::CjvxObject
 {
 	struct
 	{

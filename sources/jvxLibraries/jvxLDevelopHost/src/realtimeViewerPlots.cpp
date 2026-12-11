@@ -4,7 +4,7 @@
 //#include "realtimeViewerOnePolarPlot.h"
 #include "realtimeViewer_helpers.h"
 
-realtimeViewerPlots::realtimeViewerPlots(QWidget* parent, CjvxRealtimeViewer* theRef, IjvxHost* hostRef, std::string& descr, jvxSize sectionId, 
+realtimeViewerPlots::realtimeViewerPlots(QWidget* parent, AYF::CjvxRealtimeViewer* theRef, IjvxHost* hostRef, std::string& descr, jvxSize sectionId, 
 	IjvxReport* report, jvxComponentIdentification*tpAllI): QWidget(parent),
 	realtimeViewer_base("realtimeViewerOneProperty", hostRef, theRef, report), tpAll(tpAllI)
 {
@@ -55,7 +55,7 @@ realtimeViewerPlots::cleanBeforeDelete()
 void 
 realtimeViewerPlots::updateWindow()
 {
-	jvxRealtimeViewerGroupType tp;
+	AYF::jvxRealtimeViewerGroupType tp;
 	std::string descr;
 	int id = tabWidget_plots->currentIndex();
 	references.theRef->_description_group_in_section(references.sectionId, id, tp, descr);
@@ -96,7 +96,7 @@ realtimeViewerPlots::updateWindow_redraw_all()
 {
 	jvxSize i;
 	jvxSize numGs = 0, numIs = 0;
-	jvxRealtimeViewerGroupType tp = JVX_REALTIME_VIEWER_GROUP_NONE;
+	AYF::jvxRealtimeViewerGroupType tp = AYF::JVX_REALTIME_VIEWER_GROUP_NONE;
 	std::string descr;
 	realtimeViewerOneLinearPlot* theLinearPlot = NULL;
 	realtimeViewerTDSPlot* theLinearCircPlot = NULL;
@@ -117,17 +117,17 @@ realtimeViewerPlots::updateWindow_redraw_all()
 
 	for(i = 0 ; i < numGs; i++)
 	{
-		tp = JVX_REALTIME_VIEWER_GROUP_NONE;
+		tp = AYF::JVX_REALTIME_VIEWER_GROUP_NONE;
 		references.theRef->_description_group_in_section(references.sectionId, i, tp, descr);
 
 		switch(tp)
 		{
-		case JVX_REALTIME_VIEWER_GROUP_LINEAR_PLOT:
+		case AYF::JVX_REALTIME_VIEWER_GROUP_LINEAR_PLOT:
 			theLinearPlot = new realtimeViewerOneLinearPlot(this, references.theHostRef, references.theRef, references.report, references.sectionId, i, tpAll);
 			theLinearPlot->init();
 			tabWidget_plots->addTab(theLinearPlot, descr.c_str());
 			break;
-		case JVX_REALTIME_VIEWER_GROUP_CIRC_PLOT:
+		case AYF::JVX_REALTIME_VIEWER_GROUP_CIRC_PLOT:
 			theLinearCircPlot = new realtimeViewerTDSPlot(this, references.theHostRef, references.theRef, references.report, references.sectionId, i, tpAll);
 			theLinearCircPlot->init();
 			tabWidget_plots->addTab(theLinearCircPlot, descr.c_str());
@@ -154,8 +154,8 @@ realtimeViewerPlots::buttonPushed_add_lin_plot()
 	groupProps.xmin = 0.0;
 	groupProps.ymax = 1.0;
 	groupProps.ymin = -1.0;
-	references.theRef->_insert_group_in_section(references.sectionId, JVX_SIZE_UNSELECTED, "", JVX_REALTIME_VIEWER_GROUP_LINEAR_PLOT, &groupProps, sizeof(jvxRealtimeViewerPropertyPlotGroup), 
-		JVX_REALTIME_PRIVATE_MEMORY_LINEAR_PLOT_GROUP);
+	references.theRef->_insert_group_in_section(references.sectionId, JVX_SIZE_UNSELECTED, "", AYF::JVX_REALTIME_VIEWER_GROUP_LINEAR_PLOT, &groupProps, sizeof(jvxRealtimeViewerPropertyPlotGroup), 
+		AYF::JVX_REALTIME_PRIVATE_MEMORY_LINEAR_PLOT_GROUP);
 	updateWindow_redraw_all();
 }
 
@@ -169,15 +169,15 @@ realtimeViewerPlots::buttonPushed_add_circ_plot()
 	groupProps.xmin = 0.0;
 	groupProps.ymax = 1.0;
 	groupProps.ymin = -1.0;
-	references.theRef->_insert_group_in_section(references.sectionId, JVX_SIZE_UNSELECTED, "", JVX_REALTIME_VIEWER_GROUP_CIRC_PLOT, &groupProps, sizeof(jvxRealtimeViewerPropertyPlotGroup), 
-		JVX_REALTIME_PRIVATE_MEMORY_LINEAR_PLOT_GROUP);
+	references.theRef->_insert_group_in_section(references.sectionId, JVX_SIZE_UNSELECTED, "", AYF::JVX_REALTIME_VIEWER_GROUP_CIRC_PLOT, &groupProps, sizeof(jvxRealtimeViewerPropertyPlotGroup), 
+		AYF::JVX_REALTIME_PRIVATE_MEMORY_LINEAR_PLOT_GROUP);
 	updateWindow_redraw_all();
 }
 
 void 
 realtimeViewerPlots::buttonPushed_add_pol_plot()
 {
-	references.theRef->_insert_group_in_section(references.sectionId, JVX_SIZE_UNSELECTED, "", JVX_REALTIME_VIEWER_GROUP_POLAR_PLOT, NULL, 0, JVX_REALTIME_PRIVATE_MEMORY_DECODER_NONE);
+	references.theRef->_insert_group_in_section(references.sectionId, JVX_SIZE_UNSELECTED, "", AYF::JVX_REALTIME_VIEWER_GROUP_POLAR_PLOT, NULL, 0, AYF::JVX_REALTIME_PRIVATE_MEMORY_DECODER_NONE);
 	updateWindow_redraw_all();
 }
 

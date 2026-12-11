@@ -149,13 +149,13 @@ typedef struct
 	jvxInt16 scrollX;
 } jvxRealtimeViewerPropertySection;
 
-jvxErrorType static_putConfiguration(IjvxConfigProcessor* theReader, jvxConfigData* readEntriesFrom, jvxHandle* privateDataItem, jvxSize sz, jvxRealtimePrivateMemoryDecoderEnum decodeId, jvxInt16 itemId);
-jvxErrorType static_getConfiguration(IjvxConfigProcessor* theReader, jvxConfigData* writeEntriesTo, jvxHandle* privateDataItem, jvxSize sz, jvxRealtimePrivateMemoryDecoderEnum decodeId, jvxInt16 itemId);
+jvxErrorType static_putConfiguration(IjvxConfigProcessor* theReader, jvxConfigData* readEntriesFrom, jvxHandle* privateDataItem, jvxSize sz, AYF::jvxRealtimePrivateMemoryDecoderEnum decodeId, jvxInt16 itemId);
+jvxErrorType static_getConfiguration(IjvxConfigProcessor* theReader, jvxConfigData* writeEntriesTo, jvxHandle* privateDataItem, jvxSize sz, AYF::jvxRealtimePrivateMemoryDecoderEnum decodeId, jvxInt16 itemId);
 
-jvxErrorType static_initData(jvxHandle* privateData, jvxSize sz, jvxRealtimePrivateMemoryDecoderEnum decodeHint);
-jvxErrorType static_allocateData(jvxHandle** privateData, jvxSize* sz, jvxRealtimePrivateMemoryDecoderEnum decodeHint);
-jvxErrorType static_copyData(jvxHandle* copyTo, jvxHandle* copyFrom, jvxSize sz, jvxRealtimePrivateMemoryDecoderEnum decodeId);
-jvxErrorType static_deallocateData(jvxHandle* removeMyContent, jvxSize sz, jvxRealtimePrivateMemoryDecoderEnum decodeId);
+jvxErrorType static_initData(jvxHandle* privateData, jvxSize sz, AYF::jvxRealtimePrivateMemoryDecoderEnum decodeHint);
+jvxErrorType static_allocateData(jvxHandle** privateData, jvxSize* sz, AYF::jvxRealtimePrivateMemoryDecoderEnum decodeHint);
+jvxErrorType static_copyData(jvxHandle* copyTo, jvxHandle* copyFrom, jvxSize sz, AYF::jvxRealtimePrivateMemoryDecoderEnum decodeId);
+jvxErrorType static_deallocateData(jvxHandle* removeMyContent, jvxSize sz, AYF::jvxRealtimePrivateMemoryDecoderEnum decodeId);
 
 #endif
 

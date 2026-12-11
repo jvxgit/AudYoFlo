@@ -1,6 +1,8 @@
 #include "common/CjvxProperties.h"
 
 // =================================================================================================
+namespace AYF {
+
 jvxErrorType 
 CjvxProperties::func_local_submodule_description(
 	const jvx::propertyAddress::IjvxPropertyAddress& addr, 
@@ -4437,3 +4439,4 @@ CjvxPropertySubModule::report_properties_modified(const char* props_set)
 	return JVX_NO_ERROR;
 }
 
+} // namespace AYF

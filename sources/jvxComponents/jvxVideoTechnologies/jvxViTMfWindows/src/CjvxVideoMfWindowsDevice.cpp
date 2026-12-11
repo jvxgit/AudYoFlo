@@ -33,7 +33,7 @@ CjvxVideoMfWindowsDevice::init(CjvxVideoMfWindowsTechnology* parentTech, IMFActi
 	{
 		jvx_bitZSet<jvxCBitField16>(_common_set_device.caps.flags, (int)jvxDeviceCapabilityFlagsShift::JVX_DEVICE_CAPABILITY_FLAGS_DEFAULT_DEVICE_SHIFT);
 	}
-	_common_set_device.report = static_cast<IjvxDevice_report*>(parentTech);
+	_common_set_device.report = static_cast<AYF::IjvxDevice_report*>(parentTech);
 
 	return JVX_NO_ERROR;
 }
@@ -89,8 +89,8 @@ CjvxVideoMfWindowsDevice::activate()
 			genMf_device::configuration_mf.mode_selection.value.entries.push_back(lstModes[i].descriptor);
 		}
 
-		genMf_device::register_all(static_cast<CjvxProperties*>(this));
-		genMf_device::register_callbacks(static_cast<CjvxProperties*>(this), on_mode_selected, this);
+		genMf_device::register_all(static_cast<AYF::CjvxProperties*>(this));
+		genMf_device::register_callbacks(static_cast<AYF::CjvxProperties*>(this), on_mode_selected, this);
 		
 		this->_lock_properties_local();
 
@@ -142,9 +142,9 @@ CjvxVideoMfWindowsDevice::deactivate()
 	jvxErrorType res = AYF::CjvxVideoDevice::deactivate();
 	if (res == JVX_NO_ERROR)
 	{
-		genMf_device::unregister_callbacks(static_cast<CjvxProperties*>(this));
+		genMf_device::unregister_callbacks(static_cast<AYF::CjvxProperties*>(this));
 
-		genMf_device::unregister_all(static_cast<CjvxProperties*>(this));
+		genMf_device::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genMf_device::deallocate_all();
 
 		// The properties in the base class from here on are only for reading, not for editiing
@@ -220,7 +220,7 @@ CjvxVideoMfWindowsDevice::prepare()
 	jvxErrorType res = AYF::CjvxVideoDevice::prepare();
 	if (res == JVX_NO_ERROR)
 	{
-		CjvxProperties::_update_properties_on_start();
+		AYF::CjvxProperties::_update_properties_on_start();
 	}
 	return(res);
 }
@@ -324,7 +324,7 @@ CjvxVideoMfWindowsDevice::postprocess()
 	
 	if (res == JVX_NO_ERROR)
 	{
-		CjvxProperties::_update_properties_on_stop();
+		AYF::CjvxProperties::_update_properties_on_stop();
 	}
 	return res;
 }
@@ -356,10 +356,10 @@ CjvxVideoMfWindowsDevice::start_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR, resL = JVX_NO_ERROR;
 	*_common_set_ocon.theData_out.con_pipeline.idx_stage_ptr = 0;
-	res = CjvxConnectionMaster::_start_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	res = AYF::CjvxConnectionMaster::_start_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res != JVX_NO_ERROR)
 	{
-		resL = CjvxConnectionMaster::_stop_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+		resL = AYF::CjvxConnectionMaster::_stop_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 		assert(resL == JVX_NO_ERROR);
 		goto leave_error;
 	}
@@ -391,7 +391,7 @@ CjvxVideoMfWindowsDevice::stop_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 		JVX_SLEEP_MS(100);
 	}
 
-	res = CjvxConnectionMaster::_stop_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	res = AYF::CjvxConnectionMaster::_stop_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res != JVX_NO_ERROR)
 	{
 		std::cout << "Stopping chain failed." << std::endl;

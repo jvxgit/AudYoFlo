@@ -14,7 +14,7 @@ CjvxAuNNtaskLog::activate()
 	{
 		jvxErrorType resL = logWriter_main_signal.lfc_activate(
 			static_cast<IjvxObject*>(this),
-			static_cast<CjvxProperties*>(this), 
+			static_cast<AYF::CjvxProperties*>(this), 
 			_common_set_min.theHostRef, "main_log", 100, 500);
 		if (resL != JVX_NO_ERROR)
 		{

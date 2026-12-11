@@ -44,7 +44,7 @@ jvxErrorType
 CjvxSpNSynchronize_sec::prepare_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
 	jvx_presetMasterOnPrepare(_common_set_ocon.theData_out);
-	return CjvxConnectionMaster::_prepare_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	return AYF::CjvxConnectionMaster::_prepare_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 }
 
 jvxErrorType

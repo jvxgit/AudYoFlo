@@ -98,7 +98,7 @@ protected:
 
 	// Some cross references from driving object
 	IjvxHiddenInterface* theHostRef;
-	CjvxProperties* thePropsRef;
+	AYF::CjvxProperties* thePropsRef;
 	IjvxReport* theReportRef;
 
 	jvxSize local_slotid;
@@ -110,7 +110,7 @@ public:
 
 	~CjvxMexCalls_prv();
 
-	jvxErrorType select(IjvxHiddenInterface* theHost, CjvxProperties* theProps, const char* c_postfix = "", const char* component_specified = NULL);
+	jvxErrorType select(IjvxHiddenInterface* theHost, AYF::CjvxProperties* theProps, const char* c_postfix = "", const char* component_specified = NULL);
 
 	jvxErrorType unselect();
 

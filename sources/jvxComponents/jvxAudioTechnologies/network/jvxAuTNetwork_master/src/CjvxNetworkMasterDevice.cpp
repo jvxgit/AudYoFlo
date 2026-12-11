@@ -110,16 +110,16 @@ CjvxNetworkMasterDevice::activate()
 
 		genNetworkMaster_device::init__integrateiplink__properties_running();
 		genNetworkMaster_device::allocate__integrateiplink__properties_running();
-		genNetworkMaster_device::register__integrateiplink__properties_running(static_cast<CjvxProperties*>(this));
+		genNetworkMaster_device::register__integrateiplink__properties_running(static_cast<AYF::CjvxProperties*>(this));
 
 		genNetworkMaster_device::init__properties_active();
 		genNetworkMaster_device::allocate__properties_active();
-		genNetworkMaster_device::register__properties_active(static_cast<CjvxProperties*>(this));
+		genNetworkMaster_device::register__properties_active(static_cast<AYF::CjvxProperties*>(this));
 
 		genNetworkMaster_device::init__timinglogtofile__properties_logtofile();
 		genNetworkMaster_device::allocate__timinglogtofile__properties_logtofile();
 //		genNetworkMaster_device::timinglogtofile.properties_logtofile.logFilePrefix.value = "jvxTimingLog";
-		genNetworkMaster_device::register__timinglogtofile__properties_logtofile(static_cast<CjvxProperties*>(this), "jvxAuTMasterNetwork");
+		genNetworkMaster_device::register__timinglogtofile__properties_logtofile(static_cast<AYF::CjvxProperties*>(this), "jvxAuTMasterNetwork");
 
 		resetPropertiesAfterDisonnect();
 
@@ -251,13 +251,13 @@ CjvxNetworkMasterDevice::deactivate()
 		get_configuration_tc(static_cast<IjvxConfiguration*>(this),
 			(_common_set_min.theDescription + genNetworkMaster_device::integrateiplink.properties_running.connectionType.value).c_str());
 
-		genNetworkMaster_device::unregister__timinglogtofile__properties_logtofile(static_cast<CjvxProperties*>(this));
+		genNetworkMaster_device::unregister__timinglogtofile__properties_logtofile(static_cast<AYF::CjvxProperties*>(this));
 		genNetworkMaster_device::deallocate__timinglogtofile__properties_logtofile();
 
-		genNetworkMaster_device::unregister__properties_active(static_cast<CjvxProperties*>(this));
+		genNetworkMaster_device::unregister__properties_active(static_cast<AYF::CjvxProperties*>(this));
 		genNetworkMaster_device::deallocate__properties_active();
 
-		genNetworkMaster_device::unregister__integrateiplink__properties_running(static_cast<CjvxProperties*>(this));
+		genNetworkMaster_device::unregister__integrateiplink__properties_running(static_cast<AYF::CjvxProperties*>(this));
 		genNetworkMaster_device::deallocate__integrateiplink__properties_running();
 
 		theEventLoop->event_clear(JVX_SIZE_UNSELECTED, NULL, static_cast<IjvxEventLoop_backend*>(this));
@@ -651,7 +651,7 @@ CjvxNetworkMasterDevice::prepare()
 	if (res == JVX_NO_ERROR)
 	{
 
-		CjvxProperties::_update_properties_on_start();
+		AYF::CjvxProperties::_update_properties_on_start();
 		this->HjvxDataLogger_Otf::start();
 
 		// Set the processing parameters
@@ -774,7 +774,7 @@ CjvxNetworkMasterDevice::postprocess()
 	{
 		this->HjvxDataLogger_Otf::stop();
 
-		CjvxProperties::_update_properties_on_stop();
+		AYF::CjvxProperties::_update_properties_on_stop();
 
 		this->_unlock_state();
 	}
@@ -1037,7 +1037,7 @@ CjvxNetworkMasterDevice::procedeStateMachine(jvxProtocolHeader* hdr)
 					theHeaderOut->paketsize = JVX_SIZE_UINT32(sz - inConnection.fldPrepend);
 
 					_lock_properties_local();
-					CjvxProperties::_update_property_access_type(
+					AYF::CjvxProperties::_update_property_access_type(
 						JVX_PROPERTY_ACCESS_READ_ONLY, genNetworkMaster_device::integrateiplink.properties_running.selectionHardwareModeActive);
 					_unlock_properties_local();
 				}
@@ -1467,10 +1467,10 @@ CjvxNetworkMasterDevice::start_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 	jvxProtocolHeader* theHeaderOut = NULL;
 	jvxSize sz;
 
-	res = CjvxConnectionMaster::_start_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	res = AYF::CjvxConnectionMaster::_start_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res != JVX_NO_ERROR)
 	{
-		resL = CjvxConnectionMaster::_stop_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+		resL = AYF::CjvxConnectionMaster::_stop_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 		assert(resL == JVX_NO_ERROR);
 		goto leave_error;
 	}
@@ -1611,7 +1611,7 @@ CjvxNetworkMasterDevice::stop_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 		assert(0);
 	}
 
-	res = CjvxConnectionMaster::_stop_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	res = AYF::CjvxConnectionMaster::_stop_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res != JVX_NO_ERROR)
 	{
 		std::cout << "Stopping chain failed." << std::endl;

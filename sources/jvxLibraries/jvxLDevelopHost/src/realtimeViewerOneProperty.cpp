@@ -56,7 +56,7 @@ static void setBackgroundLabelColor(QColor col, QLabel* lab)
 
 realtimeViewerOneProperty::realtimeViewerOneProperty(realtimeViewerProperties* parent,
 						     IjvxHost* hostRef,
-						     CjvxRealtimeViewer* rtvRef,
+						     AYF::CjvxRealtimeViewer* rtvRef,
 						     IjvxReport* report,
 						     jvxSize sectionId,
 						     jvxSize groupId,

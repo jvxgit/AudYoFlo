@@ -23,7 +23,7 @@
  * If you are using filters with only few tabs, do not use
  * stopband attenuation of 60 dB but less!
  *///==================================================
-class CjvxResampler: public IjvxResampler, public CjvxObject
+class CjvxResampler: public IjvxResampler, public AYF::CjvxObject
 {
 private:
 

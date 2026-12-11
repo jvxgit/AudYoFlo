@@ -22,7 +22,7 @@ CjvxSignalProcessingNode_mexCall::select(IjvxObject* theOwner)
 	res = AYF::CjvxSignalProcessingNode::select(theOwner);
 	if(res == JVX_NO_ERROR)
 	{
-		res = CjvxMexCalls::select(_common_set_min.theHostRef, static_cast<CjvxProperties*>(this));
+		res = CjvxMexCalls::select(_common_set_min.theHostRef, static_cast<AYF::CjvxProperties*>(this));
 	}
 	return(res);
 }

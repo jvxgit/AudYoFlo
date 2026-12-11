@@ -9,7 +9,7 @@
 namespace Ui {
      class Form_jvxQtBeampatternViewer;
 }
-class CjvxPropertiesSimple;
+namespace AYF { class CjvxPropertiesSimple; }
 class QwtPlot;
 class QwtPlotSpectrogram;
 class jvxQwtRasterData;
@@ -25,7 +25,7 @@ class jvxQtBeampatternViewer : public QWidget
 public:
 
      jvxQtBeampatternViewer(QWidget* parent,
-                            CjvxPropertiesSimple *propertyInterface,
+                            AYF::CjvxPropertiesSimple *propertyInterface,
                             jvxData mindB,
                             jvxData maxdB,
                             std::string idTxt = "");
@@ -48,7 +48,7 @@ public slots:
 private:
      void setNotificationFlag();
 
-     void initPropertyAccess(CjvxPropertiesSimple *props);
+     void initPropertyAccess(AYF::CjvxPropertiesSimple *props);
 
      jvxData *data;
 
@@ -71,7 +71,7 @@ private:
 
      Ui::Form_jvxQtBeampatternViewer *ui;
 
-     CjvxPropertiesSimple *props;
+     AYF::CjvxPropertiesSimple *props;
      //std::string propSamplerate;
      //std::string propSpectrumSize;
      //std::string propMinAzimuth;

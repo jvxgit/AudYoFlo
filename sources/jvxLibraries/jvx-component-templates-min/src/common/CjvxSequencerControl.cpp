@@ -1,5 +1,7 @@
 #include "common/CjvxSequencerControl.h"
 
+namespace AYF {
+
 CjvxSequencerControl::CjvxSequencerControl()
 {
 }
@@ -320,3 +322,5 @@ CjvxSequencerControl::remAllRelativeJumps()
 	_common_set_sequencerControl.registeredJumps.clear();
 	return JVX_NO_ERROR;
 }
+
+} // namespace AYF

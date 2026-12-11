@@ -253,7 +253,7 @@ CjvxGenericWrapperDevice::select(IjvxObject* theOwner)
 jvxErrorType 
 CjvxGenericWrapperDevice::set_location_info(const jvxComponentIdentification& tp) 
 {
-	jvxErrorType res = CjvxObject::_set_location_info(tp);
+	jvxErrorType res = AYF::CjvxObject::_set_location_info(tp);
 	if (res == JVX_NO_ERROR)
 	{
 		if (onInit.connectedDevice)
@@ -328,14 +328,14 @@ CjvxGenericWrapperDevice::activate()
 		// Expose properties
 		genGenericWrapper_device::init__properties_active();
 		genGenericWrapper_device::allocate__properties_active();
-		genGenericWrapper_device::register__properties_active(static_cast<CjvxProperties*>(this));
+		genGenericWrapper_device::register__properties_active(static_cast<AYF::CjvxProperties*>(this));
 
 		genGenericWrapper_device::init__properties_active_higher();
 		genGenericWrapper_device::allocate__properties_active_higher();
-		genGenericWrapper_device::register__properties_active_higher(static_cast<CjvxProperties*>(this));
+		genGenericWrapper_device::register__properties_active_higher(static_cast<AYF::CjvxProperties*>(this));
 
 		genGenericWrapper_device::register_callbacks(
-			static_cast<CjvxProperties*>(this), 
+			static_cast<AYF::CjvxProperties*>(this), 
 			set_channel_gain,
 			set_channel_index,
 			get_channel_gain,
@@ -483,10 +483,10 @@ CjvxGenericWrapperDevice::deactivate()
 		onInit.theExtRef = &dummyRefs.theExt;
 		onInit.theDummyRef = &dummyRefs.theDummy;
 
-		genGenericWrapper_device::unregister__properties_active_higher(static_cast<CjvxProperties*>(this));
+		genGenericWrapper_device::unregister__properties_active_higher(static_cast<AYF::CjvxProperties*>(this));
 		genGenericWrapper_device::deallocate__properties_active_higher();
 
-		genGenericWrapper_device::unregister__properties_active(static_cast<CjvxProperties*>(this));
+		genGenericWrapper_device::unregister__properties_active(static_cast<AYF::CjvxProperties*>(this));
 		genGenericWrapper_device::deallocate__properties_active();
 		unlock_state();
 
@@ -938,7 +938,7 @@ CjvxGenericWrapperDevice::reconstructExposedParameters()
 jvxErrorType
 CjvxGenericWrapperDevice::select_master(IjvxDataConnectionProcess* ref)
 {
-	jvxErrorType res = CjvxConnectionMaster::_select_master(ref);
+	jvxErrorType res = AYF::CjvxConnectionMaster::_select_master(ref);
 
 	if (onInit.connectedDevice)
 	{
@@ -959,7 +959,7 @@ CjvxGenericWrapperDevice::unselect_master()
 		res = theRelocator.x_unselect_master();
 		assert(res == JVX_NO_ERROR);
 	}
-	CjvxConnectionMaster::_unselect_master();
+	AYF::CjvxConnectionMaster::_unselect_master();
 	return res;
 }
 
@@ -976,7 +976,7 @@ CjvxGenericWrapperDevice::connect_chain_master(const jvxChainConnectArguments& a
 	jvxErrorType res = JVX_NO_ERROR;
 	if (onInit.connectedDevice)
 	{
-		res = CjvxConnectionMaster::_activate_master(NULL, NULL);
+		res = AYF::CjvxConnectionMaster::_activate_master(NULL, NULL);
 		if (res != JVX_NO_ERROR)
 		{
 			goto leave_error;
@@ -1001,15 +1001,15 @@ CjvxGenericWrapperDevice::connect_chain_master(const jvxChainConnectArguments& a
 		// If return value is UNSUPPORTED, no hw device is involved.
 		// We need to start all the connections ourself and not via the 
 		// connected device
-		res = CjvxConnectionMaster::_activate_master(static_cast<IjvxOutputConnector*>(this), static_cast<IjvxConnectionMaster*>(this));
+		res = AYF::CjvxConnectionMaster::_activate_master(static_cast<IjvxOutputConnector*>(this), static_cast<IjvxConnectionMaster*>(this));
 		if (res != JVX_NO_ERROR)
 		{
 			goto leave_error;
 		}
-		res = CjvxConnectionMaster::_connect_chain_master(args JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+		res = AYF::CjvxConnectionMaster::_connect_chain_master(args JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 		if (res != JVX_NO_ERROR)
 		{
-			res = CjvxConnectionMaster::_disconnect_chain_master(args JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+			res = AYF::CjvxConnectionMaster::_disconnect_chain_master(args JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 			assert(res == JVX_NO_ERROR);
 		}
 	}
@@ -1028,13 +1028,13 @@ CjvxGenericWrapperDevice::disconnect_chain_master(const jvxChainConnectArguments
 		res = theRelocator.x_disconnect_chain(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 		assert(res == JVX_NO_ERROR);
 		uIdMain = JVX_SIZE_UNSELECTED;
-		res = CjvxConnectionMaster::_deactivate_master(NULL, NULL);
+		res = AYF::CjvxConnectionMaster::_deactivate_master(NULL, NULL);
 	}
 	else
 	{		
-		res = CjvxConnectionMaster::_disconnect_chain_master(args JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+		res = AYF::CjvxConnectionMaster::_disconnect_chain_master(args JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 		assert(res == JVX_NO_ERROR);
-		res = CjvxConnectionMaster::_deactivate_master(static_cast<IjvxOutputConnector*>(this), static_cast<IjvxConnectionMaster*>(this));
+		res = AYF::CjvxConnectionMaster::_deactivate_master(static_cast<IjvxOutputConnector*>(this), static_cast<IjvxConnectionMaster*>(this));
 	}
 	return res;
 }
@@ -1064,8 +1064,8 @@ CjvxGenericWrapperDevice::inform_changed_master(jvxMasterChangedEventType tp JVX
 	}
 	else
 	{
-		CjvxConnectionMaster::_activate_master(static_cast<IjvxOutputConnector*>(this), static_cast<IjvxConnectionMaster*>(this));
-		res = CjvxConnectionMaster::_inform_changed_master(tp JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+		AYF::CjvxConnectionMaster::_activate_master(static_cast<IjvxOutputConnector*>(this), static_cast<IjvxConnectionMaster*>(this));
+		res = AYF::CjvxConnectionMaster::_inform_changed_master(tp JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	}
 	return res;
 }
@@ -1081,7 +1081,7 @@ CjvxGenericWrapperDevice::transfer_chain_forward_master(jvxLinkDataTransferType 
 	else
 	{
 		
-		res = CjvxConnectionMaster::_transfer_chain_forward_master(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+		res = AYF::CjvxConnectionMaster::_transfer_chain_forward_master(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	}
 
 	if (res == JVX_NO_ERROR)
@@ -1826,7 +1826,7 @@ CjvxGenericWrapperDevice::reference_next_handle_x(jvxSize idx, IjvxConnectionIte
 }
 
 void
-CjvxGenericWrapperDevice::addPropertyChanged(CjvxProperties* props)
+CjvxGenericWrapperDevice::addPropertyChanged(AYF::CjvxProperties* props)
 {
 	if (_common_set_min.theState >= JVX_STATE_ACTIVE)
 	{

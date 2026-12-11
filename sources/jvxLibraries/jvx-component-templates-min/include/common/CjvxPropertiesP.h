@@ -3,6 +3,8 @@
 
 #include "jvx.h"
 
+namespace AYF {
+
 typedef enum
 {
 	JVX_PROPERTY_CALLBACK_SET,
@@ -439,8 +441,8 @@ protected:
 	if((res == JVX_NO_ERROR) && (callGate->on_set.modification_impact == true))
 
 
-#define UPDATE_PROPERTY_ACCESS_TYPE(accTp, prop) CjvxProperties::_update_property_access_type(accTp, prop.category, prop.globalIdx)
-#define UNDO_UPDATE_PROPERTY_ACCESS_TYPE(prop) CjvxProperties::_undo_update_property_access_type(prop.category, prop.globalIdx)
+#define UPDATE_PROPERTY_ACCESS_TYPE(accTp, prop) AYF::CjvxProperties::_update_property_access_type(accTp, prop.category, prop.globalIdx)
+#define UNDO_UPDATE_PROPERTY_ACCESS_TYPE(prop) AYF::CjvxProperties::_undo_update_property_access_type(prop.category, prop.globalIdx)
 
 #define JVX_TRANSLATE_PROP_ADDRESS_IDX_CAT(ident, propId, category, obj) \
 	jvxSize propId = JVX_SIZE_UNSELECTED; \
@@ -460,6 +462,8 @@ protected:
 			format = ptrArgs->ftype(); \
 		} 
 
+
+} // namespace AYF
 #endif
 
 

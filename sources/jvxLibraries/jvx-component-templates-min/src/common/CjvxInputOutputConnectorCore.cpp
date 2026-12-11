@@ -1,5 +1,7 @@
 #include "common/CjvxInputOutputConnectorCore.h"
 
+namespace AYF {
+
 CjvxInputOutputConnectorCore::CjvxInputOutputConnectorCore()
 {
 	_common_set_io_common.object = NULL;
@@ -59,3 +61,5 @@ CjvxInputOutputConnectorCore::deactivate()
 
 	return JVX_NO_ERROR;
 }
+
+} // namespace AYF

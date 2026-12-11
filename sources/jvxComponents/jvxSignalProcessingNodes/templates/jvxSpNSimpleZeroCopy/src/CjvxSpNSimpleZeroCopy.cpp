@@ -42,7 +42,7 @@ CjvxSpNSimpleZeroCopy::activate()
 		 */
 		genSimpleZeroCopy_node::init_all();
 		genSimpleZeroCopy_node::allocate_all();
-		genSimpleZeroCopy_node::register_all(static_cast<CjvxProperties*>(this));
+		genSimpleZeroCopy_node::register_all(static_cast<AYF::CjvxProperties*>(this));
 	}
 	return res;
 }

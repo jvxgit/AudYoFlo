@@ -15,7 +15,7 @@ namespace CayfAutomationModules
 			ayfAutoConnect_callbacks* cb,
 		jvxSize purpId,
 		const ayfConnectConfigSrc2SnkPreChain& cfg,
-		CjvxObjectLog* ptrLog)
+		AYF::CjvxObjectLog* ptrLog)
 	{
 		jvxErrorType res = CayfAutomationModulesSrc2Snk::activate(report,
 			host,

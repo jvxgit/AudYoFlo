@@ -60,7 +60,7 @@ class realtimeViewerOneLinearPlot: public QWidget, public Ui::Form_oneLinearPlot
 		jvxSize plotWidthId;
 	} selection;
 
-	callbackStruct_group myCallback;
+	AYF::callbackStruct_group myCallback;
 
 	struct
 	{
@@ -104,7 +104,7 @@ class realtimeViewerOneLinearPlot: public QWidget, public Ui::Form_oneLinearPlot
 
 public:
 
-	realtimeViewerOneLinearPlot(realtimeViewerPlots* parent, IjvxHost* hostRef, CjvxRealtimeViewer* rtvRef, IjvxReport* report, jvxSize sectionId, 
+	realtimeViewerOneLinearPlot(realtimeViewerPlots* parent, IjvxHost* hostRef, AYF::CjvxRealtimeViewer* rtvRef, IjvxReport* report, jvxSize sectionId, 
 		jvxSize groupId, jvxComponentIdentification* tpAllI);
 	~realtimeViewerOneLinearPlot();
 

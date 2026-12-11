@@ -9,7 +9,7 @@
 CjvxConsoleHost_be_drivehost::CjvxConsoleHost_be_drivehost(): 
 	CjvxConsoleHost_be_print(),
 	CjvxHostJsonCommandsActShow(involvedHost.hHost),
-	CjvxProperties("jvxConsoleHost", *this)
+	AYF::CjvxProperties("jvxConsoleHost", *this)
 {
 	jvxSize i;
 	

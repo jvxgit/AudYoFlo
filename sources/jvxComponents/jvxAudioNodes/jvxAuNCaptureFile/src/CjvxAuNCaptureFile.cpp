@@ -26,8 +26,8 @@ CjvxAuNCaptureFile::select(IjvxObject* owner)
 		// Need to allocate properties on selected to allow modification of prefix
 		genCaptureFile_node::init_all();
 		genCaptureFile_node::allocate_all();
-		genCaptureFile_node::register_all(static_cast<CjvxProperties*>(this));
-		genCaptureFile_node::register_callbacks(static_cast<CjvxProperties*>(this),
+		genCaptureFile_node::register_all(static_cast<AYF::CjvxProperties*>(this));
+		genCaptureFile_node::register_callbacks(static_cast<AYF::CjvxProperties*>(this),
 			set_processing_props, get_processing_monitor,
 			reinterpret_cast<jvxHandle*>(this), NULL);
 	}
@@ -40,8 +40,8 @@ CjvxAuNCaptureFile::unselect()
 	jvxErrorType res = AYF::CjvxBareNode1io::unselect();
 	if (res == JVX_NO_ERROR)
 	{
-		genCaptureFile_node::unregister_callbacks(static_cast<CjvxProperties*>(this), NULL);
-		genCaptureFile_node::unregister_all(static_cast<CjvxProperties*>(this));
+		genCaptureFile_node::unregister_callbacks(static_cast<AYF::CjvxProperties*>(this), NULL);
+		genCaptureFile_node::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genCaptureFile_node::deallocate_all();
 	}
 	return res;

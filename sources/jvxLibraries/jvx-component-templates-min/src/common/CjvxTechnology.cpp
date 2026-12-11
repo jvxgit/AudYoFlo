@@ -1,5 +1,7 @@
 #include "common/CjvxTechnology.h"
 
+namespace AYF {
+
 CjvxTechnology::CjvxTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
@@ -327,3 +329,5 @@ CjvxTechnology::config_device_get(jvxSize subslotid, jvxApiString* astr)
 	
 	return res;
 }
+
+} // namespace AYF

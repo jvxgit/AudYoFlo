@@ -116,9 +116,9 @@ CjvxAudioFileWriterDevice::activate()
 	{
 		genFileWriter_device::init_all();
 		genFileWriter_device::allocate_all();
-		genFileWriter_device::register_all(static_cast<CjvxProperties*>(this));
+		genFileWriter_device::register_all(static_cast<AYF::CjvxProperties*>(this));
 		genFileWriter_device::register_callbacks(
-			static_cast<CjvxProperties*>(this),
+			static_cast<AYF::CjvxProperties*>(this),
 			set_fixed, set_wav_parameters,
 			reinterpret_cast<jvxHandle*>(this),			
 			nullptr);
@@ -162,9 +162,9 @@ CjvxAudioFileWriterDevice::deactivate()
 	if (res == JVX_NO_ERROR)
 	{
 		genFileWriter_device::unregister_callbacks(
-			static_cast<CjvxProperties*>(this),
+			static_cast<AYF::CjvxProperties*>(this),
 			nullptr);
-		genFileWriter_device::unregister_all(static_cast<CjvxProperties*>(this));
+		genFileWriter_device::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genFileWriter_device::deallocate_all();
 		res = AYF::CjvxAudioDevice::deactivate();
 

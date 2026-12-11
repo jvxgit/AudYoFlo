@@ -9,6 +9,8 @@
 // This is only required for old compilers not supporting fully c++11
 // #define JVX_CPLUSPLUS_NO_STD_FUNCTION
 
+namespace AYF {
+
 typedef enum
 {
 	JVX_PROPERTY_CALLBACK_SET,
@@ -724,6 +726,8 @@ public:
 	clsName::unregister_all(this); \
 	clsName::deallocate_all(); 
 
+
+} // namespace AYF
 #endif
 
 

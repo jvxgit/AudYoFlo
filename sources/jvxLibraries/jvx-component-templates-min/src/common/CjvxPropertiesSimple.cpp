@@ -1,5 +1,7 @@
 #include "common/CjvxPropertiesSimple.h"
 
+namespace AYF {
+
 CjvxPropertiesSimple::CjvxPropertiesSimple()
 {
 	// set pointers in triple-node to NULL
@@ -399,3 +401,5 @@ CjvxPropertiesSimple::CjvxPropertiesSimple()
 		}
 		return JVX_NO_ERROR;
 	}
+
+} // namespace AYF

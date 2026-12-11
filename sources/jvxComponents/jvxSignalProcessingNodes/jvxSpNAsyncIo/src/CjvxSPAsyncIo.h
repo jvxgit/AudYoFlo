@@ -48,8 +48,8 @@ extern "C"
  */
 class JVX_ASYNCIO_CLASSNAME:
 	public AYF::CjvxBareNtask, public IjvxManipulate,
-	public IjvxConnectionMaster, public CjvxConnectionMaster,
-	public IjvxConnectionMasterFactory, public CjvxConnectionMasterFactory,
+	public IjvxConnectionMaster, public AYF::CjvxConnectionMaster,
+	public IjvxConnectionMasterFactory, public AYF::CjvxConnectionMasterFactory,
 	public genSPAsyncio_node
 {
 private:	

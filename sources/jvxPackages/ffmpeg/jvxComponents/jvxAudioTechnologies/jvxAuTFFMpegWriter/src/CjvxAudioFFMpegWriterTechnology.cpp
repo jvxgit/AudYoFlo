@@ -39,9 +39,9 @@ CjvxAudioFFMpegWriterTechnology::activate()
 	{
 		genFFMpegWriter_technology::init_all();
 		genFFMpegWriter_technology::allocate_all();
-		genFFMpegWriter_technology::register_all(static_cast<CjvxProperties*>(this));
+		genFFMpegWriter_technology::register_all(static_cast<AYF::CjvxProperties*>(this));
 		
-		genFFMpegWriter_technology::register_callbacks(static_cast<CjvxProperties*>(this),
+		genFFMpegWriter_technology::register_callbacks(static_cast<AYF::CjvxProperties*>(this),
 			set_file_type, control_fileio, reinterpret_cast<jvxHandle*>(this), nullptr);
 	}
 	return(res);
@@ -53,9 +53,9 @@ CjvxAudioFFMpegWriterTechnology::deactivate()
 	jvxErrorType res = AYF::CjvxTemplateTechnology<CjvxAudioFFMpegWriterDevice>::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
-		genFFMpegWriter_technology::unregister_callbacks(static_cast<CjvxProperties*>(this), nullptr);
+		genFFMpegWriter_technology::unregister_callbacks(static_cast<AYF::CjvxProperties*>(this), nullptr);
 
-		genFFMpegWriter_technology::unregister_all(static_cast<CjvxProperties*>(this));
+		genFFMpegWriter_technology::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genFFMpegWriter_technology::deallocate_all();
 
 		AYF::CjvxTemplateTechnology<CjvxAudioFFMpegWriterDevice>::deactivate();

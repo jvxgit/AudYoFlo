@@ -11,7 +11,7 @@ extern "C"
 
 #define JVX_INTEGRATE_CRC_REMOTE_CALL
 
-class CjvxRemoteCall: public IjvxRemoteCall, public IjvxConnection_report, public CjvxObject
+class CjvxRemoteCall: public IjvxRemoteCall, public IjvxConnection_report, public AYF::CjvxObject
 {
 	typedef enum
 	{

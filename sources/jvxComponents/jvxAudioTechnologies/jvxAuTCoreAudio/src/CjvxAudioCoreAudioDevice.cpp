@@ -104,11 +104,11 @@ CjvxAudioCoreAudioDevice::activate()
 	{
 		genCoreAudio_device::init__properties_active();
 		genCoreAudio_device::allocate__properties_active();
-		genCoreAudio_device::register__properties_active(static_cast<CjvxProperties*>(this));
+		genCoreAudio_device::register__properties_active(static_cast<AYF::CjvxProperties*>(this));
 
 		genCoreAudio_device::init__properties_active_higher();
 		genCoreAudio_device::allocate__properties_active_higher();
-		genCoreAudio_device::register__properties_active_higher(static_cast<CjvxProperties*>(this));
+		genCoreAudio_device::register__properties_active_higher(static_cast<AYF::CjvxProperties*>(this));
 		genCoreAudio_device::properties_active_higher.loadpercent.isValid = false;
 
 		res = activateCoreAudioProperties();
@@ -145,19 +145,19 @@ CjvxAudioCoreAudioDevice::prepare()
 
 	if (res == JVX_NO_ERROR)
 	{
-		CjvxProperties::_lock_properties_local();
+		AYF::CjvxProperties::_lock_properties_local();
 
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
 							     genCoreAudio_device::properties_active.ratesselection.category,
 							     genCoreAudio_device::properties_active.ratesselection.globalIdx);
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
 							     genCoreAudio_device::properties_active.sizesselection.category,
 							     genCoreAudio_device::properties_active.sizesselection.globalIdx);
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
 							     genCoreAudio_device::properties_active.controlThreads.category,
 							     genCoreAudio_device::properties_active.controlThreads.globalIdx);
 
-		CjvxProperties::_unlock_properties_local();
+		AYF::CjvxProperties::_unlock_properties_local();
 
 	}
 	return (res);
@@ -178,16 +178,16 @@ CjvxAudioCoreAudioDevice::postprocess()
 	if (res == JVX_NO_ERROR)
 	{
 	
-        CjvxProperties::_lock_properties_local();
+        AYF::CjvxProperties::_lock_properties_local();
 
-		CjvxProperties::_undo_update_property_access_type(genCoreAudio_device::properties_active.ratesselection.category,
+		AYF::CjvxProperties::_undo_update_property_access_type(genCoreAudio_device::properties_active.ratesselection.category,
 								  genCoreAudio_device::properties_active.ratesselection.globalIdx);
-		CjvxProperties::_undo_update_property_access_type(genCoreAudio_device::properties_active.sizesselection.category,
+		AYF::CjvxProperties::_undo_update_property_access_type(genCoreAudio_device::properties_active.sizesselection.category,
 								  genCoreAudio_device::properties_active.sizesselection.globalIdx);
-		CjvxProperties::_undo_update_property_access_type(genCoreAudio_device::properties_active.controlThreads.category,
+		AYF::CjvxProperties::_undo_update_property_access_type(genCoreAudio_device::properties_active.controlThreads.category,
 								  genCoreAudio_device::properties_active.controlThreads.globalIdx);
 
-		CjvxProperties::_unlock_properties_local();
+		AYF::CjvxProperties::_unlock_properties_local();
 	}
 	return (res);
 }
@@ -391,10 +391,10 @@ CjvxAudioCoreAudioDevice::deactivate()
 
 		updateDependentVariables(-1, JVX_PROPERTY_CATEGORY_PREDEFINED, true);
 
-		genCoreAudio_device::unregister__properties_active_higher(static_cast<CjvxProperties*>(this));
+		genCoreAudio_device::unregister__properties_active_higher(static_cast<AYF::CjvxProperties*>(this));
 		genCoreAudio_device::deallocate__properties_active_higher();
 
-		genCoreAudio_device::unregister__properties_active(static_cast<CjvxProperties*>(this));
+		genCoreAudio_device::unregister__properties_active(static_cast<AYF::CjvxProperties*>(this));
 		genCoreAudio_device::deallocate__properties_active();
 	}
 	return (res);

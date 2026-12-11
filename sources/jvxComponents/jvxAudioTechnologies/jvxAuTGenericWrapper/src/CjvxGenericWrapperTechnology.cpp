@@ -50,26 +50,26 @@ CjvxGenericWrapperTechnology::select(IjvxObject* theOwner)
 	{
 		this->genGenericWrapper_technology::init__select_files();
 		this->genGenericWrapper_technology::allocate__select_files();
-		this->genGenericWrapper_technology::register__select_files(static_cast<CjvxProperties*>(this));
+		this->genGenericWrapper_technology::register__select_files(static_cast<AYF::CjvxProperties*>(this));
 
 		this->genGenericWrapper_technology::init__properties_selected();
 		this->genGenericWrapper_technology::allocate__properties_selected();
-		this->genGenericWrapper_technology::register__properties_selected(static_cast<CjvxProperties*>(this));
+		this->genGenericWrapper_technology::register__properties_selected(static_cast<AYF::CjvxProperties*>(this));
 
 		this->genGenericWrapper_technology::init__properties_selected_active();
 		this->genGenericWrapper_technology::allocate__properties_selected_active();
-		this->genGenericWrapper_technology::register__properties_selected_active(static_cast<CjvxProperties*>(this));
+		this->genGenericWrapper_technology::register__properties_selected_active(static_cast<AYF::CjvxProperties*>(this));
 
 		this->genGenericWrapper_technology::init__properties_selected_input_file();
 		this->genGenericWrapper_technology::allocate__properties_selected_input_file();
-		this->genGenericWrapper_technology::register__properties_selected_input_file(static_cast<CjvxProperties*>(this));
+		this->genGenericWrapper_technology::register__properties_selected_input_file(static_cast<AYF::CjvxProperties*>(this));
 
 		this->genGenericWrapper_technology::init__properties_selected_output_file();
 		this->genGenericWrapper_technology::allocate__properties_selected_output_file();
-		this->genGenericWrapper_technology::register__properties_selected_output_file(static_cast<CjvxProperties*>(this));
+		this->genGenericWrapper_technology::register__properties_selected_output_file(static_cast<AYF::CjvxProperties*>(this));
 
 
-		this->genGenericWrapper_technology::register_callbacks(static_cast<CjvxProperties*>(this),
+		this->genGenericWrapper_technology::register_callbacks(static_cast<AYF::CjvxProperties*>(this),
 			cb_prop_selected_technology_set,
 			cb_prop_selected_input_file_set, 
 			cb_prop_selected_input_file_set_pre,
@@ -80,7 +80,7 @@ CjvxGenericWrapperTechnology::select(IjvxObject* theOwner)
 			reinterpret_cast<jvxHandle*>(this), 
 			NULL);
 
-		CjvxProperties::_lock_properties_local();
+		AYF::CjvxProperties::_lock_properties_local();
 
 		genGenericWrapper_technology::properties_selected.technologies.value.entries.clear();
 		genGenericWrapper_technology::properties_selected.technologies.value.selection() = 0;
@@ -136,7 +136,7 @@ CjvxGenericWrapperTechnology::select(IjvxObject* theOwner)
 		}
 		genGenericWrapper_technology::properties_selected.technologies.value.entries.push_back("No Technology");
 		genGenericWrapper_technology::properties_selected.technologies.value.selection() = ((jvxBitField)1 << 0);
-		CjvxProperties::_unlock_properties_local();
+		AYF::CjvxProperties::_unlock_properties_local();
 	}
 	return(res);
 }
@@ -152,7 +152,7 @@ CjvxGenericWrapperTechnology::unselect()
 	if(res == JVX_NO_ERROR)
 	{
 		// Cleanup files
-		CjvxProperties::_lock_properties_local();
+		AYF::CjvxProperties::_lock_properties_local();
 		this->lock_files();
 
 		this->genGenericWrapper_technology::select_files.input_file.value.entries.clear();
@@ -160,7 +160,7 @@ CjvxGenericWrapperTechnology::unselect()
 
 		updatePropertyToFileLists_nolock(48000, warnings);
 		this->unlock_files();
-		CjvxProperties::_unlock_properties_local();
+		AYF::CjvxProperties::_unlock_properties_local();
 
 		if(_common_set_min.theHostRef)
 		{
@@ -178,21 +178,21 @@ CjvxGenericWrapperTechnology::unselect()
 
 		}
 
-		this->genGenericWrapper_technology::unregister_callbacks(static_cast<CjvxProperties*>(this), NULL);
+		this->genGenericWrapper_technology::unregister_callbacks(static_cast<AYF::CjvxProperties*>(this), NULL);
 
-		this->genGenericWrapper_technology::unregister__properties_selected_output_file(static_cast<CjvxProperties*>(this));
+		this->genGenericWrapper_technology::unregister__properties_selected_output_file(static_cast<AYF::CjvxProperties*>(this));
 		this->genGenericWrapper_technology::deallocate__properties_selected_output_file();
 
-		this->genGenericWrapper_technology::unregister__properties_selected_input_file(static_cast<CjvxProperties*>(this));
+		this->genGenericWrapper_technology::unregister__properties_selected_input_file(static_cast<AYF::CjvxProperties*>(this));
 		this->genGenericWrapper_technology::deallocate__properties_selected_input_file();
 
-		this->genGenericWrapper_technology::unregister__properties_selected(static_cast<CjvxProperties*>(this));
+		this->genGenericWrapper_technology::unregister__properties_selected(static_cast<AYF::CjvxProperties*>(this));
 		this->genGenericWrapper_technology::deallocate__properties_selected();
 
-		this->genGenericWrapper_technology::unregister__properties_selected_active(static_cast<CjvxProperties*>(this));
+		this->genGenericWrapper_technology::unregister__properties_selected_active(static_cast<AYF::CjvxProperties*>(this));
 		this->genGenericWrapper_technology::deallocate__properties_selected_active();
 
-		this->genGenericWrapper_technology::unregister__select_files(static_cast<CjvxProperties*>(this));
+		this->genGenericWrapper_technology::unregister__select_files(static_cast<AYF::CjvxProperties*>(this));
 		this->genGenericWrapper_technology::deallocate__select_files();
 
 		runtime.entrySelect.clear();
@@ -929,42 +929,42 @@ CjvxGenericWrapperTechnology::put_configuration(jvxCallManagerConfiguration* cal
 								ptrRaw,
 								jPAGID(genGenericWrapper_technology::properties_selected_input_file.lookahead.globalIdx,
 								genGenericWrapper_technology::properties_selected_input_file.lookahead.category),
-								tune, nullptr, JVX_PROPERTY_CALLBACK_DIRECT);
+								tune, nullptr, AYF::JVX_PROPERTY_CALLBACK_DIRECT);
 							ic_cb_prop_selected_input_file_set(callGate, 
 								ptrRaw,
 								jPAGID(genGenericWrapper_technology::properties_selected_input_file.lookahead.globalIdx,
 								genGenericWrapper_technology::properties_selected_input_file.lookahead.category),
-								tune, nullptr, JVX_PROPERTY_CALLBACK_DIRECT);
+								tune, nullptr, AYF::JVX_PROPERTY_CALLBACK_DIRECT);
 							ic_cb_prop_selected_input_file_set_pre(callGate, 
 								ptrRaw,
 								jPAGID(genGenericWrapper_technology::properties_selected_input_file.boost_prio.globalIdx,
 								genGenericWrapper_technology::properties_selected_input_file.boost_prio.category),
-								tune, nullptr, JVX_PROPERTY_CALLBACK_DIRECT);
+								tune, nullptr, AYF::JVX_PROPERTY_CALLBACK_DIRECT);
 							ic_cb_prop_selected_input_file_set(callGate,  
 								ptrRaw,
 								jPAGID(genGenericWrapper_technology::properties_selected_input_file.boost_prio.globalIdx,
 								genGenericWrapper_technology::properties_selected_input_file.boost_prio.category),
-								tune, nullptr, JVX_PROPERTY_CALLBACK_DIRECT);
+								tune, nullptr, AYF::JVX_PROPERTY_CALLBACK_DIRECT);
 							ic_cb_prop_selected_input_file_set_pre(callGate,  
 								ptrRaw,
 								jPAGID(genGenericWrapper_technology::properties_selected_input_file.loop.globalIdx,
 								genGenericWrapper_technology::properties_selected_input_file.loop.category),
-								tune, nullptr, JVX_PROPERTY_CALLBACK_DIRECT);
+								tune, nullptr, AYF::JVX_PROPERTY_CALLBACK_DIRECT);
 							ic_cb_prop_selected_input_file_set(callGate,
 								ptrRaw,
 								jPAGID(genGenericWrapper_technology::properties_selected_input_file.loop.globalIdx,
 								genGenericWrapper_technology::properties_selected_input_file.loop.category),
-								tune, nullptr, JVX_PROPERTY_CALLBACK_DIRECT);
+								tune, nullptr, AYF::JVX_PROPERTY_CALLBACK_DIRECT);
 							ic_cb_prop_selected_input_file_set_pre(callGate,  
 								ptrRaw,
 								jPAGID(genGenericWrapper_technology::properties_selected_input_file.pause_on_start.globalIdx,
 								genGenericWrapper_technology::properties_selected_input_file.pause_on_start.category),
-								tune, nullptr, JVX_PROPERTY_CALLBACK_DIRECT);
+								tune, nullptr, AYF::JVX_PROPERTY_CALLBACK_DIRECT);
 							ic_cb_prop_selected_input_file_set(callGate, 
 								ptrRaw,
 								jPAGID(genGenericWrapper_technology::properties_selected_input_file.pause_on_start.globalIdx,
 								genGenericWrapper_technology::properties_selected_input_file.pause_on_start.category),
-								tune, nullptr, JVX_PROPERTY_CALLBACK_DIRECT);
+								tune, nullptr, AYF::JVX_PROPERTY_CALLBACK_DIRECT);
 							breakme = true;
 						}
 					}
@@ -1039,52 +1039,52 @@ CjvxGenericWrapperTechnology::put_configuration(jvxCallManagerConfiguration* cal
 								ptrRaw,
 								jPAGID(genGenericWrapper_technology::properties_selected_output_file.lookahead.globalIdx,
 								genGenericWrapper_technology::properties_selected_output_file.lookahead.category),
-								tune, nullptr, JVX_PROPERTY_CALLBACK_DIRECT);
+								tune, nullptr, AYF::JVX_PROPERTY_CALLBACK_DIRECT);
 							ic_cb_prop_selected_output_file_set(callGate, 
 								ptrRaw,
 								jPAGID(genGenericWrapper_technology::properties_selected_output_file.lookahead.globalIdx,
 								genGenericWrapper_technology::properties_selected_output_file.lookahead.category),
-								tune, nullptr, JVX_PROPERTY_CALLBACK_DIRECT);
+								tune, nullptr, AYF::JVX_PROPERTY_CALLBACK_DIRECT);
 							ic_cb_prop_selected_output_file_set_pre(callGate, 
 								ptrRaw,
 								jPAGID(genGenericWrapper_technology::properties_selected_output_file.boost_prio.globalIdx,
 								genGenericWrapper_technology::properties_selected_output_file.boost_prio.category),
-								tune, nullptr, JVX_PROPERTY_CALLBACK_DIRECT);
+								tune, nullptr, AYF::JVX_PROPERTY_CALLBACK_DIRECT);
 							ic_cb_prop_selected_output_file_set(callGate, 
 								ptrRaw,
 								jPAGID(genGenericWrapper_technology::properties_selected_output_file.boost_prio.globalIdx,
 								genGenericWrapper_technology::properties_selected_output_file.boost_prio.category),
-								tune, nullptr, JVX_PROPERTY_CALLBACK_DIRECT);
+								tune, nullptr, AYF::JVX_PROPERTY_CALLBACK_DIRECT);
 							ic_cb_prop_selected_output_file_set_pre(callGate,
 								ptrRaw,
 								jPAGID(genGenericWrapper_technology::properties_selected_output_file.samplerate.globalIdx,
 								genGenericWrapper_technology::properties_selected_output_file.samplerate.category),
-								tune, nullptr, JVX_PROPERTY_CALLBACK_DIRECT);
+								tune, nullptr, AYF::JVX_PROPERTY_CALLBACK_DIRECT);
 							ic_cb_prop_selected_output_file_set(callGate, 
 								ptrRaw,
 								jPAGID(genGenericWrapper_technology::properties_selected_output_file.samplerate.globalIdx,
 								genGenericWrapper_technology::properties_selected_output_file.samplerate.category),
-								tune, nullptr, JVX_PROPERTY_CALLBACK_DIRECT);
+								tune, nullptr, AYF::JVX_PROPERTY_CALLBACK_DIRECT);
 							ic_cb_prop_selected_output_file_set_pre(callGate, 
 								ptrRaw,
 								jPAGID(genGenericWrapper_technology::properties_selected_output_file.num_channels.globalIdx,
 								genGenericWrapper_technology::properties_selected_output_file.num_channels.category),
-								tune, nullptr, JVX_PROPERTY_CALLBACK_DIRECT);
+								tune, nullptr, AYF::JVX_PROPERTY_CALLBACK_DIRECT);
 							ic_cb_prop_selected_output_file_set(callGate, 
 								ptrRaw,
 								jPAGID(genGenericWrapper_technology::properties_selected_output_file.num_channels.globalIdx,
 								genGenericWrapper_technology::properties_selected_output_file.num_channels.category),
-								tune, nullptr, JVX_PROPERTY_CALLBACK_DIRECT);
+								tune, nullptr, AYF::JVX_PROPERTY_CALLBACK_DIRECT);
 							ic_cb_prop_selected_output_file_set_pre(callGate,  
 								ptrRaw,
 								jPAGID(genGenericWrapper_technology::properties_selected_output_file.mode.globalIdx,
 								genGenericWrapper_technology::properties_selected_output_file.mode.category),
-								tune, nullptr, JVX_PROPERTY_CALLBACK_DIRECT);
+								tune, nullptr, AYF::JVX_PROPERTY_CALLBACK_DIRECT);
 							ic_cb_prop_selected_output_file_set(callGate,  
 								ptrRaw,
 								jPAGID(genGenericWrapper_technology::properties_selected_output_file.mode.globalIdx,
 								genGenericWrapper_technology::properties_selected_output_file.mode.category),
-								tune, nullptr, JVX_PROPERTY_CALLBACK_DIRECT);
+								tune, nullptr, AYF::JVX_PROPERTY_CALLBACK_DIRECT);
 							breakme = true;
 						}
 					}
@@ -1191,23 +1191,23 @@ CjvxGenericWrapperTechnology::get_configuration(jvxCallManagerConfiguration* cal
 			ptrRaw, 
 			jPAGID(genGenericWrapper_technology::properties_selected_input_file.boost_prio.globalIdx,
 			genGenericWrapper_technology::properties_selected_input_file.boost_prio.category),
-			tune, nullptr, JVX_PROPERTY_CALLBACK_DIRECT);
+			tune, nullptr, AYF::JVX_PROPERTY_CALLBACK_DIRECT);
 		form = JVX_DATAFORMAT_16BIT_LE;
 		ic_cb_prop_selected_input_file_get(callGate, 
 			ptrRaw,
 			jPAGID(genGenericWrapper_technology::properties_selected_input_file.lookahead.globalIdx,
 			genGenericWrapper_technology::properties_selected_input_file.lookahead.category),
-			tune, nullptr, JVX_PROPERTY_CALLBACK_DIRECT);
+			tune, nullptr, AYF::JVX_PROPERTY_CALLBACK_DIRECT);
 		ic_cb_prop_selected_input_file_get(callGate, 
 			ptrRaw,
 			jPAGID(genGenericWrapper_technology::properties_selected_input_file.loop.globalIdx,
 			genGenericWrapper_technology::properties_selected_input_file.loop.category),
-			tune, nullptr, JVX_PROPERTY_CALLBACK_DIRECT);
+			tune, nullptr, AYF::JVX_PROPERTY_CALLBACK_DIRECT);
 		ic_cb_prop_selected_input_file_get(callGate, 
 			ptrRaw,
 			jPAGID(genGenericWrapper_technology::properties_selected_input_file.pause_on_start.globalIdx,
 			genGenericWrapper_technology::properties_selected_input_file.pause_on_start.category),
-			tune, nullptr, JVX_PROPERTY_CALLBACK_DIRECT);
+			tune, nullptr, AYF::JVX_PROPERTY_CALLBACK_DIRECT);
 
 		genGenericWrapper_technology::get_configuration__properties_selected_input_file(callConf, processor, datSubSec);
 		datSubSubSec = NULL;
@@ -1228,27 +1228,27 @@ CjvxGenericWrapperTechnology::get_configuration(jvxCallManagerConfiguration* cal
 			ptrRaw,
 			jPAGID(genGenericWrapper_technology::properties_selected_output_file.boost_prio.globalIdx,
 			genGenericWrapper_technology::properties_selected_output_file.boost_prio.category),
-			tune, nullptr, JVX_PROPERTY_CALLBACK_DIRECT);
+			tune, nullptr, AYF::JVX_PROPERTY_CALLBACK_DIRECT);
 		ic_cb_prop_selected_output_file_get(callGate,  
 			ptrRaw,
 			jPAGID(genGenericWrapper_technology::properties_selected_output_file.lookahead.globalIdx,
 			genGenericWrapper_technology::properties_selected_output_file.lookahead.category),
-			tune, nullptr, JVX_PROPERTY_CALLBACK_DIRECT);
+			tune, nullptr, AYF::JVX_PROPERTY_CALLBACK_DIRECT);
 		ic_cb_prop_selected_output_file_get(callGate, 
 			ptrRaw,
 			jPAGID(genGenericWrapper_technology::properties_selected_output_file.num_channels.globalIdx,
 			genGenericWrapper_technology::properties_selected_input_file.num_channels.category),
-			tune, nullptr, JVX_PROPERTY_CALLBACK_DIRECT);
+			tune, nullptr, AYF::JVX_PROPERTY_CALLBACK_DIRECT);
 		ic_cb_prop_selected_output_file_get(callGate,  
 			ptrRaw,
 			jPAGID(genGenericWrapper_technology::properties_selected_output_file.samplerate.globalIdx,
 			genGenericWrapper_technology::properties_selected_input_file.samplerate.category),
-			tune, nullptr, JVX_PROPERTY_CALLBACK_DIRECT);
+			tune, nullptr, AYF::JVX_PROPERTY_CALLBACK_DIRECT);
 		ic_cb_prop_selected_output_file_get(callGate, 
 			ptrRaw,
 			jPAGID(genGenericWrapper_technology::properties_selected_output_file.mode.globalIdx,
 			genGenericWrapper_technology::properties_selected_input_file.mode.category),
-			tune, nullptr, JVX_PROPERTY_CALLBACK_DIRECT);
+			tune, nullptr, AYF::JVX_PROPERTY_CALLBACK_DIRECT);
 
 		genGenericWrapper_technology::get_configuration__properties_selected_output_file(callConf, processor, datSubSec);
 		datSubSubSec = NULL;
@@ -2104,7 +2104,7 @@ CjvxGenericWrapperTechnology::processIssuedStringCommand(std::string command)
 				*/
 
 			// Report that property has changed!
-			CjvxProperties::add_property_report_collect(genGenericWrapper_technology::select_files.input_file.descriptor.c_str());
+			AYF::CjvxProperties::add_property_report_collect(genGenericWrapper_technology::select_files.input_file.descriptor.c_str());
 
 			this->unlock_files();
 		}
@@ -2162,7 +2162,7 @@ CjvxGenericWrapperTechnology::processIssuedStringCommand(std::string command)
 				updatePropertyToFileLists_nolock(48000, warn);
 
 				// Report that property has changed!
-				CjvxProperties::add_property_report_collect(genGenericWrapper_technology::select_files.input_file.descriptor.c_str());
+				AYF::CjvxProperties::add_property_report_collect(genGenericWrapper_technology::select_files.input_file.descriptor.c_str());
 
 				// res = this->removeInputFile_nolock(atoi(args[i].c_str()), uId);
 				// updatePropertiesInputFile_nolock();
@@ -2375,5 +2375,5 @@ CjvxGenericWrapperTechnology::updatePropertiesInputFile_nolock()
 			jvx_bitSet(genGenericWrapper_technology::select_files.input_file.value.selection(0), i);
 		}
 	}
-	CjvxProperties::add_property_report_collect(genGenericWrapper_technology::select_files.input_file.descriptor.c_str());
+	AYF::CjvxProperties::add_property_report_collect(genGenericWrapper_technology::select_files.input_file.descriptor.c_str());
 }

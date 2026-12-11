@@ -20,7 +20,7 @@ static QColor jvxRealtimePlotColorType_translate[JVX_REALTIME_PLOT_COLOR_NUM] =
 /**
  * Constructor: Set section and group id and also the realtime update callbacks.
  *///==================================================================================================
-realtimeViewerTDSPlot::realtimeViewerTDSPlot(realtimeViewerPlots* parent, IjvxHost* hostRef, CjvxRealtimeViewer* rtvRef, IjvxReport* report, jvxSize sectionId,
+realtimeViewerTDSPlot::realtimeViewerTDSPlot(realtimeViewerPlots* parent, IjvxHost* hostRef, AYF::CjvxRealtimeViewer* rtvRef, IjvxReport* report, jvxSize sectionId,
 	jvxSize groupId, jvxComponentIdentification* tpAllI) :
 	QWidget(parent), realtimeViewer_base("realtimeViewerOneProperty", hostRef, rtvRef, report), tpAll(tpAllI)
 {
@@ -1055,7 +1055,7 @@ realtimeViewerTDSPlot::addPlot_core(jvxComponentIdentification tp, jvxSize propI
 	jvxRealtimeViewerPropertyCircPlotItem propsItem;
 	jvx_propertyReferenceTriple theTriple;
 	jvxCallManagerProperties callGate;
-	static_initData(&propsItem, sizeof(jvxRealtimeViewerPropertyCircPlotItem), JVX_REALTIME_PRIVATE_MEMORY_LINEAR_SPLOT_SINGLE_DIAG_ITEM);
+	static_initData(&propsItem, sizeof(jvxRealtimeViewerPropertyCircPlotItem), AYF::JVX_REALTIME_PRIVATE_MEMORY_LINEAR_SPLOT_SINGLE_DIAG_ITEM);
 
 	if(JVX_CHECK_SIZE_SELECTED(propId))
 	{
@@ -1085,7 +1085,7 @@ realtimeViewerTDSPlot::addPlot_core(jvxComponentIdentification tp, jvxSize propI
 					propsItem.lineWidth = jvxRealtimePlotWidthType_translate[plotWidthId];
 
 					res = references.theRef->_insert_item_in_group_in_section(references.sectionId, references.groupId, selection.tp, selection.propIdComponent, 
-						JVX_SIZE_UNSELECTED, description, &propsItem, sizeof(jvxRealtimeViewerPropertyCircPlotItem), JVX_REALTIME_PRIVATE_MEMORY_LINEAR_SPLOT_SINGLE_DIAG_ITEM);
+						JVX_SIZE_UNSELECTED, description, &propsItem, sizeof(jvxRealtimeViewerPropertyCircPlotItem), AYF::JVX_REALTIME_PRIVATE_MEMORY_LINEAR_SPLOT_SINGLE_DIAG_ITEM);
 					if(res != JVX_NO_ERROR)
 					{
 						references.report->report_simple_text_message("Failed to call <_insert_item_in_group_in_section> in <realtimeViewerTDSPlot::addPlot_core>", JVX_REPORT_PRIORITY_ERROR);

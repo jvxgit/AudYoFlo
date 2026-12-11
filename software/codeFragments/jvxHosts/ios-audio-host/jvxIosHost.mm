@@ -58,7 +58,7 @@ jvxErrorType bwd_callback(jvxIosBwdReportEvent commandId, void* priv_data, void 
 // Helper functions
 // ===============================================================
 
-- (jvxErrorType) get_id_ref_array_comp_list:(CjvxPropertiesSimple**) ptrOnReturn
+- (jvxErrorType) get_id_ref_array_comp_list:(AYF::CjvxPropertiesSimple**) ptrOnReturn
                                    returnId:(jvxInt32*)idOnReturn
                                forComponent:(jvxComponentType) cpTp
 {
@@ -417,7 +417,7 @@ jvxErrorType bwd_callback(jvxIosBwdReportEvent commandId, void* priv_data, void 
                   returnedHandle:(jvxHandle**)hdlOnReturn;
 {
     jvxErrorType res = JVX_NO_ERROR;
-    CjvxPropertiesSimple* ptrIf = NULL;
+    AYF::CjvxPropertiesSimple* ptrIf = NULL;
     jvxInt32 idx = -1;
     
     std::string prop_name;
@@ -499,7 +499,7 @@ jvxErrorType bwd_callback(jvxIosBwdReportEvent commandId, void* priv_data, void 
                  forComponent:(jvxComponentType) cpTp
 {
     jvxErrorType res = JVX_NO_ERROR;
-    CjvxPropertiesSimple* ptrIf = NULL;
+    AYF::CjvxPropertiesSimple* ptrIf = NULL;
     jvxInt32 idx = -1;
     
     std::string prop_name;
@@ -530,7 +530,7 @@ jvxErrorType bwd_callback(jvxIosBwdReportEvent commandId, void* priv_data, void 
                         forComponent:(jvxComponentType) cpTp
 {
     jvxErrorType res = JVX_NO_ERROR;
-    CjvxPropertiesSimple* ptrIf = NULL;
+    AYF::CjvxPropertiesSimple* ptrIf = NULL;
     jvxInt32 idx = -1;
     
     std::string prop_name;
@@ -563,7 +563,7 @@ jvxErrorType bwd_callback(jvxIosBwdReportEvent commandId, void* priv_data, void 
                          forComponent:(jvxComponentType) cpTp
 {
     jvxErrorType res = JVX_NO_ERROR;
-    CjvxPropertiesSimple* ptrIf = NULL;
+    AYF::CjvxPropertiesSimple* ptrIf = NULL;
     jvxInt32 idx = -1;
     
     std::string prop_name;
@@ -588,7 +588,7 @@ jvxErrorType bwd_callback(jvxIosBwdReportEvent commandId, void* priv_data, void 
                          forComponent:(jvxComponentType) cpTp
 {
     jvxErrorType res = JVX_NO_ERROR;
-    CjvxPropertiesSimple* ptrIf = NULL;
+    AYF::CjvxPropertiesSimple* ptrIf = NULL;
     jvxInt32 idx = -1;
     
     std::string prop_name;
@@ -612,7 +612,7 @@ jvxErrorType bwd_callback(jvxIosBwdReportEvent commandId, void* priv_data, void 
                          forComponent:(jvxComponentType) cpTp
 {
     jvxErrorType res = JVX_NO_ERROR;
-    CjvxPropertiesSimple* ptrIf = NULL;
+    AYF::CjvxPropertiesSimple* ptrIf = NULL;
     jvxInt32 idx = -1;
     
     std::string prop_name;
@@ -637,7 +637,7 @@ jvxErrorType bwd_callback(jvxIosBwdReportEvent commandId, void* priv_data, void 
                          forComponent:(jvxComponentType) cpTp
 {
     jvxErrorType res = JVX_NO_ERROR;
-    CjvxPropertiesSimple* ptrIf = NULL;
+    AYF::CjvxPropertiesSimple* ptrIf = NULL;
     jvxInt32 idx = -1;
     
     std::string prop_name;
@@ -664,7 +664,7 @@ jvxErrorType bwd_callback(jvxIosBwdReportEvent commandId, void* priv_data, void 
                              forComponent:(jvxComponentType) cpTp;
 {
     jvxErrorType res = JVX_NO_ERROR;
-    CjvxPropertiesSimple* ptrIf = NULL;
+    AYF::CjvxPropertiesSimple* ptrIf = NULL;
     jvxInt32 idx = -1;
     jvxStringList* strList = NULL;
     int i;
@@ -708,7 +708,7 @@ jvxErrorType bwd_callback(jvxIosBwdReportEvent commandId, void* priv_data, void 
                                  contentOnly:(jvxBool) onlyContent
 {
     jvxErrorType res = JVX_NO_ERROR;
-    CjvxPropertiesSimple* ptrIf = NULL;
+    AYF::CjvxPropertiesSimple* ptrIf = NULL;
     jvxInt32 idx = -1;
     jvxSelectionList selList;
     selList.strList = NULL;
@@ -758,7 +758,7 @@ jvxErrorType bwd_callback(jvxIosBwdReportEvent commandId, void* priv_data, void 
                                 forComponent:(jvxComponentType) cpTp
 {
     jvxErrorType res = JVX_NO_ERROR;
-    CjvxPropertiesSimple* ptrIf = NULL;
+    AYF::CjvxPropertiesSimple* ptrIf = NULL;
     jvxInt32 idx = -1;
     jvxSelectionList selList;
     selList.strList = NULL;

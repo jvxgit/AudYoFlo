@@ -73,7 +73,7 @@ CjvxOfflineAudioDevice::activate()
 	{
 		genOfflineAudio_device::init__properties_active();
 		genOfflineAudio_device::allocate__properties_active();
-		genOfflineAudio_device::register__properties_active(static_cast<CjvxProperties*>(this));
+		genOfflineAudio_device::register__properties_active(static_cast<AYF::CjvxProperties*>(this));
 
 		// Align nmber of channels and exposure
 		alignChannelsExposed();

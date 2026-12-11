@@ -66,7 +66,7 @@ CjvxIosAudioTechnology::initializeIosAudio()
 			JVX_COMPONENT_AUDIO_DEVICE, "", NULL);
 	
         ptrDev->init(i, this);
-        CjvxTechnology::oneDeviceWrapper elm;
+        AYF::CjvxTechnology::oneDeviceWrapper elm;
         elm.hdlDev = ptrDev;
         _common_tech_set.lstDevices.push_back(elm);
     }

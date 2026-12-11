@@ -16,6 +16,8 @@
 		} \
 	}
 
+namespace AYF {
+
 class CjvxInputOutputConnector: 
 	public CjvxInputConnectorCore, 
 	public CjvxOutputConnectorCore, 
@@ -140,4 +142,6 @@ protected:
 // Declare a macro to make behavior more clear
 #define fwd_process_buffers_icon _process_buffers_icon
 
+
+} // namespace AYF
 #endif

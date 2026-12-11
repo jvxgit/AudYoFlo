@@ -5,7 +5,7 @@ void setInit(jvxRealtimeViewerPropertyDescriptor* theDescr)
 	theDescr->reset();
 };
 
-jvxErrorType static_initData(jvxHandle* data, jvxSize sz, jvxRealtimePrivateMemoryDecoderEnum decodeHint)
+jvxErrorType static_initData(jvxHandle* data, jvxSize sz, AYF::jvxRealtimePrivateMemoryDecoderEnum decodeHint)
 {
 	jvxRealtimeViewerPropertyPlotGroup* theLinearPlotPropGroup = NULL;
 	jvxRealtimeViewerPropertyPlotItem* theLinearPlotPropItem = NULL;
@@ -18,7 +18,7 @@ jvxErrorType static_initData(jvxHandle* data, jvxSize sz, jvxRealtimePrivateMemo
 	
 	switch(decodeHint)
 	{
-	case JVX_REALTIME_PRIVATE_MEMORY_LINEAR_PLOT_GROUP:
+	case AYF::JVX_REALTIME_PRIVATE_MEMORY_LINEAR_PLOT_GROUP:
 		
 		theLinearPlotPropGroup = (jvxRealtimeViewerPropertyPlotGroup*) data;
 		setInit(&theLinearPlotPropGroup->descriptor);
@@ -31,7 +31,7 @@ jvxErrorType static_initData(jvxHandle* data, jvxSize sz, jvxRealtimePrivateMemo
 		theLinearPlotPropGroup->xaxistxt = "Index";
 		theLinearPlotPropGroup->xaxistxt = "Amplitude";
 		break;
-	case JVX_REALTIME_PRIVATE_MEMORY_LINEAR_PLOT_ITEM:
+	case AYF::JVX_REALTIME_PRIVATE_MEMORY_LINEAR_PLOT_ITEM:
 
 		theLinearPlotPropItem = (jvxRealtimeViewerPropertyPlotItem*)data;
 		setInit(&theLinearPlotPropItem->descriptorx);
@@ -52,7 +52,7 @@ jvxErrorType static_initData(jvxHandle* data, jvxSize sz, jvxRealtimePrivateMemo
 		theLinearPlotPropItem->minmaxValid = false;
 		break;
 
-	case JVX_REALTIME_PRIVATE_MEMORY_LINEAR_SPLOT_SINGLE_DIAG_ITEM:
+	case AYF::JVX_REALTIME_PRIVATE_MEMORY_LINEAR_SPLOT_SINGLE_DIAG_ITEM:
 
 		theLinearCircPlotPropItem = (jvxRealtimeViewerPropertyCircPlotItem*)data;
 		theLinearCircPlotPropItem->length = 0;
@@ -76,7 +76,7 @@ jvxErrorType static_initData(jvxHandle* data, jvxSize sz, jvxRealtimePrivateMemo
 		theLinearCircPlotPropItem->expectRescaleX = true;
 
 		break;
-	case JVX_REALTIME_PRIVATE_MEMORY_PROPERTY_ITEM:
+	case AYF::JVX_REALTIME_PRIVATE_MEMORY_PROPERTY_ITEM:
 			
 		thePropertyPropItem = (jvxRealtimeViewerPropertyItem*)data;
 		setInit(&thePropertyPropItem->descriptor);
@@ -103,7 +103,7 @@ jvxErrorType static_initData(jvxHandle* data, jvxSize sz, jvxRealtimePrivateMemo
 		//thePropertyPropItem->checkbox_1 = NULL;
 		thePropertyPropItem->selection = JVX_SIZE_UNSELECTED;
 		break;
-	case JVX_REALTIME_PRIVATE_MEMORY_PROPERTY_SECTION:
+	case AYF::JVX_REALTIME_PRIVATE_MEMORY_PROPERTY_SECTION:
 		thePropertySection = (jvxRealtimeViewerPropertySection*)data;
 		thePropertySection->scrollX = 0;
 		thePropertySection->scrollY = 0;
@@ -116,7 +116,7 @@ jvxErrorType static_initData(jvxHandle* data, jvxSize sz, jvxRealtimePrivateMemo
 	return(JVX_NO_ERROR);
 }
 
-jvxErrorType static_allocateData(jvxHandle** privateData, jvxSize* sz, jvxRealtimePrivateMemoryDecoderEnum decodeHint)
+jvxErrorType static_allocateData(jvxHandle** privateData, jvxSize* sz, AYF::jvxRealtimePrivateMemoryDecoderEnum decodeHint)
 {
 	jvxRealtimeViewerPropertyPlotGroup* theLinearPlotPropGroup = NULL;
 	jvxRealtimeViewerPropertyPlotItem* theLinearPlotPropItem = NULL;
@@ -132,31 +132,31 @@ jvxErrorType static_allocateData(jvxHandle** privateData, jvxSize* sz, jvxRealti
 
 	switch(decodeHint)
 	{
-	case JVX_REALTIME_PRIVATE_MEMORY_LINEAR_PLOT_GROUP:
+	case AYF::JVX_REALTIME_PRIVATE_MEMORY_LINEAR_PLOT_GROUP:
 		
 		theLinearPlotPropGroup = new jvxRealtimeViewerPropertyPlotGroup;
 		*privateData = theLinearPlotPropGroup;
 		*sz = sizeof(jvxRealtimeViewerPropertyPlotGroup);
 		break;
-	case JVX_REALTIME_PRIVATE_MEMORY_LINEAR_PLOT_ITEM:
+	case AYF::JVX_REALTIME_PRIVATE_MEMORY_LINEAR_PLOT_ITEM:
 
 		theLinearPlotPropItem = new jvxRealtimeViewerPropertyPlotItem;
 		*privateData = theLinearPlotPropItem;
 		*sz = sizeof(jvxRealtimeViewerPropertyPlotItem);
 		break;
-	case JVX_REALTIME_PRIVATE_MEMORY_LINEAR_SPLOT_SINGLE_DIAG_ITEM:
+	case AYF::JVX_REALTIME_PRIVATE_MEMORY_LINEAR_SPLOT_SINGLE_DIAG_ITEM:
 
 		theLinearCircPlotPropItem = new jvxRealtimeViewerPropertyCircPlotItem;
 		*privateData = theLinearCircPlotPropItem;
 		*sz = sizeof(jvxRealtimeViewerPropertyCircPlotItem);
 		break;
-	case JVX_REALTIME_PRIVATE_MEMORY_PROPERTY_ITEM:
+	case AYF::JVX_REALTIME_PRIVATE_MEMORY_PROPERTY_ITEM:
 			
 		thePropertyPropItem = new jvxRealtimeViewerPropertyItem;
 		*privateData = thePropertyPropItem;
 		*sz = sizeof(jvxRealtimeViewerPropertyItem);
 		break;
-	case JVX_REALTIME_PRIVATE_MEMORY_PROPERTY_SECTION:
+	case AYF::JVX_REALTIME_PRIVATE_MEMORY_PROPERTY_SECTION:
 		thePropertySection = new jvxRealtimeViewerPropertySection;
 		*privateData = thePropertySection;
 		*sz = sizeof(jvxRealtimeViewerPropertySection);
@@ -171,7 +171,7 @@ jvxErrorType static_allocateData(jvxHandle** privateData, jvxSize* sz, jvxRealti
 	return(JVX_NO_ERROR);
 }
 	
-jvxErrorType static_putConfiguration(IjvxConfigProcessor* theReader, jvxConfigData* readEntriesFrom, jvxHandle* privateDataItem, jvxSize sz, jvxRealtimePrivateMemoryDecoderEnum decodeId, 
+jvxErrorType static_putConfiguration(IjvxConfigProcessor* theReader, jvxConfigData* readEntriesFrom, jvxHandle* privateDataItem, jvxSize sz, AYF::jvxRealtimePrivateMemoryDecoderEnum decodeId, 
 									 jvxInt16 itemId)
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -184,12 +184,12 @@ jvxErrorType static_putConfiguration(IjvxConfigProcessor* theReader, jvxConfigDa
 
 	switch(decodeId)
 	{
-	case JVX_REALTIME_PRIVATE_MEMORY_PROPERTY_ITEM:
+	case AYF::JVX_REALTIME_PRIVATE_MEMORY_PROPERTY_ITEM:
 		// Nothing to do but return positive
 		res = JVX_NO_ERROR;
 		break;
 
-	case JVX_REALTIME_PRIVATE_MEMORY_LINEAR_PLOT_GROUP:
+	case AYF::JVX_REALTIME_PRIVATE_MEMORY_LINEAR_PLOT_GROUP:
 	
 		if(sz == sizeof(jvxRealtimeViewerPropertyPlotGroup))
 		{
@@ -219,7 +219,7 @@ jvxErrorType static_putConfiguration(IjvxConfigProcessor* theReader, jvxConfigDa
 			res = JVX_ERROR_SIZE_MISMATCH;
 		}
 		break;
-	case JVX_REALTIME_PRIVATE_MEMORY_LINEAR_PLOT_ITEM:
+	case AYF::JVX_REALTIME_PRIVATE_MEMORY_LINEAR_PLOT_ITEM:
 	
 		if(sz == sizeof(jvxRealtimeViewerPropertyPlotItem))
 		{
@@ -245,7 +245,7 @@ jvxErrorType static_putConfiguration(IjvxConfigProcessor* theReader, jvxConfigDa
 			res = JVX_ERROR_SIZE_MISMATCH;
 		}
 		break;
-	case JVX_REALTIME_PRIVATE_MEMORY_LINEAR_SPLOT_SINGLE_DIAG_ITEM:
+	case AYF::JVX_REALTIME_PRIVATE_MEMORY_LINEAR_SPLOT_SINGLE_DIAG_ITEM:
 		
 		if(sz == sizeof(jvxRealtimeViewerPropertyCircPlotItem))
 		{
@@ -272,7 +272,7 @@ jvxErrorType static_putConfiguration(IjvxConfigProcessor* theReader, jvxConfigDa
 			res = JVX_ERROR_SIZE_MISMATCH;
 		}
 		break;
-	case JVX_REALTIME_PRIVATE_MEMORY_PROPERTY_SECTION:
+	case AYF::JVX_REALTIME_PRIVATE_MEMORY_PROPERTY_SECTION:
 
 		if(sz == sizeof(jvxRealtimeViewerPropertySection))
 		{
@@ -302,7 +302,7 @@ jvxErrorType static_putConfiguration(IjvxConfigProcessor* theReader, jvxConfigDa
 	return(res);
 }
 
-jvxErrorType static_getConfiguration(IjvxConfigProcessor* theReader, jvxConfigData* writeEntriesTo, jvxHandle* privateDataItem, jvxSize sz, jvxRealtimePrivateMemoryDecoderEnum decodeId, jvxInt16 itemId)
+jvxErrorType static_getConfiguration(IjvxConfigProcessor* theReader, jvxConfigData* writeEntriesTo, jvxHandle* privateDataItem, jvxSize sz, AYF::jvxRealtimePrivateMemoryDecoderEnum decodeId, jvxInt16 itemId)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	std::string entry;
@@ -314,11 +314,11 @@ jvxErrorType static_getConfiguration(IjvxConfigProcessor* theReader, jvxConfigDa
 
 	switch(decodeId)
 	{
-	case JVX_REALTIME_PRIVATE_MEMORY_PROPERTY_ITEM:
+	case AYF::JVX_REALTIME_PRIVATE_MEMORY_PROPERTY_ITEM:
 		// Nothing to do but return positive
 		res = JVX_NO_ERROR;
 		break;
-	case JVX_REALTIME_PRIVATE_MEMORY_LINEAR_PLOT_GROUP:
+	case AYF::JVX_REALTIME_PRIVATE_MEMORY_LINEAR_PLOT_GROUP:
 
 		if(sz == sizeof(jvxRealtimeViewerPropertyPlotGroup))
 		{
@@ -350,7 +350,7 @@ jvxErrorType static_getConfiguration(IjvxConfigProcessor* theReader, jvxConfigDa
 		}
 		break;
 			
-	case JVX_REALTIME_PRIVATE_MEMORY_LINEAR_PLOT_ITEM:
+	case AYF::JVX_REALTIME_PRIVATE_MEMORY_LINEAR_PLOT_ITEM:
 
 		if(sz == sizeof(jvxRealtimeViewerPropertyPlotItem))
 		{
@@ -378,7 +378,7 @@ jvxErrorType static_getConfiguration(IjvxConfigProcessor* theReader, jvxConfigDa
 		}
 		break;
 			
-	case JVX_REALTIME_PRIVATE_MEMORY_LINEAR_SPLOT_SINGLE_DIAG_ITEM:
+	case AYF::JVX_REALTIME_PRIVATE_MEMORY_LINEAR_SPLOT_SINGLE_DIAG_ITEM:
 
 		if(sz == sizeof(jvxRealtimeViewerPropertyCircPlotItem))
 		{
@@ -407,7 +407,7 @@ jvxErrorType static_getConfiguration(IjvxConfigProcessor* theReader, jvxConfigDa
 			res = JVX_ERROR_SIZE_MISMATCH;
 		}
 		break;
-	case JVX_REALTIME_PRIVATE_MEMORY_PROPERTY_SECTION:
+	case AYF::JVX_REALTIME_PRIVATE_MEMORY_PROPERTY_SECTION:
 		if(sz == sizeof(jvxRealtimeViewerPropertySection))
 		{
 			entry = JVX_RTV_ONE_PROP_SECTION;
@@ -438,12 +438,12 @@ jvxErrorType static_getConfiguration(IjvxConfigProcessor* theReader, jvxConfigDa
 	return(res);
 }
 
-jvxErrorType static_copyData(jvxHandle* copyTo, jvxHandle* copyFrom, jvxSize szFld, jvxRealtimePrivateMemoryDecoderEnum decodeId)
+jvxErrorType static_copyData(jvxHandle* copyTo, jvxHandle* copyFrom, jvxSize szFld, AYF::jvxRealtimePrivateMemoryDecoderEnum decodeId)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	switch(decodeId)
 	{
-	case JVX_REALTIME_PRIVATE_MEMORY_LINEAR_PLOT_GROUP:
+	case AYF::JVX_REALTIME_PRIVATE_MEMORY_LINEAR_PLOT_GROUP:
 
 		if(szFld == sizeof(jvxRealtimeViewerPropertyPlotGroup))
 		{
@@ -459,7 +459,7 @@ jvxErrorType static_copyData(jvxHandle* copyTo, jvxHandle* copyFrom, jvxSize szF
 		}
 		break;
 			
-	case JVX_REALTIME_PRIVATE_MEMORY_LINEAR_PLOT_ITEM:
+	case AYF::JVX_REALTIME_PRIVATE_MEMORY_LINEAR_PLOT_ITEM:
 
 		if(szFld == sizeof(jvxRealtimeViewerPropertyPlotItem))
 		{
@@ -473,7 +473,7 @@ jvxErrorType static_copyData(jvxHandle* copyTo, jvxHandle* copyFrom, jvxSize szF
 			res = JVX_ERROR_SIZE_MISMATCH;
 		}
 		break;
-	case JVX_REALTIME_PRIVATE_MEMORY_LINEAR_SPLOT_SINGLE_DIAG_ITEM:
+	case AYF::JVX_REALTIME_PRIVATE_MEMORY_LINEAR_SPLOT_SINGLE_DIAG_ITEM:
 
 		if(szFld == sizeof(jvxRealtimeViewerPropertyCircPlotItem))
 		{
@@ -488,7 +488,7 @@ jvxErrorType static_copyData(jvxHandle* copyTo, jvxHandle* copyFrom, jvxSize szF
 		}
 		break;
 
-	case JVX_REALTIME_PRIVATE_MEMORY_PROPERTY_ITEM:
+	case AYF::JVX_REALTIME_PRIVATE_MEMORY_PROPERTY_ITEM:
 
 		if(szFld == sizeof(jvxRealtimeViewerPropertyItem))
 		{
@@ -503,7 +503,7 @@ jvxErrorType static_copyData(jvxHandle* copyTo, jvxHandle* copyFrom, jvxSize szF
 		}
 		break;
 	
-	case JVX_REALTIME_PRIVATE_MEMORY_PROPERTY_SECTION:
+	case AYF::JVX_REALTIME_PRIVATE_MEMORY_PROPERTY_SECTION:
 
 		if(szFld == sizeof(jvxRealtimeViewerPropertySection))
 		{
@@ -525,7 +525,7 @@ jvxErrorType static_copyData(jvxHandle* copyTo, jvxHandle* copyFrom, jvxSize szF
 	return(res);
 }
 
-jvxErrorType static_deallocateData(jvxHandle* privateData, jvxSize sz, jvxRealtimePrivateMemoryDecoderEnum decodeHint)
+jvxErrorType static_deallocateData(jvxHandle* privateData, jvxSize sz, AYF::jvxRealtimePrivateMemoryDecoderEnum decodeHint)
 {
 	jvxRealtimeViewerPropertyPlotGroup* theLinearPlotPropGroup = NULL;
 	jvxRealtimeViewerPropertyPlotItem* theLinearPlotPropItem = NULL;
@@ -538,12 +538,12 @@ jvxErrorType static_deallocateData(jvxHandle* privateData, jvxSize sz, jvxRealti
 		
 	switch(decodeHint)
 	{
-	case JVX_REALTIME_PRIVATE_MEMORY_LINEAR_PLOT_GROUP:
+	case AYF::JVX_REALTIME_PRIVATE_MEMORY_LINEAR_PLOT_GROUP:
 		
 		theLinearPlotPropGroup = (jvxRealtimeViewerPropertyPlotGroup*) privateData;
 		delete(theLinearPlotPropGroup);
 		break;
-	case JVX_REALTIME_PRIVATE_MEMORY_LINEAR_PLOT_ITEM:
+	case AYF::JVX_REALTIME_PRIVATE_MEMORY_LINEAR_PLOT_ITEM:
 		theLinearPlotPropItem = (jvxRealtimeViewerPropertyPlotItem*)privateData;
 
 		assert(theLinearPlotPropItem->thePlotCurve == NULL);
@@ -556,7 +556,7 @@ jvxErrorType static_deallocateData(jvxHandle* privateData, jvxSize sz, jvxRealti
 		delete(theLinearPlotPropItem);
 		break;
 
-	case JVX_REALTIME_PRIVATE_MEMORY_LINEAR_SPLOT_SINGLE_DIAG_ITEM:
+	case AYF::JVX_REALTIME_PRIVATE_MEMORY_LINEAR_SPLOT_SINGLE_DIAG_ITEM:
 		theLinearCircPlotPropItem = (jvxRealtimeViewerPropertyCircPlotItem*)privateData;
 		assert(theLinearCircPlotPropItem->thePlotCurves == NULL);
 		assert(theLinearCircPlotPropItem->dataCpy == NULL);
@@ -567,13 +567,13 @@ jvxErrorType static_deallocateData(jvxHandle* privateData, jvxSize sz, jvxRealti
 		delete(theLinearPlotPropItem);
 		break;
 
-	case JVX_REALTIME_PRIVATE_MEMORY_PROPERTY_ITEM:
+	case AYF::JVX_REALTIME_PRIVATE_MEMORY_PROPERTY_ITEM:
 		
 		theLinearPropertyItem = (jvxRealtimeViewerPropertyItem*) privateData;
 		delete(theLinearPropertyItem);
 		break;
 	
-	case JVX_REALTIME_PRIVATE_MEMORY_PROPERTY_SECTION:
+	case AYF::JVX_REALTIME_PRIVATE_MEMORY_PROPERTY_SECTION:
 		
 		thePropSection = (jvxRealtimeViewerPropertySection*) privateData;
 		delete(thePropSection);

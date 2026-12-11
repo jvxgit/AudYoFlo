@@ -41,13 +41,13 @@ class jvxLibHost : public JVX_APPHOST_PRODUCT_CLASSNAME,
 	public IjvxSequencer_report,
 	public IjvxCommandInterpreter,
 	public IjvxSubReport,
-	public IjvxProperties, public CjvxProperties, public CjvxObjectMin,
+	public IjvxProperties, public AYF::CjvxProperties, public AYF::CjvxObjectMin,
 	public IjvxConfiguration,
 	public genLibHost
 {
 private:
 	
-	CjvxCommandLine commLine;
+	AYF::CjvxCommandLine commLine;
 	configureLibHost_features theHostFeatures;
 	
 	// Main thread id preset on initSystem!

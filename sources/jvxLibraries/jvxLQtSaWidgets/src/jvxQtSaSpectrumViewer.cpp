@@ -12,7 +12,7 @@
 #define PIXEL_SIZE_FONTS 9
 
 jvxQtSaSpectrumViewer::jvxQtSaSpectrumViewer(QWidget* parent,
-                                         CjvxPropertiesSimple* propertyInterface,
+                                         AYF::CjvxPropertiesSimple* propertyInterface,
                                          jvxData mindB,
                                          jvxData maxdB,
                                          const std::string& idTxt)
@@ -83,7 +83,7 @@ jvxQtSaSpectrumViewer::~jvxQtSaSpectrumViewer()
           delete[] data;
 }
 
-void jvxQtSaSpectrumViewer::initPropertyAccess(CjvxPropertiesSimple *props)
+void jvxQtSaSpectrumViewer::initPropertyAccess(AYF::CjvxPropertiesSimple *props)
 {
 
      // property access

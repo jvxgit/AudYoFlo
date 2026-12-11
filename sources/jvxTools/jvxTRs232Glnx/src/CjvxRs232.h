@@ -111,7 +111,7 @@ typedef struct
 
 } oneRs232Port;
 
-class CjvxRs232: public IjvxConnection, public CjvxObject
+class CjvxRs232: public IjvxConnection, public AYF::CjvxObject
 {
 private:
 	struct

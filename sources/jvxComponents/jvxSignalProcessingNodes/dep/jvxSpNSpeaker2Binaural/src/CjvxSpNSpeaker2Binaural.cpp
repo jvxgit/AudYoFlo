@@ -21,8 +21,8 @@ CjvxSpNSpeaker2Binaural::select(IjvxObject* owner)
 	{
 		genSpeakerEqualizer_node::init_all();
 		genSpeakerEqualizer_node::allocate_all();
-		genSpeakerEqualizer_node::register_all(static_cast<CjvxProperties*>(this));
-		genSpeakerEqualizer_node::register_callbacks(static_cast<CjvxProperties*>(this),
+		genSpeakerEqualizer_node::register_all(static_cast<AYF::CjvxProperties*>(this));
+		genSpeakerEqualizer_node::register_callbacks(static_cast<AYF::CjvxProperties*>(this),
 			set_channel_posthook,
 			select_eq_file_posthook,
 			set_parameter_channel_posthook,
@@ -38,7 +38,7 @@ CjvxSpNSpeaker2Binaural::unselect()
 	jvxErrorType res = CjvxBareNode1io_zerocopy::unselect();
 	if (res == JVX_NO_ERROR)
 	{
-		genSpeakerEqualizer_node::unregister_all(static_cast<CjvxProperties*>(this));
+		genSpeakerEqualizer_node::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genSpeakerEqualizer_node::deallocate_all();
 	}
 	return res;
@@ -453,7 +453,7 @@ JVX_PROPERTIES_FORWARD_C_CALLBACK_EXECUTE_FULL(CjvxSpNSpeaker2Binaural, set_chan
 		jvx_bitZSet(prio, JVX_REPORT_REQUEST_UPDATE_PROPERTY_VIEWER_SHIFT);
 
 		idSelectChannel = newSelect;
-		CjvxObject::_report_command_request(prio);
+		AYF::CjvxObject::_report_command_request(prio);
 	}
 	
 	return JVX_NO_ERROR;

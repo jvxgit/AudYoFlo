@@ -462,7 +462,7 @@ CjvxFlexibleTextControlDevice::init(
 	IjvxConfigProcessor* confProc, 
 	const std::string& fname_config, 
 	IjvxFlexibleTextControlDevice_interact* report, 
-	CjvxProperties* prop_ref_arg,
+	AYF::CjvxProperties* prop_ref_arg,
 	std::vector<std::string>& errs, jvxSize* des_mq_sz,
 	jvxBool verbose_out_param,
 	oneDefinitionSeperatorChar* elms_sep,
@@ -1255,7 +1255,7 @@ CjvxFlexibleTextControlDevice::parse_input(IjvxConfigProcessor* confProc, std::v
 }
 
 jvxErrorType
-CjvxFlexibleTextControlDevice::process_input(CjvxProperties* propRef, std::vector<std::string>& errs)
+CjvxFlexibleTextControlDevice::process_input(AYF::CjvxProperties* propRef, std::vector<std::string>& errs)
 {
 	jvx::propertyAddress::CjvxPropertyAddressDescriptor addrProp(nullptr);
 	jvxErrorType res = JVX_NO_ERROR;

@@ -23,9 +23,9 @@ CjvxAudioFileReaderTechnology::activate()
 	{
 		genFileReader_technology::init_all();
 		genFileReader_technology::allocate_all();
-		genFileReader_technology::register_all(static_cast<CjvxProperties*>(this));
+		genFileReader_technology::register_all(static_cast<AYF::CjvxProperties*>(this));
 		
-		genFileReader_technology::register_callbacks(static_cast<CjvxProperties*>(this),
+		genFileReader_technology::register_callbacks(static_cast<AYF::CjvxProperties*>(this),
 			modify_fileio, reinterpret_cast<jvxHandle*>(this), nullptr);
 	}
 	return(res);
@@ -37,9 +37,9 @@ CjvxAudioFileReaderTechnology::deactivate()
 	jvxErrorType res = AYF::CjvxTemplateTechnology<CjvxAudioFileReaderDevice>::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
-		genFileReader_technology::unregister_callbacks(static_cast<CjvxProperties*>(this), nullptr);
+		genFileReader_technology::unregister_callbacks(static_cast<AYF::CjvxProperties*>(this), nullptr);
 
-		genFileReader_technology::unregister_all(static_cast<CjvxProperties*>(this));
+		genFileReader_technology::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genFileReader_technology::deallocate_all();
 
 		AYF::CjvxTemplateTechnology<CjvxAudioFileReaderDevice>::deactivate();
@@ -93,7 +93,7 @@ JVX_PROPERTIES_FORWARD_C_CALLBACK_EXECUTE_FULL(CjvxAudioFileReaderTechnology, mo
 			genFileReader_technology::file_selection.open_filename.value = "ok";
 			if (callGate.on_set.report_set)
 			{
-				CjvxProperties::add_property_report_collect(genFileReader_technology::file_selection.file_lists.descriptor.std_str(),
+				AYF::CjvxProperties::add_property_report_collect(genFileReader_technology::file_selection.file_lists.descriptor.std_str(),
 					false);
 			}
 		}
@@ -219,7 +219,7 @@ CjvxAudioFileReaderTechnology::trigger_close_file_core(std::pair<IjvxDevice*, Cj
 	update_local_properties(true, JVX_SIZE_UNSELECTED);
 	
 	// Always report change of property
-	CjvxProperties::add_property_report_collect(genFileReader_technology::file_selection.file_lists.descriptor.std_str(),
+	AYF::CjvxProperties::add_property_report_collect(genFileReader_technology::file_selection.file_lists.descriptor.std_str(),
 		false);
 }
 
@@ -368,7 +368,7 @@ CjvxAudioFileReaderTechnology::done_configuration()
 	update_local_properties(true, selId);
 
 	// Always report change of property
-	CjvxProperties::add_property_report_collect(genFileReader_technology::file_selection.file_lists.descriptor.std_str(),
+	AYF::CjvxProperties::add_property_report_collect(genFileReader_technology::file_selection.file_lists.descriptor.std_str(),
 		false);
 
 	return JVX_NO_ERROR;

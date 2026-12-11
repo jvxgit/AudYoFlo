@@ -18,7 +18,7 @@ namespace CayfAutomationModules
 			jvxSize purpId,
 			const ayfConnectConfigCpEntrySyncIo& cfgPriChain,
 			const ayfConnectConfigSrc2SnkPreChain& cfgSecChain,
-			CjvxObjectLog* ptrLog)
+			AYF::CjvxObjectLog* ptrLog)
 	{
 		jvxErrorType res = JVX_NO_ERROR; 
 		

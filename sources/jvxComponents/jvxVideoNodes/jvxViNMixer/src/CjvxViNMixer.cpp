@@ -152,21 +152,21 @@ CjvxViNMixer::activate_connectors()
 	_common_set_conn_factory.output_connectors[AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::extra_iocon_gen] = newElmOut;
 	// ===================================================================
 
-	CjvxInputOutputConnector::lds_activate(nullptr, static_cast<IjvxObject*>(this),
+	AYF::CjvxInputOutputConnector::lds_activate(nullptr, static_cast<IjvxObject*>(this),
 		static_cast<IjvxConnectorFactory*>(this), nullptr,
 		"video", static_cast<IjvxInputConnector*>(this),
 		static_cast<IjvxOutputConnector*>(this));
-	CjvxConnectorFactory::_activate_factory(this);
+	AYF::CjvxConnectorFactory::_activate_factory(this);
 
 }
 
 	void
 	CjvxViNMixer::deactivate_connectors()
 	{
-		CjvxConnectorFactory::_deactivate_factory();
+		AYF::CjvxConnectorFactory::_deactivate_factory();
 		_common_set_conn_factory.input_connectors.clear();
 		_common_set_conn_factory.output_connectors.clear();
-		CjvxInputOutputConnector::lds_deactivate();
+		AYF::CjvxInputOutputConnector::lds_deactivate();
 
 		AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::extra_iocon_gen->deactivate();
 		JVX_SAFE_DELETE_OBJECT((AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::extra_iocon_gen));
@@ -700,14 +700,14 @@ CjvxViNMixer::activate_connectors()
 		}
 		jvx_bitZSet(CjvxViNMixer_genpcg::config.current_inputs.value.selection(), 0);
 		// _unlock_properties_local();
-		CjvxProperties::add_property_report_collect(CjvxViNMixer_genpcg::config.current_inputs.descriptor.c_str());
+		AYF::CjvxProperties::add_property_report_collect(CjvxViNMixer_genpcg::config.current_inputs.descriptor.c_str());
 	}
 
 	JVX_PROPERTIES_FORWARD_C_CALLBACK_EXECUTE_FULL(CjvxViNMixer, interface_pass)
 	{
 		switch (purp)
 		{
-		case jvxPropertyCallbackPurpose::JVX_PROPERTY_CALLBACK_INSTALL_POSTHOOK:
+		case AYF::jvxPropertyCallbackPurpose::JVX_PROPERTY_CALLBACK_INSTALL_POSTHOOK:
 			if (CjvxViNMixer_genpcg::expose.rendering_target.ptr)
 			{
 				// Start the video exposure
@@ -760,7 +760,7 @@ CjvxViNMixer::activate_connectors()
 
 			}
 			break;
-		case jvxPropertyCallbackPurpose::JVX_PROPERTY_CALLBACK_UNINSTALL_PREHOOK:
+		case AYF::jvxPropertyCallbackPurpose::JVX_PROPERTY_CALLBACK_UNINSTALL_PREHOOK:
 			if (CjvxViNMixer_genpcg::expose.rendering_target.ptr == nullptr)
 			{
 				jvxBool foundit = false;

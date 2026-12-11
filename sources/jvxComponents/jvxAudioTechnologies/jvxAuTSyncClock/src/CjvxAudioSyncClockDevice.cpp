@@ -96,7 +96,7 @@ CjvxAudioSyncClockDevice::init(CjvxAudioSyncClockTechnology* ptr)
 	// Set the device capabilities
 	jvx_bitZSet(_common_set_device.caps.capsFlags, (int)jvxDeviceCapabilityTypeShift::JVX_DEVICE_CAPABILITY_DUPLEX_SHIFT);
 	jvx_bitZSet<jvxCBitField16>(_common_set_device.caps.flags, (int)jvxDeviceCapabilityFlagsShift::JVX_DEVICE_CAPABILITY_FLAGS_DEFAULT_DEVICE_SHIFT);
-	_common_set_device.report = static_cast<IjvxDevice_report*>(parentTech);
+	_common_set_device.report = static_cast<AYF::IjvxDevice_report*>(parentTech);
 
 }
 

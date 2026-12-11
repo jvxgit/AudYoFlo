@@ -4,8 +4,8 @@
 #include "realtimeViewer_helpers.h"
 #include <QtCore/QTimer>
 
-CrealtimeViewer::CrealtimeViewer(QWidget* parent, jvxRealtimeViewerType cfg, jvxComponentIdentification* tpAllI):
-	QWidget(parent), CjvxRealtimeViewer(static_allocateData, static_deallocateData, static_copyData), tpAll(tpAllI)
+CrealtimeViewer::CrealtimeViewer(QWidget* parent, AYF::jvxRealtimeViewerType cfg, jvxComponentIdentification* tpAllI):
+	QWidget(parent), AYF::CjvxRealtimeViewer(static_allocateData, static_deallocateData, static_copyData), tpAll(tpAllI)
 {
 	selectionUser.description = "Bdx Realtime Viewer";
 
@@ -87,7 +87,7 @@ CrealtimeViewer::newSelectionButton_addView()
 
 	jvxHandle* data = NULL;
 	jvxSize sz = 0;
-	jvxRealtimePrivateMemoryDecoderEnum decodeId = JVX_REALTIME_PRIVATE_MEMORY_DECODER_NONE;
+	AYF::jvxRealtimePrivateMemoryDecoderEnum decodeId = AYF::JVX_REALTIME_PRIVATE_MEMORY_DECODER_NONE;
 	_content.theAllocater( &data, &sz, decodeId);
 	res = _insert_view_section_after(this->configurationType, name.toLatin1().constData(), selectionUser.idSelectTab, data,sz, decodeId);
 	if(data)
@@ -160,20 +160,20 @@ CrealtimeViewer::newSelectionTab(int id)
 {
 	jvxSize i;
 	jvxSize num = 0;
-	jvxRealtimeViewerType tp;
+	AYF::jvxRealtimeViewerType tp;
 	std::string descr;
 
 	selectionUser.idSelectTab = this->tabWidget_propsandplots->currentIndex();
 
-	CjvxRealtimeViewer::_number_view_sections(&num);
+	AYF::CjvxRealtimeViewer::_number_view_sections(&num);
 	for(i = 0; i < num; i++)
 	{
-		CjvxRealtimeViewer::_set_section_visible(i, false);
+		AYF::CjvxRealtimeViewer::_set_section_visible(i, false);
 	}
 
-	CjvxRealtimeViewer::_description_section(selectionUser.idSelectTab, tp, descr);
+	AYF::CjvxRealtimeViewer::_description_section(selectionUser.idSelectTab, tp, descr);
 	this->lineEdit_name->setText(descr.c_str());
-	CjvxRealtimeViewer::_set_section_visible(selectionUser.idSelectTab, true);
+	AYF::CjvxRealtimeViewer::_set_section_visible(selectionUser.idSelectTab, true);
 }
 
 // =====================================================================================
@@ -400,7 +400,7 @@ CrealtimeViewer::updateWindow_rebuild(jvxSize selectAfterRefresh)
 	jvxSize i;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSize num = 0;
-	jvxRealtimeViewerType tp;
+	AYF::jvxRealtimeViewerType tp;
 	std::string descr;
 	realtimeViewerPlots* theNewPlot = NULL;
 	realtimeViewerProperties* theNewProperties = NULL;
@@ -413,9 +413,9 @@ CrealtimeViewer::updateWindow_rebuild(jvxSize selectAfterRefresh)
 
 		switch(tp)
 		{
-		case JVX_REALTIME_VIEWER_VIEW_PROPERTIES:
+		case AYF::JVX_REALTIME_VIEWER_VIEW_PROPERTIES:
 
-			theNewProperties = new realtimeViewerProperties(this, static_cast<CjvxRealtimeViewer*>(this), references.theHostRef, descr, i, references.report, tpAll);
+			theNewProperties = new realtimeViewerProperties(this, static_cast<AYF::CjvxRealtimeViewer*>(this), references.theHostRef, descr, i, references.report, tpAll);
 
 			{
 				QVariant var = static_cast<QWidget*>(theNewProperties)->property("BASE_REALTIMEVIEWER");
@@ -429,8 +429,8 @@ CrealtimeViewer::updateWindow_rebuild(jvxSize selectAfterRefresh)
 			theNewProperties->updateWindow();
 			tabWidget_propsandplots->insertTab((int)i, theNewProperties, descr.c_str());
 			break;
-		case JVX_REALTIME_VIEWER_VIEW_PLOTS:
-			theNewPlot = new realtimeViewerPlots(this, static_cast<CjvxRealtimeViewer*>(this), references.theHostRef, descr, i, references.report, tpAll);
+		case AYF::JVX_REALTIME_VIEWER_VIEW_PLOTS:
+			theNewPlot = new realtimeViewerPlots(this, static_cast<AYF::CjvxRealtimeViewer*>(this), references.theHostRef, descr, i, references.report, tpAll);
 			theNewPlot->init();
 			theNewPlot->updateWindow();
 			tabWidget_propsandplots->insertTab((int)i, theNewPlot, descr.c_str());
@@ -497,10 +497,10 @@ CrealtimeViewer::newText_name()
 	numTabs = tabWidget_propsandplots->count();
 	if(idTab < numTabs)
 	{
-		CjvxRealtimeViewer::_number_view_sections(&num);
+		AYF::CjvxRealtimeViewer::_number_view_sections(&num);
 		if(idTab < num)
 		{
-			CjvxRealtimeViewer::_set_description_section(idTab, name.toLatin1().constData());
+			AYF::CjvxRealtimeViewer::_set_description_section(idTab, name.toLatin1().constData());
 		}
 
 		tabWidget_propsandplots->setTabText(idTab, name);
@@ -513,10 +513,10 @@ CrealtimeViewer::get_configuration(jvxCallManagerConfiguration* callConf, IjvxCo
 	std::string postfix = "";
 	switch (this->configurationType)
 	{
-	case JVX_REALTIME_VIEWER_VIEW_PROPERTIES:
+	case AYF::JVX_REALTIME_VIEWER_VIEW_PROPERTIES:
 		postfix = "props";
 		break;
-	case JVX_REALTIME_VIEWER_VIEW_PLOTS:
+	case AYF::JVX_REALTIME_VIEWER_VIEW_PLOTS:
 		postfix = "plots";
 		break;
 	}
@@ -534,10 +534,10 @@ CrealtimeViewer::put_configuration(jvxCallManagerConfiguration* callConf, IjvxCo
 	std::string postfix = "";
 	switch (this->configurationType)
 	{
-	case JVX_REALTIME_VIEWER_VIEW_PROPERTIES:
+	case AYF::JVX_REALTIME_VIEWER_VIEW_PROPERTIES:
 		postfix = "props";
 		break;
-	case JVX_REALTIME_VIEWER_VIEW_PLOTS:
+	case AYF::JVX_REALTIME_VIEWER_VIEW_PLOTS:
 		postfix = "plots";
 		break;
 	}

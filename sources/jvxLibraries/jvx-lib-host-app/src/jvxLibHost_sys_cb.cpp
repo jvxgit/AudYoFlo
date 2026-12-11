@@ -62,7 +62,7 @@ jvxLibHost::boot_initialize_specific(jvxApiString* errloc)
 	IjvxPropertyAttach* thePropExp = nullptr;
 	genLibHost::init_all();
 	genLibHost::allocate_all();
-	genLibHost::register_all(static_cast<CjvxProperties*>(this));
+	genLibHost::register_all(static_cast<AYF::CjvxProperties*>(this));
 
 	_common_set_properties.propIdSpan = 20;
 	_common_set_min.theState = JVX_STATE_ACTIVE;
@@ -450,7 +450,7 @@ jvxLibHost::shutdown_terminate_specific(jvxApiString* errloc)
 		involvedComponents.theHost.hFHost->return_hidden_interface(JVX_INTERFACE_PROPERTY_ATTACH, (jvxHandle*)thePropExp);
 		thePropExp = nullptr;
 	}
-	genLibHost::unregister_all(static_cast<CjvxProperties*>(this));
+	genLibHost::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 	genLibHost::deallocate_all();
 
 	if (sysRefPtr)

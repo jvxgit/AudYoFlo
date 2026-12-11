@@ -121,7 +121,7 @@ namespace AyfConnection
 
 	class CayfConnection: 
 		// public IjvxHiddenInterface, // We must be a hidden interface to become the owner of the nodes
-		public CjvxObjectMin
+		public AYF::CjvxObjectMin
 	{
 	private:
 		CayfConnectionConfig cfg;

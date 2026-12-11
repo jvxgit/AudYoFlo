@@ -3,7 +3,7 @@
 
 #include "common/CjvxObject.h"
 
-class CjvxPaFfmpeg : public IjvxInterfaceFactory, public IjvxPackage, public CjvxObject
+class CjvxPaFfmpeg : public IjvxInterfaceFactory, public IjvxPackage, public AYF::CjvxObject
 {
 public:
 	CjvxPaFfmpeg(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE);

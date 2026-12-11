@@ -24,11 +24,11 @@ CjvxAuNMixMatrix::activate()
 		jvx_factory_allocate_jvxMixMatrix(&theMixerCore);
 		assert(theMixerCore);
 
-		theMixerCore->activate(static_cast<CjvxProperties*>(this), "CjvxAuNMixMatrix");
+		theMixerCore->activate(static_cast<AYF::CjvxProperties*>(this), "CjvxAuNMixMatrix");
 
 		genMixMatrix_node::init_all();
 		genMixMatrix_node::allocate_all();
-		genMixMatrix_node::register_all(static_cast<CjvxProperties*>(this));
+		genMixMatrix_node::register_all(static_cast<AYF::CjvxProperties*>(this));
 	}
 	return(res);
 };
@@ -39,7 +39,7 @@ CjvxAuNMixMatrix::deactivate()
 	jvxErrorType res = AYF::CjvxAudioNode::deactivate();
 	if(res == JVX_NO_ERROR)
 	{
-		genMixMatrix_node::unregister_all(static_cast<CjvxProperties*>(this));
+		genMixMatrix_node::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genMixMatrix_node::deallocate_all();
 
 		theMixerCore->deactivate();

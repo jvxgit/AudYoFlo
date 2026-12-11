@@ -41,48 +41,48 @@ CjvxAuNMeasure::activate()
 	{
 		genMeasure_node::init__properties_mode();
 		genMeasure_node::allocate__properties_mode();
-		genMeasure_node::register__properties_mode(static_cast<CjvxProperties*>(this));
+		genMeasure_node::register__properties_mode(static_cast<AYF::CjvxProperties*>(this));
 
 		genMeasure_node::init__measureir__properties_measureIr();
 		genMeasure_node::allocate__measureir__properties_measureIr();
-		genMeasure_node::register__measureir__properties_measureIr(static_cast<CjvxProperties*>(this));
+		genMeasure_node::register__measureir__properties_measureIr(static_cast<AYF::CjvxProperties*>(this));
 
 		genMeasure_node::init__measureir__properties_inproc();
 		genMeasure_node::allocate__measureir__properties_inproc();
-		genMeasure_node::register__measureir__properties_inproc(static_cast<CjvxProperties*>(this));
+		genMeasure_node::register__measureir__properties_inproc(static_cast<AYF::CjvxProperties*>(this));
 
 		genMeasure_node::init__measureir__properties_active_higher_all_Lanes();
 		genMeasure_node::allocate__measureir__properties_active_higher_all_Lanes();
-		genMeasure_node::register__measureir__properties_active_higher_all_Lanes(static_cast<CjvxProperties*>(this));
+		genMeasure_node::register__measureir__properties_active_higher_all_Lanes(static_cast<AYF::CjvxProperties*>(this));
 
 		genMeasure_node::init__measureir__properties_active_higher_active_Lane();
 		genMeasure_node::allocate__measureir__properties_active_higher_active_Lane();
-		genMeasure_node::register__measureir__properties_active_higher_active_Lane(static_cast<CjvxProperties*>(this));
+		genMeasure_node::register__measureir__properties_active_higher_active_Lane(static_cast<AYF::CjvxProperties*>(this));
 
 		genMeasure_node::init__properties_common();
 		genMeasure_node::allocate__properties_common();
-		genMeasure_node::register__properties_common(static_cast<CjvxProperties*>(this));
+		genMeasure_node::register__properties_common(static_cast<AYF::CjvxProperties*>(this));
 
 		genMeasure_node::init__measureir__all_Measurements();
 		genMeasure_node::allocate__measureir__all_Measurements();
-		genMeasure_node::register__measureir__all_Measurements(static_cast<CjvxProperties*>(this));
+		genMeasure_node::register__measureir__all_Measurements(static_cast<AYF::CjvxProperties*>(this));
 
 		genMeasure_node::init__measureir__selected_Measurement();
 		genMeasure_node::allocate__measureir__selected_Measurement();
-		genMeasure_node::register__measureir__selected_Measurement(static_cast<CjvxProperties*>(this));
+		genMeasure_node::register__measureir__selected_Measurement(static_cast<AYF::CjvxProperties*>(this));
 
 		genMeasure_node::init__measuretiming__resultsTiming();
 		genMeasure_node::allocate__measuretiming__resultsTiming();
-		genMeasure_node::register__measuretiming__resultsTiming(static_cast<CjvxProperties*>(this));
+		genMeasure_node::register__measuretiming__resultsTiming(static_cast<AYF::CjvxProperties*>(this));
 
 		genMeasure_node::init__measuretiming__runtimeTiming();
 		genMeasure_node::allocate__measuretiming__runtimeTiming();
-		genMeasure_node::register__measuretiming__runtimeTiming(static_cast<CjvxProperties*>(this));
+		genMeasure_node::register__measuretiming__runtimeTiming(static_cast<AYF::CjvxProperties*>(this));
 
 #ifdef JVX_USE_SPECTRUM_PLOT
 		genMeasure_node::init__expose_spectrogram__visual_data_if();
 		genMeasure_node::allocate__expose_spectrogram__visual_data_if();
-		genMeasure_node::register__expose_spectrogram__visual_data_if(static_cast<CjvxProperties*>(this));
+		genMeasure_node::register__expose_spectrogram__visual_data_if(static_cast<AYF::CjvxProperties*>(this));
 
 		genMeasure_node::expose_spectrogram.visual_data_if.format.value = JVX_DATAFORMAT_BYTE;
 		genMeasure_node::expose_spectrogram.visual_data_if.number_buffers.value = 1;
@@ -93,10 +93,10 @@ CjvxAuNMeasure::activate()
 		genMeasure_node::expose_spectrogram.visual_data_if.subformat.value = JVX_DATAFORMAT_GROUP_VIDEO_RGB24;
 #endif
 
-		genMeasure_node::register_callbacks(static_cast<CjvxProperties*>(this), set_buffer_post, set_buffer_pre, reinterpret_cast<jvxHandle*>(this), nullptr);
+		genMeasure_node::register_callbacks(static_cast<AYF::CjvxProperties*>(this), set_buffer_post, set_buffer_pre, reinterpret_cast<jvxHandle*>(this), nullptr);
 
 		jvx_factory_allocate_jvxIntegrateWaveGenerators(&myWaveGenerators);
-		res = myWaveGenerators->activate(static_cast<CjvxProperties*>(this), "WaveGenerators");
+		res = myWaveGenerators->activate(static_cast<AYF::CjvxProperties*>(this), "WaveGenerators");
 		//res = myWaveGenerators->activate(&myProperties, "WaveGenerators");
 		myWaveGenerators->setParameters(
 			CjvxAudioNode_genpcg::properties_parameters.samplerate.value,
@@ -125,44 +125,44 @@ CjvxAuNMeasure::deactivate()
 		res = myWaveGenerators->deactivate();
 		jvx_factory_deallocate_jvxIntegrateWaveGenerators(myWaveGenerators);
 
-		genMeasure_node::unregister_callbacks(static_cast<CjvxProperties*>(this), nullptr);
+		genMeasure_node::unregister_callbacks(static_cast<AYF::CjvxProperties*>(this), nullptr);
 
 #ifdef JVX_USE_SPECTRUM_PLOT
-		genMeasure_node::unregister__expose_spectrogram__visual_data_if(static_cast<CjvxProperties*>(this));
+		genMeasure_node::unregister__expose_spectrogram__visual_data_if(static_cast<AYF::CjvxProperties*>(this));
 		genMeasure_node::deallocate__expose_spectrogram__visual_data_if();
 #endif
 
-		genMeasure_node::unregister__properties_mode(static_cast<CjvxProperties*>(this));
+		genMeasure_node::unregister__properties_mode(static_cast<AYF::CjvxProperties*>(this));
 		genMeasure_node::deallocate__properties_mode();
 
-		genMeasure_node::unregister__measureir__properties_measureIr(static_cast<CjvxProperties*>(this));
+		genMeasure_node::unregister__measureir__properties_measureIr(static_cast<AYF::CjvxProperties*>(this));
 		genMeasure_node::deallocate__measureir__properties_measureIr();
 
-		genMeasure_node::unregister__measureir__properties_inproc(static_cast<CjvxProperties*>(this));
+		genMeasure_node::unregister__measureir__properties_inproc(static_cast<AYF::CjvxProperties*>(this));
 		genMeasure_node::deallocate__measureir__properties_inproc();
 
-		genMeasure_node::unregister__measureir__properties_active_higher_all_Lanes(static_cast<CjvxProperties*>(this));
+		genMeasure_node::unregister__measureir__properties_active_higher_all_Lanes(static_cast<AYF::CjvxProperties*>(this));
 		genMeasure_node::deallocate__measureir__properties_active_higher_all_Lanes();
 
-		genMeasure_node::unregister__measureir__properties_active_higher_active_Lane(static_cast<CjvxProperties*>(this));
+		genMeasure_node::unregister__measureir__properties_active_higher_active_Lane(static_cast<AYF::CjvxProperties*>(this));
 		genMeasure_node::deallocate__measureir__properties_active_higher_active_Lane();
 
-		genMeasure_node::unregister__properties_common(static_cast<CjvxProperties*>(this));
+		genMeasure_node::unregister__properties_common(static_cast<AYF::CjvxProperties*>(this));
 		genMeasure_node::deallocate__properties_common();
 
-		genMeasure_node::unregister__properties_common(static_cast<CjvxProperties*>(this));
+		genMeasure_node::unregister__properties_common(static_cast<AYF::CjvxProperties*>(this));
 		genMeasure_node::deallocate__properties_common();
 
-		genMeasure_node::unregister__measureir__all_Measurements(static_cast<CjvxProperties*>(this));
+		genMeasure_node::unregister__measureir__all_Measurements(static_cast<AYF::CjvxProperties*>(this));
 		genMeasure_node::deallocate__measureir__all_Measurements();
 
-		genMeasure_node::unregister__measureir__selected_Measurement(static_cast<CjvxProperties*>(this));
+		genMeasure_node::unregister__measureir__selected_Measurement(static_cast<AYF::CjvxProperties*>(this));
 		genMeasure_node::deallocate__measureir__selected_Measurement();
 
-		genMeasure_node::unregister__measuretiming__resultsTiming(static_cast<CjvxProperties*>(this));
+		genMeasure_node::unregister__measuretiming__resultsTiming(static_cast<AYF::CjvxProperties*>(this));
 		genMeasure_node::deallocate__measuretiming__resultsTiming();
 
-		genMeasure_node::unregister__measuretiming__runtimeTiming(static_cast<CjvxProperties*>(this));
+		genMeasure_node::unregister__measuretiming__runtimeTiming(static_cast<AYF::CjvxProperties*>(this));
 		genMeasure_node::deallocate__measuretiming__runtimeTiming();
 
 	}
@@ -257,7 +257,7 @@ CjvxAuNMeasure::set_property(jvxCallManagerProperties& callGate,
 			{
 				if(f_expr == "clearAllMeasurements")
 				{
-					genMeasure_node::deassociate__measureir__selected_Measurement(static_cast<CjvxProperties*>(this));
+					genMeasure_node::deassociate__measureir__selected_Measurement(static_cast<AYF::CjvxProperties*>(this));
 					for(i = 0; i < myMeasurements.theMeasurements.size();i++)
 					{
 						JVX_SAFE_DELETE_FLD(myMeasurements.theMeasurements[i].theIr, jvxData);
@@ -1282,7 +1282,7 @@ CjvxAuNMeasure::updateParamsMeasurements_toOutside()
 	if(JVX_CHECK_SIZE_SELECTED(myMeasurements.selectionId))
 	{
 		jvx_bitZSet(genMeasure_node::measureir.all_Measurements.selectMeasurement.value.selection(), myMeasurements.selectionId);
-		genMeasure_node::associate__measureir__selected_Measurement(static_cast<CjvxProperties*>(this), myMeasurements.theMeasurements[myMeasurements.selectionId].theIr,
+		genMeasure_node::associate__measureir__selected_Measurement(static_cast<AYF::CjvxProperties*>(this), myMeasurements.theMeasurements[myMeasurements.selectionId].theIr,
 			myMeasurements.theMeasurements[myMeasurements.selectionId].lIr);
 	}
 }

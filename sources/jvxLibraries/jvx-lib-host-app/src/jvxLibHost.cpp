@@ -11,7 +11,7 @@ jvx_deriveRunArgsJvx(std::vector<std::string>& lst, const std::string& argv0);
 // ========================================================================
 // ========================================================================
 
-jvxLibHost::jvxLibHost(): CjvxProperties("jvxLibHost", *this)
+jvxLibHost::jvxLibHost(): AYF::CjvxProperties("jvxLibHost", *this)
 {
 	JVX_INITIALIZE_MUTEX(safeAccessEngineThreads);
 	JVX_INITIALIZE_MUTEX(safeAccessSubReports);

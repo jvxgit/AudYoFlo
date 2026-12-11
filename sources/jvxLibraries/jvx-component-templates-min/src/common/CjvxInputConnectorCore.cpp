@@ -6,6 +6,8 @@
 #include "CjvxJson.h"
 #endif
 
+namespace AYF {
+
 CjvxInputConnectorCore::CjvxInputConnectorCore()
 {
 	_common_set_icon.conn_in = NULL;
@@ -553,3 +555,5 @@ CjvxInputConnectorCore::return_connected_icon(IjvxInputConnector* icon, jvxConne
 		return JVX_NO_ERROR;
 	return JVX_ERROR_ELEMENT_NOT_FOUND;
 }
+
+} // namespace AYF

@@ -30,8 +30,8 @@ CjvxSpNMeasureIr::activate()
 	{
 		genMeasureIr_node::init_all();
 		genMeasureIr_node::allocate_all();
-		genMeasureIr_node::register_all(static_cast<CjvxProperties*>(this));
-		genMeasureIr_node::register_callbacks(static_cast<CjvxProperties*>(this),
+		genMeasureIr_node::register_all(static_cast<AYF::CjvxProperties*>(this));
+		genMeasureIr_node::register_callbacks(static_cast<AYF::CjvxProperties*>(this),
 			set_config_posthook,
 			trigger_start,
 			set_generator_posthook,
@@ -118,7 +118,7 @@ CjvxSpNMeasureIr::deactivate()
 			localTextLog.thehdl = NULL;
 		}
 
-		genMeasureIr_node::unregister_all(static_cast<CjvxProperties*>(this));
+		genMeasureIr_node::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genMeasureIr_node::deallocate_all();
 
 		auto elm = measurements.begin();

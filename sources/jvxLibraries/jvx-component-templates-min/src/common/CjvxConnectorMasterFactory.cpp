@@ -1,5 +1,7 @@
 #include "common/CjvxConnectorMasterFactory.h"
 
+namespace AYF {
+
 CjvxConnectionMasterFactory::CjvxConnectionMasterFactory()
 	{
 		_common_set_conn_master_factory.theStatus = JVX_STATE_INIT;
@@ -71,3 +73,4 @@ CjvxConnectionMasterFactory::~CjvxConnectionMasterFactory()
 		return JVX_ERROR_ELEMENT_NOT_FOUND;
 	}
 
+} // namespace AYF

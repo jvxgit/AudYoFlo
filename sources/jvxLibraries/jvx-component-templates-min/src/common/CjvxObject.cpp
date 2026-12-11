@@ -1,5 +1,7 @@
 #include "common/CjvxObject.h"
 
+namespace AYF {
+
 jvxErrorType
 CjvxObjectCore::_prepare()
 {
@@ -1032,3 +1034,5 @@ CjvxObject::report_properties_modified(const char* props_set)
 	}
 	return JVX_NO_ERROR;
 }
+
+} // namespace AYF

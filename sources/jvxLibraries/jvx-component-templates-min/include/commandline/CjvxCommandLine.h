@@ -5,6 +5,8 @@
 #include <string>
 #include "jvx.h"
 
+namespace AYF {
+
 class CjvxCommandLine: public IjvxCommandLine
 {
 protected:
@@ -77,4 +79,6 @@ public:
 	virtual void JVX_CALLINGCONVENTION printUsage(jvxApiString* usage_string = NULL)override;
 };
 
+
+} // namespace AYF
 #endif

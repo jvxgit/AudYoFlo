@@ -7,7 +7,7 @@ JVX_INTERFACE IjvxIntegrateWaveGenerators
 public:
 	virtual JVX_CALLINGCONVENTION ~IjvxIntegrateWaveGenerators(){};
 
-	virtual JVX_CALLINGCONVENTION jvxErrorType activate(CjvxProperties* theProps, const char* propertyPrefix) = 0;
+	virtual JVX_CALLINGCONVENTION jvxErrorType activate(AYF::CjvxProperties* theProps, const char* propertyPrefix) = 0;
 	virtual JVX_CALLINGCONVENTION jvxErrorType deactivate() = 0;
 
 	virtual JVX_CALLINGCONVENTION jvxErrorType setParameters(jvxInt32 rate_param, jvxSize bSize_param, jvxInt32 numchans_param, jvxDataFormat format, jvxBool* updateUi ) = 0;

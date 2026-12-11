@@ -23,7 +23,7 @@ protected:
 	{
 		std::string description;
 		IjvxHost* theHostRef;
-		CjvxRealtimeViewer* theRef;
+		AYF::CjvxRealtimeViewer* theRef;
 		IjvxReport* report;
 
 		jvxSize sectionId;
@@ -33,7 +33,7 @@ protected:
 	} references;
 
 public:
-	realtimeViewer_base(std::string description, IjvxHost* theHostRef, CjvxRealtimeViewer* theRef, IjvxReport* report)
+	realtimeViewer_base(std::string description, IjvxHost* theHostRef, AYF::CjvxRealtimeViewer* theRef, IjvxReport* report)
 	{
 		references.description = description;
 		references.theHostRef = theHostRef;

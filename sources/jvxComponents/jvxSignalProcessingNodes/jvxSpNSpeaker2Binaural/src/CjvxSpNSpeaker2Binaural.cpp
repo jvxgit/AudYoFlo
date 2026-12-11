@@ -46,8 +46,8 @@ CjvxSpNSpeaker2Binaural::select(IjvxObject* owner)
 		 */
 		genSpeaker2Binaural_node::init_all();
 		genSpeaker2Binaural_node::allocate_all();
-		genSpeaker2Binaural_node::register_all(static_cast<CjvxProperties*>(this));
-		genSpeaker2Binaural_node::register_callbacks(static_cast<CjvxProperties*>(this),
+		genSpeaker2Binaural_node::register_all(static_cast<AYF::CjvxProperties*>(this));
+		genSpeaker2Binaural_node::register_callbacks(static_cast<AYF::CjvxProperties*>(this),
 			set_bypass_mode,
 			select_hrtf_file,
 			set_speaker_posthook,
@@ -66,8 +66,8 @@ CjvxSpNSpeaker2Binaural::unselect()
 	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::unselect();
 	if (res == JVX_NO_ERROR)
 	{
-		genSpeaker2Binaural_node::unregister_callbacks(static_cast<CjvxProperties*>(this), NULL);
-		genSpeaker2Binaural_node::unregister_all(static_cast<CjvxProperties*>(this));
+		genSpeaker2Binaural_node::unregister_callbacks(static_cast<AYF::CjvxProperties*>(this), NULL);
+		genSpeaker2Binaural_node::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genSpeaker2Binaural_node::deallocate_all();
 	}
 	return res;
@@ -246,7 +246,7 @@ CjvxSpNSpeaker2Binaural::prepare()
 	if (res == JVX_NO_ERROR)
 	{
 		// Lock the bypass property
-		CjvxProperties::_update_properties_on_start();
+		AYF::CjvxProperties::_update_properties_on_start();
 	}
 	return res;
 }
@@ -258,7 +258,7 @@ CjvxSpNSpeaker2Binaural::postprocess()
 	if (res == JVX_NO_ERROR)
 	{
 		// Unlock the bypass property
-		CjvxProperties::_update_properties_on_stop();
+		AYF::CjvxProperties::_update_properties_on_stop();
 	}
 	return res;
 }

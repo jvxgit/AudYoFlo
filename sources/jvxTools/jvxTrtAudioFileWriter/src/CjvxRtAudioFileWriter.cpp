@@ -1,7 +1,7 @@
 #include "CjvxRtAudioFileWriter.h"
 
 CjvxRtAudioFileWriter::CjvxRtAudioFileWriter(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_RT_AUDIO_FILE_WRITER);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxRtAudioFileWriter*>(this));

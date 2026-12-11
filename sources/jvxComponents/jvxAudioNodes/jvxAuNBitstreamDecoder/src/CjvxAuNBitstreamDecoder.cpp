@@ -368,7 +368,7 @@ CjvxAuNBitstreamDecoder::activate_decoder()
 	theDecoderProps = reqInterface<IjvxProperties>(theDecoder);
 	if (theDecoderProps)
 	{
-		CjvxProperties::_register_sub_module(
+		AYF::CjvxProperties::_register_sub_module(
 			theDecoderProps,
 			1024,
 			"decoder",
@@ -393,7 +393,7 @@ CjvxAuNBitstreamDecoder::deactivate_decoder()
 
 		if (theDecoderProps)
 		{
-			CjvxProperties::_unregister_sub_module("decoder");
+			AYF::CjvxProperties::_unregister_sub_module("decoder");
 			retInterface<IjvxProperties>(theDecoder, theDecoderProps);
 		}
 		

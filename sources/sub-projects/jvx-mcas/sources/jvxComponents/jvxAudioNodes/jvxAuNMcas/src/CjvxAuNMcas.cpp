@@ -42,9 +42,9 @@ CjvxAuNMcas::activate()
 #endif
 		genSimple_node::init__properties_active();
 		genSimple_node::allocate__properties_active();
-		genSimple_node::register__properties_active(static_cast<CjvxProperties*>(this));
+		genSimple_node::register__properties_active(static_cast<AYF::CjvxProperties*>(this));
 
-		associate__properties_active(static_cast<CjvxProperties*>(this),
+		associate__properties_active(static_cast<AYF::CjvxProperties*>(this),
 			&(this->myPlayControl->playProps.volume), 1,
 			&(this->myPlayControl->playProps.numberOfChannels), 1,
 		    &(this->myPlayControl->playProps.inputChannelOffset), 1,
@@ -66,7 +66,7 @@ CjvxAuNMcas::deactivate()
 	jvxErrorType res = AYF::CjvxAudioNode::deactivate();
 	if(res == JVX_NO_ERROR)
 	{
-		genSimple_node::unregister__properties_active(static_cast<CjvxProperties*>(this));
+		genSimple_node::unregister__properties_active(static_cast<AYF::CjvxProperties*>(this));
 		genSimple_node::deallocate__properties_active();
 #ifdef JVX_EXTERNAL_CALL_ENABLED
 		res = CjvxMexCalls::deactivate();

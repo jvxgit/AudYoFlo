@@ -24,7 +24,7 @@ CjvxOfflineAudioTechnology::activate()
 		CjvxOfflineAudioDevice* ptrDev = new CjvxOfflineAudioDevice(device_name.c_str(), false, 
 			descriptor.c_str(), _common_set.theFeatureClass, _common_set.theModuleName.c_str(), 
 			JVX_COMPONENT_ACCESS_SUB_COMPONENT, JVX_COMPONENT_AUDIO_DEVICE, "", NULL);
-		CjvxTechnology::oneDeviceWrapper elm;
+		AYF::CjvxTechnology::oneDeviceWrapper elm;
 		elm.hdlDev = ptrDev;
 		_common_tech_set.lstDevices.push_back(elm);
 	}

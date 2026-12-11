@@ -206,7 +206,7 @@ JVX_PROPERTIES_FORWARD_C_CALLBACK_EXECUTE_FULL(CjvxSpNDemultiplexer, set_config)
 		{
 			// Not possible in the current state, fall back to what is currently there
 			genDemultiplexer_node::config.number_input_connectors.value = inputConnectors.size();
-			CjvxProperties::add_property_report_collect(genDemultiplexer_node::config.number_input_connectors.descriptor.std_str(), false);
+			AYF::CjvxProperties::add_property_report_collect(genDemultiplexer_node::config.number_input_connectors.descriptor.std_str(), false);
 		}
 	}
 	return JVX_NO_ERROR;

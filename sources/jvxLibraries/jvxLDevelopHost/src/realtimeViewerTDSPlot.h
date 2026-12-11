@@ -51,7 +51,7 @@ class realtimeViewerTDSPlot: public QWidget, public Ui::Form_oneLinearCircPlot, 
 		jvxSize idYChannel;
 	} selection;
 
-	callbackStruct_group myCallback;
+	AYF::callbackStruct_group myCallback;
 
 	struct
 	{
@@ -94,7 +94,7 @@ class realtimeViewerTDSPlot: public QWidget, public Ui::Form_oneLinearCircPlot, 
 
 public:
 	
-	realtimeViewerTDSPlot(realtimeViewerPlots* parent, IjvxHost* hostRef, CjvxRealtimeViewer* rtvRef, IjvxReport* report, jvxSize sectionId, jvxSize groupId,
+	realtimeViewerTDSPlot(realtimeViewerPlots* parent, IjvxHost* hostRef, AYF::CjvxRealtimeViewer* rtvRef, IjvxReport* report, jvxSize sectionId, jvxSize groupId,
 		jvxComponentIdentification* tpAll);
 	~realtimeViewerTDSPlot();
 

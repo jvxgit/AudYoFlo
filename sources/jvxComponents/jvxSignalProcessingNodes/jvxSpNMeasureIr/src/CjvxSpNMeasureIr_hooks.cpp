@@ -37,7 +37,7 @@ JVX_PROPERTIES_FORWARD_C_CALLBACK_EXECUTE_FULL(CjvxSpNMeasureIr, set_config_post
 	{
 		jvxCBitField prio = 0;
 		jvx_bitZSet(prio, JVX_REPORT_REQUEST_UPDATE_PROPERTY_VIEWER_SHIFT);
-		CjvxObject::_report_command_request(prio);
+		AYF::CjvxObject::_report_command_request(prio);
 	}
 	return JVX_NO_ERROR;
 }
@@ -132,7 +132,7 @@ JVX_PROPERTIES_FORWARD_C_CALLBACK_EXECUTE_FULL(CjvxSpNMeasureIr, set_measurement
 	{
 		jvxCBitField prio = 0;
 		jvx_bitZSet(prio, JVX_REPORT_REQUEST_UPDATE_PROPERTY_VIEWER_SHIFT);
-		CjvxObject::_report_command_request(prio);
+		AYF::CjvxObject::_report_command_request(prio);
 	}
 
 	return JVX_NO_ERROR;
@@ -255,7 +255,7 @@ JVX_PROPERTIES_FORWARD_C_CALLBACK_EXECUTE_FULL(CjvxSpNMeasureIr, set_all_channel
 
 	jvxCBitField prio = 0;
 	jvx_bitZSet(prio, JVX_REPORT_REQUEST_UPDATE_PROPERTY_VIEWER_FULL_SHIFT);
-	CjvxObject::_report_command_request(prio);
+	AYF::CjvxObject::_report_command_request(prio);
 
 	return JVX_NO_ERROR;
 }
@@ -452,7 +452,7 @@ JVX_PROPERTIES_FORWARD_C_CALLBACK_EXECUTE_FULL(CjvxSpNMeasureIr, set_result_impo
 	{
 		jvxCBitField prio = 0;
 		jvx_bitZSet(prio, JVX_REPORT_REQUEST_UPDATE_PROPERTY_VIEWER_SHIFT);
-		CjvxObject::_report_command_request(prio);
+		AYF::CjvxObject::_report_command_request(prio);
 	}
 	return JVX_NO_ERROR;
 }
@@ -536,7 +536,7 @@ JVX_PROPERTIES_FORWARD_C_CALLBACK_EXECUTE_FULL(CjvxSpNMeasureIr, set_result_post
 	{
 		jvxCBitField prio = 0;
 		jvx_bitZSet(prio, JVX_REPORT_REQUEST_UPDATE_PROPERTY_VIEWER_SHIFT);
-		CjvxObject::_report_command_request(prio);
+		AYF::CjvxObject::_report_command_request(prio);
 	}
 
 	return JVX_NO_ERROR;

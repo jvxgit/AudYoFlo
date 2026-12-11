@@ -5,7 +5,7 @@
 #include "common/CjvxObject.h"
 #include <map>
 
-class CjvxEStandalone : public IjvxEventLoopObject, public CjvxObject
+class CjvxEStandalone : public IjvxEventLoopObject, public AYF::CjvxObject
 {
 
 private:

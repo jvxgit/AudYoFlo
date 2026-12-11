@@ -310,7 +310,7 @@ baseclass::callbackname( \
 	const jvx::propertyRawPointerType::IjvxRawPointerType*& rawPtr, \
 	const jvx::propertyAddress::CjvxPropertyAddressGlobalId& ident, \
 	jvx::propertyDetail::CjvxTranferDetail& tune, jvxExtendedProps* extProps, \
-	jvxPropertyCallbackPurpose purp, jvxHandle* privateData) \
+	AYF::jvxPropertyCallbackPurpose purp, jvxHandle* privateData) \
 { \
 	if (privateData) \
 	{ \
@@ -324,14 +324,14 @@ baseclass::ic_ ## callbackname(jvxCallManagerProperties& callGate, \
 	const jvx::propertyRawPointerType::IjvxRawPointerType*& rawPtr, \
 	const jvx::propertyAddress::CjvxPropertyAddressGlobalId& ident, \
 	jvx::propertyDetail::CjvxTranferDetail& tune, jvxExtendedProps* extProps, \
-	jvxPropertyCallbackPurpose purp)
+	AYF::jvxPropertyCallbackPurpose purp)
 
 #define JVX_PROPERTIES_FORWARD_C_CALLBACK_EXECUTE_FULL_H(baseclass, callbackname) static jvxErrorType \
 callbackname(jvxCallManagerProperties& callGate, \
 	const jvx::propertyRawPointerType::IjvxRawPointerType*& rawPtr, \
 	const jvx::propertyAddress::CjvxPropertyAddressGlobalId& ident, \
 	jvx::propertyDetail::CjvxTranferDetail& tune, jvxExtendedProps* extProps, \
-	jvxPropertyCallbackPurpose purp, jvxHandle* privateData) \
+	AYF::jvxPropertyCallbackPurpose purp, jvxHandle* privateData) \
 { \
 	if (privateData) \
 	{ \
@@ -345,7 +345,7 @@ ic_ ## callbackname(jvxCallManagerProperties& callGate, \
 	const jvx::propertyRawPointerType::IjvxRawPointerType*& rawPtr, \
 	const jvx::propertyAddress::CjvxPropertyAddressGlobalId& ident, \
 	jvx::propertyDetail::CjvxTranferDetail& tune, jvxExtendedProps* extProps, \
-	jvxPropertyCallbackPurpose purp)
+	AYF::jvxPropertyCallbackPurpose purp)
 
 
 #define JVX_PROPERTIES_FORWARD_C_CALLBACK_DECLARE(callbackname) \
@@ -354,15 +354,15 @@ callbackname(jvxCallManagerProperties& callGate, \
 	const jvx::propertyRawPointerType::IjvxRawPointerType*& rawPtr, \
 	const jvx::propertyAddress::CjvxPropertyAddressGlobalId& ident, \
 	jvx::propertyDetail::CjvxTranferDetail& tune, jvxExtendedProps* extProps, \
-	jvxPropertyCallbackPurpose purp, jvxHandle* privateData); \
+	AYF::jvxPropertyCallbackPurpose purp, jvxHandle* privateData); \
 jvxErrorType \
 ic_ ## callbackname(jvxCallManagerProperties& callGate, \
 	const jvx::propertyRawPointerType::IjvxRawPointerType*& rawPtr, \
 	const jvx::propertyAddress::CjvxPropertyAddressGlobalId& ident, \
 	jvx::propertyDetail::CjvxTranferDetail& tune, jvxExtendedProps* extProps, \
-	jvxPropertyCallbackPurpose purp)
+	AYF::jvxPropertyCallbackPurpose purp)
 
-#define JVX_PROPERTIES_FORWARD_C_CALLBACK_REGISTER(CLASS, mess, ...) CLASS::register_callbacks(static_cast<CjvxProperties*>(this), __VA_ARGS__, reinterpret_cast<jvxHandle*>(this), mess);
+#define JVX_PROPERTIES_FORWARD_C_CALLBACK_REGISTER(CLASS, mess, ...) CLASS::register_callbacks(static_cast<AYF::CjvxProperties*>(this), __VA_ARGS__, reinterpret_cast<jvxHandle*>(this), mess);
 
 #define JVX_PROPERTY_CHECK_ID_CAT(idi, cati, genTp) ((idi == genTp.globalIdx) && (cati == genTp.category))
 #define JVX_PROPERTY_CHECK_ID_CAT_SIMPLE(prop) JVX_PROPERTY_CHECK_ID_CAT(ident.id, ident.cat, prop)

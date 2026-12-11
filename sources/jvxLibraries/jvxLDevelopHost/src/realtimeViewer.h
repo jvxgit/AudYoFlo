@@ -11,7 +11,7 @@
 
 #include "realtimeViewer_helpers.h"
 
-class CrealtimeViewer: public QWidget, public Ui::Form_realtimeViewer, public CjvxRealtimeViewer
+class CrealtimeViewer: public QWidget, public Ui::Form_realtimeViewer, public AYF::CjvxRealtimeViewer
 {
 
 private:
@@ -45,13 +45,13 @@ private:
 
 	jvxBool autoStart;
 
-	jvxRealtimeViewerType configurationType;
+	AYF::jvxRealtimeViewerType configurationType;
 	jvxComponentIdentification* tpAll;
 	Q_OBJECT
 
 public:
 	
-	CrealtimeViewer(QWidget* parent, jvxRealtimeViewerType cfg, jvxComponentIdentification* tpAll);
+	CrealtimeViewer(QWidget* parent, AYF::jvxRealtimeViewerType cfg, jvxComponentIdentification* tpAll);
 	~CrealtimeViewer();
 
 	void setPeriod_ms(jvxInt32 period_ms);
@@ -60,7 +60,7 @@ public:
 	void setHostRef(IjvxHost* theHostRef, IjvxReport* report);
 
 
-	void updateWindow_insertTab(jvxRealtimeViewerType tp, int idInsert);
+	void updateWindow_insertTab(AYF::jvxRealtimeViewerType tp, int idInsert);
 	void updateWindow_removeTab(int idRemove);
 
 	void updateWindow_destroy();

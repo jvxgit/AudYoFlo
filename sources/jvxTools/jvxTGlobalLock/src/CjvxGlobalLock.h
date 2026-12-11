@@ -20,7 +20,7 @@ namespace jvxGlobalLock
 		virtual jvxErrorType JVX_CALLINGCONVENTION  try_lock() override;
 	};
 
-	class CjvxGlobalLock : public IjvxGlobalLock, public CjvxObject
+	class CjvxGlobalLock : public IjvxGlobalLock, public AYF::CjvxObject
 	{
 	private:
 		std::map<std::string, oneLock*> allLocks;

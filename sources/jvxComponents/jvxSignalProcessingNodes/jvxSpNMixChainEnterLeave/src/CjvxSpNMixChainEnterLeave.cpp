@@ -79,8 +79,8 @@ CjvxSpNMixChainEnterLeave::activate()
 	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::activate();
 	if (res == JVX_NO_ERROR)
 	{
-		CjvxConnectorFactory::oneInputConnectorElement elmIn;
-		CjvxConnectorFactory::oneOutputConnectorElement elmOut;
+		AYF::CjvxConnectorFactory::oneInputConnectorElement elmIn;
+		AYF::CjvxConnectorFactory::oneOutputConnectorElement elmOut;
 
 		_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, genMixChain::config.number_channels_side);
 		_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, genMixChain::config.operation_mode);

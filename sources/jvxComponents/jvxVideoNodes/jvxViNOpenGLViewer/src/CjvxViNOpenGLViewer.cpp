@@ -56,7 +56,7 @@ CjvxViNOpenGLViewer::activate()
 	{
 		genOpenGl_node::init_all();
 		genOpenGl_node::allocate_all();
-		genOpenGl_node::register_all(static_cast<CjvxProperties*>(this));
+		genOpenGl_node::register_all(static_cast<AYF::CjvxProperties*>(this));
 
 		return JVX_NO_ERROR;
 
@@ -70,7 +70,7 @@ CjvxViNOpenGLViewer::deactivate()
 	jvxErrorType res = AYF::CjvxVideoNodeTpl<AYF::CjvxBareNode1io>::deactivate();
 	if (res == JVX_NO_ERROR)
 	{
-		genOpenGl_node::unregister_all(static_cast<CjvxProperties*>(this));
+		genOpenGl_node::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genOpenGl_node::deallocate_all();		
 		return JVX_NO_ERROR;
 	}

@@ -1,7 +1,7 @@
 #include "CayfATTypical.h"
 
 CayfATTypical::CayfATTypical(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-	CjvxAutomationReportConnect(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
+	CjvxAutomationReportConnect(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), AYF::CjvxProperties(module_name, *this)
 {
 	nmComponent = "CayfATTypical";
 }

@@ -117,7 +117,7 @@ CjvxAudioCoreAudioTechnology::initializeCoreAudio()
 							      JVX_COMPONENT_AUDIO_DEVICE, "", NULL
 									  );
 			ptrDev->initialize(descr, i, runtime.devicesHandles[i]);
-			CjvxTechnology::oneDeviceWrapper elm;
+			AYF::CjvxTechnology::oneDeviceWrapper elm;
 			elm.hdlDev = ptrDev;
 			_common_tech_set.lstDevices.push_back(elm);
 		}

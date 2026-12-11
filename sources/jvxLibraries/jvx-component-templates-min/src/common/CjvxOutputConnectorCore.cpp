@@ -5,6 +5,8 @@
 #include "CjvxJson.h"
 #endif
 
+namespace AYF {
+
 CjvxOutputConnectorCore::CjvxOutputConnectorCore()
 {
 	_common_set_ocon.conn_out = NULL;
@@ -664,3 +666,5 @@ CjvxOutputConnectorCore::_return_references_ocon(IjvxOutputConnectorMulti* ptr)
 {
 	return JVX_NO_ERROR;
 }
+
+} // namespace AYF

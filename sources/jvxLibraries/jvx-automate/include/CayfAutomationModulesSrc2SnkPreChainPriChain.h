@@ -28,7 +28,7 @@ namespace CayfAutomationModules
 			jvxSize purpId,
 			const ayfConnectConfigCpEntrySyncIo& cfgPriChain,
 			const ayfConnectConfigSrc2SnkPreChain& cfgSecChain,
-			CjvxObjectLog* ptrLog = nullptr);
+			AYF::CjvxObjectLog* ptrLog = nullptr);
 
 		// void try_connect(jvxComponentIdentification tp_reg, jvxBool& fullyEstablished)override;
 

@@ -78,16 +78,16 @@ JVX_ASYNCIO_CLASSNAME::activate()
 	{
 		genSPAsyncio_node::init_all();
 		genSPAsyncio_node::allocate_all();
-		genSPAsyncio_node::register_all(static_cast<CjvxProperties*>(this));
+		genSPAsyncio_node::register_all(static_cast<AYF::CjvxProperties*>(this));
 		genSPAsyncio_node::register_callbacks(
-			static_cast<CjvxProperties*>(this),
+			static_cast<AYF::CjvxProperties*>(this),
 			set_control_flow_param,
 			static_cast<jvxHandle*>(this),
 			NULL);
 
 #ifdef JVX_NTASK_ENABLE_LOGFILE
 		resL = logWriter_main_signal.lfc_activate(static_cast<IjvxObject*>(this),
-			static_cast<CjvxProperties*>(this), _common_set_min.theHostRef, "main_log", 100, 500,
+			static_cast<AYF::CjvxProperties*>(this), _common_set_min.theHostRef, "main_log", 100, 500,
 			"- Main Signal Logfile -", "log_main", "Activate - Main Signal Logfile", "Prefix - Main Signal Logfile");
 
 		if (resL != JVX_NO_ERROR)
@@ -95,7 +95,7 @@ JVX_ASYNCIO_CLASSNAME::activate()
 			_report_text_message("Failed to activate main logfile writer!", JVX_REPORT_PRIORITY_WARNING);
 		}
 		resL = logWriter_timing.lfc_activate(static_cast<IjvxObject*>(this), 
-			static_cast<CjvxProperties*>(this), _common_set_min.theHostRef, "timing_log", 100, 500,
+			static_cast<AYF::CjvxProperties*>(this), _common_set_min.theHostRef, "timing_log", 100, 500,
 			"- Timing Logfile -", "log_timing", "Activate - Timing Logfile", "Prefix - Timing Logfile");
 		if (resL != JVX_NO_ERROR)
 		{
@@ -135,7 +135,7 @@ JVX_ASYNCIO_CLASSNAME::activate()
 		assert(sec_output);
 		assert(pri_input);
 		assert(pri_output);
-		JVX_ACTIVATE_DEFAULT_ONE_CONNECTOR_MASTER(static_cast<CjvxObject*>(this), "async-secondary");
+		JVX_ACTIVATE_DEFAULT_ONE_CONNECTOR_MASTER(static_cast<AYF::CjvxObject*>(this), "async-secondary");
 	}
 	return res;
 }
@@ -154,7 +154,7 @@ JVX_ASYNCIO_CLASSNAME::deactivate()
 		pri_input = NULL;
 		pri_output = NULL;
 
-		genSPAsyncio_node::unregister_all(static_cast<CjvxProperties*>(this));
+		genSPAsyncio_node::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genSPAsyncio_node::deallocate_all();
 
 #ifdef JVX_NTASK_ENABLE_LOGFILE

@@ -12,7 +12,7 @@
 
 class CayfATStarter : public CjvxAutomationReportConnect,
 	public CayfAutomationModules::ayfAutoConnect_callbacks,
-	public IjvxProperties, public CjvxProperties, 
+	public IjvxProperties, public AYF::CjvxProperties, 
 	public IjvxConfiguration,
 	public genATStarter
 {

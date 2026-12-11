@@ -254,15 +254,15 @@ uMainWindow::reopen_config()
 
 jvxErrorType
 uMainWindow::rtv_get_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost, CjvxRealtimeViewer& theViewer, jvxRealtimeViewerType configurationType)
+	IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost, AYF::CjvxRealtimeViewer& theViewer, AYF::jvxRealtimeViewerType configurationType)
 {
 	std::string postfix = "";
 	switch(configurationType)
 	{
-	case JVX_REALTIME_VIEWER_VIEW_PROPERTIES:
+	case AYF::JVX_REALTIME_VIEWER_VIEW_PROPERTIES:
 		postfix = "props";
 		break;
-	case JVX_REALTIME_VIEWER_VIEW_PLOTS:
+	case AYF::JVX_REALTIME_VIEWER_VIEW_PLOTS:
 		postfix = "plots";
 		break;
 	default:
@@ -273,15 +273,15 @@ uMainWindow::rtv_get_configuration(jvxCallManagerConfiguration* callConf,
 
 jvxErrorType
 uMainWindow::rtv_put_configuration(jvxCallManagerConfiguration* callConf, 
-	IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost, const char* fName, int lineno, std::vector<std::string>& warnings, CjvxRealtimeViewer& theViewer, jvxRealtimeViewerType configurationType)
+	IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost, const char* fName, int lineno, std::vector<std::string>& warnings, AYF::CjvxRealtimeViewer& theViewer, AYF::jvxRealtimeViewerType configurationType)
 	{
 		std::string postfix = "";
 		switch(configurationType)
 		{
-		case JVX_REALTIME_VIEWER_VIEW_PROPERTIES:
+		case AYF::JVX_REALTIME_VIEWER_VIEW_PROPERTIES:
 			postfix = "props";
 			break;
-		case JVX_REALTIME_VIEWER_VIEW_PLOTS:
+		case AYF::JVX_REALTIME_VIEWER_VIEW_PLOTS:
 			postfix = "plots";
 			break;
 			default:
@@ -312,8 +312,8 @@ void
 uMainWindow::get_configuration_specific(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* cfg, jvxConfigData* data)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	this->rtv_get_configuration(callConf, cfg, data, this->involvedHost.hHost, viewer_props, JVX_REALTIME_VIEWER_VIEW_PROPERTIES);
-	this->rtv_get_configuration(callConf, cfg, data, this->involvedHost.hHost, viewer_plots, JVX_REALTIME_VIEWER_VIEW_PLOTS);
+	this->rtv_get_configuration(callConf, cfg, data, this->involvedHost.hHost, viewer_props, AYF::JVX_REALTIME_VIEWER_VIEW_PROPERTIES);
+	this->rtv_get_configuration(callConf, cfg, data, this->involvedHost.hHost, viewer_plots, AYF::JVX_REALTIME_VIEWER_VIEW_PLOTS);
 }
 
 void
@@ -322,7 +322,7 @@ uMainWindow::put_configuration_specific(jvxCallManagerConfiguration* callConf,
 {
 	jvxSize i;
 	std::vector<std::string > warnings;
-	this->rtv_put_configuration(callConf, cfg, data, this->involvedHost.hHost, fName, 0, warnings, viewer_props, JVX_REALTIME_VIEWER_VIEW_PROPERTIES);
+	this->rtv_put_configuration(callConf, cfg, data, this->involvedHost.hHost, fName, 0, warnings, viewer_props, AYF::JVX_REALTIME_VIEWER_VIEW_PROPERTIES);
 	for (i = 0; i < warnings.size(); i++)
 	{
 		this->postMessage_outThread(("Warning when reading configuration for real-time viewer: " + warnings[i]).c_str(), JVX_REPORT_PRIORITY_WARNING);
@@ -330,7 +330,7 @@ uMainWindow::put_configuration_specific(jvxCallManagerConfiguration* callConf,
 
 	//this->subWidgets.realtimeViewer.props.theWidget->createAllWidgetsFromConfiguration();
 
-	this->rtv_put_configuration(callConf, cfg, data, this->involvedHost.hHost, fName, 0, warnings, viewer_plots, JVX_REALTIME_VIEWER_VIEW_PLOTS);
+	this->rtv_put_configuration(callConf, cfg, data, this->involvedHost.hHost, fName, 0, warnings, viewer_plots, AYF::JVX_REALTIME_VIEWER_VIEW_PLOTS);
 	for (i = 0; i < warnings.size(); i++)
 	{
 		this->postMessage_outThread(("Warning when reading configuration for real-time viewer: " + warnings[i]).c_str(), JVX_REPORT_PRIORITY_WARNING);

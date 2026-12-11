@@ -57,9 +57,9 @@ CjvxAuNForwardBuffer::activate()
 	{
 		genForwardBuffer_node::init_all();
 		genForwardBuffer_node::allocate_all();
-		genForwardBuffer_node::register_all(static_cast<CjvxProperties*>(this));
+		genForwardBuffer_node::register_all(static_cast<AYF::CjvxProperties*>(this));
 
-		genForwardBuffer_node::register_callbacks(static_cast<CjvxProperties*>(this),
+		genForwardBuffer_node::register_callbacks(static_cast<AYF::CjvxProperties*>(this),
 			set_bypass_buffer, set_buffer_mode, this, nullptr);
 		// Obtain the thread handle here
 		refThreads = reqInstTool<IjvxThreads, IjvxToolsHost>(
@@ -79,7 +79,7 @@ CjvxAuNForwardBuffer::deactivate()
 		// There may be some allocated parameters allocated on "test_connect_icon" that need to be removed
 		if (reRouting.numChannels)
 		{
-			genForwardBuffer_node::deassociate__convert(static_cast<CjvxProperties*>(this));
+			genForwardBuffer_node::deassociate__convert(static_cast<AYF::CjvxProperties*>(this));
 			JVX_DSP_SAFE_DELETE_FIELD(reRouting.selChannels);
 			reRouting.selChannels = nullptr;
 			reRouting.numChannels = 0;
@@ -91,7 +91,7 @@ CjvxAuNForwardBuffer::deactivate()
 			refThreads);
 
 		genForwardBuffer_node::deallocate_all();
-		genForwardBuffer_node::unregister_all(static_cast<CjvxProperties*>(this));
+		genForwardBuffer_node::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 
 		AYF::CjvxBareNode1ioRearrange::deactivate();
 	}
@@ -158,7 +158,7 @@ CjvxAuNForwardBuffer::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 
 			if (reRouting.numChannels)
 			{
-				genForwardBuffer_node::deassociate__convert(static_cast<CjvxProperties*>(this));
+				genForwardBuffer_node::deassociate__convert(static_cast<AYF::CjvxProperties*>(this));
 				JVX_DSP_SAFE_DELETE_FIELD(reRouting.selChannels);
 				reRouting.selChannels = nullptr;
 				reRouting.numChannels = 0;
@@ -168,7 +168,7 @@ CjvxAuNForwardBuffer::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 			{
 				reRouting.numChannels = newNumChannels;
 				reRouting.selChannels = newSelChannels;
-				genForwardBuffer_node::associate__convert(static_cast<CjvxProperties*>(this), reRouting.selChannels, reRouting.numChannels);
+				genForwardBuffer_node::associate__convert(static_cast<AYF::CjvxProperties*>(this), reRouting.selChannels, reRouting.numChannels);
 			}
 		}
 
@@ -273,7 +273,7 @@ CjvxAuNForwardBuffer::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 
 	// Fix the bypass_buffer_mode selection - it should not be changed during processing!
 	bypass_buffer_mode = genForwardBuffer_node::config_select.bypass_buffer.value;
-	CjvxProperties::_update_property_access_type(
+	AYF::CjvxProperties::_update_property_access_type(
 		JVX_PROPERTY_ACCESS_READ_ONLY,
 		genForwardBuffer_node::config_select.bypass_buffer);
 	if (!bypass_buffer_mode)
@@ -488,7 +488,7 @@ CjvxAuNForwardBuffer::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb)
 
 	}
 
-	CjvxProperties::_undo_update_property_access_type(
+	AYF::CjvxProperties::_undo_update_property_access_type(
 		genForwardBuffer_node::config_select.bypass_buffer);
 
 	return res;

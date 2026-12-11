@@ -4,7 +4,7 @@
 #define IP_ADDRESS_CHAR_SIZE 1024
 
 CjvxWebServer::CjvxWebServer(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
+	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), AYF::CjvxProperties(module_name, *this)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_WEBSERVER);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxWebServer*>(this));
@@ -35,7 +35,7 @@ CjvxWebServer::initialize()
 	{
 		genWebserver::init__properties_init();
 		genWebserver::allocate__properties_init();
-		genWebserver::register__properties_init(static_cast<CjvxProperties*>(this));
+		genWebserver::register__properties_init(static_cast<AYF::CjvxProperties*>(this));
 
 		_common_set_min.theState = JVX_STATE_INIT;
 		return(JVX_NO_ERROR);
@@ -645,7 +645,7 @@ CjvxWebServer::terminate()
 
 	if(_common_set_min.theState == JVX_STATE_INIT)
 	{
-		genWebserver::unregister__properties_init(static_cast<CjvxProperties*>(this));
+		genWebserver::unregister__properties_init(static_cast<AYF::CjvxProperties*>(this));
 		genWebserver::deallocate__properties_init();
 
 		for(i = 0; i < coendpoints.size(); i++)

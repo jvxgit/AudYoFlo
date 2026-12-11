@@ -26,7 +26,7 @@ CjvxAudioAndroidTechnology::select(IjvxObject* owner)
 	{
 		genAndroid_technology::init_all();
 		genAndroid_technology::allocate_all();
-		genAndroid_technology::register_all(static_cast<CjvxProperties*>(this));
+		genAndroid_technology::register_all(static_cast<AYF::CjvxProperties*>(this));
 	}
 	return res;
 }
@@ -37,7 +37,7 @@ CjvxAudioAndroidTechnology::unselect()
 	jvxErrorType res = AYF::CjvxTemplateTechnology<CjvxAudioAndroidDevice>::_pre_check_unselect();
 	if (res == JVX_NO_ERROR)
 	{
-		genAndroid_technology::unregister_all(static_cast<CjvxProperties*>(this));
+		genAndroid_technology::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genAndroid_technology::deallocate_all();
 		res = AYF::CjvxTemplateTechnology<CjvxAudioAndroidDevice>::unselect();
 	}

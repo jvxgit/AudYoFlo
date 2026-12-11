@@ -12,7 +12,7 @@ CjvxAuNNtaskLog::activate()
 
 	if (res == JVX_NO_ERROR)
 	{
-		jvxErrorType resL = logWriter_main_signal.lfc_activate(static_cast<CjvxProperties*>(this), _common_set_min.theHostRef, "main_log", 100, 500);
+		jvxErrorType resL = logWriter_main_signal.lfc_activate(static_cast<AYF::CjvxProperties*>(this), _common_set_min.theHostRef, "main_log", 100, 500);
 		if (resL != JVX_NO_ERROR)
 		{
 			_report_text_message("Failed to activate logfile writer!", JVX_REPORT_PRIORITY_WARNING);

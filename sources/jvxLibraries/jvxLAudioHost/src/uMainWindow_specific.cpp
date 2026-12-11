@@ -45,7 +45,7 @@ uMainWindow_specific::myComponentFilterCallback(jvxBool* doNotLoad, const char* 
 }
 #endif
 
-uMainWindow_specific::uMainWindow_specific() : CjvxProperties("qtAudioHost", *this)
+uMainWindow_specific::uMainWindow_specific() : AYF::CjvxProperties("qtAudioHost", *this)
 {
 	jvxSize i;
 	parentRef = NULL;
@@ -119,7 +119,7 @@ uMainWindow_specific::bootup_negotiate_specific()
 
 	genQtAudioHost::init_all();
 	genQtAudioHost::allocate_all();
-	genQtAudioHost::register_all(static_cast<CjvxProperties*>(this));
+	genQtAudioHost::register_all(static_cast<AYF::CjvxProperties*>(this));
 
 	// We need to prepare the embedding of the very few submodule properties.
 
@@ -370,7 +370,7 @@ uMainWindow_specific::shutdown_specific()
 		parentRef->involvedComponents.theHost.hFHost->return_hidden_interface(JVX_INTERFACE_PROPERTY_ATTACH, (jvxHandle*)thePropExp);
 		thePropExp = nullptr;
 	}
-	genQtAudioHost::unregister_all(static_cast<CjvxProperties*>(this));
+	genQtAudioHost::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 	genQtAudioHost::deallocate_all();
 
 	_common_set_properties.propIdSpan = JVX_SIZE_UNSELECTED;

@@ -464,7 +464,7 @@ CjvxExternalCall::fill_empty(jvxExternalDataType** plhs, jvxSize nlhs, jvxSize o
  * Constructor: Only print status on console output.
  *///=====================================================
 CjvxExternalCall::CjvxExternalCall(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	this->_common_set.theComponentType.unselected(JVX_COMPONENT_EXTERNAL_CALL);
 	this->_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxExternalCall*>(this));

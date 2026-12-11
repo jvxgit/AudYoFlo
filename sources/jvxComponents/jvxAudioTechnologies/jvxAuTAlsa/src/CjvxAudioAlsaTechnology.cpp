@@ -264,7 +264,7 @@ CjvxAudioAlsaTechnology::initializeAlsa()
 					}
 
 					ptrDev->props_device(cc.lstDevices[j]);
-					CjvxTechnology::oneDeviceWrapper elm;
+					AYF::CjvxTechnology::oneDeviceWrapper elm;
 					elm.hdlDev = ptrDev;
 					_common_tech_set.lstDevices.push_back(elm);
 				}
@@ -351,7 +351,7 @@ CjvxAudioAlsaTechnology::initializeAlsa()
 			  JVX_COMPONENT_ACCESS_SUB_COMPONENT*/
 
 			ptrDev->props_device(cc.lstDevices[0]);
-	    		CjvxTechnology::oneDeviceWrapper elm;
+	    		AYF::CjvxTechnology::oneDeviceWrapper elm;
 	    		elm.hdlDev = ptrDev;
 	    		_common_tech_set.lstDevices.push_back(elm);
 	    	}

@@ -10,7 +10,7 @@
 namespace Ui {
      class Form_jvxQtSpectrumViewer;
 }
-class CjvxPropertiesSimple;
+namespace AYF { class CjvxPropertiesSimple; }
 class QwtLinearScaleEngine;
 class QwtLogScaleEngine;
 class QwtPlot;
@@ -27,7 +27,7 @@ class jvxQtSaSpectrumViewer : public QWidget, public jvxQtSaCustomBase
 public:
 
      jvxQtSaSpectrumViewer(QWidget* parent,
-                         CjvxPropertiesSimple *propertyInterface,
+                         AYF::CjvxPropertiesSimple *propertyInterface,
                          jvxData mindB,
                          jvxData maxdB,
                          const std::string& idTxt = "");
@@ -55,7 +55,7 @@ public slots:
 
 private:
      void setNotificationFlag();
-     void initPropertyAccess(CjvxPropertiesSimple *props);
+     void initPropertyAccess(AYF::CjvxPropertiesSimple *props);
 
      QwtPlot *plot;
      QwtPlotGrid *grid;
@@ -69,7 +69,7 @@ private:
      jvxData mindB, maxdB;
      Ui::Form_jvxQtSpectrumViewer *ui; 
 
-     CjvxPropertiesSimple *props;
+     AYF::CjvxPropertiesSimple *props;
      /*
      std::string propNumberChannels;
      std::string propSamplerate;

@@ -6,7 +6,7 @@
 #define JVX_WS_READY_COMMAND "show(system, compact)"
 
 CjvxWebControlNode::CjvxWebControlNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
-	AYF::CjvxApplicationControllerNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
+	AYF::CjvxApplicationControllerNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), AYF::CjvxProperties(module_name, *this)
 {
 	JVX_INITIALIZE_RW_MUTEX(safeAccessWebConnection);
 }
@@ -44,7 +44,7 @@ CjvxWebControlNode::select(IjvxObject* owner)
 	{
 		genAppCtrWeb_device::init__werbserver_config();
 		genAppCtrWeb_device::allocate__werbserver_config();
-		genAppCtrWeb_device::register__werbserver_config(static_cast<CjvxProperties*>(this));
+		genAppCtrWeb_device::register__werbserver_config(static_cast<AYF::CjvxProperties*>(this));
 	}
 
 	return(res);
@@ -56,7 +56,7 @@ CjvxWebControlNode::unselect()
 	jvxErrorType res = AYF::CjvxApplicationControllerNode::unselect();
 	if (res == JVX_NO_ERROR)
 	{
-		genAppCtrWeb_device::unregister__werbserver_config(static_cast<CjvxProperties*>(this));
+		genAppCtrWeb_device::unregister__werbserver_config(static_cast<AYF::CjvxProperties*>(this));
 		genAppCtrWeb_device::deallocate__werbserver_config();		
 	}
 

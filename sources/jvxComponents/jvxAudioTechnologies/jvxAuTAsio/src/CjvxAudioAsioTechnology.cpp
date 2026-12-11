@@ -158,7 +158,7 @@ CjvxAudioAsioTechnology::initializeAsio()
 															ptrDev->props_description(keyname);
 														}
 														//ptrDev->initializeDevice(hostRef, &this->defaultSetupForDevices, sizeof(this->defaultSetupForDevices));
-														CjvxTechnology::oneDeviceWrapper elm;
+														AYF::CjvxTechnology::oneDeviceWrapper elm;
 														elm.hdlDev = ptrDev;
 														_common_tech_set.lstDevices.push_back(elm);
 													}

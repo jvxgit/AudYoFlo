@@ -13,7 +13,7 @@ const SPSTREAMFORMAT theStreamFormats[JVX_TEXT2SPEECH_LIMIT] =
 };
 
 CjvxMSWText2Speech::CjvxMSWText2Speech(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
-	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_TEXT2SPEECH);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxText2Speech*>(this));
@@ -34,7 +34,7 @@ CjvxMSWText2Speech::~CjvxMSWText2Speech()
 {
 	// If we reach here, all ports MUST be closed
 	this->terminate();
-	CjvxObject::_terminate();
+	AYF::CjvxObject::_terminate();
 
 	JVX_TERMINATE_MUTEX(safeAccess);
 }
@@ -42,7 +42,7 @@ CjvxMSWText2Speech::~CjvxMSWText2Speech()
 jvxErrorType 
 CjvxMSWText2Speech::initialize(IjvxHiddenInterface* hostRef)
 {	
-	jvxErrorType res = CjvxObject::_initialize(hostRef);
+	jvxErrorType res = AYF::CjvxObject::_initialize(hostRef);
 	
 	return res;
 }
@@ -50,10 +50,10 @@ CjvxMSWText2Speech::initialize(IjvxHiddenInterface* hostRef)
 jvxErrorType
 CjvxMSWText2Speech::prepare()
 {
-	jvxErrorType res = CjvxObject::_select();
+	jvxErrorType res = AYF::CjvxObject::_select();
 	if (res == JVX_NO_ERROR)
 	{
-		res = CjvxObject::_activate();
+		res = AYF::CjvxObject::_activate();
 		assert(res == JVX_NO_ERROR);
 
 		jvx_thread_initialize(&thread_handle, &thread_handler, reinterpret_cast<jvxHandle*>(this), true, false);
@@ -145,8 +145,8 @@ CjvxMSWText2Speech::postprocess()
 		theTasks.clear();
 
 		_common_set_min.theState = JVX_STATE_ACTIVE;
-		CjvxObject::_deactivate();
-		CjvxObject::_unselect();
+		AYF::CjvxObject::_deactivate();
+		AYF::CjvxObject::_unselect();
 	}
 	return res;
 }
@@ -158,7 +158,7 @@ CjvxMSWText2Speech::terminate()
 	{
 		postprocess();
 	}
-	CjvxObject::_terminate();
+	AYF::CjvxObject::_terminate();
 	return JVX_NO_ERROR;
 }
 

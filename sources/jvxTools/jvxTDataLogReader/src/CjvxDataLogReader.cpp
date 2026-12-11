@@ -9,7 +9,7 @@
  * Constructor: Do initialize all relevant variables.
  *///====================================================
 CjvxDataLogReader::CjvxDataLogReader(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_DATALOGREADER);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDataLogReader*>(this));
@@ -26,10 +26,10 @@ CjvxDataLogReader::CjvxDataLogReader(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 jvxErrorType
 CjvxDataLogReader::initialize(jvxDataRecoveryCallback eventCallback)
 {
-	jvxErrorType res = CjvxObject::_initialize();
+	jvxErrorType res = AYF::CjvxObject::_initialize();
 	if(res == JVX_NO_ERROR)
 	{
-		res = CjvxObject::_select();
+		res = AYF::CjvxObject::_select();
 		if(res == JVX_NO_ERROR)
 		{
 			eventCallbackLocal = eventCallback;
@@ -46,7 +46,7 @@ CjvxDataLogReader::terminate()
 {
 	this->postprocess();
 	this->deactivate();
-	CjvxObject::_terminate();
+	AYF::CjvxObject::_terminate();
 
 	return(JVX_NO_ERROR);
 }
@@ -57,7 +57,7 @@ CjvxDataLogReader::terminate()
 jvxErrorType
 CjvxDataLogReader::activate(const char* filename)
 {
-	jvxErrorType res = CjvxObject::_activate();
+	jvxErrorType res = AYF::CjvxObject::_activate();
 	if(res == JVX_NO_ERROR)
 	{
 		fileHandle.fName = filename;
@@ -113,7 +113,7 @@ jvxErrorType
 CjvxDataLogReader::deactivate()
 {
 	this->postprocess();
-	jvxErrorType res = CjvxObject::_deactivate();
+	jvxErrorType res = AYF::CjvxObject::_deactivate();
 	if(res == JVX_NO_ERROR)
 	{
 		if(fileHandle.fPtr)
@@ -140,7 +140,7 @@ CjvxDataLogReader::prepare()
 	unsigned i,j;
 	jvxUInt16 *numTags = NULL;
 	jvxBool tagsOK = false;
-	jvxErrorType res = CjvxObject::_prepare();
+	jvxErrorType res = AYF::CjvxObject::_prepare();
 	if(res == JVX_NO_ERROR)
 	{
 		fileHandle.nextReportProgress = 0.0;
@@ -530,7 +530,7 @@ CjvxDataLogReader::prepare()
 jvxErrorType
 CjvxDataLogReader::postprocess()
 {
-	jvxErrorType res = CjvxObject::_postprocess();
+	jvxErrorType res = AYF::CjvxObject::_postprocess();
 	if(res == JVX_NO_ERROR)
 	{
 		// Delete each session

@@ -35,7 +35,7 @@ CjvxAudioNodeVocoder::activate()
 	{
 		genVocoder_node::init__properties_vocoder();
 		genVocoder_node::allocate__properties_vocoder();
-		genVocoder_node::register__properties_vocoder(static_cast<CjvxProperties*>(this));
+		genVocoder_node::register__properties_vocoder(static_cast<AYF::CjvxProperties*>(this));
 
 /*
 		jvxWavReader* theReader = new jvxWavReader;
@@ -51,7 +51,7 @@ CjvxAudioNodeVocoder::deactivate()
 	jvxErrorType res = AYF::CjvxAudioNode::deactivate();
 	if(res == JVX_NO_ERROR)
 	{
-		genVocoder_node::unregister__properties_vocoder(static_cast<CjvxProperties*>(this));
+		genVocoder_node::unregister__properties_vocoder(static_cast<AYF::CjvxProperties*>(this));
 		genVocoder_node::deallocate__properties_vocoder();
 	}
 	return(res);

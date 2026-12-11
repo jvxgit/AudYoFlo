@@ -218,9 +218,9 @@ CjvxAudioFileReaderDevice::activate()
 	{
 		genFileReader_device::init_all();
 		genFileReader_device::allocate_all();
-		genFileReader_device::register_all(static_cast<CjvxProperties*>(this));
+		genFileReader_device::register_all(static_cast<AYF::CjvxProperties*>(this));
 		genFileReader_device::register_callbacks(
-			static_cast<CjvxProperties*>(this),
+			static_cast<AYF::CjvxProperties*>(this),
 			set_config, 
 			trigger_command,
 			reinterpret_cast<jvxHandle*>(this),
@@ -283,9 +283,9 @@ CjvxAudioFileReaderDevice::deactivate()
 		_undo_update_property_access_type(AYF::CjvxAudioDevice::properties_active.samplerate);
 
 		genFileReader_device::unregister_callbacks(
-			static_cast<CjvxProperties*>(this),
+			static_cast<AYF::CjvxProperties*>(this),
 			nullptr);
-		genFileReader_device::unregister_all(static_cast<CjvxProperties*>(this));
+		genFileReader_device::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genFileReader_device::deallocate_all();
 		res = AYF::CjvxAudioDevice::deactivate();
 

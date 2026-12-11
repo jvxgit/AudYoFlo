@@ -36,7 +36,7 @@ CjvxAuNCodec::activate()
 	{
 		genEncoderDecoder_node::init_all();
 		genEncoderDecoder_node::allocate_all();
-		genEncoderDecoder_node::register_all(static_cast<CjvxProperties*>(this));
+		genEncoderDecoder_node::register_all(static_cast<AYF::CjvxProperties*>(this));
 
 		_common_set_properties.reportIfNoChange = true;
 

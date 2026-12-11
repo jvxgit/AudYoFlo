@@ -27,7 +27,7 @@
  * An application in C has tp provide and register function pointer referenes
  * which can be called from within External.
  *///=====================================================
-class CjvxExternalCall: public IjvxExternalCall, public CjvxCToMatlabConverter, public CjvxObject
+class CjvxExternalCall: public IjvxExternalCall, public CjvxCToMatlabConverter, public AYF::CjvxObject
 {
 public:
 

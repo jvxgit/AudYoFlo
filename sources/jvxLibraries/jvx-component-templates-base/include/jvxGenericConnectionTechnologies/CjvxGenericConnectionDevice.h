@@ -26,9 +26,10 @@
 
 // Macro to output timing messages about the communication on the std::cout channel
 // #define JVX_RS232_OUTPUT_MESSAGE_TIMING 
-class CjvxTechnology;
 
 namespace AYF {
+
+class CjvxTechnology;
 
 class CjvxGenericConnectionDevice : public IjvxDevice, public CjvxDevice,
 	public CjvxObject, public IjvxProperties,

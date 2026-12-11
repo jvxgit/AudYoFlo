@@ -3,6 +3,8 @@
 
 #include "jvx-helpers.h"
 
+namespace AYF {
+
 class CjvxConfigurationLine
 {
 protected:
@@ -76,4 +78,6 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION _remove_all_lines();
 };
 
+
+} // namespace AYF
 #endif

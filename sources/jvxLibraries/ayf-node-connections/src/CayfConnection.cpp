@@ -619,7 +619,7 @@ namespace AyfConnection
 	jvxErrorType
 		CayfConnection::initialize(IjvxHiddenInterface* hostRef)
 	{
-		return CjvxObjectMin::_initialize(hostRef);
+		return AYF::CjvxObjectMin::_initialize(hostRef);
 	}
 
 
@@ -627,7 +627,7 @@ namespace AyfConnection
 		CayfConnection::terminate()
 	{
 		assert(registeredNodes.empty());
-		return CjvxObjectMin::_terminate();
+		return AYF::CjvxObjectMin::_terminate();
 	}
 
 	// ========================================================================
@@ -636,7 +636,7 @@ namespace AyfConnection
 		CayfConnection::select(IjvxObject* owner)
 	{
 		jvxErrorType res = JVX_NO_ERROR;
-		res = CjvxObjectMin::_select(owner);
+		res = AYF::CjvxObjectMin::_select(owner);
 		if (res == JVX_NO_ERROR)
 		{
 			for (auto& elm : registeredNodes)
@@ -681,7 +681,7 @@ namespace AyfConnection
 	jvxErrorType
 		CayfConnection::unselect()
 	{
-		jvxErrorType res = CjvxObjectMin::_pre_check_unselect();
+		jvxErrorType res = AYF::CjvxObjectMin::_pre_check_unselect();
 		if (_common_set_min.theState == JVX_STATE_SELECTED)
 		{
 			for (auto elm : registeredNodes)
@@ -704,7 +704,7 @@ namespace AyfConnection
 				}
 			}
 			res = JVX_NO_ERROR;
-			CjvxObjectMin::_unselect();
+			AYF::CjvxObjectMin::_unselect();
 		}
 		return res;
 	}
@@ -714,7 +714,7 @@ namespace AyfConnection
 	jvxErrorType
 		CayfConnection::activate()
 	{
-		jvxErrorType res = CjvxObjectMin::_activate();
+		jvxErrorType res = AYF::CjvxObjectMin::_activate();
 		if (res == JVX_NO_ERROR)
 		{
 			for (auto elm : registeredNodes)
@@ -754,7 +754,7 @@ namespace AyfConnection
 	jvxErrorType
 		CayfConnection::deactivate()
 	{
-		jvxErrorType res = CjvxObjectMin::_pre_check_deactivate();
+		jvxErrorType res = AYF::CjvxObjectMin::_pre_check_deactivate();
 		if (res == JVX_NO_ERROR)
 		{
 			res = destroy_micro_connection();
@@ -776,7 +776,7 @@ namespace AyfConnection
 				}
 			}
 			
-			CjvxObjectMin::_deactivate();
+			AYF::CjvxObjectMin::_deactivate();
 		}
 		return res;
 	}

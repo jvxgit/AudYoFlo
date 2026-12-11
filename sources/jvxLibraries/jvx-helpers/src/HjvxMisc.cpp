@@ -7011,7 +7011,7 @@ jvxErrorType jvx_eventloop_delete_message(jvxHandle** ptr, jvxSize paramType, jv
 }
 
 void
-jvx_request_test_chain(jvxLinkDataDescriptor* data, CjvxObject* theObj, jvxCBitField reportFlags)
+jvx_request_test_chain(jvxLinkDataDescriptor* data, AYF::CjvxObject* theObj, jvxCBitField reportFlags)
 {
 	jvxSize idConn = 0;
 	if (data)

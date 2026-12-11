@@ -194,7 +194,7 @@ JVX_PROPERTIES_FORWARD_C_CALLBACK_EXECUTE_FULL(CjvxSpNMultiplexer, set_config)
 		{
 			// Not possible in the current state, fall back to what is currently there
 			genMultiplexer_node::config.number_output_connectors.value = outputConnectors.size();
-			CjvxProperties::add_property_report_collect(genMultiplexer_node::config.number_output_connectors.descriptor.std_str(), false);
+			AYF::CjvxProperties::add_property_report_collect(genMultiplexer_node::config.number_output_connectors.descriptor.std_str(), false);
 		}
 	}
 

@@ -30,9 +30,9 @@ CjvxAudioNodeViewer::activate()
 	{
 		genViewer_node::init__properties_active_higher();
 		genViewer_node::allocate__properties_active_higher();
-		genViewer_node::register__properties_active_higher(static_cast<CjvxProperties*>(this));
+		genViewer_node::register__properties_active_higher(static_cast<AYF::CjvxProperties*>(this));
 
-		genViewer_node::register_callbacks(static_cast<CjvxProperties*>(this), set_buffer_post, set_buffer_pre, 
+		genViewer_node::register_callbacks(static_cast<AYF::CjvxProperties*>(this), set_buffer_post, set_buffer_pre, 
 			reinterpret_cast<jvxHandle*>(this), nullptr);
 	}
 	return(res);
@@ -44,9 +44,9 @@ CjvxAudioNodeViewer::deactivate()
 	jvxErrorType res = AYF::CjvxAudioNode::deactivate();
 	if(res == JVX_NO_ERROR)
 	{
-		genViewer_node::unregister_callbacks(static_cast<CjvxProperties*>(this), nullptr);
+		genViewer_node::unregister_callbacks(static_cast<AYF::CjvxProperties*>(this), nullptr);
 
-		genViewer_node::unregister__properties_active_higher(static_cast<CjvxProperties*>(this));
+		genViewer_node::unregister__properties_active_higher(static_cast<AYF::CjvxProperties*>(this));
 		genViewer_node::deallocate__properties_active_higher();
 	}
 	return(res);

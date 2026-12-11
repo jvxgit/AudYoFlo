@@ -99,7 +99,7 @@ CjvxConsoleHost_be_drivehost::boot_initialize_specific(jvxApiString* errloc)
 
 	genConsoleHost::init_all();
 	genConsoleHost::allocate_all();
-	genConsoleHost::register_all(static_cast<CjvxProperties*>(this));
+	genConsoleHost::register_all(static_cast<AYF::CjvxProperties*>(this));
 
 	IjvxPropertyAttach* thePropExp = nullptr;
 	resL = involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_PROPERTY_ATTACH, (jvxHandle**)&thePropExp);
@@ -467,7 +467,7 @@ CjvxConsoleHost_be_drivehost::shutdown_terminate_specific(jvxApiString* errloc)
 		thePropExp = nullptr;
 	}
 
-	genConsoleHost::unregister_all(static_cast<CjvxProperties*>(this));
+	genConsoleHost::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 	genConsoleHost::deallocate_all();
 
 	runtime.myState = JVX_STATE_INIT;

@@ -9,7 +9,7 @@ namespace CayfAutomationModules
 			ayfAutoConnect_callbacks* cb,
 		jvxSize purpId,
 		const ayfConnectConfigSrc2Snk& cfg,
-		CjvxObjectLog* ptrLog)
+		AYF::CjvxObjectLog* ptrLog)
 	{
 		reportRefPtr = report;
 		refHostRefPtr = host;

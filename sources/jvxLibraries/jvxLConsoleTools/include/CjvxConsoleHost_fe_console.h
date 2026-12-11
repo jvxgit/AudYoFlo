@@ -40,7 +40,7 @@ private:
 	jvxState theState;
 	jvxBool printAllRequestsOutput;
 	jvxBool wantsRestart;
-	CjvxCommandLine commLine;
+	AYF::CjvxCommandLine commLine;
 	jvxSize ctrlccounter;
 public:
 

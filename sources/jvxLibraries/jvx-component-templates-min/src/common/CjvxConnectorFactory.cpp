@@ -1,5 +1,7 @@
 #include "common/CjvxConnectorFactory.h"
 
+namespace AYF {
+
 CjvxConnectorFactory::CjvxConnectorFactory()
 	{
 		_common_set_conn_factory.theStatus = JVX_STATE_INIT;
@@ -142,3 +144,5 @@ CjvxConnectorFactory::~CjvxConnectorFactory()
 		}
 		return NULL;
 	}
+
+} // namespace AYF

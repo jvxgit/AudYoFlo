@@ -213,7 +213,7 @@ public:
 	//=================================================
 
 	// Comment: capture
-	inline void register__capture(CjvxProperties* theProps, const std::string reg_prefix = "", jvxBool v_register = false)
+	inline void register__capture(AYF::CjvxProperties* theProps, const std::string reg_prefix = "", jvxBool v_register = false)
 	{
 		// Register properties with property management system.
 		jvxErrorType resL = JVX_NO_ERROR;
@@ -303,7 +303,7 @@ public:
 	};
 
 	// Comment: monitor
-	inline void register__monitor(CjvxProperties* theProps, const std::string reg_prefix = "", jvxBool v_register = false)
+	inline void register__monitor(AYF::CjvxProperties* theProps, const std::string reg_prefix = "", jvxBool v_register = false)
 	{
 		// Register properties with property management system.
 		jvxErrorType resL = JVX_NO_ERROR;
@@ -333,7 +333,7 @@ public:
 	//=================================================
 
 	// Comment: capture
-	inline void unregister__capture(CjvxProperties* theProps)
+	inline void unregister__capture(AYF::CjvxProperties* theProps)
 	{
 		// Unregister properties with property management system.
 		theProps->_lock_properties_local();
@@ -362,7 +362,7 @@ public:
 	};
 
 	// Comment: monitor
-	inline void unregister__monitor(CjvxProperties* theProps)
+	inline void unregister__monitor(AYF::CjvxProperties* theProps)
 	{
 		// Unregister properties with property management system.
 		theProps->_lock_properties_local();
@@ -538,7 +538,7 @@ public:
 	// Register callbacks
 	//=================================================
 
-	inline void register_callbacks(CjvxProperties* theProps, property_callback cb_set_processing_prop, property_callback cb_get_processing_monitor, jvxHandle* privData, std::vector<std::string>* errMessages)
+	inline void register_callbacks(AYF::CjvxProperties* theProps, AYF::property_callback cb_set_processing_prop, AYF::property_callback cb_get_processing_monitor, jvxHandle* privData, std::vector<std::string>* errMessages)
 	{
 		jvxErrorType res = JVX_NO_ERROR;
 		res = theProps->_register_callback("/set_processing_prop", cb_set_processing_prop, privData);
@@ -550,7 +550,7 @@ public:
 	// Unregister callbacks
 	//=================================================
 
-	inline void unregister_callbacks(CjvxProperties* theProps, std::vector<std::string>* errMessages)
+	inline void unregister_callbacks(AYF::CjvxProperties* theProps, std::vector<std::string>* errMessages)
 	{
 		jvxErrorType res = JVX_NO_ERROR;
 		res = theProps->_unregister_callback("/set_processing_prop");
@@ -577,13 +577,13 @@ public:
 		deallocate__monitor();
 	};
 	// All functions called at once.
-	inline void register_all(CjvxProperties* theProps, const std::string reg_prefix = "", jvxBool v_register = false)
+	inline void register_all(AYF::CjvxProperties* theProps, const std::string reg_prefix = "", jvxBool v_register = false)
 	{
 		register__capture(theProps, reg_prefix,v_register);
 		register__monitor(theProps, reg_prefix,v_register);
 	};
 	// All functions called at once.
-	inline void unregister_all(CjvxProperties* theProps)
+	inline void unregister_all(AYF::CjvxProperties* theProps)
 	{
 		unregister__capture(theProps);
 		unregister__monitor(theProps);

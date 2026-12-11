@@ -27,7 +27,7 @@ CjvxNetworkTechnology::select(IjvxObject* theOwner)
 	{
 		genNetworkMaster_technology::init_all();
 		genNetworkMaster_technology::allocate_all();
-		genNetworkMaster_technology::register_all(static_cast<CjvxProperties*>(this));
+		genNetworkMaster_technology::register_all(static_cast<AYF::CjvxProperties*>(this));
 
 		// Different connction types
 		genNetworkMaster_technology::integrateiplink.properties_sockets.socketTypeSelection.value.entries.push_back("TCP");
@@ -57,7 +57,7 @@ CjvxNetworkTechnology::unselect()
 	jvxErrorType res = JVX_ERROR_WRONG_STATE;
 	if(_common_set_min.theState == JVX_STATE_SELECTED)
 	{
-		genNetworkMaster_technology::unregister_all(static_cast<CjvxProperties*>(this));
+		genNetworkMaster_technology::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genNetworkMaster_technology::deallocate_all();
 		res = AYF::CjvxAudioTechnology::unselect();
 	}
@@ -144,7 +144,7 @@ CjvxNetworkTechnology::informDeviceSelected()
 {
 	if (numReqDevices == 0)
 	{
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
 			genNetworkMaster_technology::integrateiplink.properties_sockets.socketTypeSelection);
 	}
 	numReqDevices++;
@@ -157,7 +157,7 @@ CjvxNetworkTechnology::informDeviceUnselected()
 	numReqDevices--;
 	if (numReqDevices == 0)
 	{
-		CjvxProperties::_undo_update_property_access_type(
+		AYF::CjvxProperties::_undo_update_property_access_type(
 			genNetworkMaster_technology::integrateiplink.properties_sockets.socketTypeSelection);
 	}
 }

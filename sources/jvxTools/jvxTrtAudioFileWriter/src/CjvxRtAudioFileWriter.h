@@ -5,7 +5,7 @@
 #include "common/CjvxObject.h"
 #include "jvxFileWriter.h"
 
-class CjvxRtAudioFileWriter :	public IjvxRtAudioFileWriter, public CjvxObject, private jvxFileWriter
+class CjvxRtAudioFileWriter :	public IjvxRtAudioFileWriter, public AYF::CjvxObject, private jvxFileWriter
 {
 protected:
 

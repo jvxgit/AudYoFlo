@@ -13,7 +13,7 @@
 #include <functional>
 #include "jvx_dsp_base.h"
 
-class CjvxObject;
+namespace AYF { class CjvxObject; }
 
 // ============================================================================
 
@@ -1309,7 +1309,7 @@ std::string jvx_linkDataParams2String(jvxLinkDataDescriptor* lData);
 jvxErrorType jvx_eventloop_copy_message(jvxHandle** ptr, jvxSize paramType, jvxSize szFld);
 jvxErrorType jvx_eventloop_delete_message(jvxHandle** ptr, jvxSize paramType, jvxSize szFld);
 
-void jvx_request_test_chain(jvxLinkDataDescriptor* data, CjvxObject* theObj, jvxCBitField reportFlags = ((jvxCBitField)1 << JVX_REPORT_REQUEST_TEST_CHAIN_MASTER_SHIFT));
+void jvx_request_test_chain(jvxLinkDataDescriptor* data, AYF::CjvxObject* theObj, jvxCBitField reportFlags = ((jvxCBitField)1 << JVX_REPORT_REQUEST_TEST_CHAIN_MASTER_SHIFT));
 
 void jvx_check_value(jvxInt64 val, jvxDataFormat form);
 void jvx_check_value(jvxUInt64 val, jvxDataFormat form);

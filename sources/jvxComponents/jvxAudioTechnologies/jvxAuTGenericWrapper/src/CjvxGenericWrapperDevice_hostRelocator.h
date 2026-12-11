@@ -11,8 +11,8 @@ class CjvxGenericWrapperDevice;
 
 class CjvxGenericWrapperDevice_hostRelocator: 
 	public IjvxHiddenInterface, public IjvxReport,
-	public IjvxConnectorFactory, public CjvxConnectorFactory,
-	public IjvxInputConnector, public IjvxOutputConnector, public CjvxInputOutputConnector,
+	public IjvxConnectorFactory, public AYF::CjvxConnectorFactory,
+	public IjvxInputConnector, public IjvxOutputConnector, public AYF::CjvxInputOutputConnector,
 	public IjvxDataConnections, public AYF::CjvxDataConnections
 {
 	friend class CjvxGenericWrapperDevice;

@@ -25,7 +25,7 @@ CjvxMexCalls_prv::~CjvxMexCalls_prv()
 }
 
 jvxErrorType
-CjvxMexCalls_prv::select(IjvxHiddenInterface* theHost, CjvxProperties* theProps, const char* c_postfix, const char* componentName)
+CjvxMexCalls_prv::select(IjvxHiddenInterface* theHost, AYF::CjvxProperties* theProps, const char* c_postfix, const char* componentName)
 {
 #ifdef JVX_EXTERNAL_CALL_ENABLED
 

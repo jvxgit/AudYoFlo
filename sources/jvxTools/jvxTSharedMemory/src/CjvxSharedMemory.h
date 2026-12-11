@@ -59,7 +59,7 @@ public:
 
 // =====================================================================================
 
-class CjvxSharedMemory : public IjvxSharedMemory, public IjvxGlobalInstance, public CjvxObject
+class CjvxSharedMemory : public IjvxSharedMemory, public IjvxGlobalInstance, public AYF::CjvxObject
 {
 public:
 

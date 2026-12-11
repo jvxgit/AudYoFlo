@@ -79,21 +79,21 @@ CjvxExampleDevice::activate()
 		genExample::allocate_all();
 
 		genExample::associate__field1(
-			static_cast<CjvxProperties*>(this),
+			static_cast<AYF::CjvxProperties*>(this),
 			(jvxInt32*)runtime.inspField1.prmSync.fld, runtime.inspField1.prmSync.fld_num);
 
 		genExample::associate__field2(
-			static_cast<CjvxProperties*>(this),
+			static_cast<AYF::CjvxProperties*>(this),
 			(jvxInt32*)runtime.inspField2.prmSync.fld, runtime.inspField2.prmSync.fld_num);
 
-		genExample::register_callbacks(static_cast<CjvxProperties*>(this),
+		genExample::register_callbacks(static_cast<AYF::CjvxProperties*>(this),
 			//cb_example_ascan_read_trigger_pre, 
 			//cb_example_ascan_read_trigger_post,
 			cb_example_field1_read_memory_get_pre,
 			cb_example_field2_read_memory_get_pre,
 			reinterpret_cast<jvxHandle*>(this), NULL);
 
-		genExample::register_all(static_cast<CjvxProperties*>(this));
+		genExample::register_all(static_cast<AYF::CjvxProperties*>(this));
 
 		//startThread();
 
@@ -111,9 +111,9 @@ CjvxExampleDevice::deactivate()
 	{
 		//stopThread();
 
-		genExample::unregister_all(static_cast<CjvxProperties*>(this));
-		genExample::deassociate__field1(static_cast<CjvxProperties*>(this));
-		genExample::unregister_callbacks(static_cast<CjvxProperties*>(this), NULL);
+		genExample::unregister_all(static_cast<AYF::CjvxProperties*>(this));
+		genExample::deassociate__field1(static_cast<AYF::CjvxProperties*>(this));
+		genExample::unregister_callbacks(static_cast<AYF::CjvxProperties*>(this), NULL);
 		genExample::deallocate_all();
 
 		if (jvxrtst_bkp.dbgModule && jvxrtst_bkp.dbgLevel > 3)

@@ -1,5 +1,7 @@
 #include "common/CjvxPropertiesP.h"
 
+namespace AYF {
+
 CjvxProperties::CjvxProperties(const std::string& moduleName, IjvxObject* objRef ):
 	theObjReference(objRef)
 {
@@ -3456,3 +3458,5 @@ CjvxProperties::_run_hook(
 	}
 	return res;
 }
+
+} // namespace AYF

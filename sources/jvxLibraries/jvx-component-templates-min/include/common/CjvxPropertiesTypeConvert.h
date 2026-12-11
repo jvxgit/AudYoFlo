@@ -3,6 +3,8 @@
 
 #include "jvx.h"
 
+namespace AYF {
+
 class CjvxPropertiesTypeConvert
 {
 public:
@@ -30,4 +32,6 @@ public:
 	void convertFilterCancel();
 };
 
+
+} // namespace AYF
 #endif

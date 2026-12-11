@@ -5,6 +5,8 @@
 #include "CjvxJson.h"
 #endif
 
+namespace AYF {
+
 CjvxInputOutputConnector::CjvxInputOutputConnector()
 	{
 		_common_set_ldslave.data_processor = NULL;
@@ -590,3 +592,5 @@ CjvxInputOutputConnector::request_process_id_chain(jvxSize* procId)
 }
 
 	
+
+} // namespace AYF

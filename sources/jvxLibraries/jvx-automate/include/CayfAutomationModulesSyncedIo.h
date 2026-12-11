@@ -6,7 +6,7 @@
 #include "CayfAutomationModuleHandler.h"
 #include "CayfAutomationModulesSyncedIoMixIn.h"
 
-class CjvxObjectLog;
+namespace AYF { class CjvxObjectLog; }
 
 namespace CayfAutomationModules
 {	

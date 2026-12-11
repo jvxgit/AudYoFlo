@@ -3,6 +3,8 @@
 
 #include "jvx-helpers.h"
 
+namespace AYF {
+
 class onePropertyPoolMember
 {
 public:
@@ -65,4 +67,6 @@ public:
 
 };
 
+
+} // namespace AYF
 #endif

@@ -3,6 +3,8 @@
 
 #include "jvx.h"
 
+namespace AYF {
+
 typedef jvxErrorType (*callback_trigger_command)(jvxSize uniqueId, jvxSize* oper_state_on_return, jvxHandle* privData);
 typedef jvxErrorType(*callback_trigger_condition)(jvxSize uniqueId, jvxBool* cond, jvxSize* oper_state_on_return, jvxHandle* privData);
 typedef jvxErrorType (*callback_trigger_relative_jump)(jvxSize uniqueId, jvxSize* pc_increment, jvxSize* oper_state_on_return, jvxHandle* privData);
@@ -165,4 +167,6 @@ callbackname(jvxSize uniqueId, jvxBool* fulfilled, jvxSize* oper_state, jvxHandl
 jvxErrorType \
 ic_ ## callbackname(jvxSize uniqueId, jvxBool* fulfilled, jvxSize* oper_state)
 
+
+} // namespace AYF
 #endif

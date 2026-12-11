@@ -17,7 +17,7 @@
 #include <iostream>
 
 
-class CjvxMSWText2Speech : public IjvxText2Speech, public CjvxObject
+class CjvxMSWText2Speech : public IjvxText2Speech, public AYF::CjvxObject
 {
 private:
 

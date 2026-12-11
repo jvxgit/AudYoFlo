@@ -52,13 +52,13 @@ CjvxSignalProcessingDeviceSocket::activate()
 	{
 		CjvxSignalProcessingDeviceSocket_genpcg::init_all();
 		CjvxSignalProcessingDeviceSocket_genpcg::allocate_all();
-		CjvxSignalProcessingDeviceSocket_genpcg::register_all(static_cast<CjvxProperties*>(this));
+		CjvxSignalProcessingDeviceSocket_genpcg::register_all(static_cast<AYF::CjvxProperties*>(this));
 		
 		CjvxSignalProcessingDeviceSocket_genpcg::associate__sync__derived(
-			static_cast<CjvxProperties*>(this),
+			static_cast<AYF::CjvxProperties*>(this),
 			&runtime_sync.jitter_buffer_size, 1);
 		
-		/* associate__sync__monitor(CjvxProperties* theProps, 
+		/* associate__sync__monitor(AYF::CjvxProperties* theProps, 
 			jvxSize* ptrExt_number_overflows, jvxSize num_number_overflows, 
 			jvxSize* ptrExt_number_underflows, jvxSize num_number_underflows, 
 			jvxSize* ptrExt_number_aborts, jvxSize num_number_aborts, 
@@ -67,7 +67,7 @@ CjvxSignalProcessingDeviceSocket::activate()
 			jvxData* ptrExt_fillheight_max, jvxSize num_fillheight_max)
 			*/
 		CjvxSignalProcessingDeviceSocket_genpcg::associate__sync__monitor(
-			static_cast<CjvxProperties*>(this),
+			static_cast<AYF::CjvxProperties*>(this),
 			&runtime_sync.number_overflows, 1,
 			&runtime_sync.number_underflows, 1,
 			&runtime_sync.number_aborts, 1,
@@ -76,7 +76,7 @@ CjvxSignalProcessingDeviceSocket::activate()
 			&runtime_sync.fillheight_max, 1);
 
 		CjvxSignalProcessingDeviceSocket_genpcg::associate__sync__parameter(
-			static_cast<CjvxProperties*>(this),
+			static_cast<AYF::CjvxProperties*>(this),
 			&config_sync.number_buffers, 1,
 			&config_sync.log_timing, 1);
 
@@ -136,13 +136,13 @@ CjvxSignalProcessingDeviceSocket::deactivate()
 		JVX_UNLOCK_MUTEX(safeAccess_convertbufs);
 
 		CjvxSignalProcessingDeviceSocket_genpcg::deassociate__sync__parameter(
-			static_cast<CjvxProperties*>(this));
+			static_cast<AYF::CjvxProperties*>(this));
 		CjvxSignalProcessingDeviceSocket_genpcg::deassociate__sync__monitor(
-			static_cast<CjvxProperties*>(this));
+			static_cast<AYF::CjvxProperties*>(this));
 		CjvxSignalProcessingDeviceSocket_genpcg::deassociate__sync__derived(
-			static_cast<CjvxProperties*>(this));
+			static_cast<AYF::CjvxProperties*>(this));
 
-		CjvxSignalProcessingDeviceSocket_genpcg::unregister_all(static_cast<CjvxProperties*>(this));
+		CjvxSignalProcessingDeviceSocket_genpcg::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		CjvxSignalProcessingDeviceSocket_genpcg::deallocate_all();
 
 		res = AYF::CjvxFullMasterDevice::deactivate();

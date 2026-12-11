@@ -255,7 +255,7 @@ CayfComponentLib::unpopulateBindingRefs()
 // ===========================================================================
 
 CayfComponentLib::CayfComponentLib(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE, CayfComponentLibContainer* parentArg) :
-	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
+	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), AYF::CjvxProperties(module_name, *this)
 {
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
 	switch (bindingGlobal->bindType)
@@ -313,7 +313,7 @@ jvxErrorType
 CayfComponentLib::initialize(IjvxMinHost* hostRef, IjvxConfigProcessor* confProc, const std::string& realRegName)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	res = CjvxObject::_initialize(hostRef);
+	res = AYF::CjvxObject::_initialize(hostRef);
 	if (res == JVX_NO_ERROR)
 	{
 		this->minHostRef = hostRef;
@@ -402,7 +402,7 @@ CayfComponentLib::terminate(ayfHostBindingReferencesMinHost*& refOnReturn)
 	_common_set_min.theHostRef = nullptr;
 
 	this->confProcHdl = nullptr;
-	CjvxObject::_terminate();
+	AYF::CjvxObject::_terminate();
 
 	return res;
 }
@@ -438,7 +438,7 @@ CayfComponentLib::activate()
 			JVX_SAFE_ALLOCATE_OBJECT(optMasFactory, CjvxSimpleConnectionMasterFactory(static_cast<IjvxObject*>(this)));
 		}
 
-		CjvxInputOutputConnector::lds_activate(nullptr, static_cast<IjvxObject*>(this),
+		AYF::CjvxInputOutputConnector::lds_activate(nullptr, static_cast<IjvxObject*>(this),
 			optConFactory, static_cast<IjvxConnectionMaster*>(this), "default",
 			static_cast<IjvxInputConnector*>(this), static_cast<IjvxOutputConnector*>(this));
 
@@ -454,7 +454,7 @@ CayfComponentLib::activate()
 
 		if (optMasFactory)
 		{
-			_init_master(static_cast<CjvxObject*>(this), "default", optMasFactory);
+			_init_master(static_cast<AYF::CjvxObject*>(this), "default", optMasFactory);
 			optMasFactory->activate("default", static_cast<IjvxConnectionMaster*>(this));
 		}
 
@@ -832,7 +832,7 @@ CayfComponentLib::deactivate()
 			JVX_SAFE_DELETE_OBJECT(optConFactory);
 		}
 
-		CjvxInputOutputConnector::lds_deactivate();
+		AYF::CjvxInputOutputConnector::lds_deactivate();
 
 		resC = _deactivate();
 		assert(resC == JVX_NO_ERROR);

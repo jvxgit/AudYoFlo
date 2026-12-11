@@ -2,11 +2,11 @@
 	{
 #ifdef JVX_CONNECT_X_FORWARD_MASTER
 		assert(_common_set_icon.theData_in);
-		return CjvxInputOutputConnector::_connect_connect_ocon(
+		return AYF::CjvxInputOutputConnector::_connect_connect_ocon(
 			jvxChainConnectArguments(_common_set_icon.theData_in->con_link.uIdConn, _common_set_icon.theData_in->con_link.master)
 			JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 #else
-		return CjvxInputOutputConnector::_connect_connect_ocon(
+		return AYF::CjvxInputOutputConnector::_connect_connect_ocon(
 			jvxChainConnectArguments(uIdMain, static_cast<IjvxConnectionMaster*>(this)) 
 				JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 #endif
@@ -16,11 +16,11 @@
 	{
 #ifdef JVX_CONNECT_X_FORWARD_MASTER
 		assert(_common_set_icon.theData_in);
-		return CjvxInputOutputConnector::_disconnect_connect_ocon(
+		return AYF::CjvxInputOutputConnector::_disconnect_connect_ocon(
 			jvxChainConnectArguments(_common_set_icon.theData_in->con_link.uIdConn, _common_set_icon.theData_in->con_link.master)
 			JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 #else
-		return CjvxInputOutputConnector::_disconnect_connect_ocon(
+		return AYF::CjvxInputOutputConnector::_disconnect_connect_ocon(
 			jvxChainConnectArguments(_common_set_ocon.theData_out.con_link.uIdConn, static_cast<IjvxConnectionMaster*>(this))
 			JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 #endif
@@ -58,7 +58,7 @@
 			break;
 		}
 
-		res = CjvxInputOutputConnector::_transfer_forward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+		res = AYF::CjvxInputOutputConnector::_transfer_forward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 
 		switch (tp)
 		{
@@ -76,7 +76,7 @@
 
 	jvxErrorType transfer_backward_ocon_x(jvxLinkDataTransferType tp, jvxHandle* data JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 	{
-		return CjvxInputOutputConnector::_transfer_backward_icon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+		return AYF::CjvxInputOutputConnector::_transfer_backward_icon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	}
 	/*
 	jvxErrorType test_connect_ocon_x()
@@ -89,24 +89,24 @@
 	{
 		*_common_set_ocon.theData_out.con_pipeline.idx_stage_ptr = 0;
 		_common_set_ocon.theData_out.con_compat.idx_receiver_to_sender = 0;
-		return CjvxInputOutputConnector::_start_connect_ocon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+		return AYF::CjvxInputOutputConnector::_start_connect_ocon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	};
 
 	jvxErrorType stop_connect_icon_x(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 	{
-		return CjvxInputOutputConnector::_stop_connect_ocon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+		return AYF::CjvxInputOutputConnector::_stop_connect_ocon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	};
 
 	jvxErrorType process_start_icon_x(jvxSize pipeline_offset , jvxSize* idx_stage,
 		jvxSize tobeAccessedByStage)
 	{
-		return CjvxInputOutputConnector::_process_start_ocon(pipeline_offset , idx_stage,
+		return AYF::CjvxInputOutputConnector::_process_start_ocon(pipeline_offset , idx_stage,
 			 tobeAccessedByStage);
 	};
 
 	jvxErrorType process_buffers_icon_x(jvxSize mt_mask, jvxSize idx_stage)
 	{
-		return CjvxInputOutputConnector::_process_buffers_ocon( mt_mask,  idx_stage);
+		return AYF::CjvxInputOutputConnector::_process_buffers_ocon( mt_mask,  idx_stage);
 	};
 
 	jvxErrorType process_stop_icon_x(jvxSize idx_stage , jvxBool shift_fwd,
@@ -114,7 +114,7 @@
 		callback_process_stop_in_lock clbk,
 		jvxHandle* priv_ptr)
 	{
-		return CjvxInputOutputConnector::_process_stop_ocon(idx_stage, shift_fwd,
+		return AYF::CjvxInputOutputConnector::_process_stop_ocon(idx_stage, shift_fwd,
 			tobeAccessedByStage,
 			clbk,
 			priv_ptr);

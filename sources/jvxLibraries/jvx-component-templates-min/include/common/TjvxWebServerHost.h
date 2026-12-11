@@ -3,6 +3,8 @@
 
 #include "jvx.h"
 
+namespace AYF {
+
 typedef enum
 {
 	JVX_WEB_SERVER_REPLACE_NONE,
@@ -51,5 +53,7 @@ static jvxOneHttpRequestDefinition theJvxWebServerWsHostDefinitions[JVX_NUMBER_W
 
 //typedef jvxSize theJvxWebServerWsHostIds[JVX_NUMBER_WEBSERVER_WS_HOST_DEFINITIONS];
 
+
+} // namespace AYF
 #endif
 

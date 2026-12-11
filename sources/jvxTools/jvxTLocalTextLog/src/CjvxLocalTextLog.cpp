@@ -3,7 +3,7 @@
 /**
  * Constructor: Set all variables to zero
  *///==============================================
-CjvxLocalTextLog::CjvxLocalTextLog(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+CjvxLocalTextLog::CjvxLocalTextLog(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_LOCAL_TEXT_LOG);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxLocalTextLog*>(this));
@@ -29,36 +29,36 @@ CjvxLocalTextLog::~CjvxLocalTextLog()
 jvxErrorType 
 CjvxLocalTextLog::initialize(IjvxHiddenInterface* hostRef)
 {
-	jvxErrorType res = CjvxObject::_initialize(hostRef);
+	jvxErrorType res = AYF::CjvxObject::_initialize(hostRef);
 	return res;
 }
 
 jvxErrorType CjvxLocalTextLog::terminate()
 {
 	this->stop();
-	return CjvxObject::_terminate();
+	return AYF::CjvxObject::_terminate();
 }
 
 jvxErrorType 
 CjvxLocalTextLog::start(jvxSize bsize)
 {
-	jvxErrorType res = CjvxObject::_select();
+	jvxErrorType res = AYF::CjvxObject::_select();
 	if (res == JVX_NO_ERROR)
 	{
-		res = CjvxObject::_activate();
+		res = AYF::CjvxObject::_activate();
 		assert(res == JVX_NO_ERROR);
 
-		res = CjvxObject::_prepare();
+		res = AYF::CjvxObject::_prepare();
 		assert(res == JVX_NO_ERROR);
 
-		res = CjvxObject::_start_lock();
+		res = AYF::CjvxObject::_start_lock();
 		assert(res == JVX_NO_ERROR);
 
 		circular_buffer.lBuffer = bsize;
 		JVX_DSP_SAFE_ALLOCATE_FIELD_CPP_Z(circular_buffer.characterBuffer, char, circular_buffer.lBuffer);
 		circular_buffer.fRounds = 0;
 		circular_buffer.idxWrite = 0;
-		res = CjvxObject::_unlock_state();
+		res = AYF::CjvxObject::_unlock_state();
 	}
 	return res;
 }
@@ -69,7 +69,7 @@ CjvxLocalTextLog::stop()
 	jvxErrorType res = JVX_NO_ERROR;
 	if (_common_set_min.theState == JVX_STATE_PROCESSING)
 	{
-		res = CjvxObject::_stop_lock();
+		res = AYF::CjvxObject::_stop_lock();
 		assert(res == JVX_NO_ERROR);
 
 		JVX_DSP_SAFE_DELETE_FIELD(circular_buffer.characterBuffer);
@@ -77,16 +77,16 @@ CjvxLocalTextLog::stop()
 		circular_buffer.fRounds = 0;
 		circular_buffer.idxWrite = 0;
 
-		res = CjvxObject::_unlock_state();
+		res = AYF::CjvxObject::_unlock_state();
 		assert(res == JVX_NO_ERROR);
 
-		res = CjvxObject::_postprocess();
+		res = AYF::CjvxObject::_postprocess();
 		assert(res == JVX_NO_ERROR);
 
-		res = CjvxObject::_deactivate();
+		res = AYF::CjvxObject::_deactivate();
 		assert(res == JVX_NO_ERROR);
 
-		res = CjvxObject::_unselect();
+		res = AYF::CjvxObject::_unselect();
 		assert(res == JVX_NO_ERROR);
 	}
 	return res;

@@ -17,6 +17,8 @@
 #define jvxrtst std::cout
 #endif
 
+namespace AYF {
+
 class CjvxObjectCore : public CjvxObjectMin
 {
 public:
@@ -249,4 +251,6 @@ public:
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<COMP_IF*>(this)); \
 	JVX_OBJECT_ASSIGN_BASIC_REFERENCES
 
+
+} // namespace AYF
 #endif

@@ -21,7 +21,7 @@ CjvxAudioSyncClockTechnology::select(IjvxObject* owner)
 	{
 		genSyncClock_technology::init_all();
 		genSyncClock_technology::allocate_all();
-		genSyncClock_technology::register_all(static_cast<CjvxProperties*>(this));
+		genSyncClock_technology::register_all(static_cast<AYF::CjvxProperties*>(this));
 	}
 	return res;
 }
@@ -32,7 +32,7 @@ CjvxAudioSyncClockTechnology::unselect()
 	jvxErrorType res = AYF::CjvxTemplateTechnology<CjvxAudioSyncClockDevice>::_pre_check_unselect();
 	if (res == JVX_NO_ERROR)
 	{
-		genSyncClock_technology::unregister_all(static_cast<CjvxProperties*>(this));
+		genSyncClock_technology::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genSyncClock_technology::deallocate_all();
 		res = AYF::CjvxTemplateTechnology<CjvxAudioSyncClockDevice>::unselect();
 	}

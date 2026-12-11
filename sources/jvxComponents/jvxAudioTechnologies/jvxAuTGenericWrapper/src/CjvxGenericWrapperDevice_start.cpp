@@ -294,7 +294,7 @@ CjvxGenericWrapperDevice::start_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 	jvxSize idRuntime = JVX_SIZE_UNSELECTED;
 	_common_set.theUniqueId->obtain_unique_id(&idRuntime, "GW");
 
-	CjvxInputOutputConnector::_start_connect_icon(false, idRuntime JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	AYF::CjvxInputOutputConnector::_start_connect_icon(false, idRuntime JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 
 	// If a device is involved, pass chaining frowad to involved hardware device
 	if (onInit.connectedDevice)
@@ -312,7 +312,7 @@ CjvxGenericWrapperDevice::stop_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSize idRuntime = JVX_SIZE_UNSELECTED;
 
-	CjvxInputOutputConnector::_stop_connect_icon(false, &idRuntime JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	AYF::CjvxInputOutputConnector::_stop_connect_icon(false, &idRuntime JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	_common_set.theUniqueId->release_unique_id(idRuntime);
 
 	// If a device is involved, pass chaining frowad to involved hardware device

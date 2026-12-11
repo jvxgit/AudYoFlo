@@ -43,6 +43,8 @@
 	}
 
 // #define JVX_SEQUENCER_WITH_LOCK
+namespace AYF {
+
 struct currentStatusSeqContext
 {
 	jvxSize idxSequence;
@@ -320,4 +322,6 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION sequencer_stopped(jvxInt64 timestamp_us) = 0;
 };
 
+
+} // namespace AYF
 #endif

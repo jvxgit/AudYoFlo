@@ -23,7 +23,7 @@ CjvxSpNMixChainEnterLeave::offset_channels_to_property()
 		jvx_bitZSet(genMixChain::sources_channel_routing.all_definitions.value.selection(0), 0);
 	}
 
-	CjvxProperties::add_property_report_collect(genMixChain::sources_channel_routing.all_definitions.descriptor.std_str(), true);
+	AYF::CjvxProperties::add_property_report_collect(genMixChain::sources_channel_routing.all_definitions.descriptor.std_str(), true);
 }
 
 JVX_PROPERTIES_FORWARD_C_CALLBACK_EXECUTE_FULL(CjvxSpNMixChainEnterLeave, set_on_config)
@@ -127,7 +127,7 @@ JVX_PROPERTIES_FORWARD_C_CALLBACK_EXECUTE_FULL(CjvxSpNMixChainEnterLeave, specif
 	{
 		genMixChain::sources_channel_routing.last_error.value = jvxErrorType_txt(JVX_ERROR_INVALID_FORMAT);
 	}
-	CjvxProperties::add_property_report_collect(genMixChain::sources_channel_routing.last_error.descriptor.std_str(), false);
+	AYF::CjvxProperties::add_property_report_collect(genMixChain::sources_channel_routing.last_error.descriptor.std_str(), false);
 	return JVX_NO_ERROR;
 }
 
@@ -143,7 +143,7 @@ JVX_PROPERTIES_FORWARD_C_CALLBACK_EXECUTE_FULL(CjvxSpNMixChainEnterLeave, remove
 
 			presets_io_routing.erase(itElm);
 			genMixChain::sources_channel_routing.last_error.value = jvxErrorType_txt(JVX_NO_ERROR);
-			CjvxProperties::add_property_report_collect(genMixChain::sources_channel_routing.last_error.descriptor.std_str(), false);
+			AYF::CjvxProperties::add_property_report_collect(genMixChain::sources_channel_routing.last_error.descriptor.std_str(), false);
 
 			offset_channels_to_property();
 		}

@@ -5,6 +5,8 @@
 #include "common/CjvxInputConnectorCore.h"
 #include "common/CjvxInputOutputConnectorCore.h"
 
+namespace AYF {
+
 class CjvxInputConnectorLink :
 	public CjvxInputConnectorCore,
 	public CjvxInputOutputConnectorCore
@@ -28,4 +30,6 @@ public:
 	jvxErrorType _process_buffers_forward(jvxSize, jvxSize)override;
 };
 
+
+} // namespace AYF
 #endif

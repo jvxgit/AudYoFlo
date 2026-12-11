@@ -86,7 +86,7 @@ private:
 		std::list<oneFilterInstance> fRules;
 
 	} filters;
-	CjvxCommandLine commLine;
+	AYF::CjvxCommandLine commLine;
 public:
 
 	uMainWindow();

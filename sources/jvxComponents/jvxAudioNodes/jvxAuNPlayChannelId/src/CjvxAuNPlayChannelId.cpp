@@ -38,8 +38,8 @@ CjvxAuNPlayChannelId::activate()
 	{
 		genChannelPlayback_node::init_all();
 		genChannelPlayback_node::allocate_all();
-		genChannelPlayback_node::register_all(static_cast<CjvxProperties*>(this));
-		genChannelPlayback_node::register_callbacks(static_cast<CjvxProperties*>(this), 
+		genChannelPlayback_node::register_all(static_cast<AYF::CjvxProperties*>(this));
+		genChannelPlayback_node::register_callbacks(static_cast<AYF::CjvxProperties*>(this), 
 			set_processing_props,
 			reinterpret_cast<jvxHandle*>(this), NULL);
 
@@ -56,7 +56,7 @@ CjvxAuNPlayChannelId::deactivate()
 	jvxErrorType res = AYF::CjvxBareNode1io::deactivate();
 	if (res == JVX_NO_ERROR)
 	{
-		genChannelPlayback_node::unregister_all(static_cast<CjvxProperties*>(this));
+		genChannelPlayback_node::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genChannelPlayback_node::deallocate_all();
 	}
 	return res;

@@ -7,7 +7,7 @@
 #include "pcg_exports_technology.h"
 
 class CjvxPortAudioTechnology: public AYF::CjvxAudioTechnology, 
-	public IjvxSequencerControl, public CjvxSequencerControl, 
+	public IjvxSequencerControl, public AYF::CjvxSequencerControl, 
 	public genPortAudio_technology
 {
 public:
