@@ -7,7 +7,7 @@
 // ================================================================================================
 
 template <class T>
-class CjvxMexCallsProfileTpl : public CjvxMexCallsTpl<T>, public CjvxMexCallsProfileInterfacing
+class CjvxMexCallsProfileTpl : public CjvxMexCallsTpl<T>, public AYF::CjvxMexCallsProfileInterfacing
 {
 protected:
 	struct

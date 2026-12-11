@@ -1,6 +1,8 @@
 #include <iostream>
 #include "jvxAudioNodes/CjvxRichAudioNode.h"
 
+namespace AYF {
+
 CjvxRichAudioNode::CjvxRichAudioNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	AYF::CjvxAudioNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
@@ -393,3 +395,5 @@ CjvxRichAudioNode::deassociate_beampatternSimulatorData()
 {
      props.deassociate__beampatternSimulator__data(static_cast<CjvxProperties*>(this));
 }
+
+} // namespace AYF

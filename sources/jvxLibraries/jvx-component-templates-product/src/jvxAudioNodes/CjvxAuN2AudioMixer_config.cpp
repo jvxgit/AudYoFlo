@@ -1,5 +1,7 @@
 #include "jvxAudioNodes/CjvxAuN2AudioMixer.h"
 
+namespace AYF {
+
 void 
 CjvxAuN2AudioMixer::getChannelsStorageConfig(IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const std::string& prefix,
@@ -441,3 +443,5 @@ CjvxAuN2AudioMixer::updateChannelToStorage(std::map<std::string, std::list<oneEn
 		channelsInStorage[masName] = newLst;
 	}
 }
+
+} // namespace AYF

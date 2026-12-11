@@ -7,6 +7,8 @@
 
 // #define JVX_AUDIOMIXER_DEBUG_SPECIFIC
 
+namespace AYF {
+
 class CjvxChannelSpecificAttach
 {
 public:
@@ -313,4 +315,6 @@ public:
 
 };
 
+
+} // namespace AYF
 #endif

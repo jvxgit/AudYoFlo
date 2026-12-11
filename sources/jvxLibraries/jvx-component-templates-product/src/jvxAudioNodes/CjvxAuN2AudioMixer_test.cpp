@@ -3,6 +3,8 @@
 
 #define JVX_STRING_COMPOSE_OUTPUT_CHANNEL(nmMaster, cnt) nmMaster + " -- Channel#" + jvx_size2String(cnt);
 
+namespace AYF {
+
 jvxErrorType
 CjvxAuN2AudioMixer::test_connect_icon_ntask(
 	jvxLinkDataDescriptor* theData_in,
@@ -341,3 +343,5 @@ CjvxAuN2AudioMixer::update_channels_on_test(const jvxLinkDataDescriptor* datIn, 
 exit_fail:
 	return res;
 }
+
+} // namespace AYF

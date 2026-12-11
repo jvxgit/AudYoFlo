@@ -7,6 +7,8 @@
 #include "jvx_beampattern/jvx_beampattern.h"
 #include "pcg_CjvxRichAudioNode.h"
 
+namespace AYF {
+
 class CjvxRichAudioNode : public AYF::CjvxAudioNode
 {
  protected:
@@ -122,4 +124,6 @@ class CjvxRichAudioNode : public AYF::CjvxAudioNode
         jvxErrorType processBeampatternSimulator(jvxData **beampattern = NULL);
 };
 
+
+} // namespace AYF
 #endif

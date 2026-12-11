@@ -2,6 +2,8 @@
 #include "jvxAudioNodes/CjvxAuN2AudioMixer.h"
 #include "jvx-helpers-cpp.h"
 
+namespace AYF {
+
 jvxErrorType
 CjvxAuN2AudioMixer::prepare_connect_icon_ntask(jvxLinkDataDescriptor* theData_in, jvxLinkDataDescriptor* theData_out,
 	jvxSize idCtxt, AYF::CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
@@ -293,3 +295,5 @@ CjvxAuN2AudioMixer::recursive_vtask_processing()
 		resL = theGlobalIterator->second.icon->con->transfer_backward_icon(JVX_LINKDATA_TRANSFER_REQUEST_DATA, NULL JVX_CONNECTION_FEEDBACK_CALL_A_NULL);
 	}
 }
+
+} // namespace AYF

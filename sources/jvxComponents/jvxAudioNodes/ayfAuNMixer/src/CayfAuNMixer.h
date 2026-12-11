@@ -16,7 +16,7 @@
 #define AYF_TEMPLATE_PARENT_CLASS CjvxMexCallsProfileTpl
 #else
 #include "CjvxMexCallsProfileNoMexTpl.h"
-#define AYF_TEMPLATE_PARENT_CLASS CjvxMexCallsProfileNoMexTpl
+#define AYF_TEMPLATE_PARENT_CLASS AYF::CjvxMexCallsProfileNoMexTpl
 #endif
 
 #ifdef AYF_INVOLVE_CHANNEL_REARRANGE

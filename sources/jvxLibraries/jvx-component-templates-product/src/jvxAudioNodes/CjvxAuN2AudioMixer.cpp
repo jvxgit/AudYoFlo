@@ -3,6 +3,8 @@
 
 
 
+namespace AYF {
+
 CjvxAuN2AudioMixer::CjvxAuN2AudioMixer(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	AYF::CjvxNVTasks(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
@@ -323,3 +325,4 @@ CjvxAuN2AudioMixer::disconnect_connect_icon_vtask(
 }
 // ===========================================================================================
 
+} // namespace AYF
