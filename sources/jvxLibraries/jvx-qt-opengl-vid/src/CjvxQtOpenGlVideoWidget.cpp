@@ -44,7 +44,7 @@ CjvxQtOpenGlVideoWidget::~CjvxQtOpenGlVideoWidget()
 }
 
 void
-CjvxQtOpenGlVideoWidget::init_cfg(const ayfGlPropertyConnectCongig* cfgProps, IjvxHost* theHost, jvxCBitField mode, jvxHandle* specPtr, IjvxQtSpecificWidget_report* bwd)
+CjvxQtOpenGlVideoWidget::init_cfg(const ayfGlPropertyConnectCongig* cfgProps, IjvxHost* theHost, jvxCBitField mode, jvxHandle* specPtr, AYF::IjvxQtSpecificWidget_report* bwd)
 {
 	if (cfgProps)
 		glCfg = *cfgProps;
@@ -52,7 +52,7 @@ CjvxQtOpenGlVideoWidget::init_cfg(const ayfGlPropertyConnectCongig* cfgProps, Ij
 	this->init(theHost, mode, specPtr, bwd);
 }
 void
-CjvxQtOpenGlVideoWidget::init(IjvxHost* theHostRef, jvxCBitField mode, jvxHandle* specPtr, IjvxQtSpecificWidget_report* bwd )
+CjvxQtOpenGlVideoWidget::init(IjvxHost* theHostRef, jvxCBitField mode, jvxHandle* specPtr, AYF::IjvxQtSpecificWidget_report* bwd )
 {
 	jvxSize i;
 	this->setupUi(this);

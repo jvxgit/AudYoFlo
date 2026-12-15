@@ -1210,7 +1210,7 @@ uMainWindow::boot_initialize_specific(jvxApiString* errloc)
 
 	if (subWidgets.main.theWidget)
 	{
-		subWidgets.main.theWidget->init_extend_specific_widgets(static_cast<IjvxMainWindowControl*>(&theControl), static_cast<IjvxQtSpecificWidget_report*>(this));
+		subWidgets.main.theWidget->init_extend_specific_widgets(static_cast<IjvxMainWindowControl*>(&theControl), static_cast<AYF::IjvxQtSpecificWidget_report*>(this));
 	}
 
 	return JVX_NO_ERROR;

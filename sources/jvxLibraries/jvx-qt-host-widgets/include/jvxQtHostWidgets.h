@@ -4,7 +4,7 @@
 #include "IjvxQtSpecificWidget.h"
 #include "IjvxQtWidgetFrameDialog.h"
 
-JVX_INTERFACE IjvxQtConnectionWidget : public IjvxQtSpecificWidget_h_base
+JVX_INTERFACE IjvxQtConnectionWidget : public AYF::IjvxQtSpecificWidget_h_base
 {
 public:
 	~IjvxQtConnectionWidget() {};
@@ -13,8 +13,8 @@ public:
 
 typedef struct
 {
-	IjvxQtWidgetFrameDialog* theConnectionsFrame;
-	IjvxQtSpecificWidget_base* theConnectionsWidget;
+	AYF::IjvxQtWidgetFrameDialog* theConnectionsFrame;
+	AYF::IjvxQtSpecificWidget_base* theConnectionsWidget;
 	const char* description;
 } jvxQtFrameAndWidget;
 
@@ -32,7 +32,7 @@ public:
 	virtual void report_sequencer_update_timeout() = 0;
 };
 
-JVX_INTERFACE IjvxQtSequencerWidget: public IjvxQtSpecificWidget_h_base
+JVX_INTERFACE IjvxQtSequencerWidget: public AYF::IjvxQtSpecificWidget_h_base
 {
 public:
 	virtual ~IjvxQtSequencerWidget() {};
@@ -57,8 +57,8 @@ public:
 JVX_QT_WIDGET_INIT_DECLARE(IjvxQtSequencerWidget, jvxQtSequencerWidget);
 JVX_QT_WIDGET_TERMINATE_DECLARE(IjvxQtSequencerWidget, jvxQtSequencerWidget);
 
-JVX_QT_WIDGET_INIT_DECLARE(IjvxQtWidgetFrameDialog, jvxQtWidgetFrameDialog);
-JVX_QT_WIDGET_TERMINATE_DECLARE(IjvxQtWidgetFrameDialog, jvxQtWidgetFrameDialog);
+JVX_QT_WIDGET_INIT_DECLARE(AYF::IjvxQtWidgetFrameDialog, jvxQtWidgetFrameDialog);
+JVX_QT_WIDGET_TERMINATE_DECLARE(AYF::IjvxQtWidgetFrameDialog, jvxQtWidgetFrameDialog);
 
 // ===============================================================================
 
@@ -98,7 +98,7 @@ JVX_QT_WIDGET_INIT_DECLARE(IjvxQtMenuComponentsBridge, jvxQtMenuComponentsBridge
 JVX_QT_WIDGET_TERMINATE_DECLARE(IjvxQtMenuComponentsBridge, jvxQtMenuComponentsBridge);
 
 #include "IjvxQtWidgetFrameDialog.h"
-JVX_QT_WIDGET_INIT_DECLARE(IjvxQtWidgetFrameDialog, jvxQtWidgetFrameDialog);
-JVX_QT_WIDGET_TERMINATE_DECLARE(IjvxQtWidgetFrameDialog, jvxQtWidgetFrameDialog);
+JVX_QT_WIDGET_INIT_DECLARE(AYF::IjvxQtWidgetFrameDialog, jvxQtWidgetFrameDialog);
+JVX_QT_WIDGET_TERMINATE_DECLARE(AYF::IjvxQtWidgetFrameDialog, jvxQtWidgetFrameDialog);
 
 #endif

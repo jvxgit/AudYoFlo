@@ -6,8 +6,8 @@
 #include <QWidget>
 #include "jvx-qt-helpers.h"
 
-JVX_QT_WIDGET_INIT_DEFINE(IjvxQtWidgetFrameDialog, jvxQtWidgetFrameDialog, jvx_widget_in_frame_dialog)
-JVX_QT_WIDGET_TERMINATE_DEFINE(IjvxQtWidgetFrameDialog, jvxQtWidgetFrameDialog)
+JVX_QT_WIDGET_INIT_DEFINE(AYF::IjvxQtWidgetFrameDialog, jvxQtWidgetFrameDialog, jvx_widget_in_frame_dialog)
+JVX_QT_WIDGET_TERMINATE_DEFINE(AYF::IjvxQtWidgetFrameDialog, jvxQtWidgetFrameDialog)
 
 jvx_widget_in_frame_dialog::jvx_widget_in_frame_dialog(QWidget* parent) : QDialog(parent)
 {
@@ -19,14 +19,14 @@ jvx_widget_in_frame_dialog::~jvx_widget_in_frame_dialog()
 }
 
 void 
-jvx_widget_in_frame_dialog::init(IjvxQtSpecificWidget_report* bwdRep)
+jvx_widget_in_frame_dialog::init(AYF::IjvxQtSpecificWidget_report* bwdRep)
 {
 	this->setupUi(this);
 	bwdReport = bwdRep;
 }
 
 void
-jvx_widget_in_frame_dialog::reset_bwd_reference(IjvxQtSpecificWidget_report* bwdRep)
+jvx_widget_in_frame_dialog::reset_bwd_reference(AYF::IjvxQtSpecificWidget_report* bwdRep)
 {
 	bwdReport = bwdRep;
 }

@@ -8,7 +8,7 @@ JVX_QT_WIDGET_INIT_DEFINE(IjvxQtSequencerWidget, jvxQtSequencerWidget, jvx_seque
 JVX_QT_WIDGET_TERMINATE_DEFINE(IjvxQtSequencerWidget, jvxQtSequencerWidget)
 
 void 
-jvx_sequencer_widget::init(IjvxHost* theHost, jvxCBitField mode, jvxHandle* specPtr, IjvxQtSpecificWidget_report* bwd)
+jvx_sequencer_widget::init(IjvxHost* theHost, jvxCBitField mode, jvxHandle* specPtr, AYF::IjvxQtSpecificWidget_report* bwd)
 {
 	jvxSize i;
 	QStringList lst;

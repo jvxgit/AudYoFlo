@@ -87,7 +87,7 @@ public:
 	CjvxQtMixMatrix(QWidget* parent);
 
 	~CjvxQtMixMatrix();
-	virtual void init(IjvxHost* theHost, jvxCBitField mode = 0, jvxHandle* specPtr = NULL, IjvxQtSpecificWidget_report* bwd = NULL)override;
+	virtual void init(IjvxHost* theHost, jvxCBitField mode = 0, jvxHandle* specPtr = NULL, AYF::IjvxQtSpecificWidget_report* bwd = NULL)override;
 
 	virtual void getMyQWidget(QWidget** retWidget, jvxSize id)override;
 

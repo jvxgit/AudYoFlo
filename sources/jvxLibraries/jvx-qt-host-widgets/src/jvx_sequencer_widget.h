@@ -14,7 +14,7 @@ class jvx_sequencer_widget: public QWidget, public IjvxQtSequencerWidget, public
 protected:
 
 	IjvxHost* theHostRef;
-	IjvxQtSpecificWidget_report* theBwdRef;
+	AYF::IjvxQtSpecificWidget_report* theBwdRef;
 	IjvxSequencer* theSequencer;
 	IjvxReport* theReport;
 
@@ -89,7 +89,7 @@ public:
 	QSize sizeHint() const override;
 	QSize minimumSizeHint() const override;
 
-	virtual void init(IjvxHost* theHost, jvxCBitField mode = 0, jvxHandle* specPtr = NULL, IjvxQtSpecificWidget_report* bwd = NULL) override;
+	virtual void init(IjvxHost* theHost, jvxCBitField mode = 0, jvxHandle* specPtr = NULL, AYF::IjvxQtSpecificWidget_report* bwd = NULL) override;
 	virtual void getMyQWidget(QWidget** retWidget, jvxSize id = 0) override;
 	virtual void terminate()override;
 	virtual void activate() override;

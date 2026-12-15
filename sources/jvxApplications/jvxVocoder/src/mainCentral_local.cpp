@@ -29,7 +29,7 @@ mainCentral::terminate_submodule( )
 }
 
 void 
-mainCentral::init_extend_specific_widgets(IjvxMainWindowControl* ctrl, IjvxQtSpecificWidget_report* rep_spec_widgets)
+mainCentral::init_extend_specific_widgets(IjvxMainWindowControl* ctrl, AYF::IjvxQtSpecificWidget_report* rep_spec_widgets)
 {
 }
 

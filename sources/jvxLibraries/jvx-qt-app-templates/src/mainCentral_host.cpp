@@ -56,7 +56,7 @@ mainCentral_host::get_reference_feature(jvxHandle** priv)
 }
 
 void 
-mainCentral_host::init_extend_specific_widgets(IjvxMainWindowControl* ctrl, IjvxQtSpecificWidget_report* rep_spec_widgets)
+mainCentral_host::init_extend_specific_widgets(IjvxMainWindowControl* ctrl, AYF::IjvxQtSpecificWidget_report* rep_spec_widgets)
 {
 	mwCtrlRef = ctrl;
 }

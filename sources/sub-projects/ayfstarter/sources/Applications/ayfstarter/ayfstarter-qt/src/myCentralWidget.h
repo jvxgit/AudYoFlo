@@ -15,7 +15,7 @@
 namespace JVX_PROJECT_NAMESPACE {
 #endif
 
-class myCentralWidget: public mainCentral_host_ww, public IjvxQtSpecificWidget_report, public Ui::Form_myMainWidget
+class myCentralWidget: public mainCentral_host_ww, public AYF::IjvxQtSpecificWidget_report, public Ui::Form_myMainWidget
 {
 private:
 

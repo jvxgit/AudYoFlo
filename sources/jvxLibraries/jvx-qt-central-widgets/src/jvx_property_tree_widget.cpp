@@ -19,7 +19,7 @@ jvx_property_tree_widget::~jvx_property_tree_widget()
 }
 
 void 
-jvx_property_tree_widget::init(IjvxHost* theHost, jvxCBitField mode, jvxHandle* specPtr, IjvxQtSpecificWidget_report* bwd)
+jvx_property_tree_widget::init(IjvxHost* theHost, jvxCBitField mode, jvxHandle* specPtr, AYF::IjvxQtSpecificWidget_report* bwd)
 {
 	if (specPtr)
 	{

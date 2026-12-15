@@ -158,7 +158,7 @@ jvxAcousticMeasure::getMyQWidget(QWidget** retWidget, jvxSize id )
 
 void
 jvxAcousticMeasure::init(IjvxHost* theHost, jvxCBitField mode, 
-	jvxHandle* specPtr, IjvxQtSpecificWidget_report* bwd)
+	jvxHandle* specPtr, AYF::IjvxQtSpecificWidget_report* bwd)
 {
 	jvxSize i;
 
@@ -465,7 +465,7 @@ jvxAcousticMeasure::request_sub_interface(jvxQtInterfaceType ifTp, jvxHandle** r
 	case jvxQtInterfaceType::JVX_QT_SUB_INTERFACE_CONFIG:
 		if (retHdl)
 		{
-			*retHdl = static_cast<IjvxQtSpecificHWidget_config_si*>(this);
+			*retHdl = static_cast<AYF::IjvxQtSpecificHWidget_config_si*>(this);
 		}
 		res = JVX_NO_ERROR;
 		break;	
@@ -482,7 +482,7 @@ jvxAcousticMeasure::return_sub_interface(jvxQtInterfaceType ifTp, jvxHandle* hdl
 	switch (ifTp)
 	{
 	case jvxQtInterfaceType::JVX_QT_SUB_INTERFACE_CONFIG:
-		if (hdl == static_cast<IjvxQtSpecificHWidget_config_si*>(this))
+		if (hdl == static_cast<AYF::IjvxQtSpecificHWidget_config_si*>(this))
 		{
 			res = JVX_NO_ERROR;
 		}

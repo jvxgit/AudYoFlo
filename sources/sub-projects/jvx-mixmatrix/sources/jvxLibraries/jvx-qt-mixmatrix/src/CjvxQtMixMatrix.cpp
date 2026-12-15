@@ -54,7 +54,7 @@ CjvxQtMixMatrix::~CjvxQtMixMatrix()
 }
 
 void
-CjvxQtMixMatrix::init(IjvxHost* theHostRef, jvxCBitField mode , jvxHandle* specPtr, IjvxQtSpecificWidget_report* bwd)
+CjvxQtMixMatrix::init(IjvxHost* theHostRef, jvxCBitField mode , jvxHandle* specPtr, AYF::IjvxQtSpecificWidget_report* bwd)
 {
 	this->setupUi(this);
 	theHost = theHostRef;

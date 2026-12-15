@@ -15,7 +15,7 @@ class jvx_connections_widget: public QWidget, public IjvxQtConnectionWidget, pub
 {
 private:
 	IjvxHost* theHostRef;
-	IjvxQtSpecificWidget_report* theBwdRef;
+	AYF::IjvxQtSpecificWidget_report* theBwdRef;
 	IjvxDataConnections* theDataConnections;
 	
 	struct
@@ -103,7 +103,7 @@ public:
 
 	// ==========================================================
 
-	virtual void init(IjvxHost* theHost, jvxCBitField mode = 0, jvxHandle* specPtr = NULL, IjvxQtSpecificWidget_report* bwd = NULL) override;
+	virtual void init(IjvxHost* theHost, jvxCBitField mode = 0, jvxHandle* specPtr = NULL, AYF::IjvxQtSpecificWidget_report* bwd = NULL) override;
 	virtual void getMyQWidget(QWidget** retWidget, jvxSize id = 0) override;
 	virtual void terminate()override;
 	virtual void activate() override;

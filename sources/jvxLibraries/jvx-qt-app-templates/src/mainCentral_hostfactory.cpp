@@ -51,7 +51,7 @@ mainCentral_hostfactory::terminate_submodule( )
 }
 
 void
-mainCentral_hostfactory::init_extend_specific_widgets(IjvxMainWindowControl* ctrl, IjvxQtSpecificWidget_report* rep_spec_widgets)
+mainCentral_hostfactory::init_extend_specific_widgets(IjvxMainWindowControl* ctrl, AYF::IjvxQtSpecificWidget_report* rep_spec_widgets)
 {
 	mwCtrlRef = ctrl;
 }

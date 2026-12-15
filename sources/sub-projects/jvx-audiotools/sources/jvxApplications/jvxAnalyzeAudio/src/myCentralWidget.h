@@ -23,10 +23,10 @@ namespace JVX_PROJECT_NAMESPACE {
 #endif
 
 
-class myCentralWidget: public mainCentral_host_ww_log, public IjvxQtSpecificWidget_report, public Ui::Form_myMainWidget
+class myCentralWidget: public mainCentral_host_ww_log, public AYF::IjvxQtSpecificWidget_report, public Ui::Form_myMainWidget
 {
 
-	IjvxQtSpecificHWidget* myWidgetAudioSpectrum;
+	AYF::IjvxQtSpecificHWidget* myWidgetAudioSpectrum;
 
 	jvxBool seqRunning;
 

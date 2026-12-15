@@ -12,7 +12,7 @@ public:
 	virtual jvxErrorType report_error() = 0;
 };
 
-JVX_INTERFACE IjvxQtWebControlWidget: public IjvxQtSpecificWidget_f_base
+JVX_INTERFACE IjvxQtWebControlWidget: public AYF::IjvxQtSpecificWidget_f_base
 {
 public:
 	virtual ~IjvxQtWebControlWidget() {};

@@ -73,7 +73,9 @@ typedef struct
 	jvxConfigWebFlow flow;
 }jvxConfigWeb;
 
-JVX_INTERFACE IjvxQtSpecificWidget_report;
+namespace AYF {
+	JVX_INTERFACE IjvxQtSpecificWidget_report;
+}
 
 JVX_INTERFACE mainWindow_UiExtension_common
 {
@@ -82,7 +84,7 @@ public:
 	
 	~mainWindow_UiExtension_common() {};
 
-	virtual void init_extend_specific_widgets(IjvxMainWindowControl* ctrl, IjvxQtSpecificWidget_report* rep_spec_widgets) = 0;
+	virtual void init_extend_specific_widgets(IjvxMainWindowControl* ctrl, AYF::IjvxQtSpecificWidget_report* rep_spec_widgets) = 0;
 
 	virtual void terminate_extend_specific_widgets() = 0;
 

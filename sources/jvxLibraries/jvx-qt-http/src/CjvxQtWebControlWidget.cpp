@@ -30,7 +30,7 @@ CjvxQtWebControlWidget::hideEvent(QHideEvent *)
 }
 
 void
-CjvxQtWebControlWidget::init(IjvxFactoryHost* theHost, jvxCBitField mode, jvxHandle* specPtr, IjvxQtSpecificWidget_report* bwd)
+CjvxQtWebControlWidget::init(IjvxFactoryHost* theHost, jvxCBitField mode, jvxHandle* specPtr, AYF::IjvxQtSpecificWidget_report* bwd)
 {
 	setupUi(this);
 	bwdMainUi = bwd;

@@ -16,11 +16,11 @@
 namespace JVX_PROJECT_NAMESPACE {
 #endif
 
-class myCentralWidget: public mainCentral_host_ww, public IjvxQtSpecificWidget_report, public Ui::Form_myMainWidget
+class myCentralWidget: public mainCentral_host_ww, public AYF::IjvxQtSpecificWidget_report, public Ui::Form_myMainWidget
 {
 private:
 
-	IjvxQtSpecificHWidget* myWidgetAudioSpectrum;
+	AYF::IjvxQtSpecificHWidget* myWidgetAudioSpectrum;
 	IjvxAccessProperties* thePropRef_analyze = nullptr;
 	std::string tag_analyze;
 

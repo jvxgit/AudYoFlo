@@ -119,7 +119,7 @@ CjvxQtMeasureAudio_ir::remove_measurement(jvxSize id)
 }
 
 void
-CjvxQtMeasureAudio_ir::init(IjvxHost* theHostRef, jvxCBitField mode, jvxHandle* specPtr, IjvxQtSpecificWidget_report* bwd)
+CjvxQtMeasureAudio_ir::init(IjvxHost* theHostRef, jvxCBitField mode, jvxHandle* specPtr, AYF::IjvxQtSpecificWidget_report* bwd)
 {
 	jvxSize i;
 	this->setupUi(this);

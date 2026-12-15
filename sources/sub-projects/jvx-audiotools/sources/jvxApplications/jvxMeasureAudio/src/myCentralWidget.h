@@ -33,7 +33,7 @@ class myCentralWidget: public mainCentral_host_ww_log, public Ui::Form_myMainWid
 	} jvxAunMeasureOperation;
 
 	IjvxQtMeasureAudio_ir* myWidgetIrMeasure;
-	IjvxQtSpecificHWidget* myWidgetJitterMeasure;
+	AYF::IjvxQtSpecificHWidget* myWidgetJitterMeasure;
 	jvxAunMeasureOperation currentOperation;
 
 	jvxBool seqRunning;

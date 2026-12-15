@@ -22,7 +22,7 @@ class mainCentral_local;
 class uMainWindow : public QMainWindow, public Ui::MainWindow,
 	public IjvxReport, public IjvxReportOnConfig,
 	public IjvxQtSequencerWidget_report,
-	public IjvxQtSpecificWidget_report,
+	public AYF::IjvxQtSpecificWidget_report,
 	public IjvxMainWindowControl_connect,
 	public IjvxMainWindowController_report,
 	public jvx_menu_host_bridge_components_report,
@@ -290,8 +290,8 @@ private:
 
 	void arrangeTabsRightDock();
 
-	jvxErrorType register_action_widget(const std::string& descr, IjvxQtSpecificWidget_base* widget, IjvxQtWidgetFrameDialog* fwidget);
-	jvxErrorType unregister_action_widget(const std::string& descr, IjvxQtSpecificWidget_base* widget, IjvxQtWidgetFrameDialog* fwidget);
+	jvxErrorType register_action_widget(const std::string& descr, AYF::IjvxQtSpecificWidget_base* widget, AYF::IjvxQtWidgetFrameDialog* fwidget);
+	jvxErrorType unregister_action_widget(const std::string& descr, AYF::IjvxQtSpecificWidget_base* widget, AYF::IjvxQtWidgetFrameDialog* fwidget);
 
 	virtual void updateAllWidgetsOnStateChange() override;
 	virtual void postMessageError(const char* mess) override;

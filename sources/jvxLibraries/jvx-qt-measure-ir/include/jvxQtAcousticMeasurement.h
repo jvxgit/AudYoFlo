@@ -72,7 +72,7 @@ public:
 	virtual QWidget* my_widget() = 0;
 };
 
-JVX_INTERFACE IjvxQtAcousticMeasurement : public IjvxQtSpecificHWidget
+JVX_INTERFACE IjvxQtAcousticMeasurement : public AYF::IjvxQtSpecificHWidget
 {
 public:
 	virtual ~IjvxQtAcousticMeasurement() {};
@@ -101,7 +101,7 @@ public:
 
 // ===================================================================================================
 
-JVX_QT_WIDGET_INIT_DECLARE(IjvxQtSpecificHWidget, jvxQtMeasureControl);
-JVX_QT_WIDGET_TERMINATE_DECLARE(IjvxQtSpecificHWidget, jvxQtMeasureControl);
+JVX_QT_WIDGET_INIT_DECLARE(AYF::IjvxQtSpecificHWidget, jvxQtMeasureControl);
+JVX_QT_WIDGET_TERMINATE_DECLARE(AYF::IjvxQtSpecificHWidget, jvxQtMeasureControl);
 
 #endif

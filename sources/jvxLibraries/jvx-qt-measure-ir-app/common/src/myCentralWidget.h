@@ -18,7 +18,7 @@ namespace JVX_PROJECT_NAMESPACE {
 #define JVX_CHECK_CONNECTIONS
 
 class myCentralWidget: public mainCentral_host_ww, 
-	public IjvxQtSpecificWidget_report, public Ui::Form_myMainWidget
+	public AYF::IjvxQtSpecificWidget_report, public Ui::Form_myMainWidget
 {
 	jvxBool measureIrActive = false;
 	IjvxAccessProperties* thePropRef_measureIrNode = nullptr;
@@ -28,9 +28,9 @@ class myCentralWidget: public mainCentral_host_ww,
 
 	// ======================================================================
 
-	IjvxQtSpecificHWidget* widget_measure_ctrl = nullptr;
-	IjvxQtSpecificHWidget_wwrapper_si* widget_measure_ctrl_wwrapper = nullptr;
-	IjvxQtSpecificHWidget_config_si* widget_measure_ctrl_config = nullptr;
+	AYF::IjvxQtSpecificHWidget* widget_measure_ctrl = nullptr;
+	AYF::IjvxQtSpecificHWidget_wwrapper_si* widget_measure_ctrl_wwrapper = nullptr;
+	AYF::IjvxQtSpecificHWidget_config_si* widget_measure_ctrl_config = nullptr;
 
 	QWidget* widget_measure_ctrl_qt = nullptr;
 

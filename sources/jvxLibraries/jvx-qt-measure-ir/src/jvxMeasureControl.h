@@ -17,11 +17,11 @@
 class jvxMeasureControl: 
 	public QWidget, 
 	public Ui::measureControl,
-	public IjvxQtSpecificHWidget,
-	public IjvxQtSpecificHWidget_wwrapper_si,
-	public IjvxQtSpecificHWidget_config_si,
+	public AYF::IjvxQtSpecificHWidget,
+	public AYF::IjvxQtSpecificHWidget_wwrapper_si,
+	public AYF::IjvxQtSpecificHWidget_config_si,
 	public IjvxQtSaWidgetWrapper_report,
-	public IjvxQtSpecificWidget_report,
+	public AYF::IjvxQtSpecificWidget_report,
 	public IjvxConfigurationExtender_report
 	//public IjvxConfigurationExtender_report
 {
@@ -96,7 +96,7 @@ public:
 
 	// =====================================================================
 
-	virtual void init(IjvxHost* theHost, jvxCBitField mode = 0, jvxHandle* specPtr = NULL, IjvxQtSpecificWidget_report* bwd = NULL) override;
+	virtual void init(IjvxHost* theHost, jvxCBitField mode = 0, jvxHandle* specPtr = NULL, AYF::IjvxQtSpecificWidget_report* bwd = NULL) override;
 
 	// =====================================================================
 
@@ -110,11 +110,11 @@ public:
 
 	// =====================================================================
 
-	// ================ IjvxQtSpecificHWidget_wwrapper_si ==================
+	// ================ AYF::IjvxQtSpecificHWidget_wwrapper_si ==================
 	virtual jvxErrorType setWidgetWrapperReportReference(IjvxQtSaWidgetWrapper_report* fwd = nullptr) override;
 
 	// =====================================================================
-	// ================ IjvxQtSpecificHWidget_config_si ======================
+	// ================ AYF::IjvxQtSpecificHWidget_config_si ======================
 	virtual jvxErrorType registerConfigExtensions(IjvxConfigurationExtender* cfgExt) override;
 	virtual jvxErrorType unregisterConfigExtensions(IjvxConfigurationExtender* cfgExt) override;
 

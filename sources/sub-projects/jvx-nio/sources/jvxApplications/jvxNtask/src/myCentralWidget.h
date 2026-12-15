@@ -19,7 +19,7 @@ namespace JVX_PROJECT_NAMESPACE {
 
 class myCentralWidget: public mainCentral_host_ww, 
 	public IjvxConfigurationExtender_report, 
-	public IjvxQtSpecificWidget_report, 
+	public AYF::IjvxQtSpecificWidget_report,
 	public Ui::Form_myMainWidget
 {
 

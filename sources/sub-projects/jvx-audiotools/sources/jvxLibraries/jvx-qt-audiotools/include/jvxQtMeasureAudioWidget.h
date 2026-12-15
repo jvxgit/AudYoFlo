@@ -9,7 +9,7 @@ typedef enum
 	JVX_QT_AUDIO_WIDGETS_LOCK_REM_IR = 0x2
 } jvxQtMeasureModeTypes;
 
-JVX_INTERFACE IjvxQtMeasureAudio_ir: public IjvxQtSpecificHWidget
+JVX_INTERFACE IjvxQtMeasureAudio_ir: public AYF::IjvxQtSpecificHWidget
 {
  public:
 	virtual ~IjvxQtMeasureAudio_ir() {};
@@ -22,14 +22,14 @@ JVX_INTERFACE IjvxQtMeasureAudio_ir: public IjvxQtSpecificHWidget
 };
 
 // Qt Measure Audio Ir
-JVX_QT_WIDGET_INIT_DECLARE(IjvxQtSpecificHWidget, jvxQtMeasureAudioJitter);
-JVX_QT_WIDGET_TERMINATE_DECLARE(IjvxQtSpecificHWidget, jvxQtMeasureAudioJitter);
+JVX_QT_WIDGET_INIT_DECLARE(AYF::IjvxQtSpecificHWidget, jvxQtMeasureAudioJitter);
+JVX_QT_WIDGET_TERMINATE_DECLARE(AYF::IjvxQtSpecificHWidget, jvxQtMeasureAudioJitter);
 
 JVX_QT_WIDGET_INIT_DECLARE(IjvxQtMeasureAudio_ir, jvxQtMeasureAudioIr);
 JVX_QT_WIDGET_TERMINATE_DECLARE(IjvxQtMeasureAudio_ir, jvxQtMeasureAudioIr);
 
-JVX_QT_WIDGET_INIT_DECLARE(IjvxQtSpecificHWidget, jvxQtMeasureAudioSpectrum);
-JVX_QT_WIDGET_TERMINATE_DECLARE(IjvxQtSpecificHWidget, jvxQtMeasureAudioSpectrum);
+JVX_QT_WIDGET_INIT_DECLARE(AYF::IjvxQtSpecificHWidget, jvxQtMeasureAudioSpectrum);
+JVX_QT_WIDGET_TERMINATE_DECLARE(AYF::IjvxQtSpecificHWidget, jvxQtMeasureAudioSpectrum);
 
 
 #endif

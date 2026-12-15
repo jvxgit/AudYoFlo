@@ -26,7 +26,7 @@
 class uMainWindow:
 	public uMainWindow_specific, public Ui::MainWindow,
 	public IjvxReport, public IjvxReportOnConfig,
-	public IjvxQtSpecificWidget_report,
+	public AYF::IjvxQtSpecificWidget_report,
 	public IjvxQtSequencerWidget_report,
 	public IjvxMainWindowControl_connect,
 	public IjvxMainWindowController_report,
@@ -65,12 +65,12 @@ private:
 		configureAudio* theAudioDialog;
 		additionalArgsWidget* theAudioArgs;
 
-		IjvxQtWidgetFrameDialog* theConnectionsFrame;
+		AYF::IjvxQtWidgetFrameDialog* theConnectionsFrame;
 		QDialog* theConnectionsFrameDialog;
 		IjvxQtConnectionWidget* theConnectionsWidget;
 		QWidget* theConnectionsQWidget;
 
-		IjvxQtWidgetFrameDialog* theSequencerFrame;
+		AYF::IjvxQtWidgetFrameDialog* theSequencerFrame;
 		QDialog* theSequencerFrameDialog;
 		IjvxQtSequencerWidget* theSequencerWidget;
 		QWidget* theSequencerQWidget;

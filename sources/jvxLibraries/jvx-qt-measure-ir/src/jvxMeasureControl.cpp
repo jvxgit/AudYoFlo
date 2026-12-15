@@ -3,8 +3,8 @@
 JVX_QT_WIDGET_INIT_DECLARE(IjvxQtAcousticMeasurement, jvxQtAcousticMeasurement);
 JVX_QT_WIDGET_TERMINATE_DECLARE(IjvxQtAcousticMeasurement, jvxQtAcousticMeasurement);
 
-JVX_QT_WIDGET_INIT_DEFINE(IjvxQtSpecificHWidget, jvxQtMeasureControl, jvxMeasureControl)
-JVX_QT_WIDGET_TERMINATE_DEFINE(IjvxQtSpecificHWidget, jvxQtMeasureControl)
+JVX_QT_WIDGET_INIT_DEFINE(AYF::IjvxQtSpecificHWidget, jvxQtMeasureControl, jvxMeasureControl)
+JVX_QT_WIDGET_TERMINATE_DEFINE(AYF::IjvxQtSpecificHWidget, jvxQtMeasureControl)
 
 // =====================================================================
 // =====================================================================
@@ -43,7 +43,7 @@ jvxMeasureControl::getMyQWidget(QWidget** retWidget, jvxSize id)
 
 void
 jvxMeasureControl::init(IjvxHost* theHost, jvxCBitField mode,
-	jvxHandle* specPtr, IjvxQtSpecificWidget_report* bwd)
+	jvxHandle* specPtr, AYF::IjvxQtSpecificWidget_report* bwd)
 {
 	jvxSize i;
 	oneEvaluation newElm;
@@ -67,7 +67,7 @@ jvxMeasureControl::init(IjvxHost* theHost, jvxCBitField mode,
 	for (; elm != allSubWidgets.end(); elm++)
 	{
 		jvxSize cnt = 0;
-		elm->widget->init(theHostRef, 0, elm->widget, static_cast<IjvxQtSpecificWidget_report*>(this));
+		elm->widget->init(theHostRef, 0, elm->widget, static_cast<AYF::IjvxQtSpecificWidget_report*>(this));
 		while (1)
 		{
 			QWidget* oneWidget = NULL;
@@ -189,7 +189,7 @@ jvxMeasureControl::request_sub_interface(jvxQtInterfaceType ifTp, jvxHandle** re
 	case jvxQtInterfaceType::JVX_QT_SUB_INTERFACE_WWRAPPER:
 		if (retHdl)
 		{
-			*retHdl = static_cast<IjvxQtSpecificHWidget_wwrapper_si*>(this);
+			*retHdl = static_cast<AYF::IjvxQtSpecificHWidget_wwrapper_si*>(this);
 		}
 		res = JVX_NO_ERROR;
 		break;
@@ -206,7 +206,7 @@ jvxMeasureControl::return_sub_interface(jvxQtInterfaceType ifTp, jvxHandle* hdl)
 	switch (ifTp)
 	{
 	case jvxQtInterfaceType::JVX_QT_SUB_INTERFACE_CONFIG:
-		if (hdl == static_cast<IjvxQtSpecificHWidget_config_si*>(this))
+		if (hdl == static_cast<AYF::IjvxQtSpecificHWidget_config_si*>(this))
 		{
 			res = JVX_NO_ERROR;
 		}
@@ -368,7 +368,7 @@ jvxMeasureControl::registerConfigExtensions(IjvxConfigurationExtender* cfgExt)
 	for (; elm != allSubWidgets.end(); elm++)
 	{
 		// elm->rep = NULL;
-		IjvxQtSpecificHWidget_config_si* theIf = nullptr;
+		AYF::IjvxQtSpecificHWidget_config_si* theIf = nullptr;
 		elm->widget->request_sub_interface(jvxQtInterfaceType::JVX_QT_SUB_INTERFACE_CONFIG, reinterpret_cast<jvxHandle**>(&theIf));
 		if (theIf)
 		{
@@ -388,7 +388,7 @@ jvxMeasureControl::unregisterConfigExtensions(IjvxConfigurationExtender* cfgExt)
 	auto elm = allSubWidgets.begin();
 	for (; elm != allSubWidgets.end(); elm++)
 	{
-		IjvxQtSpecificHWidget_config_si* theIf = nullptr;
+		AYF::IjvxQtSpecificHWidget_config_si* theIf = nullptr;
 		elm->widget->request_sub_interface(jvxQtInterfaceType::JVX_QT_SUB_INTERFACE_CONFIG, reinterpret_cast<jvxHandle**>(&theIf));
 		if (theIf)
 		{

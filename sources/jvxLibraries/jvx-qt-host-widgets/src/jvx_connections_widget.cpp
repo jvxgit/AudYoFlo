@@ -70,7 +70,7 @@ jvx_connections_widget::minimumSizeHint() const
 }
 
 void
-jvx_connections_widget::init(IjvxHost* theHost, jvxCBitField mode, jvxHandle* specPtr, IjvxQtSpecificWidget_report* bwd)
+jvx_connections_widget::init(IjvxHost* theHost, jvxCBitField mode, jvxHandle* specPtr, AYF::IjvxQtSpecificWidget_report* bwd)
 {
 	jvxSize i;
 	theHostRef = theHost;

@@ -16,7 +16,7 @@ class jvxAcousticMeasure:
 	public QWidget, 
 	public Ui::acousticMeasure,
 	public IjvxQtAcousticMeasurement,
-	public IjvxQtSpecificHWidget_config_si,
+	public AYF::IjvxQtSpecificHWidget_config_si,
 	public IjvxConfigurationExtender_report
 {
 public:
@@ -276,7 +276,7 @@ public:
 
 	// =====================================================================
 
-	virtual void init(IjvxHost* theHost, jvxCBitField mode = 0, jvxHandle* specPtr = NULL, IjvxQtSpecificWidget_report* bwd = NULL) override;
+	virtual void init(IjvxHost* theHost, jvxCBitField mode = 0, jvxHandle* specPtr = NULL, AYF::IjvxQtSpecificWidget_report* bwd = NULL) override;
 
 	// =====================================================================
 

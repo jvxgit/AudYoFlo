@@ -29,7 +29,7 @@ class myCentralWidget:
 	public JVX_MAINCENTRAL_CLASSNAME,
 	public IjvxConfigurationExtender_report, 
 #ifndef JVX_COMPILE_REMOTE_CONTROL
-	public IjvxQtSpecificWidget_report,
+	public AYF::IjvxQtSpecificWidget_report,
 #endif
 	public Ui::Form_myMainWidget
 {

@@ -391,7 +391,7 @@ CjvxMainWindowControl::action_value_selection_slot()
 }
 
 jvxErrorType
-CjvxMainWindowControl::register_action_widget(const std::string& descr, IjvxQtSpecificWidget_base* widget, IjvxQtWidgetFrameDialog* fwidget,
+CjvxMainWindowControl::register_action_widget(const std::string& descr, AYF::IjvxQtSpecificWidget_base* widget, AYF::IjvxQtWidgetFrameDialog* fwidget,
 	jvxMainWindowController_register_separator_ids sepEnum)
 {
 	std::map<std::string, subWidgetAndAction>::iterator elm = registeredSubwidgets.find(descr);
@@ -446,7 +446,7 @@ CjvxMainWindowControl::register_action_widget(const std::string& descr, IjvxQtSp
 }
 
 jvxErrorType
-CjvxMainWindowControl::unregister_action_widget(const std::string& descr, IjvxQtSpecificWidget_base* widget, IjvxQtWidgetFrameDialog* fwidget)
+CjvxMainWindowControl::unregister_action_widget(const std::string& descr, AYF::IjvxQtSpecificWidget_base* widget, AYF::IjvxQtWidgetFrameDialog* fwidget)
 {
 	std::map<std::string, subWidgetAndAction>::iterator elm = registeredSubwidgets.find(descr);
 	if (elm != registeredSubwidgets.end())

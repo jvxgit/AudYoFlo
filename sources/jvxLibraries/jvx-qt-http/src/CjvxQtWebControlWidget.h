@@ -15,10 +15,10 @@ private:
 
 	CjvxWebHostControl* myControl;
 	IjvxQtWebControlWidget_report* bwdRef;
-	IjvxQtSpecificWidget_report* bwdMainUi;
+	AYF::IjvxQtSpecificWidget_report* bwdMainUi;
 	IjvxHost* theHost;
 
-	virtual void init(IjvxFactoryHost* theHost, jvxCBitField mode = 0, jvxHandle* specPtr = NULL, IjvxQtSpecificWidget_report* bwd = NULL) override;
+	virtual void init(IjvxFactoryHost* theHost, jvxCBitField mode = 0, jvxHandle* specPtr = NULL, AYF::IjvxQtSpecificWidget_report* bwd = NULL) override;
 	virtual void getMyQWidget(QWidget** retWidget, jvxSize id = 0) override;
 	virtual void terminate() override;
 	virtual void activate() override;

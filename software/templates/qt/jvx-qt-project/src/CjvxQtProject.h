@@ -6,7 +6,7 @@
 #include "jvxQtProject.h"
 
 
-class CjvxQtProject : public QWidget, public Ui::widget_project, public IjvxQtSpecificHWidget
+class CjvxQtProject : public QWidget, public Ui::widget_project, public AYF::IjvxQtSpecificHWidget
 {
 
 private:
@@ -24,7 +24,7 @@ public:
 	// Interface <IjvxQtSpecificWidget_h_base>
 	virtual void init(IjvxHost* theHost, jvxCBitField mode = 0, jvxHandle* specPtr = NULL, IjvxQtSpecificWidget_report* bwd = NULL) override;
 
-	// --> Interface <IjvxQtSpecificHWidget>
+	// --> Interface <AYF::IjvxQtSpecificHWidget>
 	virtual jvxErrorType addPropertyReference(IjvxAccessProperties* propRef, const std::string& prefixArg = "", const std::string& identifierArg = "") override;
 	virtual jvxErrorType removePropertyReference(IjvxAccessProperties* propRef = NULL) override;
 	

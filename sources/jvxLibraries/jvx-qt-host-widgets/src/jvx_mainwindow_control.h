@@ -26,9 +26,9 @@ class CjvxMainWindowControl : public QObject, public IjvxMainWindowControl
 
 	typedef struct
 	{
-		IjvxQtWidgetFrameDialog* fWidget;
+		AYF::IjvxQtWidgetFrameDialog* fWidget;
 		std::list<QDialog*> fQWidgets;
-		IjvxQtSpecificWidget_base* widget;
+		AYF::IjvxQtSpecificWidget_base* widget;
 		QAction* action;
 	} subWidgetAndAction;
 
@@ -71,9 +71,9 @@ public:
 	jvxErrorType update_window(jvxCBitField prio = JVX_REPORT_REQUEST_UPDATE_DEFAULT);
 	jvxErrorType update_window_periodic();
 
-	jvxErrorType register_action_widget(const std::string& descr, IjvxQtSpecificWidget_base* widget, IjvxQtWidgetFrameDialog* fwidget,
+	jvxErrorType register_action_widget(const std::string& descr, AYF::IjvxQtSpecificWidget_base* widget, AYF::IjvxQtWidgetFrameDialog* fwidget,
 		jvxMainWindowController_register_separator_ids sepEnum = JVX_REGISTER_FUNCTION_MENU_SEPARATOR_IF_NOT_FIRST);
-	jvxErrorType unregister_action_widget(const std::string& descr, IjvxQtSpecificWidget_base* widget, IjvxQtWidgetFrameDialog* fwidget);
+	jvxErrorType unregister_action_widget(const std::string& descr, AYF::IjvxQtSpecificWidget_base* widget, AYF::IjvxQtWidgetFrameDialog* fwidget);
 
 	void updateSingleAction(QAction* act);
 

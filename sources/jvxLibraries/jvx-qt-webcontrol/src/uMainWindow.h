@@ -110,7 +110,7 @@ typedef enum
 class uMainWindow: public QMainWindow, public Ui::MainWindow, 
 	public IjvxReport, 
 	public IjvxQtWebControlWidget_report, 
-	public IjvxQtSpecificWidget_report, 
+	public AYF::IjvxQtSpecificWidget_report,
 	public IjvxMainWindowController_report,
 	public IjvxMainWindowControl_connect,
 	public IjvxHttpApi_httpreport,
@@ -143,7 +143,7 @@ private:
 		} main;
 	} subWidgets;
 
-	IjvxQtWidgetFrameDialog* myHttpWidget_frame;
+	AYF::IjvxQtWidgetFrameDialog* myHttpWidget_frame;
 	IjvxQtWebControlWidget* myHttpWidget_class;
 	QWidget* myHttpWidget_wid;
 	QDialog* myHttpWidget_dialog;

@@ -3,7 +3,7 @@
 
 #include "IjvxQtSpecificWidget.h"
 
-JVX_INTERFACE IjvxQtPropertyTreeWidget : public IjvxQtSpecificHWidget
+JVX_INTERFACE IjvxQtPropertyTreeWidget : public AYF::IjvxQtSpecificHWidget
 {
 public:
 	virtual ~IjvxQtPropertyTreeWidget() {};
