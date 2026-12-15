@@ -233,7 +233,7 @@ CayfATStarter::handle_report_ss(
 	CjvxAutomationReport::callSpecificParameters* params)
 {
 	AYF::IjvxObject* theObj = nullptr;
-	IjvxProperties* props = nullptr;
+	AYF::IjvxProperties* props = nullptr;
 	IjvxManipulate* manIf = nullptr;
 	jvxVariant val;
 	jvxErrorType resL = JVX_NO_ERROR;
@@ -552,7 +552,7 @@ CayfATStarter::handle_report_ss(
 jvxErrorType
 CayfATStarter::adapt_single_property_on_event(jvxSize purposeId,
 	const std::string& nmChain, const std::string& modName,
-	const std::string& cpDescription, jvxReportCommandRequest req, IjvxProperties* props)
+	const std::string& cpDescription, jvxReportCommandRequest req, AYF::IjvxProperties* props)
 {
 	jvxCallManagerProperties cGate;
 	jvxCBool valB = c_false;
@@ -846,7 +846,7 @@ CayfATStarter::request_hidden_interface(jvxInterfaceType tp, jvxHandle** hdl)
 	{
 	case JVX_INTERFACE_PROPERTIES:
 
-		*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxProperties*>(this));
+		*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxProperties*>(this));
 		break;
 
 	case JVX_INTERFACE_CONFIGURATION:
@@ -868,7 +868,7 @@ CayfATStarter::return_hidden_interface(jvxInterfaceType tp, jvxHandle* hdl)
 	switch (tp)
 	{
 	case JVX_INTERFACE_PROPERTIES:
-		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxProperties*>(this)))
+		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxProperties*>(this)))
 		{
 			res = JVX_NO_ERROR;
 		}

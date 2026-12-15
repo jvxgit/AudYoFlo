@@ -411,7 +411,7 @@ CjvxAuNMeasure::set_property(jvxCallManagerProperties& callGate,
 					// Reset all generators
 					command = "removeAll()";
 					fldStr.assign_const(command.c_str(), command.size());
-					jvx_set_property(static_cast<IjvxProperties*>(this), (jvxHandle*)(&fldStr), 0, 1, JVX_DATAFORMAT_STRING, true, 
+					jvx_set_property(static_cast<AYF::IjvxProperties*>(this), (jvxHandle*)(&fldStr), 0, 1, JVX_DATAFORMAT_STRING, true, 
 						"/WaveGenerators/specifyCommand", callGateLoc);
 					currentMode = JVX_AUNMEASURE_OPERATION_MODE_NONE;
 				}
@@ -420,7 +420,7 @@ CjvxAuNMeasure::set_property(jvxCallManagerProperties& callGate,
 				{
 					command = "addGenerator(TestSignal)";
 					fldStr.assign_const(command.c_str(), command.size());
-					jvx_set_property(static_cast<IjvxProperties*>(this), (jvxHandle*)(&fldStr), 0, 1, JVX_DATAFORMAT_STRING, true, 
+					jvx_set_property(static_cast<AYF::IjvxProperties*>(this), (jvxHandle*)(&fldStr), 0, 1, JVX_DATAFORMAT_STRING, true, 
 						"/WaveGenerators/specifyCommand", callGateLoc);
 					currentMode = JVX_AUNMEASURE_OPERATION_MODE_MEASURE_IR;
 				}
@@ -432,7 +432,7 @@ CjvxAuNMeasure::set_property(jvxCallManagerProperties& callGate,
 					// Reset all generators
 					command = "removeAll()";
 					fldStr.assign_const(command.c_str(), command.size());
-					jvx_set_property(static_cast<IjvxProperties*>(this), (jvxHandle*)(&fldStr), 0, 1, JVX_DATAFORMAT_STRING, true, 
+					jvx_set_property(static_cast<AYF::IjvxProperties*>(this), (jvxHandle*)(&fldStr), 0, 1, JVX_DATAFORMAT_STRING, true, 
 						"/WaveGenerators/specifyCommand", callGateLoc);
 					currentMode = JVX_AUNMEASURE_OPERATION_MODE_NONE;
 				}
@@ -441,7 +441,7 @@ CjvxAuNMeasure::set_property(jvxCallManagerProperties& callGate,
 				{
 					command = "addGenerator(OutputSignal)";
 					fldStr.assign_const(command.c_str(), command.size());
-					jvx_set_property(static_cast<IjvxProperties*>(this), (jvxHandle*)(&fldStr), 0, 1, JVX_DATAFORMAT_STRING, true, 
+					jvx_set_property(static_cast<AYF::IjvxProperties*>(this), (jvxHandle*)(&fldStr), 0, 1, JVX_DATAFORMAT_STRING, true, 
 						"/WaveGenerators/specifyCommand", callGateLoc);
 					currentMode = JVX_AUNMEASURE_OPERATION_MODE_MEASURE_TIMING;
 				}
@@ -658,13 +658,13 @@ CjvxAuNMeasure::prepare_sender_to_receiver(jvxLinkDataDescriptor* theData JVX_CO
 				jvx_measure_ir_initConfig(&myLanes.theLanes[i].runtime.coreMeasure);
 
 				// Find out the number of iterations
-				res = jvx_get_property(static_cast<IjvxProperties*>(this), &valI32, 0, 1, JVX_DATAFORMAT_32BIT_LE, false, 
+				res = jvx_get_property(static_cast<AYF::IjvxProperties*>(this), &valI32, 0, 1, JVX_DATAFORMAT_32BIT_LE, false, 
 					"/WaveGenerators/loopCount_activeGenerator", callGate);
 				JVX_LOCAL_ASSERT_PROPERTIES((res == JVX_NO_ERROR), "/WaveGenerators/loopCount_activeGenerator", res)
 					myLanes.theLanes[i].runtime.coreMeasure.prm_init.numReps = valI32;
 
 				// Find out the length of the testsignal
-				res = jvx_get_property(static_cast<IjvxProperties*>(this), &valI32, 0, 1, JVX_DATAFORMAT_32BIT_LE, false, 
+				res = jvx_get_property(static_cast<AYF::IjvxProperties*>(this), &valI32, 0, 1, JVX_DATAFORMAT_32BIT_LE, false, 
 					"/WaveGenerators/simulationLength_activeGenerator", callGate);
 				JVX_LOCAL_ASSERT_PROPERTIES((res == JVX_NO_ERROR), "/WaveGenerators/simulationLength_activeGenerator", res)
 					myLanes.theLanes[i].runtime.coreMeasure.prm_init.szTestsignal_onerep = valI32;

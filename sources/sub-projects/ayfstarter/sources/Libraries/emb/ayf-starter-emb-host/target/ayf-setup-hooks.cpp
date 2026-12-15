@@ -9,13 +9,13 @@ const jvxModuleOnStart componentsOnLoad_automation[] =
 		{
 		case JVX_STATE_SWITCH_SELECT:
 		{
-			IjvxProperties* props = reqInterfaceObj<IjvxProperties>(obj);
+			AYF::IjvxProperties* props = reqInterfaceObj<AYF::IjvxProperties>(obj);
 			if (props)
 			{
 				jvxCallManagerProperties callGate;
 				jvxCBool flag = 1;
 				jvxErrorType res = props->set_property(callGate, jPRFCBOOL(flag), jPAD("/audio/primary_audio_tech_lowlevel"));
-				retInterfaceObj<IjvxProperties>(obj, props);
+				retInterfaceObj<AYF::IjvxProperties>(obj, props);
 			}
 		}
 		break;

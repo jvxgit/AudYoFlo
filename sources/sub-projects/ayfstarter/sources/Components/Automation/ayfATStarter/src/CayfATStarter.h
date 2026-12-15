@@ -12,14 +12,14 @@
 
 class CayfATStarter : public CjvxAutomationReportConnect,
 	public CayfAutomationModules::ayfAutoConnect_callbacks,
-	public IjvxProperties, public AYF::CjvxProperties, 
+	public AYF::IjvxProperties, public AYF::CjvxProperties, 
 	public IjvxConfiguration,
 	public genATStarter
 {
 protected:
 	
 	jvxSize phoneConnections = 0;
-	IjvxProperties* propsMixerNode = nullptr;
+	AYF::IjvxProperties* propsMixerNode = nullptr;
 
 	// ==========================================================================
 	// Audio input/output and output
@@ -74,7 +74,7 @@ public:
 	// =====================================================================
 	jvxErrorType adapt_single_property_on_event(jvxSize purposeId,
 		const std::string& nmChain, const std::string& modName,
-		const std::string& description, jvxReportCommandRequest req, IjvxProperties* props) override;
+		const std::string& description, jvxReportCommandRequest req, AYF::IjvxProperties* props) override;
 
 	//! Callback to allow trigger of autoconnection rule. Purpose ID provides the ID as installed, tpIdTrigger allows to filter upon which component to act.
 	jvxErrorType allow_master_connect(jvxSize purposeId, jvxComponentIdentification tpIdTrigger) override;
