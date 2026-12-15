@@ -308,7 +308,7 @@ jvxLibHost::boot_prepare_specific(jvxApiString* errloc)
 	 */
 	jvxState stat = JVX_STATE_NONE;
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxObject* theObject = NULL;
+	AYF::IjvxObject* theObject = NULL;
 	jvxApiString  fldStr;
 	jvxSize num = 0;
 	jvxSize foundComp = JVX_SIZE_UNSELECTED;

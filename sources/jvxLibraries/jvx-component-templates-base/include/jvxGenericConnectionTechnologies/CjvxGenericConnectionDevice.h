@@ -47,7 +47,7 @@ protected:
 	jvxSize mIdMessages;
 	jvxBool fullPingPong;
 
-	IjvxObject* theConnectionObj = nullptr;
+	AYF::IjvxObject* theConnectionObj = nullptr;
 	IjvxConnection* theConnectionTool = nullptr;
 	jvxSize idDevice;
 
@@ -127,7 +127,7 @@ public:
 
 #include "codeFragments/simplify/jvxDevice_simplify.h"
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* theOwner)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* theOwner)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION unselect()override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION activate()override;
@@ -145,7 +145,7 @@ public:
 		jvxConnectionPrivateTypeEnum whatsthis)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_event(jvxBitField eventMask, jvxSize id_port, jvxHandle* addInfo, jvxConnectionPrivateTypeEnum whatsthis)override;
 
-	void setPortId(int id, IjvxConnection* theRs232Tool, IjvxObject* theRs232Obj);
+	void setPortId(int id, IjvxConnection* theRs232Tool, AYF::IjvxObject* theRs232Obj);
 
 	/* MESSAGE QUEUE FOR RS-232 MESSAGES*/
 	// Static member functions for MESSAGE QUEUE

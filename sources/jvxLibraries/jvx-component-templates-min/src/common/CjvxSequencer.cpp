@@ -1763,7 +1763,7 @@ jvxErrorType
 CjvxSequencer::get_configuration_seq_v2_0(jvxCallManagerConfiguration* callConf,
 	IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections, 
-	IjvxObject* me_object)
+	AYF::IjvxObject* me_object)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxConfigData* datTmp = NULL;
@@ -1982,7 +1982,7 @@ CjvxSequencer::get_configuration_seq_v2_0(jvxCallManagerConfiguration* callConf,
 jvxErrorType
 CjvxSequencer::get_configuration_seq_v1_0(jvxCallManagerConfiguration* callConf,
 	IjvxConfigProcessor* processor,
-	jvxHandle* sectionWhereToAddAllSubsections, IjvxObject* me_object)
+	jvxHandle* sectionWhereToAddAllSubsections, AYF::IjvxObject* me_object)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSize i, j;
@@ -2215,7 +2215,7 @@ CjvxSequencer::get_configuration_seq_v1_0(jvxCallManagerConfiguration* callConf,
 jvxErrorType
 CjvxSequencer::_get_configuration_seq(jvxCallManagerConfiguration* callConf,
 	IjvxConfigProcessor* processor,
-	jvxHandle* sectionWhereToAddAllSubsections, IjvxObject* me_object)
+	jvxHandle* sectionWhereToAddAllSubsections, AYF::IjvxObject* me_object)
 {
 	switch (_common_set_sequencer.version_cfg_major)
 	{

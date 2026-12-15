@@ -110,7 +110,7 @@ public:
 	JVX_CALLINGCONVENTION CjvxNodeBaseNtask(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
 	{
 		_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
-		_common_set.thisisme = static_cast<IjvxObject*>(this);
+		_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 		_common_set.theInterfaceFactory = static_cast<IjvxInterfaceFactory*>(this);
 	};
 

@@ -32,7 +32,7 @@
 
 // Definition of used objects: either global OR multiple instances possible
 #ifdef _JVX_ALLOW_MULTIPLE_INSTANCES
-static std::vector<IjvxObject*> allObjects;
+static std::vector<AYF::IjvxObject*> allObjects;
 #else
 
 #if defined(FEATURE_CLASS)
@@ -78,7 +78,7 @@ static const char* version_tag = JVX_VERSION_STRING;
 extern "C"
 {
 	//! Access functions for algorithm: Entry-point!
-	jvxErrorType JVX_IMPORT_DECLARATION JVX_OBJECT_INIT_FUNCTION(IjvxObject** retObject, IjvxGlobalInstance** ret_glob, IjvxObject* templ)
+	jvxErrorType JVX_IMPORT_DECLARATION JVX_OBJECT_INIT_FUNCTION(AYF::IjvxObject** retObject, IjvxGlobalInstance** ret_glob, AYF::IjvxObject* templ)
 	{
 		if(retObject)
 		{
@@ -117,7 +117,7 @@ extern "C"
 #endif
 
 #endif		
-			IjvxObject* castedObject = static_cast<IjvxObject*>(newComponent);
+			AYF::IjvxObject* castedObject = static_cast<AYF::IjvxObject*>(newComponent);
 			allObjects.push_back(castedObject);
 			*retObject = castedObject;
 			if (ret_glob)
@@ -125,7 +125,7 @@ extern "C"
 				*ret_glob = NULL;
 			}
 #else
-			*retObject = static_cast<IjvxObject*>(&theObject);
+			*retObject = static_cast<AYF::IjvxObject*>(&theObject);
 			refCount++;
 
 #ifdef EXPOSE_GLOBAL_INSTANCE
@@ -142,11 +142,11 @@ extern "C"
 	}
 
 	//! Access function for algorithm: Exit-point!
-	jvxErrorType JVX_IMPORT_DECLARATION JVX_OBJECT_TERMINATE_FUNCTION(IjvxObject* cls)
+	jvxErrorType JVX_IMPORT_DECLARATION JVX_OBJECT_TERMINATE_FUNCTION(AYF::IjvxObject* cls)
 	{
 
 #ifdef _JVX_ALLOW_MULTIPLE_INSTANCES
-		std::vector<IjvxObject*>::iterator elmAlgo = allObjects.begin();
+		std::vector<AYF::IjvxObject*>::iterator elmAlgo = allObjects.begin();
 		for(unsigned int i = 0; i < allObjects.size();i++)
 		{
 			if((void*)cls == (void*)allObjects[i])
@@ -158,7 +158,7 @@ extern "C"
 			elmAlgo++;
 		}
 #else
-		if(cls == static_cast<IjvxObject*>(&theObject))
+		if(cls == static_cast<AYF::IjvxObject*>(&theObject))
 		{
 			refCount--;
 			return(JVX_NO_ERROR);

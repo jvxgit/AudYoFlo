@@ -16,7 +16,7 @@ private:
 
 	typedef struct
 	{
-		IjvxObject* codecObj;
+		AYF::IjvxObject* codecObj;
 		IjvxAudioCodec* theCodec;
 		std::string description;
 		std::string descriptor;
@@ -30,8 +30,8 @@ private:
 		IjvxAudioDecoder* theDecoder;
 		IjvxProperties* theEncProps;
 		IjvxProperties* theDecProps;
-		IjvxObject* theEncObj;
-		IjvxObject* theDecObj;
+		AYF::IjvxObject* theEncObj;
+		AYF::IjvxObject* theDecObj;
 		jvxSize id;
 	} oneEncDecLaneEntry;
 

@@ -13,7 +13,7 @@ protected:
 	std::string fNamePrefix;
 	JVX_MUTEX_HANDLE lock;
 	IjvxRtAudioFileWriter* writer;
-	IjvxObject* writer_obj;
+	AYF::IjvxObject* writer_obj;
 	jvxSize buffersize;
 	jvxSize samplerate;
 	jvxSize num_channels;

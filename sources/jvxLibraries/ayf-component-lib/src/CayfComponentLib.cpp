@@ -59,7 +59,7 @@ public:
 		return JVX_ERROR_UNSUPPORTED;
 	}
 
-	jvxErrorType object_hidden_interface(IjvxObject** objRef) override
+	jvxErrorType object_hidden_interface(AYF::IjvxObject** objRef) override
 	{
 		if (objRef) *objRef = nullptr;
 		return JVX_NO_ERROR;
@@ -69,8 +69,8 @@ public:
 };
 
 /*
-extern jvxErrorType register_module_host(const char* nm, jvxApiString& nmAsRegistered, IjvxObject* regMe, IjvxMinHost** hostOnReturn);
-extern jvxErrorType unregister_module_host(IjvxObject* regMe);
+extern jvxErrorType register_module_host(const char* nm, jvxApiString& nmAsRegistered, AYF::IjvxObject* regMe, IjvxMinHost** hostOnReturn);
+extern jvxErrorType unregister_module_host(AYF::IjvxObject* regMe);
 */
 
 // ================================================================================================
@@ -434,11 +434,11 @@ CayfComponentLib::activate()
 		*/
 		if (exposeFactories)
 		{
-			JVX_SAFE_ALLOCATE_OBJECT(optConFactory, CjvySimpleConnectorFactory(static_cast<IjvxObject*>(this)));
-			JVX_SAFE_ALLOCATE_OBJECT(optMasFactory, CjvxSimpleConnectionMasterFactory(static_cast<IjvxObject*>(this)));
+			JVX_SAFE_ALLOCATE_OBJECT(optConFactory, CjvySimpleConnectorFactory(static_cast<AYF::IjvxObject*>(this)));
+			JVX_SAFE_ALLOCATE_OBJECT(optMasFactory, CjvxSimpleConnectionMasterFactory(static_cast<AYF::IjvxObject*>(this)));
 		}
 
-		AYF::CjvxInputOutputConnector::lds_activate(nullptr, static_cast<IjvxObject*>(this),
+		AYF::CjvxInputOutputConnector::lds_activate(nullptr, static_cast<AYF::IjvxObject*>(this),
 			optConFactory, static_cast<IjvxConnectionMaster*>(this), "default",
 			static_cast<IjvxInputConnector*>(this), static_cast<IjvxOutputConnector*>(this));
 
@@ -846,7 +846,7 @@ jvxErrorType
 CayfComponentLib::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
 	jvxErrorType res = neg_input._negotiate_connect_icon(_common_set_icon.theData_in,
-		static_cast<IjvxObject*>(this),
+		static_cast<AYF::IjvxObject*>(this),
 		_common_set_io_common.descriptor.c_str()
 		JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	if (res == JVX_NO_ERROR)

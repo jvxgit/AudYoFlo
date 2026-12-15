@@ -8,7 +8,7 @@ CjvxBareDeviceNtask::CjvxBareDeviceNtask(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_UNKNOWN);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDevice*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 	JVX_INITIALIZE_MUTEX(_common_set_master_ntask.mut_hookup);
 }
@@ -85,7 +85,7 @@ CjvxBareDeviceNtask::activate()
 				static_cast<IjvxConnectorFactory*>(this),
 				static_cast<IjvxInputOutputConnectorNtask*>(this),
 				_common_set_connector_ntask.fixedTasks[i].inputConnector.assocMaster,
-				static_cast<IjvxObject*>(this));
+				static_cast<AYF::IjvxObject*>(this));
 
 			CjvxOutputConnectorNtask* theNewOcon = new CjvxOutputConnectorNtask(
 				_common_set_connector_ntask.fixedTasks[i].outputConnector.idCon,
@@ -93,7 +93,7 @@ CjvxBareDeviceNtask::activate()
 				static_cast<IjvxConnectorFactory*>(this),
 				static_cast<IjvxInputOutputConnectorNtask*>(this),
 				_common_set_connector_ntask.fixedTasks[i].outputConnector.assocMaster,
-				static_cast<IjvxObject*>(this));
+				static_cast<AYF::IjvxObject*>(this));
 
 			theNewIcon->set_reference(theNewOcon);
 			theNewOcon->set_reference(theNewIcon);
@@ -115,8 +115,8 @@ CjvxBareDeviceNtask::activate()
 					_common_set_connector_ntask.fixedTasks[i].ocon, _common_set_connector_ntask.fixedTasks[i].icon);
 			}
 		}
-		res = CjvxConnectorFactory::_activate_factory(static_cast<IjvxObject*>(this));
-		res = CjvxConnectionMasterFactory::_activate_master_factory(static_cast<IjvxObject*>(this));
+		res = CjvxConnectorFactory::_activate_factory(static_cast<AYF::IjvxObject*>(this));
+		res = CjvxConnectionMasterFactory::_activate_master_factory(static_cast<AYF::IjvxObject*>(this));
 	}
 	return res;
 }

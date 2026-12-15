@@ -33,7 +33,7 @@ CjvxAudioAlsaDevice::CjvxAudioAlsaDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE
 	_common_set_audio_device.formats.push_back(JVX_DATAFORMAT_32BIT_LE);
 	_common_set_audio_device.formats.push_back(JVX_DATAFORMAT_64BIT_LE);
 
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 	runtime.usefulBSizes.clear();
 	jvxSize cnt = 0;
@@ -60,7 +60,7 @@ CjvxAudioAlsaDevice::~CjvxAudioAlsaDevice()
 
 
 jvxErrorType
-CjvxAudioAlsaDevice::select(IjvxObject* owner)
+CjvxAudioAlsaDevice::select(AYF::IjvxObject* owner)
 {
 	jvxErrorType res = AYF::CjvxAudioDevice::select(owner);
 	if (res == JVX_NO_ERROR)

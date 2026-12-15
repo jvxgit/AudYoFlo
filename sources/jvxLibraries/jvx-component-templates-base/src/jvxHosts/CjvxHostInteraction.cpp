@@ -20,7 +20,7 @@ CjvxHostInteraction::~CjvxHostInteraction()
 
 jvxErrorType
 CjvxHostInteraction::_add_external_component(CjvxObject* meObj,
-	IjvxObject* theObj, IjvxGlobalInstance* theGlob, const char* locationDescription, jvxBool allowMultipleInstance,
+	AYF::IjvxObject* theObj, IjvxGlobalInstance* theGlob, const char* locationDescription, jvxBool allowMultipleInstance,
 	jvxInitObject_tp funcInit, jvxTerminateObject_tp funcTerm)
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -112,7 +112,7 @@ CjvxHostInteraction::_add_external_component(CjvxObject* meObj,
 }
 
 jvxErrorType
-CjvxHostInteraction::_remove_external_component(CjvxObject* meObj, IjvxObject* theObj)
+CjvxHostInteraction::_remove_external_component(CjvxObject* meObj, AYF::IjvxObject* theObj)
 {
 	jvxSize i;
 	jvxErrorType res = JVX_NO_ERROR;
@@ -528,7 +528,7 @@ CjvxHostInteraction::loadAllComponents(jvxBool do_unload_dlls, std::vector<std::
 					// Open the DLL
 					if (dllHandle)
 					{
-						IjvxObject* newObjEnter = NULL;
+						AYF::IjvxObject* newObjEnter = NULL;
 						IjvxGlobalInstance* newGlobInstEnter = NULL;
 						jvxInitObject_tp funcInitEnter = NULL;
 						jvxTerminateObject_tp funcTermEnter = NULL;
@@ -647,7 +647,7 @@ CjvxHostInteraction::loadAllComponents(jvxBool do_unload_dlls, std::vector<std::
 								IjvxPackage* thePack = nullptr;
 								jvxComponentIdentification tpCheck = tpEnter;
 								jvxBool isPackageMainComponent = true;
-								IjvxObject* newObjAdd = newObjEnter;
+								AYF::IjvxObject* newObjAdd = newObjEnter;
 								jvxInitObject_tp funcInitAdd = funcInitEnter;
 								jvxTerminateObject_tp funcTermAdd = funcTermEnter;
 								jvxHandle* specCompAdd = specCompEnter;
@@ -1208,21 +1208,21 @@ CjvxHostInteraction::_trigger_external_factory(IjvxExternalModuleFactory* oneMod
 
 jvxErrorType 
 CjvxHostInteraction::fwd_add_external_component(CjvxObject* meObj,
-	IjvxObject* theObj, IjvxGlobalInstance* theGlob, const char* locationDescription, jvxBool allowMultipleInstance,
+	AYF::IjvxObject* theObj, IjvxGlobalInstance* theGlob, const char* locationDescription, jvxBool allowMultipleInstance,
 	jvxInitObject_tp funcInit, jvxTerminateObject_tp funcTerm, jvxComponentType tp)
 {
 	return JVX_ERROR_ELEMENT_NOT_FOUND;
 }
 
 void 
-CjvxHostInteraction::fwd_remove_external_component(CjvxObject* meObj, IjvxObject* theObj)
+CjvxHostInteraction::fwd_remove_external_component(CjvxObject* meObj, AYF::IjvxObject* theObj)
 {
 }
 
 jvxErrorType 
 CjvxHostInteraction::fwd_load_all_components(jvxComponentType tp,
 	jvxHandle* specCompAdd, jvxBool allowMultipleObjectsAdd,
-	IjvxObject* newObjAdd, IjvxGlobalInstance* newGlobInstAdd,
+	AYF::IjvxObject* newObjAdd, IjvxGlobalInstance* newGlobInstAdd,
 	IjvxPackage* thePack, jvxSize thePackIdx,
 	const std::string& fileName,
 	jvxInitObject_tp funcInitAdd, jvxTerminateObject_tp funcTermAdd,

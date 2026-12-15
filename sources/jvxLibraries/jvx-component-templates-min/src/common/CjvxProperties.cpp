@@ -668,7 +668,7 @@ jvxErrorType
 		jvxSize* num,
 		jvxSize* handleIdx,
 		jvxPropertyCategoryType* category,
-		IjvxObject* theObj)
+		AYF::IjvxObject* theObj)
 {
    std::vector<oneProperty>::iterator selection;
    jvxSize idx;
@@ -2681,7 +2681,7 @@ jvxErrorType
 		jvxCallManager* callGate,
 		jvxSize propId,
 		jvxPropertyCategoryType category, jvxFlagTag* value_return,
-		IjvxObject* theObj)
+		AYF::IjvxObject* theObj)
 {
 	std::vector<oneProperty>::iterator selection;
 	jvxState stat = JVX_STATE_NONE;
@@ -2729,7 +2729,7 @@ jvxErrorType
 	jvxPropertyCategoryType category, jvxFlagTag* value_return,
 		jvxFlagTag accessFlags,
 		jvxAccessProtocol* accProt,
-		IjvxObject* theObj)
+		AYF::IjvxObject* theObj)
 {
 	std::vector<oneProperty>::iterator selection;
 	jvxState stat = JVX_STATE_NONE;
@@ -3266,7 +3266,7 @@ CjvxProperties::_unregister_property(jvxPropertyCategoryType cat, jvxSize idProp
 jvxErrorType
 CjvxProperties::_request_takeover_property(
 	jvxCallManagerProperties& callGate,
-	const jvxComponentIdentification & thisismytype, IjvxObject * thisisme,
+	const jvxComponentIdentification & thisismytype, AYF::IjvxObject * thisisme,
 	jvxHandle * fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent,
 	jvxPropertyCategoryType category, jvxSize propId)
 {
@@ -3294,7 +3294,7 @@ CjvxProperties::_translate_group_id(
  jvxErrorType CjvxProperties::_freeze_properties(jvxSize* idProps, jvxPropertyCategoryType* category, jvxSize num,
 	 jvxFlagTag flagtag,
 	 jvxAccessProtocol* accProt ,
-	 IjvxObject* theObj)
+	 AYF::IjvxObject* theObj)
 {
 	jvxSize i;
 	jvxErrorType res = JVX_NO_ERROR;
@@ -3329,7 +3329,7 @@ CjvxProperties::_translate_group_id(
 	 CjvxProperties::_unfreeze_properties(jvxSize* idProps, jvxPropertyCategoryType* category, jvxSize num,
 		 jvxFlagTag flagtag,
 		 jvxAccessProtocol* accProt,
-		 IjvxObject* theObj)
+		 AYF::IjvxObject* theObj)
 {
 	jvxSize i;
 	jvxErrorType res = JVX_NO_ERROR;

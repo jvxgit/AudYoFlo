@@ -16,7 +16,7 @@ public:
 
 	virtual JVX_CALLINGCONVENTION ~CjvxAudioNode_mexCall();
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* theOwner)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* theOwner)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION unselect()override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION activate()override;

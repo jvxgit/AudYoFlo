@@ -7,8 +7,8 @@ CjvxSignalProcessingNode_mexCall::CjvxSignalProcessingNode_mexCall(JVX_CONSTRUCT
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_AUDIO_NODE);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
-	_common_spec_proc_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
+	_common_spec_proc_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 }
 
 CjvxSignalProcessingNode_mexCall::~CjvxSignalProcessingNode_mexCall()
@@ -16,7 +16,7 @@ CjvxSignalProcessingNode_mexCall::~CjvxSignalProcessingNode_mexCall()
 }
 
 jvxErrorType
-CjvxSignalProcessingNode_mexCall::select(IjvxObject* theOwner)
+CjvxSignalProcessingNode_mexCall::select(AYF::IjvxObject* theOwner)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	res = AYF::CjvxSignalProcessingNode::select(theOwner);

@@ -15,8 +15,8 @@ CjvxGenericWrapperDevice::CjvxGenericWrapperDevice(JVX_CONSTRUCTOR_ARGUMENTS_MAC
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_AUDIO_DEVICE);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDevice*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
-	//_common_spec_proc_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
+	//_common_spec_proc_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 	onInit.connectedDevice = NULL;
 	onInit.parentRef = NULL;
@@ -212,7 +212,7 @@ CjvxGenericWrapperDevice::return_hidden_interface(jvxInterfaceType tp, jvxHandle
 }
 
 jvxErrorType
-CjvxGenericWrapperDevice::select(IjvxObject* theOwner)
+CjvxGenericWrapperDevice::select(AYF::IjvxObject* theOwner)
 {
 	jvxErrorType res = JVX_MY_BASE_CLASS_D::select(theOwner);
 	jvxErrorType resL = JVX_NO_ERROR;
@@ -1100,7 +1100,7 @@ jvxErrorType
 CjvxGenericWrapperDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<IjvxObject*>(this));
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<AYF::IjvxObject*>(this));
 	if (onInit.connectedDevice)
 	{
 		res = theRelocator.x_test_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
@@ -1153,7 +1153,7 @@ CjvxGenericWrapperDevice::test_connect_icon_core(JVX_CONNECTION_FEEDBACK_TYPE(fd
 	jvxErrorType res = JVX_NO_ERROR;
 	std::string txt;
 	local_proc_params params;
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<IjvxObject*>(this));
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<AYF::IjvxObject*>(this));
 	populate_countchannels_datatype(params);
 	if (
 		(_common_set_icon.theData_in->con_params.buffersize != params.buffersize) ||
@@ -1378,7 +1378,7 @@ jvxErrorType
 CjvxGenericWrapperDevice::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<IjvxObject*>(this),
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<AYF::IjvxObject*>(this),
 		_common_set_io_common.descriptor.c_str(),
 		"Entering CjvxGenericWrapperDevice default input connector");
 	JVX_CONNECTION_FEEDBACK_ON_ENTER_LINKDATA_TEXT_I(fdb, _common_set_icon.theData_in);
@@ -1783,14 +1783,14 @@ CjvxGenericWrapperDevice::reference_next_handle(jvxSize idx, IjvxConnectionItera
 }
 
 jvxErrorType 
-CjvxGenericWrapperDevice::reference_component(IjvxObject** refPtrRet, jvxApiString* lContext)
+CjvxGenericWrapperDevice::reference_component(AYF::IjvxObject** refPtrRet, jvxApiString* lContext)
 {
 	jvxErrorType res = JVX_MY_BASE_CLASS_D::reference_component(refPtrRet, lContext);
 	return res;
 }
 
 jvxErrorType
-CjvxGenericWrapperDevice::return_reference_component(IjvxObject* refPtrRet)
+CjvxGenericWrapperDevice::return_reference_component(AYF::IjvxObject* refPtrRet)
 {
 	jvxErrorType res = JVX_MY_BASE_CLASS_D::return_reference_component(refPtrRet);
 	return res;

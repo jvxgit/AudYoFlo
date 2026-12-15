@@ -4,7 +4,7 @@ CjvxAutomationReportConnect::CjvxAutomationReportConnect(JVX_CONSTRUCTOR_ARGUMEN
 	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxSimpleComponent*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	_common_set.theInterfaceFactory = static_cast<IjvxInterfaceFactory*>(this);
 
 	tp_rep_activate_filter.clear();
@@ -33,7 +33,7 @@ CjvxAutomationReportConnect::activate()
 
 		IjvxReport* theReport = nullptr;
 		_common_set_min.theHostRef->request_hidden_interface(JVX_INTERFACE_REPORT, reinterpret_cast<jvxHandle**>(&theReport));
-		IjvxObject* obj = nullptr;
+		AYF::IjvxObject* obj = nullptr;
 		_common_set_min.theHostRef->object_hidden_interface(&obj);
 		IjvxHost* hostRef = castFromObject<IjvxHost>(obj);
 		this->set_system_references(theReport, hostRef);
@@ -317,11 +317,11 @@ CjvxAutomationReportConnect::return_hidden_interface(jvxInterfaceType tp, jvxHan
 }
 
 jvxErrorType
-CjvxAutomationReportConnect::object_hidden_interface(IjvxObject** objRef)
+CjvxAutomationReportConnect::object_hidden_interface(AYF::IjvxObject** objRef)
 {
 	if (objRef)
 	{
-		*objRef = static_cast<IjvxObject*>(this);
+		*objRef = static_cast<AYF::IjvxObject*>(this);
 	}
 	return JVX_NO_ERROR;
 }

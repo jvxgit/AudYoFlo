@@ -6,7 +6,7 @@ virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxHiddenInterface* hostR
 #endif
 
 #ifndef JVX_STATEMACHINE_FULL_SKIP_SELECT_UNSELECT
-virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* owner)override
+virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* owner)override
 {
 	return(AYF::CjvxObject::_select(owner));
 };
@@ -56,7 +56,7 @@ virtual jvxErrorType JVX_CALLINGCONVENTION deactivate()override
 
 #endif
 
-virtual jvxErrorType JVX_CALLINGCONVENTION owner(IjvxObject** ownerOnRet) override
+virtual jvxErrorType JVX_CALLINGCONVENTION owner(AYF::IjvxObject** ownerOnRet) override
 {
 	return(AYF::CjvxObject::_owner(ownerOnRet));
 };

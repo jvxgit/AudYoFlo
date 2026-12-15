@@ -150,7 +150,7 @@ CjvxSpNMultiplexer::update_output_connectors(jvxSize numConnectorsNew)
 		CjvxSpNMultiplexerOutputConnector* oconn = nullptr;
 		JVX_SAFE_ALLOCATE_OBJECT(oconn, CjvxSpNMultiplexerOutputConnector(this, idx));
 
-		oconn->activate(static_cast<IjvxObject*>(this), static_cast<IjvxConnectorFactory*>(this),
+		oconn->activate(static_cast<AYF::IjvxObject*>(this), static_cast<IjvxConnectorFactory*>(this),
 			"out#" + jvx_size2String(idx), this, idx);
 		oconn->report_trans = this;
 

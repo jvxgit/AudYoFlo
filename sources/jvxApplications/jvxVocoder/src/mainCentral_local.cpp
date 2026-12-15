@@ -170,7 +170,7 @@ mainCentral::inform_bootup_complete(jvxBool* wantsToAdjustSize)
 }
 
 void
-mainCentral::inform_internals_have_changed(const jvxComponentIdentification&  tp, IjvxObject* theObj, jvxPropertyCategoryType cat, 
+mainCentral::inform_internals_have_changed(const jvxComponentIdentification&  tp, AYF::IjvxObject* theObj, jvxPropertyCategoryType cat, 
 	jvxSize propId, bool onlyContent, const jvxComponentIdentification&  tpTo, jvxPropertyCallPurpose purp)
 {
 }

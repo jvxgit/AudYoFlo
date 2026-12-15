@@ -154,7 +154,7 @@ protected:
 		jvxBool use_only_static_objects = false;
 	} config;
 
-	std::map<IjvxObject*, std::string> staticModules;
+	std::map<AYF::IjvxObject*, std::string> staticModules;
 
 	std::map<IjvxExternalModuleFactory*, oneExternalModuleFactory> extModuleFactories;
 
@@ -166,10 +166,10 @@ public:
 	~CjvxHostInteraction();
 
 	jvxErrorType _add_external_component(CjvxObject* meObj,
-		IjvxObject* theObj, IjvxGlobalInstance* theGlob, const char* locationDescription, jvxBool allowMultipleInstance,
+		AYF::IjvxObject* theObj, IjvxGlobalInstance* theGlob, const char* locationDescription, jvxBool allowMultipleInstance,
 		jvxInitObject_tp funcInit, jvxTerminateObject_tp funcTerm);
 
-	jvxErrorType _remove_external_component(CjvxObject* meObj, IjvxObject* theObj);
+	jvxErrorType _remove_external_component(CjvxObject* meObj, AYF::IjvxObject* theObj);
 
 	jvxErrorType _add_external_factory(IjvxExternalModuleFactory* oneModFactory);
 	jvxErrorType _remove_external_factory(IjvxExternalModuleFactory* oneModFactory);
@@ -223,16 +223,16 @@ protected:
 	// Try to forward call to add component. If return value if JVX_ERROR_ELEMENT_NOT_FOUND,
 	// procede locally -> availableOtherComponents
 	virtual jvxErrorType fwd_add_external_component(CjvxObject* meObj,
-		IjvxObject* theObj, IjvxGlobalInstance* theGlob, const char* locationDescription, jvxBool allowMultipleInstance,
+		AYF::IjvxObject* theObj, IjvxGlobalInstance* theGlob, const char* locationDescription, jvxBool allowMultipleInstance,
 		jvxInitObject_tp funcInit, jvxTerminateObject_tp funcTerm, jvxComponentType tp);
 
-	virtual void fwd_remove_external_component(CjvxObject* meObj, IjvxObject* theObj);
+	virtual void fwd_remove_external_component(CjvxObject* meObj, AYF::IjvxObject* theObj);
 
 	// Try to forward call to load component. If return value if JVX_ERROR_ELEMENT_NOT_FOUND,
 	// procede locally -> availableOtherComponents
 	virtual jvxErrorType fwd_load_all_components(jvxComponentType tp, 
 		jvxHandle* specCompAdd, jvxBool allowMultipleObjectsAdd,
-		IjvxObject* newObjAdd,IjvxGlobalInstance* newGlobInstAdd,
+		AYF::IjvxObject* newObjAdd,IjvxGlobalInstance* newGlobInstAdd,
 		IjvxPackage* thePack, jvxSize thePackIdx,
 		const std::string& fileName, 
 		jvxInitObject_tp funcInitAdd, jvxTerminateObject_tp funcTermAdd,

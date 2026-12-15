@@ -277,7 +277,7 @@ public:
 		const char* filename = "", jvxInt32 lineno = -1);
 
 	virtual jvxErrorType _get_configuration_seq(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections, IjvxObject* me_object);
+		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections, AYF::IjvxObject* me_object);
 
 	jvxErrorType put_configuration_seq_v1_0(jvxCallManagerConfiguration* callConf,
 		IjvxConfigProcessor* processor,
@@ -291,11 +291,11 @@ public:
 	jvxErrorType get_configuration_seq_v2_0(jvxCallManagerConfiguration* callConf,
 		IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections, 
-		IjvxObject* me_object);
+		AYF::IjvxObject* me_object);
 	jvxErrorType get_configuration_seq_v1_0(jvxCallManagerConfiguration* callConf,
 		IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections, 
-		IjvxObject* me_object);
+		AYF::IjvxObject* me_object);
 
 	// ==========================================================================================
 	// Helpers

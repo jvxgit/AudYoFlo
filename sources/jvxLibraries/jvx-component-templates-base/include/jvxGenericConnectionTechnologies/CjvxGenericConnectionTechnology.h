@@ -21,7 +21,7 @@ protected:
 	struct
 	{
 		IjvxToolsHost* theToolsHost;
-		IjvxObject* theConnectionObj;
+		AYF::IjvxObject* theConnectionObj;
 		IjvxConnection* theConnectionRef;
 	} subcomponents;
 

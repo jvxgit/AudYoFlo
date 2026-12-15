@@ -272,7 +272,7 @@ CjvxConsoleHost_be_drivehost::configureFromFile(std::string fName, jvxFlagTag fl
 	jvxComponentIdentification tpConf(JVX_COMPONENT_CONFIG_PROCESSOR, JVX_SIZE_UNSELECTED, JVX_SIZE_UNSELECTED);
 
 	// Obtain encryption for text file
-	IjvxObject* theCryptObj = NULL;
+	AYF::IjvxObject* theCryptObj = NULL;
 	IjvxCrypt* theCryptInst = NULL;
 
 	IjvxConfigurationExtender* cfgExt = NULL;
@@ -300,7 +300,7 @@ CjvxConsoleHost_be_drivehost::configureFromFile(std::string fName, jvxFlagTag fl
 
 	if (res == JVX_NO_ERROR)
 	{
-		IjvxObject* obj = NULL;
+		AYF::IjvxObject* obj = NULL;
 		IjvxConfigProcessor* cfgProc = NULL;
 
 		this->involvedComponents.theTools.hTools->reference_tool(tpConf, &obj, 0, NULL);
@@ -578,7 +578,7 @@ CjvxConsoleHost_be_drivehost::configurationToFile(std::string& fName, jvxFlagTag
 	jvxComponentIdentification tpConf(JVX_COMPONENT_CONFIG_PROCESSOR, JVX_SIZE_UNSELECTED, JVX_SIZE_UNSELECTED);
 	if (res == JVX_NO_ERROR)
 	{
-		IjvxObject* obj = NULL;
+		AYF::IjvxObject* obj = NULL;
 		IjvxConfigProcessor* cfgProc = NULL;
 		IjvxConfiguration* cfg = NULL;
 		IjvxConfigurationExtender* cfgExt = NULL;
@@ -707,7 +707,7 @@ CjvxConsoleHost_be_drivehost::configurationToFile(std::string& fName, jvxFlagTag
 	if (res == JVX_NO_ERROR)
 	{
 		// Obtain encryption for text file
-		IjvxObject* theCryptObj = NULL;
+		AYF::IjvxObject* theCryptObj = NULL;
 		IjvxCrypt* theCryptInst = NULL;
 		if (involvedComponents.theTools.hTools)
 		{

@@ -13,7 +13,7 @@ public:
 	
 };
 
-JVX_INTERFACE IjvxText2Speech: public IjvxObject
+JVX_INTERFACE IjvxText2Speech: public AYF::IjvxObject
 {
 public:
 	virtual JVX_CALLINGCONVENTION ~IjvxText2Speech(){};

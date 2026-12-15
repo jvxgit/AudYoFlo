@@ -12,7 +12,7 @@ CjvxAudioFileReaderDevice::CjvxAudioFileReaderDevice(JVX_CONSTRUCTOR_ARGUMENTS_M
 	_common_set_properties.moduleReference = _common_set.theModuleName;
 	//_config.reportMissedCallbacks = false;
 
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	JVX_INITIALIZE_MUTEX(safeAccessRead);
 	reset_props();
 }
@@ -188,7 +188,7 @@ CjvxAudioFileReaderDevice::get_last_error()
 // =============================================================================
 
 jvxErrorType
-CjvxAudioFileReaderDevice::select(IjvxObject* owner)
+CjvxAudioFileReaderDevice::select(AYF::IjvxObject* owner)
 {
 	jvxErrorType res = AYF::CjvxAudioDevice::select(owner);
 	if (res == JVX_NO_ERROR)

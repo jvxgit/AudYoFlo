@@ -505,8 +505,8 @@ CjvxSpNMeasureIr::read_result(const std::string fName, jvxBool& updateUi)
 	oneMeasurementResult oneResult;
 	IjvxRtAudioFileReader* theReader = NULL;
 	IjvxConfigProcessor* confHdl = NULL;
-	IjvxObject* confObj = NULL;
-	IjvxObject* readObj = NULL;
+	AYF::IjvxObject* confObj = NULL;
+	AYF::IjvxObject* readObj = NULL;
 
 	_common_set.theToolsHost->reference_tool(JVX_COMPONENT_CONFIG_PROCESSOR, &confObj, 0, NULL);
 	if (confObj)

@@ -129,12 +129,12 @@ virtual jvxErrorType JVX_CALLINGCONVENTION decrement_reference() override
 	return _decrement_reference();
 }
 
-virtual jvxErrorType JVX_CALLINGCONVENTION register_object(IjvxObject*) override
+virtual jvxErrorType JVX_CALLINGCONVENTION register_object(AYF::IjvxObject*) override
 {
 	return JVX_NO_ERROR;
 }
 
-virtual jvxErrorType JVX_CALLINGCONVENTION unregister_object(IjvxObject*) override
+virtual jvxErrorType JVX_CALLINGCONVENTION unregister_object(AYF::IjvxObject*) override
 {
 	return JVX_NO_ERROR;
 }

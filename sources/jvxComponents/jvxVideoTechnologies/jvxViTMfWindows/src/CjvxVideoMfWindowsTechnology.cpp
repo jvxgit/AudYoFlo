@@ -7,7 +7,7 @@ CjvxVideoMfWindowsTechnology::CjvxVideoMfWindowsTechnology(JVX_CONSTRUCTOR_ARGUM
 	this->numberDevicesInit = 0;
 	this->deviceNamePrefix = "VideoDevice";
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxTechnology*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 }
 
 jvxErrorType

@@ -78,7 +78,7 @@ public:
 #define JVX_MEXCALL_DEFINE_COMPONENT_NAME std::string _theExtCallObjectName;
 
 #define JVX_MEXCALL_SELECT_SIMPLE(classname, baseclassname) \
-	jvxErrorType classname::select(IjvxObject* theOwner) \
+	jvxErrorType classname::select(AYF::IjvxObject* theOwner) \
 	{ \
 		jvxErrorType res = JVX_NO_ERROR; \
 		res = baseclassname::select(theOwner); \
@@ -90,7 +90,7 @@ public:
 	}
 
 #define JVX_MEXCALL_SELECT(classname, baseclassname, compNameStr) \
-	jvxErrorType classname::select(IjvxObject* theOwner) \
+	jvxErrorType classname::select(AYF::IjvxObject* theOwner) \
 	{ \
 		jvxErrorType res = JVX_NO_ERROR; \
 		res = baseclassname::select(theOwner); \
@@ -102,7 +102,7 @@ public:
 	}
 
 #define JVX_MEXCALL_SELECT_REGISTER(classname, baseclassname, compNameStr) \
-	jvxErrorType classname::select(IjvxObject* theOwner) \
+	jvxErrorType classname::select(AYF::IjvxObject* theOwner) \
 	{ \
 		jvxErrorType res = JVX_NO_ERROR; \
 		res = baseclassname::select(theOwner); \

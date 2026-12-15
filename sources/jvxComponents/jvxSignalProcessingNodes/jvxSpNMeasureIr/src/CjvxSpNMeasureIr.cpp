@@ -399,7 +399,7 @@ CjvxSpNMeasureIr::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 			}
 		}
 
-		IjvxObject* theConfObj = NULL;
+		AYF::IjvxObject* theConfObj = NULL;
 		IjvxConfigProcessor* proc = NULL;
 		_common_set.theToolsHost->reference_tool(JVX_COMPONENT_CONFIG_PROCESSOR, &theConfObj, 0, NULL);
 		if (theConfObj)
@@ -407,7 +407,7 @@ CjvxSpNMeasureIr::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 			theConfObj->request_specialization(reinterpret_cast<jvxHandle**>(&proc), NULL, NULL);
 		}
 
-		IjvxObject* theWriterObj = NULL;
+		AYF::IjvxObject* theWriterObj = NULL;
 		IjvxRtAudioFileWriter* 	theWriterHdl = NULL;
 		_common_set.theToolsHost->instance_tool(JVX_COMPONENT_RT_AUDIO_FILE_WRITER, &theWriterObj, 0, NULL);
 

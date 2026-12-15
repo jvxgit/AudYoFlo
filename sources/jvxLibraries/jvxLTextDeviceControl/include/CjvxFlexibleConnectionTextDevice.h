@@ -109,7 +109,7 @@ public:
 	{
 		jvxErrorType res = JVX_NO_ERROR;
 		jvxSize i;
-		IjvxObject* cfProcObj = NULL;
+		AYF::IjvxObject* cfProcObj = NULL;
 		IjvxConfigProcessor* hdlProcObj = NULL;
 		jvxErrorType resL = JVX_NO_ERROR;
 		std::vector<std::string> errs;
@@ -186,8 +186,8 @@ public:
 
 		if (res == JVX_NO_ERROR)
 		{
-			theTrip.theObj = static_cast<IjvxObject*>(this);
-			theTrip.theHdl = static_cast<IjvxObject*>(this);
+			theTrip.theObj = static_cast<AYF::IjvxObject*>(this);
+			theTrip.theHdl = static_cast<AYF::IjvxObject*>(this);
 			theTrip.theProps = static_cast<IjvxProperties*>(this);
 		}
 

@@ -41,7 +41,7 @@ public:
 	JVX_CALLINGCONVENTION CjvxAuNBitstreamEncoder(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE);
 	~CjvxAuNBitstreamEncoder();
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* owner)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* owner)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION unselect()override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION activate()override;
@@ -70,7 +70,7 @@ public:
 	jvxErrorType activate_encoder();
 	jvxErrorType deactivate_encoder();
 
-	virtual jvxErrorType runStateSwitch(jvxStateSwitch ss, IjvxSimpleNode* node, const char* moduleName, IjvxObject* theOwner = nullptr) override;
+	virtual jvxErrorType runStateSwitch(jvxStateSwitch ss, IjvxSimpleNode* node, const char* moduleName, AYF::IjvxObject* theOwner = nullptr) override;
 	virtual jvxErrorType componentsAboutToConnect() override;
 	virtual jvxErrorType runTestChainComplete(jvxErrorType lastResult, IjvxSimpleNode* node, const char* moduleName, jvxSize uniqueId) override;
 

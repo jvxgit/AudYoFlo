@@ -79,19 +79,19 @@ public:
 
 	jvxErrorType _description_condition(jvxSize idx, jvxSize* uniqueId, jvxApiString* description, jvxCBitField* stateValid);
 
-	jvxErrorType _status_condition(jvxSize uniqueId, jvxBool* fulfilled, jvxSize* oper_state_on_return, IjvxObject* theObj);
+	jvxErrorType _status_condition(jvxSize uniqueId, jvxBool* fulfilled, jvxSize* oper_state_on_return, AYF::IjvxObject* theObj);
 
 	jvxErrorType _number_commands(jvxSize* num);
 
 	jvxErrorType _description_command(jvxSize idx, jvxSize* uniqueId, jvxApiString* description, jvxCBitField* stateValid);
 
-	jvxErrorType _trigger_command(jvxSize uniqueId, jvxSize* oper_state_on_return, IjvxObject* theObj);
+	jvxErrorType _trigger_command(jvxSize uniqueId, jvxSize* oper_state_on_return, AYF::IjvxObject* theObj);
 
 	jvxErrorType _number_relative_jumps(jvxSize* num);
 
 	jvxErrorType _description_relative_jump(jvxSize idx, jvxSize* uniqueId, jvxApiString* description, jvxCBitField* stateValid);
 
-	jvxErrorType _trigger_relative_jump(jvxSize uniqueId, jvxSize* pc_increment, jvxSize* oper_state_on_return, IjvxObject* theObj);
+	jvxErrorType _trigger_relative_jump(jvxSize uniqueId, jvxSize* pc_increment, jvxSize* oper_state_on_return, AYF::IjvxObject* theObj);
 
 	// Some local helpers
 

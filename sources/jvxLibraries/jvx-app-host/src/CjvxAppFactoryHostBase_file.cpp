@@ -30,7 +30,7 @@ JVX_APP_FACTORY_HOST_CLASSNAME::configureFromFile(jvxCallManagerConfiguration* c
 	jvxInt16 valI;
 	
 	// Obtain encryption for text file
-	IjvxObject* theCryptObj = NULL;
+	AYF::IjvxObject* theCryptObj = NULL;
 	IjvxCrypt* theCryptInst = NULL;
 	jvxErrorType resL = JVX_NO_ERROR;
 
@@ -62,7 +62,7 @@ JVX_APP_FACTORY_HOST_CLASSNAME::configureFromFile(jvxCallManagerConfiguration* c
 
 	if (res == JVX_NO_ERROR)
 	{
-		IjvxObject* obj = NULL;
+		AYF::IjvxObject* obj = NULL;
 		IjvxConfigProcessor* cfgProc = NULL;
 
 		this->involvedComponents.theTools.hTools->reference_tool(tpCfg, &obj, 0, NULL);
@@ -290,7 +290,7 @@ JVX_APP_FACTORY_HOST_CLASSNAME::configureToFile(jvxCallManagerConfiguration* cal
 
 	std::cout << __FUNCTION__ << " Trying to save to configuration file  <" << fName << ">." << std::endl;
 
-	IjvxObject* obj = NULL;
+	AYF::IjvxObject* obj = NULL;
 	IjvxConfigProcessor* cfgProc = NULL;
 	IjvxConfiguration* cfg = NULL;
 	jvxConfigData* datTmp1 = NULL, * datTmp2 = NULL;

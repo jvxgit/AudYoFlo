@@ -10,7 +10,7 @@ CjvxSignalProcessingTechnology::CjvxSignalProcessingTechnology(JVX_CONSTRUCTOR_A
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_SIGNAL_PROCESSING_TECHNOLOGY);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxTechnology*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 }
 
 CjvxSignalProcessingTechnology::~CjvxSignalProcessingTechnology()

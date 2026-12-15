@@ -18,7 +18,7 @@ class HjvxDataLogger_Otf
 {
 protected:
 	
-	IjvxObject* theDataLogger_obj;
+	AYF::IjvxObject* theDataLogger_obj;
 	IjvxDataLogger* theDataLogger_hdl;
 	jvxState status;
 	JVX_MUTEX_HANDLE safeAccess_Otf;

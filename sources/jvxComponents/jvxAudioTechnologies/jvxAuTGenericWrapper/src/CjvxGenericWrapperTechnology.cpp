@@ -10,8 +10,8 @@ CjvxGenericWrapperTechnology::CjvxGenericWrapperTechnology(JVX_CONSTRUCTOR_ARGUM
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_AUDIO_TECHNOLOGY);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxTechnology*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
-	//_common_spec_proc_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
+	//_common_spec_proc_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 	runtime.theSelectedTech = NULL;
 	runtime.theToolsHost = NULL;
@@ -37,7 +37,7 @@ CjvxGenericWrapperTechnology::~CjvxGenericWrapperTechnology()
 }
 
 jvxErrorType
-CjvxGenericWrapperTechnology::select(IjvxObject* theOwner)
+CjvxGenericWrapperTechnology::select(AYF::IjvxObject* theOwner)
 {
 	jvxSize i;
 	jvxErrorType res = JVX_MY_BASE_CLASS_T::select(theOwner);
@@ -93,11 +93,11 @@ CjvxGenericWrapperTechnology::select(IjvxObject* theOwner)
 				runtime.theToolsHost->number_tools(_common_set.theComponentType, &num);
 				for(i = 0; i < num; i++)
 				{
-					IjvxObject* theObj = NULL;
+					AYF::IjvxObject* theObj = NULL;
 					resL = runtime.theToolsHost->reference_tool(_common_set.theComponentType, &theObj, i, NULL);
 					if((resL == JVX_NO_ERROR) && theObj)
 					{
-						if(theObj != static_cast<IjvxObject*>(this))
+						if(theObj != static_cast<AYF::IjvxObject*>(this))
 						{
 							oneTechnologyElement oneElm;
 							oneElm.theObj = theObj;

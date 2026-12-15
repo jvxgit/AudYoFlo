@@ -32,7 +32,7 @@ private:
 		jvxSize sz = 0;
 		jvxBool use = false;
 
-		IjvxObject* theobj = nullptr;
+		AYF::IjvxObject* theobj = nullptr;
 		IjvxLocalTextLog* thehdl = nullptr;
 
 		std::string separatorToken;

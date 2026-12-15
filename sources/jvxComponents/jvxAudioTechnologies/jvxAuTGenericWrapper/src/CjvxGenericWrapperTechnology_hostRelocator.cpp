@@ -46,7 +46,7 @@ CjvxGenericWrapperTechnology_hostRelocator::report_simple_text_message(const cha
 }
 
 jvxErrorType
-CjvxGenericWrapperTechnology_hostRelocator::report_internals_have_changed(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+CjvxGenericWrapperTechnology_hostRelocator::report_internals_have_changed(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 	jvxPropertyCategoryType cat, jvxSize propId, bool onlyContent, jvxSize offs, jvxSize num, const jvxComponentIdentification& tpTo,
 	jvxPropertyCallPurpose callpurpose )
 {
@@ -61,7 +61,7 @@ CjvxGenericWrapperTechnology_hostRelocator::report_internals_have_changed(const 
 }
 
 jvxErrorType
-CjvxGenericWrapperTechnology_hostRelocator::report_take_over_property(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+CjvxGenericWrapperTechnology_hostRelocator::report_take_over_property(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 	jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent,
 	jvxPropertyCategoryType cat, jvxSize propId, const jvxComponentIdentification& tpTo, 
 	jvxPropertyCallPurpose callpurpose)
@@ -180,7 +180,7 @@ CjvxGenericWrapperTechnology_hostRelocator::return_hidden_interface(jvxInterface
 }
 
 jvxErrorType
-CjvxGenericWrapperTechnology_hostRelocator::object_hidden_interface(IjvxObject** objRef)
+CjvxGenericWrapperTechnology_hostRelocator::object_hidden_interface(AYF::IjvxObject** objRef)
 {
 	jvxErrorType res = JVX_ERROR_NOT_READY;
 	if (theHostRef)

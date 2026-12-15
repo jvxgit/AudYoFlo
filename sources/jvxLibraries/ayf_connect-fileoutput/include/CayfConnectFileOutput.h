@@ -18,8 +18,8 @@ class CayfConnectFileOutput : public CayfComponentLib
 public:
 	jvxBool passthroughMode = true;
 	// CayfComponentLib::_oneSubModule subModMixOut;
-	IjvxObject* priObj = nullptr;
-	IjvxObject* secObj = nullptr;
+	AYF::IjvxObject* priObj = nullptr;
+	AYF::IjvxObject* secObj = nullptr;
 
 
 	CayfConnectFileOutput(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE, jvxBool passthgroughModeArg, CayfComponentLibContainer* parent, const char* regTokenArg);

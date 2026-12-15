@@ -50,13 +50,13 @@ public:
 	public:
 		std::string nm;
 		jvxBool includeConfig = true;
-		IjvxObject* theObj = nullptr;
+		AYF::IjvxObject* theObj = nullptr;
 	};
 		
 	class oneEntryHostList
 	{
 	public:
-		IjvxObject* obj;
+		AYF::IjvxObject* obj;
 		std::string nmRegistered;
 		std::string cfgFName;
 		std::list<std::string> cfgAddPaths;
@@ -66,18 +66,18 @@ public:
 		std::map<std::string, oneEntryAttachedComponent> attachedModules;
 	};
 
-	std::map<IjvxObject*, oneEntryHostList> registeredModules;
+	std::map<AYF::IjvxObject*, oneEntryHostList> registeredModules;
 
-	IjvxObject* globalHostObj = nullptr;
+	AYF::IjvxObject* globalHostObj = nullptr;
 	IjvxMinHost* globalHostRef = nullptr;
 
-	IjvxObject* confProcObj = nullptr;
+	AYF::IjvxObject* confProcObj = nullptr;
 	IjvxConfigProcessor* confProcHdl = nullptr;
 
 	// This pointer is reserved for the functions in the <CjvxHostJsonCommandsProperties>
 	// base class to address a component if we are not in the scheme with components located 
 	// in the component grid.
-	IjvxObject* cpOfInterest = nullptr;
+	AYF::IjvxObject* cpOfInterest = nullptr;
 	*/
 	CjvxHostJsonCommandsConfigShow config_show;
 
@@ -100,7 +100,7 @@ public:
 	jvxErrorType invite_external_components(IjvxHiddenInterface* hostRef, jvxBool isInvite) override;
 	void setHost(IjvxHiddenInterface* hHostArg) { hHost = hHostArg; };
 
-	jvxErrorType forward_text_command(const char* command, IjvxObject* priObj, jvxApiString& astr);
+	jvxErrorType forward_text_command(const char* command, AYF::IjvxObject* priObj, jvxApiString& astr);
 
 	// ===============================================================================================
 	// Interface to act as an additional frontend

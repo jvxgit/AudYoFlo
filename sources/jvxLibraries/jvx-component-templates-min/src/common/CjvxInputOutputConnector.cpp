@@ -50,7 +50,7 @@ CjvxInputOutputConnector::~CjvxInputOutputConnector()
 	
 
 	jvxErrorType 
-		CjvxInputOutputConnector::lds_activate(IjvxDataProcessor* theDataProc, IjvxObject* theObjRef,
+		CjvxInputOutputConnector::lds_activate(IjvxDataProcessor* theDataProc, AYF::IjvxObject* theObjRef,
 		IjvxConnectorFactory* myPar, IjvxConnectionMaster* master, std::string descror,
 		IjvxInputConnector* icon, IjvxOutputConnector* ocon
 #ifdef JVX_GLOBAL_BUFFERING_VERBOSE
@@ -519,10 +519,10 @@ CjvxInputOutputConnector::~CjvxInputOutputConnector()
 	}	
 
 	jvxErrorType
-		CjvxInputOutputConnector::_reference_component(IjvxObject** objRefRet,jvxApiString* lContext)
+		CjvxInputOutputConnector::_reference_component(AYF::IjvxObject** objRefRet,jvxApiString* lContext)
 	{
 		jvxComponentIdentification cpId;
-		IjvxObject* objRef = nullptr;
+		AYF::IjvxObject* objRef = nullptr;
 		if(_common_set_io_common.myParent)
 		{
 			_common_set_io_common.myParent->request_reference_object(objRefRet);
@@ -533,7 +533,7 @@ CjvxInputOutputConnector::~CjvxInputOutputConnector()
 	}
 
 	jvxErrorType
-		CjvxInputOutputConnector::_return_reference_component(IjvxObject* objRefRet)
+		CjvxInputOutputConnector::_return_reference_component(AYF::IjvxObject* objRefRet)
 	{
 		if (_common_set_io_common.myParent)
 		{

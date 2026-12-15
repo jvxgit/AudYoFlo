@@ -689,7 +689,7 @@ void
 }
 
 void
-configureAudio::inform_internals_have_changed(const jvxComponentIdentification& tp, IjvxObject* theObj, jvxPropertyCategoryType cat, jvxSize propId, 
+configureAudio::inform_internals_have_changed(const jvxComponentIdentification& tp, AYF::IjvxObject* theObj, jvxPropertyCategoryType cat, jvxSize propId, 
 	bool onlyContent, const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose purpose)
 {
 	if((purpose == JVX_PROPERTY_CALL_PURPOSE_INTERNAL_PASS)||

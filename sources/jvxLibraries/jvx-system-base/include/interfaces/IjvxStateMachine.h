@@ -13,7 +13,7 @@ public:
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxHiddenInterface* hostRef) = 0;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* owner = NULL) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* owner = NULL) = 0;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION activate() = 0;
 
@@ -23,7 +23,7 @@ public:
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION terminate() = 0;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION owner(IjvxObject** dependsOn) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION owner(AYF::IjvxObject** dependsOn) = 0;
 };
 
 // This is the level of CjvxObject

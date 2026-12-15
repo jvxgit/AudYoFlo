@@ -36,7 +36,7 @@ CjvxSpNSpeaker2Binaural::~CjvxSpNSpeaker2Binaural()
 } 
 
 jvxErrorType
-CjvxSpNSpeaker2Binaural::select(IjvxObject* owner)
+CjvxSpNSpeaker2Binaural::select(AYF::IjvxObject* owner)
 {
 	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::select(owner);
 	if (res == JVX_NO_ERROR)

@@ -58,7 +58,7 @@ public:
 	JVX_CALLINGCONVENTION CjvxAudioAndroidTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE);
 	JVX_CALLINGCONVENTION ~CjvxAudioAndroidTechnology();
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* owner)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* owner)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION unselect()override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION activate()override;

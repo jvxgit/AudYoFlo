@@ -79,7 +79,7 @@ CjvxBareNodeNio::activate()
 				_common_set_conn_factory.output_connectors[newElmOut.theConnector] = newElmOut;
 			}
 		}
-		res = CjvxConnectorFactory::_activate_factory(static_cast<IjvxObject*>(this));
+		res = CjvxConnectorFactory::_activate_factory(static_cast<AYF::IjvxObject*>(this));
 
 		if (res != JVX_NO_ERROR)
 		{

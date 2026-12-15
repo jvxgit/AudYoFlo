@@ -7,7 +7,7 @@ CjvxFullMasterDevice::CjvxFullMasterDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLA
 {
 	_common_set.theComponentType.unselected(tpComp);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDevice*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 };
 
 CjvxFullMasterDevice::~CjvxFullMasterDevice()
@@ -24,7 +24,7 @@ CjvxFullMasterDevice::activate()
 		CjvxFullMasterDevice_genpcg::allocate_all();
 		CjvxFullMasterDevice_genpcg::register_all(static_cast<CjvxProperties*>(this));
 
-		JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<IjvxObject*>(this), "default",
+		JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<AYF::IjvxObject*>(this), "default",
 			static_cast<IjvxConnectionMaster*>(this), _common_set.theModuleName.c_str());
 		JVX_ACTIVATE_DEFAULT_ONE_CONNECTOR_MASTER(static_cast<CjvxObject*>(this), "default");
 	}
@@ -75,7 +75,7 @@ jvxErrorType
 CjvxFullMasterDevice::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
 	jvxErrorType res = neg_input._negotiate_connect_icon(_common_set_icon.theData_in,
-		static_cast<IjvxObject*>(this),
+		static_cast<AYF::IjvxObject*>(this),
 		_common_set_io_common.descriptor.c_str()
 		JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	if (res == JVX_NO_ERROR)
@@ -101,7 +101,7 @@ CjvxFullMasterDevice::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHand
 
 		// There is only room to negotiate 
 		res = neg_output._negotiate_transfer_backward_ocon(ld,
-			&_common_set_ocon.theData_out, static_cast<IjvxObject*>(this), NULL
+			&_common_set_ocon.theData_out, static_cast<AYF::IjvxObject*>(this), NULL
 			JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 		if (res == JVX_NO_ERROR)
 		{

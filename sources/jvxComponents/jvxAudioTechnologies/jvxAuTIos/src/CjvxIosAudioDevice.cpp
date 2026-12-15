@@ -27,7 +27,7 @@ CjvxIosAudioDevice::CjvxIosAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) 
 	_common_set_audio_device.formats.push_back(JVX_DATAFORMAT_DATA);
 	_common_set_audio_device.formats.push_back(JVX_DATAFORMAT_16BIT_LE);
 
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 }
 
 // ===============================================================================
@@ -55,7 +55,7 @@ CjvxIosAudioDevice::init(jvxSize idPort, CjvxIosAudioTechnology* par)
 // ===============================================================================
 
 jvxErrorType
-CjvxIosAudioDevice::select(IjvxObject* theOwner)
+CjvxIosAudioDevice::select(AYF::IjvxObject* theOwner)
 {
 	jvxErrorType res = AYF::CjvxAudioDevice::select(theOwner);
 	if (res == JVX_NO_ERROR)

@@ -375,7 +375,7 @@ CjvxObject::_system_about_to_shutdown()
 }
 
 jvxErrorType
-CjvxObject::_select(IjvxObject* newOwner)
+CjvxObject::_select(AYF::IjvxObject* newOwner)
 {
 	jvxErrorType resL = CjvxObjectMin::_select(newOwner);
 	if (resL == JVX_NO_ERROR)

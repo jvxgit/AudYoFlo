@@ -12,7 +12,7 @@ public:
 	{
 	public:
 		jvxBool detectLoop;
-		IjvxObject* object;
+		AYF::IjvxObject* object;
 		std::string descriptor;
 		IjvxConnectorFactory* myParent;
 		jvxSize myRuntimeId;
@@ -43,7 +43,7 @@ public:
 
 public:
 	CjvxCommonNVtask(jvxSize ctxId, const char* descr, IjvxConnectorFactory* par, 
-		IjvxConnectionMaster* aM, IjvxObject* objRef, jvxSize ctxtSubId);
+		IjvxConnectionMaster* aM, AYF::IjvxObject* objRef, jvxSize ctxtSubId);
 
 	void _modify_ctxtid(jvxSize cxtIdArg);
 	jvxErrorType _descriptor_connector(jvxApiString* str);

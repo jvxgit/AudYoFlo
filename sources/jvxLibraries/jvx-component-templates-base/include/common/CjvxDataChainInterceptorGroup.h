@@ -103,7 +103,7 @@ private:
 	// jvxDataConnectionsObjectIdentification object_id;
 
 	//! Object to realize a thread instance with member function callbacks
-	IjvxObject* theThreadObj;
+	AYF::IjvxObject* theThreadObj;
 
 	//! Handle to realize a thread instance with member function callbacks
 	IjvxThreads* theThreadHandle;
@@ -141,7 +141,7 @@ private:
 
 public:
 	CjvxDataChainInterceptorGroup(
-		IjvxConnectorFactory* myParentRef, IjvxObject* objPar,
+		IjvxConnectorFactory* myParentRef, AYF::IjvxObject* objPar,
 		const std::string& name_connection,
 		const std::string& name_bridge,
 		jvxSize cnt_interceptor,

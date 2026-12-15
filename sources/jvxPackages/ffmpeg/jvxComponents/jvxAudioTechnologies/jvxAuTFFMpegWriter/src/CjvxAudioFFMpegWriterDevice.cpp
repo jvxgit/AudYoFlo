@@ -14,7 +14,7 @@ CjvxAudioFFMpegWriterDevice::CjvxAudioFFMpegWriterDevice(JVX_CONSTRUCTOR_ARGUMEN
 	_common_set_properties.moduleReference = _common_set.theModuleName;
 	//_config.reportMissedCallbacks = false;
 
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 }
 
 
@@ -192,7 +192,7 @@ CjvxAudioFFMpegWriterDevice::init_parameters(
 		}
 	}
 
-	_common_set_min.theOwner = static_cast<IjvxObject*>(parentTech);
+	_common_set_min.theOwner = static_cast<AYF::IjvxObject*>(parentTech);
 	return res;
 }
 
@@ -244,7 +244,7 @@ CjvxAudioFFMpegWriterDevice::get_last_error()
 // =============================================================================
 
 jvxErrorType
-CjvxAudioFFMpegWriterDevice::select(IjvxObject* owner)
+CjvxAudioFFMpegWriterDevice::select(AYF::IjvxObject* owner)
 {
 	jvxErrorType res = AYF::CjvxAudioDevice::select(owner);
 	if (res == JVX_NO_ERROR)

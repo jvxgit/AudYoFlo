@@ -20,7 +20,7 @@ public:
 
 	// ===================================================
 
-	jvxErrorType select(IjvxObject* owner)override;
+	jvxErrorType select(AYF::IjvxObject* owner)override;
 	jvxErrorType unselect()override;
 
 	// ===================================================

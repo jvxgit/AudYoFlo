@@ -1354,7 +1354,7 @@ CjvxGenericWrapperDevice::description_property(
 
 jvxErrorType
 CjvxGenericWrapperDevice::request_takeover_property(jvxCallManagerProperties& callGate,
-	const jvxComponentIdentification& thisismytype, IjvxObject* thisisme, jvxHandle* fld, jvxSize numElements,
+	const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme, jvxHandle* fld, jvxSize numElements,
 	jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent, jvxPropertyCategoryType cat, jvxSize propId)
 {
 	jvxSize i;

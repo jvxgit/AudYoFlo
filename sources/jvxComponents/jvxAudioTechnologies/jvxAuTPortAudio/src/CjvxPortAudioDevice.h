@@ -54,7 +54,7 @@ private:
 			IjvxToolsHost* theToolsHost;
 			struct
 			{
-				IjvxObject* object;
+				AYF::IjvxObject* object;
 				IjvxThreadController* hdl;
 			} coreHdl;
 

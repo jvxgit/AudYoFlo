@@ -126,7 +126,7 @@ feature_class_selected_component(const jvxComponentIdentification& tp, jvxBitFie
  */
 jvxErrorType
 select_component(jvxComponentIdentification& tp, jvxSize idx,
-	IjvxObject* theOwner, jvxBool extend_if_necessary, jvxComponentType tpRemap) override
+	AYF::IjvxObject* theOwner, jvxBool extend_if_necessary, jvxComponentType tpRemap) override
 {
 	return this->_select_component(tp, idx, theOwner, extend_if_necessary, tpRemap);
 }
@@ -211,13 +211,13 @@ return_hidden_interface_selected_component(const jvxComponentIdentification& tp,
 // ======================================================================
 
 jvxErrorType
-request_object_selected_component(const jvxComponentIdentification& tp, IjvxObject** theObj) override
+request_object_selected_component(const jvxComponentIdentification& tp, AYF::IjvxObject** theObj) override
 {
 	return this->_request_object_selected_component(tp, theObj);
 }
 
 jvxErrorType
-return_object_selected_component(const jvxComponentIdentification& tp, IjvxObject* theObj) override
+return_object_selected_component(const jvxComponentIdentification& tp, AYF::IjvxObject* theObj) override
 {
 	return this->_return_object_selected_component(tp, theObj);
 }

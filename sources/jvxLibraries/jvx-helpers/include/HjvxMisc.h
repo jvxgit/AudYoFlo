@@ -1018,11 +1018,11 @@ jvxErrorType jvxSequencerElementType_decode(jvxSequencerElementType& tp, const s
 jvxErrorType jvxSequencerQueueType_decode(jvxSequencerQueueType& tp, const std::string& txt);
 
 void jvx_request_interfaceToObject(IjvxInterfaceReference* toadd, 
-	IjvxObject** theObj, 
+	AYF::IjvxObject** theObj, 
 	jvxComponentIdentification* tp, 
 	jvxApiString* descror,
 	jvxApiString* descrion = NULL);
-void jvx_return_interfaceToObject(IjvxInterfaceReference* toadd, IjvxObject* theObj);
+void jvx_return_interfaceToObject(IjvxInterfaceReference* toadd, AYF::IjvxObject* theObj);
 
 void jvx_commonConnectorToObjectDescription(IjvxCommonConnector* in_con, std::string& txt, const std::string& str);
 void jvx_connectionmasterToObjectDescription(IjvxConnectionMaster* mas, std::string& txt, const std::string& str);
@@ -1068,14 +1068,14 @@ typedef struct
 #ifdef __cplusplus
 
 #ifndef JVX_CPLUSPLUS_NO_STD_FUNCTION
-void jvx_runAllActiveMainComponents(IjvxHost* hostRef, std::function<void(IjvxObject* theOwner, IjvxHiddenInterface* iface)> func);
+void jvx_runAllActiveMainComponents(IjvxHost* hostRef, std::function<void(AYF::IjvxObject* theOwner, IjvxHiddenInterface* iface)> func);
 #endif
 
 jvxErrorType jvx_activateObjectInModule(
 	IjvxHost* hHostRef, 
 	jvxComponentIdentification& tp, 
 	const std::string& refModuleName, 
-	IjvxObject* theOwner = nullptr,
+	AYF::IjvxObject* theOwner = nullptr,
 	jvxBool extend_if_necessary = false,
 	const std::string& attach_name = "",
 	jvxBool attachUId = false,
@@ -1298,7 +1298,7 @@ jvxErrorType jvx_findValueHttpQuery(std::vector<std::string>& qList, std::string
 std::string jvx_getCallProtStringLocalError(IjvxCallProt* fdb);
 std::string jvx_getCallProtStringNextErrorTree(IjvxCallProt* fdb, jvxBool& err);
 
-void jvx_getCallProtObject(IjvxCallProt* fdb, IjvxObject* object, const char* conn, const char* origin, const char* context = NULL, const char* comment = NULL);
+void jvx_getCallProtObject(IjvxCallProt* fdb, AYF::IjvxObject* object, const char* conn, const char* origin, const char* context = NULL, const char* comment = NULL);
 void jvx_getCallProtConnector(IjvxCallProt* fdb, IjvxCommonConnector* refto, const char* origin);
 void jvx_getCallProtNoLink(IjvxCallProt* fdb, const std::string& txt_orig, const char* origin, const char* ctxt, const char* comment);
 void jvx_getCallProtFactoryMaster(IjvxCallProt* fdb, IjvxConnectionMasterFactory* refto, const char* origin);
@@ -1326,8 +1326,8 @@ jvxErrorType jvx_add_default_sequence_sequencer(IjvxSequencer* theSequencer,
 void jvx_select_next_avail_slot(IjvxHost* host, jvxComponentType tp, jvxComponentIdentification* tps);
 
 jvxErrorType jvx_activateComponentAsOwnerDevice(IjvxHost* theHostHdl,
-	jvxComponentType tpTech,const std::string& cpTag, IjvxObject*& theObjHdl,
-	jvxComponentIdentification& theObjId, IjvxObject* thisisme);
+	jvxComponentType tpTech,const std::string& cpTag, AYF::IjvxObject*& theObjHdl,
+	jvxComponentIdentification& theObjId, AYF::IjvxObject* thisisme);
 
 jvxErrorType jvx_deactivateComponentAsOwnerDevice(IjvxHost* theHostHdl,
 	jvxComponentIdentification& theObjId);
@@ -1549,7 +1549,7 @@ class jvxrtst_backup
 
 public:
 	IjvxToolsHost* theToolsHost = nullptr;
-	IjvxObject* theTextLogger_obj = nullptr;
+	AYF::IjvxObject* theTextLogger_obj = nullptr;
 	IjvxTextLog* theTextLogger_hdl = nullptr;
 	std::string theModuleName;
 	jvxostream jvxos;

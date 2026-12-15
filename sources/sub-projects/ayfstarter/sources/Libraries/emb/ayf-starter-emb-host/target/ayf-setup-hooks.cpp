@@ -3,7 +3,7 @@
 
 const jvxModuleOnStart componentsOnLoad_automation[] =
 {
-	{"ayfATTypical",[](IjvxObject* obj, jvxStateSwitch sw)
+	{"ayfATTypical",[](AYF::IjvxObject* obj, jvxStateSwitch sw)
 	{
 		switch (sw)
 		{

@@ -47,7 +47,7 @@ public:
 	virtual void inform_about_to_shutdown()override;
 
 	virtual void inform_internals_have_changed(const jvxComponentIdentification& tp,
-		IjvxObject* theObj,
+		AYF::IjvxObject* theObj,
 		jvxPropertyCategoryType cat,
 		jvxSize propId,
 		bool onlyContent,

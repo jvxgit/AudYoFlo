@@ -200,7 +200,7 @@ CjvxOutputConnectorCore::_disconnect_connect_ocon(const jvxChainConnectArguments
 jvxErrorType
 CjvxOutputConnectorCore::_test_connect_ocon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<IjvxObject*>(_common_set_io_common_ptr->_common_set_io_common.object),
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<AYF::IjvxObject*>(_common_set_io_common_ptr->_common_set_io_common.object),
 		_common_set_io_common_ptr->_common_set_io_common.descriptor.c_str(), "Leaving single default CjvxInputOutputConnector output connector");
 	JVX_CONNECTION_FEEDBACK_ON_ENTER_LINKDATA_TEXT_O(fdb, (&_common_set_ocon.theData_out));
 

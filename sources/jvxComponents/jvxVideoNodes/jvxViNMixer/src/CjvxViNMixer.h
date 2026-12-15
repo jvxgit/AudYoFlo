@@ -86,7 +86,7 @@ public:
 	JVX_CALLINGCONVENTION CjvxViNMixer(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE);
 	virtual JVX_CALLINGCONVENTION ~CjvxViNMixer();
 
-	jvxErrorType select(IjvxObject* owner) override;
+	jvxErrorType select(AYF::IjvxObject* owner) override;
 	jvxErrorType unselect() override;
 
 	// ===========================================================================================

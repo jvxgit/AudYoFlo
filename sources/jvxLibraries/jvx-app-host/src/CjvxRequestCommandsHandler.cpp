@@ -236,7 +236,7 @@ CjvxRequestCommandsHandler::request_command_in_main_thread(CjvxReportCommandRequ
 	jvxReportCommandRequest req = request->request();
 	jvxComponentIdentification cp;
 	jvxCBitField prio = 0;
-	IjvxObject* theObj = NULL;
+	AYF::IjvxObject* theObj = NULL;
 	IjvxInterfaceFactory* theFac = NULL;
 	jvxComponentIdentification cpId = request->origin();
 	jvxSize schedId = JVX_SIZE_UNSELECTED;

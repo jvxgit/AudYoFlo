@@ -3,7 +3,7 @@
 
 #include "jvx.h"
 
-JVX_INTERFACE IjvxLogRemoteHandler: public IjvxObject
+JVX_INTERFACE IjvxLogRemoteHandler: public AYF::IjvxObject
 {
 public:
 	virtual ~IjvxLogRemoteHandler() {};

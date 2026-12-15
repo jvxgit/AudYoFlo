@@ -468,7 +468,7 @@ CjvxExternalCall::CjvxExternalCall(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 {
 	this->_common_set.theComponentType.unselected(JVX_COMPONENT_EXTERNAL_CALL);
 	this->_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxExternalCall*>(this));
-	this->_common_set.thisisme = static_cast<IjvxObject*>(this);
+	this->_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 #ifdef VERBOSE
 	std::cout << "Starting Matlab Call Handler Object" << std::endl;

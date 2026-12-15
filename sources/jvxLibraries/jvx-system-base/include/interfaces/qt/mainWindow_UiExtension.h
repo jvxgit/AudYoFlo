@@ -134,7 +134,7 @@ public:
 	virtual jvxErrorType report_command_request(const CjvxReportCommandRequest& req) = 0;
 
 	virtual void inform_internals_have_changed(const jvxComponentIdentification& tp,
-		IjvxObject* theObj,
+		AYF::IjvxObject* theObj,
 		jvxPropertyCategoryType cat,
 		jvxSize propId,
 		bool onlyContent,

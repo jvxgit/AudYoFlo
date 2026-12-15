@@ -37,7 +37,7 @@ jvxErrorType
 CjvxAuNMeasureIr2Dev::system_ready()
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxObject* theHostObj = NULL;
+	AYF::IjvxObject* theHostObj = NULL;
 	IjvxHost* theHostHdl = NULL;
 	jvxComponentIdentification cpHost;
 	jvxComponentIdentification cpDev;
@@ -51,7 +51,7 @@ CjvxAuNMeasureIr2Dev::system_ready()
 			res = jvx_activateComponentAsOwnerDevice(theHostHdl,
 				JVX_COMPONENT_SIGNAL_PROCESSING_TECHNOLOGY,
 				"signal_processing_technology/CjvxSignalProcessingTechnologyDeploy",
-				theObjDeployHdl, theObjDeployId, static_cast<IjvxObject*>(this));
+				theObjDeployHdl, theObjDeployId, static_cast<AYF::IjvxObject*>(this));
 			assert(res == JVX_NO_ERROR);
 
 			theObjDeployHdl->request_specialization(reinterpret_cast<jvxHandle**>(&theObjDeployDev), &cpDev, NULL);
@@ -85,7 +85,7 @@ jvxErrorType
 CjvxAuNMeasureIr2Dev::system_about_to_shutdown()
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxObject* theHostObj = NULL;
+	AYF::IjvxObject* theHostObj = NULL;
 	IjvxHost* theHostHdl = NULL;
 	jvxComponentIdentification cpHost;
 	_common_set_min.theHostRef->object_hidden_interface(&theHostObj);

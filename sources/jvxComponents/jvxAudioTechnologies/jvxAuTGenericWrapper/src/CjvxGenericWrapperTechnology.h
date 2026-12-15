@@ -41,7 +41,7 @@ private:
 	jvxSize inPropCallId;
 	struct oneTechnologyElement
 	{
-		IjvxObject* theObj = nullptr;
+		AYF::IjvxObject* theObj = nullptr;
 		AYF::CjvxAudioTechnology* theTech = nullptr;
 		std::string name;
 		jvxSize id = JVX_SIZE_UNSELECTED;
@@ -71,7 +71,7 @@ public:
 
 	virtual ~CjvxGenericWrapperTechnology();
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* theOwner)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* theOwner)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION unselect()override;
 

@@ -79,7 +79,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION request_takeover_property(
 		jvxCallManagerProperties& callGate,
 		const jvxComponentIdentification& tpFrom,
-		IjvxObject* objFrom,
+		AYF::IjvxObject* objFrom,
 		jvxHandle* fld,
 		jvxSize numElements,
 		jvxDataFormat format,

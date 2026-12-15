@@ -122,7 +122,7 @@ CjvxComponentHostTools::_identification_tool(const jvxComponentIdentification& t
 	
 jvxErrorType 
 CjvxComponentHostTools::_reference_tool(const jvxComponentIdentification& tp, 
-	IjvxObject** theObject, jvxSize filter_id,
+	AYF::IjvxObject** theObject, jvxSize filter_id,
 	const char* filter_descriptor, 
 	jvxBitField filter_stateMask,
 	IjvxReferenceSelector* decider)
@@ -202,7 +202,7 @@ CjvxComponentHostTools::_reference_tool(const jvxComponentIdentification& tp,
 								_common_set_types.registeredTechnologyTypes[idxSelect].technologyInstances.selTech[tp.slotid].theHandle_shortcut_tech->request_device(filter_id, &theDevice);
 								if (theDevice)
 								{
-									*theObject = static_cast<IjvxObject*>(theDevice);
+									*theObject = static_cast<AYF::IjvxObject*>(theDevice);
 									res = JVX_NO_ERROR;
 								}
 								else
@@ -263,7 +263,7 @@ CjvxComponentHostTools::_reference_tool(const jvxComponentIdentification& tp,
 
 											if (jvx_compareStringsWildcard(filter_descriptor, txt))
 											{
-												*theObject = static_cast<IjvxObject*>(theDevice);
+												*theObject = static_cast<AYF::IjvxObject*>(theDevice);
 												res = JVX_NO_ERROR;
 												break;
 											}
@@ -272,7 +272,7 @@ CjvxComponentHostTools::_reference_tool(const jvxComponentIdentification& tp,
 										{
 											if (cnt == filter_id)
 											{
-												*theObject = static_cast<IjvxObject*>(theDevice);
+												*theObject = static_cast<AYF::IjvxObject*>(theDevice);
 												res = JVX_NO_ERROR;
 												break;
 											}
@@ -473,7 +473,7 @@ CjvxComponentHostTools::_reference_tool(const jvxComponentIdentification& tp,
 jvxErrorType 
 CjvxComponentHostTools::_return_reference_tool(
 	const jvxComponentIdentification& tp,
-	IjvxObject* theObject)
+	AYF::IjvxObject* theObject)
 {
 	jvxErrorType res = JVX_ERROR_ELEMENT_NOT_FOUND;
 	jvxSize i;
@@ -521,7 +521,7 @@ CjvxComponentHostTools::_return_reference_tool(
 					{
 						IjvxDevice* theDevice = NULL;
 						_common_set_types.registeredTechnologyTypes[idxSelect].technologyInstances.selTech[tp.slotid].theHandle_shortcut_tech->request_device(i, &theDevice);
-						if (theObject == static_cast<IjvxObject*>(theDevice))
+						if (theObject == static_cast<AYF::IjvxObject*>(theDevice))
 						{
 							res = JVX_NO_ERROR;
 							break;
@@ -598,7 +598,7 @@ CjvxComponentHostTools::_return_reference_tool(
 	return(res);
 }
 jvxErrorType 
-CjvxComponentHostTools::_instance_tool(jvxComponentType tp, IjvxObject** theObject, 
+CjvxComponentHostTools::_instance_tool(jvxComponentType tp, AYF::IjvxObject** theObject, 
 	jvxSize filter_id, const char* filter_descriptor)
 {
 	jvxErrorType res = JVX_ERROR_ID_OUT_OF_BOUNDS;
@@ -730,7 +730,7 @@ CjvxComponentHostTools::_instance_tool(jvxComponentType tp, IjvxObject** theObje
 				{
 					if (this->_common_set_host.otherComponents.availableOtherComponents[i].common.linkage.funcInit && this->_common_set_host.otherComponents.availableOtherComponents[i].common.linkage.funcTerm)
 					{
-						IjvxObject* locObject = NULL;
+						AYF::IjvxObject* locObject = NULL;
 						res = this->_common_set_host.otherComponents.availableOtherComponents[i].common.linkage.funcInit(&locObject,
 							NULL, this->_common_set_host.otherComponents.availableOtherComponents[i].theObj_single);
 						if (res == JVX_NO_ERROR)
@@ -833,7 +833,7 @@ CjvxComponentHostTools::_instance_tool(jvxComponentType tp, IjvxObject** theObje
 }
 	
 jvxErrorType 
-CjvxComponentHostTools::_return_instance_tool(jvxComponentType tp, IjvxObject* theObject, jvxSize filter_id, const char* filter_descriptor)
+CjvxComponentHostTools::_return_instance_tool(jvxComponentType tp, AYF::IjvxObject* theObject, jvxSize filter_id, const char* filter_descriptor)
 {
 	jvxErrorType res = JVX_ERROR_ID_OUT_OF_BOUNDS;
 	int numRet = 0;
@@ -966,7 +966,7 @@ CjvxComponentHostTools::_return_instance_tool(jvxComponentType tp, IjvxObject* t
 			{
 				if (this->_common_set_host.otherComponents.availableOtherComponents[i].common.allowsMultiObjects)
 				{
-					std::vector<IjvxObject*>::iterator elm = this->_common_set_host.otherComponents.availableOtherComponents[i].leased.begin();
+					std::vector<AYF::IjvxObject*>::iterator elm = this->_common_set_host.otherComponents.availableOtherComponents[i].leased.begin();
 					for (; elm != this->_common_set_host.otherComponents.availableOtherComponents[i].leased.end(); elm++)
 					{
 						if (*elm == theObject)
@@ -1005,7 +1005,7 @@ CjvxComponentHostTools::_return_instance_tool(jvxComponentType tp, IjvxObject* t
 // ============================================================================================================
 
 jvxErrorType 
-CjvxComponentHostTools::map_reference_tool(const jvxComponentIdentification& tp, IjvxObject** theObject, jvxSize filter_id,
+CjvxComponentHostTools::map_reference_tool(const jvxComponentIdentification& tp, AYF::IjvxObject** theObject, jvxSize filter_id,
 	const char* filter_descriptor, jvxBitField filter_stateMask ,
 	IjvxReferenceSelector* decider )
 {
@@ -1016,7 +1016,7 @@ CjvxComponentHostTools::map_reference_tool(const jvxComponentIdentification& tp,
 
 jvxErrorType 
 CjvxComponentHostTools::map_return_reference_tool(const jvxComponentIdentification& tp,
-	IjvxObject* theObject)
+	AYF::IjvxObject* theObject)
 {
 	return _return_reference_tool(tp, theObject);
 }

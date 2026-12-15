@@ -30,7 +30,7 @@ CjvxConsoleHost_be_drivehost::report_simple_text_message(const char* txtptr, jvx
 }
 
 jvxErrorType
-CjvxConsoleHost_be_drivehost::report_internals_have_changed(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+CjvxConsoleHost_be_drivehost::report_internals_have_changed(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 	jvxPropertyCategoryType cat, jvxSize propId, bool onlyContent, jvxSize offs_start, jvxSize numE, 
 	const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose callpurpose)
 {
@@ -67,7 +67,7 @@ CjvxConsoleHost_be_drivehost::report_internals_have_changed(const jvxComponentId
 }
 
 jvxErrorType
-CjvxConsoleHost_be_drivehost::report_take_over_property(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+CjvxConsoleHost_be_drivehost::report_take_over_property(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 	jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent,
 	jvxPropertyCategoryType cat, jvxSize propId, const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose callpurpose )
 {
@@ -626,7 +626,7 @@ CjvxConsoleHost_be_drivehost::process_event(TjvxEventLoopElement* theQueueElemen
 		jvxReportCommandRequest req = request->request();
 		jvxComponentIdentification cp;
 		jvxCBitField prio = 0;
-		IjvxObject* theObj = NULL;
+		AYF::IjvxObject* theObj = NULL;
 		IjvxInterfaceFactory* theFac = NULL;
 		jvxComponentIdentification cpId = request->origin();
 		jvxSize schedId = JVX_SIZE_UNSELECTED;

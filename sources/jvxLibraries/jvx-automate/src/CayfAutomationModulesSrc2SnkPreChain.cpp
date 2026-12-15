@@ -146,7 +146,7 @@ namespace CayfAutomationModules
 	}
 
 	jvxErrorType
-		CayfAutomationModulesSrc2SnkPreChain::pre_run_chain_prepare(IjvxObject* obj_dev, IayfEstablishedProcessesCommon* sglElmPtr)
+		CayfAutomationModulesSrc2SnkPreChain::pre_run_chain_prepare(AYF::IjvxObject* obj_dev, IayfEstablishedProcessesCommon* sglElmPtr)
 	{
 		jvxErrorType res = JVX_NO_ERROR;
 

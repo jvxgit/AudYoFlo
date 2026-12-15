@@ -19,7 +19,7 @@ CjvxAudioAndroidTechnology::~CjvxAudioAndroidTechnology()
 // =========================================================================================
 
 jvxErrorType
-CjvxAudioAndroidTechnology::select(IjvxObject* owner)
+CjvxAudioAndroidTechnology::select(AYF::IjvxObject* owner)
 {
 	jvxErrorType res = AYF::CjvxTemplateTechnology<CjvxAudioAndroidDevice>::select(owner);
 	if (res == JVX_NO_ERROR)

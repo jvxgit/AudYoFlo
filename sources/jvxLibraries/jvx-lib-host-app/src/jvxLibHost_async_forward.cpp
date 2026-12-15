@@ -35,7 +35,7 @@ jvxLibHost::request_command_fwd(const CjvxReportCommandRequest& request, jvxBool
 		jvxReportCommandBroadcastType broadcastType = request.broadcast();
 		jvxComponentIdentification cp;
 		jvxCBitField prio = 0;
-		IjvxObject* theObj = NULL;
+		AYF::IjvxObject* theObj = NULL;
 		IjvxInterfaceFactory* theFac = NULL;
 		jvxComponentIdentification cpId = request.origin();
 		jvxSize schedId = JVX_SIZE_UNSELECTED;

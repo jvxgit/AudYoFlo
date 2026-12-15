@@ -90,7 +90,7 @@ jvxLibHost::pixbuffer_local_create_cb(
 	
 		if (jvxComponentIdentification_decode(tdg->cpId, id) == JVX_NO_ERROR)
 		{
-			IjvxObject* theObj = nullptr;
+			AYF::IjvxObject* theObj = nullptr;
 			jPAD ident;
 			jvxCallManagerProperties callGate;
 
@@ -288,7 +288,7 @@ jvxLibHost::pixbuffer_local_destroy_cb(int64_t texture_id, void* priv_data)
 	retInterface<IjvxToolsHost>(hostRef->involvedHost.hHost, tools);
 
 
-	IjvxObject* theObj = nullptr;
+	AYF::IjvxObject* theObj = nullptr;
 	hostRef->involvedHost.hHost->request_object_selected_component(tdg->cpId, &theObj);
 	if (theObj)
 	{

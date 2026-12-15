@@ -58,7 +58,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION stop()override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION postprocess()override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION deactivate()override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* owner)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* owner)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION unselect()override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION set_property(

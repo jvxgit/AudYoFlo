@@ -6,9 +6,9 @@ namespace AYF {
 jvxErrorType
 CjvxComponentHost::static_local_select(IjvxHiddenInterface* theHinterface,
 	IjvxCoreStateMachine* theObjectSm,
-	IjvxObject* theObject,
+	AYF::IjvxObject* theObject,
 	const jvxComponentIdentification& tpId,
-	IjvxObject* theOwner)
+	AYF::IjvxObject* theOwner)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	assert(theObjectSm);
@@ -25,7 +25,7 @@ CjvxComponentHost::static_local_select(IjvxHiddenInterface* theHinterface,
 
 jvxErrorType
 CjvxComponentHost::static_local_unselect(IjvxHiddenInterface* theHinterface,
-	IjvxObject* theObject, const jvxComponentIdentification& tpIdOld,
+	AYF::IjvxObject* theObject, const jvxComponentIdentification& tpIdOld,
 	IjvxCoreStateMachine* theObjectSm, jvxComponentType tpRemapped)
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -1009,7 +1009,7 @@ CjvxComponentHost::_number_slots_component_system(const jvxComponentIdentificati
 				for (jvxSize i = 0; i < num; i++)
 				{
 					IjvxDataConnectionProcess* conProc = NULL;
-					IjvxObject* objRef = NULL;
+					AYF::IjvxObject* objRef = NULL;
 					jvxComponentIdentification tp;
 					datConns->reference_connection_process(i, &conProc);
 					conProc->object_hidden_interface(&objRef);
@@ -1049,7 +1049,7 @@ CjvxComponentHost::_number_slots_component_system(const jvxComponentIdentificati
 				for (jvxSize i = 0; i < num; i++)
 				{
 					IjvxDataConnectionGroup* conGrp = NULL;
-					IjvxObject* objRef = NULL;
+					AYF::IjvxObject* objRef = NULL;
 					jvxComponentIdentification tp;
 					datConns->reference_connection_group(i, &conGrp);
 					conGrp->object_hidden_interface(&objRef);
@@ -1805,7 +1805,7 @@ CjvxComponentHost::_feature_class_selected_component(const jvxComponentIdentific
  */
 jvxErrorType
 CjvxComponentHost::_select_component(jvxComponentIdentification& tp, jvxSize idx,
-	IjvxObject* theOwner, jvxBool extend_if_necessary, jvxComponentType tpRemap)
+	AYF::IjvxObject* theOwner, jvxBool extend_if_necessary, jvxComponentType tpRemap)
 {
 	jvxSize h;
 
@@ -1878,7 +1878,7 @@ CjvxComponentHost::_select_component(jvxComponentIdentification& tp, jvxSize idx
 					{
 						if (idx < elmIt_tech->technologyInstances.availableTechnologies.size())
 						{
-							IjvxObject* theHandle = NULL;
+							AYF::IjvxObject* theHandle = NULL;
 							IjvxTechnology* theTech = NULL;
 							if (elmIt_tech->technologyInstances.availableTechnologies[idx].common.allowsMultiObjects)
 							{
@@ -1896,7 +1896,7 @@ CjvxComponentHost::_select_component(jvxComponentIdentification& tp, jvxSize idx
 							}
 							else
 							{
-								theHandle = static_cast<IjvxObject*>(elmIt_tech->technologyInstances.availableTechnologies[idx].theHandle_single);
+								theHandle = static_cast<AYF::IjvxObject*>(elmIt_tech->technologyInstances.availableTechnologies[idx].theHandle_single);
 								theTech = elmIt_tech->technologyInstances.availableTechnologies[idx].theHandle_single;
 							}
 							if (res == JVX_NO_ERROR)
@@ -1911,7 +1911,7 @@ CjvxComponentHost::_select_component(jvxComponentIdentification& tp, jvxSize idx
 								{
 									IjvxHiddenInterface* theHinterface = static_cast<IjvxHiddenInterface*>(theTech);
 									IjvxCoreStateMachine* theObjectSm = static_cast<IjvxCoreStateMachine*>(theTech);
-									IjvxObject* theObject = static_cast<IjvxObject*>(theTech);
+									AYF::IjvxObject* theObject = static_cast<AYF::IjvxObject*>(theTech);
 									tp.uId = uid;
 
 									prerun_stateswitch(JVX_STATE_SWITCH_SELECT, tp);
@@ -2073,7 +2073,7 @@ CjvxComponentHost::_select_component(jvxComponentIdentification& tp, jvxSize idx
 
 										IjvxHiddenInterface* theHinterface = static_cast<IjvxHiddenInterface*>(theNewDevice);
 										IjvxCoreStateMachine* theObjectSm = static_cast<IjvxCoreStateMachine*>(theNewDevice);
-										IjvxObject* theObject = static_cast<IjvxObject*>(theNewDevice);
+										AYF::IjvxObject* theObject = static_cast<AYF::IjvxObject*>(theNewDevice);
 										tp.uId = uid;
 										prerun_stateswitch(JVX_STATE_SWITCH_SELECT, tp);
 										res = static_local_select(theHinterface, theObjectSm, theObject, tp, theOwner);
@@ -3032,7 +3032,7 @@ CjvxComponentHost::_unselect_selected_component(jvxComponentIdentification& tp)
 						{
 							IjvxHiddenInterface* theHinterface = static_cast<IjvxHiddenInterface*>(elmIt_tech->technologyInstances.selTech[tp.slotid].theHandle_shortcut_tech);
 							IjvxStateMachine* theObjectSm = static_cast<IjvxStateMachine*>(elmIt_tech->technologyInstances.selTech[tp.slotid].theHandle_shortcut_tech);
-							IjvxObject* theObject = static_cast<IjvxObject*>(elmIt_tech->technologyInstances.selTech[tp.slotid].theHandle_shortcut_tech);
+							AYF::IjvxObject* theObject = static_cast<AYF::IjvxObject*>(elmIt_tech->technologyInstances.selTech[tp.slotid].theHandle_shortcut_tech);
 
 							// =========================================================================
 							// Trying to set the sys_ptr interface via property - only where required.
@@ -3130,7 +3130,7 @@ CjvxComponentHost::_unselect_selected_component(jvxComponentIdentification& tp)
 							IjvxHiddenInterface* theHinterface = static_cast<IjvxHiddenInterface*>(
 								elmIt_dev->technologyInstances.selTech[tp.slotid].theHandle_shortcut_dev[tp.slotsubid].dev);
 							IjvxStateMachine* theObjectSm = static_cast<IjvxStateMachine*>(elmIt_dev->technologyInstances.selTech[tp.slotid].theHandle_shortcut_dev[tp.slotsubid].dev);
-							IjvxObject* theObject = static_cast<IjvxObject*>(elmIt_dev->technologyInstances.selTech[tp.slotid].theHandle_shortcut_dev[tp.slotsubid].dev);
+							AYF::IjvxObject* theObject = static_cast<AYF::IjvxObject*>(elmIt_dev->technologyInstances.selTech[tp.slotid].theHandle_shortcut_dev[tp.slotsubid].dev);
 
 							prerun_stateswitch(JVX_STATE_SWITCH_UNSELECT, tp);
 							res = static_local_unselect(theHinterface, theObject, tp, theObjectSm);
@@ -3708,7 +3708,7 @@ CjvxComponentHost::_return_hidden_interface_selected_component(const jvxComponen
 // ======================================================================
 
 jvxErrorType
-CjvxComponentHost::_request_object_selected_component(const jvxComponentIdentification& tp, IjvxObject** theObj)
+CjvxComponentHost::_request_object_selected_component(const jvxComponentIdentification& tp, AYF::IjvxObject** theObj)
 {
 
 	jvxErrorType res = JVX_ERROR_WRONG_STATE;
@@ -3732,7 +3732,7 @@ CjvxComponentHost::_request_object_selected_component(const jvxComponentIdentifi
 					{
 						if (theObj)
 						{
-							*theObj = static_cast<IjvxObject*>(elmIt_tech->technologyInstances.selTech[tp.slotid].theHandle_shortcut_tech);
+							*theObj = static_cast<AYF::IjvxObject*>(elmIt_tech->technologyInstances.selTech[tp.slotid].theHandle_shortcut_tech);
 						}
 						res = JVX_NO_ERROR;
 					}
@@ -3761,7 +3761,7 @@ CjvxComponentHost::_request_object_selected_component(const jvxComponentIdentifi
 						{
 							if (theObj)
 							{
-								*theObj = static_cast<IjvxObject*>(elmIt_dev->technologyInstances.selTech[tp.slotid].theHandle_shortcut_dev[tp.slotsubid].dev);
+								*theObj = static_cast<AYF::IjvxObject*>(elmIt_dev->technologyInstances.selTech[tp.slotid].theHandle_shortcut_dev[tp.slotsubid].dev);
 							}
 							res = JVX_NO_ERROR;
 						}
@@ -3800,7 +3800,7 @@ CjvxComponentHost::_request_object_selected_component(const jvxComponentIdentifi
 						{
 							if (theObj)
 							{
-								*theObj = static_cast<IjvxObject*>(elmIt_ep->instances.theHandle_shortcut[tp.slotid].obj);
+								*theObj = static_cast<AYF::IjvxObject*>(elmIt_ep->instances.theHandle_shortcut[tp.slotid].obj);
 							}
 							res = JVX_NO_ERROR;
 						}
@@ -3831,7 +3831,7 @@ CjvxComponentHost::_request_object_selected_component(const jvxComponentIdentifi
 						{
 							if (theObj)
 							{
-								*theObj = static_cast<IjvxObject*>(elmIt_si->instances.theHandle_shortcut[tp.slotid].obj);
+								*theObj = static_cast<AYF::IjvxObject*>(elmIt_si->instances.theHandle_shortcut[tp.slotid].obj);
 							}
 							res = JVX_NO_ERROR;
 						}
@@ -3923,9 +3923,9 @@ CjvxComponentHost::_request_object_selected_component(const jvxComponentIdentifi
 }
 
 jvxErrorType
-CjvxComponentHost::_return_object_selected_component(const jvxComponentIdentification& tp, IjvxObject* theObj)
+CjvxComponentHost::_return_object_selected_component(const jvxComponentIdentification& tp, AYF::IjvxObject* theObj)
 {
-	IjvxObject* theObjComp = NULL;
+	AYF::IjvxObject* theObjComp = NULL;
 
 	jvxErrorType res = JVX_ERROR_WRONG_STATE;
 	if (myState() == JVX_STATE_ACTIVE)
@@ -3947,7 +3947,7 @@ CjvxComponentHost::_return_object_selected_component(const jvxComponentIdentific
 				{
 					if (elmIt_tech->technologyInstances.selTech[tp.slotid].theHandle_shortcut_tech)
 					{
-						theObjComp = static_cast<IjvxObject*>(elmIt_tech->technologyInstances.selTech[tp.slotid].theHandle_shortcut_tech);
+						theObjComp = static_cast<AYF::IjvxObject*>(elmIt_tech->technologyInstances.selTech[tp.slotid].theHandle_shortcut_tech);
 					}
 					else
 					{
@@ -3973,7 +3973,7 @@ CjvxComponentHost::_return_object_selected_component(const jvxComponentIdentific
 					{
 						if (elmIt_dev->technologyInstances.selTech[tp.slotid].theHandle_shortcut_dev[tp.slotsubid].dev)
 						{
-							theObjComp = static_cast<IjvxObject*>(elmIt_dev->technologyInstances.selTech[tp.slotid].theHandle_shortcut_dev[tp.slotsubid].dev);
+							theObjComp = static_cast<AYF::IjvxObject*>(elmIt_dev->technologyInstances.selTech[tp.slotid].theHandle_shortcut_dev[tp.slotsubid].dev);
 						}
 						else
 						{
@@ -4009,7 +4009,7 @@ CjvxComponentHost::_return_object_selected_component(const jvxComponentIdentific
 					{
 						if (elmIt_ep->instances.theHandle_shortcut[tp.slotid].obj)
 						{
-							theObjComp = static_cast<IjvxObject*>(elmIt_ep->instances.theHandle_shortcut[tp.slotid].obj);
+							theObjComp = static_cast<AYF::IjvxObject*>(elmIt_ep->instances.theHandle_shortcut[tp.slotid].obj);
 						}
 						else
 						{
@@ -4041,7 +4041,7 @@ CjvxComponentHost::_return_object_selected_component(const jvxComponentIdentific
 					{
 						if (elmIt_si->instances.theHandle_shortcut[tp.slotid].obj)
 						{
-							theObjComp = static_cast<IjvxObject*>(elmIt_si->instances.theHandle_shortcut[tp.slotid].obj);
+							theObjComp = static_cast<AYF::IjvxObject*>(elmIt_si->instances.theHandle_shortcut[tp.slotid].obj);
 						}
 						else
 						{

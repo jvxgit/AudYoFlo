@@ -10,7 +10,7 @@ public:
 	{
 	};
 
-	jvxErrorType select(IjvxObject* theOwner) override
+	jvxErrorType select(AYF::IjvxObject* theOwner) override
 	{
 		jvxErrorType res = JVX_NO_ERROR;
 		res = T::select(theOwner);

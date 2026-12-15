@@ -98,7 +98,7 @@ textProcessor_core::generateCode(const std::string& outFilenameH, const std::str
 	streamH << "static " << MACRO_FUNCTION_RETURN_CALLCONVENTION << " requestExternalCallHandle(IjvxHiddenInterface* theHost, IjvxExternalCall** thePtr, jvxSize idx = 0, const char* filter_descriptor = NULL)" << std::endl;
 	streamH << "{" << std::endl;
 	streamH << "\t IjvxToolsHost* theTools = NULL;" << std::endl;
-	streamH << "\t IjvxObject* theObj = NULL;" << std::endl;
+	streamH << "\t AYF::IjvxObject* theObj = NULL;" << std::endl;
 	streamH << "\t jvxErrorType res = JVX_NO_ERROR;" << std::endl;
 	streamH << "\t *thePtr = NULL;" << std::endl;
 	streamH << "\t res = theHost->request_hidden_interface(JVX_INTERFACE_TOOLS_HOST, reinterpret_cast<jvxHandle**>(&theTools));" << std::endl;
@@ -118,12 +118,12 @@ textProcessor_core::generateCode(const std::string& outFilenameH, const std::str
 	streamH << "static " << MACRO_FUNCTION_RETURN_CALLCONVENTION << " returnExternalCallHandle(IjvxHiddenInterface* theHost, IjvxExternalCall* thePtr)" << std::endl;
 	streamH << "{" << std::endl;
 	streamH << "\t IjvxToolsHost* theTools = NULL;" << std::endl;
-	streamH << "\t IjvxObject* theObj = NULL;" << std::endl;
+	streamH << "\t AYF::IjvxObject* theObj = NULL;" << std::endl;
 	streamH << "\t jvxErrorType res = JVX_NO_ERROR;" << std::endl;
 	streamH << "\t res = theHost->request_hidden_interface(JVX_INTERFACE_TOOLS_HOST, reinterpret_cast<jvxHandle**>(&theTools));" << std::endl;
 	streamH << "\t if((res == JVX_NO_ERROR) && theTools)" << std::endl;
 	streamH << "\t {" << std::endl;
-	streamH << "\t\t res = theTools->return_reference_tool(JVX_COMPONENT_EXTERNAL_CALL, static_cast<IjvxObject*>(thePtr));" << std::endl;
+	streamH << "\t\t res = theTools->return_reference_tool(JVX_COMPONENT_EXTERNAL_CALL, static_cast<AYF::IjvxObject*>(thePtr));" << std::endl;
 	streamH << "\t\t theHost->return_hidden_interface(JVX_INTERFACE_TOOLS_HOST, reinterpret_cast<jvxHandle*>(theTools));" << std::endl;
 	streamH << "\t }" << std::endl;
 	streamH << "\t return(res);" << std::endl;

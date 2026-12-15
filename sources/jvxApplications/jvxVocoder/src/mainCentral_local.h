@@ -91,7 +91,7 @@ public:
 		return JVX_ERROR_UNSUPPORTED;
 	}
 
-	void inform_internals_have_changed(const jvxComponentIdentification& tp, IjvxObject* theObj, jvxPropertyCategoryType cat, jvxSize propId, bool onlyContent, 
+	void inform_internals_have_changed(const jvxComponentIdentification& tp, AYF::IjvxObject* theObj, jvxPropertyCategoryType cat, jvxSize propId, bool onlyContent, 
 		const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose purpose)override;
 
 	virtual jvxErrorType inform_sequencer_callback(jvxSize functionId)override;

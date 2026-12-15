@@ -18,14 +18,14 @@ enum class ayfHostBindingType
 	// AYF_HOST_BINDING_FULL_HOST,
 };
 
-typedef jvxErrorType(*ayf_register_object_host_fptr)(const char* nm, jvxApiString& nmAsRegistered, IjvxObject* regMe,
+typedef jvxErrorType(*ayf_register_object_host_fptr)(const char* nm, jvxApiString& nmAsRegistered, AYF::IjvxObject* regMe,
 	IjvxMinHost** hostOnReturn, IjvxConfigProcessor** cfgOnReturn);
-typedef jvxErrorType(*ayf_unregister_object_host_fptr)(IjvxObject* regMe);
-typedef jvxErrorType(*ayf_load_config_content_fptr)(IjvxObject* priObj, jvxConfigData** datOnReturn, const char* fName);
-typedef jvxErrorType(*ayf_release_config_content_fptr)(IjvxObject* priObj, jvxConfigData* datOnReturn);
-typedef jvxErrorType(*ayf_attach_component_module_fptr)(const char* nm, IjvxObject* priObj, IjvxObject* attachMe);
-typedef jvxErrorType(*ayf_detach_component_module_fptr)(const char* nm, IjvxObject* priObj);
-typedef jvxErrorType(*ayf_forward_text_command_fptr)(const char* command, IjvxObject* priObj, jvxApiString& astr);
+typedef jvxErrorType(*ayf_unregister_object_host_fptr)(AYF::IjvxObject* regMe);
+typedef jvxErrorType(*ayf_load_config_content_fptr)(AYF::IjvxObject* priObj, jvxConfigData** datOnReturn, const char* fName);
+typedef jvxErrorType(*ayf_release_config_content_fptr)(AYF::IjvxObject* priObj, jvxConfigData* datOnReturn);
+typedef jvxErrorType(*ayf_attach_component_module_fptr)(const char* nm, AYF::IjvxObject* priObj, AYF::IjvxObject* attachMe);
+typedef jvxErrorType(*ayf_detach_component_module_fptr)(const char* nm, AYF::IjvxObject* priObj);
+typedef jvxErrorType(*ayf_forward_text_command_fptr)(const char* command, AYF::IjvxObject* priObj, jvxApiString& astr);
 
 typedef jvxErrorType(*ayf_register_factory_host_fptr)(const char* nm, jvxApiString& nmAsRegistered,
 	IjvxExternalModuleFactory* regMe, int argc, const char* argv[]);

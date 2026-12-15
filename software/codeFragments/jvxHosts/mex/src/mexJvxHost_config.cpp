@@ -13,7 +13,7 @@ mexJvxHost::configurationFromFile(std::string fName, IjvxHost* theHost,IjvxTools
 	IjvxConfiguration* cfg = NULL;
 	std::string secName;
 	std::vector<std::string> warnings;
-	IjvxObject* cryptObj = NULL;
+	AYF::IjvxObject* cryptObj = NULL;
 	IjvxCrypt* cryptRef = NULL;
 	jvxCallManagerConfiguration callConf;
 	theTools->reference_tool(JVX_COMPONENT_CRYPT, &cryptObj, 0, NULL);
@@ -32,7 +32,7 @@ mexJvxHost::configurationFromFile(std::string fName, IjvxHost* theHost,IjvxTools
 
 	if(res == JVX_NO_ERROR)
 	{
-		IjvxObject* obj = NULL;
+		AYF::IjvxObject* obj = NULL;
 		IjvxConfigProcessor* cfgProc = NULL;
 
 		theTools->reference_tool(JVX_COMPONENT_CONFIG_PROCESSOR, &obj, 0, NULL);
@@ -164,7 +164,7 @@ mexJvxHost::configurationToFile(std::string& fName, IjvxHost* theHost, IjvxTools
 
 	if(res == JVX_NO_ERROR)
 	{
-		IjvxObject* obj = NULL;
+		AYF::IjvxObject* obj = NULL;
 		IjvxConfigProcessor* cfgProc = NULL;
 		IjvxConfiguration* cfg = NULL;
 		jvxConfigData* datTmp1 = NULL, * datTmp2 = NULL;
@@ -757,7 +757,7 @@ mexJvxHost::export_config_struct(int nlhs, mxArray* plhs[], int nrhs, const mxAr
 						involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_TOOLS_HOST, reinterpret_cast<jvxHandle**>(&theTools));
 						if (theTools)
 						{
-							IjvxObject* theCfgObj = NULL;
+							AYF::IjvxObject* theCfgObj = NULL;
 							theTools->reference_tool(JVX_COMPONENT_CONFIG_PROCESSOR, &theCfgObj, 0, NULL);
 							if (theCfgObj)
 							{
@@ -937,7 +937,7 @@ mexJvxHost::export_config_string(int nlhs, mxArray* plhs[], int nrhs, const mxAr
 						involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_TOOLS_HOST, reinterpret_cast<jvxHandle**>(&theTools));
 						if (theTools)
 						{
-							IjvxObject* theCfgObj = NULL;
+							AYF::IjvxObject* theCfgObj = NULL;
 							theTools->reference_tool(JVX_COMPONENT_CONFIG_PROCESSOR, &theCfgObj, 0, NULL);
 							if (theCfgObj)
 							{
@@ -1092,7 +1092,7 @@ mexJvxHost::convert_string_config_struct(int nlhs, mxArray* plhs[], int nrhs, co
 				involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_TOOLS_HOST, reinterpret_cast<jvxHandle**>(&theTools));
 				if (theTools)
 				{
-					IjvxObject* theCfgObj = NULL;
+					AYF::IjvxObject* theCfgObj = NULL;
 					theTools->reference_tool(JVX_COMPONENT_CONFIG_PROCESSOR, &theCfgObj, 0, NULL);
 					if (theCfgObj)
 					{

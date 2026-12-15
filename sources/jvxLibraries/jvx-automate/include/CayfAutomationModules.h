@@ -118,7 +118,7 @@ namespace CayfAutomationModules
 
 		virtual IayfEstablishedProcessesCommon* allocate_chain_realization() = 0;
 		virtual void deallocate_chain_realization(IayfEstablishedProcessesCommon* deallocMe) = 0;
-		virtual jvxErrorType pre_run_chain_prepare(IjvxObject* obj_dev, IayfEstablishedProcessesCommon* realizeChain) = 0;
+		virtual jvxErrorType pre_run_chain_prepare(AYF::IjvxObject* obj_dev, IayfEstablishedProcessesCommon* realizeChain) = 0;
 		virtual void pre_run_chain_connect(jvxComponentIdentification tp_reg, 
 			IjvxDataConnections* con, IayfEstablishedProcessesCommon* realizeChain) = 0;
 

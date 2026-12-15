@@ -19,7 +19,7 @@ CjvxEStandalone::CjvxEStandalone(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_EVENTLOOP);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxEventLoopObject*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	JVX_INITIALIZE_MUTEX(safeAccessQueues);
 	JVX_INITIALIZE_RW_MUTEX(safeAccessThreadId);
 	unique_id = 1; // Definitely larger than 0!

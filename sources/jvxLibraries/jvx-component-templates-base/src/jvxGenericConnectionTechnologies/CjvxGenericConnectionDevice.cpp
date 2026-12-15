@@ -10,7 +10,7 @@ CjvxGenericConnectionDevice::CjvxGenericConnectionDevice(JVX_CONSTRUCTOR_ARGUMEN
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_UNKNOWN);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDevice*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	_common_set.theInterfaceFactory = static_cast<IjvxInterfaceFactory*>(this);
 
 	theConnectionTool = NULL;
@@ -64,7 +64,7 @@ CjvxGenericConnectionDevice::~CjvxGenericConnectionDevice()
 }
 
 void
-CjvxGenericConnectionDevice::setPortId(int id, IjvxConnection* theRs232ToolArg, IjvxObject* theRs232ObjArg)
+CjvxGenericConnectionDevice::setPortId(int id, IjvxConnection* theRs232ToolArg, AYF::IjvxObject* theRs232ObjArg)
 {
 	theConnectionTool = theRs232ToolArg;
 	theConnectionObj = theRs232ObjArg;
@@ -73,7 +73,7 @@ CjvxGenericConnectionDevice::setPortId(int id, IjvxConnection* theRs232ToolArg, 
 
 // ====================================================================================================
 jvxErrorType
-CjvxGenericConnectionDevice::select(IjvxObject* theOwner)
+CjvxGenericConnectionDevice::select(AYF::IjvxObject* theOwner)
 {
 	jvxSize i = 0;
 	// oneEventTransfer theTransfer;

@@ -200,7 +200,7 @@ CjvxNetworkSlaveDevice::activate()
 }
 
 jvxErrorType
-CjvxNetworkSlaveDevice::select(IjvxObject* theOwner)
+CjvxNetworkSlaveDevice::select(AYF::IjvxObject* theOwner)
 {
 	jvxErrorType res = AYF::CjvxAudioDevice::select( theOwner);
 	if (res == JVX_NO_ERROR)
@@ -1424,7 +1424,7 @@ CjvxNetworkSlaveDevice::prepare_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 	_common_set_ocon.theData_out.con_data.number_buffers = genNetworkSlave_device::properties_active.numberBuffersDataXChange.value;
 	_common_set_ocon.theData_out.con_params.number_channels = _inproc.numInputs;
 	_common_set_ocon.theData_out.con_params.rate = _inproc.samplerate;
-	//_common_set_ocon.theData_out.sender.source = reinterpret_cast<IjvxObject*>(this);
+	//_common_set_ocon.theData_out.sender.source = reinterpret_cast<AYF::IjvxObject*>(this);
 	//_common_set_ocon.theData_out.sender.tp = _common_set.theComponentType;
 	res = _prepare_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res != JVX_NO_ERROR)

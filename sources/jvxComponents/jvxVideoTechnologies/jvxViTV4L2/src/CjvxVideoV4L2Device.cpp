@@ -13,7 +13,7 @@ CjvxVideoV4L2Device::CjvxVideoV4L2Device(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE
 	AYF::CjvxVideoDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDevice*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	_common_set_properties.reportIfNoChange = true;
 }
 
@@ -39,7 +39,7 @@ CjvxVideoV4L2Device::init(CjvxVideoV4L2Technology* parentTech, const char* devic
 }
 
 jvxErrorType
-CjvxVideoV4L2Device::select(IjvxObject* owner)
+CjvxVideoV4L2Device::select(AYF::IjvxObject* owner)
 {
 	jvxErrorType res = AYF::CjvxVideoDevice::select(owner);
 	if (res == JVX_NO_ERROR)

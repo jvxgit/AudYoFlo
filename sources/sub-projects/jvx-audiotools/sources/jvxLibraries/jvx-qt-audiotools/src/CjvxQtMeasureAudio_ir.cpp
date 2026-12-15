@@ -1453,7 +1453,7 @@ CjvxQtMeasureAudio_ir::clicked_exportMeasure()
 {
 	jvxSize i,j,cnt = 0;
 	IjvxToolsHost* theToolsHost = NULL;
-	IjvxObject* theOutputObj = NULL;
+	AYF::IjvxObject* theOutputObj = NULL;
 	IjvxConfigProcessor* theOutputHandle = NULL;
 	jvxConfigData* theSection = NULL;
 	jvxConfigData* theSubSection = NULL;

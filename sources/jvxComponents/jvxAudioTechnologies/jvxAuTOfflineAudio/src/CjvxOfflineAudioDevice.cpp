@@ -19,7 +19,7 @@ CjvxOfflineAudioDevice::CjvxOfflineAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_D
 	_common_set_audio_device.formats.push_back(JVX_DATAFORMAT_32BIT_LE);
 	_common_set_audio_device.formats.push_back(JVX_DATAFORMAT_64BIT_LE);
 
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	//addme.theType.tp = JVX_COMPONENT_AUDIO_NODE;
 	//addme.theType.slotid = JVX_SIZE_UNSELECTED;
 	//addme.theType.slotsubid = JVX_SIZE_UNSELECTED;
@@ -30,7 +30,7 @@ CjvxOfflineAudioDevice::~CjvxOfflineAudioDevice()
 }
 
 jvxErrorType
-CjvxOfflineAudioDevice::select(IjvxObject* theOwner)
+CjvxOfflineAudioDevice::select(AYF::IjvxObject* theOwner)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	res = AYF::CjvxAudioDevice::select( theOwner);

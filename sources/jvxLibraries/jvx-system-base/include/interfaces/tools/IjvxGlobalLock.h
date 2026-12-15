@@ -10,7 +10,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION  try_lock() = 0;	
 };
 
-JVX_INTERFACE IjvxGlobalLock : public IjvxObject
+JVX_INTERFACE IjvxGlobalLock : public AYF::IjvxObject
 {
 public:
 	virtual JVX_CALLINGCONVENTION ~IjvxGlobalLock() {};

@@ -127,7 +127,7 @@ CjvxAuNTasks::test_connect_icon_ntask(jvxLinkDataDescriptor* theData_in, jvxLink
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxBool request_chain = false;
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<IjvxObject*>(this));
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<AYF::IjvxObject*>(this));
 	if (idCtxt == JVX_DEFAULT_CON_VAR_OFF)
 	{
 		// This is the test function from the secondary chain. The secondary slave is slave from
@@ -230,7 +230,7 @@ CjvxAuNTasks::test_connect_ocon_ntask(jvxLinkDataDescriptor* theData_out, jvxSiz
 	IjvxInputConnector* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<IjvxObject*>(this));
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<AYF::IjvxObject*>(this));
 
 	if (idCtxt == JVX_DEFAULT_CON_VAR_OFF)
 	{
@@ -260,7 +260,7 @@ CjvxAuNTasks::transfer_backward_ocon_ntask(jvxLinkDataTransferType tp, jvxHandle
 	jvxLinkDataDescriptor* theData_in, jvxSize idCtxt, CjvxInputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<IjvxObject*>(this));
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<AYF::IjvxObject*>(this));
 
 	switch (tp)
 	{

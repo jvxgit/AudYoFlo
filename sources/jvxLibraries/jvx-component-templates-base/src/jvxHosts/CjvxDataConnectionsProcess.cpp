@@ -20,7 +20,7 @@ CjvxDataConnectionsProcess::CjvxDataConnectionsProcess(
 	jvxBool tagNameFromMasterArg):
 	CjvxDataConnectionCommon(parentArg, nm, unique_id_system, interceptors, "", verbose_out, report_automation), CjvxProperties(nm, *this)
 {
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 	_common_set.theComponentType.tp = JVX_COMPONENT_PROCESSING_PROCESS;
 	_common_set.theComponentType.slotid = JVX_SIZE_SLOT_OFF_SYSTEM;
@@ -222,7 +222,7 @@ CjvxDataConnectionsProcess::associated_master(IjvxConnectionMaster** theMasterPt
 }
 
 jvxErrorType
-CjvxDataConnectionsProcess::associate_master(IjvxConnectionMaster* theMaster, IjvxObject* theOwner)
+CjvxDataConnectionsProcess::associate_master(IjvxConnectionMaster* theMaster, AYF::IjvxObject* theOwner)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	if (!theMaster)
@@ -308,7 +308,7 @@ CjvxDataConnectionsProcess::create_bridge(IjvxOutputConnectorSelect* conn_from, 
 			}
 
 			oneInterceptor myInterceptor;
-			JVX_DSP_SAFE_ALLOCATE_OBJECT(myInterceptor.ptr, CjvxDataChainInterceptor(NULL, static_cast<IjvxObject*>(this),
+			JVX_DSP_SAFE_ALLOCATE_OBJECT(myInterceptor.ptr, CjvxDataChainInterceptor(NULL, static_cast<AYF::IjvxObject*>(this),
 				 _common_set_conn_comm.name, bname, theInterceptors.size(), static_cast<IjvxDataChainInterceptorReport*>(this)));
 
 			// ====================================================================================
@@ -657,7 +657,7 @@ CjvxDataConnectionsProcess::match_master(jvxBool* doesMatchRet, jvxComponentIden
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	IjvxConnectionMasterFactory* masterFactory = NULL;
-	IjvxObject* theObject = NULL;
+	AYF::IjvxObject* theObject = NULL;
 	jvxComponentIdentification locCpId;
 	jvxBool matchesLocal = false;
 
@@ -1107,7 +1107,7 @@ CjvxDataConnectionsProcess::return_hidden_interface(jvxInterfaceType tp, jvxHand
 }
 
 jvxErrorType
-CjvxDataConnectionsProcess::object_hidden_interface(IjvxObject** objRef)
+CjvxDataConnectionsProcess::object_hidden_interface(AYF::IjvxObject** objRef)
 {
 	if (objRef)
 	{

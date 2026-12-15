@@ -12,7 +12,7 @@ public:
 	JVX_CALLINGCONVENTION CjvxHrtfDispenser(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE);
 	virtual JVX_CALLINGCONVENTION ~CjvxHrtfDispenser() {};
 
-	jvxErrorType select(IjvxObject* owner) override;
+	jvxErrorType select(AYF::IjvxObject* owner) override;
 	jvxErrorType unselect() override;
 
 	jvxErrorType activate() override;

@@ -7,8 +7,8 @@ JVX_INTERFACE IjvxInterfaceReference
 {
 public:
 	virtual ~IjvxInterfaceReference(){};
-	virtual jvxErrorType JVX_CALLINGCONVENTION request_reference_object(IjvxObject** obj) = 0;
-	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_object(IjvxObject* obj) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION request_reference_object(AYF::IjvxObject** obj) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_object(AYF::IjvxObject* obj) = 0;
 };
 
 // This interfaces branches to all sub interfaces. An object may expose different kinds of interfaces.
@@ -22,7 +22,7 @@ public:
 	virtual JVX_CALLINGCONVENTION ~IjvxHiddenInterface(){};
 	virtual jvxErrorType JVX_CALLINGCONVENTION request_hidden_interface(jvxInterfaceType, jvxHandle**) = 0;
 	virtual jvxErrorType JVX_CALLINGCONVENTION return_hidden_interface(jvxInterfaceType, jvxHandle*) = 0;
-	virtual jvxErrorType JVX_CALLINGCONVENTION object_hidden_interface(IjvxObject** objRef) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION object_hidden_interface(AYF::IjvxObject** objRef) = 0;
 };
 
 #endif

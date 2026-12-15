@@ -132,7 +132,7 @@ CjvxFullHost::system_about_to_shutdown()
 }
 
 jvxErrorType
-CjvxFullHost::owner(IjvxObject** ownerOnReturn)
+CjvxFullHost::owner(AYF::IjvxObject** ownerOnReturn)
 {
 	return CjvxObject::_owner(ownerOnReturn);
 }
@@ -200,7 +200,7 @@ CjvxFullHost::myRegisteredHostId()
 }
 
 jvxErrorType 
-CjvxFullHost::attach_external_component(IjvxObject* toBeAttached, jvxComponentType cpTpOrig, const char* moduleGroup, const char* registerToken, jvxBool regConnFactory, jvxBool noCfgSave, jvxSize desiredSlotId, jvxSize desiredSlotSubId)
+CjvxFullHost::attach_external_component(AYF::IjvxObject* toBeAttached, jvxComponentType cpTpOrig, const char* moduleGroup, const char* registerToken, jvxBool regConnFactory, jvxBool noCfgSave, jvxSize desiredSlotId, jvxSize desiredSlotSubId)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxHandle* refSpec = nullptr;
@@ -473,7 +473,7 @@ CjvxFullHost::attach_external_component(IjvxObject* toBeAttached, jvxComponentTy
 }
 
 jvxErrorType 
-CjvxFullHost::detach_external_component(IjvxObject* toBeDetached, const char* moduleGroup, jvxState statOnLeave)
+CjvxFullHost::detach_external_component(AYF::IjvxObject* toBeDetached, const char* moduleGroup, jvxState statOnLeave)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxHandle* refSpec = nullptr;

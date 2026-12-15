@@ -30,7 +30,7 @@ CayfGlobalHostClass::~CayfGlobalHostClass()
 
 
 jvxErrorType 
-CayfGlobalHostClass::register_module_host(const char* nm, jvxApiString& nmAsRegistered, IjvxObject* regMe, IjvxMinHost** hostOnReturn, IjvxConfigProcessor** cfgOnReturn)
+CayfGlobalHostClass::register_module_host(const char* nm, jvxApiString& nmAsRegistered, AYF::IjvxObject* regMe, IjvxMinHost** hostOnReturn, IjvxConfigProcessor** cfgOnReturn)
 {
 #ifdef VERBOSE_OUTPUT
 	std::cout << "Trying to register module <" << nm << ">." << std::endl;
@@ -126,7 +126,7 @@ CayfGlobalHostClass::register_module_host(const char* nm, jvxApiString& nmAsRegi
 }
 
 jvxErrorType 
-CayfGlobalHostClass::unregister_module_host(IjvxObject* regMe)
+CayfGlobalHostClass::unregister_module_host(AYF::IjvxObject* regMe)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 
@@ -174,7 +174,7 @@ CayfGlobalHostClass::unregister_module_host(IjvxObject* regMe)
 }
 
 jvxErrorType 
-CayfGlobalHostClass::load_config_content(IjvxObject* priObj, jvxConfigData** datOnReturn, const char* fName)
+CayfGlobalHostClass::load_config_content(AYF::IjvxObject* priObj, jvxConfigData** datOnReturn, const char* fName)
 {
 #ifdef VERBOSE_OUTPUT
 	if(fName) std::cout << "Passing filename <" << fName << "> for configuration as argument." << std::endl;
@@ -232,7 +232,7 @@ CayfGlobalHostClass::load_config_content(IjvxObject* priObj, jvxConfigData** dat
 }
 
 jvxErrorType 
-CayfGlobalHostClass::release_config_content(IjvxObject* priObj, jvxConfigData* datOnReturn)
+CayfGlobalHostClass::release_config_content(AYF::IjvxObject* priObj, jvxConfigData* datOnReturn)
 {
 	auto elm = registeredModules.find(priObj);
 	if (elm != registeredModules.end())
@@ -256,7 +256,7 @@ CayfGlobalHostClass::release_config_content(IjvxObject* priObj, jvxConfigData* d
 }
 
 jvxErrorType 
-CayfGlobalHostClass::attach_component_module(const char* nm, IjvxObject* priObj, IjvxObject* attachMe)
+CayfGlobalHostClass::attach_component_module(const char* nm, AYF::IjvxObject* priObj, AYF::IjvxObject* attachMe)
 {
 	jvxErrorType res = JVX_ERROR_ELEMENT_NOT_FOUND;
 
@@ -290,7 +290,7 @@ CayfGlobalHostClass::attach_component_module(const char* nm, IjvxObject* priObj,
 }
 
 jvxErrorType 
-CayfGlobalHostClass::detach_component_module(const char* nm, IjvxObject* priObj)
+CayfGlobalHostClass::detach_component_module(const char* nm, AYF::IjvxObject* priObj)
 {
 	jvxErrorType res = JVX_ERROR_ELEMENT_NOT_FOUND;
 
@@ -317,7 +317,7 @@ CayfGlobalHostClass::detach_component_module(const char* nm, IjvxObject* priObj)
 }
 
 jvxErrorType 
-CayfGlobalHostClass::forward_text_command(const char* command, IjvxObject* priObj, jvxApiString& astr)
+CayfGlobalHostClass::forward_text_command(const char* command, AYF::IjvxObject* priObj, jvxApiString& astr)
 {
 	jvxErrorType res = JVX_ERROR_ELEMENT_NOT_FOUND;
 
@@ -726,7 +726,7 @@ CayfGlobalHostClass::processTextMessage(std::string txt, oneEntryHostList& entry
 }
 
 jvxConfigData* 
-CayfGlobalHostClass::configOneObject(const std::string& nm, IjvxObject* theObj)
+CayfGlobalHostClass::configOneObject(const std::string& nm, AYF::IjvxObject* theObj)
 {
 	jvxConfigData* retPtr = nullptr;
 

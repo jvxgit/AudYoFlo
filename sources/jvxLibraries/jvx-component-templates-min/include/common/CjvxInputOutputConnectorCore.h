@@ -11,7 +11,7 @@ public:
 	class common_set_io_common_t
 	{
 	public:
-		IjvxObject* object = nullptr;
+		AYF::IjvxObject* object = nullptr;
 		std::string descriptor;
 
 		IjvxConnectorFactory* myParent = nullptr;
@@ -29,7 +29,7 @@ public:
 
 	jvxErrorType _parent_factory(IjvxConnectorFactory** my_parent);
 
-	jvxErrorType activate(IjvxObject* theObjRef,
+	jvxErrorType activate(AYF::IjvxObject* theObjRef,
 		IjvxConnectorFactory* myPar,
 		IjvxConnectionMaster* master,
 		const std::string& descror);

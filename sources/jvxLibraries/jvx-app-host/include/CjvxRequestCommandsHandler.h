@@ -75,7 +75,7 @@ public:
 	CjvxHandleRequestCommands_callbacks* fwd_request = nullptr;
 	struct
 	{
-		IjvxObject* obj = nullptr;
+		AYF::IjvxObject* obj = nullptr;
 		IjvxLogRemoteHandler* hdl = nullptr;
 	} log_stream;
 

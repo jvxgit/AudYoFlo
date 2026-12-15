@@ -304,7 +304,7 @@ jvx_menu_host_bridge_components::menuUpdate_oneComponentType(
 	jvxSize idItalicL = JVX_SIZE_UNSELECTED;
 	jvxSize idItalicH = JVX_SIZE_UNSELECTED;
 	jvxCallManagerProperties callGate;
-	IjvxObject* theObject = NULL;
+	AYF::IjvxObject* theObject = NULL;
 	IjvxProperties* theProps = NULL;
 	IjvxSequencerControl* theSeqC = NULL;
 	std::string entry;
@@ -838,7 +838,7 @@ jvx_menu_host_bridge_components::action_int_selection_slot()
 	jvxApiString fldStr;
 	IjvxProperties* theProps = NULL;
 	std::string description;
-	IjvxObject* theObject = NULL;
+	AYF::IjvxObject* theObject = NULL;
 	jvx_newvalue_dialog* getNewValue = NULL;
 	showInformation* showInfo = NULL;
 	jvxPropertyContext ctxt = JVX_PROPERTY_CONTEXT_UNKNOWN;
@@ -860,7 +860,7 @@ jvx_menu_host_bridge_components::action_int_selection_slot()
 	int id_ssid = 0;
 	jvxComponentType childTp = JVX_COMPONENT_UNKNOWN;
 
-	(static_cast<IjvxObject*>(hHost_ref))->state(&stat0);
+	(static_cast<AYF::IjvxObject*>(hHost_ref))->state(&stat0);
 	stat = stat0;
 
 	if (stat == JVX_STATE_ACTIVE)

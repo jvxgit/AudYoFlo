@@ -20,7 +20,7 @@ public:
 	JVX_CALLINGCONVENTION CjvxGenericSocketTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE);
 	virtual JVX_CALLINGCONVENTION ~CjvxGenericSocketTechnology();
 
-	jvxErrorType select(IjvxObject* owner) override;
+	jvxErrorType select(AYF::IjvxObject* owner) override;
 	jvxErrorType unselect() override;
 
 	jvxErrorType activate() override;

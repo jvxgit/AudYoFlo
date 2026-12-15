@@ -27,7 +27,7 @@ public:
 		{
 		}
 
-		virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* obj)override
+		virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* obj)override
 		{
 			jvxErrorType res = R::select(obj);
 			if (res == JVX_NO_ERROR)

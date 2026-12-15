@@ -300,7 +300,7 @@ CayfFullHostClass::release_config_content(IjvxExternalModuleFactory* priIf, jvxC
 /*
 
 jvxErrorType
-CayfFullHostClass::attach_component_module(const char* nm, IjvxObject* priObj, IjvxObject* attachMe)
+CayfFullHostClass::attach_component_module(const char* nm, AYF::IjvxObject* priObj, AYF::IjvxObject* attachMe)
 {
 	jvxErrorType res = JVX_ERROR_ELEMENT_NOT_FOUND;
 	
@@ -308,7 +308,7 @@ CayfFullHostClass::attach_component_module(const char* nm, IjvxObject* priObj, I
 }
 
 jvxErrorType 
-CayfFullHostClass::detach_component_module(const char* nm, IjvxObject* priObj)
+CayfFullHostClass::detach_component_module(const char* nm, AYF::IjvxObject* priObj)
 {
 	jvxErrorType res = JVX_ERROR_ELEMENT_NOT_FOUND;
 	
@@ -316,7 +316,7 @@ CayfFullHostClass::detach_component_module(const char* nm, IjvxObject* priObj)
 }
 
 jvxErrorType 
-CayfFullHostClass::forward_text_command(const char* command, IjvxObject* priObj, jvxApiString& astr)
+CayfFullHostClass::forward_text_command(const char* command, AYF::IjvxObject* priObj, jvxApiString& astr)
 {
 	jvxErrorType res = JVX_ERROR_ELEMENT_NOT_FOUND;
 	
@@ -382,7 +382,7 @@ CayfFullHostClass::invite_external_components(IjvxHiddenInterface* hostRef, jvxB
 }
 
 jvxErrorType
-CayfFullHostClass::forward_text_command(const char* command, IjvxObject* priObj, jvxApiString& astr)
+CayfFullHostClass::forward_text_command(const char* command, AYF::IjvxObject* priObj, jvxApiString& astr)
 {
 	// oneThreadReturnType myPrivateMemReturn;
 	jvxApiString cmd = command;
@@ -447,7 +447,7 @@ CayfFullHostClass::processTextMessage(std::string txt, oneEntryHostList& entry)
 }
 
 jvxConfigData* 
-CayfFullHostClass::configOneObject(const std::string& nm, IjvxObject* theObj)
+CayfFullHostClass::configOneObject(const std::string& nm, AYF::IjvxObject* theObj)
 {
 	jvxConfigData* retPtr = nullptr;
 	return retPtr;

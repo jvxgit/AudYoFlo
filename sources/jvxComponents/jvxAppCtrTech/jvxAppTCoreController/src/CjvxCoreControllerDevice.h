@@ -12,7 +12,7 @@ class CjvxCoreControllerDevice: public AYF::CjvxApplicationControllerDevice, pub
 
 		struct
 		{
-			IjvxObject* object;
+			AYF::IjvxObject* object;
 			IjvxThreadController* hdl;
 		} coreHdl;
 

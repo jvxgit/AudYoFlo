@@ -87,7 +87,7 @@ CjvxAutomationReport::handle_report_ident(
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSize idIdent = JVX_SIZE_UNSELECTED;
 	jvxSize idSelected = JVX_SIZE_UNSELECTED;
-	IjvxObject* theObj = nullptr;
+	AYF::IjvxObject* theObj = nullptr;
 	
 	jvxComponentIdentification tpD = tp;
 	if (shall_be_handled(tp.tp))
@@ -234,7 +234,7 @@ CjvxAutomationReport::handle_report_uid(jvxReportCommandRequest req, jvxComponen
 	jvxErrorType res = JVX_NO_ERROR;
 	IjvxDataConnections* conn = nullptr;
 	IjvxSequencer* seq = nullptr;
-	std::map<IjvxObject*, oneHandledComponent>::iterator elm;
+	std::map<AYF::IjvxObject*, oneHandledComponent>::iterator elm;
 	switch (req)
 	{
 	
@@ -275,7 +275,7 @@ CjvxAutomationReport::handle_report_uid(jvxReportCommandRequest req, jvxComponen
 			IjvxDataConnectionProcess* proc = nullptr;
 			IjvxConnectionMaster* master = nullptr;
 			IjvxConnectionMasterFactory* masfac = nullptr;
-			IjvxObject* mas_obj = nullptr;
+			AYF::IjvxObject* mas_obj = nullptr;
 			conn->reference_connection_process_uid(uid, &proc);
 			if (proc)
 			{
@@ -320,7 +320,7 @@ CjvxAutomationReport::handle_report_uid(jvxReportCommandRequest req, jvxComponen
 										// proc->(&newCompElm.component, nullptr, nullptr, nullptr);
 										oneHandledComponent newCompElm;
 										newCompElm.autoRemove = true;
-										newCompElm.component = static_cast<IjvxObject*>(proc);
+										newCompElm.component = static_cast<AYF::IjvxObject*>(proc);
 										newCompElm.ident = astr.std_str();
 										mas_obj->location_info(newCompElm.cpTp);
 

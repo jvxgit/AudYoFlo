@@ -21,7 +21,7 @@ public:
 
 };
 
-JVX_INTERFACE IjvxThreads: public IjvxObject
+JVX_INTERFACE IjvxThreads: public AYF::IjvxObject
 {
 public:
 	virtual ~IjvxThreads(){};

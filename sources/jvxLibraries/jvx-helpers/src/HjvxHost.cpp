@@ -201,7 +201,7 @@ void activate_default_components_host(const jvxModuleOnStart* lst_ModulesOnStart
 
 												if (ptrComp[j].onStateChanged)
 												{
-													IjvxObject* obj = nullptr;
+													AYF::IjvxObject* obj = nullptr;
 													res = hHost->request_object_selected_component(tpIdN, &obj);
 													if((res == JVX_NO_ERROR) && obj)
 													{
@@ -233,7 +233,7 @@ void activate_default_components_host(const jvxModuleOnStart* lst_ModulesOnStart
 									{
 										if (ptrComp[j].onStateChanged)
 										{
-											IjvxObject* obj = nullptr;
+											AYF::IjvxObject* obj = nullptr;
 											res = hHost->request_object_selected_component(tpIdN, &obj);
 
 											if ((res == JVX_NO_ERROR) && obj)
@@ -371,7 +371,7 @@ void deactivate_default_components_host(const jvxModuleOnStart* lst_ModulesOnSta
 								{
 									if (ptrComp[j].beforeStateChange)
 									{
-										IjvxObject* obj = nullptr;
+										AYF::IjvxObject* obj = nullptr;
 										res = hHost->request_object_selected_component(tpIdN, &obj);
 										if ((res == JVX_NO_ERROR) && obj)
 										{
@@ -389,7 +389,7 @@ void deactivate_default_components_host(const jvxModuleOnStart* lst_ModulesOnSta
 
 								if (ptrComp[j].beforeStateChange)
 								{
-									IjvxObject* obj = nullptr;
+									AYF::IjvxObject* obj = nullptr;
 									res = hHost->request_object_selected_component(tpIdN, &obj);
 									if ((res == JVX_NO_ERROR) && obj)
 									{

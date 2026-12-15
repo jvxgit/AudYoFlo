@@ -6,7 +6,7 @@ typedef enum
 	JVX_LOCAL_TEXT_LOG_CONFIG_SEPARATOR_CHAR = 1
 } jvxLocalTextLogConfigType;
 
-JVX_INTERFACE IjvxLocalTextLog : public IjvxObject
+JVX_INTERFACE IjvxLocalTextLog : public AYF::IjvxObject
 {
 public:
 	virtual JVX_CALLINGCONVENTION ~IjvxLocalTextLog() {};

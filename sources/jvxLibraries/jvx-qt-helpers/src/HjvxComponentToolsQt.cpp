@@ -3,7 +3,7 @@
 void jvx_qt_listComponentsInComboBox_(bool addressesStandardComponents, QComboBox* combo, IjvxHost* hostRef, jvxComponentIdentification& myCp)
 {
 	jvxSize i, j, k;
-	IjvxObject* theObj = NULL;
+	AYF::IjvxObject* theObj = NULL;
 	jvxComponentIdentification cpTp;
 	std::string txt;
 	jvxSize szSlots = 0;
@@ -152,7 +152,7 @@ void jvx_qt_listProcessesInComboBox_(bool addressesStandardComponents, QComboBox
 	jvxComponentIdentification& myCp, const std::string& procMatch)
 {
 	jvxSize i;
-	IjvxObject* theObj = NULL;
+	AYF::IjvxObject* theObj = NULL;
 	jvxComponentIdentification cpTp;
 	std::string txt;
 	jvxSize szSlots = 0;
@@ -203,7 +203,7 @@ void jvx_qt_listGroupsInComboBox_(bool addressesStandardComponents, QComboBox* c
 	jvxComponentIdentification& myCp, const std::string& procMatch)
 {
 	jvxSize i, j, k;
-	IjvxObject* theObj = NULL;
+	AYF::IjvxObject* theObj = NULL;
 	jvxComponentIdentification cpTp;
 	std::string txt;
 	jvxSize szSlots = 0;
@@ -254,7 +254,7 @@ void jvx_qt_listComponentsInComboBox(bool addressesStandardComponents, QComboBox
 	jvxComponentIdentification* spSelect)
 {
 	jvxSize i;
-	IjvxObject* theObj = NULL;
+	AYF::IjvxObject* theObj = NULL;
 	jvxComponentIdentification cpTp;
 
 	combo->clear();

@@ -50,7 +50,7 @@ protected:
 	jvxBool isBridgeOut;
 	jvxBool isProcess;
 
-	IjvxObject* objParent = nullptr;
+	AYF::IjvxObject* objParent = nullptr;
 
 	jvxBool dedicatedThread;
 	jvxBool boostThread;
@@ -59,7 +59,7 @@ protected:
 
 public:
 	CjvxDataChainInterceptor(
-		IjvxConnectorFactory* myParentRef, IjvxObject* objPar, 
+		IjvxConnectorFactory* myParentRef, AYF::IjvxObject* objPar, 
 		const std::string& name_connection, const std::string& name_bridge,
 		jvxSize cnt_interceptor,
 		IjvxDataChainInterceptorReport* repRef, jvxBool dedicatedThread = false, 
@@ -331,8 +331,8 @@ public:
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION number_next(jvxSize* num) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION reference_next_handle(jvxSize idx, IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION reference_component(IjvxObject** objRefRet, jvxApiString* lContext) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_component(IjvxObject* objRefRet) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION reference_component(AYF::IjvxObject** objRefRet, jvxApiString* lContext) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_component(AYF::IjvxObject* objRefRet) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION connected_icon(IjvxInputConnector** icon) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION connected_ocon(IjvxOutputConnector** ocon) override;

@@ -49,7 +49,7 @@ CjvxAudioWithVideoDevice::activate_connectors_master()
 
 	// ===================================================================
 
-	CjvxInputOutputConnector::lds_activate(nullptr, static_cast<IjvxObject*>(this),
+	CjvxInputOutputConnector::lds_activate(nullptr, static_cast<AYF::IjvxObject*>(this),
 		static_cast<IjvxConnectorFactory*>(this), static_cast<IjvxConnectionMaster*>(this),
 		"audio", static_cast<IjvxInputConnector*>(this),
 		static_cast<IjvxOutputConnector*>(this));
@@ -78,7 +78,7 @@ CjvxAudioWithVideoDevice::activate_connectors_master()
 	newElm.theMaster = static_cast<IjvxConnectionMaster*>(&plusVideo.mas);
 	_common_set_conn_master_factory.masters[newElm.theMaster] = newElm;
 
-	CjvxConnectionMasterFactory::_activate_master_factory(static_cast<IjvxObject*>(this)); 	
+	CjvxConnectionMasterFactory::_activate_master_factory(static_cast<AYF::IjvxObject*>(this)); 	
 }
 
 void

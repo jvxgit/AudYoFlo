@@ -26,9 +26,9 @@ class CayfComponentLibContainer;
 class CjvySimpleConnectorFactory : public IjvxConnectorFactory, public AYF::CjvxConnectorFactory
 {
 private:
-	IjvxObject* objRef = nullptr;
+	AYF::IjvxObject* objRef = nullptr;
 public:
-	CjvySimpleConnectorFactory(IjvxObject* objArg) : objRef(objArg) {};
+	CjvySimpleConnectorFactory(AYF::IjvxObject* objArg) : objRef(objArg) {};
 
 	void activate(IjvxInputConnectorSelect* icon, IjvxOutputConnectorSelect* ocon,
 		IjvxConnectionMaster* master, const std::string& dbgHint)
@@ -52,7 +52,7 @@ public:
 
 #include "codeFragments/simplify/jvxConnectorFactory_simplify.h"
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION request_reference_object(IjvxObject** obj)override
+	virtual jvxErrorType JVX_CALLINGCONVENTION request_reference_object(AYF::IjvxObject** obj)override
 	{
 		if (obj)
 		{
@@ -61,7 +61,7 @@ public:
 		return JVX_NO_ERROR;
 	};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_object(IjvxObject* obj) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_object(AYF::IjvxObject* obj) override
 	{
 		if (obj == objRef)
 		{
@@ -74,9 +74,9 @@ public:
 class CjvxSimpleConnectionMasterFactory: public IjvxConnectionMasterFactory, public AYF::CjvxConnectionMasterFactory
 {
 private:
-	IjvxObject * objRef = nullptr;
+	AYF::IjvxObject * objRef = nullptr;
 public:
-	CjvxSimpleConnectionMasterFactory(IjvxObject* objArg) : objRef(objArg) {};
+	CjvxSimpleConnectionMasterFactory(AYF::IjvxObject* objArg) : objRef(objArg) {};
 
 	void activate(const std::string& name, IjvxConnectionMaster* mas)
 	{
@@ -95,7 +95,7 @@ public:
 
 #include "codeFragments/simplify/jvxConnectorMasterFactory_simplify.h"
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION request_reference_object(IjvxObject** obj)override
+	virtual jvxErrorType JVX_CALLINGCONVENTION request_reference_object(AYF::IjvxObject** obj)override
 	{
 		if (obj)
 		{
@@ -104,7 +104,7 @@ public:
 		return JVX_NO_ERROR;
 	};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_object(IjvxObject* obj) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_object(AYF::IjvxObject* obj) override
 	{
 		if (obj == objRef)
 		{
@@ -135,7 +135,7 @@ public:
 	template <class T> class _oneSubModule
 	{
 	public:
-		IjvxObject* obj = nullptr;		
+		AYF::IjvxObject* obj = nullptr;		
 		T* specObj = nullptr;
 	};
 
@@ -147,8 +147,8 @@ public:
 
 private:
 	
-	IjvxObject* mainObj = nullptr;
-	std::list< IjvxObject*> subsequentComponents;
+	AYF::IjvxObject* mainObj = nullptr;
+	std::list< AYF::IjvxObject*> subsequentComponents;
 	
 	// jvxBool delayedStartExpectingStep = false;
 	jvxBool activatedDeployAndStart = false;
@@ -282,7 +282,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION terminate(ayfHostBindingReferencesMinHost*& bindOnReturn);
 
 	/*
-	virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* theObj) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* theObj) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION unselect() override;
 	*/
 
@@ -435,11 +435,11 @@ public:
 	};
 
 	jvxErrorType
-		object_hidden_interface(IjvxObject** objRef) override
+		object_hidden_interface(AYF::IjvxObject** objRef) override
 	{
 		if (objRef)
 		{
-			*objRef = static_cast<IjvxObject*>(this);
+			*objRef = static_cast<AYF::IjvxObject*>(this);
 		}
 		return JVX_NO_ERROR;
 	};
@@ -470,8 +470,8 @@ public:
 	*/
 
 	// Interface function to involve a node in this chain
-	virtual jvxErrorType allocate_nodes(ayfConnectArgAllocateDeallocate& arg /*IjvxObject*& mainObj, std::list< IjvxObject*>& subsequentComponents, void_pvoid_callback ptr_callback_multipurpose = NULL, void* prv_callback_multipurpose = NULL */) = 0;
-	virtual jvxErrorType deallocate_nodes(ayfConnectArgAllocateDeallocate& arg /*IjvxObject*& mainObj, std::list< IjvxObject*>& subsequentComponents, void_pvoid_callback ptr_callback_multipurpose = NULL, void* prv_callback_multipurpose = NULL */) = 0;
+	virtual jvxErrorType allocate_nodes(ayfConnectArgAllocateDeallocate& arg /*AYF::IjvxObject*& mainObj, std::list< AYF::IjvxObject*>& subsequentComponents, void_pvoid_callback ptr_callback_multipurpose = NULL, void* prv_callback_multipurpose = NULL */) = 0;
+	virtual jvxErrorType deallocate_nodes(ayfConnectArgAllocateDeallocate& arg /*AYF::IjvxObject*& mainObj, std::list< AYF::IjvxObject*>& subsequentComponents, void_pvoid_callback ptr_callback_multipurpose = NULL, void* prv_callback_multipurpose = NULL */) = 0;
 
 	virtual jvxErrorType on_node_state_switch(IjvxHiddenInterface* hostRef, IjvxNode* node, jvxStateSwitch sw);
 	virtual jvxErrorType before_node_state_switch(IjvxHiddenInterface* hostRef, IjvxNode* node, jvxStateSwitch sw);

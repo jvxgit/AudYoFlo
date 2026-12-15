@@ -63,7 +63,7 @@ namespace AyfConnection
 	jvxErrorType
 		CayfConnection::register_node(
 			const std::string& modName, 
-			IjvxObject* theObj, jvxBool activatedInSystem, 
+			AYF::IjvxObject* theObj, jvxBool activatedInSystem, 
 			IjvxConfigProcessor* confProc, jvxConfigData* secConfig, jvxSize uid,
 			const std::string& inConnName, const std::string& outConnName)
 	{
@@ -105,7 +105,7 @@ namespace AyfConnection
 	}
 
 	jvxErrorType
-		CayfConnection::unregister_node(IjvxObject* theObj)
+		CayfConnection::unregister_node(AYF::IjvxObject* theObj)
 	{
 		jvxErrorType res = JVX_ERROR_WRONG_STATE;
 		if (_common_set_min.theState == JVX_STATE_INIT)
@@ -210,7 +210,7 @@ namespace AyfConnection
 						{
 							if (elm.modName == modName)
 							{
-								IjvxObject* oPtr = elm.theNode;
+								AYF::IjvxObject* oPtr = elm.theNode;
 								jvxComponentIdentification cpTp = elm.cpTp;
 								jvxBool activatedInSystem = elm.activatedInSystem;
 								// This removes a node from the list and prevents loop continuation
@@ -633,7 +633,7 @@ namespace AyfConnection
 	// ========================================================================
 
 	jvxErrorType
-		CayfConnection::select(IjvxObject* owner)
+		CayfConnection::select(AYF::IjvxObject* owner)
 	{
 		jvxErrorType res = JVX_NO_ERROR;
 		res = AYF::CjvxObjectMin::_select(owner);
@@ -943,7 +943,7 @@ CayfConnection::numRegisteredObjects()
 	return registeredNodes.size();
 }
 
-IjvxObject* 
+AYF::IjvxObject* 
 CayfConnection::objectAtPosition(jvxSize idx)
 {
 	auto elm = registeredNodes.begin();
@@ -983,7 +983,7 @@ CayfConnection::test_run_complete(jvxErrorType lastResult)
 	}
 
 	jvxErrorType
-		CayfSimpleConnection::object_hidden_interface(IjvxObject** objRef)
+		CayfSimpleConnection::object_hidden_interface(AYF::IjvxObject** objRef)
 	{
 		return JVX_ERROR_UNSUPPORTED;
 	}

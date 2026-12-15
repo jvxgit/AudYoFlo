@@ -26,7 +26,7 @@ private:
 	jvxInt32 port;
 	std::string target;
 	IjvxConnection* theSocket;
-	IjvxObject* obj;
+	AYF::IjvxObject* obj;
 	std::list<jvxSize> prop_ids;
 	IjvxToolsHost* tools;
 	IjvxHiddenInterface* host;

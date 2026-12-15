@@ -14,7 +14,7 @@ CjvxAudioSyncClockTechnology::~CjvxAudioSyncClockTechnology()
 // =========================================================================================
 
 jvxErrorType
-CjvxAudioSyncClockTechnology::select(IjvxObject* owner)
+CjvxAudioSyncClockTechnology::select(AYF::IjvxObject* owner)
 {
 	jvxErrorType res = AYF::CjvxTemplateTechnology<CjvxAudioSyncClockDevice>::select(owner);
 	if (res == JVX_NO_ERROR)

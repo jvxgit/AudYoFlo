@@ -516,7 +516,7 @@ jvxErrorType
 CjvxNegotiate_common::_negotiate_transfer_backward_ocon(
 	jvxLinkDataDescriptor* ld,
 	jvxLinkDataDescriptor* dataOut,
-	IjvxObject* this_pointer,
+	AYF::IjvxObject* this_pointer,
 	jvxCBitField* modFlagsRet
 	JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
@@ -917,7 +917,7 @@ CjvxNegotiate_input::CjvxNegotiate_input()
 
 jvxErrorType 
 CjvxNegotiate_input::_negotiate_connect_icon(jvxLinkDataDescriptor* theData_in,
-	IjvxObject* this_pointer,
+	AYF::IjvxObject* this_pointer,
 	const char*descror
 	JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {

@@ -23,7 +23,7 @@ CjvxAuNBitstreamEncoder::~CjvxAuNBitstreamEncoder()
 }
 
 jvxErrorType
-CjvxAuNBitstreamEncoder::select(IjvxObject* parent)
+CjvxAuNBitstreamEncoder::select(AYF::IjvxObject* parent)
 {
 	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::select(parent);
 	if (res == JVX_NO_ERROR)
@@ -408,7 +408,7 @@ CjvxAuNBitstreamEncoder::transfer_forward_icon(jvxLinkDataTransferType tp, jvxHa
 
 jvxErrorType
 CjvxAuNBitstreamEncoder::runStateSwitch(jvxStateSwitch ss, IjvxSimpleNode* node,
-	const char* moduleName, IjvxObject* theOwner)
+	const char* moduleName, AYF::IjvxObject* theOwner)
 {
 	return JVX_ERROR_UNSUPPORTED;
 }

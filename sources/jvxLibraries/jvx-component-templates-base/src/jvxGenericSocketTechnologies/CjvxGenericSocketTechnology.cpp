@@ -13,7 +13,7 @@ CjvxGenericSocketTechnology::~CjvxGenericSocketTechnology()
 }
 
 jvxErrorType 
-CjvxGenericSocketTechnology::select(IjvxObject* owner)
+CjvxGenericSocketTechnology::select(AYF::IjvxObject* owner)
 {
 	jvxErrorType res = CjvxGenericConnectionTechnology::select(owner);
 	if (res == JVX_NO_ERROR)

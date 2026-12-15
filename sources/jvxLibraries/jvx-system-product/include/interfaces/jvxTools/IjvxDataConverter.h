@@ -1,7 +1,7 @@
 #ifndef __IJVXDATACONVERTER_H__
 #define __IJVXDATACONVERTER_H__
 
-JVX_INTERFACE IjvxDataConverter: public IjvxObject
+JVX_INTERFACE IjvxDataConverter: public AYF::IjvxObject
 {
 public:
 

@@ -24,7 +24,7 @@ private:
 	} oneT2SOutput;
 
 
-	IjvxObject* theText2Speech_obj;
+	AYF::IjvxObject* theText2Speech_obj;
 	IjvxText2Speech* theText2Speech_hdl;
 
 	struct

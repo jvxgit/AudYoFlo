@@ -13,7 +13,7 @@ CjvxNodeBaseNtask::activate()
 		CjvxNode_genpcg::init_all();
 		CjvxNode_genpcg::allocate_all();
 		CjvxNode_genpcg::register_all(static_cast<CjvxProperties*>(this));
-		//JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<IjvxObject*>(this), "default", NULL);
+		//JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<AYF::IjvxObject*>(this), "default", NULL);
 	}
 	return(res);
 };

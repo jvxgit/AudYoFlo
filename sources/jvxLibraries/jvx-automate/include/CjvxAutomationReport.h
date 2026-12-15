@@ -20,7 +20,7 @@ public:
 		};
 		jvxComponentIdentification cpTp;
 		std::string ident;
-		IjvxObject* component = nullptr;
+		AYF::IjvxObject* component = nullptr;
 		std::map<jvxSize, oneProcessComponent> ids_process_involded;
 		jvxBool autoRemove = false;
 		
@@ -42,7 +42,7 @@ protected:
 
 	// HK, 31.01.2022: string as the key is not good: names occur multiple times!!
 	// Ket us see if we can stick to the pointer approach!
-	std::map<IjvxObject*, oneHandledComponent> handledComponents;
+	std::map<AYF::IjvxObject*, oneHandledComponent> handledComponents;
 	//std::map<std::string, oneHandledComponent> handledComponents;
 	//virtual jvxErrorType JVX_CALLINGCONVENTION request_command(IjvxReportCommandRequest* request) override;
 

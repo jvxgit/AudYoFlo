@@ -86,7 +86,7 @@ protected:
 
 	struct oneExtComponent
 	{
-		IjvxObject* obj = nullptr;
+		AYF::IjvxObject* obj = nullptr;
 		std::string registerToken;
 	};
 
@@ -144,14 +144,14 @@ public:
 	// =================================================================================
 
 	jvxErrorType fwd_add_external_component(CjvxObject * meObj,
-		IjvxObject * theObj, IjvxGlobalInstance * theGlob, const char* locationDescription, jvxBool allowMultipleInstance,
+		AYF::IjvxObject * theObj, IjvxGlobalInstance * theGlob, const char* locationDescription, jvxBool allowMultipleInstance,
 		jvxInitObject_tp funcInit, jvxTerminateObject_tp funcTerm, jvxComponentType tp) override;
 
-	void fwd_remove_external_component(CjvxObject* meObj, IjvxObject* theObj) override;
+	void fwd_remove_external_component(CjvxObject* meObj, AYF::IjvxObject* theObj) override;
 
 	jvxErrorType fwd_load_all_components(jvxComponentType tp,
 		jvxHandle* specCompAdd, jvxBool allowMultipleObjectsAdd,
-		IjvxObject* newObjAdd, IjvxGlobalInstance* newGlobInstAdd,
+		AYF::IjvxObject* newObjAdd, IjvxGlobalInstance* newGlobInstAdd,
 		IjvxPackage* thePack, jvxSize thePackIdx,
 		const std::string& fileName,
 		jvxInitObject_tp funcInitAdd, jvxTerminateObject_tp funcTermAdd,
@@ -163,7 +163,7 @@ public:
 
 	// =================================================================================
 	jvxErrorType _component_class(jvxComponentType tp, jvxComponentTypeClass& tpCls);
-	jvxErrorType _add_type_host(IjvxObject* theObj, jvxComponentType* tp, jvxSize numtp, const char* description, 
+	jvxErrorType _add_type_host(AYF::IjvxObject* theObj, jvxComponentType* tp, jvxSize numtp, const char* description, 
 		const char* tokenConfig, jvxComponentTypeClass classType, jvxSize numSlotsMax,
 		jvxSize numSubSlotsMax, jvxComponentTypeClass childClassType);
 

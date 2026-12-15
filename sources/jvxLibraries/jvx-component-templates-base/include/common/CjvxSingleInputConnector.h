@@ -37,7 +37,7 @@ public:
 	CjvxSingleInputConnector(jvxBool withTriggerConnectorArg);
 	~CjvxSingleInputConnector();
 
-	jvxErrorType activate(IjvxObject* theObj, IjvxConnectorFactory* conFac,
+	jvxErrorType activate(AYF::IjvxObject* theObj, IjvxConnectorFactory* conFac,
 		const std::string& nm, 
 		CjvxSingleConnector_report<CjvxSingleInputConnector>* reportArg, jvxSize idCon);
 	jvxErrorType deactivate();
@@ -56,8 +56,8 @@ public:
 
 	jvxErrorType number_next(jvxSize*) override;
 	jvxErrorType reference_next_handle(jvxSize, IjvxConnectionIterator**, jvxApiString*, jvxApiString*) override;
-	jvxErrorType reference_component(IjvxObject** objRefRet, jvxApiString*)override;
-	jvxErrorType return_reference_component(IjvxObject* objRefRet)override;
+	jvxErrorType reference_component(AYF::IjvxObject** objRefRet, jvxApiString*)override;
+	jvxErrorType return_reference_component(AYF::IjvxObject* objRefRet)override;
 
 	jvxErrorType available_to_connect_icon() override;
 

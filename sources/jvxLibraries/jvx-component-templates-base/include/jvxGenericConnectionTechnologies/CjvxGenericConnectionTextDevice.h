@@ -39,7 +39,7 @@ class CjvxGenericConnectionTextDevice : public T, public CjvxGenericConnectionTe
 		jvxSize szLocalTextLog;
 		jvxBool useLocalTextLog;
 
-		IjvxObject* theLocalTextLog_obj;
+		AYF::IjvxObject* theLocalTextLog_obj;
 		IjvxLocalTextLog* theLocalTextLog;
 
 	} localTxtLog;
@@ -146,7 +146,7 @@ public:
 		return(res);
 	}
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* theOwner)override
+	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* theOwner)override
 	{
 		jvxErrorType res = T::select(theOwner);
 		if (res == JVX_NO_ERROR)

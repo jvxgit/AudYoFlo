@@ -186,7 +186,7 @@ T* reqInterface(IjvxHiddenInterface* refObj)
 }
 
 template <typename T>
-T* reqInterfaceObj(IjvxObject* obj)
+T* reqInterfaceObj(AYF::IjvxObject* obj)
 {
 	T* theif = nullptr;
 	IjvxInterfaceFactory* ifac = nullptr;
@@ -212,7 +212,7 @@ void retInterface(IjvxHiddenInterface* refObj, T* theif)
 }
 
 template <typename T>
-void retInterfaceObj(IjvxObject* obj, T* theif)
+void retInterfaceObj(AYF::IjvxObject* obj, T* theif)
 {
 	IjvxInterfaceFactory* ifac = nullptr;
 	obj->interface_factory(&ifac);

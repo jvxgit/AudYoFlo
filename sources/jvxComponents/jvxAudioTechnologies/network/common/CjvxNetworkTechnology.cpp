@@ -18,7 +18,7 @@ CjvxNetworkTechnology::~CjvxNetworkTechnology()
 }
 
 jvxErrorType
-CjvxNetworkTechnology::select(IjvxObject* theOwner)
+CjvxNetworkTechnology::select(AYF::IjvxObject* theOwner)
 {
 	jvxErrorType resL = JVX_NO_ERROR;
 	jvxErrorType res = AYF::CjvxAudioTechnology::select(theOwner);

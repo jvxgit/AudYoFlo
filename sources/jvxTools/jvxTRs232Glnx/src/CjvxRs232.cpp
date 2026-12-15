@@ -66,7 +66,7 @@ CjvxRs232::CjvxRs232(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 {
 	_common_set.theComponentType.unselected( JVX_COMPONENT_CONNECTION);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxConnection*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	_common_set.theComponentSubTypeDescriptor = "/";
 	_common_set.theComponentSubTypeDescriptor += JVX_CONNECTION_TAG_RS232;
 

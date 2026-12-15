@@ -6,7 +6,7 @@ CjvxAppHost::CjvxAppHost(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	AYF::CjvxFullHost(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxHost*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 #ifdef JVX_HOST_USE_ONLY_STATIC_OBJECTS
 	config.use_only_static_objects = true;
@@ -52,11 +52,11 @@ CjvxAppHost::deactivate()
 // ================================================================
 
 jvxErrorType
-CjvxAppHost::object_hidden_interface(IjvxObject** objRef)
+CjvxAppHost::object_hidden_interface(AYF::IjvxObject** objRef)
 {
 	if (objRef)
 	{
-		*objRef = static_cast<IjvxObject*>(this);
+		*objRef = static_cast<AYF::IjvxObject*>(this);
 	}
 	return JVX_NO_ERROR;
 }

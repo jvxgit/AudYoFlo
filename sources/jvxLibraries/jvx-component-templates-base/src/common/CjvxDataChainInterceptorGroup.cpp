@@ -29,7 +29,7 @@
 namespace AYF {
 
 CjvxDataChainInterceptorGroup::CjvxDataChainInterceptorGroup(
-	IjvxConnectorFactory* myParentRef, IjvxObject* objPar, 
+	IjvxConnectorFactory* myParentRef, AYF::IjvxObject* objPar, 
 		const std::string& name_connection,
 		const std::string& name_bridge,
 		jvxSize cnt_interceptor,

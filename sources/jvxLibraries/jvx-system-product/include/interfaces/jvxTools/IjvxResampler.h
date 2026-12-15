@@ -1,7 +1,7 @@
 #ifndef __IJVXRESAMPLER_H__
 #define __IJVXRESAMPLER_H__
 
-JVX_INTERFACE IjvxResampler: public IjvxObject
+JVX_INTERFACE IjvxResampler: public AYF::IjvxObject
 {
 public:
 

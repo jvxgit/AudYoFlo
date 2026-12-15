@@ -53,7 +53,7 @@ protected:
 
 	// jvxErrorType _available_connector(jvxBool* isAvail);
 
-	 jvxErrorType lds_activate(IjvxDataProcessor* theDataProc, IjvxObject* theObjRef,
+	 jvxErrorType lds_activate(IjvxDataProcessor* theDataProc, AYF::IjvxObject* theObjRef,
 		IjvxConnectorFactory* myPar, IjvxConnectionMaster* master, std::string descror,
 		IjvxInputConnector* icon, IjvxOutputConnector* ocon
 #ifdef JVX_GLOBAL_BUFFERING_VERBOSE
@@ -118,8 +118,8 @@ protected:
 	 virtual jvxErrorType JVX_CALLINGCONVENTION _reference_next_handle(jvxSize idx, IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon);
 	 // virtual jvxErrorType JVX_CALLINGCONVENTION _reference_next_ocon_name(jvxSize idx, jvxApiString* nmOcon);
 
-	 virtual jvxErrorType JVX_CALLINGCONVENTION _reference_component(IjvxObject** objRefRet, jvxApiString* lContext);
-	 virtual jvxErrorType JVX_CALLINGCONVENTION _return_reference_component(IjvxObject* objRefRet);
+	 virtual jvxErrorType JVX_CALLINGCONVENTION _reference_component(AYF::IjvxObject** objRefRet, jvxApiString* lContext);
+	 virtual jvxErrorType JVX_CALLINGCONVENTION _return_reference_component(AYF::IjvxObject* objRefRet);
 
 	 // ==============================================================
 

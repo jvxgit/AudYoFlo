@@ -19,7 +19,7 @@ CjvxConnectionMinHost::CjvxConnectionMinHost(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DEC
 	_common_set.theComponentType.slotsubid = 0;
 
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxMinHost*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 	this->_set_unique_descriptor("min host");
 }
@@ -58,7 +58,7 @@ CjvxConnectionMinHost::initialize(IjvxHiddenInterface* theOtherhost)
 }
 
 jvxErrorType
-CjvxConnectionMinHost::select(IjvxObject* theOwner)
+CjvxConnectionMinHost::select(AYF::IjvxObject* theOwner)
 {
 	jvxErrorType res = _select(theOwner);
 	return(res);
@@ -126,7 +126,7 @@ CjvxConnectionMinHost::terminate()
 }
 
 jvxErrorType 
-CjvxConnectionMinHost::owner(IjvxObject** dependsOn)
+CjvxConnectionMinHost::owner(AYF::IjvxObject** dependsOn)
 {
 	return _owner(dependsOn);
 }
@@ -134,11 +134,11 @@ CjvxConnectionMinHost::owner(IjvxObject** dependsOn)
 // ====================================================================
 
 jvxErrorType
-CjvxConnectionMinHost::object_hidden_interface(IjvxObject** objRef)
+CjvxConnectionMinHost::object_hidden_interface(AYF::IjvxObject** objRef)
 {
 	if (objRef)
 	{
-		*objRef = static_cast<IjvxObject*>(this);
+		*objRef = static_cast<AYF::IjvxObject*>(this);
 	}
 	return JVX_NO_ERROR;
 }

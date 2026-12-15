@@ -13,7 +13,7 @@ private:
 	struct
 	{
 		IjvxWebServer* hdl;
-		IjvxObject* obj;
+		AYF::IjvxObject* obj;
 		jvxErrorType res_mthread;
 		QTimer* myTimer;
 		jvxInt16 closeProcedureState;

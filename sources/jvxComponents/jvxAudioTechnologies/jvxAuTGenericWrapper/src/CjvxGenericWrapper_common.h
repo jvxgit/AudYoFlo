@@ -10,7 +10,7 @@
 
 typedef struct
 {
-	IjvxObject* theObj;
+	AYF::IjvxObject* theObj;
 	IjvxResampler* theHdl;
 } oneResampler;
 
@@ -82,7 +82,7 @@ typedef struct
 	std::string name;
 	std::string friendlyName;
 	jvxBool genericName;
-	IjvxObject* theObj;
+	AYF::IjvxObject* theObj;
 	jvxBool boostPrio;
 	jvxBool pauseOnStart;
 	jvxInt32 samplerate;

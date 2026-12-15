@@ -14,7 +14,7 @@ CjvxSpNSpeakerEqualizer::~CjvxSpNSpeakerEqualizer()
 
 // ===================================================================
 jvxErrorType
-CjvxSpNSpeakerEqualizer::select(IjvxObject* owner)
+CjvxSpNSpeakerEqualizer::select(AYF::IjvxObject* owner)
 {
 	jvxErrorType res = AYF::CjvxBareNode1io::select(owner);
 	if (res == JVX_NO_ERROR)
@@ -164,7 +164,7 @@ CjvxSpNSpeakerEqualizer::read_eq_settings(const std::string& token,
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	IjvxConfigProcessor* confProc = NULL;
-	IjvxObject* cfgObj = NULL;
+	AYF::IjvxObject* cfgObj = NULL;
 
 	if ((std::string)token == "speaker_eq")
 	{
@@ -551,7 +551,7 @@ CjvxSpNSpeakerEqualizer::try_read_eq_file(const std::string& fName)
 	jvxErrorType resL = jvx_readContentFromFile(fName, content);
 	if (resL == JVX_NO_ERROR)
 	{
-		IjvxObject* cfgObj = NULL;
+		AYF::IjvxObject* cfgObj = NULL;
 		IjvxConfigProcessor* confProc = NULL;
 
 		_common_set.theToolsHost->reference_tool(JVX_COMPONENT_CONFIG_PROCESSOR, &cfgObj, 0, NULL);

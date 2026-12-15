@@ -1,7 +1,7 @@
 #ifndef _IJVXTHREADCONTROLLER_H__
 #define _IJVXTHREADCONTROLLER_H__
 
-JVX_INTERFACE IjvxThreadController: public IjvxObject
+JVX_INTERFACE IjvxThreadController: public AYF::IjvxObject
 {
 public:
   virtual JVX_CALLINGCONVENTION ~IjvxThreadController(){};

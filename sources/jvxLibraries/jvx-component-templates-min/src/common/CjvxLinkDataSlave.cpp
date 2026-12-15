@@ -16,7 +16,7 @@ protected:
 	struct
 	{
 		IjvxDataProcessor* data_processor;
-		IjvxObject* object;
+		AYF::IjvxObject* object;
 		IjvxLinkDataSlave* meSlave;
 		jvxStatusLinkDataSlave myState;
 	} _common_set_ldslave;
@@ -33,7 +33,7 @@ protected:
 	{
 	};
 	
-	jvxErrorType lds_activate(IjvxDataProcessor* theDataProc, IjvxObject* theObjRef, IjvxLinkDataSlave* meSlave)
+	jvxErrorType lds_activate(IjvxDataProcessor* theDataProc, AYF::IjvxObject* theObjRef, IjvxLinkDataSlave* meSlave)
 	{
 		jvxErrorType res = JVX_NO_ERROR;
 		_common_set_ldslave.data_processor = theDataProc;
@@ -353,7 +353,7 @@ protected:
 		return res;
 	};
 
-	jvxErrorType _link_request_reference_object(IjvxObject** obj)
+	jvxErrorType _link_request_reference_object(AYF::IjvxObject** obj)
 	{
 		jvxErrorType res = JVX_NO_ERROR;
 		if (obj)
@@ -363,7 +363,7 @@ protected:
 		return res;
 	};
 
-	jvxErrorType _link_return_reference_object(IjvxObject* obj)
+	jvxErrorType _link_return_reference_object(AYF::IjvxObject* obj)
 	{
 		jvxErrorType res = JVX_NO_ERROR;
 		return res;

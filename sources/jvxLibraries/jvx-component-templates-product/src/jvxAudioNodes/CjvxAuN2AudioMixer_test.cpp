@@ -92,7 +92,7 @@ CjvxAuN2AudioMixer::update_channels_on_test(const jvxLinkDataDescriptor* datIn, 
 			datIn->con_link.master->parent_master_factory(&masFac);
 			if (masFac)
 			{
-				IjvxObject* obj = nullptr;
+				AYF::IjvxObject* obj = nullptr;
 				masFac->request_reference_object(&obj);
 				if (obj)
 				{
@@ -222,7 +222,7 @@ CjvxAuN2AudioMixer::update_channels_on_test(const jvxLinkDataDescriptor* datIn, 
 			datOut->con_link.master->parent_master_factory(&masFac);
 			if (masFac)
 			{
-				IjvxObject* obj = nullptr;
+				AYF::IjvxObject* obj = nullptr;
 				masFac->request_reference_object(&obj);
 				if (obj)
 				{

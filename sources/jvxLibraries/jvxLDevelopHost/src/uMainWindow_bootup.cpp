@@ -91,8 +91,8 @@ uMainWindow::initSystem(QApplication* hdlApp, char* clStr[], int clNum)
 	// Connect for different purposes
 	connect(this, SIGNAL(emit_postMessage(QString, QColor)), this, SLOT(postMessage_inThread(QString, QColor)), Qt::QueuedConnection);
 	connect(this, SIGNAL(emit_bootDelayed()), this, SLOT(bootDelayed()), Qt::QueuedConnection);
-	connect(this, SIGNAL(emit_report_internals_have_changed_inThread(jvxComponentIdentification, IjvxObject*, jvxPropertyCategoryType, jvxSize, bool, jvxComponentIdentification, jvxPropertyCallPurpose)), this,
-		SLOT(report_internals_have_changed_inThread(jvxComponentIdentification, IjvxObject*, jvxPropertyCategoryType, jvxSize, bool, jvxComponentIdentification, jvxPropertyCallPurpose)), Qt::QueuedConnection);
+	connect(this, SIGNAL(emit_report_internals_have_changed_inThread(jvxComponentIdentification, AYF::IjvxObject*, jvxPropertyCategoryType, jvxSize, bool, jvxComponentIdentification, jvxPropertyCallPurpose)), this,
+		SLOT(report_internals_have_changed_inThread(jvxComponentIdentification, AYF::IjvxObject*, jvxPropertyCategoryType, jvxSize, bool, jvxComponentIdentification, jvxPropertyCallPurpose)), Qt::QueuedConnection);
 	connect(this, SIGNAL(emit_report_command_request(jvxCBitField , jvxHandle*, jvxSize )), 
 		this, SLOT(report_command_request_inThread(jvxCBitField , jvxHandle* , jvxSize)), Qt::QueuedConnection);
 	connect(this, SIGNAL(emit_request_command(CjvxReportCommandRequest*)), this,

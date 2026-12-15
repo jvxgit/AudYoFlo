@@ -86,7 +86,7 @@ JVX_ASYNCIO_CLASSNAME::activate()
 			NULL);
 
 #ifdef JVX_NTASK_ENABLE_LOGFILE
-		resL = logWriter_main_signal.lfc_activate(static_cast<IjvxObject*>(this),
+		resL = logWriter_main_signal.lfc_activate(static_cast<AYF::IjvxObject*>(this),
 			static_cast<AYF::CjvxProperties*>(this), _common_set_min.theHostRef, "main_log", 100, 500,
 			"- Main Signal Logfile -", "log_main", "Activate - Main Signal Logfile", "Prefix - Main Signal Logfile");
 
@@ -94,7 +94,7 @@ JVX_ASYNCIO_CLASSNAME::activate()
 		{
 			_report_text_message("Failed to activate main logfile writer!", JVX_REPORT_PRIORITY_WARNING);
 		}
-		resL = logWriter_timing.lfc_activate(static_cast<IjvxObject*>(this), 
+		resL = logWriter_timing.lfc_activate(static_cast<AYF::IjvxObject*>(this), 
 			static_cast<AYF::CjvxProperties*>(this), _common_set_min.theHostRef, "timing_log", 100, 500,
 			"- Timing Logfile -", "log_timing", "Activate - Timing Logfile", "Prefix - Timing Logfile");
 		if (resL != JVX_NO_ERROR)
@@ -467,7 +467,7 @@ JVX_ASYNCIO_CLASSNAME::test_connect_icon_ntask(jvxLinkDataDescriptor* theData_in
 	jvxBool test_chain_now = false;
 	jvxSize num_channels = JVX_SIZE_UNSELECTED;
 	AYF::jvxConstraintSetResult resU = AYF::JVX_NEGOTIATE_CONSTRAINT_NO_CHANGE;
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<IjvxObject*>(this),
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<AYF::IjvxObject*>(this),
 		this->getConnectorName(idCtxt).c_str(), "Entering input ntask connector in JVX_ASYNCIO_CLASSNAME.");
 
 	if (idCtxt == JVX_DEFAULT_CON_VAR_OFF)
@@ -593,7 +593,7 @@ JVX_ASYNCIO_CLASSNAME::test_connect_ocon_ntask(jvxLinkDataDescriptor* theData_ou
 	AYF::jvxConstraintSetResult resU = AYF::JVX_NEGOTIATE_CONSTRAINT_NO_CHANGE;
 	jvxBool test_chain_now = false;
 	
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<IjvxObject*>(this),
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<AYF::IjvxObject*>(this),
 		this->getConnectorName(idCtxt).c_str(), "Entering output ntask connector in JVX_ASYNCIO_CLASSNAME.");
 
 	if (idCtxt == JVX_DEFAULT_CON_VAR_OFF)
@@ -735,7 +735,7 @@ JVX_ASYNCIO_CLASSNAME::transfer_backward_ocon_ntask(jvxLinkDataTransferType tp, 
 
 	JVX_TRY_LOCK_MUTEX_RESULT_TYPE resM = JVX_TRY_LOCK_MUTEX_NO_SUCCESS;
 
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<IjvxObject*>(this),
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<AYF::IjvxObject*>(this),
 		getConnectorName(idCtxt).c_str(),
 		"Entering output connector for prameter negotiations.");
 
@@ -885,7 +885,7 @@ JVX_ASYNCIO_CLASSNAME::transfer_forward_icon_ntask(jvxLinkDataTransferType tp, j
 	jvxLinkDataDescriptor* theData_out, jvxSize idCtxt, AYF::CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<IjvxObject*>(this),
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<AYF::IjvxObject*>(this),
 		getConnectorName(idCtxt).c_str(),
 		"Entering input connector for forward data transfer.");
 

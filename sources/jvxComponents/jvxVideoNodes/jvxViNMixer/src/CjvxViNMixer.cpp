@@ -152,7 +152,7 @@ CjvxViNMixer::activate_connectors()
 	_common_set_conn_factory.output_connectors[AYF::CjvxConnectorCollection<AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::extra_iocon_gen] = newElmOut;
 	// ===================================================================
 
-	AYF::CjvxInputOutputConnector::lds_activate(nullptr, static_cast<IjvxObject*>(this),
+	AYF::CjvxInputOutputConnector::lds_activate(nullptr, static_cast<AYF::IjvxObject*>(this),
 		static_cast<IjvxConnectorFactory*>(this), nullptr,
 		"video", static_cast<IjvxInputConnector*>(this),
 		static_cast<IjvxOutputConnector*>(this));
@@ -180,7 +180,7 @@ CjvxViNMixer::activate_connectors()
 	//  ===================================================================================================
 
 	jvxErrorType 
-		CjvxViNMixer::select(IjvxObject* owner)
+		CjvxViNMixer::select(AYF::IjvxObject* owner)
 	{
 
 		jvxErrorType res = AYF::CjvxVideoNodeTpl<AYF::CjvxBareNode1io>::select(owner);

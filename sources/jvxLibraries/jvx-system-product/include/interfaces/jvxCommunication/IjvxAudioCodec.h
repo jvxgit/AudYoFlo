@@ -1,7 +1,7 @@
 #ifndef _IJVXAUDIOCODEC_H__
 #define _IJVXAUDIOCODEC_H__
 
-JVX_INTERFACE IjvxAudioCodec: public IjvxObject, public IjvxStateMachine
+JVX_INTERFACE IjvxAudioCodec: public AYF::IjvxObject, public IjvxStateMachine
 {
 public:
 	//=====================================================================

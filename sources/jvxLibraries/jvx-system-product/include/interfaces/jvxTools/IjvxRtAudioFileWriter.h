@@ -1,7 +1,7 @@
 #ifndef __IJVXRTAUDIOFILEWRITER_H__
 #define __IJVXRTAUDIOFILEWRITER_H__
 
-JVX_INTERFACE IjvxRtAudioFileWriter: public IjvxObject
+JVX_INTERFACE IjvxRtAudioFileWriter: public AYF::IjvxObject
 {
 public:
 

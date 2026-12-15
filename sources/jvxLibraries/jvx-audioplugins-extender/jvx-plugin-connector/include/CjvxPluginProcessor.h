@@ -22,7 +22,7 @@ protected:
 		std::string name;
 		jvxInitObject_tp funcInit = nullptr;
 		jvxTerminateObject_tp funcTerm = nullptr;
-		IjvxObject* objNode = nullptr; 
+		AYF::IjvxObject* objNode = nullptr; 
 		IjvxNode* theNode = nullptr;
 		jvxSize uIdComp = JVX_SIZE_UNSELECTED;
 	};

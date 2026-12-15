@@ -243,7 +243,7 @@ private:
 		{
 			struct
 			{
-				IjvxObject* object;
+				AYF::IjvxObject* object;
 				IjvxThreadController* hdl;
 			} coreHdl;
 
@@ -277,7 +277,7 @@ private:
 		clockMode clockDevice;
 		struct
 		{
-			IjvxObject* theObj;
+			AYF::IjvxObject* theObj;
 			IjvxResampler* theHdl;
 		} resampler_proto;
 
@@ -379,9 +379,9 @@ private:
 
 		// ***************************************************
 		IjvxResampler** resamplersIn_hdl;
-		IjvxObject** resamplersIn_obj;
+		AYF::IjvxObject** resamplersIn_obj;
 		IjvxDataConverter** convertersIn_hdl;
-		IjvxObject** convertersIn_obj;
+		AYF::IjvxObject** convertersIn_obj;
 		CIRCBUFFER** circularBuffersIn;
 		jvxByte*** ptrA_in_net;
 		jvxByte*** ptrA_in_raw;
@@ -394,9 +394,9 @@ private:
 
 		// ***************************************************
 		IjvxResampler** resamplersOut_hdl;
-		IjvxObject** resamplersOut_obj;
+		AYF::IjvxObject** resamplersOut_obj;
 		IjvxDataConverter** convertersOut_hdl;
-		IjvxObject** convertersOut_obj;
+		AYF::IjvxObject** convertersOut_obj;
 		CIRCBUFFER** circularBuffersOut;
 		jvxByte*** ptrA_out_net;
 		jvxByte*** ptrA_out_raw;
@@ -487,7 +487,7 @@ public:
 	/* State machine member functions */
 	/* ========================================*/
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* theOwner) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* theOwner) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION set_location_info(const jvxComponentIdentification& tp) override;
 
@@ -554,7 +554,7 @@ public:
 
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION request_takeover_property(jvxCallManagerProperties& callGate,
-		const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+		const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 		jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent, jvxPropertyCategoryType cat, jvxSize propId)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION stop_property_group(jvxCallManagerProperties& callGate) override;
@@ -588,11 +588,11 @@ public:
 
 	// ==> Default implementations
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION reference_object(IjvxObject** refObject)override
+	virtual jvxErrorType JVX_CALLINGCONVENTION reference_object(AYF::IjvxObject** refObject)override
 	{
 		if (refObject)
 		{
-			*refObject = static_cast<IjvxObject*>(this);
+			*refObject = static_cast<AYF::IjvxObject*>(this);
 		}
 		return JVX_NO_ERROR;
 	};
@@ -677,8 +677,8 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHandle* data JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))override;
 
 	/* ========================================*/
-	virtual jvxErrorType JVX_CALLINGCONVENTION reference_component(IjvxObject** refPtrRet,jvxApiString* lContext) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_component(IjvxObject* refPtrRet) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION reference_component(AYF::IjvxObject** refPtrRet,jvxApiString* lContext) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_component(AYF::IjvxObject* refPtrRet) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION iterator_chain(IjvxConnectionIterator** it) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION number_next(jvxSize* num) override;	

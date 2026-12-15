@@ -3,7 +3,7 @@
 
 struct jvx_propertyReferenceTriple
 {
-	IjvxObject* theObj;
+	AYF::IjvxObject* theObj;
 	jvxHandle* theHdl;
 	IjvxProperties* theProps;
 	jvxComponentIdentification cpId;
@@ -66,31 +66,31 @@ bool JVX_CHECK_STATUS_PROPERTY_ONLY_READ(jvxBool isValid, jvxPropertyAccessType 
 bool JVX_CHECK_STATUS_PROPERTY_ONLY_READ(jvxPropertyAccessType accessTp);
 
  jvxErrorType
-jvx_pushPropertyStringList(std::vector<std::string>& entries, IjvxObject* obj, IjvxProperties* prop, 
+jvx_pushPropertyStringList(std::vector<std::string>& entries, AYF::IjvxObject* obj, IjvxProperties* prop, 
 	jvxSize id, jvxPropertyCategoryType cat,
 	jvxCallManagerProperties& callGate);
 
  jvxErrorType
-jvx_pushPullPropertyStringList(std::vector<std::string>& entries, IjvxObject* obj, IjvxProperties* prop, jvxSize id, 
+jvx_pushPullPropertyStringList(std::vector<std::string>& entries, AYF::IjvxObject* obj, IjvxProperties* prop, jvxSize id, 
 	jvxPropertyCategoryType cat, jvxCallManagerProperties& callGate);
 
 jvxErrorType
-jvx_pushPullPropertyStringList(std::list<std::string>& entries, IjvxObject* obj, IjvxProperties* prop, jvxSize id, jvxPropertyCategoryType cat,
+jvx_pushPullPropertyStringList(std::list<std::string>& entries, AYF::IjvxObject* obj, IjvxProperties* prop, jvxSize id, jvxPropertyCategoryType cat,
 		 jvxCallManagerProperties& callGate);
 
 jvxErrorType
-jvx_pullPropertyStringList(std::vector<std::string>& entries,  IjvxObject* obj, IjvxProperties* prop, jvxSize id, jvxPropertyCategoryType cat, 
+jvx_pullPropertyStringList(std::vector<std::string>& entries,  AYF::IjvxObject* obj, IjvxProperties* prop, jvxSize id, jvxPropertyCategoryType cat, 
 	jvxCallManagerProperties& callGate);
 
  jvxErrorType
-jvx_pushPropertyString(std::string& entry,  IjvxObject* obj, IjvxProperties* prop, jvxSize id, jvxPropertyCategoryType cat,
+jvx_pushPropertyString(std::string& entry,  AYF::IjvxObject* obj, IjvxProperties* prop, jvxSize id, jvxPropertyCategoryType cat,
 	jvxCallManagerProperties& callGate);
 
  jvxErrorType
-jvx_pushPullPropertyString(std::string& entry,  IjvxObject* obj, IjvxProperties* prop, jvxSize id, jvxPropertyCategoryType cat, jvxCallManagerProperties& callGate);
+jvx_pushPullPropertyString(std::string& entry,  AYF::IjvxObject* obj, IjvxProperties* prop, jvxSize id, jvxPropertyCategoryType cat, jvxCallManagerProperties& callGate);
 
  jvxErrorType
-jvx_pullPropertyString(std::string& entry,  IjvxObject* obj, IjvxProperties* prop, jvxSize id, jvxPropertyCategoryType cat, jvxCallManagerProperties& callGate);
+jvx_pullPropertyString(std::string& entry,  AYF::IjvxObject* obj, IjvxProperties* prop, jvxSize id, jvxPropertyCategoryType cat, jvxCallManagerProperties& callGate);
 
  jvxExternalBuffer* jvx_allocate2DFieldExternalBuffer_full(jvxSize bLength,
 	 jvxSize numChannels, jvxDataFormat form, jvxDataFormatGroup subform,

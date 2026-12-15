@@ -66,8 +66,8 @@ protected:
 		IjvxUniqueId* theUniqueId = nullptr;
 		IjvxReport* theReport = nullptr;
 
-		IjvxObject* thisisme = nullptr;
-		IjvxObject* templ = nullptr;
+		AYF::IjvxObject* thisisme = nullptr;
+		AYF::IjvxObject* templ = nullptr;
 
 		std::vector<std::string> theInformation;
 		struct
@@ -109,7 +109,7 @@ public:
 	~CjvxObject();
 
 	// =========================================================================
-	// Map interface IjvxObject
+	// Map interface AYF::IjvxObject
 	// =========================================================================
 
 	jvxErrorType _descriptor(jvxApiString* str, jvxApiString* subComponentDescriptor);
@@ -161,7 +161,7 @@ public:
 	//inline jvxErrorType _initialize(IjvxHost* hostRef = NULL)
 	
 
-	jvxErrorType _select(IjvxObject* dependsOn = NULL) override;
+	jvxErrorType _select(AYF::IjvxObject* dependsOn = NULL) override;
 
 	// ===========================================================================
 
@@ -243,7 +243,7 @@ public:
 };
 
 #define  JVX_OBJECT_ASSIGN_BASIC_REFERENCES \
-	_common_set.thisisme = static_cast<IjvxObject*>(this); \
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this); \
 	_common_set.theInterfaceFactory = static_cast<IjvxInterfaceFactory*>(this);
 
 #define JVX_DECLARE_OBJECT_REFERENCES(COMP_TP, COMP_IF) \

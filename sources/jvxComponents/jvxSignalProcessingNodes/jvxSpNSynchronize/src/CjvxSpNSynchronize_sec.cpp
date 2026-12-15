@@ -26,7 +26,7 @@ CjvxSpNSynchronize_sec::activate()
 {
 	// Activate the input connector
 	AYF::CjvxSingleInputConnector::activate(
-		static_cast<IjvxObject*>(referencePtr),
+		static_cast<AYF::IjvxObject*>(referencePtr),
 		static_cast<IjvxConnectorFactory*>(referencePtr),
 		"sec-audio-in", 
 		static_cast<AYF::CjvxSingleConnector_report<AYF::CjvxSingleInputConnector>*>(this), 
@@ -34,7 +34,7 @@ CjvxSpNSynchronize_sec::activate()
 	
 	// Activate the output connector
 	AYF::CjvxSingleOutputConnector::activate(
-		static_cast<IjvxObject*>(referencePtr), 
+		static_cast<AYF::IjvxObject*>(referencePtr), 
 		static_cast<IjvxConnectorFactory*>(referencePtr),
 		"sec-audio-out", 
 		static_cast<AYF::CjvxSingleConnector_report<AYF::CjvxSingleOutputConnector>*>(this), 
@@ -128,17 +128,17 @@ CjvxSpNSynchronize_sec::transfer_chain_forward_master(jvxLinkDataTransferType tp
 
 
 jvxErrorType 
-CjvxSpNSynchronize_sec::request_reference_object(IjvxObject** obj)
+CjvxSpNSynchronize_sec::request_reference_object(AYF::IjvxObject** obj)
 {
 	if (obj)
 	{
-		* obj = static_cast<IjvxObject*>(referencePtr);
+		* obj = static_cast<AYF::IjvxObject*>(referencePtr);
 	}
 	return JVX_NO_ERROR;
 };
 
 jvxErrorType
-CjvxSpNSynchronize_sec::return_reference_object(IjvxObject* obj) 
+CjvxSpNSynchronize_sec::return_reference_object(AYF::IjvxObject* obj) 
 {
 	return JVX_NO_ERROR;
 };

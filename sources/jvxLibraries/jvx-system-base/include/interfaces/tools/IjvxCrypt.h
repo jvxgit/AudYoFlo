@@ -1,7 +1,7 @@
 #ifndef __IJVXCRYPT_H__
 #define __IJVXCRYPT_H__
 
-JVX_INTERFACE IjvxCrypt: public IjvxObject
+JVX_INTERFACE IjvxCrypt: public AYF::IjvxObject
 {
 public:
 	virtual JVX_CALLINGCONVENTION ~IjvxCrypt(){};

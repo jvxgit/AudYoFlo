@@ -25,7 +25,7 @@ CjvxAuNBitstreamDecoder::~CjvxAuNBitstreamDecoder()
 // ===================================================================
 
 jvxErrorType
-CjvxAuNBitstreamDecoder::select(IjvxObject* parent)
+CjvxAuNBitstreamDecoder::select(AYF::IjvxObject* parent)
 {
 	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::select(parent);
 	if (res == JVX_NO_ERROR)
@@ -417,7 +417,7 @@ CjvxAuNBitstreamDecoder::deactivate_decoder()
 
 jvxErrorType 
 CjvxAuNBitstreamDecoder::runStateSwitch(jvxStateSwitch ss, IjvxSimpleNode* node, 
-	const char* moduleName, IjvxObject* theOwner)
+	const char* moduleName, AYF::IjvxObject* theOwner)
 {
 	return JVX_ERROR_UNSUPPORTED;
 }

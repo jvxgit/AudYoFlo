@@ -126,7 +126,7 @@ uMainWindow::report_command_request_inThread(short request)
 
 
 jvxErrorType
-uMainWindow::report_internals_have_changed(jvxComponentType tp, IjvxObject* theObj, jvxPropertyCategoryType cat, jvxInt16 propId, bool onlyContent, jvxComponentType tpTo,
+uMainWindow::report_internals_have_changed(jvxComponentType tp, AYF::IjvxObject* theObj, jvxPropertyCategoryType cat, jvxInt16 propId, bool onlyContent, jvxComponentType tpTo,
 													jvxPropertyCallPurpose callpurpose)
 {
 	// Check config lines..
@@ -151,7 +151,7 @@ uMainWindow::report_internals_have_changed(jvxComponentType tp, IjvxObject* theO
 }
 
 jvxErrorType
-uMainWindow::report_take_over_property(jvxComponentType thisismytype, IjvxObject* thisisme,
+uMainWindow::report_take_over_property(jvxComponentType thisismytype, AYF::IjvxObject* thisisme,
 		 jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent,
 		 jvxPropertyCategoryType cat, jvxInt16 propId, jvxComponentType tpTo, jvxPropertyCallPurpose callpurp)
 {
@@ -165,13 +165,13 @@ uMainWindow::report_os_specific(jvxSize commandId, void* context)
 }
 
 void
-uMainWindow::report_internals_have_changed_outThread(jvxComponentType tp, IjvxObject* theObj, jvxPropertyCategoryType cat, jvxInt16 propId, bool onlyContent, jvxComponentType tpTo, jvxPropertyCallPurpose callpurp)
+uMainWindow::report_internals_have_changed_outThread(jvxComponentType tp, AYF::IjvxObject* theObj, jvxPropertyCategoryType cat, jvxInt16 propId, bool onlyContent, jvxComponentType tpTo, jvxPropertyCallPurpose callpurp)
 {
 	emit emit_report_internals_have_changed_inThread(tp, theObj, cat, propId, onlyContent, tpTo, callpurp);
 }
 
 void
-uMainWindow::report_internals_have_changed_inThread(jvxComponentType tp, IjvxObject* theObj, jvxPropertyCategoryType cat, jvxInt16 propId, bool onlyContent, jvxComponentType tpTo, jvxPropertyCallPurpose callpurp)
+uMainWindow::report_internals_have_changed_inThread(jvxComponentType tp, AYF::IjvxObject* theObj, jvxPropertyCategoryType cat, jvxInt16 propId, bool onlyContent, jvxComponentType tpTo, jvxPropertyCallPurpose callpurp)
 {
 	/* Just do nothing here .. */
 	//this->inform_internals_have_changed(tp, theObjectFrom, cat, propId, onlyContent, tpTo);

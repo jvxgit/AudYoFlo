@@ -166,7 +166,7 @@ jvxErrorType
 CjvxInputConnectorCore::_test_connect_icon(jvxBool forward JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<IjvxObject*>(_common_set_io_common_ptr->_common_set_io_common.object),
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<AYF::IjvxObject*>(_common_set_io_common_ptr->_common_set_io_common.object),
 		_common_set_io_common_ptr->_common_set_io_common.descriptor.c_str(), "Entering single default CjvxInputOutputConnector input connector");
 
 	JVX_CONNECTION_FEEDBACK_ON_ENTER_LINKDATA_TEXT_I(fdb, _common_set_icon.theData_in);

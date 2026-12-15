@@ -725,7 +725,7 @@ CjvxAppHost::get_configuration(jvxCallManagerConfiguration* callConf,
 		if (callConf->configModeFlags & JVX_CONFIG_MODE_FULL)
 		{
 			// Store sequencer data
-			this->_get_configuration_seq(callConf, processor, sectionWhereToAddAllSubsections, static_cast<IjvxObject*>(this));
+			this->_get_configuration_seq(callConf, processor, sectionWhereToAddAllSubsections, static_cast<AYF::IjvxObject*>(this));
 		}
 
 		if (callConf->configModeFlags & JVX_CONFIG_MODE_FULL)
@@ -749,7 +749,7 @@ CjvxAppHost::done_configuration()
 {
 	// =======================================================================
 	// Run the post-configuration step
-	auto reportDone = [&](IjvxObject* theOwner, IjvxHiddenInterface* iface)
+	auto reportDone = [&](AYF::IjvxObject* theOwner, IjvxHiddenInterface* iface)
 	{
 		IjvxConfigurationDone* conf = nullptr;
 		if (theOwner == nullptr)

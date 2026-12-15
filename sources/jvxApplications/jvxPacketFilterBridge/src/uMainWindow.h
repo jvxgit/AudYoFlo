@@ -39,7 +39,7 @@ private:
 
 	struct oneFilterInstance
 	{
-		IjvxObject* theRule_obj = NULL;
+		AYF::IjvxObject* theRule_obj = NULL;
 		IjvxPacketFilterRule* thRule_core;
 		IjvxProperties* theRule_properties;
 	} ;
@@ -131,14 +131,14 @@ public:
 	virtual void report_config_file_read_successful(jvxCallManagerConfiguration* callConf, const char* fName) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_simple_text_message(const char* txt, jvxReportPriority prio) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_internals_have_changed(const jvxComponentIdentification&, IjvxObject*, jvxPropertyCategoryType cat,
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_internals_have_changed(const jvxComponentIdentification&, AYF::IjvxObject*, jvxPropertyCategoryType cat,
 		jvxSize propId, bool ctOnly, jvxSize offs, jvxSize num, const jvxComponentIdentification&, jvxPropertyCallPurpose callpurpose = JVX_PROPERTY_CALL_PURPOSE_NONE_SPECIFIC) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_command_request(
 		jvxCBitField request, 
 		jvxHandle* caseSpecificData, 
 		jvxSize szSpecificData) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION request_command(const CjvxReportCommandRequest& request) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_take_over_property(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_take_over_property(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 		jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent,
 		jvxPropertyCategoryType cat, jvxSize propId, const jvxComponentIdentification& tpTo,
 		jvxPropertyCallPurpose callpurpose = JVX_PROPERTY_CALL_PURPOSE_NONE_SPECIFIC)override;

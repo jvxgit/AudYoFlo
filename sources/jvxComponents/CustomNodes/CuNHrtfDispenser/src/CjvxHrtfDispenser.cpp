@@ -9,7 +9,7 @@ CjvxHrtfDispenser::CjvxHrtfDispenser(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 // ===============================================================================================
 
 jvxErrorType
-CjvxHrtfDispenser::select(IjvxObject* owner)
+CjvxHrtfDispenser::select(AYF::IjvxObject* owner)
 {
 	jvxErrorType res = AYF::CjvxNodeBase::select(owner);
 	if (res == JVX_NO_ERROR)

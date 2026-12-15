@@ -2,11 +2,11 @@
 
 jvxErrorType
 jvxLibHost::property_request_handle(jvxComponentIdentification cpId,
-	IjvxObject** obj_ptr,
+	AYF::IjvxObject** obj_ptr,
 	IjvxProperties** prop_ptr)
 {
 	jvxErrorType res = JVX_ERROR_INVALID_SETTING;
-	IjvxObject* objPtr = nullptr;
+	AYF::IjvxObject* objPtr = nullptr;
 	IjvxProperties* propPtr = nullptr;
 	if (involvedHost.hHost)
 	{
@@ -43,7 +43,7 @@ jvxLibHost::property_request_handle(jvxComponentIdentification cpId,
 
 jvxErrorType 
 jvxLibHost::property_return_handle(jvxComponentIdentification cpId,
-	IjvxObject* obj_ptr,
+	AYF::IjvxObject* obj_ptr,
 	IjvxProperties* prop_ptr)
 {
 	jvxErrorType res = JVX_ERROR_INVALID_SETTING;
@@ -73,7 +73,7 @@ jvxLibHost::property_return_handle(jvxComponentIdentification cpId,
 jvxErrorType
 jvxLibHost::verify_property_handle(
 	jvxComponentIdentification cpId,
-	IjvxObject* obj_ptr,
+	AYF::IjvxObject* obj_ptr,
 	IjvxProperties* prop_ptr)
 {
 	auto elm = checkedOutPropReferences.find(cpId);
@@ -89,7 +89,7 @@ jvxLibHost::verify_property_handle(
 jvxErrorType
 jvxLibHost::set_property(
 	jvxCallManagerProperties& callGate, jvxComponentIdentification cpId,
-	IjvxObject* objPtr, IjvxProperties* propPtr,	
+	AYF::IjvxObject* objPtr, IjvxProperties* propPtr,	
 	const jvx::propertyRawPointerType::IjvxRawPointerType& rawPtr,
 	const jvx::propertyAddress::IjvxPropertyAddress& ident,
 	const jvx::propertyDetail::CjvxTranferDetail& trans,
@@ -119,7 +119,7 @@ jvxLibHost::set_property(
 
 jvxErrorType
 jvxLibHost::start_property_set_collect(jvxCallManagerProperties& callGate, jvxComponentIdentification cpId,
-	IjvxObject* objPtr, IjvxProperties* propPtr)
+	AYF::IjvxObject* objPtr, IjvxProperties* propPtr)
 {
 	jvxErrorType res = JVX_ERROR_INVALID_ARGUMENT;
 	if (propPtr && objPtr)
@@ -135,7 +135,7 @@ jvxLibHost::start_property_set_collect(jvxCallManagerProperties& callGate, jvxCo
 
 jvxErrorType
 jvxLibHost::stop_property_set_collect(jvxCallManagerProperties& callGate, jvxComponentIdentification cpId,
-	IjvxObject* objPtr, IjvxProperties* propPtr)
+	AYF::IjvxObject* objPtr, IjvxProperties* propPtr)
 {
 	jvxErrorType res = JVX_ERROR_INVALID_ARGUMENT;
 	if (propPtr && objPtr)

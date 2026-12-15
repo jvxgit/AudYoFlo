@@ -108,7 +108,7 @@ namespace CayfAutomationModules
 		// Activate the bitsream decoder
 		//jvxComponentIdentification tp_dec = JVX_COMPONENT_AUDIO_NODE;
 		//jvxComponentIdentification tp_fwdbuf = JVX_COMPONENT_AUDIO_NODE;
-		IjvxObject* obj_dev = nullptr;
+		AYF::IjvxObject* obj_dev = nullptr;
 		refHostRefPtr->request_object_selected_component(tp_activated, &obj_dev);
 
 		ayfConnectConfigCpEntrySyncIoRuntime cpElm(config);
@@ -231,7 +231,7 @@ namespace CayfAutomationModules
 
 		if (JVX_CHECK_SIZE_SELECTED(theProc.processUid))
 		{
-			IjvxObject* obj = nullptr;
+			AYF::IjvxObject* obj = nullptr;
 			refHostRefPtr->request_object_selected_component(tpCp, &obj);
 			if (obj)
 			{
@@ -444,7 +444,7 @@ namespace CayfAutomationModules
 		JVX_SAFE_DELETE_OBJECT(deallocMe);
 	}
 	jvxErrorType 
-		CayfAutomationModulesSyncedIo::pre_run_chain_prepare(IjvxObject* obj_dev, IayfEstablishedProcessesCommon* realizeChain)
+		CayfAutomationModulesSyncedIo::pre_run_chain_prepare(AYF::IjvxObject* obj_dev, IayfEstablishedProcessesCommon* realizeChain)
 	{
 		return JVX_NO_ERROR;
 	}

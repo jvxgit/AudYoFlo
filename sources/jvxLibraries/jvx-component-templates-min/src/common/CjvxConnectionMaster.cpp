@@ -792,7 +792,7 @@ CjvxConnectionMaster::~CjvxConnectionMaster()
 	};
 
 	jvxErrorType
-		CjvxConnectionMasterIterator::reference_component(IjvxObject** objRefRet, jvxApiString* lContext)
+		CjvxConnectionMasterIterator::reference_component(AYF::IjvxObject** objRefRet, jvxApiString* lContext)
 	{
 		if (parentMaster)
 		{
@@ -803,7 +803,7 @@ CjvxConnectionMaster::~CjvxConnectionMaster()
 	};
 
 	jvxErrorType
-		CjvxConnectionMasterIterator::return_reference_component(IjvxObject* objRefRet)
+		CjvxConnectionMasterIterator::return_reference_component(AYF::IjvxObject* objRefRet)
 	{
 		if (parentMaster)
 		{

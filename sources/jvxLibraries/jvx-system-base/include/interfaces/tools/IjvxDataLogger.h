@@ -1,7 +1,7 @@
 #ifndef _IJVXDATALOGGER_H__
 #define _IJVXDATALOGGER_H__
 
-JVX_INTERFACE IjvxDataLogger: public IjvxObject
+JVX_INTERFACE IjvxDataLogger: public AYF::IjvxObject
 {
 public:
   virtual JVX_CALLINGCONVENTION ~IjvxDataLogger(){};

@@ -31,7 +31,7 @@ public:
 
 private:
 	
-	IjvxObject* refObject;
+	AYF::IjvxObject* refObject;
 	std::map<jvxHandle*, oneIOConnector<IjvxInputConnector> > input_connectors;
 	std::map<jvxHandle*, oneIOConnector<IjvxOutputConnector> > output_connectors;
 
@@ -39,7 +39,7 @@ public:
 	CjvxDataConnectionsGroup_external();
 	~CjvxDataConnectionsGroup_external();
 
-	jvxErrorType set_object_ref(IjvxObject* objRefPass);
+	jvxErrorType set_object_ref(AYF::IjvxObject* objRefPass);
 
 	jvxErrorType add_outside_input_connector(IjvxInputConnector* icon);
 	jvxErrorType add_outside_output_connector(IjvxOutputConnector* icon);
@@ -47,8 +47,8 @@ public:
 	jvxErrorType rem_outside_input_connector(IjvxInputConnector* icon);
 	jvxErrorType rem_outside_output_connector(IjvxOutputConnector* ocon);
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION request_reference_object(IjvxObject** obj) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_object(IjvxObject* obj) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION request_reference_object(AYF::IjvxObject** obj) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_object(AYF::IjvxObject* obj) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION number_input_connectors(jvxSize* num_in_connectors) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION reference_input_connector(jvxSize idx, IjvxInputConnectorSelect** ref)override;

@@ -159,7 +159,7 @@ jvxIosCppHost::bootup_finalize_specific()
 {
     jvxState stat = JVX_STATE_NONE;
     jvxErrorType res = JVX_NO_ERROR;
-    IjvxObject* theObject = NULL;
+    AYF::IjvxObject* theObject = NULL;
     jvxString* fldStr = NULL;
     jvxSize num = 0;
     int foundComp = -1;

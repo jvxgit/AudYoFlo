@@ -25,7 +25,7 @@ JVX_INTERFACE IjvxDataProcessor: public IjvxDataProcessor_core
 public:
 	virtual JVX_CALLINGCONVENTION ~IjvxDataProcessor(){};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION reference_object(IjvxObject** refObject) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION reference_object(AYF::IjvxObject** refObject) = 0;
 	
 	virtual jvxErrorType JVX_CALLINGCONVENTION supports_multithreading(jvxBool* supports) = 0;
 

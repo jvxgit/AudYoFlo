@@ -34,7 +34,7 @@ protected:
 	
 	~CjvxConnectionMasterFactory();
 
-	jvxErrorType _activate_master_factory(IjvxObject* theRefObject);
+	jvxErrorType _activate_master_factory(AYF::IjvxObject* theRefObject);
 
 	jvxErrorType _deactivate_master_factory();
 
@@ -52,7 +52,7 @@ protected:
 		newElm.descror = "default"; \
 		newElm.theMaster = static_cast<IjvxConnectionMaster*>(this); \
 		_common_set_conn_master_factory.masters[newElm.theMaster] = newElm; \
-		AYF::CjvxConnectionMasterFactory::_activate_master_factory(static_cast<IjvxObject*>(this)); \
+		AYF::CjvxConnectionMasterFactory::_activate_master_factory(static_cast<AYF::IjvxObject*>(this)); \
 	}
 
 

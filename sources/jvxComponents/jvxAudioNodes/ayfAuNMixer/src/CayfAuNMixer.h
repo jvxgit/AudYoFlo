@@ -64,7 +64,7 @@ public:
 	JVX_CALLINGCONVENTION CayfAuNMixer(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE);
 	virtual JVX_CALLINGCONVENTION ~CayfAuNMixer();
 
-	jvxErrorType select(IjvxObject* owner) override;
+	jvxErrorType select(AYF::IjvxObject* owner) override;
 	jvxErrorType unselect() override;
 
 	jvxErrorType activate() override;

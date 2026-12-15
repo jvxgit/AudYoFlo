@@ -62,7 +62,7 @@ protected:
 	
 	~CjvxConnectorFactory();
 
-	jvxErrorType _activate_factory(IjvxObject* theRefObject);
+	jvxErrorType _activate_factory(AYF::IjvxObject* theRefObject);
 
 	jvxErrorType _deactivate_factory();
 

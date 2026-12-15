@@ -19,7 +19,7 @@ typedef enum
 
 /*
 jvxErrorType
-CjvxHostBdx1::prepareOneDevice(jvxComponentType tp, IjvxObject* theObj)
+CjvxHostBdx1::prepareOneDevice(jvxComponentType tp, AYF::IjvxObject* theObj)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	IjvxDataProcessorSelector* theSelector = NULL;
@@ -63,10 +63,10 @@ jvxErrorType
 CjvxHostBdx1::prepareCompone(IjvxScannerDevice* theDevice)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxObject* theObj_sp = NULL;
+	AYF::IjvxObject* theObj_sp = NULL;
 	IjvxSpectrumProcessorDevice* theDev_sp = NULL;
 
-	IjvxObject* theObj_as = NULL;
+	AYF::IjvxObject* theObj_as = NULL;
 	IjvxAscanEndpoint* theDev_as = NULL;
 
 	theDe
@@ -117,7 +117,7 @@ CjvxFullHost::sequencer_step(jvxInt64 timestamp_us, jvxSize* delta_ms)
 	jvxBool regularNextStep = true;
 	jvxBool run = true;
 	jvxBool searchNext = false;
-	IjvxObject* theObject = NULL;
+	AYF::IjvxObject* theObject = NULL;
 	jvxHandle* hdl = NULL;
 	jvxComponentIdentification theType(JVX_COMPONENT_UNKNOWN);
 	std::string errorDescription;

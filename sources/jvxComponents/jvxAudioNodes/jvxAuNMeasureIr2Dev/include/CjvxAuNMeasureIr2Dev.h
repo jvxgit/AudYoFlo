@@ -10,7 +10,7 @@ class CjvxAuNMeasureIr2Dev: public AYF::CjvxAuNTasks, public IjvxSignalProcessin
 {
 private:
 	// CjvxSignalProcessingDeviceDeploy* theDeployer;
-	IjvxObject* theObjDeployHdl;
+	AYF::IjvxObject* theObjDeployHdl;
 	jvxComponentIdentification theObjDeployId;
 	IjvxDevice* theObjDeployDev;
 	IjvxProperties* theObjDeployProps;

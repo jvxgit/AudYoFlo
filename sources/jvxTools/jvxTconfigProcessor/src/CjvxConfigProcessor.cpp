@@ -30,7 +30,7 @@ CjvxConfigProcessor::CjvxConfigProcessor(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_CONFIG_PROCESSOR);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxConfigProcessor*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 	this->topElementTree = NULL;
 	this->errorCode = CjvxConfigProcessor::CONFIG_NOERROR;

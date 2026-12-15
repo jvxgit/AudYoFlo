@@ -8,7 +8,7 @@ CjvxSignalProcessingDevice::CjvxSignalProcessingDevice(JVX_CONSTRUCTOR_ARGUMENTS
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_SIGNAL_PROCESSING_DEVICE);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDevice*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 }
 
 CjvxSignalProcessingDevice::~CjvxSignalProcessingDevice()

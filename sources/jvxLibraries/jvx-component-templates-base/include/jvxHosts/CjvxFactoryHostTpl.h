@@ -72,7 +72,7 @@ public:
 		return(res);
 	};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* theOwner) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* theOwner) override
 	{
 		jvxErrorType res = T::_select(theOwner);
 		if (res == JVX_NO_ERROR)
@@ -248,7 +248,7 @@ public:
 		return JVX_NO_ERROR;
 	};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION owner(IjvxObject** dependsOn) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION owner(AYF::IjvxObject** dependsOn) override
 	{
 		return T::_owner(dependsOn);
 	}
@@ -266,7 +266,7 @@ public:
 		return T::_identification_tool(tp, idx, description, descriptor, mulInst);
 	};
 
-	jvxErrorType reference_tool(const jvxComponentIdentification& tp, IjvxObject** theObject, jvxSize filter_id, const char* filter_descriptor,
+	jvxErrorType reference_tool(const jvxComponentIdentification& tp, AYF::IjvxObject** theObject, jvxSize filter_id, const char* filter_descriptor,
 		jvxBitField filter_stateMask = (jvxBitField)JVX_STATE_DONTCARE, IjvxReferenceSelector* decider = nullptr) override
 	{
 		// If there is a filter, deactivate id return
@@ -280,7 +280,7 @@ public:
 			decider);
 	};
 
-	jvxErrorType return_reference_tool(const jvxComponentIdentification& tp, IjvxObject* theObject) override
+	jvxErrorType return_reference_tool(const jvxComponentIdentification& tp, AYF::IjvxObject* theObject) override
 	{
 		jvxErrorType res = JVX_ERROR_ELEMENT_NOT_FOUND;
 		jvxSize i;
@@ -294,12 +294,12 @@ public:
 		return T::_return_reference_tool(tp, theObject);
 	}
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION instance_tool(jvxComponentType tp, IjvxObject** theObject, jvxSize filter_id, const char* filter_descriptor) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION instance_tool(jvxComponentType tp, AYF::IjvxObject** theObject, jvxSize filter_id, const char* filter_descriptor) override
 	{
 		return T::_instance_tool(tp, theObject, filter_id, filter_descriptor);
 	};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION return_instance_tool(jvxComponentType tp, IjvxObject* theObject, jvxSize filter_id, const char* filter_descriptor) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION return_instance_tool(jvxComponentType tp, AYF::IjvxObject* theObject, jvxSize filter_id, const char* filter_descriptor) override
 	{
 		return T::_return_instance_tool(tp, theObject, filter_id, filter_descriptor);
 	};

@@ -189,7 +189,7 @@ public:
 	jvxErrorType _negotiate_transfer_backward_ocon(
 		jvxLinkDataDescriptor* ld,
 		jvxLinkDataDescriptor* dataOut,
-		IjvxObject* this_pointer,
+		AYF::IjvxObject* this_pointer,
 		jvxCBitField* modFlags
 		JVX_CONNECTION_FEEDBACK_TYPE_A(fdb));
 
@@ -204,7 +204,7 @@ public:
 	//! This function runs the actual negotiation and returns the alternative proposal.
 	jvxErrorType _negotiate_connect_icon(
 		jvxLinkDataDescriptor* theData_in,
-		IjvxObject* this_pointer,
+		AYF::IjvxObject* this_pointer,
 		const char*descror
 		JVX_CONNECTION_FEEDBACK_TYPE_A(fdb));
 };

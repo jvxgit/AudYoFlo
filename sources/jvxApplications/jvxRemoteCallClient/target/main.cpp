@@ -89,10 +89,10 @@ int main(int argc, char* argv[])
 	jvx_connect_spec_tcp cfgTcp;
 	jvx_connect_spec_pcap cfgPcap;
 
-	IjvxObject* myRemoteCallo = NULL;
+	AYF::IjvxObject* myRemoteCallo = NULL;
 	IjvxRemoteCall* myRemoteCall = NULL;
 
-	IjvxObject* mySocketo = NULL;
+	AYF::IjvxObject* mySocketo = NULL;
 	IjvxConnection* mySocket = NULL;
 
 	int cnt = 1;
@@ -107,7 +107,7 @@ int main(int argc, char* argv[])
 
 #ifdef JVX_RS232_ACTIVE
 	jvxRs232Config cfgRs232;
-	IjvxObject* myRs232o = NULL;
+	AYF::IjvxObject* myRs232o = NULL;
 	IjvxConnection* myRs232 = NULL;
 #endif
 

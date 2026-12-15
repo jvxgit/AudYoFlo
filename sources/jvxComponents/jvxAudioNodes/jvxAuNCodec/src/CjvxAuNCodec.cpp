@@ -7,8 +7,8 @@ CjvxAuNCodec::CjvxAuNCodec(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	jvxSize i;
 	_common_set.theComponentType.unselected(JVX_COMPONENT_AUDIO_NODE);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);	
-	_common_spec_proc_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);	
+	_common_spec_proc_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 	for (i = 0; i < JVX_NUM_LANES; i++)
 	{
@@ -150,7 +150,7 @@ CjvxAuNCodec::createMicroConnections(jvxSize id_lane)
 			interfaces, icon_names, ocon_names, 2, 
 			"default", "default",  
 			("Micro Connection Lane #" + jvx_size2String(id_lane)).c_str(),
-			false, static_cast<IjvxObject*>(this));
+			false, static_cast<AYF::IjvxObject*>(this));
 		connection_lane[id_lane].stat = JVX_STATE_INIT;
 
 		if (mainModuleConnected)

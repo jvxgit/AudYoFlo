@@ -254,7 +254,7 @@ private:
 	struct
 	{
 		IjvxToolsHost* theToolsHost;
-		IjvxObject* theDataLogger_obj;
+		AYF::IjvxObject* theDataLogger_obj;
 		IjvxDataLogger* theDataLogger_hdl;
 		jvxByte** fldWrite_rawaudio;
 		jvxSize* idxWrite_rawaudio;
@@ -270,7 +270,7 @@ public:
 	CjvxNetworkSlaveDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE);
 	~CjvxNetworkSlaveDevice();
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* theOwner)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* theOwner)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION unselect()override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION activate()override;

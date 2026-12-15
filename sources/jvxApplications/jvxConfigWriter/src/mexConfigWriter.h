@@ -15,7 +15,7 @@ class mexConfigWriter: public CjvxCToMatlabConverter
 	struct
 	{
 		IjvxConfigProcessor* theHdl;
-		IjvxObject* theObj;
+		AYF::IjvxObject* theObj;
 	} theWriter;
 
 

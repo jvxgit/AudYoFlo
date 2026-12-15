@@ -22,7 +22,7 @@ public:
 	CayfATTypical(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE);
 	~CayfATTypical();
 
-	jvxErrorType select(IjvxObject* owner) override;
+	jvxErrorType select(AYF::IjvxObject* owner) override;
 	jvxErrorType unselect() override;
 
 	jvxErrorType activate() override;

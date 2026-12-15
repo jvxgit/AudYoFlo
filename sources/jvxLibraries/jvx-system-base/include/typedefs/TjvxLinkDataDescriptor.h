@@ -1,7 +1,7 @@
 #ifndef __TJVXDATAPROCESSOR_H__
 #define __TJVXDATAPROCESSOR_H__
 
-JVX_INTERFACE IjvxObject;
+namespace AYF { JVX_INTERFACE IjvxObject; }
 JVX_INTERFACE IjvxInputConnector;
 JVX_INTERFACE IjvxOutputConnector;
 JVX_INTERFACE IjvxConnectionMaster;

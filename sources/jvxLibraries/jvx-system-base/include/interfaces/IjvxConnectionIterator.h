@@ -13,10 +13,10 @@ public:
   virtual jvxErrorType JVX_CALLINGCONVENTION reference_component(
 	  jvxComponentIdentification* cpTp, jvxApiString* modName,
 	  jvxApiString* description, jvxApiString* lContext,
-	  IjvxObject** obj = nullptr) = 0;
+	  AYF::IjvxObject** obj = nullptr) = 0;
   */
-  virtual jvxErrorType JVX_CALLINGCONVENTION reference_component(IjvxObject** obj, jvxApiString* lContext) = 0;
-  virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_component(IjvxObject* objRet) = 0;
+  virtual jvxErrorType JVX_CALLINGCONVENTION reference_component(AYF::IjvxObject** obj, jvxApiString* lContext) = 0;
+  virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_component(AYF::IjvxObject* objRet) = 0;
 };
 
 #endif

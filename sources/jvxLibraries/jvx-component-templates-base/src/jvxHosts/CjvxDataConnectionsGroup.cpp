@@ -22,7 +22,7 @@ CjvxDataConnectionsGroup::CjvxDataConnectionsGroup(
 		verbose_out,
 		false), CjvxProperties(nm, *this) // Always interceptors
 {
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	
 	_common_set.theComponentType.tp = JVX_COMPONENT_PROCESSING_GROUP;
 	_common_set.theComponentType.slotid = JVX_SIZE_SLOT_OFF_SYSTEM;
@@ -142,7 +142,7 @@ CjvxDataConnectionsGroup::create_bridge(IjvxOutputConnectorSelect* conn_from,
 
 		JVX_DSP_SAFE_ALLOCATE_OBJECT(theInterceptor,
 			CjvxDataChainInterceptorGroup(static_cast<IjvxConnectorFactory*>(&exposeConnectors),
-				static_cast<IjvxObject*>(this), 
+				static_cast<AYF::IjvxObject*>(this), 
 			_common_set_conn_comm.name, bname,
 				theInterceptors.size(),
 				static_cast<IjvxDataChainInterceptorReport*>(this),
@@ -374,7 +374,7 @@ CjvxDataConnectionsGroup::connect_chain(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 	_unlock_properties_local();
 
 	// Register new factory
-	exposeConnectors.set_object_ref(static_cast<IjvxObject*>(this));
+	exposeConnectors.set_object_ref(static_cast<AYF::IjvxObject*>(this));
 	
 	cnt = 0;
 	auto elmii = interceptors_in.begin();
@@ -640,7 +640,7 @@ CjvxDataConnectionsGroup::return_hidden_interface(jvxInterfaceType tp, jvxHandle
 }
 
 jvxErrorType
-CjvxDataConnectionsGroup::object_hidden_interface(IjvxObject** objRef)
+CjvxDataConnectionsGroup::object_hidden_interface(AYF::IjvxObject** objRef)
 {
 	if (objRef)
 	{

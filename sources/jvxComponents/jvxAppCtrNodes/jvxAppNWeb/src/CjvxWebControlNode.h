@@ -54,7 +54,7 @@ public:
 	
 	JVX_CALLINGCONVENTION ~CjvxWebControlNode();
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* owner) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* owner) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION activate() override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION deactivate()override;

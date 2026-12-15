@@ -1,7 +1,7 @@
 #ifndef _IJVXEXTERNALHANDLER_H__
 #define _IJVXEXTERNALHANDLER_H__
 
-JVX_INTERFACE IjvxExternalCall: public IjvxObject
+JVX_INTERFACE IjvxExternalCall: public AYF::IjvxObject
 {
 public:
 	virtual JVX_CALLINGCONVENTION ~IjvxExternalCall(){};

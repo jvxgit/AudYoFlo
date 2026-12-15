@@ -32,7 +32,7 @@ uMainWindow::configureFromFile(std::string fName)
 	res = jvx_readContentFromFile(fName, content);
 	if(res == JVX_NO_ERROR)
 	{
-		IjvxObject* obj = NULL;
+		AYF::IjvxObject* obj = NULL;
 		IjvxConfigProcessor* cfgProc = NULL;
 
 		this->involvedComponents.theTools.hTools->reference_tool(JVX_COMPONENT_CONFIG_PROCESSOR, 0, &obj);
@@ -160,7 +160,7 @@ uMainWindow::configurationToFile(std::string& fName)
 
 	if(res == JVX_NO_ERROR)
 	{
-		IjvxObject* obj = NULL;
+		AYF::IjvxObject* obj = NULL;
 		IjvxConfigProcessor* cfgProc = NULL;
 		IjvxConfiguration* cfg = NULL;
 		jvxConfigData* datTmp1 = NULL, * datTmp2 = NULL;

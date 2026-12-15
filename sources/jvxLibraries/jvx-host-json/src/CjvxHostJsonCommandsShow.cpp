@@ -1802,7 +1802,7 @@ CjvxHostJsonCommandsShow::show_single_component(
 					hHost->selection_component(tp, &idS);
 					if (JVX_CHECK_SIZE_SELECTED(idS) || (idS == JVX_SIZE_SLOT_OFF_SYSTEM))
 					{
-						IjvxObject* theObject = NULL;
+						AYF::IjvxObject* theObject = NULL;
 						jvxHandle* theHdl = NULL;
 						//jelmlst_ret
 						CjvxJsonElement jelm_onesec;
@@ -1861,7 +1861,7 @@ CjvxHostJsonCommandsShow::show_single_component(
 								CjvxJsonElement jelm_entry;
 								CjvxJsonArrayElement jarr_entry;
 
-								IjvxObject* obj = nullptr;
+								AYF::IjvxObject* obj = nullptr;
 								IjvxTechnology* tPtr = nullptr;
 								jvxComponentIdentification tpGet = pTp;
 								tpGet.slotid = i;
@@ -1899,7 +1899,7 @@ CjvxHostJsonCommandsShow::show_single_component(
 										CjvxJsonElement jelm_subentry;
 										CjvxJsonArrayElement jarr_subentry;
 
-										IjvxObject* obj = nullptr;
+										AYF::IjvxObject* obj = nullptr;
 										IjvxDevice* dPtr = nullptr;
 										tpGetSub.slotsubid = i;
 
@@ -1947,7 +1947,7 @@ CjvxHostJsonCommandsShow::show_single_component(
 								CjvxJsonElement jelm_entry;
 								CjvxJsonArrayElement jarr_entry;
 
-								IjvxObject* obj = nullptr;
+								AYF::IjvxObject* obj = nullptr;
 								IjvxTechnology* tPtr = nullptr;
 								IjvxNode* nPtr = nullptr;
 								jvxComponentIdentification tpGet = tp;
@@ -2000,7 +2000,7 @@ CjvxHostJsonCommandsShow::show_single_component(
 							}
 
 							CjvxJsonElement jelm_devices;
-							IjvxObject* obj = nullptr;
+							AYF::IjvxObject* obj = nullptr;
 							IjvxTechnology* tPtr = nullptr;
 							jvxComponentTypeClass cls = jvxComponentTypeClass::JVX_COMPONENT_TYPE_NONE;
 							
@@ -2300,7 +2300,7 @@ CjvxHostJsonCommandsShow::show_single_component(
 
 										if (res == JVX_NO_ERROR)
 										{
-											IjvxObject* obj = nullptr;
+											AYF::IjvxObject* obj = nullptr;
 											res = hHost->request_object_selected_component(tp, &obj);
 											if ((res == JVX_NO_ERROR) && obj)
 											{

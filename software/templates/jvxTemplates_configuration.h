@@ -637,7 +637,7 @@ template<typename T> static void get_configuration_technology(
 
 			config_local = NULL;
 			datTmp_add = NULL;
-			IjvxObject* theOwner = NULL;
+			AYF::IjvxObject* theOwner = NULL;
 			theStruct.selTech[slotid].theHandle_shortcut_tech->owner(&theOwner);
 			if (theOwner == nullptr)
 			{
@@ -763,7 +763,7 @@ template<typename T> static void get_configuration_technology(
 
 			if (theStruct.selTech[slotid].theHandle_shortcut_dev[h].dev)
 			{
-				IjvxObject* theOwner = NULL;
+				AYF::IjvxObject* theOwner = NULL;
 				processor->createComment(&datTmp_introd, "==========================================================");
 				theStruct.selTech[slotid].theHandle_shortcut_dev[h].dev->owner(&theOwner);
 				if (theOwner == NULL)
@@ -1245,7 +1245,7 @@ template<typename T> static void get_configuration_component_node(
 			datTmp_add = NULL;
 
 			config_local = NULL;
-			IjvxObject* theOwner = NULL;
+			AYF::IjvxObject* theOwner = NULL;
 			
 			processor->createComment(&datTmp_intro, "==========================================================");
 			

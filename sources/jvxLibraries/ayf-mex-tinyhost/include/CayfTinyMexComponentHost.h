@@ -14,12 +14,12 @@ class CayfTinyMexComponentHost :
 protected:
 
 	jvxBool isTech = true;
-	IjvxObject* theObjectMain = nullptr;
+	AYF::IjvxObject* theObjectMain = nullptr;
 	IjvxTechnology* theTech = nullptr;
 	IjvxDevice* theDev = nullptr;
 	jvx_propertyReferenceTriple theTriple;
 
-	IjvxObject* theGlobalConfigProcessor = nullptr;
+	AYF::IjvxObject* theGlobalConfigProcessor = nullptr;
 
 #ifdef JVX_OS_WINDOWS
 	jvxBool consoleAttached = false;
@@ -42,20 +42,20 @@ public:
 	// Interface == IjvxHiddenInterface ==
 	jvxErrorType request_hidden_interface(jvxInterfaceType, jvxHandle**) override;
 	jvxErrorType return_hidden_interface(jvxInterfaceType, jvxHandle*) override;
-	jvxErrorType object_hidden_interface(IjvxObject** objRef) override;
+	jvxErrorType object_hidden_interface(AYF::IjvxObject** objRef) override;
 
 	// Interface == IjvxToolsHost ==
 	jvxErrorType number_tools(const jvxComponentIdentification&, jvxSize* num) override;
 	jvxErrorType identification_tool(const jvxComponentIdentification&, jvxSize idx, jvxApiString* description, jvxApiString* descriptor, jvxBool* multipleInstances) override;
-	jvxErrorType reference_tool(const jvxComponentIdentification&, IjvxObject** theObject,
+	jvxErrorType reference_tool(const jvxComponentIdentification&, AYF::IjvxObject** theObject,
 		jvxSize filter_id, const char* filter_descriptor, jvxBitField filter_stateMask = (jvxBitField)JVX_STATE_DONTCARE,
 		IjvxReferenceSelector* decider = nullptr) override;
-	jvxErrorType return_reference_tool(const jvxComponentIdentification&, IjvxObject* theObject) override;
-	jvxErrorType instance_tool(jvxComponentType, IjvxObject** theObject, jvxSize filter_id, const char* filter_descriptor) override;
-	jvxErrorType return_instance_tool(jvxComponentType tp, IjvxObject* theObject, jvxSize filter_id, const char* filter_descriptor) override;
+	jvxErrorType return_reference_tool(const jvxComponentIdentification&, AYF::IjvxObject* theObject) override;
+	jvxErrorType instance_tool(jvxComponentType, AYF::IjvxObject** theObject, jvxSize filter_id, const char* filter_descriptor) override;
+	jvxErrorType return_instance_tool(jvxComponentType tp, AYF::IjvxObject* theObject, jvxSize filter_id, const char* filter_descriptor) override;
 
-	jvxErrorType request_reference_object(IjvxObject** obj) override;
-	jvxErrorType return_reference_object(IjvxObject* obj) override;
+	jvxErrorType request_reference_object(AYF::IjvxObject** obj) override;
+	jvxErrorType return_reference_object(AYF::IjvxObject* obj) override;
 
 	virtual void init_tech_component() = 0;
 	virtual void term_tech_component() = 0;

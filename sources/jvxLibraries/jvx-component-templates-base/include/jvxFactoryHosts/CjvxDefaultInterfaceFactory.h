@@ -25,7 +25,7 @@ public:
 	{
 		_common_set.theComponentType.unselected(JVX_COMPONENT_FACTORY_HOST);
 		_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxInterfaceFactory*>(this));
-		_common_set.thisisme = static_cast<IjvxObject*>(this);
+		_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	};
 
 	virtual JVX_CALLINGCONVENTION ~CjvxDefaultInterfaceFactory() {};

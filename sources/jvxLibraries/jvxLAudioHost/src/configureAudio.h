@@ -135,7 +135,7 @@ public:
 	void startProcessing(jvxInt32 period_ms);
 	void stopProcessing();
 
-	void inform_internals_have_changed(const jvxComponentIdentification& tp, IjvxObject* theObj, jvxPropertyCategoryType cat, jvxSize propId, bool onlyContent, 
+	void inform_internals_have_changed(const jvxComponentIdentification& tp, AYF::IjvxObject* theObj, jvxPropertyCategoryType cat, jvxSize propId, bool onlyContent, 
 		const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose purpose);
 	
 	void inform_component_select(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps);

@@ -6,7 +6,7 @@ JVX_INTERFACE IjvxConfigurationLine_report
 {
 	virtual JVX_CALLINGCONVENTION ~IjvxConfigurationLine_report(){};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_configuration_changed(IjvxObject* sender) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_configuration_changed(AYF::IjvxObject* sender) = 0;
 };
 */
 

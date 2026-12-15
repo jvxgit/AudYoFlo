@@ -80,7 +80,7 @@ public:
 
 public:
 	CjvxCommonNtask(jvxSize ctxId, const char* descr, IjvxConnectorFactory* par, IjvxInputOutputConnectorNtask* report,
-		IjvxConnectionMaster* aM, IjvxObject* objRef, jvxSize ctxtSubId);
+		IjvxConnectionMaster* aM, AYF::IjvxObject* objRef, jvxSize ctxtSubId);
 };
 
 // ===============================================================================
@@ -100,7 +100,7 @@ public:
 	CjvxInputConnectorNtask(jvxSize ctxId, const char* descr,
 		IjvxConnectorFactory* par, IjvxInputOutputConnectorNtask* report,
 		IjvxConnectionMaster* aM,
-		IjvxObject* objRef,
+		AYF::IjvxObject* objRef,
 		jvxSize ctxtSubId = 0);
 	~CjvxInputConnectorNtask();
 
@@ -155,8 +155,8 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION number_next(jvxSize* num) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION reference_next_handle(jvxSize idx, IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon) override;
 	// virtual jvxErrorType JVX_CALLINGCONVENTION reference_next_ocon_name(jvxSize idx, jvxApiString * nmOcon) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION reference_component(IjvxObject** objRefRet, jvxApiString* lContext) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_component(IjvxObject* objRefRet) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION reference_component(AYF::IjvxObject** objRefRet, jvxApiString* lContext) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_component(AYF::IjvxObject* objRefRet) override;
 };
 
 // ===================================================================================
@@ -175,7 +175,7 @@ public:
 	CjvxOutputConnectorNtask(jvxSize ctxId, const char* descr, 
 		IjvxConnectorFactory* par, IjvxInputOutputConnectorNtask* report,
 		IjvxConnectionMaster* aM,
-		IjvxObject* objRef,
+		AYF::IjvxObject* objRef,
 		jvxSize ctxtSubId = 0);
 
 	// =======================================================================================================

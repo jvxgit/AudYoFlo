@@ -2772,7 +2772,7 @@ mexJvxHost::report_simple_text_message(const char* txt, jvxReportPriority prio)
 }
 
 jvxErrorType
-mexJvxHost::report_internals_have_changed(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+mexJvxHost::report_internals_have_changed(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 		jvxPropertyCategoryType cat, jvxSize propId, bool onlyContent, jvxSize off, jvxSize num,  const jvxComponentIdentification& tpTo,
 		jvxPropertyCallPurpose callpurpose)
 {
@@ -2805,7 +2805,7 @@ mexJvxHost::report_internals_have_changed(const jvxComponentIdentification& this
 }
 
 jvxErrorType
-mexJvxHost::report_take_over_property(const jvxComponentIdentification& tpFrom, IjvxObject* objRef,
+mexJvxHost::report_take_over_property(const jvxComponentIdentification& tpFrom, AYF::IjvxObject* objRef,
 		jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent,
 		jvxPropertyCategoryType cat, jvxSize propId, const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose callpurpose)
 {

@@ -1,5 +1,5 @@
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION reference_object(IjvxObject** refObject) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION reference_object(AYF::IjvxObject** refObject) override
 	{
 		return(_reference_object(refObject));
 	};

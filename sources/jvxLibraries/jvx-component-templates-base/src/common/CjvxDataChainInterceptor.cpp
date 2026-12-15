@@ -3,7 +3,7 @@
 namespace AYF {
 
 CjvxDataChainInterceptor::CjvxDataChainInterceptor(
-	IjvxConnectorFactory* myParentRef, IjvxObject* objPar, 
+	IjvxConnectorFactory* myParentRef, AYF::IjvxObject* objPar, 
 	const std::string& name_connection, 
 	const std::string& name_bridge,
 	jvxSize cnt_interceptor,
@@ -264,7 +264,7 @@ CjvxDataChainInterceptor::connect_connect_ocon(const jvxChainConnectArguments& a
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	IjvxConnectorFactory* parFac = NULL;
-	IjvxObject* theObject = NULL;
+	AYF::IjvxObject* theObject = NULL;
 	jvxApiString aStr;
 	jvxApiString cStr;
 	jvxErrorType resL = JVX_NO_ERROR;
@@ -717,7 +717,7 @@ CjvxDataChainInterceptor::connected_ocon(IjvxOutputConnector** ocon)
 }
 
 jvxErrorType 
-CjvxDataChainInterceptor::reference_component(IjvxObject** objRefRet,jvxApiString* lContext)
+CjvxDataChainInterceptor::reference_component(AYF::IjvxObject** objRefRet,jvxApiString* lContext)
 {
 	/*
 	if (cpTp)
@@ -751,7 +751,7 @@ CjvxDataChainInterceptor::reference_component(IjvxObject** objRefRet,jvxApiStrin
 }
 
 jvxErrorType
-CjvxDataChainInterceptor::return_reference_component(IjvxObject* objRefRet)
+CjvxDataChainInterceptor::return_reference_component(AYF::IjvxObject* objRefRet)
 {
 	return JVX_NO_ERROR;
 }

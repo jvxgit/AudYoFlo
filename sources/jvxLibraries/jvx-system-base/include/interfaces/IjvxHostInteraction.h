@@ -28,12 +28,12 @@ public:
 
 	//! Add an remove external compoment factories. This function is used whenever static libraries are involved.
 	virtual jvxErrorType JVX_CALLINGCONVENTION add_external_component(
-		IjvxObject* theObj, IjvxGlobalInstance* theGlob,
+		AYF::IjvxObject* theObj, IjvxGlobalInstance* theGlob,
 		const char* locationDescription, 
 		jvxBool allowMultipleInstance = false, 
 		jvxInitObject_tp funcInit = NULL, 
 		jvxTerminateObject_tp funcTerm = NULL) = 0;
-	virtual jvxErrorType JVX_CALLINGCONVENTION remove_external_component(IjvxObject* theObj) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION remove_external_component(AYF::IjvxObject* theObj) = 0;
 
 	//! Add and remove external interface handlers.
 	virtual jvxErrorType JVX_CALLINGCONVENTION add_external_interface(jvxHandle* theHdl, jvxInterfaceType theIFacetype) = 0;

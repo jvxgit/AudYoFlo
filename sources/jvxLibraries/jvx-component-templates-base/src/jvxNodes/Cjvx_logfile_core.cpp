@@ -14,7 +14,7 @@ Cjvx_logfile_core::~Cjvx_logfile_core()
 }
 
 jvxErrorType
-Cjvx_logfile_core::lfc_activate(IjvxObject* objPtr, 
+Cjvx_logfile_core::lfc_activate(AYF::IjvxObject* objPtr, 
 	CjvxProperties* pRef, IjvxHiddenInterface* hRef, const std::string& logger_prop_prefix,
 	jvxSize numFramesLog, jvxSize timeoutMsec, const char* gTitle_spec, const char* fPrefix_spec,
 	const char* textActivate_spec, const char* textLogfilePrefix_spec)

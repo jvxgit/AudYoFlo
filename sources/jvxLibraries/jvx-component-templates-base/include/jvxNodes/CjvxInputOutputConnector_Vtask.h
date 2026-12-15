@@ -196,7 +196,7 @@ public:
 
 public:
 	CjvxCommonVtask(jvxSize ctxId, const char* descr, IjvxConnectorFactory* par, IjvxInputOutputConnectorVtask* report,
-		IjvxConnectionMaster* aM, IjvxObject* objRef, jvxSize ctxtSubId,
+		IjvxConnectionMaster* aM, AYF::IjvxObject* objRef, jvxSize ctxtSubId,
 		CjvxCommonVtask::vTaskConnectiorRole role = vTaskConnectiorRole::JVX_VTASK_CONNECTOR_EXPOSE);
 
 	~CjvxCommonVtask();
@@ -214,7 +214,7 @@ public:
 	CjvxCommonVtask common_vtask;
 
 	CjvxInputConnectorVtask(jvxSize ctxId, const char* descr, IjvxConnectorFactory* par, IjvxInputOutputConnectorVtask* report,
-		IjvxConnectionMaster* aM, IjvxObject* objRef, jvxSize ctxtSubId,
+		IjvxConnectionMaster* aM, AYF::IjvxObject* objRef, jvxSize ctxtSubId,
 		CjvxCommonVtask::vTaskConnectiorRole role = CjvxCommonVtask::vTaskConnectiorRole::JVX_VTASK_CONNECTOR_EXPOSE) ;
 
 	CjvxInputConnectorVtask(CjvxInputConnectorVtask* copyThis, jvxSize ctxtIdx,
@@ -278,8 +278,8 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION number_next(jvxSize* num) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION reference_next_handle(jvxSize idx, IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon) override;
 	//virtual jvxErrorType JVX_CALLINGCONVENTION reference_next_ocon_name(jvxSize idx, jvxApiString * nmOcon) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION reference_component(IjvxObject** objRefRet,jvxApiString* lContext) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_component(IjvxObject* objRefRet) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION reference_component(AYF::IjvxObject** objRefRet,jvxApiString* lContext) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_component(AYF::IjvxObject* objRefRet) override;
 
 	IjvxInputConnectorMulti* request_references_icon(jvxHandle** ctx) override;
 	jvxErrorType return_references_icon(IjvxInputConnectorMulti* ptr, jvxHandle* ctx) override;
@@ -298,7 +298,7 @@ public:
 	CjvxOutputConnectorVtask(jvxSize ctxId, const char* descr,
 		IjvxConnectorFactory* par, IjvxInputOutputConnectorVtask* report,
 		IjvxConnectionMaster* aM,
-		IjvxObject* objRef,
+		AYF::IjvxObject* objRef,
 		jvxSize ctxtSubId = 0,
 		CjvxCommonVtask::vTaskConnectiorRole role = CjvxCommonVtask::vTaskConnectiorRole::JVX_VTASK_CONNECTOR_EXPOSE);
 

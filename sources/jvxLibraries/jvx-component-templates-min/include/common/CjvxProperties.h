@@ -56,7 +56,7 @@ public:
 	IjvxProperties* propRef = nullptr;
 	IjvxProperties_report* parentReport = nullptr;
 
-	// IjvxObject* objRef = nullptr;
+	// AYF::IjvxObject* objRef = nullptr;
 	jvxSize offsetShift = 0;
 	jvxSize propSpan = JVX_SIZE_UNSELECTED;
 
@@ -439,7 +439,7 @@ public:
 
 	 jvxErrorType _request_takeover_property(
 		 jvxCallManagerProperties& callGate,
-		 const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+		 const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 		 jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent,
 		 jvxPropertyCategoryType category, jvxSize propId);
 

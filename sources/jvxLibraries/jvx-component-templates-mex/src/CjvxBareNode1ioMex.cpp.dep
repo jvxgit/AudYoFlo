@@ -323,7 +323,7 @@ CjvxBareNode1ioMex::process_buffers_icon(jvxSize mt_mask, jvxSize idx_stage)
 }
 
 jvxErrorType 
-CjvxBareNode1ioMex::select(IjvxObject* theOwner)
+CjvxBareNode1ioMex::select(AYF::IjvxObject* theOwner)
 { 
 	jvxErrorType res = JVX_NO_ERROR; 
 	res = CjvxBareNode1io::select(theOwner);
@@ -331,7 +331,7 @@ CjvxBareNode1ioMex::select(IjvxObject* theOwner)
 	if (res == JVX_NO_ERROR) 
 	{ 
 		IjvxToolsHost* theTools = NULL;
-		IjvxObject* theObj = NULL;
+		AYF::IjvxObject* theObj = NULL;
 		jvxErrorType res = JVX_NO_ERROR;
 		res = _common_set_min.theHostRef->request_hidden_interface(JVX_INTERFACE_TOOLS_HOST, reinterpret_cast<jvxHandle**>(&theTools));
 		if ((res == JVX_NO_ERROR) && theTools)
@@ -372,12 +372,12 @@ CjvxBareNode1ioMex::unselect()
 		terminate_external_call_local();
 
 		IjvxToolsHost* theTools = NULL;
-		IjvxObject* theObj = NULL;
+		AYF::IjvxObject* theObj = NULL;
 		jvxErrorType res = JVX_NO_ERROR;
 		res = _common_set_min.theHostRef->request_hidden_interface(JVX_INTERFACE_TOOLS_HOST, reinterpret_cast<jvxHandle**>(&theTools));
 		if ((res == JVX_NO_ERROR) && theTools)
 		{
-			res = theTools->return_reference_tool(JVX_COMPONENT_EXTERNAL_CALL, static_cast<IjvxObject*>(_theExtCallHandlerBase));
+			res = theTools->return_reference_tool(JVX_COMPONENT_EXTERNAL_CALL, static_cast<AYF::IjvxObject*>(_theExtCallHandlerBase));
 			_theExtCallHandlerBase = NULL;
 			_common_set_min.theHostRef->return_hidden_interface(JVX_INTERFACE_TOOLS_HOST, reinterpret_cast<jvxHandle*>(theTools));
 		}

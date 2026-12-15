@@ -24,7 +24,7 @@ public:
 	JVX_CALLINGCONVENTION CjvxAudioSyncClockTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE);
 	JVX_CALLINGCONVENTION ~CjvxAudioSyncClockTechnology();	
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* owner)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* owner)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION unselect()override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION activate()override;

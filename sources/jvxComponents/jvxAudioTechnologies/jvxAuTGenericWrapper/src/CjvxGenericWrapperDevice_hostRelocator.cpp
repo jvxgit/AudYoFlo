@@ -30,7 +30,7 @@ CjvxGenericWrapperDevice_hostRelocator::~CjvxGenericWrapperDevice_hostRelocator(
 }
 
 jvxErrorType 
-CjvxGenericWrapperDevice_hostRelocator::reference_component(IjvxObject** refPtrRet, jvxApiString* lContext)
+CjvxGenericWrapperDevice_hostRelocator::reference_component(AYF::IjvxObject** refPtrRet, jvxApiString* lContext)
 {
 	// Re-locate the component information towards generic wrapper
 	jvxErrorType res = runtime.refDevice->_reference_component(refPtrRet, lContext);
@@ -38,7 +38,7 @@ CjvxGenericWrapperDevice_hostRelocator::reference_component(IjvxObject** refPtrR
 }
 
 jvxErrorType
-CjvxGenericWrapperDevice_hostRelocator::return_reference_component(IjvxObject* refPtrRet)
+CjvxGenericWrapperDevice_hostRelocator::return_reference_component(AYF::IjvxObject* refPtrRet)
 {
 	// Re-locate the component information towards generic wrapper
 	jvxErrorType res = runtime.refDevice->_return_reference_component(refPtrRet);
@@ -374,7 +374,7 @@ CjvxGenericWrapperDevice_hostRelocator::x_test_master(JVX_CONNECTION_FEEDBACK_TY
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxApiString strC;
 	this->unique_descriptor(&strC);
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_CONTEXT(fdb, static_cast<IjvxObject*>(runtime.refDevice), strC.c_str());
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_CONTEXT(fdb, static_cast<AYF::IjvxObject*>(runtime.refDevice), strC.c_str());
 	if (runtime.refDevice->onInit.connectedDevice)
 	{
 		// Direct access to master
@@ -610,7 +610,7 @@ CjvxGenericWrapperDevice_hostRelocator::process_stop_icon(jvxSize idx_stage, jvx
 jvxErrorType 
 CjvxGenericWrapperDevice_hostRelocator::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<IjvxObject*>(runtime.refDevice));
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<AYF::IjvxObject*>(runtime.refDevice));
 	AYF::CjvxInputOutputConnector::_test_connect_icon(false JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 
 	JVX_CONNECTION_FEEDBACK_ON_ENTER_LINKDATA_TEXT_I(fdb, _common_set_icon.theData_in);
@@ -826,7 +826,7 @@ CjvxGenericWrapperDevice_hostRelocator::report_simple_text_message(const char* t
 }
 
 jvxErrorType
-CjvxGenericWrapperDevice_hostRelocator::report_internals_have_changed(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme, jvxPropertyCategoryType cat, 
+CjvxGenericWrapperDevice_hostRelocator::report_internals_have_changed(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme, jvxPropertyCategoryType cat, 
 	jvxSize propId, bool onlyContent, jvxSize offs, jvxSize numElm, const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose callpurp)
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -853,7 +853,7 @@ CjvxGenericWrapperDevice_hostRelocator::report_internals_have_changed(const jvxC
 }
 
 jvxErrorType
-CjvxGenericWrapperDevice_hostRelocator::report_take_over_property(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+CjvxGenericWrapperDevice_hostRelocator::report_take_over_property(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 		jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent,
 		jvxPropertyCategoryType cat, jvxSize propId, const jvxComponentIdentification&, jvxPropertyCallPurpose callpurp)
 {
@@ -961,7 +961,7 @@ CjvxGenericWrapperDevice_hostRelocator::test_connect_icon_x(JVX_CONNECTION_FEEDB
 	jvxApiString strC;
 	local_proc_params params;
 	this->unique_descriptor(&strC);
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_CONTEXT(fdb, static_cast<IjvxObject*>(runtime.refDevice), strC.c_str());
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_CONTEXT(fdb, static_cast<AYF::IjvxObject*>(runtime.refDevice), strC.c_str());
 
 	runtime.refDevice->populate_countchannels_datatype(params);
 	/*

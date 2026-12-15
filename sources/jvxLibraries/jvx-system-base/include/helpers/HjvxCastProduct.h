@@ -222,7 +222,7 @@ template <typename T>
 struct refComp
 {
 	T* cpPtr = nullptr;
-	IjvxObject* objPtr = nullptr;
+	AYF::IjvxObject* objPtr = nullptr;
 };
 
 template <typename T>
@@ -346,7 +346,7 @@ T* castPropIfExtender(IjvxPropertyExtender* pExt)
 
 // Convert an object to the main component reference
 template <typename T>
-T* castFromObject(IjvxObject* obj)
+T* castFromObject(AYF::IjvxObject* obj)
 {
 	T* retPtr = nullptr;
 	jvxHandle* vPtr = nullptr;

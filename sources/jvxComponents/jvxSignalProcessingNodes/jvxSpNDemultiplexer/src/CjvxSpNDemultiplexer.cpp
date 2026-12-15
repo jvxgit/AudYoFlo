@@ -162,7 +162,7 @@ CjvxSpNDemultiplexer::update_input_connectors(jvxSize numConnectorsNew)
 		CjvxSpNDemultiplexerInputConnector* iconn = nullptr;
 		JVX_SAFE_ALLOCATE_OBJECT(iconn, CjvxSpNDemultiplexerInputConnector(this, idx));
 
-		iconn->activate(static_cast<IjvxObject*>(this), static_cast<IjvxConnectorFactory*>(this),
+		iconn->activate(static_cast<AYF::IjvxObject*>(this), static_cast<IjvxConnectorFactory*>(this),
 			"in#" + jvx_size2String(idx), this, idx);
 		iconn->report_trans = this;
 

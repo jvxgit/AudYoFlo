@@ -309,7 +309,7 @@ jvxLibHost::pixbuffer_plot_install(CjvxPixBufPlotRendering* conn)
 		return JVX_NO_ERROR;
 	}
 
-	IjvxObject* theObj = nullptr;
+	AYF::IjvxObject* theObj = nullptr;
 	involvedHost.hHost->request_object_selected_component(conn->cpId, &theObj);
 	if (theObj == nullptr)
 	{
@@ -476,7 +476,7 @@ jvxLibHost::pixbuffer_plot_uninstall(CjvxPixBufPlotRendering* conn)
 	}
 
 	jvxErrorType res = JVX_ERROR_ELEMENT_NOT_FOUND;
-	IjvxObject* theObj = nullptr;
+	AYF::IjvxObject* theObj = nullptr;
 	involvedHost.hHost->request_object_selected_component(conn->cpId, &theObj);
 	if (theObj)
 	{

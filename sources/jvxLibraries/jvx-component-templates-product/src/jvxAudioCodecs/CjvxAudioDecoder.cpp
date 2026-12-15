@@ -9,7 +9,7 @@ CjvxAudioDecoder::CjvxAudioDecoder(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_AUDIO_DECODER);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxAudioDecoder*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	_common_set.theInterfaceFactory = static_cast<IjvxInterfaceFactory*>(this);
 }
 
@@ -26,7 +26,7 @@ CjvxAudioDecoder::activate()
 	if (res == JVX_NO_ERROR)
 	{
 		JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(
-			NULL, static_cast<IjvxObject*>(this), "default", NULL,
+			NULL, static_cast<AYF::IjvxObject*>(this), "default", NULL,
 			_common_set.theModuleName);		
 
 		this->activate_decoder();
@@ -123,7 +123,7 @@ CjvxAudioDecoder::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 	jvxErrorType res = JVX_NO_ERROR;
 
 	res = neg_input._negotiate_connect_icon(_common_set_icon.theData_in,
-		static_cast<IjvxObject*>(this),
+		static_cast<AYF::IjvxObject*>(this),
 		_common_set_io_common.descriptor.c_str()
 		JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	if (res == JVX_NO_ERROR)
@@ -175,7 +175,7 @@ CjvxAudioDecoder::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHandle* 
 
 							res = neg_input._negotiate_connect_icon(
 								_common_set_icon.theData_in, 
-								static_cast<IjvxObject*>(this),
+								static_cast<AYF::IjvxObject*>(this),
 								_common_set_io_common.descriptor.c_str()
 								JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 							if (res == JVX_NO_ERROR)

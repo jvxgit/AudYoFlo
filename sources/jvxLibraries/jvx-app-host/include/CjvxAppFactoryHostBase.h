@@ -43,7 +43,7 @@ protected:
 	{
 		struct
 		{
-			IjvxObject* hobject;
+			AYF::IjvxObject* hobject;
 			IjvxFactoryHost* hFHost;
 		} theHost;
 
@@ -170,7 +170,7 @@ protected:
 	{
 		struct
 		{
-			IjvxObject* hobject;
+			AYF::IjvxObject* hobject;
 			IjvxHost* hHost;
 		} theHost;
 

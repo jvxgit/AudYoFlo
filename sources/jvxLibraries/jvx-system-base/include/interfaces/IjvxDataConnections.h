@@ -12,7 +12,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION check_status(jvxBitField curStat, jvxApiString* reason_if_not) = 0;
 };
 
-JVX_INTERFACE IjvxDataConnectionCommon: public IjvxHiddenInterface, public IjvxObject
+JVX_INTERFACE IjvxDataConnectionCommon: public IjvxHiddenInterface, public AYF::IjvxObject
 {
 public:
 	virtual JVX_CALLINGCONVENTION ~IjvxDataConnectionCommon(){};
@@ -89,7 +89,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION transfer_backward_chain(jvxLinkDataTransferType tp, jvxHandle* data JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) = 0;
 
 	//! Associate master. We can set an owner to prevent auto-unload of the process: If an owner exists you must disconnect the process by calling the disconnect function
-	virtual jvxErrorType JVX_CALLINGCONVENTION associate_master(IjvxConnectionMaster* theMaster, IjvxObject* theOwner = NULL) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION associate_master(IjvxConnectionMaster* theMaster, AYF::IjvxObject* theOwner = NULL) = 0;
 	virtual jvxErrorType JVX_CALLINGCONVENTION associated_master(IjvxConnectionMaster** theMaster) = 0;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION match_master(jvxBool* doesMatch, jvxComponentIdentification, const char* wildcardMatch) = 0;

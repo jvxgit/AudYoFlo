@@ -8,7 +8,7 @@ CjvxCustomDevice::CjvxCustomDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_CUSTOM_DEVICE);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDevice*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	this->_common_set_custom_device.dummy = 0;
 }
 

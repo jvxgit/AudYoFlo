@@ -1451,7 +1451,7 @@ CjvxWebControl_fe::report_simple_text_message(const char* txt, jvxReportPriority
 }
 
 jvxErrorType
-CjvxWebControl_fe::report_internals_have_changed(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+CjvxWebControl_fe::report_internals_have_changed(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 	jvxPropertyCategoryType cat, jvxSize propId, bool onlyContent, jvxSize offs, jvxSize num, const jvxComponentIdentification& tpTo,
 	jvxPropertyCallPurpose callpurposeC)
 {
@@ -1485,7 +1485,7 @@ CjvxWebControl_fe::report_internals_have_changed(const jvxComponentIdentificatio
 }
 
 jvxErrorType
-CjvxWebControl_fe::report_take_over_property(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+CjvxWebControl_fe::report_take_over_property(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 	jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent,
 	jvxPropertyCategoryType cat, jvxSize propId, const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose callpurpose )
 {

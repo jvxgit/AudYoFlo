@@ -208,7 +208,7 @@ mainCentral_hostfactory::inform_request_shutdown(jvxBool* requestHandled)
 
 void
 mainCentral_hostfactory::inform_internals_have_changed(const jvxComponentIdentification& tp,
-	IjvxObject* theObj,
+	AYF::IjvxObject* theObj,
 	jvxPropertyCategoryType cat,
 	jvxSize propId,
 	bool onlyContent,

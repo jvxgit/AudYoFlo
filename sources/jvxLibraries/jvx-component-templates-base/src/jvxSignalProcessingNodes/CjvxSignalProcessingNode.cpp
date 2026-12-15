@@ -9,8 +9,8 @@ JVX_PROCESSINGNODE_CLASSNAME::JVX_PROCESSINGNODE_CLASSNAME(JVX_CONSTRUCTOR_ARGUM
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_SIGNAL_PROCESSING_NODE);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
-	_common_spec_proc_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
+	_common_spec_proc_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 	_common_set_node_params_1io.acceptOnlyExactMatchLinkDataInput = false;
 	_common_set_node_params_1io.acceptOnlyExactMatchLinkDataOutput = false;
@@ -518,7 +518,7 @@ JVX_PROCESSINGNODE_CLASSNAME::postprocess_lock()
 };
 
 jvxErrorType
-JVX_PROCESSINGNODE_CLASSNAME::reference_object(IjvxObject** refObject)
+JVX_PROCESSINGNODE_CLASSNAME::reference_object(AYF::IjvxObject** refObject)
 {
 	return(_reference_object(refObject));
 };
@@ -697,7 +697,7 @@ JVX_PROCESSINGNODE_CLASSNAME::set_property(jvxHandle* fld,
 			     offsetStart,
 			     contentOnly,
 			     callPurpose,
-			     static_cast<IjvxObject*>(this));
+			     static_cast<AYF::IjvxObject*>(this));
 	if(res == JVX_NO_ERROR)
 	{
 

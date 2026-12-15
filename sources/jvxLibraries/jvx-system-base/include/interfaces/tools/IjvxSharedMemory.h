@@ -44,7 +44,7 @@ public:
 /**
  * Interface to access shared memory object 
  *///=====================================================================================
-JVX_INTERFACE IjvxSharedMemory: public IjvxObject
+JVX_INTERFACE IjvxSharedMemory: public AYF::IjvxObject
 {
 public:
 

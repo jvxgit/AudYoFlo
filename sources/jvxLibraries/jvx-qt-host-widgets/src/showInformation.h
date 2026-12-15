@@ -8,12 +8,12 @@ class showInformation: public QDialog, public Ui::Dialog_showInfo
 {
 	struct
 	{
-		IjvxObject* theObj;
+		AYF::IjvxObject* theObj;
 	} runtime;
 
 public:
 	
-	showInformation(IjvxObject* theObj);
+	showInformation(AYF::IjvxObject* theObj);
 
 	void init();
 	void updateWindow();

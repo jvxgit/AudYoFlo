@@ -59,7 +59,7 @@ CjvxSingleInputConnector::~CjvxSingleInputConnector()
 }
 
 jvxErrorType 
-CjvxSingleInputConnector::activate(IjvxObject* theObj, 
+CjvxSingleInputConnector::activate(AYF::IjvxObject* theObj, 
 	IjvxConnectorFactory* conFac, const std::string& nm,
 	CjvxSingleConnector_report<CjvxSingleInputConnector>* reportArg,
 	jvxSize conIdArg)
@@ -198,13 +198,13 @@ CjvxSingleInputConnector::reference_next_ocon_name(jvxSize idx, jvxApiString* on
 */
 
 jvxErrorType
-CjvxSingleInputConnector::reference_component(IjvxObject** ptrObjRet, jvxApiString* linkName)
+CjvxSingleInputConnector::reference_component(AYF::IjvxObject** ptrObjRet, jvxApiString* linkName)
 {
 	return _reference_component(ptrObjRet, linkName);
 }
 
 jvxErrorType
-CjvxSingleInputConnector::return_reference_component(IjvxObject*ptrObjRet)
+CjvxSingleInputConnector::return_reference_component(AYF::IjvxObject*ptrObjRet)
 {
 	return _return_reference_component(ptrObjRet);
 }

@@ -22,7 +22,7 @@ CjvxAuNForwardBuffer::~CjvxAuNForwardBuffer()
 
 /*
 jvxErrorType
-CjvxAuNForwardBuffer::select(IjvxObject* owner)
+CjvxAuNForwardBuffer::select(AYF::IjvxObject* owner)
 {
 	jvxErrorType res = CjvxBareNode1ioRearrange::select(owner);
 	if (res == JVX_NO_ERROR)
@@ -750,7 +750,7 @@ CjvxAuNForwardBuffer::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHand
 					{
 						// There is only room to negotiate 
 						res = neg_output._negotiate_transfer_backward_ocon(ld,
-							&_common_set_ocon.theData_out, static_cast<IjvxObject*>(this), NULL
+							&_common_set_ocon.theData_out, static_cast<AYF::IjvxObject*>(this), NULL
 							JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 					}
 					*/

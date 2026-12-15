@@ -11,7 +11,7 @@ CjvxAudioWindowsDevice::CjvxAudioWindowsDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_D
 	_common_set_audio_device.formats.push_back(JVX_DATAFORMAT_32BIT_LE);
 	_common_set_audio_device.formats.push_back(JVX_DATAFORMAT_64BIT_LE);
 
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 }
 
 
@@ -25,7 +25,7 @@ CjvxAudioWindowsDevice::~CjvxAudioWindowsDevice()
 }
 
 jvxErrorType
-CjvxAudioWindowsDevice::select(IjvxObject* owner)
+CjvxAudioWindowsDevice::select(AYF::IjvxObject* owner)
 {
 	jvxErrorType res = AYF::CjvxAudioDevice::select(owner);
 	if (res == JVX_NO_ERROR)

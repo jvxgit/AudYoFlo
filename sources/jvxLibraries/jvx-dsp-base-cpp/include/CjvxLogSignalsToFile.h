@@ -18,7 +18,7 @@ private:
 		jvxSize offsetChannels;
 	} oneLogFileLane;
 
-	IjvxObject* theDataLogger_obj;
+	AYF::IjvxObject* theDataLogger_obj;
 	IjvxDataLogger* theDataLogger_hdl;
 	IjvxToolsHost* theToolsHost;		
 	IjvxHiddenInterface* theHost;

@@ -3,7 +3,7 @@
 namespace AYF {
 
 CjvxCommonVtask::CjvxCommonVtask(jvxSize ctxId, const char* descr, IjvxConnectorFactory* par, IjvxInputOutputConnectorVtask* report,
-	IjvxConnectionMaster* aM, IjvxObject* objRef, jvxSize ctxtSubId,
+	IjvxConnectionMaster* aM, AYF::IjvxObject* objRef, jvxSize ctxtSubId,
 	CjvxCommonVtask::vTaskConnectiorRole role ):
 	CjvxCommonNVtask(ctxId, descr, par, aM, 
 		objRef, ctxtSubId)
@@ -19,7 +19,7 @@ CjvxCommonVtask::~CjvxCommonVtask()
 // =======================================================================
 
 CjvxInputConnectorVtask::CjvxInputConnectorVtask(jvxSize ctxId, const char* descr, IjvxConnectorFactory* par, IjvxInputOutputConnectorVtask* report,
-	IjvxConnectionMaster* aM, IjvxObject* objRef, jvxSize ctxtSubId,
+	IjvxConnectionMaster* aM, AYF::IjvxObject* objRef, jvxSize ctxtSubId,
 	CjvxCommonVtask::vTaskConnectiorRole role) :
 	common_vtask(ctxId, descr, par, report, 
 		aM, objRef, ctxtSubId, role)
@@ -433,7 +433,7 @@ CjvxInputConnectorVtask::reference_next_handle(jvxSize idx, IjvxConnectionIterat
 }
 
 jvxErrorType
-CjvxInputConnectorVtask::reference_component(IjvxObject** objRefRet,jvxApiString* lContext)
+CjvxInputConnectorVtask::reference_component(AYF::IjvxObject** objRefRet,jvxApiString* lContext)
 {
 	if (objRefRet) *objRefRet = common_vtask._common_set_comnvtask.object;
 	if (lContext)
@@ -449,7 +449,7 @@ CjvxInputConnectorVtask::reference_component(IjvxObject** objRefRet,jvxApiString
 }
 
 jvxErrorType
-CjvxInputConnectorVtask::return_reference_component(IjvxObject* objRefRet)
+CjvxInputConnectorVtask::return_reference_component(AYF::IjvxObject* objRefRet)
 {
 	return JVX_NO_ERROR;
 }
@@ -521,7 +521,7 @@ CjvxOutputConnectorVtask::CjvxOutputConnectorVtask(jvxSize ctxId,
 	IjvxConnectorFactory* par, 
 	IjvxInputOutputConnectorVtask* report,
 	IjvxConnectionMaster* aM,
-	IjvxObject* objRef,
+	AYF::IjvxObject* objRef,
 	jvxSize ctxtSubId ,
 	CjvxCommonVtask::vTaskConnectiorRole role) : 
 	common_vtask(ctxId, descr, par, report, aM, objRef, ctxtSubId, role)

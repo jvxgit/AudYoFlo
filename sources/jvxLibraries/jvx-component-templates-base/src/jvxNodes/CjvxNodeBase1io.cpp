@@ -8,7 +8,7 @@ CjvxNodeBase1io::CjvxNodeBase1io(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
 {
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 	_common_set.theInterfaceFactory = static_cast<IjvxInterfaceFactory*>(this);
 	forward_complain = true;
@@ -140,7 +140,7 @@ CjvxNodeBase1io::accept_input_parameters_start(JVX_CONNECTION_FEEDBACK_TYPE(fdb)
 	jvxErrorType res = JVX_NO_ERROR;
 
 	res = neg_input._negotiate_connect_icon(_common_set_icon.theData_in,
-		static_cast<IjvxObject*>(this),
+		static_cast<AYF::IjvxObject*>(this),
 		_common_set_io_common.descriptor.c_str()
 		JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	if (res == JVX_NO_ERROR)
@@ -214,7 +214,7 @@ CjvxNodeBase1io::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHandle* d
 			jvxCBitField modFlags = 0;
 			// There is only room to negotiate 
 			res = neg_input._negotiate_transfer_backward_ocon(ld,
-				&_common_set_ocon.theData_out, static_cast<IjvxObject*>(this), &modFlags
+				&_common_set_ocon.theData_out, static_cast<AYF::IjvxObject*>(this), &modFlags
 				JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 		}
 		break;
@@ -561,7 +561,7 @@ CjvxNodeBase1io::get_manipulate_value(jvxSize id, jvxVariant* varray)
 void
 CjvxNodeBase1io::activate_connectors()
 {
-	JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<IjvxObject*>(this),
+	JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<AYF::IjvxObject*>(this),
 		"default", NULL, _common_set.theModuleName.c_str());
 
 /*

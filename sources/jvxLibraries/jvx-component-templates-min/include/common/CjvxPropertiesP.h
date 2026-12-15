@@ -50,7 +50,7 @@ public:
 	{
 	public:
 		IjvxProperties* propRef = nullptr;
-		IjvxObject* objRef = nullptr;
+		AYF::IjvxObject* objRef = nullptr;
 		jvxSize offsetShift = 0;
 		std::string propDescriptorTag;
 		std::string propDescriptionPrefix;
@@ -252,11 +252,11 @@ protected:
 	};
 	_common_set_properties_t _common_set_properties;
 
-	IjvxObject* theObjReference = nullptr;
+	AYF::IjvxObject* theObjReference = nullptr;
 
 public:
 
-	CjvxProperties(const std::string& moduleName, IjvxObject* objRef );
+	CjvxProperties(const std::string& moduleName, AYF::IjvxObject* objRef );
 
 	 ~CjvxProperties();
 
@@ -319,7 +319,7 @@ public:
 
 	  virtual jvxErrorType JVX_CALLINGCONVENTION request_takeover_property(
 		  jvxCallManagerProperties* callGate,
-		  const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+		  const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 		  jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent,
 		  jvxPropertyCategoryType category, jvxSize propId) override;
 
@@ -329,7 +329,7 @@ public:
 
 	// ================================================================
 
-	 jvxErrorType _initialize_properties(IjvxObject* hObj, bool useLock);
+	 jvxErrorType _initialize_properties(AYF::IjvxObject* hObj, bool useLock);
 
 	 jvxErrorType _setThreadId_properties(JVX_THREAD_ID theThreadId);
 
@@ -367,7 +367,7 @@ public:
 	 
 	 jvxErrorType _update_properties_on_stop();
 
-	 jvxErrorType _register_sub_module(IjvxProperties* theProps, IjvxObject* theObj, jvxSize offsetShft, std::string propDescriptorTag, std::string propDescriptionPrefix);
+	 jvxErrorType _register_sub_module(IjvxProperties* theProps, AYF::IjvxObject* theObj, jvxSize offsetShft, std::string propDescriptorTag, std::string propDescriptionPrefix);
 
 	 jvxSize _update_max_prop_id();
 

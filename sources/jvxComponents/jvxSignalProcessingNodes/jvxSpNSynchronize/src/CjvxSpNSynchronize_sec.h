@@ -209,8 +209,8 @@ public:
 	// ===============================================================================================
 	// The reference request interface
 	// ===============================================================================================
-	virtual jvxErrorType JVX_CALLINGCONVENTION request_reference_object(IjvxObject** obj)override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_object(IjvxObject* obj) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION request_reference_object(AYF::IjvxObject** obj)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_object(AYF::IjvxObject* obj) override;
 
 	// ===============================================================================================
 	// ===============================================================================================

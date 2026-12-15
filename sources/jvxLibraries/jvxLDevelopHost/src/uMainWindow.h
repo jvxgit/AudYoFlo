@@ -160,7 +160,7 @@ public:
 	void postMessage_outThread(const char* txt, QColor col);
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_simple_text_message(const char* txt, jvxReportPriority prio) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_internals_have_changed(const jvxComponentIdentification&, 
-		IjvxObject*, jvxPropertyCategoryType cat,
+		AYF::IjvxObject*, jvxPropertyCategoryType cat,
 		jvxSize propId , bool ctOnly,
 		jvxSize offset_start, jvxSize numElements,const jvxComponentIdentification&,
 		jvxPropertyCallPurpose callpurpose = JVX_PROPERTY_CALL_PURPOSE_NONE_SPECIFIC)override;
@@ -171,7 +171,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION request_command(const CjvxReportCommandRequest& request) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION interface_sub_report(IjvxSubReport** subReport) override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_take_over_property(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_take_over_property(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
                                                                              jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent,
 									     jvxPropertyCategoryType cat, jvxSize propId, const jvxComponentIdentification& tpTo,
 									     jvxPropertyCallPurpose callpurpose = JVX_PROPERTY_CALL_PURPOSE_NONE_SPECIFIC)override;
@@ -286,7 +286,7 @@ private:
 
 	void menuUpdate_tools(QMenu* lstNames);
 	*/
-	void report_internals_have_changed_outThread(const jvxComponentIdentification& tp, IjvxObject* theObj, jvxPropertyCategoryType cat, jvxSize propId, bool onlyContent, const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose callpurp);
+	void report_internals_have_changed_outThread(const jvxComponentIdentification& tp, AYF::IjvxObject* theObj, jvxPropertyCategoryType cat, jvxSize propId, bool onlyContent, const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose callpurp);
 
 	void arrangeTabsRightDock();
 
@@ -336,7 +336,7 @@ public slots:
 
 	void bootDelayed();
 
-	void report_internals_have_changed_inThread(jvxComponentIdentification, IjvxObject* , jvxPropertyCategoryType, jvxSize, bool, jvxComponentIdentification, jvxPropertyCallPurpose);
+	void report_internals_have_changed_inThread(jvxComponentIdentification, AYF::IjvxObject* , jvxPropertyCategoryType, jvxSize, bool, jvxComponentIdentification, jvxPropertyCallPurpose);
 	void report_command_request_inThread(
 		jvxCBitField request, 
 		jvxHandle* caseSpecificData, 
@@ -356,7 +356,7 @@ public slots:
 signals:
 	void emit_postMessage(QString txt, QColor col);
 	void emit_bootDelayed();
-	void emit_report_internals_have_changed_inThread(jvxComponentIdentification, IjvxObject*, jvxPropertyCategoryType, jvxSize, bool , 
+	void emit_report_internals_have_changed_inThread(jvxComponentIdentification, AYF::IjvxObject*, jvxPropertyCategoryType, jvxSize, bool , 
 		jvxComponentIdentification, jvxPropertyCallPurpose);
 	void emit_close_app();
 	void emit_report_command_request(

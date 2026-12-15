@@ -10,7 +10,7 @@ CjvxThreads::CjvxThreads(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_THREADS);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxThreads*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 	JVX_THREADS_FORWARD_C_CALLBACK_ASSIGN_D_IC(thread.cbs);
 

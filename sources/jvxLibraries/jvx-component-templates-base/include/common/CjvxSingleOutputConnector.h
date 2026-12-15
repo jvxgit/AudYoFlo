@@ -36,7 +36,7 @@ public:
 	jvxErrorType connect_connect_ocon(const jvxChainConnectArguments& args  JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 	jvxErrorType disconnect_connect_ocon(const jvxChainConnectArguments& args  JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 
-	jvxErrorType activate(IjvxObject* theObj, IjvxConnectorFactory* conFac, const std::string& nm, 
+	jvxErrorType activate(AYF::IjvxObject* theObj, IjvxConnectorFactory* conFac, const std::string& nm, 
 		CjvxSingleConnector_report<CjvxSingleOutputConnector>* reportArg, jvxSize conIdArg);
 	jvxErrorType deactivate();
 
@@ -55,8 +55,8 @@ public:
 
 	jvxErrorType number_next(jvxSize*) override;
 	jvxErrorType reference_next_handle(jvxSize, IjvxConnectionIterator**, jvxApiString* nmOcon, jvxApiString* nmIcon) override;
-	jvxErrorType reference_component(IjvxObject** objRefRet, jvxApiString*)override;
-	jvxErrorType return_reference_component(IjvxObject* objRefRet)override;
+	jvxErrorType reference_component(AYF::IjvxObject** objRefRet, jvxApiString*)override;
+	jvxErrorType return_reference_component(AYF::IjvxObject* objRefRet)override;
 
 	jvxErrorType available_to_connect_ocon() override;
 

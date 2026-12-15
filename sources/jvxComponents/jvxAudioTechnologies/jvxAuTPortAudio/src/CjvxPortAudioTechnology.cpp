@@ -10,7 +10,7 @@ CjvxPortAudioTechnology::CjvxPortAudioTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO
 	AYF::CjvxAudioTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxTechnology*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 }
 
 CjvxPortAudioTechnology::~CjvxPortAudioTechnology()
@@ -18,7 +18,7 @@ CjvxPortAudioTechnology::~CjvxPortAudioTechnology()
 }
 
 jvxErrorType
-CjvxPortAudioTechnology::select(IjvxObject* theOwner)
+CjvxPortAudioTechnology::select(AYF::IjvxObject* theOwner)
 {
 	jvxSize i;
 	jvxErrorType res = AYF::CjvxAudioTechnology::select( theOwner);

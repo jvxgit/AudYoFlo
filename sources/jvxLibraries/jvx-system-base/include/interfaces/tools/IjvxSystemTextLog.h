@@ -1,7 +1,7 @@
 #ifndef _IJVXSYSTEMTEXTLOG_H__
 #define _IJVXSYSTEMTEXTLOG_H__
 
-JVX_INTERFACE IjvxTextLog: public IjvxObject
+JVX_INTERFACE IjvxTextLog: public AYF::IjvxObject
 {
 public:
 	virtual JVX_CALLINGCONVENTION ~IjvxTextLog(){};

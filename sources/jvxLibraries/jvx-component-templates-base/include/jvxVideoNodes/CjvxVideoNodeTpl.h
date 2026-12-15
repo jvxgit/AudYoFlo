@@ -27,7 +27,7 @@ public:
 		}
 		this->_common_set.theComponentType.unselected(tpComp);
 		this->_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
-		this->_common_set.thisisme = static_cast<IjvxObject*>(this);
+		this->_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 		this->_common_set.theComponentSubTypeDescriptor = "signal_processing_node/video_node";
 

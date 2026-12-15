@@ -6,7 +6,7 @@ CjvxSpNSpeaker2Binaural::read_hrtf_settings(const std::string& token,
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	IjvxConfigProcessor* confProc = NULL;
-	IjvxObject* cfgObj = NULL;
+	AYF::IjvxObject* cfgObj = NULL;
 
 	if ((std::string)token == "binaural_render")
 	{

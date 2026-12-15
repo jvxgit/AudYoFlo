@@ -38,7 +38,7 @@ CjvxInputOutputConnectorCore::_parent_factory(IjvxConnectorFactory** my_parent)
 
 jvxErrorType
 CjvxInputOutputConnectorCore::activate(
-	IjvxObject* theObjRef,
+	AYF::IjvxObject* theObjRef,
 	IjvxConnectorFactory* myPar, 
 	IjvxConnectionMaster* master, 
 	const std::string& descror)

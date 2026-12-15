@@ -95,7 +95,7 @@ protected:
 	jvxDataConnectionsThreadParameters threadMode;
 
 #ifdef JVX_BUFFERING_LOGFILE
-	IjvxObject* logFileObj;
+	AYF::IjvxObject* logFileObj;
 	IjvxDataLogger* logFileHdl;
 #endif
 
@@ -148,7 +148,7 @@ public:
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION request_hidden_interface(jvxInterfaceType, jvxHandle**) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION return_hidden_interface(jvxInterfaceType, jvxHandle*) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION object_hidden_interface(IjvxObject** objRef) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION object_hidden_interface(AYF::IjvxObject** objRef) override;
 	
 	jvxErrorType link_triggers_connection()override;
 	jvxErrorType unlink_triggers_connection()override;

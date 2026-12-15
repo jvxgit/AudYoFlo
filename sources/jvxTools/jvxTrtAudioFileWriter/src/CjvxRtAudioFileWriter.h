@@ -11,7 +11,7 @@ protected:
 
 	struct 
 	{
-		IjvxObject* theObj = nullptr;
+		AYF::IjvxObject* theObj = nullptr;
 		IjvxThreads* theHdl = nullptr;
 	} threads;
 	

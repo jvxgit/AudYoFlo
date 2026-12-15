@@ -61,7 +61,7 @@ CayfTinyMexComponentHost::return_hidden_interface(jvxInterfaceType tp, jvxHandle
 }
 
 jvxErrorType
-CayfTinyMexComponentHost::object_hidden_interface(IjvxObject** objRef)
+CayfTinyMexComponentHost::object_hidden_interface(AYF::IjvxObject** objRef)
 {
 	if (objRef) *objRef = nullptr;
 	return JVX_NO_ERROR;
@@ -92,7 +92,7 @@ CayfTinyMexComponentHost::identification_tool(const jvxComponentIdentification&,
 }
 
 jvxErrorType
-CayfTinyMexComponentHost::reference_tool(const jvxComponentIdentification& cpId, IjvxObject** theObject,
+CayfTinyMexComponentHost::reference_tool(const jvxComponentIdentification& cpId, AYF::IjvxObject** theObject,
 	jvxSize filter_id, const char* filter_descriptor, jvxBitField filter_stateMask,
 	IjvxReferenceSelector* decider)
 {
@@ -114,7 +114,7 @@ CayfTinyMexComponentHost::reference_tool(const jvxComponentIdentification& cpId,
 }
 
 jvxErrorType 
-CayfTinyMexComponentHost::return_reference_tool(const jvxComponentIdentification& cpId, IjvxObject* theObject)
+CayfTinyMexComponentHost::return_reference_tool(const jvxComponentIdentification& cpId, AYF::IjvxObject* theObject)
 {
 	switch (cpId.tp)
 	{
@@ -130,25 +130,25 @@ CayfTinyMexComponentHost::return_reference_tool(const jvxComponentIdentification
 }
 
 jvxErrorType 
-CayfTinyMexComponentHost::instance_tool(jvxComponentType, IjvxObject** theObject, jvxSize filter_id, const char* filter_descriptor)
+CayfTinyMexComponentHost::instance_tool(jvxComponentType, AYF::IjvxObject** theObject, jvxSize filter_id, const char* filter_descriptor)
 {
 	return JVX_ERROR_UNSUPPORTED;
 }
 
 jvxErrorType 
-CayfTinyMexComponentHost::return_instance_tool(jvxComponentType tp, IjvxObject* theObject, jvxSize filter_id, const char* filter_descriptor)
+CayfTinyMexComponentHost::return_instance_tool(jvxComponentType tp, AYF::IjvxObject* theObject, jvxSize filter_id, const char* filter_descriptor)
 {
 	return JVX_ERROR_UNSUPPORTED;
 }
 
 jvxErrorType 
-CayfTinyMexComponentHost::request_reference_object(IjvxObject** obj)
+CayfTinyMexComponentHost::request_reference_object(AYF::IjvxObject** obj)
 {
 	return JVX_ERROR_UNSUPPORTED;
 }
 
 jvxErrorType 
-CayfTinyMexComponentHost::return_reference_object(IjvxObject* obj) 
+CayfTinyMexComponentHost::return_reference_object(AYF::IjvxObject* obj) 
 {
 	return JVX_ERROR_UNSUPPORTED;
 }

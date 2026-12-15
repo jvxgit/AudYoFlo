@@ -19,7 +19,7 @@ uMainWindow::terminateHost()
 
 	if(this->involvedComponents.theHost.hHost)
 	{
-		(static_cast<IjvxObject*>(this->involvedComponents.theHost.hHost))->state(&theState);
+		(static_cast<AYF::IjvxObject*>(this->involvedComponents.theHost.hHost))->state(&theState);
 		//this->involvedComponents.theHost.hHost->state(&theState);
 		
 		if(theState > JVX_STATE_INIT)

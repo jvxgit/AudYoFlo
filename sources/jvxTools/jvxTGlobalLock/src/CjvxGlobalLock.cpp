@@ -44,7 +44,7 @@ namespace jvxGlobalLock
 	{
 		_common_set.theComponentType.unselected(JVX_COMPONENT_GLOBAL_LOCK);
 		_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxGlobalLock*>(this));
-		_common_set.thisisme = static_cast<IjvxObject*>(this);
+		_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 		_common_set.theComponentSubTypeDescriptor = "/";
 		_common_set.theComponentSubTypeDescriptor += "JVX_GLOBAL_LOCK_OBJECT";
 		_common_set_min.theDescription = "JVX global lock";

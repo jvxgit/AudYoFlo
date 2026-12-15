@@ -6,17 +6,17 @@
 
 extern "C"
 {
-	jvxErrorType JVX_COMPONENT_ACCESS_CALLING_CONVENTION jvxAuCFfmpeg_init(IjvxObject** retObject,
-			IjvxGlobalInstance** ret_glob , IjvxObject* templ );
-	jvxErrorType JVX_COMPONENT_ACCESS_CALLING_CONVENTION jvxAuCFfmpeg_terminate(IjvxObject* cls);
+	jvxErrorType JVX_COMPONENT_ACCESS_CALLING_CONVENTION jvxAuCFfmpeg_init(AYF::IjvxObject** retObject,
+			IjvxGlobalInstance** ret_glob , AYF::IjvxObject* templ );
+	jvxErrorType JVX_COMPONENT_ACCESS_CALLING_CONVENTION jvxAuCFfmpeg_terminate(AYF::IjvxObject* cls);
 
-	jvxErrorType JVX_COMPONENT_ACCESS_CALLING_CONVENTION jvxAuTFFMpegReader_init(IjvxObject** retObject,
-		IjvxGlobalInstance** ret_glob, IjvxObject* templ);
-	jvxErrorType JVX_COMPONENT_ACCESS_CALLING_CONVENTION jvxAuTFFMpegReader_terminate(IjvxObject* cls);
+	jvxErrorType JVX_COMPONENT_ACCESS_CALLING_CONVENTION jvxAuTFFMpegReader_init(AYF::IjvxObject** retObject,
+		IjvxGlobalInstance** ret_glob, AYF::IjvxObject* templ);
+	jvxErrorType JVX_COMPONENT_ACCESS_CALLING_CONVENTION jvxAuTFFMpegReader_terminate(AYF::IjvxObject* cls);
 
-	jvxErrorType JVX_COMPONENT_ACCESS_CALLING_CONVENTION jvxAuTFFMpegWriter_init(IjvxObject** retObject,
-		IjvxGlobalInstance** ret_glob, IjvxObject* templ);
-	jvxErrorType JVX_COMPONENT_ACCESS_CALLING_CONVENTION jvxAuTFFMpegWriter_terminate(IjvxObject* cls);
+	jvxErrorType JVX_COMPONENT_ACCESS_CALLING_CONVENTION jvxAuTFFMpegWriter_init(AYF::IjvxObject** retObject,
+		IjvxGlobalInstance** ret_glob, AYF::IjvxObject* templ);
+	jvxErrorType JVX_COMPONENT_ACCESS_CALLING_CONVENTION jvxAuTFFMpegWriter_terminate(AYF::IjvxObject* cls);
 
 }
 
@@ -67,11 +67,11 @@ CjvxPaFfmpeg::return_hidden_interface(jvxInterfaceType tp, jvxHandle* hdl)
 }
 
 jvxErrorType
-CjvxPaFfmpeg::object_hidden_interface(IjvxObject** objRef) 
+CjvxPaFfmpeg::object_hidden_interface(AYF::IjvxObject** objRef) 
 {
 	if (objRef)
 	{
-		*objRef = static_cast<IjvxObject*>(this);
+		*objRef = static_cast<AYF::IjvxObject*>(this);
 	}
 	return JVX_NO_ERROR;
 }

@@ -18,7 +18,7 @@ CjvxAuNCaptureFile::~CjvxAuNCaptureFile()
 // ===================================================================
 
 jvxErrorType 
-CjvxAuNCaptureFile::select(IjvxObject* owner)
+CjvxAuNCaptureFile::select(AYF::IjvxObject* owner)
 {
 	jvxErrorType res = AYF::CjvxBareNode1io::select(owner);
 	if (res == JVX_NO_ERROR)

@@ -620,7 +620,7 @@ jvx_sequencer_widget::updateWindow_highlight_reset(QColor col)
 }
 
 void
-jvx_sequencer_widget::getReferenceComponentType(jvxComponentIdentification tp, IjvxObject*& theObj, bool isStandardCommand)
+jvx_sequencer_widget::getReferenceComponentType(jvxComponentIdentification tp, AYF::IjvxObject*& theObj, bool isStandardCommand)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	theObj = NULL;
@@ -651,7 +651,7 @@ jvx_sequencer_widget::getReferenceComponentType(jvxComponentIdentification tp, I
 }
 
 void
-jvx_sequencer_widget::returnReferenceComponentType(jvxComponentIdentification tp, IjvxObject* theObj, bool isStandardCommand)
+jvx_sequencer_widget::returnReferenceComponentType(jvxComponentIdentification tp, AYF::IjvxObject* theObj, bool isStandardCommand)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	IjvxToolsHost* theToolsHost = NULL;
@@ -686,7 +686,7 @@ void
 jvx_sequencer_widget::listComponentsInComboBox(bool isStandardCommand)
 {
 	jvxSize i;
-	IjvxObject* theObj = NULL;
+	AYF::IjvxObject* theObj = NULL;
 
 	for(i = 0; i < JVX_COMPONENT_LIMIT; i++)
 	{
@@ -728,7 +728,7 @@ void
 jvx_sequencer_widget::listConditionsInComboBox(jvxComponentIdentification tp, jvxBool& correctedSettings)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxObject* theObj = NULL;
+	AYF::IjvxObject* theObj = NULL;
 	IjvxSequencerControl* theControl = NULL;
 	jvxHandle* theHdl = NULL;
 	jvxSize num = 0;
@@ -834,7 +834,7 @@ void
 jvx_sequencer_widget::listCommandsInComboBox(jvxComponentIdentification tp, jvxBool& correctedSettings)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxObject* theObj = NULL;
+	AYF::IjvxObject* theObj = NULL;
 	IjvxSequencerControl* theControl = NULL;
 	jvxHandle* theHdl = NULL;
 	jvxSize num = 0;
@@ -954,7 +954,7 @@ void
 jvx_sequencer_widget::listRelativeJumpsInComboBox(jvxComponentIdentification tp)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxObject* theObj = NULL;
+	AYF::IjvxObject* theObj = NULL;
 	IjvxSequencerControl* theControl = NULL;
 	jvxHandle* theHdl = NULL;
 	jvxSize num = 0;

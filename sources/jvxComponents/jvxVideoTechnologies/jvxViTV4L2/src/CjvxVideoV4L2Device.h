@@ -87,7 +87,7 @@ public:
 
 	virtual JVX_CALLINGCONVENTION ~CjvxVideoV4L2Device();
 
-	jvxErrorType select(IjvxObject* owner) override;
+	jvxErrorType select(AYF::IjvxObject* owner) override;
 	jvxErrorType unselect() override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION activate()override;

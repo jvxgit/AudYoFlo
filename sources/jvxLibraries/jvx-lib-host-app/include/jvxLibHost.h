@@ -20,7 +20,7 @@ class callbacks_capi
 public:
 	jvxErrorType(*async_report_simple_text_message)(const char* txt, jvxReportPriority prio) = nullptr;
 	
-	jvxErrorType(*sync_report_internals_have_changed)(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+	jvxErrorType(*sync_report_internals_have_changed)(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 		jvxPropertyCategoryType cat, jvxSize propId, bool onlyContent, jvxSize offset_start, jvxSize numElements,
 		const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose callpurpose, jvxLibHost* backref) = nullptr;
 	
@@ -66,7 +66,7 @@ private:
 	{
 	public:
 		IjvxProperties* ptrProp = nullptr;
-		IjvxObject* ptrObj = nullptr;
+		AYF::IjvxObject* ptrObj = nullptr;
 		jvxSize refCnt = 0;
 	};
 	std::map<jvxComponentIdentification, oneCheckoutPropReference> checkedOutPropReferences;
@@ -213,13 +213,13 @@ public:
 
 	// ======================================================================
 	jvxErrorType property_request_handle(jvxComponentIdentification cpId,
-		IjvxObject** obj_ptr,
+		AYF::IjvxObject** obj_ptr,
 		IjvxProperties** prop_ptr);
 	jvxErrorType property_return_handle(jvxComponentIdentification cpId,
-		IjvxObject* obj_ptr,
+		AYF::IjvxObject* obj_ptr,
 		IjvxProperties* prop_ptr);
 	jvxErrorType verify_property_handle(jvxComponentIdentification cpId,
-		IjvxObject* obj_ptr,
+		AYF::IjvxObject* obj_ptr,
 		IjvxProperties* prop_ptr);
 
 	// ======================================================================
@@ -240,17 +240,17 @@ public:
 
 	jvxErrorType set_property(
 		jvxCallManagerProperties& callGate, jvxComponentIdentification cpId,
-		IjvxObject* objPtr, IjvxProperties* propPtr,		
+		AYF::IjvxObject* objPtr, IjvxProperties* propPtr,		
 		const jvx::propertyRawPointerType::IjvxRawPointerType& rawPtr,
 		const jvx::propertyAddress::IjvxPropertyAddress& ident,
 		const jvx::propertyDetail::CjvxTranferDetail& trans,
 		AyfBackendReportPropertySet propSetType);
 	
 	jvxErrorType start_property_set_collect(jvxCallManagerProperties& callGate, jvxComponentIdentification cpId,
-			IjvxObject* objPtr, IjvxProperties* propPtr);
+			AYF::IjvxObject* objPtr, IjvxProperties* propPtr);
 	
 	jvxErrorType stop_property_set_collect(jvxCallManagerProperties& callGate, jvxComponentIdentification cpId,
-			IjvxObject* objPtr, IjvxProperties* propPtr);
+			AYF::IjvxObject* objPtr, IjvxProperties* propPtr);
 
 	// ======================================================================
 
@@ -282,10 +282,10 @@ public:
 	//	IjvxReport	IjvxReport	IjvxReport	IjvxReport	IjvxReport	IjvxReport	IjvxReport
 	// =============================================================================
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_simple_text_message(const char* txt, jvxReportPriority prio) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_internals_have_changed(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_internals_have_changed(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 		jvxPropertyCategoryType cat, jvxSize propId, bool onlyContent, jvxSize offset_start, jvxSize numElements,
 		const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose callpurpose = JVX_PROPERTY_CALL_PURPOSE_NONE_SPECIFIC)override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_take_over_property(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_take_over_property(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 		jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent,
 		jvxPropertyCategoryType cat, jvxSize propId, const jvxComponentIdentification& tpTo, 
 		jvxPropertyCallPurpose callpurpose = JVX_PROPERTY_CALL_PURPOSE_NONE_SPECIFIC)override;

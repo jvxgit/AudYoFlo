@@ -1602,11 +1602,11 @@ CjvxGenericWrapperDevice::test_connect_icon_x(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 	}
 	if (validUnDesc)
 	{
-		JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_CONTEXT(fdb, static_cast<IjvxObject*>(this), str.c_str());
+		JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_CONTEXT(fdb, static_cast<AYF::IjvxObject*>(this), str.c_str());
 	}
 	else
 	{
-		JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<IjvxObject*>(this));
+		JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<AYF::IjvxObject*>(this));
 	}
 
 	return AYF::CjvxInputOutputConnector::_test_connect_ocon(JVX_CONNECTION_FEEDBACK_CALL(fdb));

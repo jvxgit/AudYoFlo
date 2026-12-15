@@ -2,7 +2,7 @@
 #include "jvx-helpers.h"
 
 // ===================================================================
- void jvx_getReferenceComponentType(const jvxComponentIdentification& tp, IjvxObject*& theObj, bool addressesStandardComponent, IjvxHost* hostRef)
+ void jvx_getReferenceComponentType(const jvxComponentIdentification& tp, AYF::IjvxObject*& theObj, bool addressesStandardComponent, IjvxHost* hostRef)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	theObj = NULL;
@@ -33,7 +33,7 @@
 	}
 }
 
-void jvx_returnReferenceComponentType(const jvxComponentIdentification& tp, IjvxObject* theObj, bool addressesStandardComponent, IjvxHost* hostRef)
+void jvx_returnReferenceComponentType(const jvxComponentIdentification& tp, AYF::IjvxObject* theObj, bool addressesStandardComponent, IjvxHost* hostRef)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	IjvxToolsHost* theToolsHost = NULL;
@@ -66,7 +66,7 @@ void jvx_returnReferenceComponentType(const jvxComponentIdentification& tp, Ijvx
 /*
 void jvx_requestConnectorFactory(IjvxDataProcessor* procRef, IjvxConnectorFactory** slvRefPtr, jvxComponentIdentification* tpRet)
 {
-	IjvxObject* myObj = NULL;
+	AYF::IjvxObject* myObj = NULL;
 	IjvxNode* myNode = NULL;
 	IjvxNode* myDev = NULL;
 	jvxComponentIdentification tp = JVX_COMPONENT_UNKNOWN;
@@ -101,7 +101,7 @@ void jvx_requestConnectorFactory(IjvxDataProcessor* procRef, IjvxConnectorFactor
 
 void jvx_returnConnectorFactory(IjvxDataProcessor* procRef, IjvxConnectorFactory* slvRef)
 {
-	IjvxObject* myObj = NULL;
+	AYF::IjvxObject* myObj = NULL;
 	IjvxNode* myNode = NULL;
 	IjvxNode* myDev = NULL;
 	jvxComponentIdentification tp = JVX_COMPONENT_UNKNOWN;

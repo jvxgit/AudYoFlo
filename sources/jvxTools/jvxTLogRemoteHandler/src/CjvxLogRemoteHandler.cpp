@@ -7,7 +7,7 @@ namespace _myJvxTools {
 	{
 		_common_set.theComponentType.unselected(JVX_COMPONENT_LOGREMOTEHANDLER);
 		_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxLogRemoteHandler*>(this));
-		_common_set.thisisme = static_cast<IjvxObject*>(this);
+		_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	}
 	
 	CjvxLogRemoteHandler::~CjvxLogRemoteHandler(void)

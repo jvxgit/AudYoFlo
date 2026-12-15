@@ -55,7 +55,7 @@ public:
 #undef JVX_STATE_MACHINE_DEFINE_READY
 #undef JVX_STATE_MACHINE_DEFINE_STARTSTOP
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* owner)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* owner)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION unselect()override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION activate()override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION prepare()override;

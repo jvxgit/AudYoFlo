@@ -15,7 +15,7 @@ jvxIosCppHost::configureFromFile(const char* fName)
 	res = jvx_readContentFromFile(fName, content);
 	if(res == JVX_NO_ERROR)
 	{
-		IjvxObject* obj = NULL;
+		AYF::IjvxObject* obj = NULL;
 		IjvxConfigProcessor* cfgProc = NULL;
 
 		theSystemRefs.hTools->reference_tool(JVX_COMPONENT_CONFIG_PROCESSOR, 0, &obj, JVX_STATE_DONTCARE);
@@ -160,7 +160,7 @@ jvxIosCppHost::configurationToFile(const char* fName)
     
 	if(res == JVX_NO_ERROR)
 	{
-		IjvxObject* obj = NULL;
+		AYF::IjvxObject* obj = NULL;
 		IjvxConfigProcessor* cfgProc = NULL;
 		IjvxConfiguration* cfg = NULL;
 		jvxConfigData* datTmp1 = NULL, * datTmp2 = NULL;

@@ -18,7 +18,7 @@ protected:
 		jvxDataFormat format;
 	};
 
-	IjvxObject* objRef = nullptr;
+	AYF::IjvxObject* objRef = nullptr;
 	CjvxProperties* propRef = nullptr;
 	IjvxHiddenInterface* theHostRef = nullptr;
 	
@@ -32,7 +32,7 @@ public:
 	JVX_CALLINGCONVENTION Cjvx_logfile_core();
 	virtual JVX_CALLINGCONVENTION ~Cjvx_logfile_core();
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION lfc_activate(IjvxObject* objRef,
+	virtual jvxErrorType JVX_CALLINGCONVENTION lfc_activate(AYF::IjvxObject* objRef,
 		CjvxProperties* prpRef, IjvxHiddenInterface* hRef,
 		const std::string& logger_prop_prefix, jvxSize numFramesLog, jvxSize timeoutMsec, 
 		const char* gTitle_spec = NULL, const char* fPrefix_spec = NULL,

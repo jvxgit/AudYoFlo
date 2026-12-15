@@ -22,7 +22,7 @@ public:
 	
 };
 
-JVX_INTERFACE IjvxRemoteCall: public IjvxObject
+JVX_INTERFACE IjvxRemoteCall: public AYF::IjvxObject
 {
 public:
 

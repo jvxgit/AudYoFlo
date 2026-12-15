@@ -374,7 +374,7 @@ jvx_connections_widget::ui_redraw_factories(IjvxDataConnectionProcess* theProces
 	theDataConnections->number_connection_master_factories(&numMF);
 	for (i = 0; i < numMF; i++)
 	{
-		IjvxObject* obj = nullptr;
+		AYF::IjvxObject* obj = nullptr;
 		IjvxConnectionMasterFactory* theFac = NULL;
 		theDataConnections->reference_connection_master_factory(i, &theFac, &uId);
 		jvx_request_interfaceToObject(theFac, &obj, &tpId, &strMF, &strMFd);
@@ -468,7 +468,7 @@ jvx_connections_widget::ui_redraw_factories(IjvxDataConnectionProcess* theProces
 	theDataConnections->number_connection_factories(&numCF);
 	for (i = 0; i < numCF; i++)
 	{
-		IjvxObject* obj = nullptr;
+		AYF::IjvxObject* obj = nullptr;
 		IjvxConnectorFactory* theFac = NULL;
 		theDataConnections->reference_connection_factory(i, &theFac, &uId);
 		jvx_request_interfaceToObject(theFac, &obj, &tpId, &strMF, &strMFd);

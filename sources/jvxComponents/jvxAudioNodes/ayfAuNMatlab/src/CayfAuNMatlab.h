@@ -73,7 +73,7 @@ public:
 		// =======================================================================================
 #ifdef JVX_EXTERNAL_CALL_ENABLED
 
-		virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* theOwner)override;
+		virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* theOwner)override;
 		virtual jvxErrorType JVX_CALLINGCONVENTION unselect()override;
 		virtual jvxErrorType JVX_CALLINGCONVENTION prepare()override;
 		virtual jvxErrorType JVX_CALLINGCONVENTION postprocess()override;
@@ -119,7 +119,7 @@ public:
 
 	#ifdef JVX_EXTERNAL_CALL_ENABLED
 
-		virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* theOwner)override;
+		virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* theOwner)override;
 		virtual jvxErrorType JVX_CALLINGCONVENTION unselect()override;
 		virtual jvxErrorType JVX_CALLINGCONVENTION prepare()override;
 		virtual jvxErrorType JVX_CALLINGCONVENTION postprocess()override;

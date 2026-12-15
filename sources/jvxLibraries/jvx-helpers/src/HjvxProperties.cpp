@@ -230,7 +230,7 @@ jvxErrorType jvx_componentIdentification_properties_erase(
 }
 
 jvxErrorType
-jvx_pushPropertyStringList(std::vector<std::string>& entries, IjvxObject* obj, IjvxProperties* prop, jvxSize id, jvxPropertyCategoryType cat,
+jvx_pushPropertyStringList(std::vector<std::string>& entries, AYF::IjvxObject* obj, IjvxProperties* prop, jvxSize id, jvxPropertyCategoryType cat,
 	jvxCallManagerProperties& callGate)
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -245,7 +245,7 @@ jvx_pushPropertyStringList(std::vector<std::string>& entries, IjvxObject* obj, I
 }
 
 jvxErrorType
-jvx_pushPullPropertyStringList(std::vector<std::string>& entries, IjvxObject* obj, IjvxProperties* prop, jvxSize id,
+jvx_pushPullPropertyStringList(std::vector<std::string>& entries, AYF::IjvxObject* obj, IjvxProperties* prop, jvxSize id,
 	jvxPropertyCategoryType cat, jvxCallManagerProperties& callGate)
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -273,7 +273,7 @@ jvx_pushPullPropertyStringList(std::vector<std::string>& entries, IjvxObject* ob
 }
 
 jvxErrorType
-jvx_pushPullPropertyStringList(std::list<std::string>& entries, IjvxObject* obj, IjvxProperties* prop, jvxSize id,
+jvx_pushPullPropertyStringList(std::list<std::string>& entries, AYF::IjvxObject* obj, IjvxProperties* prop, jvxSize id,
 	jvxPropertyCategoryType cat, jvxCallManagerProperties& callGate)
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -302,7 +302,7 @@ jvx_pushPullPropertyStringList(std::list<std::string>& entries, IjvxObject* obj,
 }
 
 jvxErrorType
-jvx_pullPropertyStringList(std::vector<std::string>& entries,  IjvxObject* obj, IjvxProperties* prop, jvxSize id, jvxPropertyCategoryType cat, 
+jvx_pullPropertyStringList(std::vector<std::string>& entries,  AYF::IjvxObject* obj, IjvxProperties* prop, jvxSize id, jvxPropertyCategoryType cat, 
 	jvxCallManagerProperties& callGate)
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -324,7 +324,7 @@ jvx_pullPropertyStringList(std::vector<std::string>& entries,  IjvxObject* obj, 
 }
 
 jvxErrorType
-jvx_pushPropertyString(std::string& entry,  IjvxObject* obj, IjvxProperties* prop, jvxSize id, jvxPropertyCategoryType cat,
+jvx_pushPropertyString(std::string& entry,  AYF::IjvxObject* obj, IjvxProperties* prop, jvxSize id, jvxPropertyCategoryType cat,
 	jvxCallManagerProperties& callGate)
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -339,7 +339,7 @@ jvx_pushPropertyString(std::string& entry,  IjvxObject* obj, IjvxProperties* pro
 }
 
 jvxErrorType
-jvx_pushPullPropertyString(std::string& entry,  IjvxObject* obj, IjvxProperties* prop, jvxSize id, jvxPropertyCategoryType cat, jvxCallManagerProperties& callGate)
+jvx_pushPullPropertyString(std::string& entry,  AYF::IjvxObject* obj, IjvxProperties* prop, jvxSize id, jvxPropertyCategoryType cat, jvxCallManagerProperties& callGate)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxApiString newEntry;
@@ -357,7 +357,7 @@ jvx_pushPullPropertyString(std::string& entry,  IjvxObject* obj, IjvxProperties*
 }
 
 jvxErrorType
-jvx_pullPropertyString(std::string& entry,  IjvxObject* obj, IjvxProperties* prop, jvxSize id, jvxPropertyCategoryType cat, 
+jvx_pullPropertyString(std::string& entry,  AYF::IjvxObject* obj, IjvxProperties* prop, jvxSize id, jvxPropertyCategoryType cat, 
 	jvxCallManagerProperties& callGate)
 {
 	jvxErrorType res = JVX_NO_ERROR;

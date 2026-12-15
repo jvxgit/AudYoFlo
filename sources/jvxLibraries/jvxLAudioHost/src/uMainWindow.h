@@ -146,7 +146,7 @@ public:
 	/* = = = = = = = = = = = = = = = = = */
 	void postMessage_outThread(const char* txt, jvxReportPriority prio);
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_simple_text_message(const char* txt, jvxReportPriority prio) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_internals_have_changed(const jvxComponentIdentification&, IjvxObject*, jvxPropertyCategoryType cat, 
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_internals_have_changed(const jvxComponentIdentification&, AYF::IjvxObject*, jvxPropertyCategoryType cat, 
 		jvxSize propId , bool ctOnly, jvxSize offs, jvxSize num,
 		const jvxComponentIdentification&, jvxPropertyCallPurpose callpurp)override;
 	
@@ -159,7 +159,7 @@ public:
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION interface_sub_report(IjvxSubReport** subReport) override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_take_over_property(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_take_over_property(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 		jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent,
 		jvxPropertyCategoryType cat, jvxSize propId, const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose callpurp)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_os_specific(jvxSize commandId, void* context)override;
@@ -268,7 +268,7 @@ private:
 	void updatePropertyViewer();
 	void updatePropertyViewerFull();
 
-	void report_internals_have_changed_outThread(const jvxComponentIdentification& tp, IjvxObject* theObj, jvxPropertyCategoryType cat, jvxSize propId, 
+	void report_internals_have_changed_outThread(const jvxComponentIdentification& tp, AYF::IjvxObject* theObj, jvxPropertyCategoryType cat, jvxSize propId, 
 	bool onlyContent, const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose callpurp);
 	void updateStateSequencer_outThread(jvxUInt64 event_mask, int sequenceId, int stepId, int queuetp);
 	void on_request_startstop(jvxStartStopIntendedOperation intendedOperation);
@@ -295,7 +295,7 @@ public slots:
 
 	void buttonPushed_startstop();
 
-	void report_internals_have_changed_inThread(jvxComponentIdentification, IjvxObject*, jvxPropertyCategoryType, jvxSize, bool, jvxComponentIdentification, jvxPropertyCallPurpose);
+	void report_internals_have_changed_inThread(jvxComponentIdentification, AYF::IjvxObject*, jvxPropertyCategoryType, jvxSize, bool, jvxComponentIdentification, jvxPropertyCallPurpose);
 	void report_command_request_inThread(jvxCBitField, jvxHandle* , jvxSize);
 	void request_command_inThread(CjvxReportCommandRequest* request);
 	//void updateStateSequencer_inThread(jvxUInt64 event_mask, int sequenceId, int stepId, int queuetp);
@@ -311,7 +311,7 @@ signals:
 
 	void emit_postMessage(QString txt, jvxReportPriority prio);
 	void emit_bootDelayed();
-	void emit_report_internals_have_changed_inThread(jvxComponentIdentification, IjvxObject*, jvxPropertyCategoryType, jvxSize, bool, jvxComponentIdentification, jvxPropertyCallPurpose);
+	void emit_report_internals_have_changed_inThread(jvxComponentIdentification, AYF::IjvxObject*, jvxPropertyCategoryType, jvxSize, bool, jvxComponentIdentification, jvxPropertyCallPurpose);
 	void emit_report_command_request(jvxCBitField, jvxHandle*, jvxSize);
 	void emit_request_command(CjvxReportCommandRequest* request);
 	void emit_triggerViewer();

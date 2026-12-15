@@ -239,7 +239,7 @@ jvx_core_host_loop(int argc, char* argv[], IjvxEventLoop_frontend_ctrl** fldAddF
 	std::vector<oneBackendStruct> theBackends;
 	jvx_init_before_start();
 
-	IjvxObject* evLoop_obj = NULL;
+	AYF::IjvxObject* evLoop_obj = NULL;
 	IjvxEventLoopObject* eLoop_hdl = NULL;
 	IjvxHiddenInterface* hostRef = NULL;
 	jvxSize numNoReturnStart = 0;

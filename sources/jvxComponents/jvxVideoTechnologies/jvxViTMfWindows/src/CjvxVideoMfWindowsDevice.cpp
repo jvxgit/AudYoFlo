@@ -8,7 +8,7 @@ CjvxVideoMfWindowsDevice::CjvxVideoMfWindowsDevice(JVX_CONSTRUCTOR_ARGUMENTS_MAC
 	AYF::CjvxVideoDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDevice*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	_common_set_properties.reportIfNoChange = true;
 
 	//dataProcessorAndPurpose theSelector;
@@ -39,7 +39,7 @@ CjvxVideoMfWindowsDevice::init(CjvxVideoMfWindowsTechnology* parentTech, IMFActi
 }
 
 jvxErrorType
-CjvxVideoMfWindowsDevice::select(IjvxObject* owner)
+CjvxVideoMfWindowsDevice::select(AYF::IjvxObject* owner)
 {
 	jvxErrorType res = AYF::CjvxVideoDevice::select(owner);
 	if (res == JVX_NO_ERROR)

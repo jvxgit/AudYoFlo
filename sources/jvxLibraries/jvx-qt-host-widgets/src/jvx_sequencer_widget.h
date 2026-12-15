@@ -132,8 +132,8 @@ public:
 
 	void updateStateSequencer_outThread(jvxCBitField event_mask, jvxSize sequenceId, jvxSize stepId, jvxSequencerQueueType queuetp);
 
-	void getReferenceComponentType(jvxComponentIdentification tp, IjvxObject*& theObj, bool isStandardCommand);
-	void returnReferenceComponentType(jvxComponentIdentification tp, IjvxObject* theObj, bool isStandardCommand);
+	void getReferenceComponentType(jvxComponentIdentification tp, AYF::IjvxObject*& theObj, bool isStandardCommand);
+	void returnReferenceComponentType(jvxComponentIdentification tp, AYF::IjvxObject* theObj, bool isStandardCommand);
 	//void listComponentsInComboBox(bool isStandardCommand);
 	void listConditionsInComboBox(jvxComponentIdentification tp, jvxBool& allowApply);
 	void listCommandsInComboBox(jvxComponentIdentification tp, jvxBool& allowApply);

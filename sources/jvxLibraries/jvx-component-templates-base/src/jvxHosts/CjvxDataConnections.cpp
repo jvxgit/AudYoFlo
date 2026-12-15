@@ -60,7 +60,7 @@ CjvxDataConnections::_remove_all_connection()
 		for (; elm != _common_set_data_connection.connections_process.end(); elm++)
 		{
 			assert(elm->second.ptr);
-			IjvxObject* theObj = NULL;
+			AYF::IjvxObject* theObj = NULL;
 
 			elm->second.ptr->_owner(&theObj);
 			if (theObj == NULL)

@@ -232,7 +232,7 @@ CayfATStarter::handle_report_ss(
 	jvxStateSwitch ss,
 	CjvxAutomationReport::callSpecificParameters* params)
 {
-	IjvxObject* theObj = nullptr;
+	AYF::IjvxObject* theObj = nullptr;
 	IjvxProperties* props = nullptr;
 	IjvxManipulate* manIf = nullptr;
 	jvxVariant val;

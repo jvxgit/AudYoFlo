@@ -7,7 +7,7 @@ CjvxPacketFilterRule::CjvxPacketFilterRule(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLA
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_PACKETFILTER_RULE);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxPacketFilterRule*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 }
 	
 CjvxPacketFilterRule::~CjvxPacketFilterRule()

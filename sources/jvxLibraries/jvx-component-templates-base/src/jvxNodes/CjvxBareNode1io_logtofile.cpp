@@ -26,7 +26,7 @@ CjvxBareNode1io_logfile::activate()
 	if (res == JVX_NO_ERROR)
 	{
 		resL = theMainLogFile.lfc_activate(
-			static_cast<IjvxObject*>(this),
+			static_cast<AYF::IjvxObject*>(this),
 			static_cast<CjvxProperties*>(this),
 			_common_set_min.theHostRef, 
 			_common_set_audio_log_to_file.logger_prop_prefix,

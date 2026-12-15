@@ -23,7 +23,7 @@
 #include "typedefs/TjvxTypes_cpp.h"
 #endif
 
-JVX_INTERFACE IjvxObject;
+namespace AYF { JVX_INTERFACE IjvxObject; }
 JVX_INTERFACE IjvxGlobalInstance;
 
 #include "typedefs/TjvxLinkDataDescriptor.h"
@@ -210,7 +210,7 @@ JVX_INTERFACE IjvxGlobalInstance;
 // =============================================================
 // MORE TYPEDEFS MORE TYPEDEFS MORE TYPEDEFS MORE TYPEDEFS MORE TYPEDEFS
 // =============================================================
-// Access to components and interfaces (must be here as it requires definition on IjvxObject)
+// Access to components and interfaces (must be here as it requires definition on AYF::IjvxObject)
 #include "typedefs/TjvxModuleOnStart.h"
 
 #include "typedefs/TjvxAccess.h"

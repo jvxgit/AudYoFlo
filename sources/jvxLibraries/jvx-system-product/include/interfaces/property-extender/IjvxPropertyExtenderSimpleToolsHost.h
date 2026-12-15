@@ -10,9 +10,9 @@ public:
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION identification_tool(const jvxComponentIdentification&, jvxSize idx, jvxApiString* description, jvxApiString* descriptor, jvxBool* multipleInstances) = 0;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION instance_tool(jvxComponentType, IjvxObject** theObject, jvxSize filter_id, const char* filter_descriptor) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION instance_tool(jvxComponentType, AYF::IjvxObject** theObject, jvxSize filter_id, const char* filter_descriptor) = 0;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION return_instance_tool(jvxComponentType tp, IjvxObject* theObject, jvxSize filter_id, const char* filter_descriptor) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION return_instance_tool(jvxComponentType tp, AYF::IjvxObject* theObject, jvxSize filter_id, const char* filter_descriptor) = 0;
 };
 
 JVX_INTERFACE IjvxPropertyExtenderSimpleToolsHostInstall

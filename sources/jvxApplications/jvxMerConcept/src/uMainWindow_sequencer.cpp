@@ -329,7 +329,7 @@ uMainWindow::updateStateSequencer_outThread(jvxUInt64 event_mask, int sequenceId
 			(tp == JVX_COMPONENT_AUDIO_DEVICE))
 		{
 			IjvxProperties* theProps = NULL;
-			IjvxObject* theObj = NULL;
+			AYF::IjvxObject* theObj = NULL;
 			jvxData container[JVX_STANDALONE_HOST_NUMBER_INPUT_CHANNELS];
 			jvxBool isValid = false;
 			std::string txt;

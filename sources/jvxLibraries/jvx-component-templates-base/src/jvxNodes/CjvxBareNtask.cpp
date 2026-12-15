@@ -52,7 +52,7 @@ CjvxBareNtask::activate()
 	{
 		activate_local_tasks();
 
-		res = CjvxConnectorFactory::_activate_factory(static_cast<IjvxObject*>(this));
+		res = CjvxConnectorFactory::_activate_factory(static_cast<AYF::IjvxObject*>(this));
 
 		if (res != JVX_NO_ERROR)
 		{
@@ -100,7 +100,7 @@ CjvxBareNtask::activate_local_tasks()
 			static_cast<IjvxConnectorFactory*>(this),
 			static_cast<IjvxInputOutputConnectorNtask*>(this),
 			_common_set_node_ntask.fixedTasks[i].inputConnector.assocMaster,
-			static_cast<IjvxObject*>(this), 0);
+			static_cast<AYF::IjvxObject*>(this), 0);
 
 		CjvxOutputConnectorNtask* theNewOcon = new CjvxOutputConnectorNtask(
 			_common_set_node_ntask.fixedTasks[i].outputConnector.idCon,
@@ -108,7 +108,7 @@ CjvxBareNtask::activate_local_tasks()
 			static_cast<IjvxConnectorFactory*>(this),
 			static_cast<IjvxInputOutputConnectorNtask*>(this),
 			_common_set_node_ntask.fixedTasks[i].outputConnector.assocMaster,
-			static_cast<IjvxObject*>(this), 0);
+			static_cast<AYF::IjvxObject*>(this), 0);
 
 		theNewIcon->set_reference(theNewOcon);
 		theNewOcon->set_reference(theNewIcon);
@@ -179,7 +179,7 @@ CjvxBareNtask::test_connect_ocon_ntask(jvxLinkDataDescriptor* theData_out,
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	std::string txt;
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<IjvxObject*>(this));
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<AYF::IjvxObject*>(this));
 	if (idCtxt == JVX_DEFAULT_CON_ID)
 	{
 		if (refto)
@@ -357,13 +357,13 @@ CjvxBareNtask::transfer_backward_ocon_ntask(jvxLinkDataTransferType tp, jvxHandl
 	jvxErrorType res = JVX_NO_ERROR;
 	std::string txt;
 	
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<IjvxObject*>(this),
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<AYF::IjvxObject*>(this),
 		getConnectorName(idCtxt).c_str(),
 		"Entering output connector for prameter negotiations.");
 
 	if (idCtxt == JVX_DEFAULT_CON_ID)
 	{
-		JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<IjvxObject*>(this),
+		JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<AYF::IjvxObject*>(this),
 			_common_set_node_ntask.fixedTasks[0].outputConnector.nmConnector.c_str(), 
 			"Entering CjvxAudioDevice default input connector");
 

@@ -17,7 +17,7 @@ CjvxMSWText2Speech::CjvxMSWText2Speech(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_TEXT2SPEECH);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxText2Speech*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 	_common_set_min.theDescription = "MS Windows API Text2 Speech";
 	refCount = 0;

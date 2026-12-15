@@ -7,7 +7,7 @@ CjvxAudioNodeBase::CjvxAudioNodeBase(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 {
 	_common_set.theComponentType.unselected( JVX_COMPONENT_AUDIO_NODE);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 	_common_set_node_params_1io.acceptOnlyExactMatchLinkDataInput = false;
 	_common_set_node_params_1io.acceptOnlyExactMatchLinkDataOutput = false;
@@ -59,7 +59,7 @@ CjvxAudioNodeBase::activate()
 
 		// This call can not be executed here since we hae not defined the DataProcessor interface at this point.
 		// It is typically called in CjvxAudioNode
-		// JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(static_cast<IjvxDataProcessor*>(this), static_cast<IjvxObject*>(this), "default", NULL);
+		// JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(static_cast<IjvxDataProcessor*>(this), static_cast<AYF::IjvxObject*>(this), "default", NULL);
 	}
 	return(res);
 };
@@ -368,7 +368,7 @@ CjvxAudioNodeBase::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 	jvxSize num = _common_set_node_params_1io.allowedSetup.size();
 	jvxErrorType resComplain = JVX_NO_ERROR;
 	std::string txt;
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<IjvxObject*>(this), 
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<AYF::IjvxObject*>(this), 
 		CjvxInputOutputConnector::_common_set_io_common.descriptor.c_str(),
 		"Entering CjvxAudioNodeBase default input connector");
 	if (num)
@@ -518,7 +518,7 @@ CjvxAudioNodeBase::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 jvxErrorType
 CjvxAudioNodeBase::test_connect_ocon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<IjvxObject*>(this));
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<AYF::IjvxObject*>(this));
 
 	on_test_connect_ocon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 

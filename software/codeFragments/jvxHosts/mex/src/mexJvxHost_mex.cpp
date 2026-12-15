@@ -377,7 +377,7 @@ mexJvxHost::mexReturnStructCommandsComponents(mxArray*& plhs, const jvxComponent
 	const char** fld = NULL;
 	std::string* fldStr = NULL;
 
-	IjvxObject* theObj = NULL;
+	AYF::IjvxObject* theObj = NULL;
 	jvxHandle* theHdl = NULL;
 	IjvxSequencerControl* theControl = NULL;
 
@@ -464,7 +464,7 @@ mexJvxHost::mexReturnStructCommandsComponents(mxArray*& plhs, const jvxComponent
 }
 
 void
-mexJvxHost::mexReturnStructOneCommand(mxArray*& plhs, IjvxSequencerControl* theControl, IjvxObject* theObj, jvxSize idx)
+mexJvxHost::mexReturnStructOneCommand(mxArray*& plhs, IjvxSequencerControl* theControl, AYF::IjvxObject* theObj, jvxSize idx)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	SZ_MAT_TYPE ndim = 2;
@@ -517,7 +517,7 @@ mexJvxHost::mexReturnStructConditionsComponents(mxArray*& plhs, const jvxCompone
 	const char** fld = NULL;
 	std::string* fldStr = NULL;
 
-	IjvxObject* theObj = NULL;
+	AYF::IjvxObject* theObj = NULL;
 	jvxHandle* theHdl = NULL;
 	IjvxSequencerControl* theControl = NULL;
 
@@ -604,7 +604,7 @@ mexJvxHost::mexReturnStructConditionsComponents(mxArray*& plhs, const jvxCompone
 }
 
 void
-mexJvxHost::mexReturnStructOneCondition(mxArray*& plhs, IjvxSequencerControl* theControl, IjvxObject* theObj, jvxSize idx)
+mexJvxHost::mexReturnStructOneCondition(mxArray*& plhs, IjvxSequencerControl* theControl, AYF::IjvxObject* theObj, jvxSize idx)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	SZ_MAT_TYPE ndim = 2;
@@ -655,7 +655,7 @@ mexJvxHost::mexReturnStructRelativeJumpsComponents(mxArray*& plhs, const jvxComp
 	const char** fld = NULL;
 	std::string* fldStr = NULL;
 
-	IjvxObject* theObj = NULL;
+	AYF::IjvxObject* theObj = NULL;
 	jvxHandle* theHdl = NULL;
 	IjvxSequencerControl* theControl = NULL;
 
@@ -742,7 +742,7 @@ mexJvxHost::mexReturnStructRelativeJumpsComponents(mxArray*& plhs, const jvxComp
 }
 
 void
-mexJvxHost::mexReturnStructOneRelJump(mxArray*& plhs, IjvxSequencerControl* theControl, IjvxObject* theObj, jvxSize idx)
+mexJvxHost::mexReturnStructOneRelJump(mxArray*& plhs, IjvxSequencerControl* theControl, AYF::IjvxObject* theObj, jvxSize idx)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	SZ_MAT_TYPE ndim = 2;
@@ -1561,7 +1561,7 @@ mexJvxHost::mexReturnStructSequencer(mxArray*& plhs)
 }
 
 void
-mexJvxHost::mexReturnStructOneSequence(mxArray*& plhs, jvxSize idxSequence, IjvxSequencer* theSequencer, IjvxObject* theObj)
+mexJvxHost::mexReturnStructOneSequence(mxArray*& plhs, jvxSize idxSequence, IjvxSequencer* theSequencer, AYF::IjvxObject* theObj)
 {
 	jvxApiString fldStr;
 	jvxApiString fldStrLab;
@@ -1627,7 +1627,7 @@ mexJvxHost::mexReturnStructOneSequence(mxArray*& plhs, jvxSize idxSequence, Ijvx
 
 
 void
-mexJvxHost::mexReturnStructOneSequenceStepQueue(mxArray*& plhs, jvxSize idxSequence, jvxSequencerQueueType qtp, jvxSize num,  IjvxSequencer* theSequencer, IjvxObject* theObj)
+mexJvxHost::mexReturnStructOneSequenceStepQueue(mxArray*& plhs, jvxSize idxSequence, jvxSequencerQueueType qtp, jvxSize num,  IjvxSequencer* theSequencer, AYF::IjvxObject* theObj)
 {
 	jvxSize i;
 	const char** fld = NULL;
@@ -1661,7 +1661,7 @@ mexJvxHost::mexReturnStructOneSequenceStepQueue(mxArray*& plhs, jvxSize idxSeque
 }
 
 void
-mexJvxHost::mexReturnStructOneSequenceStep(mxArray*& plhs, jvxSize idxSequence, jvxSequencerQueueType qtp, jvxSize stepId, IjvxSequencer* theSequencer, IjvxObject* theObj)
+mexJvxHost::mexReturnStructOneSequenceStep(mxArray*& plhs, jvxSize idxSequence, jvxSequencerQueueType qtp, jvxSize stepId, IjvxSequencer* theSequencer, AYF::IjvxObject* theObj)
 {
 	jvxApiString fldStr;
 	jvxApiString fldLabel;

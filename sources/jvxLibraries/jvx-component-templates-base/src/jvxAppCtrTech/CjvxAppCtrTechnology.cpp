@@ -10,7 +10,7 @@ CjvxApplicationControllerTechnology::CjvxApplicationControllerTechnology(JVX_CON
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_APPLICATION_CONTROLLER_TECHNOLOGY);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxTechnology*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 }
 
 CjvxApplicationControllerTechnology::~CjvxApplicationControllerTechnology()

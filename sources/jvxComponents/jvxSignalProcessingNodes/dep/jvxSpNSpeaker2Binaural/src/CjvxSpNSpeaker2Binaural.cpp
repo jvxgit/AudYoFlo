@@ -14,7 +14,7 @@ CjvxSpNSpeaker2Binaural::~CjvxSpNSpeaker2Binaural()
 
 // ===================================================================
 jvxErrorType
-CjvxSpNSpeaker2Binaural::select(IjvxObject* owner)
+CjvxSpNSpeaker2Binaural::select(AYF::IjvxObject* owner)
 {
 	jvxErrorType res = CjvxBareNode1io_zerocopy::select(owner);
 	if (res == JVX_NO_ERROR)
@@ -159,7 +159,7 @@ CjvxSpNSpeaker2Binaural::read_eq_settings(const std::string& token,
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	IjvxConfigProcessor* confProc = NULL;
-	IjvxObject* cfgObj = NULL;
+	AYF::IjvxObject* cfgObj = NULL;
 
 	if ((std::string)token == "speaker_eq")
 	{
@@ -546,7 +546,7 @@ CjvxSpNSpeaker2Binaural::try_read_eq_file(const std::string& fName)
 	jvxErrorType resL = jvx_readContentFromFile(fName, content);
 	if (resL == JVX_NO_ERROR)
 	{
-		IjvxObject* cfgObj = NULL;
+		AYF::IjvxObject* cfgObj = NULL;
 		IjvxConfigProcessor* confProc = NULL;
 
 		_common_set.theToolsHost->reference_tool(JVX_COMPONENT_CONFIG_PROCESSOR, &cfgObj, 0, NULL);

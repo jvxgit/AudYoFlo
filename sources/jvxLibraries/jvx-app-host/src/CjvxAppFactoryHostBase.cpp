@@ -1097,7 +1097,7 @@ JVX_APP_FACTORY_HOST_CLASSNAME::shutdown_postprocess(jvxApiString* errorMessage,
 		if (lstSectionsFile)
 		{
 			jvxComponentIdentification tpCfg(JVX_COMPONENT_CONFIG_PROCESSOR, JVX_SIZE_UNSELECTED, JVX_SIZE_UNSELECTED);
-			IjvxObject* obj = NULL;
+			AYF::IjvxObject* obj = NULL;
 			IjvxConfigProcessor* cfgProc = NULL;
 			this->involvedComponents.theTools.hTools->reference_tool(tpCfg, &obj, 0, NULL);
 			if (obj)
@@ -1133,7 +1133,7 @@ JVX_APP_FACTORY_HOST_CLASSNAME::shutdown_postprocess(jvxApiString* errorMessage,
 		// Uninvite the external factories
 		involvedComponents.theHost.hFHost->trigger_external_factory(nullptr, false);
 
-		(static_cast<IjvxObject*>(this->involvedComponents.theHost.hFHost))->state(&theState);
+		(static_cast<AYF::IjvxObject*>(this->involvedComponents.theHost.hFHost))->state(&theState);
 		//this->involvedComponents.theHost.hFHost->state(&theState);
 
 		assert(theState > JVX_STATE_INIT);

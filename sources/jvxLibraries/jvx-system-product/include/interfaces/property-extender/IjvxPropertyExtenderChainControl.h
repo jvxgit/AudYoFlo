@@ -14,7 +14,7 @@ public:
 	 * must be selected. The caller of the callback does NOT run the select itself unless the function
 	 * returns error code <JVX_ERROR_UNSUPPORTED>.
 	 *///====================================================================================================================
-	virtual jvxErrorType runStateSwitch(jvxStateSwitch ss, IjvxSimpleNode* node, const char* moduleName, IjvxObject* theOwner = nullptr) = 0;
+	virtual jvxErrorType runStateSwitch(jvxStateSwitch ss, IjvxSimpleNode* node, const char* moduleName, AYF::IjvxObject* theOwner = nullptr) = 0;
 
 	/**
 	 * This function is called right before the chain is setup by connecting the components. At this moment, all 
@@ -42,7 +42,7 @@ public:
 		IjvxReferenceSelector* deciderArg = nullptr) = 0;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION attach_component_chain(
-		const char* str, IjvxObject* theObj,  
+		const char* str, AYF::IjvxObject* theObj,  
 		jvxSize* uniqueId = nullptr) = 0;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION detach_component_chain(

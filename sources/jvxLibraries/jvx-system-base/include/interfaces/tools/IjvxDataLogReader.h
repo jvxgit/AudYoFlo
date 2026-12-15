@@ -2,7 +2,7 @@
 #define _IJVXDATALOGREADER_H__
 
 
-JVX_INTERFACE IjvxDataLogReader: public IjvxObject
+JVX_INTERFACE IjvxDataLogReader: public AYF::IjvxObject
 {
 public:
 

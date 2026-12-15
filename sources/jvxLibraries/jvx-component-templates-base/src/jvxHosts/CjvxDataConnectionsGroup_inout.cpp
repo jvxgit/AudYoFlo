@@ -16,7 +16,7 @@ CjvxDataConnectionsGroup_external::~CjvxDataConnectionsGroup_external()
 }
 
 jvxErrorType 
-CjvxDataConnectionsGroup_external::set_object_ref(IjvxObject* objRefPass)
+CjvxDataConnectionsGroup_external::set_object_ref(AYF::IjvxObject* objRefPass)
 {
 	refObject = objRefPass;
 	return JVX_NO_ERROR;
@@ -81,7 +81,7 @@ CjvxDataConnectionsGroup_external::rem_outside_output_connector(IjvxOutputConnec
 }
 
 jvxErrorType 
-CjvxDataConnectionsGroup_external::request_reference_object(IjvxObject** obj)
+CjvxDataConnectionsGroup_external::request_reference_object(AYF::IjvxObject** obj)
 {
 	if (obj)
 	{
@@ -91,7 +91,7 @@ CjvxDataConnectionsGroup_external::request_reference_object(IjvxObject** obj)
 }
 
 jvxErrorType
-CjvxDataConnectionsGroup_external::return_reference_object(IjvxObject* obj)
+CjvxDataConnectionsGroup_external::return_reference_object(AYF::IjvxObject* obj)
 {
 	return JVX_NO_ERROR;
 }

@@ -8,7 +8,7 @@ CjvxIosAudioTechnology::CjvxIosAudioTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_D
 	AYF::CjvxAudioTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxTechnology*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 }
 
 jvxErrorType

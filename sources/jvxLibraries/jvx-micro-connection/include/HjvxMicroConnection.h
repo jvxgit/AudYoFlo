@@ -137,7 +137,7 @@ public:
 };
 
 class HjvxMicroConnection :	
-	public IjvxObject, protected AYF::CjvxObject,
+	public AYF::IjvxObject, protected AYF::CjvxObject,
 	public IjvxConnectorFactory, protected AYF::CjvxConnectorFactory,
 	public IjvxInputConnector, protected IjvxOutputConnector, protected AYF::CjvxInputOutputConnector,
 	public IjvxConnectionMaster, protected AYF::CjvxConnectionMaster,
@@ -238,7 +238,7 @@ public:
 		const std::string& mioconn = "default",
 		const std::string& nmprocess = "process",
 		jvxBool interceptors = false,
-		IjvxObject* theOwner = NULL,
+		AYF::IjvxObject* theOwner = NULL,
 		jvxSize idProcDepends = JVX_SIZE_UNSELECTED,
 		jvxBool fwdTestToDependent = false,
 		jvxBool allowSeqCtrl = true);
@@ -257,7 +257,7 @@ public:
 		const std::string& mioconn = "default",
 		const std::string& nmprocess = "default",
 		jvxBool interceptors = false,
-		IjvxObject* theOwner = NULL,
+		AYF::IjvxObject* theOwner = NULL,
 		jvxSize idProcDepends = JVX_SIZE_UNSELECTED
 	); 
 	

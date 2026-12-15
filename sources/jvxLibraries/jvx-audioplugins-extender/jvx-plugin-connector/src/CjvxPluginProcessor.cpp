@@ -14,7 +14,7 @@
  * 
  *  The following must be static instances since multiple objects share the access
  */
-static IjvxObject* objHost = nullptr; // jvxHMin_init
+static AYF::IjvxObject* objHost = nullptr; // jvxHMin_init
 static IjvxFactoryHost* facHost = nullptr;
 static std::vector<oneAddedStaticComponent> addedStaticObjects;
 

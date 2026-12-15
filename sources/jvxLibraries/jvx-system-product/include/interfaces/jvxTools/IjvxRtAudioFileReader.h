@@ -1,7 +1,7 @@
 #ifndef __IJVXRTAUDIOFILEREADER_H__
 #define __IJVXRTAUDIOFILEREADER_H__
 
-JVX_INTERFACE IjvxRtAudioFileReader: public IjvxObject
+JVX_INTERFACE IjvxRtAudioFileReader: public AYF::IjvxObject
 {
 public:	
 	

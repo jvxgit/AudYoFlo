@@ -30,7 +30,7 @@ CjvxRemoteCall::CjvxRemoteCall(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_REMOTE_CALL);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxRemoteCall*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	myConnection = NULL;
 
 	ram.fld = NULL;

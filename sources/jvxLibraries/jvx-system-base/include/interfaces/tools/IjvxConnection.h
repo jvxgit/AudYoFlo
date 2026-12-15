@@ -15,7 +15,7 @@ public:
 
 };
 
-JVX_INTERFACE IjvxConnection: public IjvxObject
+JVX_INTERFACE IjvxConnection: public AYF::IjvxObject
 {
 public:
 	virtual ~IjvxConnection(){};

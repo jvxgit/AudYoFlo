@@ -10,7 +10,7 @@ CjvxSharedMemory::CjvxSharedMemory(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_SHARED_MEMORY);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxSharedMemory*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	myUniqueSeed = 1;
 
 	JVX_INITIALIZE_MUTEX(safeAccess);

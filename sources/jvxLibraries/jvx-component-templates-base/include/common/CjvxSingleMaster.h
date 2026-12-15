@@ -22,7 +22,7 @@ public:
 	class common_set_ma_common_t
 	{
 	public:
-		IjvxObject* object = nullptr;
+		AYF::IjvxObject* object = nullptr;
 		std::string descriptor = "master";
 		std::string name = "CjvxSingleMaster - master";
 
@@ -72,8 +72,8 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION number_next(jvxSize* num) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION reference_next_handle(jvxSize idx, IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString*nmIcon) override;
 	// virtual jvxErrorType JVX_CALLINGCONVENTION reference_next_ocon_name(jvxSize idx) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION reference_component(IjvxObject** ptrObjRet, jvxApiString* lContext) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_component(IjvxObject* ptrObjRet) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION reference_component(AYF::IjvxObject** ptrObjRet, jvxApiString* lContext) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_component(AYF::IjvxObject* ptrObjRet) override;
 
 };
 

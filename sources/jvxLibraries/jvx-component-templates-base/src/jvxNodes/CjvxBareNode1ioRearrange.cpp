@@ -120,7 +120,7 @@ CjvxBareNode1ioRearrange::transfer_backward_ocon(jvxLinkDataTransferType tp, jvx
 
 			// There is only room to negotiate 
 			res = neg_output._negotiate_transfer_backward_ocon(ld,
-				&_common_set_ocon.theData_out, static_cast<IjvxObject*>(this), nullptr
+				&_common_set_ocon.theData_out, static_cast<AYF::IjvxObject*>(this), nullptr
 				JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 			if (res == JVX_NO_ERROR)
 			{
@@ -135,7 +135,7 @@ CjvxBareNode1ioRearrange::transfer_backward_ocon(jvxLinkDataTransferType tp, jvx
 			// If we are at this point, ld which may not be changed will hold outdated information!!
 			/*
 			res = neg_output._negotiate_transfer_backward_ocon(ld,
-				&_common_set_ocon.theData_out, static_cast<IjvxObject*>(this), nullptr
+				&_common_set_ocon.theData_out, static_cast<AYF::IjvxObject*>(this), nullptr
 				JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 			if (res == JVX_NO_ERROR)
 			{

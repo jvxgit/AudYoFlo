@@ -12,7 +12,7 @@ CjvxConnectionMasterFactory::~CjvxConnectionMasterFactory()
 	}
 
 	jvxErrorType 
-		CjvxConnectionMasterFactory::_activate_master_factory(IjvxObject* theRefObject)
+		CjvxConnectionMasterFactory::_activate_master_factory(AYF::IjvxObject* theRefObject)
 	{
 		if (_common_set_conn_master_factory.theStatus == JVX_STATE_INIT)
 		{

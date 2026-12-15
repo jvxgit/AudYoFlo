@@ -51,14 +51,14 @@ public:
 	// ================================================================================================
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxHiddenInterface* theOtherHost) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* theOwner) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* theOwner) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION activate() override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION deactivate() override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION unselect() override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION terminate() override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION system_ready() override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION system_about_to_shutdown() override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION owner(IjvxObject** dependsOn) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION owner(AYF::IjvxObject** dependsOn) override;
 	
 	// ====================================================================================
 	// Interface IjvxHiddenInterface
@@ -69,7 +69,7 @@ public:
 * #include "codeFragments/simplify/jvxMinHost_simplify.h"
 */
 	// We define the functions from <jvxHiddenInterface_simplify> 
-	virtual jvxErrorType JVX_CALLINGCONVENTION object_hidden_interface(IjvxObject** objRef) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION object_hidden_interface(AYF::IjvxObject** objRef) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION request_hidden_interface(jvxInterfaceType tp, jvxHandle** hdl) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION return_hidden_interface(jvxInterfaceType tp, jvxHandle* hdl) override;
 
@@ -82,8 +82,8 @@ public:
 	// ====================================================================================
 	// Interface: IjvxComponentHostExt
 	// ====================================================================================
-	jvxErrorType attach_external_component(IjvxObject* toBeAttached, jvxComponentType cpTpOrig, const char* moduleGroup, const char* registerToken, jvxBool regConnFactory, jvxBool noCfgSave, jvxSize desiredSlotId, jvxSize desiredSlotSubId) override;
-	jvxErrorType detach_external_component(IjvxObject* toBeDetached, const char* moduleGroup, jvxState statOnLeave) override;
+	jvxErrorType attach_external_component(AYF::IjvxObject* toBeAttached, jvxComponentType cpTpOrig, const char* moduleGroup, const char* registerToken, jvxBool regConnFactory, jvxBool noCfgSave, jvxSize desiredSlotId, jvxSize desiredSlotSubId) override;
+	jvxErrorType detach_external_component(AYF::IjvxObject* toBeDetached, const char* moduleGroup, jvxState statOnLeave) override;
 	jvxErrorType load_config_content_module(const char* modName, jvxConfigData** cfgData) override;
 	jvxErrorType release_config_content_module(const char* modName, jvxConfigData* cfgData) override;
 

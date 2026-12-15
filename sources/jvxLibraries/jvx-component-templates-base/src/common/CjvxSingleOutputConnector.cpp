@@ -118,13 +118,13 @@ CjvxSingleOutputConnector::reference_next_handle(jvxSize idx, IjvxConnectionIter
 }
 
 jvxErrorType
-CjvxSingleOutputConnector::reference_component(IjvxObject** objRefRet, jvxApiString* linkName)
+CjvxSingleOutputConnector::reference_component(AYF::IjvxObject** objRefRet, jvxApiString* linkName)
 {
 	return _reference_component(objRefRet, linkName);
 }
 
 jvxErrorType
-CjvxSingleOutputConnector::return_reference_component(IjvxObject* objRefRet)
+CjvxSingleOutputConnector::return_reference_component(AYF::IjvxObject* objRefRet)
 {
 	return _return_reference_component(objRefRet);
 }
@@ -168,7 +168,7 @@ CjvxSingleOutputConnector::disconnect_connect_ocon(const jvxChainConnectArgument
 }
 
 jvxErrorType
-CjvxSingleOutputConnector::activate(IjvxObject* theObj,
+CjvxSingleOutputConnector::activate(AYF::IjvxObject* theObj,
 	IjvxConnectorFactory* conFac, const std::string& nm,
 	CjvxSingleConnector_report<CjvxSingleOutputConnector>* reportArg,
 	jvxSize conIdArg)

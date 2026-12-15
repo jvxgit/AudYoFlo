@@ -1452,7 +1452,7 @@ myCentralWidget::inform_inactive(const jvxComponentIdentification& tp, IjvxAcces
 	void myCentralWidget::readAudioFile(TestItem& newItem, ItemSignals& newSignals) {
 
 		IjvxToolsHost* theToolsHost = NULL;
-		IjvxObject* theAudioReader_obj = NULL;
+		AYF::IjvxObject* theAudioReader_obj = NULL;
 		IjvxRtAudioFileReader* theAudioReader_hdl = NULL;
 		jvxFileDescriptionEndpoint_open fdescro;
 		jvxFileDescriptionEndpoint_prepare fdescrp;

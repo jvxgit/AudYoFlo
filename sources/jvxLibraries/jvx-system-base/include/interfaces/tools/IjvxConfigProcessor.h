@@ -2,7 +2,7 @@
 #ifndef __IJVXCONFIGPROCESSOR_H__
 #define __IJVXCONFIGPROCESSOR_H__
 
-JVX_INTERFACE IjvxConfigProcessor: public IjvxObject
+JVX_INTERFACE IjvxConfigProcessor: public AYF::IjvxObject
 {
 public:
 

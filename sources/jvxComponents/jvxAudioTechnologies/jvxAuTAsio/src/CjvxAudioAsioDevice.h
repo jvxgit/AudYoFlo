@@ -66,7 +66,7 @@ private:
 			IjvxToolsHost* theToolsHost;
 			struct
 			{
-				IjvxObject* object;
+				AYF::IjvxObject* object;
 				IjvxThreadController* hdl;
 			} coreHdl;
 
@@ -134,7 +134,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION stop() override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION postprocess() override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION deactivate() override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* theOwner) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* theOwner) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION unselect() override;
 
 	// ===================================================================================

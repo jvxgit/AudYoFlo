@@ -51,7 +51,7 @@ class mexJvxHost: public CjvxCToMatlabConverter, public CjvxPropertiesToMatlabCo
 	struct
 	{
 		IjvxHost* theHdl;
-		IjvxObject* theObj;
+		AYF::IjvxObject* theObj;
 		IjvxToolsHost* hTools;
 	} jvxhost;
 	*/
@@ -59,11 +59,11 @@ class mexJvxHost: public CjvxCToMatlabConverter, public CjvxPropertiesToMatlabCo
 
 	struct
 	{
-		IjvxObject* theObj = nullptr;
+		AYF::IjvxObject* theObj = nullptr;
 		IjvxGlobalInstance* theGLobal = nullptr;
 		struct
 		{
-			IjvxObject* theObj = nullptr;
+			AYF::IjvxObject* theObj = nullptr;
 			IjvxExternalCall* theHdl = nullptr;
 			jvxSize idRef = JVX_SIZE_UNSELECTED;
 		} fromHost;
@@ -271,18 +271,18 @@ public:
 	void mexReturnStructComponentStatus(mxArray*& plhs, const jvxComponentIdentification& tp);
 	
 	void mexReturnStructCommandsComponents(mxArray*& plhs, const jvxComponentIdentification& tp);
-	void mexReturnStructOneCommand(mxArray*& plhs, IjvxSequencerControl* theControl, IjvxObject* theObj, jvxSize idx);
+	void mexReturnStructOneCommand(mxArray*& plhs, IjvxSequencerControl* theControl, AYF::IjvxObject* theObj, jvxSize idx);
 
 	void mexReturnStructConditionsComponents(mxArray*& plhs, const jvxComponentIdentification& tp);
-	void mexReturnStructOneCondition(mxArray*& plhs, IjvxSequencerControl* theControl, IjvxObject* theObj, jvxSize idx);
+	void mexReturnStructOneCondition(mxArray*& plhs, IjvxSequencerControl* theControl, AYF::IjvxObject* theObj, jvxSize idx);
 
 	void mexReturnStructRelativeJumpsComponents(mxArray*& plhs, const jvxComponentIdentification& tp);
-	void mexReturnStructOneRelJump(mxArray*& plhs, IjvxSequencerControl* theControl, IjvxObject* theObj, jvxSize idx);
+	void mexReturnStructOneRelJump(mxArray*& plhs, IjvxSequencerControl* theControl, AYF::IjvxObject* theObj, jvxSize idx);
 
 	void mexReturnStructSequencer(mxArray*& plhs);
-	void mexReturnStructOneSequence(mxArray*& plhs, jvxSize idxSequence, IjvxSequencer* theSequencer, IjvxObject* theObj);
-	void mexReturnStructOneSequenceStepQueue(mxArray*& plhs, jvxSize idxSequence, jvxSequencerQueueType qtp, jvxSize num,  IjvxSequencer* theSequencer, IjvxObject* theObj);
-	void mexReturnStructOneSequenceStep(mxArray*& plhs, jvxSize idxSequence, jvxSequencerQueueType qtp, jvxSize stepId, IjvxSequencer* theSequencer, IjvxObject* theObj);
+	void mexReturnStructOneSequence(mxArray*& plhs, jvxSize idxSequence, IjvxSequencer* theSequencer, AYF::IjvxObject* theObj);
+	void mexReturnStructOneSequenceStepQueue(mxArray*& plhs, jvxSize idxSequence, jvxSequencerQueueType qtp, jvxSize num,  IjvxSequencer* theSequencer, AYF::IjvxObject* theObj);
+	void mexReturnStructOneSequenceStep(mxArray*& plhs, jvxSize idxSequence, jvxSequencerQueueType qtp, jvxSize stepId, IjvxSequencer* theSequencer, AYF::IjvxObject* theObj);
 
 	void mexReturnStructConnectionRules(mxArray*& plhs, const std::string& nmRule, jvxSize idRule);
 	void mexReturnStructOneConnectionRule(mxArray*& plhs, jvxSize mxId, IjvxDataConnectionRule* theDataConnectionRule);
@@ -314,12 +314,12 @@ public:
 	/* INTERFACE IjvxReport */
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_simple_text_message(const char* txt, jvxReportPriority prio)override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_internals_have_changed(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_internals_have_changed(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 		jvxPropertyCategoryType cat, jvxSize propId, bool onlyContent, 
 		jvxSize offs, jvxSize num, const jvxComponentIdentification& tpTo,
 		jvxPropertyCallPurpose callpurpose = JVX_PROPERTY_CALL_PURPOSE_NONE_SPECIFIC)override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_take_over_property(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_take_over_property(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 		jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent,
 		jvxPropertyCategoryType cat, jvxSize propId, const jvxComponentIdentification& tpTo,
 		jvxPropertyCallPurpose callpurpose = JVX_PROPERTY_CALL_PURPOSE_NONE_SPECIFIC)override;

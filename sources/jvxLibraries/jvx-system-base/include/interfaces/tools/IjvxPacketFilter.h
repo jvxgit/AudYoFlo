@@ -22,7 +22,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION filter_packet(jvxByte* fld, jvxSize numBytesUsed, jvxHandle* ptr_tag_add, jvxSize id_ptr_tag, jvxBool* packet_remove) = 0;
 };
 
-JVX_INTERFACE IjvxPacketFilterRule: public IjvxObject, public IjvxHiddenInterface
+JVX_INTERFACE IjvxPacketFilterRule: public AYF::IjvxObject, public IjvxHiddenInterface
 {
 public:
 	virtual ~IjvxPacketFilterRule(){};

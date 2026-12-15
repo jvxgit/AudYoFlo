@@ -17,7 +17,7 @@ CjvxBareAudioNode::activate()
 
 	if (res == JVX_NO_ERROR)
 	{
-		JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<IjvxObject*>(this), "default", NULL, _common_set.theModuleName.c_str());
+		JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<AYF::IjvxObject*>(this), "default", NULL, _common_set.theModuleName.c_str());
 	}
 	return(res);
 };

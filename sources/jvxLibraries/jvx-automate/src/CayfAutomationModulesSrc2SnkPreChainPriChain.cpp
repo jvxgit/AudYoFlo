@@ -106,7 +106,7 @@ namespace CayfAutomationModules
 	}
 
 	jvxErrorType
-	CayfAutomationModulesSrc2SnkPreChainPriChain::pre_run_chain_prepare(IjvxObject* obj_dev, IayfEstablishedProcessesCommon* realizeChainArg)
+	CayfAutomationModulesSrc2SnkPreChainPriChain::pre_run_chain_prepare(AYF::IjvxObject* obj_dev, IayfEstablishedProcessesCommon* realizeChainArg)
 	{
 		jvxErrorType res = JVX_NO_ERROR;
 		ayfConnectConfigCpEntrySyncIoRuntime cpElm(driveSupportNodeChain);

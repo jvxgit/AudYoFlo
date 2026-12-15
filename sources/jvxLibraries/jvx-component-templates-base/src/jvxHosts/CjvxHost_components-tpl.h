@@ -25,7 +25,7 @@ template <class T> void shrinkGridList(std::vector<oneSelectedObj<T>>& inOutList
 template <typename T> jvxErrorType
 CjvxComponentHost::t_select_component(std::vector<oneObjType<T>>& registeredTypes,
 	jvxComponentIdentification& tp_select, jvxSize idx,
-	IjvxObject* theOwner, jvxBool extend_if_necessary, jvxComponentType tp_store_type)
+	AYF::IjvxObject* theOwner, jvxBool extend_if_necessary, jvxComponentType tp_store_type)
 {
 	jvxSize h;
 	jvxBool associateToOtherType = false;
@@ -113,7 +113,7 @@ CjvxComponentHost::t_select_component(std::vector<oneObjType<T>>& registeredType
 				{
 					if (idx < elmIt_ob_select->instances.availableEndpoints.size())
 					{
-						IjvxObject* theHandle = NULL;
+						AYF::IjvxObject* theHandle = NULL;
 						T* theObj = NULL;
 						if (elmIt_ob_select->instances.availableEndpoints[idx].common.allowsMultiObjects)
 						{
@@ -178,7 +178,7 @@ CjvxComponentHost::t_select_component(std::vector<oneObjType<T>>& registeredType
 						{
 							if (tp_store_type == JVX_COMPONENT_UNKNOWN)
 							{
-								theHandle = static_cast<IjvxObject*>(elmIt_ob_select->instances.availableEndpoints[idx].theHandle_single);
+								theHandle = static_cast<AYF::IjvxObject*>(elmIt_ob_select->instances.availableEndpoints[idx].theHandle_single);
 								theObj = elmIt_ob_select->instances.availableEndpoints[idx].theHandle_single;
 							}
 							else
@@ -206,7 +206,7 @@ CjvxComponentHost::t_select_component(std::vector<oneObjType<T>>& registeredType
 
 								IjvxHiddenInterface* theHinterface = static_cast<IjvxHiddenInterface*>(theObj);
 								IjvxCoreStateMachine* theObjectSm = static_cast<IjvxCoreStateMachine*>(theObj);
-								IjvxObject* theObject = static_cast<IjvxObject*>(theObj);
+								AYF::IjvxObject* theObject = static_cast<AYF::IjvxObject*>(theObj);
 								tp_select.uId = uid;
 
 								prerun_stateswitch(JVX_STATE_SWITCH_SELECT, tp_select);
@@ -459,7 +459,7 @@ CjvxComponentHost::t_unselect_component(std::vector<oneObjType<T>>& registeredOb
 					{
 						IjvxHiddenInterface* theHinterface = static_cast<IjvxHiddenInterface*>(elmIt_ob_remove->instances.theHandle_shortcut[tp.slotid].obj);
 						IjvxCoreStateMachine* theObjectSm = static_cast<IjvxCoreStateMachine*>(elmIt_ob_remove->instances.theHandle_shortcut[tp.slotid].obj);
-						IjvxObject* theObject = static_cast<IjvxObject*>(elmIt_ob_remove->instances.theHandle_shortcut[tp.slotid].obj);
+						AYF::IjvxObject* theObject = static_cast<AYF::IjvxObject*>(elmIt_ob_remove->instances.theHandle_shortcut[tp.slotid].obj);
 						prerun_stateswitch(JVX_STATE_SWITCH_UNSELECT, tp);
 						res = static_local_unselect(theHinterface, theObject, tp, theObjectSm, tpRemapped);
 						postrun_stateswitch(JVX_STATE_SWITCH_UNSELECT, tp, res);

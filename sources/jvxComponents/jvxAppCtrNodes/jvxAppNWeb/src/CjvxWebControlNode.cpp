@@ -37,7 +37,7 @@ CjvxWebControlNode::right_before_start()
 }
 
 jvxErrorType
-CjvxWebControlNode::select(IjvxObject* owner)
+CjvxWebControlNode::select(AYF::IjvxObject* owner)
 {
 	jvxErrorType res = AYF::CjvxApplicationControllerNode::select(owner);
 	if (res == JVX_NO_ERROR)

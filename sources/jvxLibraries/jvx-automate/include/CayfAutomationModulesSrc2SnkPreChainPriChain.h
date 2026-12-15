@@ -40,7 +40,7 @@ namespace CayfAutomationModules
 			IjvxDataConnections* con, IayfEstablishedProcessesCommon* realizeChain) override;
 
 		// void deallocate_chain_realization(IayfEstablishedProcessesCommon* deleteMe)override; <- take from base class
-		jvxErrorType pre_run_chain_prepare(IjvxObject* obj_dev, IayfEstablishedProcessesCommon* realizeChain) override;
+		jvxErrorType pre_run_chain_prepare(AYF::IjvxObject* obj_dev, IayfEstablishedProcessesCommon* realizeChain) override;
 		jvxErrorType post_run_chain_prepare(IayfEstablishedProcessesCommon* realizeChain) override;
 		void deriveArguments(ayfConnectDerivedSrc2Snk& derivedArgs, const jvxComponentIdentification& tp_activated,
 			IayfEstablishedProcessesCommon* sglElmPtr) override;

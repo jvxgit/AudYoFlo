@@ -142,8 +142,8 @@ uMainWindow::initSystem(QApplication* hdlApp, char* clStr[], int clNum)
 	// Connect for different purposes
 	connect(this, SIGNAL(emit_postMessage(QString, QColor)), this, SLOT(postMessage_inThread(QString, QColor)), Qt::QueuedConnection);
 	connect(this, SIGNAL(emit_bootDelayed()), this, SLOT(bootDelayed()), Qt::QueuedConnection);
-	connect(this, SIGNAL(emit_report_internals_have_changed_inThread(jvxComponentType, IjvxObject*, jvxPropertyCategoryType, jvxInt16, bool, jvxComponentType, jvxPropertyCallPurpose)), this,
-		SLOT(report_internals_have_changed_inThread(jvxComponentType, IjvxObject*, jvxPropertyCategoryType, jvxInt16, bool, jvxComponentType, jvxPropertyCallPurpose)), Qt::QueuedConnection);
+	connect(this, SIGNAL(emit_report_internals_have_changed_inThread(jvxComponentType, AYF::IjvxObject*, jvxPropertyCategoryType, jvxInt16, bool, jvxComponentType, jvxPropertyCallPurpose)), this,
+		SLOT(report_internals_have_changed_inThread(jvxComponentType, AYF::IjvxObject*, jvxPropertyCategoryType, jvxInt16, bool, jvxComponentType, jvxPropertyCallPurpose)), Qt::QueuedConnection);
 	connect(this, SIGNAL(emit_report_command_request(short)), this, SLOT(report_command_request_inThread(short)), Qt::QueuedConnection);
 	connect(this, SIGNAL(emit_close_app()), this, SLOT(close_app()), Qt::QueuedConnection);
 	connect(this, SIGNAL(emit_updateStateSequencer(jvxUInt64, int, int, int)), this, SLOT(updateStateSequencer_inThread(jvxUInt64, int, int, int)), Qt::QueuedConnection);
@@ -187,7 +187,7 @@ uMainWindow::initSystem(QApplication* hdlApp, char* clStr[], int clNum)
 	if(res == JVX_NO_ERROR)
 	{
 		IjvxProperties* theProps = NULL;
-		IjvxObject* theObj = NULL;
+		AYF::IjvxObject* theObj = NULL;
 		jvxData container[JVX_STANDALONE_HOST_NUMBER_INPUT_CHANNELS];
 		jvxBool isValid = false;
 		std::string txt;

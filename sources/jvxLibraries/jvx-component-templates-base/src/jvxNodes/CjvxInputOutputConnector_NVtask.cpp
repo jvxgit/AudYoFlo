@@ -8,7 +8,7 @@ CjvxCommonNVtask::CjvxCommonNVtask(
 	const char* descr, 
 	IjvxConnectorFactory* par,
 	IjvxConnectionMaster* aM,
-	IjvxObject* objRef,
+	AYF::IjvxObject* objRef,
 	jvxSize ctxtSubId)
 {
 	_common_set_comnvtask.detectLoop = false;

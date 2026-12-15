@@ -18,7 +18,7 @@ CjvxAudioCoreAudioDevice::CjvxAudioCoreAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MAC
 	_common_set_audio_device.formats.push_back(JVX_DATAFORMAT_32BIT_LE);
 	_common_set_audio_device.formats.push_back(JVX_DATAFORMAT_64BIT_LE);
 
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 	runtime.usefulBSizes.clear();
 	jvxSize cnt = 0;
@@ -63,7 +63,7 @@ CjvxAudioCoreAudioDevice::initialize(std::string description, jvxSize idx, Audio
 // ===============================================================================
 
 jvxErrorType
-CjvxAudioCoreAudioDevice::select(IjvxObject* theOwner)
+CjvxAudioCoreAudioDevice::select(AYF::IjvxObject* theOwner)
 {
 	jvxErrorType res = AYF::CjvxAudioDevice::select(theOwner);
 	if (res == JVX_NO_ERROR)

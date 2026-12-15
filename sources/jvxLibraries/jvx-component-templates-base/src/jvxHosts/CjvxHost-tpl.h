@@ -15,7 +15,7 @@ namespace AYF {
 template <class T> jvxErrorType
 CjvxComponentHostTools::t_reference_tool(std::vector<oneObjType<T>>& registeredTypes,
 	const jvxComponentIdentification& tp,
-	IjvxObject** theObject, jvxSize filter_id,
+	AYF::IjvxObject** theObject, jvxSize filter_id,
 	const char* filter_token,
 	jvxBitField filter_stateMask,
 	IjvxReferenceSelector* decider)
@@ -193,7 +193,7 @@ CjvxComponentHostTools::t_reference_tool(std::vector<oneObjType<T>>& registeredT
 template <class T> jvxErrorType
 CjvxComponentHostTools::t_return_reference_tool(std::vector<oneObjType<T>>& registeredTypes,
 	jvxComponentType tp,
-	IjvxObject* theObject)
+	AYF::IjvxObject* theObject)
 {
 	jvxSize i;
 	jvxErrorType res = JVX_ERROR_ELEMENT_NOT_FOUND;

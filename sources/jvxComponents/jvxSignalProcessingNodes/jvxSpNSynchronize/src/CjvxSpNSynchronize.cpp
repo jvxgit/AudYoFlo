@@ -14,7 +14,7 @@ CjvxSpNSynchronize::~CjvxSpNSynchronize()
 
 // ============================================================================
 jvxErrorType 
-CjvxSpNSynchronize::select(IjvxObject* owner)
+CjvxSpNSynchronize::select(AYF::IjvxObject* owner)
 {
 	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::select(owner);
 	if (res == JVX_NO_ERROR)
@@ -271,7 +271,7 @@ CjvxSpNSynchronize::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 
 /*
 jvxErrorType 
-CjvxSpNMixChainEnterLeave::select(IjvxObject* owner)
+CjvxSpNMixChainEnterLeave::select(AYF::IjvxObject* owner)
 {
 	auto res = CjvxBareNode1ioRearrange::select(owner);
 	if (res == JVX_NO_ERROR)

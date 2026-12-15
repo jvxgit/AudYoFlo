@@ -32,7 +32,7 @@ public:
 	struct
 	{
 		jvxBool detectLoop;
-		IjvxObject* object;
+		AYF::IjvxObject* object;
 		std::string descriptor;
 		IjvxConnectorFactory* myParent;
 		jvxSize myRuntimeId;

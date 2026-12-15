@@ -460,7 +460,7 @@ CjvxSingleMaster::reference_next_handle(jvxSize idx, IjvxConnectionIterator** ne
 }
 
 jvxErrorType
-CjvxSingleMaster::reference_component(IjvxObject** ptrObjRet, jvxApiString* lContext)
+CjvxSingleMaster::reference_component(AYF::IjvxObject** ptrObjRet, jvxApiString* lContext)
 {
 	if (ptrObjRet) *ptrObjRet = _common_set_ma_common.object;
 	if(lContext) lContext->assign(_common_set_ma_common.descriptor);
@@ -468,7 +468,7 @@ CjvxSingleMaster::reference_component(IjvxObject** ptrObjRet, jvxApiString* lCon
 }
 
 jvxErrorType
-CjvxSingleMaster::return_reference_component(IjvxObject* ptrObjRet)
+CjvxSingleMaster::return_reference_component(AYF::IjvxObject* ptrObjRet)
 {
 	return JVX_NO_ERROR;
 }

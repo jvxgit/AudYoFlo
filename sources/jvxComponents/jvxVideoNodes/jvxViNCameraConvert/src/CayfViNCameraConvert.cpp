@@ -103,7 +103,7 @@ CayfViNCameraConvert::accept_negotiate_output(jvxLinkDataTransferType tp, jvxLin
 					{
 						// Test the new settings
 						resTry = neg_input._negotiate_connect_icon(_common_set_icon.theData_in,
-							static_cast<IjvxObject*>(this),
+							static_cast<AYF::IjvxObject*>(this),
 							_common_set_io_common.descriptor.c_str()
 							JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 						if (resTry == JVX_NO_ERROR)

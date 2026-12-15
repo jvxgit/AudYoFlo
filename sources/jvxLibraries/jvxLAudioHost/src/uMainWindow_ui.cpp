@@ -67,7 +67,7 @@ uMainWindow::updateWindow(jvxCBitField prio)
 	jvxBool checkSequencerDialog = false;
 
 	jvxErrorType res;
-	IjvxObject* theObj = NULL;
+	AYF::IjvxObject* theObj = NULL;
 	jvxBool iamready = false;
 	jvxBool weareready = true;
 	jvxSize num = 0;

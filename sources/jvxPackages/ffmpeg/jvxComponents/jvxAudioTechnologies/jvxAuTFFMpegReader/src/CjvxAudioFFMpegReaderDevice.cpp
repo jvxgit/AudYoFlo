@@ -12,7 +12,7 @@ CjvxAudioFFMpegReaderDevice::CjvxAudioFFMpegReaderDevice(JVX_CONSTRUCTOR_ARGUMEN
 	_common_set_properties.moduleReference = _common_set.theModuleName;
 	//_config.reportMissedCallbacks = false;
 
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	fParams.reset();
 }
 
@@ -258,7 +258,7 @@ CjvxAudioFFMpegReaderDevice::get_last_error()
 // =============================================================================
 
 jvxErrorType
-CjvxAudioFFMpegReaderDevice::select(IjvxObject* owner)
+CjvxAudioFFMpegReaderDevice::select(AYF::IjvxObject* owner)
 {
 	jvxErrorType res = AYF::CjvxAudioDevice::select(owner);
 	if (res == JVX_NO_ERROR)

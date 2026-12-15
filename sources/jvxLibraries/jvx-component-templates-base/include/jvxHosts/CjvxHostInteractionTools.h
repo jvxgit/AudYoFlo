@@ -18,7 +18,7 @@ public:
 	{
 	};
 	
-	virtual jvxErrorType _reference_tool(const jvxComponentIdentification& tp, IjvxObject** theObject,
+	virtual jvxErrorType _reference_tool(const jvxComponentIdentification& tp, AYF::IjvxObject** theObject,
 			jvxSize filter_id, const char* filter_descriptor, jvxBitField filter_stateMask,
 			IjvxReferenceSelector* decider) 
 	{
@@ -81,7 +81,7 @@ public:
 		return(res);
 	}
 
-	virtual jvxErrorType _return_reference_tool(const jvxComponentIdentification& tp, IjvxObject* theObject)
+	virtual jvxErrorType _return_reference_tool(const jvxComponentIdentification& tp, AYF::IjvxObject* theObject)
 	{
 		jvxErrorType res = JVX_ERROR_ELEMENT_NOT_FOUND;
 		jvxSize i;
@@ -107,7 +107,7 @@ public:
 		return(res);
 	}
 
-	virtual jvxErrorType _instance_tool(jvxComponentType tp, IjvxObject** theObject, jvxSize filter_id,
+	virtual jvxErrorType _instance_tool(jvxComponentType tp, AYF::IjvxObject** theObject, jvxSize filter_id,
 		const char* filter_descriptor)
 	{
 		jvxSize i;
@@ -126,7 +126,7 @@ public:
 					{
 						if (this->_common_set_host.otherComponents.availableOtherComponents[i].common.linkage.funcInit && this->_common_set_host.otherComponents.availableOtherComponents[i].common.linkage.funcTerm)
 						{
-							IjvxObject* locObject = NULL;
+							AYF::IjvxObject* locObject = NULL;
 							res = this->_common_set_host.otherComponents.availableOtherComponents[i].common.linkage.funcInit(&locObject,
 								NULL, this->_common_set_host.otherComponents.availableOtherComponents[i].theObj_single);
 							if (res == JVX_NO_ERROR)
@@ -227,7 +227,7 @@ public:
 		return res;
 	}
 
-	virtual jvxErrorType _return_instance_tool(jvxComponentType tp, IjvxObject* theObject, jvxSize filter_id, const char* filter_descriptor)
+	virtual jvxErrorType _return_instance_tool(jvxComponentType tp, AYF::IjvxObject* theObject, jvxSize filter_id, const char* filter_descriptor)
 	{
 		jvxErrorType res = JVX_ERROR_ID_OUT_OF_BOUNDS;
 		int numRet = 0;
@@ -240,7 +240,7 @@ public:
 				{
 					if (this->_common_set_host.otherComponents.availableOtherComponents[i].common.allowsMultiObjects)
 					{
-						std::vector<IjvxObject*>::iterator elm = this->_common_set_host.otherComponents.availableOtherComponents[i].leased.begin();
+						std::vector<AYF::IjvxObject*>::iterator elm = this->_common_set_host.otherComponents.availableOtherComponents[i].leased.begin();
 						for (; elm != this->_common_set_host.otherComponents.availableOtherComponents[i].leased.end(); elm++)
 						{
 							if (*elm == theObject)

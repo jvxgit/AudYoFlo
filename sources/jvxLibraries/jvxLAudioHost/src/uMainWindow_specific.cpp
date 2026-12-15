@@ -102,7 +102,7 @@ uMainWindow_specific::bootup_negotiate_specific()
 	jvxSize i;
 	jvxSize cnt;
 	jvxErrorType res = JVX_NO_ERROR, resL = JVX_NO_ERROR;
-	IjvxObject* addMe = NULL;
+	AYF::IjvxObject* addMe = NULL;
 	jvxComponentIdentification tpAudioDevL(JVX_COMPONENT_AUDIO_DEVICE, JVX_SIZE_SLOT_RETAIN, JVX_SIZE_SLOT_RETAIN);
 	jvxComponentIdentification tpAudioNodeL(JVX_COMPONENT_AUDIO_NODE, JVX_SIZE_SLOT_RETAIN, JVX_SIZE_SLOT_RETAIN);
 	jvxComponentIdentification tpVideoDevL(JVX_COMPONENT_VIDEO_DEVICE, JVX_SIZE_SLOT_RETAIN, JVX_SIZE_SLOT_RETAIN);
@@ -248,7 +248,7 @@ uMainWindow_specific::postbootup_specific()
 /*
 	jvxState stat = JVX_STATE_NONE;
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxObject* theObject = NULL;
+	AYF::IjvxObject* theObject = NULL;
 	jvxApiString  fldStr;
 	jvxSize num = 0;
 	jvxSize foundComp = JVX_SIZE_UNSELECTED;
@@ -630,7 +630,7 @@ uMainWindow_specific::display_data_connections(IjvxDataConnections* connections)
 	jvxApiString txtD;
 	IjvxConnectorFactory* theFac = NULL;
 	IjvxInputConnector* theInCon = NULL;
-	IjvxObject* theObj = NULL;
+	AYF::IjvxObject* theObj = NULL;
 	jvxComponentIdentification tp;
 	IjvxInputConnectorSelect* inCon = NULL;
 	IjvxOutputConnectorSelect* outCon = NULL;

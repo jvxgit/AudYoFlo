@@ -51,7 +51,7 @@ CjvxObjectMin::_terminate()
 }
 
 jvxErrorType
-CjvxObjectMin::_select(IjvxObject* newOwner)
+CjvxObjectMin::_select(AYF::IjvxObject* newOwner)
 {
 	if (_common_set_min.theState == JVX_STATE_INIT)
 	{
@@ -107,7 +107,7 @@ CjvxObjectMin::_deactivate()
 }
 
 jvxErrorType
-CjvxObjectMin::_owner(IjvxObject** ownerOnReturn)
+CjvxObjectMin::_owner(AYF::IjvxObject** ownerOnReturn)
 {
 	if (ownerOnReturn)
 	{

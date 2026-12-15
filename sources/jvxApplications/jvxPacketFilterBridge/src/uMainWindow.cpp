@@ -735,7 +735,7 @@ uMainWindow::report_simple_text_message(const char* txt, jvxReportPriority prio)
 }
 
 jvxErrorType 
-uMainWindow::report_internals_have_changed(const jvxComponentIdentification&, IjvxObject*, jvxPropertyCategoryType cat,
+uMainWindow::report_internals_have_changed(const jvxComponentIdentification&, AYF::IjvxObject*, jvxPropertyCategoryType cat,
 	jvxSize propId, bool, jvxSize offs, jvxSize num, const jvxComponentIdentification&, jvxPropertyCallPurpose callpurpose)
 {
 	return(JVX_NO_ERROR);
@@ -763,7 +763,7 @@ uMainWindow::interface_sub_report(IjvxSubReport** subReport)
 }
 
 jvxErrorType 
-uMainWindow::report_take_over_property(const jvxComponentIdentification&  thisismytype, IjvxObject* thisisme,
+uMainWindow::report_take_over_property(const jvxComponentIdentification&  thisismytype, AYF::IjvxObject* thisisme,
 	jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent,
 	jvxPropertyCategoryType cat, jvxSize propId, const jvxComponentIdentification&  tpTo,
 	jvxPropertyCallPurpose callpurpose)

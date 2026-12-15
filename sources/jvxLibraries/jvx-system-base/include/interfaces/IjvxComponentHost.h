@@ -26,7 +26,7 @@ public:
 	// Access and control components in slots
 
 	// Note that we pass non-const references to set slot id or sub id on exit
-	virtual jvxErrorType JVX_CALLINGCONVENTION select_component(jvxComponentIdentification&, jvxSize, IjvxObject* owner = NULL, jvxBool extend_if_necessary = false, jvxComponentType tpRemap = JVX_COMPONENT_UNKNOWN) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select_component(jvxComponentIdentification&, jvxSize, AYF::IjvxObject* owner = NULL, jvxBool extend_if_necessary = false, jvxComponentType tpRemap = JVX_COMPONENT_UNKNOWN) = 0;
 	virtual jvxErrorType JVX_CALLINGCONVENTION selection_component(const jvxComponentIdentification&, jvxSize*, jvxApiString* modNmRet = nullptr) = 0;
 	virtual jvxErrorType JVX_CALLINGCONVENTION activate_selected_component(const jvxComponentIdentification&) = 0;
 	virtual jvxErrorType JVX_CALLINGCONVENTION is_ready_selected_component(const jvxComponentIdentification&, jvxBool* ready, jvxApiString* reasonIfNot) = 0;
@@ -41,8 +41,8 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION feature_class_selected_component(const jvxComponentIdentification&, jvxBitField*) = 0;
 
 	// Direct access to components in slots
-	virtual jvxErrorType JVX_CALLINGCONVENTION request_object_selected_component(const jvxComponentIdentification&, IjvxObject**) = 0;
-	virtual jvxErrorType JVX_CALLINGCONVENTION return_object_selected_component(const jvxComponentIdentification&, IjvxObject*) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION request_object_selected_component(const jvxComponentIdentification&, AYF::IjvxObject**) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION return_object_selected_component(const jvxComponentIdentification&, AYF::IjvxObject*) = 0;
 	virtual jvxErrorType JVX_CALLINGCONVENTION request_hidden_interface_selected_component(const jvxComponentIdentification&, jvxInterfaceType tp, jvxHandle** iface) = 0;
 	virtual jvxErrorType JVX_CALLINGCONVENTION return_hidden_interface_selected_component(const jvxComponentIdentification&, jvxInterfaceType tp, jvxHandle* iface) = 0;
 	virtual jvxErrorType JVX_CALLINGCONVENTION unique_id_selected_component(const jvxComponentIdentification& tp, jvxSize* uId) = 0;

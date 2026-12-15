@@ -6,7 +6,7 @@ JVX_INTERFACE IjvxReferenceSelector
 public:
 	virtual JVX_CALLINGCONVENTION ~IjvxReferenceSelector() {};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION testThisInstance(IjvxObject* testMe, 
+	virtual jvxErrorType JVX_CALLINGCONVENTION testThisInstance(AYF::IjvxObject* testMe, 
 		jvxSize filter_id,
 		const char* filter_token, 
 		jvxBitField filter_stateMask) = 0;
@@ -21,15 +21,15 @@ public:
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION identification_tool(const jvxComponentIdentification&, jvxSize idx, jvxApiString* description, jvxApiString* descriptor, jvxBool* multipleInstances) = 0;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION reference_tool(const jvxComponentIdentification&, IjvxObject** theObject, 
+	virtual jvxErrorType JVX_CALLINGCONVENTION reference_tool(const jvxComponentIdentification&, AYF::IjvxObject** theObject, 
 		jvxSize filter_id, const char* filter_descriptor, jvxBitField filter_stateMask = (jvxBitField)JVX_STATE_DONTCARE,
 		IjvxReferenceSelector* decider = nullptr) = 0;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_tool(const jvxComponentIdentification&, IjvxObject* theObject) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_tool(const jvxComponentIdentification&, AYF::IjvxObject* theObject) = 0;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION instance_tool( jvxComponentType, IjvxObject** theObject, jvxSize filter_id, const char* filter_descriptor) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION instance_tool( jvxComponentType, AYF::IjvxObject** theObject, jvxSize filter_id, const char* filter_descriptor) = 0;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION return_instance_tool( jvxComponentType tp, IjvxObject* theObject, jvxSize filter_id, const char* filter_descriptor) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION return_instance_tool( jvxComponentType tp, AYF::IjvxObject* theObject, jvxSize filter_id, const char* filter_descriptor) = 0;
 
 };
 

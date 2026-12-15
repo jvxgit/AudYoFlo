@@ -10,7 +10,7 @@ CjvxAuN2AudioMixer::CjvxAuN2AudioMixer(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_AUDIO_NODE);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);	
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);	
 	// mixBufferChannels = JVX_SIZE_UNSELECTED;
 	
 	// Add the primary mixbuffer - open minded for all parameters

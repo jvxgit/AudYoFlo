@@ -80,7 +80,7 @@ myCentralWidget::terminate_submodule()
 // ====================================================================================================
 
 void
-myCentralWidget::inform_internals_have_changed(const jvxComponentIdentification& tp, IjvxObject* theObj, jvxPropertyCategoryType cat, jvxSize propId,
+myCentralWidget::inform_internals_have_changed(const jvxComponentIdentification& tp, AYF::IjvxObject* theObj, jvxPropertyCategoryType cat, jvxSize propId,
 	bool onlyContent, const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose purpose)
 {
 	jvxCBitField req;

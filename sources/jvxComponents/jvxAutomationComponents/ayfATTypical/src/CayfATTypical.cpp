@@ -13,7 +13,7 @@ CayfATTypical::~CayfATTypical()
 // ==================================================================================================
 
 jvxErrorType 
-CayfATTypical::select(IjvxObject* owner)
+CayfATTypical::select(AYF::IjvxObject* owner)
 {
 	jvxErrorType res = CjvxAutomationReportConnect::select(owner);
 	if (res == JVX_NO_ERROR)
@@ -70,7 +70,7 @@ CayfATTypical::handle_report_ss(
 	jvxErrorType res = JVX_NO_ERROR;
 	if (tp == jvxComponentIdentification(JVX_COMPONENT_AUDIO_TECHNOLOGY, 0, 0))
 	{
-		IjvxObject* theObj = nullptr;
+		AYF::IjvxObject* theObj = nullptr;
 		this->refHostRef->request_object_selected_component(tp, &theObj);
 		if (theObj)
 		{

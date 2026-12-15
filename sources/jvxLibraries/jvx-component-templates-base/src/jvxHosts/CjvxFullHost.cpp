@@ -42,7 +42,7 @@ CjvxFullHost::CjvxFullHost(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 	_common_set.theComponentType.slotsubid = JVX_SIZE_UNSELECTED;
 
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxHost*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 	_common_set_host.reportOnConfig = NULL;
 	_common_set_host.reportUnit = NULL;
@@ -63,7 +63,7 @@ CjvxFullHost::CjvxFullHost(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 	datConns = static_cast<IjvxDataConnections*>(this);
 	uIdInst = static_cast<IjvxUniqueId*>(this);
 	hIfRef = static_cast<IjvxHiddenInterface*>(this);
-	myObjectRef_ = static_cast<IjvxObject*>(this);
+	myObjectRef_ = static_cast<AYF::IjvxObject*>(this);
 	loggerRef = static_cast<CjvxObjectLog*>(this);
 	// ===========================================================================
 
@@ -114,7 +114,7 @@ CjvxFullHost::initialize(IjvxHiddenInterface* theOtherhost)
 }
 
 jvxErrorType
-CjvxFullHost::select(IjvxObject* theOwner)
+CjvxFullHost::select(AYF::IjvxObject* theOwner)
 {
 	jvxErrorType res = _select(theOwner);
 	if (res == JVX_NO_ERROR)
@@ -150,7 +150,7 @@ CjvxFullHost::add_self_reference()
 	// All other components
 	jvxOneComponentModule elm;
 
-	elm.theObj_single = static_cast<IjvxObject*>(this);
+	elm.theObj_single = static_cast<AYF::IjvxObject*>(this);
 	elm.common.isExternalComponent = true;
 	elm.common.id = (jvxSize)_common_set_host.otherComponents.availableOtherComponents.size();
 	elm.common.linkage.dllPath = "NONE";
@@ -172,7 +172,7 @@ CjvxFullHost::remove_self_reference()
 	auto elm = _common_set_host.otherComponents.availableOtherComponents.begin();
 	for (; elm != _common_set_host.otherComponents.availableOtherComponents.end(); elm++)
 	{
-		if (elm->theObj_single == static_cast<IjvxObject*>(this))
+		if (elm->theObj_single == static_cast<AYF::IjvxObject*>(this))
 		{
 			_common_set_host.otherComponents.availableOtherComponents.erase(elm);
 			break;
@@ -540,11 +540,11 @@ CjvxHost::set_external_widget_host(jvxHandle* theWidgetHost, jvxWidgetHostType w
 // ====================================================================
 
 jvxErrorType
-CjvxFullHost::object_hidden_interface(IjvxObject** objRef)
+CjvxFullHost::object_hidden_interface(AYF::IjvxObject** objRef)
 {
 	if (objRef)
 	{
-		*objRef = static_cast<IjvxObject*>(this);
+		*objRef = static_cast<AYF::IjvxObject*>(this);
 	}
 	return JVX_NO_ERROR;
 }

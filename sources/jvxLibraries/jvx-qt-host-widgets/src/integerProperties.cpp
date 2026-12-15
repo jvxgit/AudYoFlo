@@ -2,7 +2,7 @@
 
 integerProperties::integerProperties(jvxComponentIdentification tp, jvxSize idx, jvxPropertyCategoryType category, jvxUInt64 allowStateMask,
 		 jvxUInt64 allowThreadingMask, jvxDataFormat format, jvxSize num, jvxPropertyAccessType accessType, jvxPropertyDecoderHintType decTp,
-		jvxSize handleIdx, IjvxProperties* theProps, IjvxObject* theObj): baseUiProperties(tp, idx, category, allowStateMask,
+		jvxSize handleIdx, IjvxProperties* theProps, AYF::IjvxObject* theObj): baseUiProperties(tp, idx, category, allowStateMask,
 		 allowThreadingMask, format, num, accessType, decTp, handleIdx, theProps, theObj)
 {
 }

@@ -5,7 +5,7 @@ CjvxRtAudioFileReader::CjvxRtAudioFileReader(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DEC
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_RT_AUDIO_FILE_READER);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxRtAudioFileReader*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 }
 
 CjvxRtAudioFileReader::~CjvxRtAudioFileReader()

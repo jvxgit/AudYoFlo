@@ -25,7 +25,7 @@ namespace AyfConnection
 		{
 		  T::_common_set.theComponentType.unselected(JVX_COMPONENT_AUDIO_NODE);
 		  T::_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
-		  T::_common_set.thisisme = static_cast<IjvxObject*>(this);
+		  T::_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 		};
 
 		virtual jvxErrorType shutdown_connection(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
@@ -79,7 +79,7 @@ namespace AyfConnection
 		};
 
 		virtual jvxErrorType JVX_CALLINGCONVENTION attach_component_chain(
-			const char* str, IjvxObject* theObj, jvxSize* uniqueId = nullptr) override
+			const char* str, AYF::IjvxObject* theObj, jvxSize* uniqueId = nullptr) override
 		{
 			jvxSize uIdLoc = uid++;
 			lstMods.push_back(AyfConnection::CayfConnectionComponent(str, theObj, false, uIdLoc));

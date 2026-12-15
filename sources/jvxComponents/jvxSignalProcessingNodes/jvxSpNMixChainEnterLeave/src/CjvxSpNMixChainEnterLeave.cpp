@@ -24,7 +24,7 @@ CjvxSpNMixChainEnterLeave::~CjvxSpNMixChainEnterLeave()
 }
 
 jvxErrorType 
-CjvxSpNMixChainEnterLeave::select(IjvxObject* owner)
+CjvxSpNMixChainEnterLeave::select(AYF::IjvxObject* owner)
 {
 	auto res = AYF::CjvxBareNode1ioRearrange::select(owner);
 	if (res == JVX_NO_ERROR)

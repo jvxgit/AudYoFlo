@@ -84,7 +84,7 @@ public:
 		JVX_OBJECT_ASSIGN_INTERFACE_FACTORY(this);
 		_common_set.theComponentType.tp = tpComp;
 		_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxTechnology*>(this));
-		_common_set.thisisme = static_cast<IjvxObject*>(this);
+		_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 		_common_set.theInterfaceFactory = static_cast<IjvxInterfaceFactory*>(this);
 		
 		/*
