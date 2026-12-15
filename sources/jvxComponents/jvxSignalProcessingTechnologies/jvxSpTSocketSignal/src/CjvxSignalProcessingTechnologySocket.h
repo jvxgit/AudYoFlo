@@ -13,7 +13,7 @@ namespace {
 
 class CjvxSignalProcessingTechnologySocket : 
 	public AYF::CjvxTemplateTechnologyVD< CjvxSignalProcessingDeviceSocket>,
-	public IjvxSocketsServer_report, public IjvxSchedule
+	public IjvxSocketsServer_report, public AYF::IjvxSchedule
 {
 protected:
 

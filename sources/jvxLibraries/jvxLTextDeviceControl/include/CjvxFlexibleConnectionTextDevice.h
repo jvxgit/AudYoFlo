@@ -188,7 +188,7 @@ public:
 		{
 			theTrip.theObj = static_cast<AYF::IjvxObject*>(this);
 			theTrip.theHdl = static_cast<AYF::IjvxObject*>(this);
-			theTrip.theProps = static_cast<IjvxProperties*>(this);
+			theTrip.theProps = static_cast<AYF::IjvxProperties*>(this);
 		}
 
 		return res;

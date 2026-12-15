@@ -5,7 +5,7 @@ class oneAddedStaticComponent
 {
 public:
 	AYF::IjvxObject* theStaticObject = nullptr;
-	IjvxGlobalInstance* theStaticGlobal = nullptr;
+	AYF::IjvxGlobalInstance* theStaticGlobal = nullptr;
 	jvxInitObject_tp funcInit = nullptr;
 	jvxTerminateObject_tp funcTerm = nullptr;
 	jvxBool run_init;

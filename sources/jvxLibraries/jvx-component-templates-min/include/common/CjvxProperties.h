@@ -50,11 +50,11 @@ static oneEntryTranslate entriesTranslateExtBuffers[] =
 #define JVX_VAR_REF_WITH_TAG(var) &var, Quotes(var)
 #define JVX_VAR_REF_WITH_TAG_NULL(var) &var, nullptr
 
-class CjvxPropertySubModule : public IjvxProperties_report
+class CjvxPropertySubModule : public AYF::IjvxProperties_report
 {
 public:
-	IjvxProperties* propRef = nullptr;
-	IjvxProperties_report* parentReport = nullptr;
+	AYF::IjvxProperties* propRef = nullptr;
+	AYF::IjvxProperties_report* parentReport = nullptr;
 
 	// AYF::IjvxObject* objRef = nullptr;
 	jvxSize offsetShift = 0;
@@ -324,8 +324,8 @@ protected:
 	{
 		int startCntStack = 0; // Alwas report on transition 1->0
 		std::list<std::string> collectedProps;
-		IjvxProperties_report* reportRef = nullptr;
-		IjvxProperties_report* reportRef_stack = nullptr;
+		AYF::IjvxProperties_report* reportRef = nullptr;
+		AYF::IjvxProperties_report* reportRef_stack = nullptr;
 		std::string reportPrefix;
 	} _common_set_property_report;
 
@@ -450,12 +450,12 @@ public:
 
 	 jvxErrorType _update_properties_on_stop();
 
-	 jvxErrorType _register_sub_module(IjvxProperties* theProps, jvxSize offsetShft, std::string propDescriptorTag, std::string propDescriptionPrefix);
+	 jvxErrorType _register_sub_module(AYF::IjvxProperties* theProps, jvxSize offsetShft, std::string propDescriptorTag, std::string propDescriptionPrefix);
 
 	 jvxSize _update_max_prop_id();
 
 	 jvxErrorType _unregister_sub_module(std::string propDescriptorTag);
-	 jvxErrorType _unregister_sub_module(IjvxProperties* arg);
+	 jvxErrorType _unregister_sub_module(AYF::IjvxProperties* arg);
 
 	 jvxErrorType _reset_property_group(jvxCallManagerProperties& callGate);
 
@@ -469,9 +469,9 @@ public:
 
 	 // =========================================================================================
 
-	 jvxErrorType _install_ref_property_report_collect(jvxCallManagerProperties& callGate, IjvxProperties_report* extReport, const char* prefix);
+	 jvxErrorType _install_ref_property_report_collect(jvxCallManagerProperties& callGate, AYF::IjvxProperties_report* extReport, const char* prefix);
 
-	 jvxErrorType _uninstall_ref_property_report_collect(jvxCallManagerProperties& callGate, IjvxProperties_report* extReport);
+	 jvxErrorType _uninstall_ref_property_report_collect(jvxCallManagerProperties& callGate, AYF::IjvxProperties_report* extReport);
 
 	 jvxErrorType _start_property_report_collect(jvxCallManagerProperties& callGate);
 

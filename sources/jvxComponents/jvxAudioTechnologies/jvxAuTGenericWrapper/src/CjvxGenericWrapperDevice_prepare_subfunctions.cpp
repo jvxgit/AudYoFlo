@@ -671,13 +671,13 @@ CjvxGenericWrapperDevice::prepare_detectmode()
 	jvxCBool allowOperateZeroChannels = c_false;
 	if (onInit.connectedDevice)
 	{
-		IjvxProperties* props = reqInterface<IjvxProperties>(onInit.connectedDevice);
+		AYF::IjvxProperties* props = reqInterface<AYF::IjvxProperties>(onInit.connectedDevice);
 		if (props)
 		{
 			jvxCallManagerProperties callGate;
 			jPAD ident("/allow_operate_zero_channels");
 			props->get_property(callGate, jPRIO<jvxCBool>(allowOperateZeroChannels), ident);
-			retInterface<IjvxProperties>(onInit.connectedDevice, props);
+			retInterface<AYF::IjvxProperties>(onInit.connectedDevice, props);
 			props = nullptr;
 		}
 	}

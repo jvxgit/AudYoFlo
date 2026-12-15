@@ -7,15 +7,15 @@
 extern "C"
 {
 	jvxErrorType JVX_COMPONENT_ACCESS_CALLING_CONVENTION jvxAuCFfmpeg_init(AYF::IjvxObject** retObject,
-			IjvxGlobalInstance** ret_glob , AYF::IjvxObject* templ );
+			AYF::IjvxGlobalInstance** ret_glob , AYF::IjvxObject* templ );
 	jvxErrorType JVX_COMPONENT_ACCESS_CALLING_CONVENTION jvxAuCFfmpeg_terminate(AYF::IjvxObject* cls);
 
 	jvxErrorType JVX_COMPONENT_ACCESS_CALLING_CONVENTION jvxAuTFFMpegReader_init(AYF::IjvxObject** retObject,
-		IjvxGlobalInstance** ret_glob, AYF::IjvxObject* templ);
+		AYF::IjvxGlobalInstance** ret_glob, AYF::IjvxObject* templ);
 	jvxErrorType JVX_COMPONENT_ACCESS_CALLING_CONVENTION jvxAuTFFMpegReader_terminate(AYF::IjvxObject* cls);
 
 	jvxErrorType JVX_COMPONENT_ACCESS_CALLING_CONVENTION jvxAuTFFMpegWriter_init(AYF::IjvxObject** retObject,
-		IjvxGlobalInstance** ret_glob, AYF::IjvxObject* templ);
+		AYF::IjvxGlobalInstance** ret_glob, AYF::IjvxObject* templ);
 	jvxErrorType JVX_COMPONENT_ACCESS_CALLING_CONVENTION jvxAuTFFMpegWriter_terminate(AYF::IjvxObject* cls);
 
 }
@@ -23,7 +23,7 @@ extern "C"
 CjvxPaFfmpeg::CjvxPaFfmpeg(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
-	JVX_DECLARE_OBJECT_REFERENCES(tpComp, IjvxPackage);
+	JVX_DECLARE_OBJECT_REFERENCES(tpComp, AYF::IjvxPackage);
 }
 
 jvxErrorType 
@@ -34,7 +34,7 @@ CjvxPaFfmpeg::request_hidden_interface(jvxInterfaceType tp, jvxHandle** hdl)
 	switch (tp)
 	{
 	case JVX_INTERFACE_PACKAGE:
-		*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxPackage*>(this));
+		*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxPackage*>(this));
 		break;
 	default:
 		res = JVX_ERROR_UNSUPPORTED;
@@ -50,7 +50,7 @@ CjvxPaFfmpeg::return_hidden_interface(jvxInterfaceType tp, jvxHandle* hdl)
 	switch (tp)
 	{
 	case JVX_INTERFACE_PACKAGE:
-		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxPackage*>(this)))
+		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxPackage*>(this)))
 		{
 			res = JVX_NO_ERROR;
 		}

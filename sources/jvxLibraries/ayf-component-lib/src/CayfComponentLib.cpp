@@ -417,7 +417,7 @@ CayfComponentLib::activate()
 	jvxErrorType resC = JVX_NO_ERROR;
 	IjvxDataConnections* theConnections = NULL;
 	IjvxDataConnectionProcess* theProc = NULL;
-	IjvxProperties* props = nullptr;
+	AYF::IjvxProperties* props = nullptr;
 	JVX_CONNECTION_FEEDBACK_TYPE_DEFINE(fdb);
 	jvxBool errorDetected = false;
 
@@ -739,7 +739,7 @@ CayfComponentLib::deactivate()
 	JVX_CONNECTION_FEEDBACK_TYPE_DEFINE(fdb);
 	IjvxDataConnections* theConnections = NULL;
 	IjvxDataConnectionProcess* theProc = NULL;
-	IjvxProperties* props = nullptr;
+	AYF::IjvxProperties* props = nullptr;
 	theConnections = reqInterface<IjvxDataConnections>(this->hostRef);
 	resC = _pre_check_deactivate();
 	if (resC == JVX_NO_ERROR)
@@ -1032,12 +1032,12 @@ CayfComponentLib::system_about_to_shutdown()
 jvxErrorType
 CayfComponentLib::on_node_state_switch(AYF::IjvxHiddenInterface* hostRef, IjvxNode* node, jvxStateSwitch sw)
 {
-	IjvxProperties* props = nullptr;
+	AYF::IjvxProperties* props = nullptr;
 	// Add the sub components
-	props = reqInterfaceObj<IjvxProperties>(node);
+	props = reqInterfaceObj<AYF::IjvxProperties>(node);
 	if (props)
 	{
-		retInterfaceObj<IjvxProperties>(node, props);
+		retInterfaceObj<AYF::IjvxProperties>(node, props);
 	}
 	return JVX_NO_ERROR;
 }
@@ -1046,12 +1046,12 @@ CayfComponentLib::on_node_state_switch(AYF::IjvxHiddenInterface* hostRef, IjvxNo
 jvxErrorType
 CayfComponentLib::before_node_state_switch(AYF::IjvxHiddenInterface* hostRef, IjvxNode* node, jvxStateSwitch sw)
 {
-	IjvxProperties* props = nullptr;
+	AYF::IjvxProperties* props = nullptr;
 	// Add the sub components
-	props = reqInterfaceObj<IjvxProperties>(node);
+	props = reqInterfaceObj<AYF::IjvxProperties>(node);
 	if (props)
 	{
-		retInterfaceObj<IjvxProperties>(node, props);
+		retInterfaceObj<AYF::IjvxProperties>(node, props);
 	}
 	return JVX_NO_ERROR;
 }

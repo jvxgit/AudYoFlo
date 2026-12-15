@@ -125,7 +125,7 @@ class CayfComponentLib :
 	// master
 	public IjvxConnectionMaster, public AYF::CjvxConnectionMaster,
 
-	public IjvxProperties, public AYF::CjvxProperties,
+	public AYF::IjvxProperties, public AYF::CjvxProperties,
 
 	//public IjvxComponentLib,
 
@@ -373,7 +373,7 @@ public:
 		switch (tp)
 		{
 		case JVX_INTERFACE_PROPERTIES:
-			*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxProperties*>(this));
+			*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxProperties*>(this));
 			break;
 
 		case JVX_INTERFACE_CONNECTOR_FACTORY:
@@ -397,7 +397,7 @@ public:
 		switch (tp)
 		{
 		case JVX_INTERFACE_PROPERTIES:
-			if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxProperties*>(this)))
+			if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxProperties*>(this)))
 			{
 				res = JVX_NO_ERROR;
 			}

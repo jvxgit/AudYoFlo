@@ -27,7 +27,7 @@ private:
 	std::string config_token;
 	IjvxAudioCodec* ptrCodec = nullptr;
 	IjvxAudioEncoder* theEncoder = nullptr;
-	IjvxProperties* theEncoderProps = nullptr;
+	AYF::IjvxProperties* theEncoderProps = nullptr;
 
 	jvxSize uIdl = JVX_SIZE_UNSELECTED;
 	jvxSize refCountHost = 1;

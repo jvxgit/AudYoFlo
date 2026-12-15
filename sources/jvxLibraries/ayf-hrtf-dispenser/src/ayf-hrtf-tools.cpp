@@ -13,7 +13,7 @@ CayfConnectToHrtfDispenser::try_obtain_reference_hrtfdispenser(IjvxToolsHost* tH
 			ptrNode.objPtr->descriptor(nullptr, &astr); // <- get the subtype component descriptor
 			if (astr.std_str() == "custom_node/hrtf_dispenser_node")
 			{
-				IjvxProperties* props = reqInterfaceObj<IjvxProperties>(ptrNode.objPtr);
+				AYF::IjvxProperties* props = reqInterfaceObj<AYF::IjvxProperties>(ptrNode.objPtr);
 				if (props)
 				{
 					jvx::propertyRawPointerType::CjvxRawPointerTypeExternalPointer<IjvxPropertyExtender> rPtr(&propExt);
@@ -29,7 +29,7 @@ CayfConnectToHrtfDispenser::try_obtain_reference_hrtfdispenser(IjvxToolsHost* tH
 							onPropObtained(propExtProvide);							
 						}
 					}
-					retInterfaceObj<IjvxProperties>(ptrNode.objPtr, props);
+					retInterfaceObj<AYF::IjvxProperties>(ptrNode.objPtr, props);
 					props = nullptr;
 				}
 			}

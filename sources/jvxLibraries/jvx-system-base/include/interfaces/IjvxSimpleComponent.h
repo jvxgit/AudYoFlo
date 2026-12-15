@@ -1,7 +1,7 @@
 #ifndef __IJVXSIMPLECOMPONENT_H__
 #define __IJVXSIMPLECOMPONENT_H__
 
-JVX_INTERFACE IjvxSimpleComponent : public IjvxInterfaceFactory, public IjvxCoreStateMachine, public IjvxSystemStatus
+JVX_INTERFACE IjvxSimpleComponent : public AYF::IjvxInterfaceFactory, public IjvxCoreStateMachine, public AYF::IjvxSystemStatus
 {
 public:
 

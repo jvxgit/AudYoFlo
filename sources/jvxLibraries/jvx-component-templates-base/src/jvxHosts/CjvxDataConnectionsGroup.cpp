@@ -607,7 +607,7 @@ CjvxDataConnectionsGroup::request_hidden_interface(jvxInterfaceType tp, jvxHandl
 	case JVX_INTERFACE_PROPERTIES:
 		if (ret)
 		{
-			*ret = static_cast<IjvxProperties*>(this);
+			*ret = static_cast<AYF::IjvxProperties*>(this);
 		}
 		return JVX_NO_ERROR;
 		break;
@@ -628,7 +628,7 @@ CjvxDataConnectionsGroup::return_hidden_interface(jvxInterfaceType tp, jvxHandle
 	switch (tp)
 	{
 	case JVX_INTERFACE_PROPERTIES:
-		assert(ret == static_cast<IjvxProperties*>(this));
+		assert(ret == static_cast<AYF::IjvxProperties*>(this));
 		return JVX_NO_ERROR;
 		break;
 	case JVX_INTERFACE_CONFIGURATION:

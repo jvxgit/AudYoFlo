@@ -268,7 +268,7 @@ JVX_ASYNCIO_CLASSNAME::return_hidden_interface(jvxInterfaceType tp, jvxHandle* h
 	switch (tp)
 	{
 	case JVX_INTERFACE_MANIPULATE:
-		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxProperties*>(this)))
+		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxProperties*>(this)))
 		{
 			res = JVX_NO_ERROR;
 		}

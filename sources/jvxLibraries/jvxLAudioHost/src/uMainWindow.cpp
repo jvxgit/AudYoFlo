@@ -275,7 +275,7 @@ uMainWindow::request_command_inThread(CjvxReportCommandRequest* request)
 	jvxComponentIdentification cp;
 	jvxCBitField prio = 0;
 	AYF::IjvxObject* theObj = NULL;
-	IjvxInterfaceFactory* theFac = NULL;
+	AYF::IjvxInterfaceFactory* theFac = NULL;
 	jvxComponentIdentification cpId = request->origin();
 	jvxSize schedId = JVX_SIZE_UNSELECTED;
 	jvxErrorType resL = JVX_NO_ERROR;
@@ -770,7 +770,7 @@ uMainWindow::boot_initialize_specific(jvxApiString* errloc)
 	assert(theNewWidget);
 
 	// ==========================================================================================
-	IjvxProperties* theProps = NULL;
+	AYF::IjvxProperties* theProps = NULL;
 	jvxCallManagerProperties callGate;
 	res = involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_PROPERTIES, (jvxHandle**)&theProps);
 	if (theProps)

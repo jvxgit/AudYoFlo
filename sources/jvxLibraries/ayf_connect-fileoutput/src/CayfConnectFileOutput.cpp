@@ -73,7 +73,7 @@ CayfConnectFileOutput::deallocate_nodes(ayfConnectArgAllocateDeallocate& arg)
 jvxErrorType
 CayfConnectFileOutput::on_node_state_switch(AYF::IjvxHiddenInterface* hostRef, IjvxNode* node, jvxStateSwitch sw)
 {
-	IjvxProperties* props = nullptr;
+	AYF::IjvxProperties* props = nullptr;
 	IjvxManipulate* manIf = nullptr;
 	jvxApiString astr;
 	jvxVariant val;
@@ -92,7 +92,7 @@ CayfConnectFileOutput::on_node_state_switch(AYF::IjvxHiddenInterface* hostRef, I
 		jvxSize numChannelsFromDevice = 0;
 
 		// Add the sub components
-		props = reqInterfaceObj<IjvxProperties>(node);
+		props = reqInterfaceObj<AYF::IjvxProperties>(node);
 		manIf = reqInterfaceObj<IjvxManipulate>(node);
 
 		assert(props);

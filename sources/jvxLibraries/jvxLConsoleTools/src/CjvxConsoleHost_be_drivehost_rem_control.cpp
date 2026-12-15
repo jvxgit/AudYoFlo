@@ -84,7 +84,7 @@ CjvxConsoleHost_be_drivehost::run_prop_command(const std::string command)
 	jvxCallManagerProperties callGate;
 	std::string errTxt;
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxProperties* theProps = NULL;
+	AYF::IjvxProperties* theProps = NULL;
 	jvxApiString str;
 
 	TjvxEventLoopElement evelm;

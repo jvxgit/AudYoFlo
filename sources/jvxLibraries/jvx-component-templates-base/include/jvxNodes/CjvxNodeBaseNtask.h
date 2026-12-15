@@ -98,7 +98,7 @@
 namespace AYF {
 
 class CjvxNodeBaseNtask : public IjvxNode, public CjvxObject,
-	public IjvxProperties, public CjvxProperties,
+	public AYF::IjvxProperties, public CjvxProperties,
 	public IjvxSequencerControl, public CjvxSequencerControl,
 	public IjvxConnectorFactory, public CjvxConnectorFactory,
 	public IjvxConfiguration, 
@@ -111,7 +111,7 @@ public:
 	{
 		_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
 		_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
-		_common_set.theInterfaceFactory = static_cast<IjvxInterfaceFactory*>(this);
+		_common_set.theInterfaceFactory = static_cast<AYF::IjvxInterfaceFactory*>(this);
 	};
 
 

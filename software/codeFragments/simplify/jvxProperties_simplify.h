@@ -289,12 +289,12 @@ virtual jvxErrorType JVX_CALLINGCONVENTION stop_property_group(jvxCallManagerPro
 }
 #endif
 
-virtual jvxErrorType JVX_CALLINGCONVENTION install_ref_property_report_collect(jvxCallManagerProperties& callGate, IjvxProperties_report* extReport, const char* prefix) override
+virtual jvxErrorType JVX_CALLINGCONVENTION install_ref_property_report_collect(jvxCallManagerProperties& callGate, AYF::IjvxProperties_report* extReport, const char* prefix) override
 {
 	return _install_ref_property_report_collect(callGate, extReport, prefix);
 }
 
-virtual jvxErrorType JVX_CALLINGCONVENTION uninstall_ref_property_report_collect(jvxCallManagerProperties& callGate, IjvxProperties_report* extReport) override
+virtual jvxErrorType JVX_CALLINGCONVENTION uninstall_ref_property_report_collect(jvxCallManagerProperties& callGate, AYF::IjvxProperties_report* extReport) override
 {
 	return _uninstall_ref_property_report_collect(callGate, extReport);
 }

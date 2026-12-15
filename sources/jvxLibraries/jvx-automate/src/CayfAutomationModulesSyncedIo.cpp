@@ -235,18 +235,18 @@ namespace CayfAutomationModules
 			refHostRefPtr->request_object_selected_component(tpCp, &obj);
 			if (obj)
 			{
-				IjvxInterfaceFactory* ifFac = nullptr;
+				AYF::IjvxInterfaceFactory* ifFac = nullptr;
 				obj->interface_factory(&ifFac);
 				if (ifFac)
 				{
-					IjvxProperties* props = reqInterface<IjvxProperties>(ifFac);
+					AYF::IjvxProperties* props = reqInterface<AYF::IjvxProperties>(ifFac);
 					if (props)
 					{
 						if (cbPtr)
 						{
 							cbPtr->adapt_single_property_on_event(purposeId, theProc.chainName, modName, description, req, props);
 						}
-						retInterface<IjvxProperties>(ifFac, props);
+						retInterface<AYF::IjvxProperties>(ifFac, props);
 					}
 				}
 				refHostRefPtr->return_object_selected_component(tpCp, obj);

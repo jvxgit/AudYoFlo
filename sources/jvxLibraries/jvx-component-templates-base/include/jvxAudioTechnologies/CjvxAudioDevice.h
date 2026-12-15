@@ -11,7 +11,7 @@
 namespace AYF {
 
 class CjvxAudioDevice: public CjvxSimpleMasterDevice,
-	public IjvxProperties, public CjvxProperties,
+	public AYF::IjvxProperties, public CjvxProperties,
 	public IjvxSequencerControl, public CjvxSequencerControl,
 	public IjvxConfiguration,
 	public CjvxAudioDevice_genpcg

@@ -41,7 +41,7 @@ class jvxLibHost : public JVX_APPHOST_PRODUCT_CLASSNAME,
 	public IjvxSequencer_report,
 	public IjvxCommandInterpreter,
 	public IjvxSubReport,
-	public IjvxProperties, public AYF::CjvxProperties, public AYF::CjvxObjectMin,
+	public AYF::IjvxProperties, public AYF::CjvxProperties, public AYF::CjvxObjectMin,
 	public IjvxConfiguration,
 	public genLibHost
 {
@@ -65,7 +65,7 @@ private:
 	class oneCheckoutPropReference
 	{
 	public:
-		IjvxProperties* ptrProp = nullptr;
+		AYF::IjvxProperties* ptrProp = nullptr;
 		AYF::IjvxObject* ptrObj = nullptr;
 		jvxSize refCnt = 0;
 	};
@@ -214,13 +214,13 @@ public:
 	// ======================================================================
 	jvxErrorType property_request_handle(jvxComponentIdentification cpId,
 		AYF::IjvxObject** obj_ptr,
-		IjvxProperties** prop_ptr);
+		AYF::IjvxProperties** prop_ptr);
 	jvxErrorType property_return_handle(jvxComponentIdentification cpId,
 		AYF::IjvxObject* obj_ptr,
-		IjvxProperties* prop_ptr);
+		AYF::IjvxProperties* prop_ptr);
 	jvxErrorType verify_property_handle(jvxComponentIdentification cpId,
 		AYF::IjvxObject* obj_ptr,
-		IjvxProperties* prop_ptr);
+		AYF::IjvxProperties* prop_ptr);
 
 	// ======================================================================
 	// JVX_APP_FACTORY_HOST_CLASSNAME
@@ -240,17 +240,17 @@ public:
 
 	jvxErrorType set_property(
 		jvxCallManagerProperties& callGate, jvxComponentIdentification cpId,
-		AYF::IjvxObject* objPtr, IjvxProperties* propPtr,		
+		AYF::IjvxObject* objPtr, AYF::IjvxProperties* propPtr,		
 		const jvx::propertyRawPointerType::IjvxRawPointerType& rawPtr,
 		const jvx::propertyAddress::IjvxPropertyAddress& ident,
 		const jvx::propertyDetail::CjvxTranferDetail& trans,
 		AyfBackendReportPropertySet propSetType);
 	
 	jvxErrorType start_property_set_collect(jvxCallManagerProperties& callGate, jvxComponentIdentification cpId,
-			AYF::IjvxObject* objPtr, IjvxProperties* propPtr);
+			AYF::IjvxObject* objPtr, AYF::IjvxProperties* propPtr);
 	
 	jvxErrorType stop_property_set_collect(jvxCallManagerProperties& callGate, jvxComponentIdentification cpId,
-			AYF::IjvxObject* objPtr, IjvxProperties* propPtr);
+			AYF::IjvxObject* objPtr, AYF::IjvxProperties* propPtr);
 
 	// ======================================================================
 

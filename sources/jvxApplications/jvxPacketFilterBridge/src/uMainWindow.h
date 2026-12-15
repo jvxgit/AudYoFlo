@@ -41,7 +41,7 @@ private:
 	{
 		AYF::IjvxObject* theRule_obj = NULL;
 		IjvxPacketFilterRule* thRule_core;
-		IjvxProperties* theRule_properties;
+		AYF::IjvxProperties* theRule_properties;
 	} ;
 
 	struct

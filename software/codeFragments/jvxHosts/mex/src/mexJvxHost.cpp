@@ -584,7 +584,7 @@ mexJvxHost::initialize(int nlhs, mxArray* plhs[], int nrhs, const mxArray* prhs[
 	std::string internalErrorMessage = ERROR_MESSAGE_REPORT(__FUNCTION__);
 	jvxState theState = JVX_STATE_NONE;
 	jvxComponentIdentification tp;
-	IjvxProperties* theProps = NULL;
+	AYF::IjvxProperties* theProps = NULL;
 	jvxBool isValid = false;
 	jvxSize id = 0;
 	jvxCBool cout_mess = c_false;
@@ -820,7 +820,7 @@ mexJvxHost::initialize(int nlhs, mxArray* plhs[], int nrhs, const mxArray* prhs[
 
 			this->involvedComponents.theHost.hFHost->set_external_report_target(static_cast<IjvxReport*>(this));
 
-			this->involvedComponents.theHost.hFHost->add_external_interface(reinterpret_cast<jvxHandle*>(static_cast<IjvxPrintf*>(this)), JVX_INTERFACE_PRINTF);
+			this->involvedComponents.theHost.hFHost->add_external_interface(reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxPrintf*>(this)), JVX_INTERFACE_PRINTF);
 
 			// Project specific initialization
 			this->initialize_specific();
@@ -1185,7 +1185,7 @@ mexJvxHost::terminate(int nlhs, mxArray* plhs[], int nrhs, const mxArray* prhs[]
 			// Project specific termination
 			this->terminate_specific();
 
-			this->involvedComponents.theHost.hFHost->remove_external_interface(reinterpret_cast<jvxHandle*>(static_cast<IjvxPrintf*>(this)), JVX_INTERFACE_PRINTF);
+			this->involvedComponents.theHost.hFHost->remove_external_interface(reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxPrintf*>(this)), JVX_INTERFACE_PRINTF);
 
 			if(externalCall.theObj)
 			{
@@ -2966,7 +2966,7 @@ mexJvxHost::boot_initialize_specific(jvxApiString* errloc)
 	// Setting redirected output
 	jvx_set_printf(reinterpret_cast<jvxHandle*>(this), myMexPrintfC);
 
-	this->involvedComponents.theHost.hFHost->add_external_interface(reinterpret_cast<jvxHandle*>(static_cast<IjvxPrintf*>(this)), JVX_INTERFACE_PRINTF);
+	this->involvedComponents.theHost.hFHost->add_external_interface(reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxPrintf*>(this)), JVX_INTERFACE_PRINTF);
 
 	// Configure slots
 	JVX_START_SLOTS_BASE(theHostFeatures.numSlotsComponents, _command_line_parameters_hosttype.num_slots_max, _command_line_parameters_hosttype.num_subslots_max);
@@ -3091,7 +3091,7 @@ mexJvxHost::shutdown_terminate_specific(jvxApiString* errloc)
 
 	shutdown_terminate_base();
 
-	this->involvedComponents.theHost.hFHost->remove_external_interface(reinterpret_cast<jvxHandle*>(static_cast<IjvxPrintf*>(this)), JVX_INTERFACE_PRINTF);
+	this->involvedComponents.theHost.hFHost->remove_external_interface(reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxPrintf*>(this)), JVX_INTERFACE_PRINTF);
 
 	if (externalCall.theObj)
 	{

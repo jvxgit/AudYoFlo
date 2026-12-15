@@ -8,7 +8,7 @@ CjvxAudioDevice::CjvxAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	_common_set.theComponentType.unselected(JVX_COMPONENT_AUDIO_DEVICE);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDevice*>(this));
 	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
-	_common_set.theInterfaceFactory = static_cast<IjvxInterfaceFactory*>(this);
+	_common_set.theInterfaceFactory = static_cast<AYF::IjvxInterfaceFactory*>(this);
 
 	last_user_interaction.last_selection_user_input_channels = JVX_SIZE_UNSELECTED;
 	last_user_interaction.last_selection_user_output_channels = JVX_SIZE_UNSELECTED;

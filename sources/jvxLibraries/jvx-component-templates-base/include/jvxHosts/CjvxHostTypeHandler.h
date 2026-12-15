@@ -144,15 +144,15 @@ public:
 	// =================================================================================
 
 	jvxErrorType fwd_add_external_component(CjvxObject * meObj,
-		AYF::IjvxObject * theObj, IjvxGlobalInstance * theGlob, const char* locationDescription, jvxBool allowMultipleInstance,
+		AYF::IjvxObject * theObj, AYF::IjvxGlobalInstance * theGlob, const char* locationDescription, jvxBool allowMultipleInstance,
 		jvxInitObject_tp funcInit, jvxTerminateObject_tp funcTerm, jvxComponentType tp) override;
 
 	void fwd_remove_external_component(CjvxObject* meObj, AYF::IjvxObject* theObj) override;
 
 	jvxErrorType fwd_load_all_components(jvxComponentType tp,
 		jvxHandle* specCompAdd, jvxBool allowMultipleObjectsAdd,
-		AYF::IjvxObject* newObjAdd, IjvxGlobalInstance* newGlobInstAdd,
-		IjvxPackage* thePack, jvxSize thePackIdx,
+		AYF::IjvxObject* newObjAdd, AYF::IjvxGlobalInstance* newGlobInstAdd,
+		AYF::IjvxPackage* thePack, jvxSize thePackIdx,
 		const std::string& fileName,
 		jvxInitObject_tp funcInitAdd, jvxTerminateObject_tp funcTermAdd,
 		JVX_HMODULE dllHandle, jvxBitField dllProps, jvxSize& numAdded) override;

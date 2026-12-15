@@ -133,7 +133,7 @@ CjvxGenericWrapperDevice::request_hidden_interface(jvxInterfaceType tp, jvxHandl
 	switch(tp)
 	{
 	case JVX_INTERFACE_PROPERTIES:
-		*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxProperties*>(this));
+		*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxProperties*>(this));
 		break;
 
 	case JVX_INTERFACE_SEQUENCERCONTROL:
@@ -162,7 +162,7 @@ CjvxGenericWrapperDevice::return_hidden_interface(jvxInterfaceType tp, jvxHandle
 	switch(tp)
 	{
 	case JVX_INTERFACE_PROPERTIES:
-		if(hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxProperties*>(this)))
+		if(hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxProperties*>(this)))
 		{
 			res = JVX_NO_ERROR;
 		}

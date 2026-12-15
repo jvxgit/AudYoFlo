@@ -273,7 +273,7 @@ CjvxGenericWrapperTechnology::activate()
 			// ==============================================================================
 			if (genGenericWrapper_technology::properties_selected.sys_ptr.value)
 			{
-				IjvxProperties* theProps = nullptr;
+				AYF::IjvxProperties* theProps = nullptr;
 				jvxCallManagerProperties callGate;
 				jvxApiString astr;
 				runtime.theSelectedTech->description(&astr);
@@ -426,7 +426,7 @@ CjvxGenericWrapperTechnology::deactivate()
 			// Reset system handle
 			if (genGenericWrapper_technology::properties_selected.sys_ptr.value)
 			{
-				IjvxProperties* theProps = nullptr;
+				AYF::IjvxProperties* theProps = nullptr;
 				jvxCallManagerProperties callGate;
 				jvxApiString astr;
 				runtime.theSelectedTech->description(&astr);
@@ -895,7 +895,7 @@ CjvxGenericWrapperTechnology::put_configuration(jvxCallManagerConfiguration* cal
 			jvxApiString jstr;
 
 			jstr.assign_const(command.c_str(), command.size());
-			jvx_set_property(static_cast<IjvxProperties*>(this), &jstr, 0, 1, JVX_DATAFORMAT_STRING, true, "/JVX_GENW_COMMAND", callGate);
+			jvx_set_property(static_cast<AYF::IjvxProperties*>(this), &jstr, 0, 1, JVX_DATAFORMAT_STRING, true, "/JVX_GENW_COMMAND", callGate);
 		}
 
 		for (i = 0; i < genGenericWrapper_technology::select_files.input_file.value.entries.size(); i++)
@@ -1003,7 +1003,7 @@ CjvxGenericWrapperTechnology::put_configuration(jvxCallManagerConfiguration* cal
 			std::string command = "addOutputFile(" + copyLstOut[i] + ");";
 			jvxApiString jstr;
 			jstr.assign_const(command.c_str(), command.size());
-			jvx_set_property(static_cast<IjvxProperties*>(this), &jstr, 0, 1, JVX_DATAFORMAT_STRING, true, "/JVX_GENW_COMMAND", callGate);
+			jvx_set_property(static_cast<AYF::IjvxProperties*>(this), &jstr, 0, 1, JVX_DATAFORMAT_STRING, true, "/JVX_GENW_COMMAND", callGate);
 		}
 
 		for (i = 0; i < genGenericWrapper_technology::select_files.output_file.value.entries.size(); i++)
@@ -1146,14 +1146,14 @@ CjvxGenericWrapperTechnology::put_configuration(jvxCallManagerConfiguration* cal
 			std::string command = "addDummyInput();";
 			jvxApiString jstr;
 			jstr.assign_const(command.c_str(), command.size());
-			jvx_set_property(static_cast<IjvxProperties*>(this), &jstr, 0, 1, JVX_DATAFORMAT_STRING, true, "/JVX_GENW_COMMAND", callGate);
+			jvx_set_property(static_cast<AYF::IjvxProperties*>(this), &jstr, 0, 1, JVX_DATAFORMAT_STRING, true, "/JVX_GENW_COMMAND", callGate);
 		}
 		for (i = 0; i < numOutDummiesCopy; i++)
 		{
 			std::string command = "addDummyOutput();";
 			jvxApiString jstr;
 			jstr.assign_const(command.c_str(), command.size());
-			jvx_set_property(static_cast<IjvxProperties*>(this), &jstr, 0, 1, JVX_DATAFORMAT_STRING, true, "/JVX_GENW_COMMAND", callGate);
+			jvx_set_property(static_cast<AYF::IjvxProperties*>(this), &jstr, 0, 1, JVX_DATAFORMAT_STRING, true, "/JVX_GENW_COMMAND", callGate);
 		}
         this->unlock_files();
         _unlock_properties_local();
@@ -1880,7 +1880,7 @@ CjvxGenericWrapperTechnology::request_hidden_interface(jvxInterfaceType tp, jvxH
 	switch(tp)
 	{
 	case JVX_INTERFACE_PROPERTIES:
-		*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxProperties*>(this));
+		*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxProperties*>(this));
 		break;
 
 	case JVX_INTERFACE_CONFIGURATION:
@@ -1905,7 +1905,7 @@ CjvxGenericWrapperTechnology::return_hidden_interface(jvxInterfaceType tp, jvxHa
 	switch(tp)
 	{
 	case JVX_INTERFACE_PROPERTIES:
-		if(hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxProperties*>(this)))
+		if(hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxProperties*>(this)))
 		{
 			res = JVX_NO_ERROR;
 		}

@@ -85,7 +85,7 @@ CjvxRemoteCall::initialize(AYF::IjvxHiddenInterface* hostRef, IjvxConnection* co
 {
 	jvxErrorType res = _initialize(hostRef);
 	jvxApiString fldStr ;
-	IjvxPrintf* myPrintfRef = NULL;
+	AYF::IjvxPrintf* myPrintfRef = NULL;
 	if (res == JVX_NO_ERROR)
 	{
 		locptf = printf;

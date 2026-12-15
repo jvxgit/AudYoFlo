@@ -550,7 +550,7 @@ jvxErrorType
 JVX_APP_FACTORY_HOST_CLASSNAME::boot_initialize(jvxApiString* errorMessage, jvxHandle* context)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxProperties* theProps = NULL;
+	AYF::IjvxProperties* theProps = NULL;
 	jvxBool isValid = false;
 	jvxSize id = 0;
 	jvxCBool cout_mess = c_false;
@@ -1306,7 +1306,7 @@ JVX_APP_FACTORY_HOST_CLASSNAME::static_load_loop()
 					oneAddedStaticComponent compFromPackage;
 					jvxApiString descriptionComponentPackage;
 					jvxApiString descriptorComponentPackage;
-					IjvxPackage* thePack = reqInterfaceObj<IjvxPackage>(comp.theStaticObject);
+					AYF::IjvxPackage* thePack = reqInterfaceObj<AYF::IjvxPackage>(comp.theStaticObject);
 					if (thePack)
 					{
 						jvxSize numCompsPackage = 0;

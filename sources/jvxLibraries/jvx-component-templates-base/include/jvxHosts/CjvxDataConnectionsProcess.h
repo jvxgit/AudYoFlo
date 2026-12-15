@@ -11,7 +11,7 @@
 namespace AYF {
 
 class CjvxDataConnectionsProcess: public IjvxDataConnectionProcess, public CjvxDataConnectionCommon,
-	public IjvxConfiguration, public IjvxProperties, public CjvxProperties, public IjvxDataChainInterceptorReport,
+	public IjvxConfiguration, public AYF::IjvxProperties, public CjvxProperties, public IjvxDataChainInterceptorReport,
 	public CjvxDataConnectionProcess_genpcg
 {
 protected:

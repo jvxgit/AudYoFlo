@@ -52,7 +52,7 @@ private:
 
 	IjvxAudioCodec* ptrCodec = nullptr;
 	IjvxAudioDecoder* theDecoder = nullptr;
-	IjvxProperties* theDecoderProps = nullptr;
+	AYF::IjvxProperties* theDecoderProps = nullptr;
 
 	jvxSize uIdl = JVX_SIZE_UNSELECTED;
 	jvxSize refCountHost = 1;

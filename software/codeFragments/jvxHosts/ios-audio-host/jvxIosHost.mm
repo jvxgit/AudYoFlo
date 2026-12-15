@@ -431,7 +431,7 @@ jvxErrorType bwd_callback(jvxIosBwdReportEvent commandId, void* priv_data, void 
     {
         // Get the content
         prop_name = [propertyName UTF8String];
-        res = ptrIf->get_property_id_handle(prop_name, idOnReturn, reinterpret_cast<IjvxProperties**>(hdlOnReturn));
+        res = ptrIf->get_property_id_handle(prop_name, idOnReturn, reinterpret_cast<AYF::IjvxProperties**>(hdlOnReturn));
     }
     return(res);
 }
@@ -447,7 +447,7 @@ jvxErrorType bwd_callback(jvxIosBwdReportEvent commandId, void* priv_data, void 
                           withHandle:(jvxHandle*) hdl
 {
     jvxErrorType res = JVX_NO_ERROR;
-    IjvxProperties* theProps = reinterpret_cast<IjvxProperties*>(hdl);
+    AYF::IjvxProperties* theProps = reinterpret_cast<AYF::IjvxProperties*>(hdl);
     jvxPropertyCategoryType cat = JVX_PROPERTY_CATEGORY_UNSPECIFIC;
     if(isCategoryPredefined)
     {
@@ -476,7 +476,7 @@ jvxErrorType bwd_callback(jvxIosBwdReportEvent commandId, void* priv_data, void 
                           withHandle:(jvxHandle*) hdl
 {
     jvxErrorType res = JVX_NO_ERROR;
-    IjvxProperties* theProps = reinterpret_cast<IjvxProperties*>(hdl);
+    AYF::IjvxProperties* theProps = reinterpret_cast<AYF::IjvxProperties*>(hdl);
     jvxPropertyCategoryType cat = JVX_PROPERTY_CATEGORY_UNSPECIFIC;
     if(isCategoryPredefined)
     {

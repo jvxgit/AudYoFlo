@@ -8,7 +8,7 @@
 namespace AYF {
 
 class CjvxNodeBase : public IjvxNode, public CjvxObject,
-	public IjvxProperties, public CjvxProperties,
+	public AYF::IjvxProperties, public CjvxProperties,
 	public IjvxConfiguration, public IjvxManipulate
 {
 protected:

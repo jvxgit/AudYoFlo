@@ -1925,7 +1925,7 @@ CjvxComponentHost::_select_component(jvxComponentIdentification& tp, jvxSize idx
 										jvxApiString astr;
 										theObject->description(&astr);
 
-										auto ptrProps = reqInterfaceObj<IjvxProperties>(theObject);
+										auto ptrProps = reqInterfaceObj<AYF::IjvxProperties>(theObject);
 										jvxErrorType resTry = jvx_set_property(ptrProps, &sys_ptr, 0, 1, JVX_DATAFORMAT_POINTER, false, "/sys_ptr", callGate);																				
 										
 										JVX_START_LOCK_LOG_REF(loggerRef, jvxLogLevel::JVX_LOGLEVEL_4_DEBUG_OPERATION_WITH_AVRG_DEGREE_DEBUG, JVX_CREATE_CODE_LOCATION_TAG, nullptr);
@@ -3042,7 +3042,7 @@ CjvxComponentHost::_unselect_selected_component(jvxComponentIdentification& tp)
 							jvxNativeHostSysPointers* setNullptr = nullptr;
 
 							// =========================================================================
-							auto ptrProps = reqInterfaceObj<IjvxProperties>(theObject);
+							auto ptrProps = reqInterfaceObj<AYF::IjvxProperties>(theObject);
 							jvxErrorType resTry = jvx_set_property(ptrProps, &setNullptr, 0, 1, JVX_DATAFORMAT_POINTER, false, "/sys_ptr", callGate);
 
 							JVX_START_LOCK_LOG_REF(loggerRef, jvxLogLevel::JVX_LOGLEVEL_4_DEBUG_OPERATION_WITH_AVRG_DEGREE_DEBUG, JVX_CREATE_CODE_LOCATION_TAG, nullptr);

@@ -221,7 +221,7 @@ public:
 
 // ==============================================================================================
 
-class CjvxWebServer: public IjvxWebServer, public IjvxProperties, public AYF::CjvxObject, public AYF::CjvxProperties, public genWebserver
+class CjvxWebServer: public IjvxWebServer, public AYF::IjvxProperties, public AYF::CjvxObject, public AYF::CjvxProperties, public genWebserver
 {
 private:
 	std::vector<jvxOneCallbackEndpoint*> coendpoints; 

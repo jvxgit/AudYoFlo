@@ -1,4 +1,4 @@
-	virtual jvxErrorType JVX_CALLINGCONVENTION add_external_component(AYF::IjvxObject* theObj, IjvxGlobalInstance* theGlob, const char* locationDescription, 
+	virtual jvxErrorType JVX_CALLINGCONVENTION add_external_component(AYF::IjvxObject* theObj, AYF::IjvxGlobalInstance* theGlob, const char* locationDescription, 
 		jvxBool allowMultipleInstance, jvxInitObject_tp funcInit, jvxTerminateObject_tp funcTerm) override
 	{
 		return this->_add_external_component(static_cast<AYF::CjvxObject*>(this), theObj, theGlob, locationDescription, allowMultipleInstance, funcInit, funcTerm);

@@ -10,7 +10,7 @@ namespace AYF {
 
 template <class T>
 class CjvxInterfaceFactory : public CjvxDefaultInterfaceFactory<T>,
-		public IjvxToolsHost, public IjvxProperties, public CjvxProperties,
+		public IjvxToolsHost, public AYF::IjvxProperties, public CjvxProperties,
 		public CjvxHost_genpcg
 {
 public:

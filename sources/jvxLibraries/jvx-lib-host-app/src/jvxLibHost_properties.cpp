@@ -3,17 +3,17 @@
 jvxErrorType
 jvxLibHost::property_request_handle(jvxComponentIdentification cpId,
 	AYF::IjvxObject** obj_ptr,
-	IjvxProperties** prop_ptr)
+	AYF::IjvxProperties** prop_ptr)
 {
 	jvxErrorType res = JVX_ERROR_INVALID_SETTING;
 	AYF::IjvxObject* objPtr = nullptr;
-	IjvxProperties* propPtr = nullptr;
+	AYF::IjvxProperties* propPtr = nullptr;
 	if (involvedHost.hHost)
 	{
 		involvedHost.hHost->request_object_selected_component(cpId, &objPtr);
 		if (objPtr)
 		{
-			propPtr = reqInterfaceObj<IjvxProperties>(objPtr);
+			propPtr = reqInterfaceObj<AYF::IjvxProperties>(objPtr);
 			if (propPtr)
 			{
 				*obj_ptr = objPtr;
@@ -44,7 +44,7 @@ jvxLibHost::property_request_handle(jvxComponentIdentification cpId,
 jvxErrorType 
 jvxLibHost::property_return_handle(jvxComponentIdentification cpId,
 	AYF::IjvxObject* obj_ptr,
-	IjvxProperties* prop_ptr)
+	AYF::IjvxProperties* prop_ptr)
 {
 	jvxErrorType res = JVX_ERROR_INVALID_SETTING;
 	if (involvedHost.hHost)
@@ -74,7 +74,7 @@ jvxErrorType
 jvxLibHost::verify_property_handle(
 	jvxComponentIdentification cpId,
 	AYF::IjvxObject* obj_ptr,
-	IjvxProperties* prop_ptr)
+	AYF::IjvxProperties* prop_ptr)
 {
 	auto elm = checkedOutPropReferences.find(cpId);
 	if (elm != checkedOutPropReferences.end())
@@ -89,7 +89,7 @@ jvxLibHost::verify_property_handle(
 jvxErrorType
 jvxLibHost::set_property(
 	jvxCallManagerProperties& callGate, jvxComponentIdentification cpId,
-	AYF::IjvxObject* objPtr, IjvxProperties* propPtr,	
+	AYF::IjvxObject* objPtr, AYF::IjvxProperties* propPtr,	
 	const jvx::propertyRawPointerType::IjvxRawPointerType& rawPtr,
 	const jvx::propertyAddress::IjvxPropertyAddress& ident,
 	const jvx::propertyDetail::CjvxTranferDetail& trans,
@@ -119,7 +119,7 @@ jvxLibHost::set_property(
 
 jvxErrorType
 jvxLibHost::start_property_set_collect(jvxCallManagerProperties& callGate, jvxComponentIdentification cpId,
-	AYF::IjvxObject* objPtr, IjvxProperties* propPtr)
+	AYF::IjvxObject* objPtr, AYF::IjvxProperties* propPtr)
 {
 	jvxErrorType res = JVX_ERROR_INVALID_ARGUMENT;
 	if (propPtr && objPtr)
@@ -135,7 +135,7 @@ jvxLibHost::start_property_set_collect(jvxCallManagerProperties& callGate, jvxCo
 
 jvxErrorType
 jvxLibHost::stop_property_set_collect(jvxCallManagerProperties& callGate, jvxComponentIdentification cpId,
-	AYF::IjvxObject* objPtr, IjvxProperties* propPtr)
+	AYF::IjvxObject* objPtr, AYF::IjvxProperties* propPtr)
 {
 	jvxErrorType res = JVX_ERROR_INVALID_ARGUMENT;
 	if (propPtr && objPtr)

@@ -24,7 +24,7 @@ CjvxConsoleHost_be_drivehost::initializeHost()
 	jvxCBool verbose_dll = c_false;
 	jvxCBool textLog_activate = c_false;
 	jvxApiString theStr;
-	IjvxProperties* theProps = NULL;
+	AYF::IjvxProperties* theProps = NULL;
 	std::string nm = "ERROR";
 	jvxBool isValid = false;
 	jvxSize id = 0;

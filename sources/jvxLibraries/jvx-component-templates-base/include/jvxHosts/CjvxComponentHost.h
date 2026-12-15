@@ -10,7 +10,7 @@ class CjvxComponentHost: public CjvxHostTypeHandler
 {
 protected:
 	IjvxDataConnections* datConns = nullptr;
-	IjvxUniqueId* uIdInst = nullptr;
+	AYF::IjvxUniqueId* uIdInst = nullptr;
 	AYF::IjvxHiddenInterface* hIfRef = nullptr;
 	AYF::IjvxObject* myObjectRef_ = nullptr;
 	CjvxObjectLog* loggerRef = nullptr;

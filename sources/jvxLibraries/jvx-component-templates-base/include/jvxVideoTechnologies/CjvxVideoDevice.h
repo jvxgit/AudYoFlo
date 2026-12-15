@@ -20,7 +20,7 @@ Format YUY2 422: https://en.wikipedia.org/wiki/YUV
 namespace AYF {
 
 class CjvxVideoDevice: public IjvxDevice, public CjvxDevice, public CjvxObject, 
-	public IjvxProperties, public CjvxProperties,
+	public AYF::IjvxProperties, public CjvxProperties,
 	public IjvxSequencerControl, public CjvxSequencerControl,
 	public IjvxConfiguration,
 	public IjvxConnectorFactory, public CjvxConnectorFactory,

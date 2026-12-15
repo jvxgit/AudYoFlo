@@ -24,7 +24,7 @@
 #endif
 
 namespace AYF { JVX_INTERFACE IjvxObject; }
-JVX_INTERFACE IjvxGlobalInstance;
+namespace AYF { JVX_INTERFACE IjvxGlobalInstance; }
 
 #include "typedefs/TjvxLinkDataDescriptor.h"
 #include "typedefs/TjvxConnector.h"

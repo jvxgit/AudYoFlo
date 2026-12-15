@@ -28,8 +28,8 @@ private:
 		jvxData* inputBuffer;
 		IjvxAudioEncoder* theEncoder;
 		IjvxAudioDecoder* theDecoder;
-		IjvxProperties* theEncProps;
-		IjvxProperties* theDecProps;
+		AYF::IjvxProperties* theEncProps;
+		AYF::IjvxProperties* theDecProps;
 		AYF::IjvxObject* theEncObj;
 		AYF::IjvxObject* theDecObj;
 		jvxSize id;

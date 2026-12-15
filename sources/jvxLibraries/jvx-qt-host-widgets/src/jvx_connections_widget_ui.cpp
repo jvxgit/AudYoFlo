@@ -389,7 +389,7 @@ jvx_connections_widget::ui_redraw_factories(IjvxDataConnectionProcess* theProces
 		// ================================================================================
 		// Trying to use "Nickname" instead of descriptor
 		// ================================================================================
-		IjvxProperties* props = reqInterfaceObj<IjvxProperties>(obj);
+		AYF::IjvxProperties* props = reqInterfaceObj<AYF::IjvxProperties>(obj);
 		if (props)
 		{
 			jvxApiString astr;
@@ -407,7 +407,7 @@ jvx_connections_widget::ui_redraw_factories(IjvxDataConnectionProcess* theProces
 					newItem->setText(1, txt.c_str());
 				}
 			}
-			retInterfaceObj<IjvxProperties>(obj, props);
+			retInterfaceObj<AYF::IjvxProperties>(obj, props);
 		}
 
 		txt = strMFd.std_str();
@@ -484,7 +484,7 @@ jvx_connections_widget::ui_redraw_factories(IjvxDataConnectionProcess* theProces
 		// ================================================================================
 		// Trying to use "Nickname" instead of descriptor
 		// ================================================================================
-		IjvxProperties* props = reqInterfaceObj<IjvxProperties>(obj);
+		AYF::IjvxProperties* props = reqInterfaceObj<AYF::IjvxProperties>(obj);
 		if (props)
 		{
 			jvxApiString astr;
@@ -502,7 +502,7 @@ jvx_connections_widget::ui_redraw_factories(IjvxDataConnectionProcess* theProces
 					newItem->setText(1, txt.c_str());
 				}
 			}
-			retInterfaceObj<IjvxProperties>(obj, props);
+			retInterfaceObj<AYF::IjvxProperties>(obj, props);
 		}
 
 		// Add the description as tooltip

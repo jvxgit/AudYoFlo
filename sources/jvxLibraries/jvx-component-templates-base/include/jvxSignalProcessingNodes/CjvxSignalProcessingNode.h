@@ -31,7 +31,7 @@ namespace AYF {
 
 class JVX_PROCESSINGNODE_CLASSNAME: 
 	public IjvxNode, public CjvxObject, 
-	public IjvxProperties, public CjvxProperties,
+	public AYF::IjvxProperties, public CjvxProperties,
 	public IjvxSequencerControl, public CjvxSequencerControl,
 	public IjvxDataProcessor, public CjvxDataProcessor,
 	public IjvxConnectorFactory, public CjvxConnectorFactory,

@@ -34,7 +34,7 @@ namespace AYF {
 
 template <class T> class CjvxTemplateTechnology: 
 	public IjvxTechnology, public CjvxTechnology,
-	public IjvxProperties, public CjvxProperties
+	public AYF::IjvxProperties, public CjvxProperties
 {
 protected:
 
@@ -85,7 +85,7 @@ public:
 		_common_set.theComponentType.tp = tpComp;
 		_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxTechnology*>(this));
 		_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
-		_common_set.theInterfaceFactory = static_cast<IjvxInterfaceFactory*>(this);
+		_common_set.theInterfaceFactory = static_cast<AYF::IjvxInterfaceFactory*>(this);
 		
 		/*
 		deviceNamePrefix = "Single Device";

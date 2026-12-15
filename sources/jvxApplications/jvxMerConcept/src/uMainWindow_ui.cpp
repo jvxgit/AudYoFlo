@@ -195,7 +195,7 @@ uMainWindow::updateWindow()
 		treeWidget->setCurrentItem(topL);
 	}
 
-	IjvxProperties* theProps = NULL;
+	AYF::IjvxProperties* theProps = NULL;
 	AYF::IjvxObject* theObj = NULL;
 	jvxData container[JVX_STANDALONE_HOST_NUMBER_INPUT_CHANNELS];
 	jvxBool isValid = false;

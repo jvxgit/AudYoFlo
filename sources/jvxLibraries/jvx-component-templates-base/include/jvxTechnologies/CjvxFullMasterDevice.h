@@ -9,7 +9,7 @@
 namespace AYF {
 
 class CjvxFullMasterDevice : public CjvxSimpleMasterDevice, 
-	public IjvxProperties, public CjvxProperties,
+	public AYF::IjvxProperties, public CjvxProperties,
 	public IjvxConfiguration,
 	public CjvxFullMasterDevice_genpcg
 {

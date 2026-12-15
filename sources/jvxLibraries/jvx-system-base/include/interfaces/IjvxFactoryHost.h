@@ -1,7 +1,7 @@
 #ifndef __IJVXFACTORYHOST_H__
 #define __IJVXFACTORYHOST_H__
 
-JVX_INTERFACE IjvxMinHost : public IjvxInterfaceFactory, public IjvxCoreStateMachine
+JVX_INTERFACE IjvxMinHost : public AYF::IjvxInterfaceFactory, public IjvxCoreStateMachine
 {
 public:
 	virtual JVX_CALLINGCONVENTION ~IjvxMinHost() {};
@@ -13,7 +13,7 @@ public:
 
 };
 
-JVX_INTERFACE IjvxFactoryHost: public IjvxMinHost, public IjvxHostInteraction, public IjvxSystemStatus
+JVX_INTERFACE IjvxFactoryHost: public IjvxMinHost, public IjvxHostInteraction, public AYF::IjvxSystemStatus
 {
 public:
 

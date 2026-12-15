@@ -225,7 +225,7 @@ void
 CjvxWebControl_fe::right_before_start()
 {
 	jvxErrorType resL = JVX_NO_ERROR;
-	IjvxProperties* cfgHdl = NULL;
+	AYF::IjvxProperties* cfgHdl = NULL;
 	jvxApiString tmpStr;
 	jvxCallManagerProperties callGate;
 	myWebServer.hdl->request_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle**>(&cfgHdl));

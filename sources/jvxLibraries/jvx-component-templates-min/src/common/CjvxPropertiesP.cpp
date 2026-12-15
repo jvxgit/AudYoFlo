@@ -2894,7 +2894,7 @@ CjvxProperties::_update_properties_on_stop()
 }
 
 jvxErrorType
-CjvxProperties::_register_sub_module(IjvxProperties* theProps, AYF::IjvxObject* theObj, jvxSize offsetShft, std::string propDescriptorTag, std::string propDescriptionPrefix)
+CjvxProperties::_register_sub_module(AYF::IjvxProperties* theProps, AYF::IjvxObject* theObj, jvxSize offsetShft, std::string propDescriptorTag, std::string propDescriptionPrefix)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	_lock_properties_local();

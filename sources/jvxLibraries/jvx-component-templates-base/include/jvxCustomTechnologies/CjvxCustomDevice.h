@@ -18,7 +18,7 @@
 namespace AYF {
 
 class CjvxCustomDevice: public IjvxDevice, public CjvxDevice, public CjvxObject, 
-	public IjvxProperties, public CjvxProperties,
+	public AYF::IjvxProperties, public CjvxProperties,
 	public IjvxSequencerControl, public CjvxSequencerControl,
 	public IjvxConfiguration,
 	public IjvxConnectorFactory, public CjvxConnectorFactory,

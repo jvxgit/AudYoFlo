@@ -2,7 +2,7 @@
 #define __IJVXOBJECT_H__
 
 // Forward declaration
-JVX_INTERFACE IjvxInterfaceFactory;
+namespace AYF { JVX_INTERFACE IjvxInterfaceFactory; }
 
 namespace AYF {
 	JVX_INTERFACE IjvxOwner
@@ -57,7 +57,7 @@ namespace AYF {
 
 		virtual jvxErrorType JVX_CALLINGCONVENTION request_unique_object_id(jvxSize* uId) = 0;
 
-		virtual jvxErrorType JVX_CALLINGCONVENTION interface_factory(IjvxInterfaceFactory** ref) = 0;
+		virtual jvxErrorType JVX_CALLINGCONVENTION interface_factory(AYF::IjvxInterfaceFactory** ref) = 0;
 
 		virtual jvxErrorType JVX_CALLINGCONVENTION increment_reference() = 0;
 

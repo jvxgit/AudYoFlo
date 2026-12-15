@@ -1337,7 +1337,7 @@ mexJvxHost::set_property_idx(int nlhs, mxArray* plhs[], int nrhs, const mxArray*
 						}
 						if(nlhs > 1)
 						{
-							this->mexReturnAnswerNegativeResult(plhs[1], internalErrorMessage + "Call to member function <IjvxProperties::description_property> failed.", JVX_ERROR_CALL_SUB_COMPONENT_FAILED);
+							this->mexReturnAnswerNegativeResult(plhs[1], internalErrorMessage + "Call to member function <AYF::IjvxProperties::description_property> failed.", JVX_ERROR_CALL_SUB_COMPONENT_FAILED);
 						}
 						mexFillEmpty(plhs, nlhs, 2);
 					}
@@ -1671,7 +1671,7 @@ mexJvxHost::set_property_uniqueid(int nlhs, mxArray* plhs[], int nrhs, const mxA
 						}
 						if(nlhs > 1)
 						{
-							this->mexReturnAnswerNegativeResult(plhs[1], internalErrorMessage + "Call to member function <IjvxProperties::description_property> failed.", JVX_ERROR_CALL_SUB_COMPONENT_FAILED);
+							this->mexReturnAnswerNegativeResult(plhs[1], internalErrorMessage + "Call to member function <AYF::IjvxProperties::description_property> failed.", JVX_ERROR_CALL_SUB_COMPONENT_FAILED);
 						}
 						mexFillEmpty(plhs, nlhs, 2);
 					}
@@ -1993,7 +1993,7 @@ mexJvxHost::set_property_descriptor(int nlhs, mxArray* plhs[], int nrhs, const m
 							}
 							if (nlhs > 1)
 							{
-								this->mexReturnAnswerNegativeResult(plhs[1], internalErrorMessage + "Call to member function <IjvxProperties::description_property> failed.", JVX_ERROR_CALL_SUB_COMPONENT_FAILED);
+								this->mexReturnAnswerNegativeResult(plhs[1], internalErrorMessage + "Call to member function <AYF::IjvxProperties::description_property> failed.", JVX_ERROR_CALL_SUB_COMPONENT_FAILED);
 							}
 							mexFillEmpty(plhs, nlhs, 2);
 						}
@@ -2141,7 +2141,7 @@ mexJvxHost::start_property_group(int nlhs, mxArray* plhs[], int nrhs, const mxAr
 						}
 						if (nlhs > 1)
 						{
-							this->mexReturnAnswerNegativeResult(plhs[1], internalErrorMessage + "Call to member function <IjvxProperties::description_property> failed.", JVX_ERROR_CALL_SUB_COMPONENT_FAILED);
+							this->mexReturnAnswerNegativeResult(plhs[1], internalErrorMessage + "Call to member function <AYF::IjvxProperties::description_property> failed.", JVX_ERROR_CALL_SUB_COMPONENT_FAILED);
 						}
 						mexFillEmpty(plhs, nlhs, 2);
 					}
@@ -2285,7 +2285,7 @@ mexJvxHost::stop_property_group(int nlhs, mxArray* plhs[], int nrhs, const mxArr
 						}
 						if (nlhs > 1)
 						{
-							this->mexReturnAnswerNegativeResult(plhs[1], internalErrorMessage + "Call to member function <IjvxProperties::description_property> failed.", JVX_ERROR_CALL_SUB_COMPONENT_FAILED);
+							this->mexReturnAnswerNegativeResult(plhs[1], internalErrorMessage + "Call to member function <AYF::IjvxProperties::description_property> failed.", JVX_ERROR_CALL_SUB_COMPONENT_FAILED);
 						}
 						mexFillEmpty(plhs, nlhs, 2);
 					}
@@ -2430,7 +2430,7 @@ mexJvxHost::status_property_group(int nlhs, mxArray* plhs[], int nrhs, const mxA
 						}
 						if (nlhs > 1)
 						{
-							this->mexReturnAnswerNegativeResult(plhs[1], internalErrorMessage + "Call to member function <IjvxProperties::description_property> failed.", JVX_ERROR_CALL_SUB_COMPONENT_FAILED);
+							this->mexReturnAnswerNegativeResult(plhs[1], internalErrorMessage + "Call to member function <AYF::IjvxProperties::description_property> failed.", JVX_ERROR_CALL_SUB_COMPONENT_FAILED);
 						}
 						mexFillEmpty(plhs, nlhs, 2);
 					}

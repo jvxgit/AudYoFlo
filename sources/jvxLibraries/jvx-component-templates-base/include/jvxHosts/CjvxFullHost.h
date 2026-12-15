@@ -28,8 +28,8 @@
 	}
 */
 // CjvxConnectionFHost = IjvxDataConnections, CjvxDataConnections, CjvxToolsInterfaceFactory
-// CjvxToolsInterfaceFactory = CjvxDefaultInterfaceFactory, IjvxToolsHost, IjvxUniqueId, CjvxUniqueId,
-//			IjvxProperties, CjvxProperties,
+// CjvxToolsInterfaceFactory = CjvxDefaultInterfaceFactory, IjvxToolsHost, AYF::IjvxUniqueId, CjvxUniqueId,
+//			AYF::IjvxProperties, CjvxProperties,
 //			CjvxHostInteraction, IjvxConfiguration, IjvxConfigurationExtender,
 //			CjvxFactoryHost_genpcg
 
@@ -76,8 +76,8 @@ public:
 	// ====================================================================================
 	// Interface: IjvxPropertyExpose
 	// ====================================================================================
-	virtual jvxErrorType JVX_CALLINGCONVENTION attach_property_submodule(const char* prefix, IjvxProperties* props) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION detach_property_submodule(IjvxProperties* props) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION attach_property_submodule(const char* prefix, AYF::IjvxProperties* props) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION detach_property_submodule(AYF::IjvxProperties* props) override;
 
 	// ====================================================================================
 	// Interface: IjvxComponentHostExt

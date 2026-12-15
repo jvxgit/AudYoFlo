@@ -13,7 +13,7 @@ private:
 	AYF::IjvxObject* theObjDeployHdl;
 	jvxComponentIdentification theObjDeployId;
 	IjvxDevice* theObjDeployDev;
-	IjvxProperties* theObjDeployProps;
+	AYF::IjvxProperties* theObjDeployProps;
 	IjvxSignalProcessingDeploy* theObjDeployIf;
 	jvxLinkDataDescriptor_con_params params_receive;
 	jvxLinkDataDescriptor_con_params params_to_emit;

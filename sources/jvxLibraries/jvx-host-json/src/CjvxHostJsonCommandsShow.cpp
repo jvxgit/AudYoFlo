@@ -2554,7 +2554,7 @@ CjvxHostJsonCommandsShow::show_hosttype_handler(const oneDrivehostCommand& dh_co
 	jvxComponentIdentification cpType;
 	bool multObj = false;
 	jvxCBool cout_mess = c_false;
-	IjvxProperties* theProps = NULL;
+	AYF::IjvxProperties* theProps = NULL;
 	std::string nm = "ERROR";
 	jvxBool isValid = false;
 	jvxSize id = 0;
@@ -2659,7 +2659,7 @@ CjvxHostJsonCommandsShow::show_config_line(const oneDrivehostCommand& dh_command
 	jvxComponentIdentification cpType;
 	bool multObj = false;
 	jvxCBool cout_mess = c_false;
-	IjvxProperties* theProps = NULL;
+	AYF::IjvxProperties* theProps = NULL;
 	std::string nm = "ERROR";
 	jvxBool isValid = false;
 	jvxSize id = 0;

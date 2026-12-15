@@ -365,7 +365,7 @@ CjvxAuNBitstreamDecoder::activate_decoder()
 	assert(res == JVX_NO_ERROR);
 
 	// Integrate the decoder to become part of the bitstream component
-	theDecoderProps = reqInterface<IjvxProperties>(theDecoder);
+	theDecoderProps = reqInterface<AYF::IjvxProperties>(theDecoder);
 	if (theDecoderProps)
 	{
 		AYF::CjvxProperties::_register_sub_module(
@@ -394,7 +394,7 @@ CjvxAuNBitstreamDecoder::deactivate_decoder()
 		if (theDecoderProps)
 		{
 			AYF::CjvxProperties::_unregister_sub_module("decoder");
-			retInterface<IjvxProperties>(theDecoder, theDecoderProps);
+			retInterface<AYF::IjvxProperties>(theDecoder, theDecoderProps);
 		}
 		
 		res = theDecoder->deactivate();

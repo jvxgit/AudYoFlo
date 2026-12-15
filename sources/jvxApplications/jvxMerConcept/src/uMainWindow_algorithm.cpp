@@ -3,7 +3,7 @@
 jvxErrorType 
 uMainWindow::checkStatusAlgorithm_engaged(jvxBool& isEngaged)
 {
-	IjvxProperties* theProps = NULL;
+	AYF::IjvxProperties* theProps = NULL;
 	jvxErrorType res = this->involvedComponents.theHost.hHost->request_hidden_interface_component(JVX_COMPONENT_AUDIO_NODE, JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle**>(&theProps));
 	if((res == JVX_NO_ERROR) && theProps)
 	{
@@ -42,7 +42,7 @@ uMainWindow::checkStatusAlgorithm_engaged(jvxBool& isEngaged)
 jvxErrorType 
 uMainWindow::toggleStatusAlgorithm_engaged()
 {
-	IjvxProperties* theProps = NULL;
+	AYF::IjvxProperties* theProps = NULL;
 	jvxErrorType res = this->involvedComponents.theHost.hHost->request_hidden_interface_component(JVX_COMPONENT_AUDIO_NODE, JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle**>(&theProps));
 	if((res == JVX_NO_ERROR) && theProps)
 	{

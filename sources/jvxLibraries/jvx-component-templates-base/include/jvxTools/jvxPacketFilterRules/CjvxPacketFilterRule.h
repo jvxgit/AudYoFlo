@@ -10,7 +10,7 @@
 namespace AYF {
 
 class CjvxPacketFilterRule: public IjvxPacketFilterRule, public CjvxObject, 
-	public IjvxProperties, public CjvxProperties, public CjvxPacketFilterRules_genpcg
+	public AYF::IjvxProperties, public CjvxProperties, public CjvxPacketFilterRules_genpcg
 {
 protected:
 	

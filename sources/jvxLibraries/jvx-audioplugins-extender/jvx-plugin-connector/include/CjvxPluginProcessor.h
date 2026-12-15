@@ -98,8 +98,8 @@ public:
 	jvxErrorType start_connection();
 	jvxErrorType stop_connection();
 
-	jvxErrorType request_property_reference(IjvxProperties** theProp, const std::string& name);
-	jvxErrorType return_property_reference(IjvxProperties* theProp, const std::string& name);
+	jvxErrorType request_property_reference(AYF::IjvxProperties** theProp, const std::string& name);
+	jvxErrorType return_property_reference(AYF::IjvxProperties* theProp, const std::string& name);
 
 	jvxErrorType configure_host();
 	void parameter_reset();

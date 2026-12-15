@@ -32,7 +32,7 @@ namespace AYF {
 class CjvxTechnology;
 
 class CjvxGenericConnectionDevice : public IjvxDevice, public CjvxDevice,
-	public CjvxObject, public IjvxProperties,
+	public CjvxObject, public AYF::IjvxProperties,
 	public CjvxProperties, public IjvxSequencerControl,
 	public CjvxSequencerControl, public IjvxConnection_report,
 	public IjvxConfiguration,

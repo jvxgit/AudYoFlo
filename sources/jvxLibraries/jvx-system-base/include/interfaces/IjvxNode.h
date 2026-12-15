@@ -1,7 +1,7 @@
 #ifndef __IJVXNODE_H__
 #define __IJVXNODE_H__
 
-JVX_INTERFACE IjvxNode: public IjvxSimpleNode, public IjvxSystemStatus
+JVX_INTERFACE IjvxNode: public IjvxSimpleNode, public AYF::IjvxSystemStatus
 {
 public:
 	virtual JVX_CALLINGCONVENTION ~IjvxNode(){};	

@@ -38,7 +38,7 @@ public:
 			case JVX_INTERFACE_PROPERTIES:
 				if (hdl)
 				{
-					*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxProperties*>(this));
+					*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxProperties*>(this));
 				}
 				break;
 			case JVX_INTERFACE_TOOLS_HOST:
@@ -50,7 +50,7 @@ public:
 			case JVX_INTERFACE_UNIQUE_ID:
 				if (hdl)
 				{
-					*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxUniqueId*>(this));
+					*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxUniqueId*>(this));
 				}
 				break;
 			case JVX_INTERFACE_CONFIGURATION:
@@ -83,7 +83,7 @@ public:
 			switch (tp)
 			{
 			case JVX_INTERFACE_PROPERTIES:
-				if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxProperties*>(this)))
+				if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxProperties*>(this)))
 				{
 					res = JVX_NO_ERROR;
 				}
@@ -105,7 +105,7 @@ public:
 				break;
 
 			case JVX_INTERFACE_UNIQUE_ID:
-				if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxUniqueId*>(this)))
+				if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxUniqueId*>(this)))
 				{
 					res = JVX_NO_ERROR;
 				}

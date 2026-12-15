@@ -74,7 +74,7 @@ CayfATTypical::handle_report_ss(
 		this->refHostRef->request_object_selected_component(tp, &theObj);
 		if (theObj)
 		{
-			IjvxProperties* theProp = reqInterfaceObj<IjvxProperties>(theObj);
+			AYF::IjvxProperties* theProp = reqInterfaceObj<AYF::IjvxProperties>(theObj);
 			if (theProp)
 			{
 				std::string searchToken = "no-specific";
@@ -103,7 +103,7 @@ CayfATTypical::handle_report_ss(
 #endif
 
 				res = prepareAudioTechnologyOnStateSwitch(ss, theProp, searchToken);
-				retInterfaceObj<IjvxProperties>(theObj, theProp);
+				retInterfaceObj<AYF::IjvxProperties>(theObj, theProp);
 			}
 			this->refHostRef->return_object_selected_component(tp, theObj);
 		}
@@ -167,7 +167,7 @@ CayfATTypical::request_hidden_interface(jvxInterfaceType tp, jvxHandle** hdl)
 	{
 	case JVX_INTERFACE_PROPERTIES:
 
-		*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxProperties*>(this));
+		*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxProperties*>(this));
 		break;
 
 	case JVX_INTERFACE_CONFIGURATION:
@@ -189,7 +189,7 @@ CayfATTypical::return_hidden_interface(jvxInterfaceType tp, jvxHandle* hdl)
 	switch (tp)
 	{
 	case JVX_INTERFACE_PROPERTIES:
-		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxProperties*>(this)))
+		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxProperties*>(this)))
 		{
 			res = JVX_NO_ERROR;
 		}
@@ -237,7 +237,7 @@ CayfATTypical::get_configuration(jvxCallManagerConfiguration* callMan,
 }
 
 jvxErrorType
-CayfATTypical::prepareAudioTechnologyOnStateSwitch(jvxStateSwitch ss, IjvxProperties* theProp, const std::string& lookforAudioTechWC)
+CayfATTypical::prepareAudioTechnologyOnStateSwitch(jvxStateSwitch ss, AYF::IjvxProperties* theProp, const std::string& lookforAudioTechWC)
 {
 	jvxSelectionList sel;
 	jPROSL raw(sel);

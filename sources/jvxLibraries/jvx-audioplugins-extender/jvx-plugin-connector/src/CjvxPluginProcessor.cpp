@@ -405,7 +405,7 @@ CjvxPluginProcessor::stop_connection()
 }
 
 jvxErrorType 
-CjvxPluginProcessor::request_property_reference(IjvxProperties** theProp, const std::string& name)
+CjvxPluginProcessor::request_property_reference(AYF::IjvxProperties** theProp, const std::string& name)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	for (const oneComponentDescriptor& elm : registeredComponents)
@@ -425,7 +425,7 @@ CjvxPluginProcessor::request_property_reference(IjvxProperties** theProp, const 
 }
 
 jvxErrorType
-CjvxPluginProcessor::return_property_reference(IjvxProperties* theProp, const std::string& name)
+CjvxPluginProcessor::return_property_reference(AYF::IjvxProperties* theProp, const std::string& name)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	for (const oneComponentDescriptor& elm : registeredComponents)
@@ -454,7 +454,7 @@ CjvxPluginProcessor::configure_host()
 {
 	jvxApiString theStr;
 	jvxApiStringList theStrLst;
-	IjvxProperties* theProps = NULL;
+	AYF::IjvxProperties* theProps = NULL;
 	jvxSize id = 0;
 	jvxCallManagerProperties callGate;
 	jvxErrorType res = facHost->request_hidden_interface(JVX_INTERFACE_PROPERTIES, (jvxHandle**)&theProps);

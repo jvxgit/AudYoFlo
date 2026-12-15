@@ -43,7 +43,7 @@
 class mexJvxHost: public CjvxCToMatlabConverter, public CjvxPropertiesToMatlabConverter,
 	public IjvxReport,
 	public IjvxSequencer_report, public AYF::CjvxReportMessageQueue, 
-	public IjvxPrintf , public JVX_APPHOST_PRODUCT_CLASSNAME
+	public AYF::IjvxPrintf , public JVX_APPHOST_PRODUCT_CLASSNAME
 {
 	//! Reference to underlying fileReader functionality module
 	
@@ -60,7 +60,7 @@ class mexJvxHost: public CjvxCToMatlabConverter, public CjvxPropertiesToMatlabCo
 	struct
 	{
 		AYF::IjvxObject* theObj = nullptr;
-		IjvxGlobalInstance* theGLobal = nullptr;
+		AYF::IjvxGlobalInstance* theGLobal = nullptr;
 		struct
 		{
 			AYF::IjvxObject* theObj = nullptr;

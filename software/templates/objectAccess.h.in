@@ -7,7 +7,7 @@
 
 extern "C"
 {
-	jvxErrorType JVX_COMPONENT_ACCESS_CALLING_CONVENTION @JVX_TARGET_NAME_GEN_STATIC@_init(AYF::IjvxObject** retObject, IjvxGlobalInstance** ret_glob = NULL, AYF::IjvxObject* templ = NULL);
+	jvxErrorType JVX_COMPONENT_ACCESS_CALLING_CONVENTION @JVX_TARGET_NAME_GEN_STATIC@_init(AYF::IjvxObject** retObject, AYF::IjvxGlobalInstance** ret_glob = NULL, AYF::IjvxObject* templ = NULL);
 	jvxErrorType JVX_COMPONENT_ACCESS_CALLING_CONVENTION @JVX_TARGET_NAME_GEN_STATIC@_terminate(AYF::IjvxObject* cls);
 }
 

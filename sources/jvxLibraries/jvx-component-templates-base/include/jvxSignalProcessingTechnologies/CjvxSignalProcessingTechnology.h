@@ -10,7 +10,7 @@
 namespace AYF {
 
 class CjvxSignalProcessingTechnology: public IjvxTechnology, public CjvxTechnology, 
-	public IjvxProperties, public CjvxProperties, 
+	public AYF::IjvxProperties, public CjvxProperties, 
 	public IjvxSequencerControl, public CjvxSequencerControl
 {
 public:

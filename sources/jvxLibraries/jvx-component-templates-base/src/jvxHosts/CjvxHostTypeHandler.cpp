@@ -34,7 +34,7 @@ t_remove_external_component(AYF::IjvxObject* theObj, std::vector<oneObjType<T>>&
 
 template <class T> jvxErrorType
 t_add_external_component(AYF::IjvxObject* theObj,
-	IjvxGlobalInstance* theGlob, const char* locationDescription, jvxBool allowMultipleInstance,
+	AYF::IjvxGlobalInstance* theGlob, const char* locationDescription, jvxBool allowMultipleInstance,
 	jvxInitObject_tp funcInit, jvxTerminateObject_tp funcTerm,
 	std::vector<oneObjType<T>>& registeredObj, const jvxComponentIdentification& tp,
 	std::map<AYF::IjvxObject*, std::string>& staticModulesAdd)
@@ -171,7 +171,7 @@ CjvxHostTypeHandler::~CjvxHostTypeHandler()
 // ==================================================================================
 jvxErrorType 
 CjvxHostTypeHandler::fwd_add_external_component(CjvxObject * meObj,
-	AYF::IjvxObject * theObj, IjvxGlobalInstance * theGlob, 
+	AYF::IjvxObject * theObj, AYF::IjvxGlobalInstance * theGlob, 
 	const char* locationDescription, jvxBool allowMultipleInstance,
 	jvxInitObject_tp funcInit, jvxTerminateObject_tp funcTerm, jvxComponentType tp)
 {
@@ -288,8 +288,8 @@ CjvxHostTypeHandler::fwd_remove_external_component(CjvxObject* meObj, AYF::IjvxO
 jvxErrorType
 CjvxHostTypeHandler::fwd_load_all_components(jvxComponentType tp,
 	jvxHandle* specCompAdd, jvxBool allowMultipleObjectsAdd,
-	AYF::IjvxObject* newObjAdd, IjvxGlobalInstance* newGlobInstAdd,
-	IjvxPackage* thePack, jvxSize thePackIdx, const std::string& fileName,
+	AYF::IjvxObject* newObjAdd, AYF::IjvxGlobalInstance* newGlobInstAdd,
+	AYF::IjvxPackage* thePack, jvxSize thePackIdx, const std::string& fileName,
 	jvxInitObject_tp funcInitAdd, jvxTerminateObject_tp funcTermAdd,
 	JVX_HMODULE dllHandle, jvxBitField dllProps, jvxSize& numAdded)
 {

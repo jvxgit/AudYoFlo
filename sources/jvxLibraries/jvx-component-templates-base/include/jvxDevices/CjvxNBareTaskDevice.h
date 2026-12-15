@@ -12,7 +12,7 @@
 namespace AYF {
 
 class CjvxNBareTaskDevice : public CjvxBareDeviceNtask,
-	public IjvxProperties, public CjvxProperties,
+	public AYF::IjvxProperties, public CjvxProperties,
 	public IjvxConfiguration
 {
 private:

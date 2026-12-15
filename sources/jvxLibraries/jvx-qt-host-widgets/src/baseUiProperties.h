@@ -19,14 +19,14 @@ protected:
 		jvxPropertyAccessType accessType;
 		jvxBool isValid;
 		jvxPropertyDecoderHintType decTp;
-		IjvxProperties* theProps;
+		AYF::IjvxProperties* theProps;
 		AYF::IjvxObject* theObj;
 	} propertyParams;
 
 public:
 	baseUiProperties(jvxComponentIdentification tp, jvxSize idx, jvxPropertyCategoryType category, jvxUInt64 allowStateMask, 
 		 jvxUInt64 allowThreadingMask, jvxDataFormat format, jvxSize num, jvxPropertyAccessType accessType, jvxPropertyDecoderHintType decTp,
-		jvxSize handleIdx, IjvxProperties* theProps, AYF::IjvxObject* theObj)
+		jvxSize handleIdx, AYF::IjvxProperties* theProps, AYF::IjvxObject* theObj)
 	{
 		propertyParams.tp = tp;
 		propertyParams.idx = idx;

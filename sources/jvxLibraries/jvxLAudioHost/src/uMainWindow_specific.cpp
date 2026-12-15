@@ -134,7 +134,7 @@ uMainWindow_specific::bootup_negotiate_specific()
 	resL = parentRef->involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_PROPERTY_ATTACH, (jvxHandle**)&thePropExp);
 	if (thePropExp)
 	{
-		thePropExp->attach_property_submodule("frontend_hooks", static_cast<IjvxProperties*>(this));
+		thePropExp->attach_property_submodule("frontend_hooks", static_cast<AYF::IjvxProperties*>(this));
 		parentRef->involvedComponents.theHost.hFHost->return_hidden_interface(JVX_INTERFACE_PROPERTY_ATTACH, (jvxHandle*)thePropExp);
 		thePropExp = nullptr;
 	}
@@ -366,7 +366,7 @@ uMainWindow_specific::shutdown_specific()
 	resL = parentRef->involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_PROPERTY_ATTACH, (jvxHandle**)&thePropExp);
 	if (thePropExp)
 	{
-		thePropExp->detach_property_submodule(static_cast<IjvxProperties*>(this));
+		thePropExp->detach_property_submodule(static_cast<AYF::IjvxProperties*>(this));
 		parentRef->involvedComponents.theHost.hFHost->return_hidden_interface(JVX_INTERFACE_PROPERTY_ATTACH, (jvxHandle*)thePropExp);
 		thePropExp = nullptr;
 	}

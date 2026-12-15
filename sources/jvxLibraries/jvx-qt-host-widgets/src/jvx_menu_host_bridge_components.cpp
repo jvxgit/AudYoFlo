@@ -305,7 +305,7 @@ jvx_menu_host_bridge_components::menuUpdate_oneComponentType(
 	jvxSize idItalicH = JVX_SIZE_UNSELECTED;
 	jvxCallManagerProperties callGate;
 	AYF::IjvxObject* theObject = NULL;
-	IjvxProperties* theProps = NULL;
+	AYF::IjvxProperties* theProps = NULL;
 	IjvxSequencerControl* theSeqC = NULL;
 	std::string entry;
 	jvxSize numSlots = 0;
@@ -836,7 +836,7 @@ jvx_menu_host_bridge_components::action_int_selection_slot()
 	jvxState stat0 = JVX_STATE_NONE;
 	jvxSize num = 0;
 	jvxApiString fldStr;
-	IjvxProperties* theProps = NULL;
+	AYF::IjvxProperties* theProps = NULL;
 	std::string description;
 	AYF::IjvxObject* theObject = NULL;
 	jvx_newvalue_dialog* getNewValue = NULL;

@@ -19,7 +19,7 @@
 namespace AYF {
 
 	class CjvxAudioDecoder : public IjvxAudioDecoder, public CjvxObject, 
-		public IjvxProperties, public CjvxProperties,
+		public AYF::IjvxProperties, public CjvxProperties,
 		public IjvxConnectorFactory, public CjvxConnectorFactory,
 		public IjvxInputConnector, public IjvxOutputConnector, public CjvxInputOutputConnector
 	{

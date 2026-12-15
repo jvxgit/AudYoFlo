@@ -575,7 +575,7 @@ typedef void(*jvxLoadModuleFilterCallback)(jvxBool* doNotLoad, const char* modul
 
 #define JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL_EMPTY "local", false, "local", 0, "local", JVX_COMPONENT_ACCESS_SUB_COMPONENT, JVX_COMPONENT_UNKNOWN, "local", NULL
 
-#define JVX_OBJECT_ASSIGN_INTERFACE_FACTORY(ptr) _common_set.theInterfaceFactory = static_cast<IjvxInterfaceFactory*>(ptr)
+#define JVX_OBJECT_ASSIGN_INTERFACE_FACTORY(ptr) _common_set.theInterfaceFactory = static_cast<AYF::IjvxInterfaceFactory*>(ptr)
 
 #if (defined JVX_OS_LINUX) || (defined JVX_OS_ANDROID) || (defined JVX_OS_MACOSX) || (defined JVX_OS_IOS) || (defined JVX_OS_EMSCRIPTEN) || (defined JVX_OS_BM_ADSP)
 #define JVX_SOURCE_CODE_ORIGIN ((std::string)__FUNCTION__ +":" +__FILE__ +":" +Quotes(__LINE__)).c_str()

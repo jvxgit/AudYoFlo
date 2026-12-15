@@ -31,7 +31,7 @@ public:
 
 };
 
-JVX_INTERFACE IjvxWebServer: public IjvxInterfaceFactory
+JVX_INTERFACE IjvxWebServer: public AYF::IjvxInterfaceFactory
 {
 	
 public:

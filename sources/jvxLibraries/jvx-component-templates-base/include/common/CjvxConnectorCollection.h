@@ -42,7 +42,7 @@ public:
 
 	CjvxConnectorCollection_lock* cbRef = nullptr;
 	CjvxConnectorCollection_fwd_in_lock<T1>* cbStartStop = nullptr;
-	IjvxUniqueId* theUniqueId = nullptr;
+	AYF::IjvxUniqueId* theUniqueId = nullptr;
 
 	jvxSize lockId = JVX_SIZE_UNSELECTED;
 

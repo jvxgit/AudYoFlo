@@ -306,7 +306,7 @@ CjvxAuNCodec::updateDependentProperties(jvxBool reconstructList)
 void
 CjvxAuNCodec::updateAudioParameters(oneEncDecLaneEntry* theEntry)
 {
-	IjvxProperties* theProps = NULL;
+	AYF::IjvxProperties* theProps = NULL;
 	jvxErrorType resL = JVX_NO_ERROR;
 	jvxInt32 valI32;
 	jvxInt16 valI16;

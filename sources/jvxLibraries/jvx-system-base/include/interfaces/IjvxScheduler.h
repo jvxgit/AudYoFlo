@@ -63,13 +63,13 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION link_to_master(IjvxLinkDataSlave* slave_out, jvxApiString* connector_slave_out) = 0;
 };
 
-JVX_INTERFACE IjvxSchedulerGroup : public IjvxInterfaceFactory, public IjvxSchedulerLinkNet
+JVX_INTERFACE IjvxSchedulerGroup : public AYF::IjvxInterfaceFactory, public IjvxSchedulerLinkNet
 {
 public:
 	virtual JVX_CALLINGCONVENTION ~IjvxSchedulerGroup() {};
 };
 
-JVX_INTERFACE IjvxScheduler: public IjvxInterfaceFactory, public IjvxStateMachine
+JVX_INTERFACE IjvxScheduler: public AYF::IjvxInterfaceFactory, public IjvxStateMachine
 {	
 public:
 

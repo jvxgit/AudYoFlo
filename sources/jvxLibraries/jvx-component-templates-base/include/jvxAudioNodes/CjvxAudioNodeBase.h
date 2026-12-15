@@ -15,7 +15,7 @@ namespace AYF {
 
 class CjvxAudioNodeBase : 
 	public IjvxNode, public CjvxObject,
-	public IjvxProperties, public CjvxProperties,
+	public AYF::IjvxProperties, public CjvxProperties,
 	public IjvxSequencerControl, public CjvxSequencerControl,
 	public IjvxConnectorFactory, public CjvxConnectorFactory,
 	public IjvxInputConnector, public IjvxOutputConnector, public CjvxInputOutputConnector,

@@ -78,7 +78,7 @@ static const char* version_tag = JVX_VERSION_STRING;
 extern "C"
 {
 	//! Access functions for algorithm: Entry-point!
-	jvxErrorType JVX_IMPORT_DECLARATION JVX_OBJECT_INIT_FUNCTION(AYF::IjvxObject** retObject, IjvxGlobalInstance** ret_glob, AYF::IjvxObject* templ)
+	jvxErrorType JVX_IMPORT_DECLARATION JVX_OBJECT_INIT_FUNCTION(AYF::IjvxObject** retObject, AYF::IjvxGlobalInstance** ret_glob, AYF::IjvxObject* templ)
 	{
 		if(retObject)
 		{
@@ -131,7 +131,7 @@ extern "C"
 #ifdef EXPOSE_GLOBAL_INSTANCE
 			if (ret_glob)
 			{
-				*ret_glob = static_cast<IjvxGlobalInstance*>(&theObject);
+				*ret_glob = static_cast<AYF::IjvxGlobalInstance*>(&theObject);
 			}
 #endif
 

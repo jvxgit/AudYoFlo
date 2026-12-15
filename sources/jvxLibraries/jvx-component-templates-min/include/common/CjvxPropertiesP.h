@@ -41,7 +41,7 @@ static oneEntryTranslate entriesTranslateExtBuffers[] =
 
 
 
-class CjvxProperties: public IjvxProperties
+class CjvxProperties: public AYF::IjvxProperties
 {
 public:
 
@@ -49,7 +49,7 @@ public:
 	class oneSubModule
 	{
 	public:
-		IjvxProperties* propRef = nullptr;
+		AYF::IjvxProperties* propRef = nullptr;
 		AYF::IjvxObject* objRef = nullptr;
 		jvxSize offsetShift = 0;
 		std::string propDescriptorTag;
@@ -367,7 +367,7 @@ public:
 	 
 	 jvxErrorType _update_properties_on_stop();
 
-	 jvxErrorType _register_sub_module(IjvxProperties* theProps, AYF::IjvxObject* theObj, jvxSize offsetShft, std::string propDescriptorTag, std::string propDescriptionPrefix);
+	 jvxErrorType _register_sub_module(AYF::IjvxProperties* theProps, AYF::IjvxObject* theObj, jvxSize offsetShft, std::string propDescriptorTag, std::string propDescriptionPrefix);
 
 	 jvxSize _update_max_prop_id();
 

@@ -272,7 +272,7 @@ CjvxProperties::CjvxProperties(const std::string& moduleName, CjvxObjectMin& obj
 	_common_set_properties.inPropertyGroupCnt = 0;
 	_common_set_properties.moduleReference = moduleName;
 	_common_set_properties.reportMissedCallbacks = false;
-	_common_set_property_report.reportRef = static_cast<IjvxProperties_report*>(&objRef);
+	_common_set_property_report.reportRef = static_cast<AYF::IjvxProperties_report*>(&objRef);
 	resetPropertyIdCount();
 
 }
@@ -3418,7 +3418,7 @@ CjvxProperties::_update_properties_on_stop()
 }
 
 jvxErrorType
-CjvxProperties::_register_sub_module(IjvxProperties* theProps, jvxSize offsetShft, std::string propDescriptorTag, std::string propDescriptionPrefix)
+CjvxProperties::_register_sub_module(AYF::IjvxProperties* theProps, jvxSize offsetShft, std::string propDescriptorTag, std::string propDescriptionPrefix)
 {
 	jvxErrorType res = JVX_ERROR_DUPLICATE_ENTRY;
 	jvxCallManagerProperties callGate;
@@ -3560,7 +3560,7 @@ CjvxProperties::_unregister_sub_module(std::string propDescriptorTag)
 }
 
 jvxErrorType
-CjvxProperties::_unregister_sub_module(IjvxProperties* arg)
+CjvxProperties::_unregister_sub_module(AYF::IjvxProperties* arg)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	_lock_properties_local();
@@ -3629,7 +3629,7 @@ CjvxProperties::_stop_property_group(jvxCallManagerProperties& callGate)
 
 jvxErrorType
 CjvxProperties::_install_ref_property_report_collect(jvxCallManagerProperties& callGate,
-	IjvxProperties_report* extReport, const char* prefix)
+	AYF::IjvxProperties_report* extReport, const char* prefix)
 {
 	if (_common_set_property_report.reportRef_stack == nullptr)
 	{
@@ -3643,7 +3643,7 @@ CjvxProperties::_install_ref_property_report_collect(jvxCallManagerProperties& c
 
 jvxErrorType
 CjvxProperties::_uninstall_ref_property_report_collect(
-	jvxCallManagerProperties& callGate, IjvxProperties_report* extReport)
+	jvxCallManagerProperties& callGate, AYF::IjvxProperties_report* extReport)
 {
 	if (_common_set_property_report.reportRef == extReport)
 	{

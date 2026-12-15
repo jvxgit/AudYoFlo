@@ -10,7 +10,7 @@
 namespace AYF {
 
 class CjvxCustomTechnology: public IjvxTechnology, public CjvxTechnology,
-	public IjvxProperties, public CjvxProperties
+	public AYF::IjvxProperties, public CjvxProperties
 {
 protected:
 

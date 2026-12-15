@@ -6,7 +6,7 @@
 		{
 #ifdef JVX_INTERFACE_SUPPORT_PROPERTIES
 		case JVX_INTERFACE_PROPERTIES:
-			*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxProperties*>(this));
+			*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxProperties*>(this));
 			break;
 
 #endif
@@ -42,7 +42,7 @@
 
 #ifdef JVX_INTERFACE_SUPPORT_SCHEDULE
 		case JVX_INTERFACE_SCHEDULE:
-			*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxSchedule*>(this));
+			*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxSchedule*>(this));
 			break;
 #endif
 
@@ -70,7 +70,7 @@
 		{
 #ifdef JVX_INTERFACE_SUPPORT_PROPERTIES
 		case JVX_INTERFACE_PROPERTIES:
-			if(hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxProperties*>(this)))
+			if(hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxProperties*>(this)))
 			{
 				res = JVX_NO_ERROR;
 			}
@@ -148,7 +148,7 @@
 
 #ifdef JVX_INTERFACE_SUPPORT_SCHEDULE
 		case JVX_INTERFACE_SCHEDULE:
-			if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxSchedule*>(this)))
+			if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxSchedule*>(this)))
 			{
 				res = JVX_NO_ERROR;
 			}

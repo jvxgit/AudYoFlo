@@ -160,7 +160,7 @@ CjvxConnectionMinHost::request_hidden_interface(jvxInterfaceType tp, jvxHandle**
 	case JVX_INTERFACE_UNIQUE_ID:
 		if (hdl)
 		{
-			*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxUniqueId*>(this));
+			*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxUniqueId*>(this));
 		}
 		break;
 
@@ -194,7 +194,7 @@ CjvxConnectionMinHost::return_hidden_interface(jvxInterfaceType tp, jvxHandle* h
 		}
 		break;
 	case JVX_INTERFACE_UNIQUE_ID:
-		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxUniqueId*>(this)))
+		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxUniqueId*>(this)))
 		{
 			res = JVX_NO_ERROR;
 		}

@@ -12,7 +12,7 @@ namespace AYF {
 
 template <class T>
 class CjvxDefaultInterfaceFactory: public T, public CjvxObject, public CjvxMinHost,
-	public IjvxUniqueId, public CjvxUniqueId
+	public AYF::IjvxUniqueId, public CjvxUniqueId
 {
 protected:
 	jvxBool hostReady = false;
@@ -24,7 +24,7 @@ public:
 		CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 	{
 		_common_set.theComponentType.unselected(JVX_COMPONENT_FACTORY_HOST);
-		_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxInterfaceFactory*>(this));
+		_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxInterfaceFactory*>(this));
 		_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	};
 

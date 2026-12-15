@@ -26,7 +26,7 @@
 namespace AYF {
 
 class CjvxDataConnectionsGroup: public IjvxDataConnectionGroup, public CjvxDataConnectionCommon,
-	public IjvxProperties, public CjvxProperties, 
+	public AYF::IjvxProperties, public CjvxProperties, 
 	public IjvxConfiguration,
 	public IjvxDataChainInterceptorReport,
 #ifdef JVX_BUFFERING_LOGFILE

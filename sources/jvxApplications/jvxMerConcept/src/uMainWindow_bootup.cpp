@@ -186,7 +186,7 @@ uMainWindow::initSystem(QApplication* hdlApp, char* clStr[], int clNum)
 
 	if(res == JVX_NO_ERROR)
 	{
-		IjvxProperties* theProps = NULL;
+		AYF::IjvxProperties* theProps = NULL;
 		AYF::IjvxObject* theObj = NULL;
 		jvxData container[JVX_STANDALONE_HOST_NUMBER_INPUT_CHANNELS];
 		jvxBool isValid = false;
@@ -267,7 +267,7 @@ uMainWindow::initializeHost()
 		jvxSize id = 0;
 		if(jvx_findPropertyDescriptor("jvx_component_path_str_list", &id, NULL, NULL, NULL))
 		{
-			IjvxProperties* theProps = NULL;
+			AYF::IjvxProperties* theProps = NULL;
 			jvxBool isValid = false;
 			res = this->involvedComponents.theHost.hHost->request_hidden_interface(JVX_INTERFACE_PROPERTIES, (jvxHandle**)&theProps);
 			if((res == JVX_NO_ERROR) && theProps)

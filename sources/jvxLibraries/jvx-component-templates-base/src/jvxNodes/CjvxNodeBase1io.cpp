@@ -10,7 +10,7 @@ CjvxNodeBase1io::CjvxNodeBase1io(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
 	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
-	_common_set.theInterfaceFactory = static_cast<IjvxInterfaceFactory*>(this);
+	_common_set.theInterfaceFactory = static_cast<AYF::IjvxInterfaceFactory*>(this);
 	forward_complain = true;
 	_common_set_ldslave.zeroCopyBuffering_cfg = true;
 	// jvx_test_settings::init_connect_icon_flex(&_common_set_node_params_1io);

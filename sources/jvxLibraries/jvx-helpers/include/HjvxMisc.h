@@ -187,7 +187,7 @@ jvxDataFormat JVX_DATAFORMAT_FROM_POINTER(jvxCBool* ptr);
 #define JVX_PROPERTY_DESCRIBE_ID(argId) ("Prop[" + jvx_size2String( argId) + "]")
 
 bool jvx_check_property_access_ok(jvxErrorType res, jvxAccessProtocol accProt, const std::string& context, IjvxAccessProperties* ac_prop, const std::string& loc, jvxBool acceptFail = false);
-bool jvx_check_property_access_ok(jvxErrorType res, jvxAccessProtocol accProt, const std::string& context, IjvxProperties* obj, const std::string& loc, jvxBool acceptFail = false);
+bool jvx_check_property_access_ok(jvxErrorType res, jvxAccessProtocol accProt, const std::string& context, AYF::IjvxProperties* obj, const std::string& loc, jvxBool acceptFail = false);
 bool jvx_check_property_access_ok(jvxErrorType res, jvxAccessProtocol accProt, const std::string& context, const std::string& compId, const std::string& loc, jvxBool acceptFail = false);
 
 #else
@@ -663,9 +663,9 @@ namespace jvx {
 		jvxErrorType genericDataBufferConvert(jvxHandle** bufsIn, jvxDataFormat formIn, jvxHandle** bufsOut, jvxDataFormat formOut, jvxSize nChans, jvxSize numElms);
 		jvxBool checkAllowTypeChange(jvxComponentType tpOld, jvxComponentType tpNew);
 
-		jvxBool translate_transfer_chain_get_properties(jvx::propertyCallCompactRefList* propCallCompact, IjvxProperties* prop_ptr);
+		jvxBool translate_transfer_chain_get_properties(jvx::propertyCallCompactRefList* propCallCompact, AYF::IjvxProperties* prop_ptr);
 
-		jvxErrorType set_property_sellst_entry_from_string(IjvxProperties* props, jvxCallManagerProperties callMan, const jPA& ident, const jPD& detail, const std::string& tokenRegExp, jvxSize cntSearch);
+		jvxErrorType set_property_sellst_entry_from_string(AYF::IjvxProperties* props, jvxCallManagerProperties callMan, const jPA& ident, const jPD& detail, const std::string& tokenRegExp, jvxSize cntSearch);
 
 		jvxApiConnectorList create_factoryConnectorList(IjvxConnectorFactory* theFac, jvxBool addressInput, jvxConnectorSelectType sel);
 

@@ -192,7 +192,7 @@ JVX_PROPERTIES_FORWARD_C_CALLBACK_EXECUTE_FULL(CjvxFullHost, on_change_runtime_p
 }
 
 jvxErrorType 
-CjvxFullHost::attach_property_submodule(const char* prefix, IjvxProperties* props)
+CjvxFullHost::attach_property_submodule(const char* prefix, AYF::IjvxProperties* props)
 {
 	jvxErrorType res = JVX_ERROR_INVALID_ARGUMENT;
 	if (props)
@@ -214,7 +214,7 @@ CjvxFullHost::attach_property_submodule(const char* prefix, IjvxProperties* prop
 }
 
 jvxErrorType 
-CjvxFullHost::detach_property_submodule(IjvxProperties* props)
+CjvxFullHost::detach_property_submodule(AYF::IjvxProperties* props)
 {
 	if (props)
 	{

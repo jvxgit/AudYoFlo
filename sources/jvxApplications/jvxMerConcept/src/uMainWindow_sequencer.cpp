@@ -328,7 +328,7 @@ uMainWindow::updateStateSequencer_outThread(jvxUInt64 event_mask, int sequenceId
 			(elm == JVX_SEQUENCER_TYPE_COMMAND_STD_PREPARE) && 
 			(tp == JVX_COMPONENT_AUDIO_DEVICE))
 		{
-			IjvxProperties* theProps = NULL;
+			AYF::IjvxProperties* theProps = NULL;
 			AYF::IjvxObject* theObj = NULL;
 			jvxData container[JVX_STANDALONE_HOST_NUMBER_INPUT_CHANNELS];
 			jvxBool isValid = false;

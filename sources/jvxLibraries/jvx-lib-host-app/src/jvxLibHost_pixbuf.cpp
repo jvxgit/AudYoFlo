@@ -98,7 +98,7 @@ jvxLibHost::pixbuffer_local_create_cb(
 			hostRef->involvedHost.hHost->request_object_selected_component(tdg->cpId, &theObj);
 			if (theObj)
 			{
-				IjvxProperties* props = reqInterfaceObj<IjvxProperties>(theObj);
+				AYF::IjvxProperties* props = reqInterfaceObj<AYF::IjvxProperties>(theObj);
 				if (props)
 				{
 					jvxInt32 val = 0;
@@ -217,7 +217,7 @@ jvxLibHost::pixbuffer_local_create_cb(
 					jvxErrorType res = props->install_property_reference(callGate, ptrRaw, ident);
 					JVX_ASSERT_PROPERTY_ACCESS_RETURN(res, propStr);
 
-					retInterfaceObj<IjvxProperties>(theObj, props);
+					retInterfaceObj<AYF::IjvxProperties>(theObj, props);
 				} // if (props)
 				else
 				{
@@ -292,7 +292,7 @@ jvxLibHost::pixbuffer_local_destroy_cb(int64_t texture_id, void* priv_data)
 	hostRef->involvedHost.hHost->request_object_selected_component(tdg->cpId, &theObj);
 	if (theObj)
 	{
-		IjvxProperties* props = reqInterfaceObj<IjvxProperties>(theObj);
+		AYF::IjvxProperties* props = reqInterfaceObj<AYF::IjvxProperties>(theObj);
 		if (props)
 		{
 			jvxCallManagerProperties callGate;
@@ -301,7 +301,7 @@ jvxLibHost::pixbuffer_local_destroy_cb(int64_t texture_id, void* priv_data)
 			jvx::propertyRawPointerType::CjvxRawPointerTypeExternal<jvxExternalBuffer> ptrRaw(tdg->lockHandle->v.swb, &tdg->lockHandle->v.swbValid,
 				tdg->lockHandle->v.swb->formFld);
 			props->uninstall_property_reference(callGate, ptrRaw, ident);
-			retInterfaceObj<IjvxProperties>(theObj, props);
+			retInterfaceObj<AYF::IjvxProperties>(theObj, props);
 		}
 		if (tdg->lockHandle)
 		{

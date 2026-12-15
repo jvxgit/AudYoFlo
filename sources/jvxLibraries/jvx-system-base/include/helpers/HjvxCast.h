@@ -56,7 +56,7 @@ jvxInterfaceType getInterfaceType()
 	{
 		tp = JVX_INTERFACE_CONFIGURATION;
 	}
-	else if (std::is_same<T, IjvxProperties>::value)
+	else if (std::is_same<T, AYF::IjvxProperties>::value)
 	{
 		tp = JVX_INTERFACE_PROPERTIES;
 	}
@@ -76,7 +76,7 @@ jvxInterfaceType getInterfaceType()
 	{
 		tp = JVX_INTERFACE_PROPERTY_POOL;
 	}
-	else if (std::is_same<T, IjvxSchedule>::value)
+	else if (std::is_same<T, AYF::IjvxSchedule>::value)
 	{
 		tp = JVX_INTERFACE_SCHEDULE;
 	}
@@ -94,7 +94,7 @@ jvxInterfaceType getInterfaceType()
 		tp = JVX_INTERFACE_EVENTLOOP;
 	}
 #endif
-	else if (std::is_same<T, IjvxPackage>::value)
+	else if (std::is_same<T, AYF::IjvxPackage>::value)
 	{
 		tp = JVX_INTERFACE_PACKAGE;
 	}
@@ -113,7 +113,7 @@ jvxInterfaceType getInterfaceType()
 		tp = JVX_INTERFACE_QT_WIDGET_UI;
 	}
 	*/
-	else if (std::is_same<T, IjvxBinaryFastDataControl>::value)
+	else if (std::is_same<T, AYF::IjvxBinaryFastDataControl>::value)
 	{
 		tp = JVX_INTERFACE_BINARY_FAST_DATA_CONTROL;
 	}
@@ -127,7 +127,7 @@ jvxInterfaceType getInterfaceType()
 	{
 		tp = JVX_INTERFACE_REMOTE_CALL_ASYNC;
 	}
-	else if (std::is_same<T, IjvxPrintf>::value)
+	else if (std::is_same<T, AYF::IjvxPrintf>::value)
 	{
 		tp = JVX_INTERFACE_PRINTF;
 	}
@@ -189,7 +189,7 @@ template <typename T>
 T* reqInterfaceObj(AYF::IjvxObject* obj)
 {
 	T* theif = nullptr;
-	IjvxInterfaceFactory* ifac = nullptr;
+	AYF::IjvxInterfaceFactory* ifac = nullptr;
 	obj->interface_factory(&ifac);
 	if (ifac)
 	{
@@ -214,7 +214,7 @@ void retInterface(AYF::IjvxHiddenInterface* refObj, T* theif)
 template <typename T>
 void retInterfaceObj(AYF::IjvxObject* obj, T* theif)
 {
-	IjvxInterfaceFactory* ifac = nullptr;
+	AYF::IjvxInterfaceFactory* ifac = nullptr;
 	obj->interface_factory(&ifac);
 	if (ifac)
 	{

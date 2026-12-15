@@ -5,7 +5,7 @@
 
 namespace AYF {
 
-class CjvxObjectMin : public IjvxProperties_report
+class CjvxObjectMin : public AYF::IjvxProperties_report
 {
 protected:
 	struct commonSetTypeMin

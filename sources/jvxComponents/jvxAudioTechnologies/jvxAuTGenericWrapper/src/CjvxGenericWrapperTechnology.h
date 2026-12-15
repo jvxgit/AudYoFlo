@@ -54,7 +54,7 @@ private:
 		std::string entrySelect = "";
 		std::string entrySelectDefault = "";
 		IjvxTechnology* theSelectedTech = nullptr;
-		IjvxProperties* theSelectedTechProps = nullptr;
+		AYF::IjvxProperties* theSelectedTechProps = nullptr;
 	} ;
 
 	runtimeT runtime;

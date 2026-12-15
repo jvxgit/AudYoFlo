@@ -348,7 +348,7 @@ CjvxObject::_return_hidden_interface(jvxInterfaceType tp, jvxHandle* hdl)
 // =========================================================================
 
 jvxErrorType
-CjvxObject::_interface_factory(IjvxInterfaceFactory** refOnReturn)
+CjvxObject::_interface_factory(AYF::IjvxInterfaceFactory** refOnReturn)
 {
 	if (refOnReturn)
 	{

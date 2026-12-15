@@ -20,7 +20,7 @@ CjvxHostInteraction::~CjvxHostInteraction()
 
 jvxErrorType
 CjvxHostInteraction::_add_external_component(CjvxObject* meObj,
-	AYF::IjvxObject* theObj, IjvxGlobalInstance* theGlob, const char* locationDescription, jvxBool allowMultipleInstance,
+	AYF::IjvxObject* theObj, AYF::IjvxGlobalInstance* theGlob, const char* locationDescription, jvxBool allowMultipleInstance,
 	jvxInitObject_tp funcInit, jvxTerminateObject_tp funcTerm)
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -529,7 +529,7 @@ CjvxHostInteraction::loadAllComponents(jvxBool do_unload_dlls, std::vector<std::
 					if (dllHandle)
 					{
 						AYF::IjvxObject* newObjEnter = NULL;
-						IjvxGlobalInstance* newGlobInstEnter = NULL;
+						AYF::IjvxGlobalInstance* newGlobInstEnter = NULL;
 						jvxInitObject_tp funcInitEnter = NULL;
 						jvxTerminateObject_tp funcTermEnter = NULL;
 						jvxDllProperties_tp funcDllsProps = NULL;
@@ -644,18 +644,18 @@ CjvxHostInteraction::loadAllComponents(jvxBool do_unload_dlls, std::vector<std::
 								jvxSize numTryAdd = 1;
 								jvxSize numAdded = 0;
 
-								IjvxPackage* thePack = nullptr;
+								AYF::IjvxPackage* thePack = nullptr;
 								jvxComponentIdentification tpCheck = tpEnter;
 								jvxBool isPackageMainComponent = true;
 								AYF::IjvxObject* newObjAdd = newObjEnter;
 								jvxInitObject_tp funcInitAdd = funcInitEnter;
 								jvxTerminateObject_tp funcTermAdd = funcTermEnter;
 								jvxHandle* specCompAdd = specCompEnter;
-								IjvxGlobalInstance* newGlobInstAdd = newGlobInstEnter;
+								AYF::IjvxGlobalInstance* newGlobInstAdd = newGlobInstEnter;
 								jvxBool allowMultipleObjectsAdd = allowMultipleObjectsEnter;
 
 								jvxApiString descriptionComponentPackage;
-								thePack = reqInterfaceObj<IjvxPackage>(newObjEnter);
+								thePack = reqInterfaceObj<AYF::IjvxPackage>(newObjEnter);
 								if (thePack)
 								{
 									jvxSize numCompsPackage = 0;
@@ -1208,7 +1208,7 @@ CjvxHostInteraction::_trigger_external_factory(IjvxExternalModuleFactory* oneMod
 
 jvxErrorType 
 CjvxHostInteraction::fwd_add_external_component(CjvxObject* meObj,
-	AYF::IjvxObject* theObj, IjvxGlobalInstance* theGlob, const char* locationDescription, jvxBool allowMultipleInstance,
+	AYF::IjvxObject* theObj, AYF::IjvxGlobalInstance* theGlob, const char* locationDescription, jvxBool allowMultipleInstance,
 	jvxInitObject_tp funcInit, jvxTerminateObject_tp funcTerm, jvxComponentType tp)
 {
 	return JVX_ERROR_ELEMENT_NOT_FOUND;
@@ -1222,8 +1222,8 @@ CjvxHostInteraction::fwd_remove_external_component(CjvxObject* meObj, AYF::IjvxO
 jvxErrorType 
 CjvxHostInteraction::fwd_load_all_components(jvxComponentType tp,
 	jvxHandle* specCompAdd, jvxBool allowMultipleObjectsAdd,
-	AYF::IjvxObject* newObjAdd, IjvxGlobalInstance* newGlobInstAdd,
-	IjvxPackage* thePack, jvxSize thePackIdx,
+	AYF::IjvxObject* newObjAdd, AYF::IjvxGlobalInstance* newGlobInstAdd,
+	AYF::IjvxPackage* thePack, jvxSize thePackIdx,
 	const std::string& fileName,
 	jvxInitObject_tp funcInitAdd, jvxTerminateObject_tp funcTermAdd,
 	JVX_HMODULE dllHandle, jvxBitField dllProps, jvxSize& numAdded)

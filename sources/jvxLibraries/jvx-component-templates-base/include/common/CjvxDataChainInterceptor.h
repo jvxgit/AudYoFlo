@@ -21,7 +21,7 @@ protected:
 	IjvxConnectorFactory* myParent = nullptr;
 	
 	IjvxToolsHost* toolsHost = nullptr;
-	IjvxUniqueId* uniqueId = nullptr;
+	AYF::IjvxUniqueId* uniqueId = nullptr;
 
 	IjvxConnectorBridge* conn_in = nullptr;
 	IjvxConnectorBridge* conn_out = nullptr;

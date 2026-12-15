@@ -203,7 +203,7 @@ jvxBool checkComponentType(jvxComponentType tp, jvxBool skipAssert = false)
 		break;
 		
 	case JVX_COMPONENT_PACKAGE:
-		if (std::is_same<T, IjvxPackage>::value)
+		if (std::is_same<T, AYF::IjvxPackage>::value)
 		{
 			result = true;
 		}

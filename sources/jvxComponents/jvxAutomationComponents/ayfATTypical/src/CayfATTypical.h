@@ -11,7 +11,7 @@
 #include "pcg_exports_automation.h"
 
 class CayfATTypical : public CjvxAutomationReportConnect,
-	public IjvxProperties, public AYF::CjvxProperties, 
+	public AYF::IjvxProperties, public AYF::CjvxProperties, 
 	public IjvxConfiguration,
 	public genATTypical
 {
@@ -65,7 +65,7 @@ public:
 		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
 
 	// ===========================================================================================
-	jvxErrorType prepareAudioTechnologyOnStateSwitch(jvxStateSwitch ss, IjvxProperties* theProp, const std::string& lookforAudioTechWC);
+	jvxErrorType prepareAudioTechnologyOnStateSwitch(jvxStateSwitch ss, AYF::IjvxProperties* theProp, const std::string& lookforAudioTechWC);
 
 };
 

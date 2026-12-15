@@ -182,7 +182,7 @@ private:
 			std::vector<jvxSize> outputChannelMapper_hwrev;
 		} channelMappings;
 
-		IjvxProperties* theProps;
+		AYF::IjvxProperties* theProps;
 
 		struct
 		{
@@ -548,7 +548,7 @@ public:
 		jvxCallManagerProperties& callGate,
 		jvx::propertyDescriptor::IjvxPropertyDescriptor* descr,
 		const jvx::propertyAddress::IjvxPropertyAddress& idProp,
-		std::function<jvxErrorType(IjvxProperties* theProps, const jvx::propertyAddress::IjvxPropertyAddress& ident)> func,
+		std::function<jvxErrorType(AYF::IjvxProperties* theProps, const jvx::propertyAddress::IjvxPropertyAddress& ident)> func,
 		std::function<void(jvx::propertyDescriptor::CjvxPropertyDescriptorFull* dnms,
 			jvx::propertyDescriptor::CjvxPropertyDescriptorMin* nmin)> funcSuccess);
 

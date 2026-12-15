@@ -21,7 +21,7 @@ namespace CayfAutomationModules
 			const std::string& modName,
 			const std::string& description,
 			jvxReportCommandRequest req,
-			IjvxProperties* props) = 0;
+			AYF::IjvxProperties* props) = 0;
 		
 		virtual jvxErrorType allow_master_connect(
 			jvxSize purposeId, jvxComponentIdentification tpIdTrigger) = 0;

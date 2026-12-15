@@ -36,7 +36,7 @@ jvxLibHost::boot_initialize_specific(jvxApiString* errloc)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	// ==========================================================================================
-	IjvxProperties* theProps = NULL;
+	AYF::IjvxProperties* theProps = NULL;
 	jvxSize i, cnt;
 	// char descriptionComponent[JVX_MAXSTRING];
 	jvxCallManagerProperties callGate;
@@ -77,7 +77,7 @@ jvxLibHost::boot_initialize_specific(jvxApiString* errloc)
 	jvxErrorType resL = involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_PROPERTY_ATTACH, (jvxHandle**)&thePropExp);
 	if (thePropExp)
 	{
-		thePropExp->attach_property_submodule("frontend_hooks", static_cast<IjvxProperties*>(this));
+		thePropExp->attach_property_submodule("frontend_hooks", static_cast<AYF::IjvxProperties*>(this));
 		involvedComponents.theHost.hFHost->return_hidden_interface(JVX_INTERFACE_PROPERTY_ATTACH, (jvxHandle*)thePropExp);
 		thePropExp = nullptr;
 	}
@@ -446,7 +446,7 @@ jvxLibHost::shutdown_terminate_specific(jvxApiString* errloc)
 	resL = involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_PROPERTY_ATTACH, (jvxHandle**)&thePropExp);
 	if (thePropExp)
 	{
-		thePropExp->detach_property_submodule(static_cast<IjvxProperties*>(this));
+		thePropExp->detach_property_submodule(static_cast<AYF::IjvxProperties*>(this));
 		involvedComponents.theHost.hFHost->return_hidden_interface(JVX_INTERFACE_PROPERTY_ATTACH, (jvxHandle*)thePropExp);
 		thePropExp = nullptr;
 	}
@@ -456,7 +456,7 @@ jvxLibHost::shutdown_terminate_specific(jvxApiString* errloc)
 	if (sysRefPtr)
 	{
 		jvxNativeHostSysPointers* ptrSetNull = nullptr;
-		IjvxProperties* theProps = nullptr;
+		AYF::IjvxProperties* theProps = nullptr;
 		jvxErrorType res = involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_PROPERTIES, (jvxHandle**)&theProps);
 		if ((res == JVX_NO_ERROR) && theProps)
 		{

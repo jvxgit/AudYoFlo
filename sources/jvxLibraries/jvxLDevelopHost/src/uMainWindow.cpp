@@ -144,7 +144,7 @@ uMainWindow::request_command_inThread(CjvxReportCommandRequest* request)
 	jvxComponentIdentification cp;
 	jvxCBitField prio = 0;
 	AYF::IjvxObject* theObj = NULL;
-	IjvxInterfaceFactory* theFac = NULL;
+	AYF::IjvxInterfaceFactory* theFac = NULL;
 	jvxComponentIdentification cpId = request->origin();
 	jvxSize schedId = JVX_SIZE_UNSELECTED;
 	jvxErrorType resL = JVX_NO_ERROR;
@@ -181,7 +181,7 @@ uMainWindow::request_command_inThread(CjvxReportCommandRequest* request)
 					theObj->interface_factory(&theFac);
 					if (theFac)
 					{
-						IjvxSchedule* theSchedule = NULL;
+						AYF::IjvxSchedule* theSchedule = NULL;
 						theFac->request_hidden_interface(JVX_INTERFACE_SCHEDULE, reinterpret_cast<jvxHandle**>(&theSchedule));
 						if (theSchedule)
 						{

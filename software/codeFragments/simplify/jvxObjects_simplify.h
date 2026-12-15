@@ -109,7 +109,7 @@ virtual jvxErrorType JVX_CALLINGCONVENTION request_unique_object_id(jvxSize* uId
 	return _request_unique_object_id(uId);
 };
 
-virtual jvxErrorType JVX_CALLINGCONVENTION interface_factory(IjvxInterfaceFactory** facOnRet) override
+virtual jvxErrorType JVX_CALLINGCONVENTION interface_factory(AYF::IjvxInterfaceFactory** facOnRet) override
 {
 	return(_interface_factory(facOnRet));
 };

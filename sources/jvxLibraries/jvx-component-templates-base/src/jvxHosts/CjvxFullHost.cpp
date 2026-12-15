@@ -52,7 +52,7 @@ CjvxFullHost::CjvxFullHost(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 	myUniqueIdSelf = 1;
 	hostUniqueId = myUniqueIdSelf + 1;
 
-	_common_set.theInterfaceFactory = static_cast<IjvxInterfaceFactory*>(this);
+	_common_set.theInterfaceFactory = static_cast<AYF::IjvxInterfaceFactory*>(this);
 
 	this->_set_unique_descriptor("main host");
 
@@ -61,7 +61,7 @@ CjvxFullHost::CjvxFullHost(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 	// Create these reference to drive the mixin classes corectly
 	// ===========================================================================
 	datConns = static_cast<IjvxDataConnections*>(this);
-	uIdInst = static_cast<IjvxUniqueId*>(this);
+	uIdInst = static_cast<AYF::IjvxUniqueId*>(this);
 	hIfRef = static_cast<AYF::IjvxHiddenInterface*>(this);
 	myObjectRef_ = static_cast<AYF::IjvxObject*>(this);
 	loggerRef = static_cast<CjvxObjectLog*>(this);

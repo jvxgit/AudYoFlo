@@ -20,7 +20,7 @@ void
 CjvxWebControlNode::right_before_start()
 {
 	jvxCallManagerProperties callGate;
-	IjvxProperties* props = reqInterfaceObj<IjvxProperties>(webServ.objPtr);
+	AYF::IjvxProperties* props = reqInterfaceObj<AYF::IjvxProperties>(webServ.objPtr);
 	if (props)
 	{
 		
@@ -32,7 +32,7 @@ CjvxWebControlNode::right_before_start()
 		assert(res == JVX_NO_ERROR);
 		res = props->set_property(callGate, jPRFS(&genAppCtrWeb_device::werbserver_config.www_numthreads.value), jPAD("/wwwNumberThreads"));
 		assert(res == JVX_NO_ERROR);
-		retInterfaceObj<IjvxProperties>(webServ.objPtr, props);
+		retInterfaceObj<AYF::IjvxProperties>(webServ.objPtr, props);
 	}
 }
 

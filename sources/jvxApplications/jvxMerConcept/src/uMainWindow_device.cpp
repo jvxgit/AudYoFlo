@@ -6,7 +6,7 @@ uMainWindow::prepareChannels(jvxStandaloneHostState targetState)
 	jvxSize i;
 	jvxSize numChannels = 0;
 	jvxSize numChannelsListen = 0;
-	IjvxProperties* theProps = NULL;
+	AYF::IjvxProperties* theProps = NULL;
 	AYF::IjvxObject* theObj = NULL;
 	jvxErrorType res = this->involvedComponents.theHost.hHost->request_hidden_interface_component(JVX_COMPONENT_AUDIO_DEVICE, JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle**>(&theProps));
 	if((res == JVX_NO_ERROR) && theProps)

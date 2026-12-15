@@ -89,7 +89,7 @@ CjvxPixBufPlotRendering::publish_frame(const uint8_t* rgba, uint32_t w, uint32_t
 // ==========================================================================================
 
 static jvxErrorType
-pixbuf_plot_read_size(IjvxProperties* props, const std::string& propName, jvxSize& val)
+pixbuf_plot_read_size(AYF::IjvxProperties* props, const std::string& propName, jvxSize& val)
 {
 	jvxCallManagerProperties callGate;
 	jPAD ident(propName.c_str());
@@ -99,7 +99,7 @@ pixbuf_plot_read_size(IjvxProperties* props, const std::string& propName, jvxSiz
 }
 
 static jvxErrorType
-pixbuf_plot_read_int16(IjvxProperties* props, const std::string& propName, jvxInt16& val)
+pixbuf_plot_read_int16(AYF::IjvxProperties* props, const std::string& propName, jvxInt16& val)
 {
 	jvxCallManagerProperties callGate;
 	jPAD ident(propName.c_str());
@@ -109,7 +109,7 @@ pixbuf_plot_read_int16(IjvxProperties* props, const std::string& propName, jvxIn
 }
 
 static jvxErrorType
-pixbuf_plot_read_selection(IjvxProperties* props, const std::string& propName, jvxSelectionList& val)
+pixbuf_plot_read_selection(AYF::IjvxProperties* props, const std::string& propName, jvxSelectionList& val)
 {
 	jvxCallManagerProperties callGate;
 	jPAD ident(propName.c_str());
@@ -318,7 +318,7 @@ jvxLibHost::pixbuffer_plot_install(CjvxPixBufPlotRendering* conn)
 		return JVX_ERROR_ELEMENT_NOT_FOUND;
 	}
 
-	IjvxProperties* props = reqInterfaceObj<IjvxProperties>(theObj);
+	AYF::IjvxProperties* props = reqInterfaceObj<AYF::IjvxProperties>(theObj);
 	if (props == nullptr)
 	{
 		involvedHost.hHost->return_object_selected_component(conn->cpId, theObj);
@@ -456,7 +456,7 @@ jvxLibHost::pixbuffer_plot_install(CjvxPixBufPlotRendering* conn)
 		}
 	}
 
-	retInterfaceObj<IjvxProperties>(theObj, props);
+	retInterfaceObj<AYF::IjvxProperties>(theObj, props);
 	involvedHost.hHost->return_object_selected_component(conn->cpId, theObj);
 	return res;
 }
@@ -480,7 +480,7 @@ jvxLibHost::pixbuffer_plot_uninstall(CjvxPixBufPlotRendering* conn)
 	involvedHost.hHost->request_object_selected_component(conn->cpId, &theObj);
 	if (theObj)
 	{
-		IjvxProperties* props = reqInterfaceObj<IjvxProperties>(theObj);
+		AYF::IjvxProperties* props = reqInterfaceObj<AYF::IjvxProperties>(theObj);
 		if (props)
 		{
 			jvxCallManagerProperties callGate;
@@ -488,7 +488,7 @@ jvxLibHost::pixbuffer_plot_uninstall(CjvxPixBufPlotRendering* conn)
 			jvx::propertyRawPointerType::CjvxRawPointerTypeExternal<jvxExternalBuffer> ptrRaw(conn->buf, &conn->bufValid,
 				conn->buf->formFld);
 			res = props->uninstall_property_reference(callGate, ptrRaw, ident);
-			retInterfaceObj<IjvxProperties>(theObj, props);
+			retInterfaceObj<AYF::IjvxProperties>(theObj, props);
 		}
 		involvedHost.hHost->return_object_selected_component(conn->cpId, theObj);
 	}

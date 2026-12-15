@@ -225,7 +225,7 @@ CjvxSignalProcessingTechnologySocket::request_hidden_interface(jvxInterfaceType 
 {
 	if (tp == JVX_INTERFACE_SCHEDULE)
 	{
-		*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxSchedule*>(this));
+		*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxSchedule*>(this));
 		return JVX_NO_ERROR;
 	}
 	return AYF::CjvxTemplateTechnology<CjvxSignalProcessingDeviceSocket>::request_hidden_interface(tp, hdl);
@@ -236,7 +236,7 @@ CjvxSignalProcessingTechnologySocket::return_hidden_interface(jvxInterfaceType t
 {
 	if (tp == JVX_INTERFACE_SCHEDULE)
 	{
-		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxSchedule*>(this)))
+		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxSchedule*>(this)))
 		{
 			return JVX_NO_ERROR;
 		}

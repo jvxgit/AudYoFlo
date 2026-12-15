@@ -76,7 +76,7 @@ jvxDataFormat JVX_DATAFORMAT_FROM_POINTER(jvxCBool* ptr)
 
 #ifdef JVX_PROPERTY_ACCESS_CHECK_VERBOSE 
 
-bool jvx_check_property_access_ok(jvxErrorType res, jvxAccessProtocol accProt, const std::string& context, IjvxProperties* props, const std::string& loc, jvxBool acceptFail)
+bool jvx_check_property_access_ok(jvxErrorType res, jvxAccessProtocol accProt, const std::string& context, AYF::IjvxProperties* props, const std::string& loc, jvxBool acceptFail)
 {
 	bool result = (res == JVX_NO_ERROR);
 	// Invalid is also a valid return value!
@@ -4941,7 +4941,7 @@ namespace jvx {
 			return res;
 		}	
 
-		jvxBool translate_transfer_chain_get_properties(jvx::propertyCallCompactRefList* propCallCompact, IjvxProperties* prop_ptr)
+		jvxBool translate_transfer_chain_get_properties(jvx::propertyCallCompactRefList* propCallCompact, AYF::IjvxProperties* prop_ptr)
 		{
 			jvxBool atLeastOnePropertyIsOpen = false;
 
@@ -4965,7 +4965,7 @@ namespace jvx {
 			return atLeastOnePropertyIsOpen;
 		}
 
-		jvxErrorType set_property_sellst_entry_from_string(IjvxProperties* props, jvxCallManagerProperties callMan, const jPA& ident, const jPD& detail, const std::string& tokenRegExp, jvxSize cntSearch)
+		jvxErrorType set_property_sellst_entry_from_string(AYF::IjvxProperties* props, jvxCallManagerProperties callMan, const jPA& ident, const jPD& detail, const std::string& tokenRegExp, jvxSize cntSearch)
 		{
 			jvxSize i;
 			jvxSelectionList selLst;

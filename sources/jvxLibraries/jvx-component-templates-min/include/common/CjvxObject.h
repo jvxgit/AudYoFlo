@@ -63,7 +63,7 @@ protected:
 
 		// The following references are typically set in the objects activate function, CjvxObject.cpp, CjvxObject::_activate()
 		IjvxToolsHost* theToolsHost = nullptr;	
-		IjvxUniqueId* theUniqueId = nullptr;
+		AYF::IjvxUniqueId* theUniqueId = nullptr;
 		IjvxReport* theReport = nullptr;
 
 		AYF::IjvxObject* thisisme = nullptr;
@@ -87,7 +87,7 @@ protected:
 		std::string reasonnotready;
 		jvxBool iamalive = false;
 		
-		IjvxInterfaceFactory* theInterfaceFactory = nullptr;
+		AYF::IjvxInterfaceFactory* theInterfaceFactory = nullptr;
 	};
 	
 	commonSetType _common_set;
@@ -132,7 +132,7 @@ public:
 	 jvxErrorType _return_hidden_interface(jvxInterfaceType tp, jvxHandle* hdl);
 
 	 // =========================================================================
-	// Interface IjvxSystemStatus
+	// Interface AYF::IjvxSystemStatus
 	// =========================================================================
 	 jvxErrorType _system_ready();
 	 jvxErrorType _system_about_to_shutdown();
@@ -152,7 +152,7 @@ public:
 
 	// =========================================================================
 
-	jvxErrorType _interface_factory(IjvxInterfaceFactory** ref);
+	jvxErrorType _interface_factory(AYF::IjvxInterfaceFactory** ref);
 
 
 	// ===========================================================================
@@ -244,7 +244,7 @@ public:
 
 #define  JVX_OBJECT_ASSIGN_BASIC_REFERENCES \
 	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this); \
-	_common_set.theInterfaceFactory = static_cast<IjvxInterfaceFactory*>(this);
+	_common_set.theInterfaceFactory = static_cast<AYF::IjvxInterfaceFactory*>(this);
 
 #define JVX_DECLARE_OBJECT_REFERENCES(COMP_TP, COMP_IF) \
 	_common_set.theComponentType.unselected(COMP_TP); \
