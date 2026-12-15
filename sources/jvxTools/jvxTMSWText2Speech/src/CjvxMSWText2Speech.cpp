@@ -40,7 +40,7 @@ CjvxMSWText2Speech::~CjvxMSWText2Speech()
 }
 
 jvxErrorType 
-CjvxMSWText2Speech::initialize(IjvxHiddenInterface* hostRef)
+CjvxMSWText2Speech::initialize(AYF::IjvxHiddenInterface* hostRef)
 {	
 	jvxErrorType res = AYF::CjvxObject::_initialize(hostRef);
 	

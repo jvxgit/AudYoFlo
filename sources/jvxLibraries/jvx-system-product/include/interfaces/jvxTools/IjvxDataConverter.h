@@ -7,7 +7,7 @@ public:
 
 	virtual JVX_CALLINGCONVENTION ~IjvxDataConverter(){};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxHiddenInterface* hostRef) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxHiddenInterface* hostRef) = 0;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION prepare(jvxDataFormat inputFormat, jvxDataFormat outputFormat) = 0;
 	

@@ -21,7 +21,7 @@ CjvxDataConverter::~CjvxDataConverter()
 }
 
 jvxErrorType 
-	CjvxDataConverter::initialize(IjvxHiddenInterface* hostRef)
+	CjvxDataConverter::initialize(AYF::IjvxHiddenInterface* hostRef)
 {
 	jvxErrorType res = AYF::CjvxObject::_initialize(hostRef);
 	if(res == JVX_NO_ERROR)

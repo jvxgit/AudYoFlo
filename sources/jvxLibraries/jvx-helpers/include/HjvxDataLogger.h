@@ -51,7 +51,7 @@ public:
 	jvxErrorType _format_elements_line(jvxDataFormat& format, jvxSize lineNo);
 	jvxErrorType _number_entries_line(jvxInt64& numAddedDataChunks, jvxSize lineNo);
 	jvxErrorType _number_entries_failed_line(jvxInt64& numDatachunksFailed, jvxSize lineNo);
-	jvxErrorType _start(const std::string& filename, std::vector<std::string>& errMessages, IjvxHiddenInterface* hostRef);
+	jvxErrorType _start(const std::string& filename, std::vector<std::string>& errMessages, AYF::IjvxHiddenInterface* hostRef);
 
 	// All available in state JVX_STATE_PROCESSING
 	jvxErrorType _field_reference(jvxSize idxLine, jvxByte** field, jvxSize* numElms = NULL);

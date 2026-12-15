@@ -15,7 +15,7 @@ CjvxMexCalls::~CjvxMexCalls()
 }
 
 jvxErrorType
-CjvxMexCalls::select(IjvxHiddenInterface* theHost, AYF::CjvxProperties* theProps, const char* c_postfix, const char* componentName)
+CjvxMexCalls::select(AYF::IjvxHiddenInterface* theHost, AYF::CjvxProperties* theProps, const char* c_postfix, const char* componentName)
 {
 	CjvxMexCalls_prv* prv = reinterpret_cast<CjvxMexCalls_prv*>(theSubclass);
 

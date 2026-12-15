@@ -28,7 +28,7 @@ public:
 	// =====================================================================================
 	// Interface API
 	// =====================================================================================
-	virtual jvxErrorType initialize(IjvxHiddenInterface* hostRef) override;
+	virtual jvxErrorType initialize(AYF::IjvxHiddenInterface* hostRef) override;
 	virtual jvxErrorType terminate() override;
 	virtual void configure(const char* logTagModule, jvxLogLevel lev) override;
 	virtual std::ostream* log_str() override;

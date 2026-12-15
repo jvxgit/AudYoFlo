@@ -25,7 +25,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION  postprocess() = 0;
 
 	//! API: Initialize the objects
-	virtual jvxErrorType JVX_CALLINGCONVENTION  initialize(IjvxHiddenInterface * hostRef) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION  initialize(AYF::IjvxHiddenInterface * hostRef) = 0;
 
 	//! API: Terminate the objects, opposite of initialize
 	virtual jvxErrorType JVX_CALLINGCONVENTION  terminate() = 0;

@@ -222,7 +222,7 @@ private:
 
 
 	IjvxMinHost* minHostRef = nullptr; 
-	IjvxHiddenInterface* hostRef = nullptr;
+	AYF::IjvxHiddenInterface* hostRef = nullptr;
 
 	jvxSize uId_process = JVX_SIZE_UNSELECTED;
 
@@ -253,7 +253,7 @@ private:
 	ayfTextIoStatus txtMessageStatus = ayfTextIoStatus::AYF_TEXT_IO_STATUS_INIT;
 
 	myLocalHost* locHost = nullptr;
-	IjvxHiddenInterface* localAllocatedHost = nullptr;
+	AYF::IjvxHiddenInterface* localAllocatedHost = nullptr;
 
 	struct
 	{
@@ -275,7 +275,7 @@ public:
 		jvxBool doNotLoadProxy = false);
 	static jvxErrorType unpopulateBindingRefs();
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxHiddenInterface* hostRef) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxHiddenInterface* hostRef) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxMinHost* hostRef, IjvxConfigProcessor* confProc, const std::string& realRegName);
 	
 	virtual jvxErrorType JVX_CALLINGCONVENTION terminate()override;
@@ -473,8 +473,8 @@ public:
 	virtual jvxErrorType allocate_nodes(ayfConnectArgAllocateDeallocate& arg /*AYF::IjvxObject*& mainObj, std::list< AYF::IjvxObject*>& subsequentComponents, void_pvoid_callback ptr_callback_multipurpose = NULL, void* prv_callback_multipurpose = NULL */) = 0;
 	virtual jvxErrorType deallocate_nodes(ayfConnectArgAllocateDeallocate& arg /*AYF::IjvxObject*& mainObj, std::list< AYF::IjvxObject*>& subsequentComponents, void_pvoid_callback ptr_callback_multipurpose = NULL, void* prv_callback_multipurpose = NULL */) = 0;
 
-	virtual jvxErrorType on_node_state_switch(IjvxHiddenInterface* hostRef, IjvxNode* node, jvxStateSwitch sw);
-	virtual jvxErrorType before_node_state_switch(IjvxHiddenInterface* hostRef, IjvxNode* node, jvxStateSwitch sw);
+	virtual jvxErrorType on_node_state_switch(AYF::IjvxHiddenInterface* hostRef, IjvxNode* node, jvxStateSwitch sw);
+	virtual jvxErrorType before_node_state_switch(AYF::IjvxHiddenInterface* hostRef, IjvxNode* node, jvxStateSwitch sw);
 	// virtual jvxErrorType on_entry_node_started() { return JVX_NO_ERROR; };
 
 	jvxErrorType passConfigSection(IjvxSimpleNode* node, const std::string& moduleName);

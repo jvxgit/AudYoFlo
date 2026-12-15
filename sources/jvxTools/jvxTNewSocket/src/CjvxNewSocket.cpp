@@ -24,7 +24,7 @@ CjvxNewSocket::~CjvxNewSocket()
 }
 
 jvxErrorType 
-CjvxNewSocket::initialize(IjvxHiddenInterface* hostRef, jvxHandle* priv, jvxConnectionPrivateTypeEnum whatsthis)
+CjvxNewSocket::initialize(AYF::IjvxHiddenInterface* hostRef, jvxHandle* priv, jvxConnectionPrivateTypeEnum whatsthis)
 {	
 	jvxErrorType res = AYF::CjvxObject::_initialize();
 	jvxSize numPorts = 0;

@@ -8,10 +8,10 @@ public:
 	virtual JVX_CALLINGCONVENTION ~IjvxEventLoop_frontend(){};
 	
 	//! Register additional command line arguments 
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_register_fe_commandline(IjvxCommandLine* comLine) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_register_fe_commandline(AYF::IjvxCommandLine* comLine) = 0;
 	
 	//! Read out those command line arguments
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_readout_fe_commandline(IjvxCommandLine* comLine) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_readout_fe_commandline(AYF::IjvxCommandLine* comLine) = 0;
 
 	//! This indicates an incoming request from the event loop. Backends can trigger calls to frontends.
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_process_event(TjvxEventLoopElement* theQueueElement) = 0;
@@ -41,9 +41,9 @@ JVX_INTERFACE IjvxEventLoop_backend
 public:
 	virtual JVX_CALLINGCONVENTION ~IjvxEventLoop_backend(){};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_register_be_commandline(IjvxCommandLine* comLine) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_register_be_commandline(AYF::IjvxCommandLine* comLine) = 0;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_readout_be_commandline(IjvxCommandLine* comLine) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_readout_be_commandline(AYF::IjvxCommandLine* comLine) = 0;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION process_event(TjvxEventLoopElement* theQueueElement) = 0;
 
@@ -57,7 +57,7 @@ public:
 	virtual JVX_CALLINGCONVENTION ~IjvxEventLoop(){};
 		
 	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(
-		IjvxHiddenInterface* theHost,
+		AYF::IjvxHiddenInterface* theHost,
 		jvxSize maxNum_lowprioqueue,
 		jvxSize maxNum_highprioqueue,
 		jvxSize maxNum_timerqueue,

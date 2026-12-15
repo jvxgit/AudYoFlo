@@ -1861,13 +1861,13 @@ CjvxNetworkMasterDevice::update_parameters(jvxBool isConnected)
 }
 
 jvxErrorType 
-CjvxNetworkMasterDevice::report_register_be_commandline(IjvxCommandLine* comLine)
+CjvxNetworkMasterDevice::report_register_be_commandline(AYF::IjvxCommandLine* comLine)
 {
 	return JVX_NO_ERROR;
 }
 
 jvxErrorType
-CjvxNetworkMasterDevice::report_readout_be_commandline(IjvxCommandLine* comLine)
+CjvxNetworkMasterDevice::report_readout_be_commandline(AYF::IjvxCommandLine* comLine)
 {
 	return JVX_NO_ERROR;
 }

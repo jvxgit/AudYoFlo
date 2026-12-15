@@ -8,7 +8,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_properties_modified(const char* props_set) = 0;
 };
 
-JVX_INTERFACE IjvxProperties: public IjvxInterfaceReference
+JVX_INTERFACE IjvxProperties: public AYF::IjvxInterfaceReference
 {
 public:
 

@@ -34,7 +34,7 @@ public:
 	// Interface API
 	// =====================================================================================
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxHiddenInterface* theHostRef)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxHiddenInterface* theHostRef)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION encrypt(jvxByte* fldIn, jvxSize numElmsIn, jvxByte** byteFldOnReturn, jvxSize* numBytesOnReturn) override;
 

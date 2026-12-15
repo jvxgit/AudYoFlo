@@ -647,7 +647,7 @@ mexJvxHost::initialize(int nlhs, mxArray* plhs[], int nrhs, const mxArray* prhs[
 			commLine.assign_args((const char**)NULL, 0, "--unknown--");
 		}
 
-		res = boot_configure(&errMess, static_cast<IjvxCommandLine*>(&commLine), static_cast<IjvxReport*>(this), NULL, 
+		res = boot_configure(&errMess, static_cast<AYF::IjvxCommandLine*>(&commLine), static_cast<IjvxReport*>(this), NULL, 
 			static_cast<IjvxReportStateSwitch*>(this), NULL);
 		if (res != JVX_NO_ERROR)
 		{

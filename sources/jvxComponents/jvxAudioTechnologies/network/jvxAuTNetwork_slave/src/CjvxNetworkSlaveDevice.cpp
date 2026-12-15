@@ -1943,13 +1943,13 @@ CjvxNetworkSlaveDevice::update_parameters(jvxBool isConnected)
 }
 
 jvxErrorType 
-CjvxNetworkSlaveDevice::report_register_be_commandline(IjvxCommandLine* comLine)
+CjvxNetworkSlaveDevice::report_register_be_commandline(AYF::IjvxCommandLine* comLine)
 {
 	return JVX_NO_ERROR;
 }
 
 jvxErrorType
-CjvxNetworkSlaveDevice::report_readout_be_commandline(IjvxCommandLine* comLine)
+CjvxNetworkSlaveDevice::report_readout_be_commandline(AYF::IjvxCommandLine* comLine)
 {
 	return JVX_NO_ERROR;
 }

@@ -31,7 +31,7 @@ public:
 	jvxErrorType allocate_nodes(ayfConnectArgAllocateDeallocate& arg) override;
 	jvxErrorType deallocate_nodes(ayfConnectArgAllocateDeallocate& arg) override;
 
-	jvxErrorType on_node_state_switch(IjvxHiddenInterface* hostRef, IjvxNode* node, jvxStateSwitch sw) override;
+	jvxErrorType on_node_state_switch(AYF::IjvxHiddenInterface* hostRef, IjvxNode* node, jvxStateSwitch sw) override;
 	
 };
 

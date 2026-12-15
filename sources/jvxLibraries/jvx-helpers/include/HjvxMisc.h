@@ -1017,12 +1017,12 @@ jvxErrorType jvxComponentIdentification_decode(jvxComponentIdentification& cpTp,
 jvxErrorType jvxSequencerElementType_decode(jvxSequencerElementType& tp, const std::string& txt);
 jvxErrorType jvxSequencerQueueType_decode(jvxSequencerQueueType& tp, const std::string& txt);
 
-void jvx_request_interfaceToObject(IjvxInterfaceReference* toadd, 
+void jvx_request_interfaceToObject(AYF::IjvxInterfaceReference* toadd, 
 	AYF::IjvxObject** theObj, 
 	jvxComponentIdentification* tp, 
 	jvxApiString* descror,
 	jvxApiString* descrion = NULL);
-void jvx_return_interfaceToObject(IjvxInterfaceReference* toadd, AYF::IjvxObject* theObj);
+void jvx_return_interfaceToObject(AYF::IjvxInterfaceReference* toadd, AYF::IjvxObject* theObj);
 
 void jvx_commonConnectorToObjectDescription(IjvxCommonConnector* in_con, std::string& txt, const std::string& str);
 void jvx_connectionmasterToObjectDescription(IjvxConnectionMaster* mas, std::string& txt, const std::string& str);
@@ -1068,7 +1068,7 @@ typedef struct
 #ifdef __cplusplus
 
 #ifndef JVX_CPLUSPLUS_NO_STD_FUNCTION
-void jvx_runAllActiveMainComponents(IjvxHost* hostRef, std::function<void(AYF::IjvxObject* theOwner, IjvxHiddenInterface* iface)> func);
+void jvx_runAllActiveMainComponents(IjvxHost* hostRef, std::function<void(AYF::IjvxObject* theOwner, AYF::IjvxHiddenInterface* iface)> func);
 #endif
 
 jvxErrorType jvx_activateObjectInModule(

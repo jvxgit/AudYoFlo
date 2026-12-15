@@ -7,7 +7,7 @@ public:
 
 	virtual JVX_CALLINGCONVENTION ~IjvxResampler(){};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION  initialize(IjvxHiddenInterface* hostRef) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION  initialize(AYF::IjvxHiddenInterface* hostRef) = 0;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION prepare(jvxSize sizeInput, jvxSize sizeOutput, jvxData inFrequency, jvxData outFrequency, jvxSize filterLength, 
 		jvxBool adaptOutputRateIfNec, jvxDataFormat format, jvxData stopBandAtten = 60.0, jvxData socket = 0.0 ) = 0;

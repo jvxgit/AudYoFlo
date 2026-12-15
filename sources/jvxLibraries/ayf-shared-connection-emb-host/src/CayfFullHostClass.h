@@ -25,7 +25,7 @@ private:
 	jvxBool shutDownProcess = false;
 	JVX_THREAD_ID requestThread = JVX_THREAD_ID_INVALID;
 
-	IjvxHiddenInterface* hHost = nullptr;
+	AYF::IjvxHiddenInterface* hHost = nullptr;
 
 	// Member variables for additional frontend functionality
 	// JVX_MUTEX_HANDLE safeAccessFrontend; <- re-use the safeAccess mutex as it separates main event loop and external thread
@@ -97,8 +97,8 @@ public:
 	jvxErrorType load_config_content(IjvxExternalModuleFactory* priIf, jvxConfigData** datOnReturn, const char* fName);
 	jvxErrorType release_config_content(IjvxExternalModuleFactory* priIf, jvxConfigData* datOnReturn);
 
-	jvxErrorType invite_external_components(IjvxHiddenInterface* hostRef, jvxBool isInvite) override;
-	void setHost(IjvxHiddenInterface* hHostArg) { hHost = hHostArg; };
+	jvxErrorType invite_external_components(AYF::IjvxHiddenInterface* hostRef, jvxBool isInvite) override;
+	void setHost(AYF::IjvxHiddenInterface* hHostArg) { hHost = hHostArg; };
 
 	jvxErrorType forward_text_command(const char* command, AYF::IjvxObject* priObj, jvxApiString& astr);
 
@@ -108,10 +108,10 @@ public:
 	
 	// Here, we can add and obtain command line arguments
 	//! Register additional command line arguments 
-	jvxErrorType report_register_fe_commandline(IjvxCommandLine* comLine) override;
+	jvxErrorType report_register_fe_commandline(AYF::IjvxCommandLine* comLine) override;
 
 	//! Read out those command line arguments
-	jvxErrorType report_readout_fe_commandline(IjvxCommandLine* comLine) override;
+	jvxErrorType report_readout_fe_commandline(AYF::IjvxCommandLine* comLine) override;
 
 	//! This indicates an incoming request from the event loop. Backends can trigger calls to frontends.
 	jvxErrorType report_process_event(TjvxEventLoopElement* theQueueElement) override;

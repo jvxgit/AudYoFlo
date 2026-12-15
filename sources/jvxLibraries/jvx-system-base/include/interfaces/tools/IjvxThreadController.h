@@ -7,7 +7,7 @@ public:
   virtual JVX_CALLINGCONVENTION ~IjvxThreadController(){};
 
 	//! Initialize the module, set size of buffer and strategy
-	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxHiddenInterface* hostRef) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxHiddenInterface* hostRef) = 0;
 
 	//! Initialize the module, set size of buffer and strategy
 	virtual jvxErrorType JVX_CALLINGCONVENTION number_cores(jvxSize* numCores) = 0;

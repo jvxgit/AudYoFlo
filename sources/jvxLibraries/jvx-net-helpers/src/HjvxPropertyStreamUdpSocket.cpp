@@ -14,7 +14,7 @@ HjvxPropertyStreamUdpSocket::HjvxPropertyStreamUdpSocket()
 }
 
 jvxErrorType
-HjvxPropertyStreamUdpSocket::initialize(HjvxPropertyStreamUdpSocket_report* reportRef, IjvxToolsHost* toolsRef, IjvxHiddenInterface* theHostRef, jvxBool client)
+HjvxPropertyStreamUdpSocket::initialize(HjvxPropertyStreamUdpSocket_report* reportRef, IjvxToolsHost* toolsRef, AYF::IjvxHiddenInterface* theHostRef, jvxBool client)
 {
 	if (theState == JVX_STATE_INIT)
 	{

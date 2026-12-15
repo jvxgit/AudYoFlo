@@ -26,7 +26,7 @@ public:
 	
 	~CjvxDataConverter();
 	
-	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxHiddenInterface* hostRef)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxHiddenInterface* hostRef)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION prepare(jvxDataFormat inputFormat, jvxDataFormat outputFormat)override;
 	

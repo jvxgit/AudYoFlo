@@ -7,7 +7,7 @@
 
 namespace AYF {
 
-class CjvxCommandLine: public IjvxCommandLine
+class CjvxCommandLine: public AYF::IjvxCommandLine
 {
 protected:
 

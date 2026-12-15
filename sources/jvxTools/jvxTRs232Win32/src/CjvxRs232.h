@@ -101,7 +101,7 @@ public:
 
 	~CjvxRs232();
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxHiddenInterface* hostRef, 
+	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxHiddenInterface* hostRef, 
 		jvxHandle* priv, jvxConnectionPrivateTypeEnum whatsthis) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION availablePorts(jvxApiStringList* allPorts) override;

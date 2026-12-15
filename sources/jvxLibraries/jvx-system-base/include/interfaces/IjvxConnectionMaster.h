@@ -48,7 +48,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION connection_association(jvxApiString* astr, jvxComponentIdentification* cpId) = 0;
 };
 
-JVX_INTERFACE IjvxConnectionMasterFactory : public IjvxInterfaceReference
+JVX_INTERFACE IjvxConnectionMasterFactory : public AYF::IjvxInterfaceReference
 {
 public:
 	virtual ~IjvxConnectionMasterFactory(){};

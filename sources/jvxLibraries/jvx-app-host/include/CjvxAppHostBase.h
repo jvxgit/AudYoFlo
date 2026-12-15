@@ -49,9 +49,9 @@ public:
 	virtual jvxErrorType closeHostFactory(jvxApiString* errorMessage, jvxHandle* context)override;
 	virtual jvxErrorType shutdownHostFactory(jvxApiString* errorMessage, jvxHandle* context)override;
 
-	virtual void init_command_line_parameters(IjvxCommandLine* commLine)override;
-	virtual void register_command_line_parameters(IjvxCommandLine* commLine)override;
-	virtual void read_command_line_parameters(IjvxCommandLine* commLine)override;
+	virtual void init_command_line_parameters(AYF::IjvxCommandLine* commLine)override;
+	virtual void register_command_line_parameters(AYF::IjvxCommandLine* commLine)override;
+	virtual void read_command_line_parameters(AYF::IjvxCommandLine* commLine)override;
 
 	virtual jvxErrorType boot_initialize_base(jvxSize* numSlots, const std::map<jvxComponentIdentification, jvxSize>& specSubSlots);
 	virtual jvxErrorType boot_initialize_product() = 0;

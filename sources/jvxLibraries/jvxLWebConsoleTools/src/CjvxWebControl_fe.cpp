@@ -1569,7 +1569,7 @@ CjvxWebControl_fe::put_configuration_ext(jvxCallManagerConfiguration* callConf, 
 }
 
 jvxErrorType
-CjvxWebControl_fe::report_register_fe_commandline(IjvxCommandLine* comLine)
+CjvxWebControl_fe::report_register_fe_commandline(AYF::IjvxCommandLine* comLine)
 {
 	if (comLine)
 	{
@@ -1581,7 +1581,7 @@ CjvxWebControl_fe::report_register_fe_commandline(IjvxCommandLine* comLine)
 }
 
 jvxErrorType
-CjvxWebControl_fe::report_readout_fe_commandline(IjvxCommandLine* comLine)
+CjvxWebControl_fe::report_readout_fe_commandline(AYF::IjvxCommandLine* comLine)
 {
 	jvxApiString tmpStr;
 	jvxSize num = 0;
@@ -1613,13 +1613,13 @@ CjvxWebControl_fe::report_readout_fe_commandline(IjvxCommandLine* comLine)
 }
 
 jvxErrorType
-CjvxWebControl_fe::report_register_be_commandline(IjvxCommandLine* comLine)
+CjvxWebControl_fe::report_register_be_commandline(AYF::IjvxCommandLine* comLine)
 {
 	return JVX_NO_ERROR;
 }
 
 jvxErrorType
-CjvxWebControl_fe::report_readout_be_commandline(IjvxCommandLine* comLine)
+CjvxWebControl_fe::report_readout_be_commandline(AYF::IjvxCommandLine* comLine)
 {
 	return JVX_NO_ERROR;
 }

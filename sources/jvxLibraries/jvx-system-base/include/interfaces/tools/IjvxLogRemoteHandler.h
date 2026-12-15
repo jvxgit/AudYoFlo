@@ -8,7 +8,7 @@ JVX_INTERFACE IjvxLogRemoteHandler: public AYF::IjvxObject
 public:
 	virtual ~IjvxLogRemoteHandler() {};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxHiddenInterface* hostRef) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxHiddenInterface* hostRef) = 0;
 	virtual jvxErrorType JVX_CALLINGCONVENTION terminate() = 0;
 
 	virtual void configure(const char* logTagModule, jvxLogLevel lev) = 0;

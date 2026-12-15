@@ -180,7 +180,7 @@ uMainWindow::reopen_config()
 		assert(0);
 	}
 
-	res = boot_configure(&errMess, static_cast<IjvxCommandLine*>(&commLine), static_cast<IjvxReport*>(this),
+	res = boot_configure(&errMess, static_cast<AYF::IjvxCommandLine*>(&commLine), static_cast<IjvxReport*>(this),
 		static_cast<IjvxReportOnConfig*>(this), static_cast<IjvxReportStateSwitch*>(this), NULL);
 	if (res != JVX_NO_ERROR)
 	{

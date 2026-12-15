@@ -87,7 +87,7 @@ CjvxDataLogger::CjvxDataLogger(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
  * Initialize the file writer module, that is set the size for the buffer.
  *///=======================================================================
 jvxErrorType
-CjvxDataLogger::initialize(jvxSize numberBytesBuffer,  jvxSize numBytesWriteAtOnce, IjvxHiddenInterface* hostRef)
+CjvxDataLogger::initialize(jvxSize numberBytesBuffer,  jvxSize numBytesWriteAtOnce, AYF::IjvxHiddenInterface* hostRef)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	res = AYF::CjvxObject::_initialize(hostRef);

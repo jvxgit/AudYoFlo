@@ -62,7 +62,7 @@ CjvxFullHost::CjvxFullHost(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 	// ===========================================================================
 	datConns = static_cast<IjvxDataConnections*>(this);
 	uIdInst = static_cast<IjvxUniqueId*>(this);
-	hIfRef = static_cast<IjvxHiddenInterface*>(this);
+	hIfRef = static_cast<AYF::IjvxHiddenInterface*>(this);
 	myObjectRef_ = static_cast<AYF::IjvxObject*>(this);
 	loggerRef = static_cast<CjvxObjectLog*>(this);
 	// ===========================================================================
@@ -90,12 +90,12 @@ CjvxFullHost::~CjvxFullHost()
  * Initialize the current component
  */
 jvxErrorType
-CjvxFullHost::initialize(IjvxHiddenInterface* theOtherhost)
+CjvxFullHost::initialize(AYF::IjvxHiddenInterface* theOtherhost)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	if (theOtherhost == NULL)
 	{
-		theOtherhost = static_cast<IjvxHiddenInterface*>(this);
+		theOtherhost = static_cast<AYF::IjvxHiddenInterface*>(this);
 	}
 	else
 	{
@@ -233,7 +233,7 @@ CjvxFullHost::activate()
 		{
 			if (_common_set_host.otherComponents.availableOtherComponents[i].theGlob_single)
 			{
-				_common_set_host.otherComponents.availableOtherComponents[i].theGlob_single->single_instance_post_bootup(static_cast<IjvxHiddenInterface*>(this));
+				_common_set_host.otherComponents.availableOtherComponents[i].theGlob_single->single_instance_post_bootup(static_cast<AYF::IjvxHiddenInterface*>(this));
 			}
 		}
 
@@ -260,7 +260,7 @@ CjvxFullHost::activate()
 				std::cout << " --> Log output cout = " << CjvxHost_genpcg::properties_selected.textLog_dbgCout.value << std::endl;
 
 				embLog.jvxrtst_bkp.theTextLogger_hdl->initialize(
-					static_cast<IjvxHiddenInterface*>(this),
+					static_cast<AYF::IjvxHiddenInterface*>(this),
 					CjvxHost_genpcg::properties_selected.textLog_filename.value.c_str(),
 					CjvxHost_genpcg::properties_selected.textLog_sizeInternBufferFile.value,
 					CjvxHost_genpcg::properties_selected.textLog_sizeTransferFile.value,
@@ -536,7 +536,7 @@ CjvxHost::set_external_widget_host(jvxHandle* theWidgetHost, jvxWidgetHostType w
 */
 
 // ====================================================================
-// Member functions: IjvxHiddenInterface
+// Member functions: AYF::IjvxHiddenInterface
 // ====================================================================
 
 jvxErrorType

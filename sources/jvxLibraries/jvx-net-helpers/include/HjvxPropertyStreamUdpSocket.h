@@ -29,7 +29,7 @@ private:
 	AYF::IjvxObject* obj;
 	std::list<jvxSize> prop_ids;
 	IjvxToolsHost* tools;
-	IjvxHiddenInterface* host;
+	AYF::IjvxHiddenInterface* host;
 	jvxState theState;
 	jvxUdpOperationType oper_tp;
 
@@ -45,7 +45,7 @@ private:
 public:
 	HjvxPropertyStreamUdpSocket();
 	
-	jvxErrorType initialize(HjvxPropertyStreamUdpSocket_report* reportRef, IjvxToolsHost* toolsRef, IjvxHiddenInterface* theHostRef, jvxBool init_client = true);
+	jvxErrorType initialize(HjvxPropertyStreamUdpSocket_report* reportRef, IjvxToolsHost* toolsRef, AYF::IjvxHiddenInterface* theHostRef, jvxBool init_client = true);
 	
 	jvxErrorType terminate();
 

@@ -15,7 +15,7 @@ namespace _myJvxTools {
 	}
 
 	jvxErrorType 
-		CjvxLogRemoteHandler::initialize(IjvxHiddenInterface* hostRef)
+		CjvxLogRemoteHandler::initialize(AYF::IjvxHiddenInterface* hostRef)
 	{
 		jvxErrorType res = AYF::CjvxObject::_initialize(hostRef);
 		if (res == JVX_NO_ERROR)

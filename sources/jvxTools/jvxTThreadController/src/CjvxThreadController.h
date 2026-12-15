@@ -89,7 +89,7 @@ public:
 	// =====================================================================================
 	
 	//! Initialize the module, set size of buffer and strategy
-	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxHiddenInterface* hostRef);
+	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxHiddenInterface* hostRef);
 
 	//! Initialize the module, set size of buffer and strategy
 	virtual jvxErrorType JVX_CALLINGCONVENTION number_cores(jvxSize* numCores);

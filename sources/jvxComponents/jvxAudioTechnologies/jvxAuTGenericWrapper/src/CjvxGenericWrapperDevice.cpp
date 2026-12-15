@@ -221,7 +221,7 @@ CjvxGenericWrapperDevice::select(AYF::IjvxObject* theOwner)
 		theRelocator.setReference(this);
 		if(onInit.connectedDevice)
 		{
-			res = onInit.connectedDevice->initialize(static_cast<IjvxHiddenInterface*>(&theRelocator)); //_common_set_min.theHostRef);
+			res = onInit.connectedDevice->initialize(static_cast<AYF::IjvxHiddenInterface*>(&theRelocator)); //_common_set_min.theHostRef);
 			if(res == JVX_NO_ERROR)
 			{
 				// Select the referenced device

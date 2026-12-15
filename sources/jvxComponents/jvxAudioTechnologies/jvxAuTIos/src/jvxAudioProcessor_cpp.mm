@@ -32,7 +32,7 @@ jvxAudioProcessor_cpp::state(jvxState* stateOnReturn)
 }
 
 jvxErrorType
-jvxAudioProcessor_cpp::initializeTechnology(IjvxHiddenInterface* hostRef)
+jvxAudioProcessor_cpp::initializeTechnology(AYF::IjvxHiddenInterface* hostRef)
 {
     jvxErrorType res = JVX_NO_ERROR;
     if(theState == JVX_STATE_INIT)

@@ -633,7 +633,7 @@ CjvxSharedMemory::single_instance_pre_shutdown()
 }
 
 jvxErrorType 
-CjvxSharedMemory::single_instance_post_bootup(IjvxHiddenInterface* hostRef)
+CjvxSharedMemory::single_instance_post_bootup(AYF::IjvxHiddenInterface* hostRef)
 {
 	initialize();
 	return JVX_NO_ERROR;

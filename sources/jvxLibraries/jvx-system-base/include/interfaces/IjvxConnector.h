@@ -211,7 +211,7 @@ public:
 
 };
 	
-JVX_INTERFACE IjvxConnectorFactory : public IjvxInterfaceReference
+JVX_INTERFACE IjvxConnectorFactory : public AYF::IjvxInterfaceReference
 {
 public:
 	virtual ~IjvxConnectorFactory(){};

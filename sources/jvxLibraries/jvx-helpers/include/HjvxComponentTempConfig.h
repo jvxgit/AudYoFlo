@@ -7,12 +7,12 @@ class CjvxComponentTempConfig
 		IjvxHost* theRealHost;
 		AYF::IjvxObject* theConfigProc_obj;
 		IjvxConfigProcessor* theConfigProc;
-		IjvxHiddenInterface* theHostRef;
+		AYF::IjvxHiddenInterface* theHostRef;
 		IjvxToolsHost* theToolsHost;
 	public:
 		CjvxComponentTempConfig();
 
-		jvxErrorType init_tc(IjvxHiddenInterface* theHost);
+		jvxErrorType init_tc(AYF::IjvxHiddenInterface* theHost);
 
 		jvxErrorType put_configuration_tc(IjvxConfiguration* cfgComp, const char* description_comp);
 

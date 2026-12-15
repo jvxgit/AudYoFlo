@@ -112,11 +112,11 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION stop()override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION wants_restart(jvxBool *)override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_register_fe_commandline(IjvxCommandLine* comLine)override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_readout_fe_commandline(IjvxCommandLine* comLine)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_register_fe_commandline(AYF::IjvxCommandLine* comLine)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_readout_fe_commandline(AYF::IjvxCommandLine* comLine)override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_register_be_commandline(IjvxCommandLine* comLine)override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_readout_be_commandline(IjvxCommandLine* comLine)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_register_be_commandline(AYF::IjvxCommandLine* comLine)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_readout_be_commandline(AYF::IjvxCommandLine* comLine)override;
 
 	// Interface IjvxEventLoop_frontend
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_process_event(TjvxEventLoopElement* theQueueElement)override;

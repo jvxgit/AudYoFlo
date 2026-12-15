@@ -33,8 +33,8 @@ HjvxMicroConnection::~HjvxMicroConnection()
 
 jvxErrorType 
 HjvxMicroConnection::activate_connection(
-	IjvxHiddenInterface* href,
-	IjvxHiddenInterface* target,
+	AYF::IjvxHiddenInterface* href,
+	AYF::IjvxHiddenInterface* target,
 	const std::string& iconn,
 	const std::string& oconn,
 	const std::string& mastern,
@@ -219,8 +219,8 @@ exit_error:
 
 jvxErrorType
 HjvxMicroConnection::activate_connection(
-	IjvxHiddenInterface* href,
-	IjvxHiddenInterface** target,
+	AYF::IjvxHiddenInterface* href,
+	AYF::IjvxHiddenInterface** target,
 	const char** iconn,
 	const char** oconn,
 	jvxSize num_objs,
@@ -439,8 +439,8 @@ exit_error:
 /*
 jvxErrorType
 HjvxMicroConnection::activate_connection(
-	IjvxHiddenInterface* href,
-	IjvxHiddenInterface** target,
+	AYF::IjvxHiddenInterface* href,
+	AYF::IjvxHiddenInterface** target,
 	std::string* connectors,
 	jvxSize num_objs,
 	const std::string& mastern,

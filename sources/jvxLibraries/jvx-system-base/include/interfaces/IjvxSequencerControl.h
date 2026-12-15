@@ -1,7 +1,7 @@
 #ifndef __IJVXSEQUENCERCONTROL_H__
 #define __IJVXSEQUENCERCONTROL_H__
 
-JVX_INTERFACE IjvxSequencerControl: public IjvxInterfaceReference
+JVX_INTERFACE IjvxSequencerControl: public AYF::IjvxInterfaceReference
 {
 public:
 

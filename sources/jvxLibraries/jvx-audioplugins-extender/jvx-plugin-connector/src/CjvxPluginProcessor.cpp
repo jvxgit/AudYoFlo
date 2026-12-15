@@ -218,7 +218,7 @@ CjvxPluginProcessor::initialize_connection(jvxSize numPluginInChannels, jvxSize 
 
 		/*
 		numNodes = registeredComponents.size();
-		JVX_DSP_SAFE_ALLOCATE_FIELD_CPP_Z(lstNodes, IjvxHiddenInterface*, numNodes);
+		JVX_DSP_SAFE_ALLOCATE_FIELD_CPP_Z(lstNodes, AYF::IjvxHiddenInterface*, numNodes);
 
 		cnt = 0;
 		for (CjvxPluginProcessor::oneComponentDescriptor& descr : registeredComponents)

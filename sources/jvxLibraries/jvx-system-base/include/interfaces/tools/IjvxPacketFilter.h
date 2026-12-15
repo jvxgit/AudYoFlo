@@ -22,12 +22,12 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION filter_packet(jvxByte* fld, jvxSize numBytesUsed, jvxHandle* ptr_tag_add, jvxSize id_ptr_tag, jvxBool* packet_remove) = 0;
 };
 
-JVX_INTERFACE IjvxPacketFilterRule: public AYF::IjvxObject, public IjvxHiddenInterface
+JVX_INTERFACE IjvxPacketFilterRule: public AYF::IjvxObject, public AYF::IjvxHiddenInterface
 {
 public:
 	virtual ~IjvxPacketFilterRule(){};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxHiddenInterface* hRef) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxHiddenInterface* hRef) = 0;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION activate() = 0;
 

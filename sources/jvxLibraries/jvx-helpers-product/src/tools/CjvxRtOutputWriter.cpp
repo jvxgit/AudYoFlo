@@ -19,7 +19,7 @@ CjvxRtOutputWriter::CjvxRtOutputWriter()
 };
 
 jvxErrorType 
-CjvxRtOutputWriter::initialize(IjvxToolsHost* tHostArg, IjvxHiddenInterface* hHostArg)
+CjvxRtOutputWriter::initialize(IjvxToolsHost* tHostArg, AYF::IjvxHiddenInterface* hHostArg)
 {
 	hHost = hHostArg;
 	tHost = tHostArg;

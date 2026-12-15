@@ -9,7 +9,7 @@ CjvxComponentTempConfig::CjvxComponentTempConfig()
 }
 
 jvxErrorType
-CjvxComponentTempConfig::init_tc(IjvxHiddenInterface* theHost)
+CjvxComponentTempConfig::init_tc(AYF::IjvxHiddenInterface* theHost)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxComponentIdentification cpTp = JVX_COMPONENT_CONFIG_PROCESSOR;

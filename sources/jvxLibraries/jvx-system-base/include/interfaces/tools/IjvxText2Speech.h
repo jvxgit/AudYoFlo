@@ -18,7 +18,7 @@ JVX_INTERFACE IjvxText2Speech: public AYF::IjvxObject
 public:
 	virtual JVX_CALLINGCONVENTION ~IjvxText2Speech(){};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxHiddenInterface* theHostRef) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxHiddenInterface* theHostRef) = 0;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION prepare() = 0;
 

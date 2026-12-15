@@ -33,7 +33,7 @@ CjvxThreadController::~CjvxThreadController()
 
 	//! Initialize the module, set size of buffer and strategy
 jvxErrorType 
-CjvxThreadController::initialize(IjvxHiddenInterface* hostRef)
+CjvxThreadController::initialize(AYF::IjvxHiddenInterface* hostRef)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	JVX_AFFINITY_MASK procAffMask = 0, systemAffinityMask = 0;

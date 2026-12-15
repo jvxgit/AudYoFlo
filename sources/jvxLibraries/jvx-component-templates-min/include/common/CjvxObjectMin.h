@@ -13,7 +13,7 @@ protected:
 		std::string theDescription = "no description set";
 		jvxState theState = JVX_STATE_NONE;
 		AYF::IjvxObject* theOwner = nullptr;
-		IjvxHiddenInterface* theHostRef = nullptr;
+		AYF::IjvxHiddenInterface* theHostRef = nullptr;
 	};
 	commonSetTypeMin _common_set_min;
 
@@ -25,7 +25,7 @@ public:
 	jvxErrorType _state(jvxState* stat);
 	jvxErrorType _owner(AYF::IjvxObject** dependsOn);
 
-	virtual jvxErrorType _initialize(IjvxHiddenInterface* hostRef = NULL);
+	virtual jvxErrorType _initialize(AYF::IjvxHiddenInterface* hostRef = NULL);
 	virtual jvxErrorType _terminate();
 
 	virtual jvxErrorType _select(AYF::IjvxObject* dependsOn = NULL);

@@ -27,7 +27,7 @@ CjvxLocalTextLog::~CjvxLocalTextLog()
 }
 
 jvxErrorType 
-CjvxLocalTextLog::initialize(IjvxHiddenInterface* hostRef)
+CjvxLocalTextLog::initialize(AYF::IjvxHiddenInterface* hostRef)
 {
 	jvxErrorType res = AYF::CjvxObject::_initialize(hostRef);
 	return res;

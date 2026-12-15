@@ -27,7 +27,7 @@ public:
 	CjvxSaWrapperElementProgressBar(QProgressBar* uiRefLoc, CjvxQtSaWidgetWrapper* backRefLoc, 
 		IjvxAccessProperties* propRefIn, std::string propertyName, std::vector<std::string> paramLst,
 		const std::string& tag_cp, const std::string& tag_key, const std::string& objectName, const std::string& prefix,
-		QWidget* crossReferences, jvxBool verboseLoc, jvxSize uId, IjvxHiddenInterface* hostRef );
+		QWidget* crossReferences, jvxBool verboseLoc, jvxSize uId, AYF::IjvxHiddenInterface* hostRef );
 	~CjvxSaWrapperElementProgressBar();
 	
 	virtual void initializeUiElement(jvxPropertyCallContext ccontext = JVX_WIDGET_RWAPPER_UPDATE_NORMAL)override;

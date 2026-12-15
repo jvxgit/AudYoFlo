@@ -100,7 +100,7 @@ CjvxTextLog::~CjvxTextLog()
  * Init the logfile: Open the outputfile, set the length of the buffers, set how many bytes to write to file at once
  *///===================================================
 jvxErrorType
-CjvxTextLog::initialize(IjvxHiddenInterface* hostRef, const char* strFileName, jvxSize bytesFilelBuffer, jvxSize bytesFileWriteAtOnce, jvxSize bytesCircularBuffer, 
+CjvxTextLog::initialize(AYF::IjvxHiddenInterface* hostRef, const char* strFileName, jvxSize bytesFilelBuffer, jvxSize bytesFileWriteAtOnce, jvxSize bytesCircularBuffer, 
 	jvxSize dbgL, jvxBool dbgOutCoutArg)
 {
 	jvxErrorType resL = JVX_NO_ERROR;

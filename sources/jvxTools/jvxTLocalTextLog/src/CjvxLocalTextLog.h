@@ -36,7 +36,7 @@ public:
 	CjvxLocalTextLog(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE);
 	~CjvxLocalTextLog();
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxHiddenInterface* hostRef) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxHiddenInterface* hostRef) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION terminate() override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION start(jvxSize bsize) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION stop() override;

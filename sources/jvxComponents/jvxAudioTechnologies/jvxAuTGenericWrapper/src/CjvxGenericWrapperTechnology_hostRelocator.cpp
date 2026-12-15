@@ -13,7 +13,7 @@ CjvxGenericWrapperTechnology_hostRelocator::~CjvxGenericWrapperTechnology_hostRe
 }
 
 void 
-CjvxGenericWrapperTechnology_hostRelocator::init(CjvxGenericWrapperTechnology* ref, IjvxHiddenInterface* hostRef)
+CjvxGenericWrapperTechnology_hostRelocator::init(CjvxGenericWrapperTechnology* ref, AYF::IjvxHiddenInterface* hostRef)
 {
 	connectedTech = ref;
 	theHostRef = hostRef;

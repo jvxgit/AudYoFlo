@@ -155,7 +155,7 @@ jvxInterfaceType getInterfaceType()
 	{
 		tp = JVX_INTERFACE_MANIPULATE;
 	}
-	else if (std::is_same<T, IjvxCommandLine>::value)
+	else if (std::is_same<T, AYF::IjvxCommandLine>::value)
 	{
 		tp = JVX_INTERFACE_COMMAND_LINE;
 	}
@@ -171,7 +171,7 @@ jvxInterfaceType getInterfaceType()
 }
 
 template <typename T>
-T* reqInterface(IjvxHiddenInterface* refObj)
+T* reqInterface(AYF::IjvxHiddenInterface* refObj)
 {
 	jvxInterfaceType tp = getInterfaceType<T>();
 	T* theif = nullptr;
@@ -193,13 +193,13 @@ T* reqInterfaceObj(AYF::IjvxObject* obj)
 	obj->interface_factory(&ifac);
 	if (ifac)
 	{
-		theif = reqInterface<T>(static_cast<IjvxHiddenInterface*>(ifac));
+		theif = reqInterface<T>(static_cast<AYF::IjvxHiddenInterface*>(ifac));
 	}
 	return theif;
 }
 
 template <typename T>
-void retInterface(IjvxHiddenInterface* refObj, T* theif)
+void retInterface(AYF::IjvxHiddenInterface* refObj, T* theif)
 {
 	jvxInterfaceType tp = getInterfaceType<T>();
 	if (refObj)
@@ -218,7 +218,7 @@ void retInterfaceObj(AYF::IjvxObject* obj, T* theif)
 	obj->interface_factory(&ifac);
 	if (ifac)
 	{
-		retInterface<T>(static_cast<IjvxHiddenInterface*>(ifac), theif);
+		retInterface<T>(static_cast<AYF::IjvxHiddenInterface*>(ifac), theif);
 	}
 }
 

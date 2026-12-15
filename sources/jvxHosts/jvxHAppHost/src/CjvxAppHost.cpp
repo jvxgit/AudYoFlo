@@ -17,7 +17,7 @@ jvxErrorType
 CjvxAppHost::activate()
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	_common_set_min.theHostRef = static_cast<IjvxHiddenInterface*>(this);
+	_common_set_min.theHostRef = static_cast<AYF::IjvxHiddenInterface*>(this);
 	AYF::CjvxFullHost::activate();
 	if(res == JVX_NO_ERROR)
 	{

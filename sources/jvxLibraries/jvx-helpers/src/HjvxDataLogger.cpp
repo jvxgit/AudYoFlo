@@ -129,7 +129,7 @@ HjvxDataLogger::_number_entries_failed_line(jvxInt64& numDatachunksFailed, jvxSi
 };
 
 jvxErrorType
-HjvxDataLogger::_start(const std::string& filename, std::vector<std::string>& errMessages, IjvxHiddenInterface* hostRef)
+HjvxDataLogger::_start(const std::string& filename, std::vector<std::string>& errMessages, AYF::IjvxHiddenInterface* hostRef)
 {
 	int i;
 	jvxErrorType res = JVX_NO_ERROR;

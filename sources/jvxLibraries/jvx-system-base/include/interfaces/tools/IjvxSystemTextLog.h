@@ -6,7 +6,7 @@ JVX_INTERFACE IjvxTextLog: public AYF::IjvxObject
 public:
 	virtual JVX_CALLINGCONVENTION ~IjvxTextLog(){};
   
-	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxHiddenInterface* hostRef, const char* strFileName,
+	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxHiddenInterface* hostRef, const char* strFileName,
 		jvxSize loclBuffer, jvxSize writeAtOnce, jvxSize circBufferSize, jvxSize dbgLevel, jvxBool dbgOutCout) = 0;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION addTextLogExpression(const char* oneExppression) = 0;

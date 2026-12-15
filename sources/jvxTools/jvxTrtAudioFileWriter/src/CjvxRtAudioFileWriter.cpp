@@ -105,7 +105,7 @@ CjvxRtAudioFileWriter::postprocess()
 }
 
 jvxErrorType
-CjvxRtAudioFileWriter::initialize(IjvxHiddenInterface* theHost)
+CjvxRtAudioFileWriter::initialize(AYF::IjvxHiddenInterface* theHost)
 {
 	jvxErrorType res = _initialize(theHost);
 	if(res == JVX_NO_ERROR)

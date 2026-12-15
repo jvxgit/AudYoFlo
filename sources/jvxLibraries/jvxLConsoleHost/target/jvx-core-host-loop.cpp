@@ -241,7 +241,7 @@ jvx_core_host_loop(int argc, char* argv[], IjvxEventLoop_frontend_ctrl** fldAddF
 
 	AYF::IjvxObject* evLoop_obj = NULL;
 	IjvxEventLoopObject* eLoop_hdl = NULL;
-	IjvxHiddenInterface* hostRef = NULL;
+	AYF::IjvxHiddenInterface* hostRef = NULL;
 	jvxSize numNoReturnStart = 0;
 	jvxBool wantsRestart = false;
 	jvxBool wantsRestartRet = false;

@@ -97,7 +97,7 @@ protected:
 	std::string call_postfix;
 
 	// Some cross references from driving object
-	IjvxHiddenInterface* theHostRef;
+	AYF::IjvxHiddenInterface* theHostRef;
 	AYF::CjvxProperties* thePropsRef;
 	IjvxReport* theReportRef;
 
@@ -110,7 +110,7 @@ public:
 
 	~CjvxMexCalls_prv();
 
-	jvxErrorType select(IjvxHiddenInterface* theHost, AYF::CjvxProperties* theProps, const char* c_postfix = "", const char* component_specified = NULL);
+	jvxErrorType select(AYF::IjvxHiddenInterface* theHost, AYF::CjvxProperties* theProps, const char* c_postfix = "", const char* component_specified = NULL);
 
 	jvxErrorType unselect();
 

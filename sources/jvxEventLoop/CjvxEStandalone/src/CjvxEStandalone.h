@@ -40,7 +40,7 @@ public:
 	virtual JVX_CALLINGCONVENTION ~CjvxEStandalone();
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(
-		IjvxHiddenInterface* theHost,
+		AYF::IjvxHiddenInterface* theHost,
 		jvxSize maxNum_lowprioqueue,
 		jvxSize maxNum_highprioqueue,
 		jvxSize maxNum_timerqueue,

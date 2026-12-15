@@ -82,7 +82,7 @@ CjvxRs232::~CjvxRs232()
 }
 
 jvxErrorType 
-CjvxRs232::initialize(IjvxHiddenInterface* hostRef, jvxHandle* priv, jvxConnectionPrivateTypeEnum whatsthis)
+CjvxRs232::initialize(AYF::IjvxHiddenInterface* hostRef, jvxHandle* priv, jvxConnectionPrivateTypeEnum whatsthis)
 {	
 	int id = 0;
 	jvxSize jj;

@@ -365,8 +365,8 @@ public:
 
 	// ================================================================================================
 
-	virtual void command_line_specify_specific(IjvxCommandLine* cmdLine) override;
-	virtual void command_line_read_specific(IjvxCommandLine* cmdLine) override;	
+	virtual void command_line_specify_specific(AYF::IjvxCommandLine* cmdLine) override;
+	virtual void command_line_read_specific(AYF::IjvxCommandLine* cmdLine) override;	
 
 	// ================================================================================================
 

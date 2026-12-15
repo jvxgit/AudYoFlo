@@ -120,7 +120,7 @@ uMainWindow::initSystem(QApplication* hdlApp, char* clStr[], int clNum)
 	}
 #endif
 
-	res = this->boot_configure(&errMess, static_cast<IjvxCommandLine*>(&commLine), static_cast<IjvxReport*>(this), 
+	res = this->boot_configure(&errMess, static_cast<AYF::IjvxCommandLine*>(&commLine), static_cast<IjvxReport*>(this), 
 		static_cast<IjvxReportOnConfig*>(this), static_cast<IjvxReportStateSwitch*>(this), NULL);
 	if (res != JVX_NO_ERROR)
 	{

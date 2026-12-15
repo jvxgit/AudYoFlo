@@ -12,7 +12,7 @@ public:
 		jvxBitField filter_stateMask) = 0;
 };
 
-JVX_INTERFACE IjvxToolsHost: public IjvxInterfaceReference
+JVX_INTERFACE IjvxToolsHost: public AYF::IjvxInterfaceReference
 {
 public:
 	virtual JVX_CALLINGCONVENTION ~IjvxToolsHost(){};

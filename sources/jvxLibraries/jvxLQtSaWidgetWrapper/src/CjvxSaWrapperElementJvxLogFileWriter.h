@@ -32,7 +32,7 @@ public:
 		IjvxAccessProperties* propRefIn, std::string propertyPrefix,
 		std::vector<std::string> paramLst, const std::string& tag_cp, const std::string& tag_key,
 		const std::string& objectName, const std::string& prefix, jvxBool verboseLoc, jvxSize uId,
-		IjvxHiddenInterface* hostRef );
+		AYF::IjvxHiddenInterface* hostRef );
 	~CjvxSaWrapperElementJvxLogFileWriter();
 	
 	virtual void clearUiElements()override;

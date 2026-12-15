@@ -32,7 +32,7 @@ public:
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION supportsOperationMode(jvxRCOperationMode mode, jvxBool* doesSupport) = 0;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxHiddenInterface* hostRef, IjvxConnection* theConnection, jvxRCOperationMode mode, jvxHandle* configStruct, IjvxRemoteCall_callback* backRef) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxHiddenInterface* hostRef, IjvxConnection* theConnection, jvxRCOperationMode mode, jvxHandle* configStruct, IjvxRemoteCall_callback* backRef) = 0;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION start(jvxHandle* connectionPrivate, jvxConnectionPrivateTypeEnum whatsthis, jvxSize idPort, jvxSize preAllocateBytes = 0) = 0;
 

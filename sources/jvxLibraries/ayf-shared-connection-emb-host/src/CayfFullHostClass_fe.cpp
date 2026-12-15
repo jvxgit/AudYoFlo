@@ -1,13 +1,13 @@
 #include "CayfFullHostClass.h"
 
 jvxErrorType
-CayfFullHostClass::report_register_fe_commandline(IjvxCommandLine* comLine) 
+CayfFullHostClass::report_register_fe_commandline(AYF::IjvxCommandLine* comLine) 
 {
 	return JVX_NO_ERROR;
 }
 
 jvxErrorType
-CayfFullHostClass::report_readout_fe_commandline(IjvxCommandLine* comLine) 
+CayfFullHostClass::report_readout_fe_commandline(AYF::IjvxCommandLine* comLine) 
 {
 	return JVX_NO_ERROR;
 }

@@ -151,7 +151,7 @@ public:
 	CjvxConsoleHost_be_drivehost();
 	~CjvxConsoleHost_be_drivehost();
 
-	virtual void process_init(IjvxCommandLine* comLine)override;
+	virtual void process_init(AYF::IjvxCommandLine* comLine)override;
 	virtual void process_help_command(IjvxEventLoop_frontend* origin)override;
 	virtual void process_full_command(const std::string& command, 
 		jvxSize message_id, jvxHandle* param,
@@ -219,11 +219,11 @@ public:
 		return JVX_ERROR_UNSUPPORTED;
 	};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_register_fe_commandline(IjvxCommandLine* comLine)override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_readout_fe_commandline(IjvxCommandLine* comLine)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_register_fe_commandline(AYF::IjvxCommandLine* comLine)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_readout_fe_commandline(AYF::IjvxCommandLine* comLine)override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_register_be_commandline(IjvxCommandLine* comLine)override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_readout_be_commandline(IjvxCommandLine* comLine)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_register_be_commandline(AYF::IjvxCommandLine* comLine)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_readout_be_commandline(AYF::IjvxCommandLine* comLine)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION request_if_command_forward(IjvxReportSystemForward** fwdCalls) override;
 

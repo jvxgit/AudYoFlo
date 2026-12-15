@@ -20,7 +20,7 @@ public:
 	~CjvxPacketFilterRule();
 
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxHiddenInterface* hRef) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxHiddenInterface* hRef) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION activate() override;
 

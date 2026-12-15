@@ -73,7 +73,7 @@ public:
 	virtual void deallocateDeviceObject(CayfComponentLib* delMe) = 0;
 
 	//! Callback entry to allocate the objects
-	jvxErrorType invite_external_components(IjvxHiddenInterface* hostRef, jvxBool inviteToJoin) override;
+	jvxErrorType invite_external_components(AYF::IjvxHiddenInterface* hostRef, jvxBool inviteToJoin) override;
 
 	void linkBinding(ayfHostBindingReferences* bindRef);
 

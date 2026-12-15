@@ -50,7 +50,7 @@ public:
 	// Interface IjvxCoreStateMachine
 	// ================================================================================================
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxHiddenInterface* theOtherHost) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxHiddenInterface* theOtherHost) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* theOwner) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION activate() override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION deactivate() override;
@@ -61,7 +61,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION owner(AYF::IjvxObject** dependsOn) override;
 	
 	// ====================================================================================
-	// Interface IjvxHiddenInterface
+	// Interface AYF::IjvxHiddenInterface
 	// ====================================================================================
 /*
 * Implemented in <CjvxDefaultInterfaceFactory<IjvxHost> >

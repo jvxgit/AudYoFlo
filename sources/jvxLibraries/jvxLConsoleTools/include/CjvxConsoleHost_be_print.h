@@ -90,10 +90,10 @@ public:
 		jvxHandle* privBlock, jvxBool* reschedule*/
 	) override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_register_be_commandline(IjvxCommandLine* comLine)override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_readout_be_commandline(IjvxCommandLine* comLine)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_register_be_commandline(AYF::IjvxCommandLine* comLine)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_readout_be_commandline(AYF::IjvxCommandLine* comLine)override;
 
-	virtual void process_init(IjvxCommandLine* comLine);
+	virtual void process_init(AYF::IjvxCommandLine* comLine);
 	virtual void process_help_command(IjvxEventLoop_frontend* origin);
 	virtual void process_full_command(
 		const std::string& command,

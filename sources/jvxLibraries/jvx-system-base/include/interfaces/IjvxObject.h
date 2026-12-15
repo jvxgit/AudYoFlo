@@ -14,7 +14,7 @@ namespace AYF {
 		virtual jvxErrorType unregister_object(IjvxObject* unreg_me) = 0;
 	};
 
-	JVX_INTERFACE IjvxObject : public IjvxInformation, public IjvxOwner // , public IjvxInterfaceReference
+	JVX_INTERFACE IjvxObject : public AYF::IjvxInformation, public IjvxOwner // , public AYF::IjvxInterfaceReference
 	{
 	public:
 		virtual JVX_CALLINGCONVENTION ~IjvxObject() {};

@@ -20,7 +20,7 @@ JVX_INTERFACE IjvxConnection: public AYF::IjvxObject
 public:
 	virtual ~IjvxConnection(){};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxHiddenInterface* hostRef, jvxHandle* priv = NULL, jvxConnectionPrivateTypeEnum whatsthis = JVX_CONNECT_PRIVATE_ARG_TYPE_NONE) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxHiddenInterface* hostRef, jvxHandle* priv = NULL, jvxConnectionPrivateTypeEnum whatsthis = JVX_CONNECT_PRIVATE_ARG_TYPE_NONE) = 0;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION threading_model(jvxConnectionThreadingModel* thread_model) = 0;
 

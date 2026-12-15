@@ -107,7 +107,7 @@ public:
 		jvxWwSearchMode startWithWidgetRoot = JVX_WW_WIDGET_SEARCH_ALL_CHILDREN, 
 		std::string prefix = "",
 		std::string tag = "",
-		IjvxHiddenInterface* hostRef = NULL);
+		AYF::IjvxHiddenInterface* hostRef = NULL);
 	jvxErrorType deassociateAutoWidgets(std::string tag = "");
 
 	jvxErrorType set_config(jvxWwConfigType tp, const char* tag, jvxHandle* load);
@@ -160,7 +160,7 @@ private:
 	void browseWidgets(oneAssociationList& addto, QWidget* theWidget, 
 		const std::string& tag, const std::string& tag_key, IjvxAccessProperties* propRefIn,
 		QWidget* crossReferences, jvxBool verboseLoc, const std::string& prefix,
-		IjvxHiddenInterface* hostRef);
+		AYF::IjvxHiddenInterface* hostRef);
 
 	void processLeefs(QTreeWidgetItem *theItem, int cnt);
 	void initKeymappers();

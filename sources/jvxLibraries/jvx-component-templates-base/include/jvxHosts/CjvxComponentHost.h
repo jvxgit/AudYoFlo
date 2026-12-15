@@ -11,7 +11,7 @@ class CjvxComponentHost: public CjvxHostTypeHandler
 protected:
 	IjvxDataConnections* datConns = nullptr;
 	IjvxUniqueId* uIdInst = nullptr;
-	IjvxHiddenInterface* hIfRef = nullptr;
+	AYF::IjvxHiddenInterface* hIfRef = nullptr;
 	AYF::IjvxObject* myObjectRef_ = nullptr;
 	CjvxObjectLog* loggerRef = nullptr;
 
@@ -111,13 +111,13 @@ public:
 	template <class T> jvxErrorType t_unselect_component(std::vector<oneObjType<T>>& registeredObjs,
 		jvxComponentIdentification& tp);
 
-	static jvxErrorType static_local_select(IjvxHiddenInterface* theHinterface,
+	static jvxErrorType static_local_select(AYF::IjvxHiddenInterface* theHinterface,
 		IjvxCoreStateMachine* theObjectSm,
 		AYF::IjvxObject* theObject,
 		const jvxComponentIdentification& tpId,
 		AYF::IjvxObject* theOwner);
 
-	static jvxErrorType static_local_unselect(IjvxHiddenInterface* theHinterface,
+	static jvxErrorType static_local_unselect(AYF::IjvxHiddenInterface* theHinterface,
 		AYF::IjvxObject* theObject, const jvxComponentIdentification& tpIdOld,
 		IjvxCoreStateMachine* theObjectSm, jvxComponentType tpRemapped = JVX_COMPONENT_UNKNOWN);
 };

@@ -15,7 +15,7 @@ public:
 		const char* filename, jvxInt32 lineno) = 0;
 };
 	
-JVX_INTERFACE IjvxConfigurationExtender:public IjvxInterfaceReference
+JVX_INTERFACE IjvxConfigurationExtender:public AYF::IjvxInterfaceReference
 {
 	
 public:

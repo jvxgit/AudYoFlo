@@ -104,7 +104,6 @@ JVX_INTERFACE IjvxGlobalInstance;
 // Main System interfaces
 #include "interfaces/IjvxInformation.h"
 #include "interfaces/IjvxObject.h"
-#include "interfaces/IjvxInterface.h"
 #include "interfaces/IjvxHiddenInterface.h"
 #include "interfaces/IjvxInterfaceFactory.h"
 #include "interfaces/IjvxProperties.h"

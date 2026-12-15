@@ -51,7 +51,7 @@ public:
 		myUniqueId = 1;
 
 		// Attach cross link to initialize CjvxHostInteraction
-		CjvxHostInteraction::hostRefPass = static_cast<IjvxHiddenInterface*>(this);
+		CjvxHostInteraction::hostRefPass = static_cast<AYF::IjvxHiddenInterface*>(this);
 	};
 
 	virtual JVX_CALLINGCONVENTION ~CjvxFactoryHostTpl()
@@ -61,7 +61,7 @@ public:
 	// ===================================================================================================
 	// Interface <IjvxStateMachine>
 	// ===================================================================================================
-	jvxErrorType initialize(IjvxHiddenInterface* theOtherHost) override
+	jvxErrorType initialize(AYF::IjvxHiddenInterface* theOtherHost) override
 	{
 		jvxErrorType res = T::_initialize(theOtherHost);
 		if (res == JVX_NO_ERROR)
@@ -89,7 +89,7 @@ public:
 		jvxErrorType res = JVX_NO_ERROR;
 		jvxSize i;
 
-		T::_common_set_min.theHostRef = static_cast<IjvxHiddenInterface*>(this);
+		T::_common_set_min.theHostRef = static_cast<AYF::IjvxHiddenInterface*>(this);
 		res = T::_activate_no_text_log();
 		if (res == JVX_NO_ERROR)
 		{
@@ -137,7 +137,7 @@ public:
 					std::cout << " --> Log output cout = " << CjvxHost_genpcg::properties_selected.textLog_dbgCout.value << std::endl;
 
 					T::embLog.jvxrtst_bkp.theTextLogger_hdl->initialize(
-						static_cast<IjvxHiddenInterface*>(this),
+						static_cast<AYF::IjvxHiddenInterface*>(this),
 						CjvxHost_genpcg::properties_selected.textLog_filename.value.c_str(),
 						CjvxHost_genpcg::properties_selected.textLog_sizeInternBufferFile.value,
 						CjvxHost_genpcg::properties_selected.textLog_sizeTransferFile.value,

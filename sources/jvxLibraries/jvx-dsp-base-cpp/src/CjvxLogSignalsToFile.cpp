@@ -20,7 +20,7 @@ CjvxLogSignalsToFile::~CjvxLogSignalsToFile()
 }
 	
 jvxErrorType 
-CjvxLogSignalsToFile::init_logging(IjvxHiddenInterface* theHostIn, jvxSize numFramesMemoryLoc, jvxSize stopTimeout_msecLoc)
+CjvxLogSignalsToFile::init_logging(AYF::IjvxHiddenInterface* theHostIn, jvxSize numFramesMemoryLoc, jvxSize stopTimeout_msecLoc)
 {
 	jvxErrorType resL = JVX_NO_ERROR;
 	

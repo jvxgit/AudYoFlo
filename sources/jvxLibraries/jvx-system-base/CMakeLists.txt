@@ -30,7 +30,6 @@ set(LOCAL_SOURCES
 	${CMAKE_CURRENT_SOURCE_DIR}/include/interfaces/IjvxHostTypeHandler.h
 	${CMAKE_CURRENT_SOURCE_DIR}/include/interfaces/IjvxHttpApi.h
 	${CMAKE_CURRENT_SOURCE_DIR}/include/interfaces/IjvxInformation.h
-	${CMAKE_CURRENT_SOURCE_DIR}/include/interfaces/IjvxInterface.h
 	${CMAKE_CURRENT_SOURCE_DIR}/include/interfaces/IjvxInterfaceFactory.h
 	${CMAKE_CURRENT_SOURCE_DIR}/include/interfaces/IjvxLinkDataControl.h
 	${CMAKE_CURRENT_SOURCE_DIR}/include/interfaces/IjvxManipulate.h

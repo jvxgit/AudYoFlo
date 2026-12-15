@@ -167,7 +167,7 @@ private:
 
 	struct oneInvolvedObject
 	{
-		IjvxHiddenInterface* theTarget = nullptr;
+		AYF::IjvxHiddenInterface* theTarget = nullptr;
 		IjvxInputConnectorSelect* iconr = nullptr;
 		IjvxOutputConnectorSelect* oconr = nullptr;
 		IjvxConnectorFactory* theConFac = nullptr;
@@ -229,8 +229,8 @@ public:
 	 * If the interfaces are not exposed properly, the micro connection will notcomplete successfully.
 	 *///=====================================================================
 	jvxErrorType activate_connection(
-		IjvxHiddenInterface* href,
-		IjvxHiddenInterface** target,
+		AYF::IjvxHiddenInterface* href,
+		AYF::IjvxHiddenInterface** target,
 		const char** iconn,
 		const char** oconn,
 		jvxSize num_objs,
@@ -249,8 +249,8 @@ public:
 	 * If the interfaces are not exposed properly, the micro connection will notcomplete successfully.
 	 *///=====================================================================
 	jvxErrorType activate_connection(
-		IjvxHiddenInterface* href,
-		IjvxHiddenInterface* target,
+		AYF::IjvxHiddenInterface* href,
+		AYF::IjvxHiddenInterface* target,
 		const std::string& iconn = "default",
 		const std::string& oconn = "default",
 		const std::string& mastern = "default",

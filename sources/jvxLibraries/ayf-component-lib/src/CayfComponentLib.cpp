@@ -21,7 +21,7 @@
 #define VERBOSEOUT
 
 // Create a local data connections object if required
-class myLocalHost : public IjvxDataConnections, public AYF::CjvxDataConnections, public IjvxHiddenInterface
+class myLocalHost : public IjvxDataConnections, public AYF::CjvxDataConnections, public AYF::IjvxHiddenInterface
 {
 public:
 
@@ -289,7 +289,7 @@ CayfComponentLib::~CayfComponentLib()
 }
 
 jvxErrorType 
-CayfComponentLib::initialize(IjvxHiddenInterface* hostRef)
+CayfComponentLib::initialize(AYF::IjvxHiddenInterface* hostRef)
 {
 	// This entry to be done later..
 	jvxErrorType res = JVX_NO_ERROR;
@@ -318,7 +318,7 @@ CayfComponentLib::initialize(IjvxMinHost* hostRef, IjvxConfigProcessor* confProc
 	{
 		this->minHostRef = hostRef;
 		this->confProcHdl = confProc;
-		this->hostRef = static_cast<IjvxHiddenInterface*>(this->minHostRef);
+		this->hostRef = static_cast<AYF::IjvxHiddenInterface*>(this->minHostRef);
 
 		// If there is no host embedding available, open this tiny local host implementation
 		if (this->hostRef == nullptr)
@@ -352,7 +352,7 @@ CayfComponentLib::terminate()
 	jvxErrorType res = JVX_NO_ERROR;
 	ayfHostBindingReferencesMinHost* bind = nullptr;
 
-	IjvxHiddenInterface* hostRefLoc = _common_set_min.theHostRef;
+	AYF::IjvxHiddenInterface* hostRefLoc = _common_set_min.theHostRef;
 
 	res = terminate(bind);
 
@@ -1030,7 +1030,7 @@ CayfComponentLib::system_about_to_shutdown()
 }
 
 jvxErrorType
-CayfComponentLib::on_node_state_switch(IjvxHiddenInterface* hostRef, IjvxNode* node, jvxStateSwitch sw)
+CayfComponentLib::on_node_state_switch(AYF::IjvxHiddenInterface* hostRef, IjvxNode* node, jvxStateSwitch sw)
 {
 	IjvxProperties* props = nullptr;
 	// Add the sub components
@@ -1044,7 +1044,7 @@ CayfComponentLib::on_node_state_switch(IjvxHiddenInterface* hostRef, IjvxNode* n
 
 
 jvxErrorType
-CayfComponentLib::before_node_state_switch(IjvxHiddenInterface* hostRef, IjvxNode* node, jvxStateSwitch sw)
+CayfComponentLib::before_node_state_switch(AYF::IjvxHiddenInterface* hostRef, IjvxNode* node, jvxStateSwitch sw)
 {
 	IjvxProperties* props = nullptr;
 	// Add the sub components

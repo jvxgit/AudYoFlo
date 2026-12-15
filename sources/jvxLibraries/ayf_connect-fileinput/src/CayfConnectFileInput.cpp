@@ -62,7 +62,7 @@ CayfConnectFileInput::deallocate_nodes(ayfConnectArgAllocateDeallocate& arg)
 }
 
 jvxErrorType
-CayfConnectFileInput::on_node_state_switch(IjvxHiddenInterface* hostRef, IjvxNode* node, jvxStateSwitch sw)
+CayfConnectFileInput::on_node_state_switch(AYF::IjvxHiddenInterface* hostRef, IjvxNode* node, jvxStateSwitch sw)
 {
 	IjvxProperties* props = nullptr;
 	IjvxManipulate* manIf = nullptr;

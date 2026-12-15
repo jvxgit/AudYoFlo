@@ -380,7 +380,7 @@ CjvxConsoleHost_fe_console::start(int argc, char* argv[])
 		evLElm.target_be = linkedPriBackend.be;
 		evLElm.priv_be = NULL;
 
-		evLElm.param = static_cast<IjvxCommandLine*>(&commLine);
+		evLElm.param = static_cast<AYF::IjvxCommandLine*>(&commLine);
 		evLElm.paramType = JVX_EVENTLOOP_DATAFORMAT_COMMAND_LINE;
 
 		evLElm.eventType = JVX_EVENTLOOP_EVENT_ACTIVATE;
@@ -1275,7 +1275,7 @@ if (event_mask & JVX_SEQUENCER_EVENT_INFO_TEXT)
 
 
 jvxErrorType
-CjvxConsoleHost_fe_console::report_register_fe_commandline(IjvxCommandLine* comLine)
+CjvxConsoleHost_fe_console::report_register_fe_commandline(AYF::IjvxCommandLine* comLine)
 {
 	if (comLine)
 	{
@@ -1285,7 +1285,7 @@ CjvxConsoleHost_fe_console::report_register_fe_commandline(IjvxCommandLine* comL
 }
 
 jvxErrorType
-CjvxConsoleHost_fe_console::report_readout_fe_commandline(IjvxCommandLine* comLine)
+CjvxConsoleHost_fe_console::report_readout_fe_commandline(AYF::IjvxCommandLine* comLine)
 {
 	jvxSize num = 0;
 	if (comLine)

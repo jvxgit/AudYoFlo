@@ -135,7 +135,7 @@ public:
 #include "codeFragments/simplify/jvxObjects_simplify.h"
 #undef JVX_OBJECT_SKIP_GLOBALPREPOST_CALLBACKS
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION single_instance_post_bootup(IjvxHiddenInterface* hostRef) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION single_instance_post_bootup(AYF::IjvxHiddenInterface* hostRef) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION single_instance_pre_shutdown() override;
 
 	// ===========================================================================================

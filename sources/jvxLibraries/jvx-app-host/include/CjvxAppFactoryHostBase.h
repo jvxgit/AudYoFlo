@@ -60,7 +60,7 @@ protected:
 	IjvxReportStateSwitch* report_on_state_switch;
 	jvxState bootState;
 	jvxBool verbose;
-	IjvxCommandLine* command_line;
+	AYF::IjvxCommandLine* command_line;
 	IjvxBootSteps* boot_steps;
 
 	IjvxSectionOriginList* lstSectionsFile = nullptr;
@@ -74,7 +74,7 @@ public:
 	JVX_APP_FACTORY_HOST_CLASSNAME();
 	~JVX_APP_FACTORY_HOST_CLASSNAME();
 
-	virtual jvxErrorType boot_configure(jvxApiString* errorMessage, IjvxCommandLine* comLine, IjvxReport* report_ptr, 
+	virtual jvxErrorType boot_configure(jvxApiString* errorMessage, AYF::IjvxCommandLine* comLine, IjvxReport* report_ptr, 
 		IjvxReportOnConfig* report_on_config_ptr, IjvxReportStateSwitch* report_on_state_switch, jvxHandle* context);
 	virtual jvxErrorType shutdown_unconfigure(jvxApiString* errorMessage, jvxHandle* context);
 	//virtual jvxErrorType shutdown_dropconfig(jvxApiString* errorMessage, jvxHandle* context);
@@ -97,8 +97,8 @@ public:
 
 	// Entries for higher level functions
 
-	virtual void command_line_specify_specific(IjvxCommandLine* cmdLine);	
-	virtual void command_line_read_specific(IjvxCommandLine* cmdLine);
+	virtual void command_line_specify_specific(AYF::IjvxCommandLine* cmdLine);	
+	virtual void command_line_read_specific(AYF::IjvxCommandLine* cmdLine);
 
 	virtual jvxErrorType boot_initialize_specific(jvxApiString* errloc) = 0;
 	virtual jvxErrorType boot_specify_slots_specific() = 0;
@@ -130,9 +130,9 @@ public:
 
 	virtual void report_config_file_read_successful(jvxCallManagerConfiguration* callConf, const char* fName) = 0;
 
-	virtual void init_command_line_parameters(IjvxCommandLine* commLine);
-	virtual void register_command_line_parameters(IjvxCommandLine* commLine);
-	virtual void read_command_line_parameters(IjvxCommandLine* commLine);
+	virtual void init_command_line_parameters(AYF::IjvxCommandLine* commLine);
+	virtual void register_command_line_parameters(AYF::IjvxCommandLine* commLine);
+	virtual void read_command_line_parameters(AYF::IjvxCommandLine* commLine);
 
 	virtual void static_load_loop();
 	virtual void static_unload_loop();

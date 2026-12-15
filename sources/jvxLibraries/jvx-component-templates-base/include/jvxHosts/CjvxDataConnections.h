@@ -40,7 +40,7 @@ protected:
 		std::map<IjvxConnectionMasterFactory*, oneEntrySomething<IjvxConnectionMasterFactory> > connection_master_factories;
 		std::map<jvxSize, oneEntrySomething<CjvxDataConnectionRule> > connection_rules;
 		jvxSize unique_id = JVX_SIZE_UNSELECTED;
-		IjvxHiddenInterface* theHost = nullptr;
+		AYF::IjvxHiddenInterface* theHost = nullptr;
 		IjvxReport* theReport = nullptr;
 		// IjvxDataConnection_report* connReport = nullptr;
 	} _common_set_data_connection;
@@ -69,7 +69,7 @@ public:
 	
 	~CjvxDataConnections();
 	
-	void _set_system_refs(IjvxHiddenInterface* theHostRef, IjvxReport* theReportArg);
+	void _set_system_refs(AYF::IjvxHiddenInterface* theHostRef, IjvxReport* theReportArg);
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION _unique_descriptor(jvxApiString* str);
 

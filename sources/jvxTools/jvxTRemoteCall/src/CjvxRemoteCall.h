@@ -140,7 +140,7 @@ public:
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION supportsOperationMode(jvxRCOperationMode mode, jvxBool* doesSupport)override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxHiddenInterface* hostRef, IjvxConnection* theConnection,
+	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxHiddenInterface* hostRef, IjvxConnection* theConnection,
 							      jvxRCOperationMode mode, jvxHandle* configStruct, IjvxRemoteCall_callback* backRef)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION start(jvxHandle* connectionPrivate, jvxConnectionPrivateTypeEnum whatsthis, jvxSize idPort,

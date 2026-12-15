@@ -412,7 +412,7 @@ CjvxConsoleHost_be_print::process_event(TjvxEventLoopElement* theQueueElement)
 	case JVX_EVENTLOOP_EVENT_ACTIVATE:
 		assert(paramType == JVX_EVENTLOOP_DATAFORMAT_COMMAND_LINE);
 		threadIdMainLoop = JVX_GET_CURRENT_THREAD_ID();
-		this->process_init((IjvxCommandLine*)param);
+		this->process_init((AYF::IjvxCommandLine*)param);
 		break;
 	case JVX_EVENTLOOP_EVENT_DEACTIVATE:
 
@@ -751,7 +751,7 @@ CjvxConsoleHost_be_print::process_event(TjvxEventLoopElement* theQueueElement)
 
 // ============================================================================================
 void
-CjvxConsoleHost_be_print::process_init(IjvxCommandLine* commLine)
+CjvxConsoleHost_be_print::process_init(AYF::IjvxCommandLine* commLine)
 {
 	std::cout << "Initializing backend.." << std::endl;
 }
@@ -791,7 +791,7 @@ CjvxConsoleHost_be_print::process_full_command(const std::string& command,
 }
 
 jvxErrorType
-CjvxConsoleHost_be_print::report_register_be_commandline(IjvxCommandLine* comLine)
+CjvxConsoleHost_be_print::report_register_be_commandline(AYF::IjvxCommandLine* comLine)
 {
 	if (comLine)
 	{
@@ -801,7 +801,7 @@ CjvxConsoleHost_be_print::report_register_be_commandline(IjvxCommandLine* comLin
 }
 
 jvxErrorType
-CjvxConsoleHost_be_print::report_readout_be_commandline(IjvxCommandLine* comLine)
+CjvxConsoleHost_be_print::report_readout_be_commandline(AYF::IjvxCommandLine* comLine)
 {
 	if (comLine)
 	{

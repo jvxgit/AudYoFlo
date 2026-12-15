@@ -30,7 +30,7 @@ public:
 
 	~CjvxNewSocket();
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxHiddenInterface* hostRef, jvxHandle* priv,
+	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxHiddenInterface* hostRef, jvxHandle* priv,
 							      jvxConnectionPrivateTypeEnum whatsthis) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION availablePorts(jvxApiStringList* allPorts)override;

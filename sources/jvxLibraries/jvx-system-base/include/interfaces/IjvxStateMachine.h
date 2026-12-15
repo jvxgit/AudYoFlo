@@ -11,7 +11,7 @@ public:
 
 	virtual JVX_CALLINGCONVENTION ~IjvxCoreStateMachine(){};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxHiddenInterface* hostRef) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxHiddenInterface* hostRef) = 0;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* owner = NULL) = 0;
 
@@ -27,7 +27,7 @@ public:
 };
 
 // This is the level of CjvxObject
-JVX_INTERFACE IjvxStateMachine: public IjvxCoreStateMachine// , public IjvxInterfaceReference
+JVX_INTERFACE IjvxStateMachine: public IjvxCoreStateMachine// , public AYF::IjvxInterfaceReference
 {
 
 public:

@@ -81,7 +81,7 @@ CjvxRemoteCall::supportsOperationMode(jvxRCOperationMode mode, jvxBool* doesSupp
 }
 
 jvxErrorType
-CjvxRemoteCall::initialize(IjvxHiddenInterface* hostRef, IjvxConnection* conn, jvxRCOperationMode mode, jvxHandle* configStruct, IjvxRemoteCall_callback* backRef)
+CjvxRemoteCall::initialize(AYF::IjvxHiddenInterface* hostRef, IjvxConnection* conn, jvxRCOperationMode mode, jvxHandle* configStruct, IjvxRemoteCall_callback* backRef)
 {
 	jvxErrorType res = _initialize(hostRef);
 	jvxApiString fldStr ;

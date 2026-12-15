@@ -50,7 +50,7 @@ public:
 
 	~CjvxMSWText2Speech();
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxHiddenInterface* theHostRef);
+	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxHiddenInterface* theHostRef);
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION prepare();
 

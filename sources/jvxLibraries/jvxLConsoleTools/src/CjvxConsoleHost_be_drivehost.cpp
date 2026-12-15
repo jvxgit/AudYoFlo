@@ -46,7 +46,7 @@ CjvxConsoleHost_be_drivehost::~CjvxConsoleHost_be_drivehost()
 
 // ============================================================================================
 void
-CjvxConsoleHost_be_drivehost::process_init(IjvxCommandLine* comLine)
+CjvxConsoleHost_be_drivehost::process_init(AYF::IjvxCommandLine* comLine)
 {
 	jvxSize i;
 	jvxErrorType resL = JVX_NO_ERROR;
@@ -373,7 +373,7 @@ CjvxConsoleHost_be_drivehost::addDefaultSequence(bool	onlyIfNoSequence, jvxOneSe
 }
   
 jvxErrorType 
-CjvxConsoleHost_be_drivehost::report_register_fe_commandline(IjvxCommandLine* comLine)
+CjvxConsoleHost_be_drivehost::report_register_fe_commandline(AYF::IjvxCommandLine* comLine)
 {
 	if (comLine)
 	{
@@ -382,7 +382,7 @@ CjvxConsoleHost_be_drivehost::report_register_fe_commandline(IjvxCommandLine* co
 }
 
 jvxErrorType
-CjvxConsoleHost_be_drivehost::report_readout_fe_commandline(IjvxCommandLine* comLine)
+CjvxConsoleHost_be_drivehost::report_readout_fe_commandline(AYF::IjvxCommandLine* comLine)
 {
 	jvxSize num = 0;
 	if (comLine)
@@ -392,7 +392,7 @@ CjvxConsoleHost_be_drivehost::report_readout_fe_commandline(IjvxCommandLine* com
 }
 
 jvxErrorType
-CjvxConsoleHost_be_drivehost::report_register_be_commandline(IjvxCommandLine* comLine)
+CjvxConsoleHost_be_drivehost::report_register_be_commandline(AYF::IjvxCommandLine* comLine)
 {	
 	jvxErrorType res = CjvxConsoleHost_be_print::report_register_be_commandline(comLine);
 	if (res == JVX_NO_ERROR)
@@ -405,7 +405,7 @@ CjvxConsoleHost_be_drivehost::report_register_be_commandline(IjvxCommandLine* co
 }
 
 jvxErrorType
-CjvxConsoleHost_be_drivehost::report_readout_be_commandline(IjvxCommandLine* comLine)
+CjvxConsoleHost_be_drivehost::report_readout_be_commandline(AYF::IjvxCommandLine* comLine)
 {
 	
 	jvxErrorType res = CjvxConsoleHost_be_print::report_readout_be_commandline(comLine);

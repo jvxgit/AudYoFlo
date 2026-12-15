@@ -34,7 +34,7 @@ CjvxSimpleDotfuscation::CjvxSimpleDotfuscation(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_D
  * Initialize the file writer module, that is set the size for the buffer.
  *///=======================================================================
 jvxErrorType
-CjvxSimpleDotfuscation::initialize(IjvxHiddenInterface* theHost)
+CjvxSimpleDotfuscation::initialize(AYF::IjvxHiddenInterface* theHost)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	res = AYF::CjvxObject::_initialize(theHost);

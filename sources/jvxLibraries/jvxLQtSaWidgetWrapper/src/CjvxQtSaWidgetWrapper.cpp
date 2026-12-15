@@ -372,7 +372,7 @@ void browseLayout(QLayout* theLayout)
 void 
 CjvxQtSaWidgetWrapper::browseWidgets(oneAssociationList& addto, QWidget* theWidget, 
 	const std::string& selector_lst, const std::string& tag, IjvxAccessProperties* propRefIn, QWidget* crossReferences,
-	jvxBool verboseLoc, const std::string& prefix, IjvxHiddenInterface* hostRef)
+	jvxBool verboseLoc, const std::string& prefix, AYF::IjvxHiddenInterface* hostRef)
 {
 	QString myClassName;
 	QString myObjectName;
@@ -971,7 +971,7 @@ CjvxQtSaWidgetWrapper::~CjvxQtSaWidgetWrapper()
 jvxErrorType 
 CjvxQtSaWidgetWrapper::associateAutoWidgets(QWidget* theWidget, IjvxAccessProperties* propRefIn,
 	IjvxQtSaWidgetWrapper_report* report, std::string selector_lst, jvxBool verboseLoc, jvxWwSearchMode wwSearchMode,
-	std::string prefix, std::string tag_key, IjvxHiddenInterface* hostRef)
+	std::string prefix, std::string tag_key, AYF::IjvxHiddenInterface* hostRef)
 {
 	jvxSize i;
 	QString myClassName;

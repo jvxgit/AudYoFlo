@@ -8,7 +8,7 @@ public:
 	virtual JVX_CALLINGCONVENTION ~IjvxRtAudioFileReader(){};
 	
 	//! API: Initialize the objects
-	virtual jvxErrorType JVX_CALLINGCONVENTION  initialize(IjvxHiddenInterface* hostRef) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION  initialize(AYF::IjvxHiddenInterface* hostRef) = 0;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION activate(const char* fName, jvxEndpointClass descr, jvxFileDescriptionEndpoint_open* fileDescr) = 0;
 

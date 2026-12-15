@@ -749,7 +749,7 @@ CjvxAppHost::done_configuration()
 {
 	// =======================================================================
 	// Run the post-configuration step
-	auto reportDone = [&](AYF::IjvxObject* theOwner, IjvxHiddenInterface* iface)
+	auto reportDone = [&](AYF::IjvxObject* theOwner, AYF::IjvxHiddenInterface* iface)
 	{
 		IjvxConfigurationDone* conf = nullptr;
 		if (theOwner == nullptr)

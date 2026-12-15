@@ -158,7 +158,7 @@ protected:
 
 	std::map<IjvxExternalModuleFactory*, oneExternalModuleFactory> extModuleFactories;
 
-	IjvxHiddenInterface* hostRefPass = nullptr;
+	AYF::IjvxHiddenInterface* hostRefPass = nullptr;
 
 public:
 

@@ -12,7 +12,7 @@ extern "C"
 
   #define FUNC_CORE_PROT_DECLARE jvx_command_line_specify
   #define FUNC_CORE_PROT_DECLARE_LOCAL jvx_command_line_specify_local
-  #define FUNC_CORE_PROT_ARGS IjvxCommandLine* cmdLine
+  #define FUNC_CORE_PROT_ARGS AYF::IjvxCommandLine* cmdLine
   #define FUNC_CORE_PROT_RETURNVAL void
 
 #if defined(JVX_SYS_WINDOWS_MSVC_64BIT)
@@ -34,7 +34,7 @@ extern "C"
   
   #define FUNC_CORE_PROT_DECLARE jvx_command_line_read
   #define FUNC_CORE_PROT_DECLARE_LOCAL jvx_command_line_read_local
-  #define FUNC_CORE_PROT_ARGS IjvxCommandLine* cmdLine
+  #define FUNC_CORE_PROT_ARGS AYF::IjvxCommandLine* cmdLine
   #define FUNC_CORE_PROT_RETURNVAL void
 
 #if defined(JVX_SYS_WINDOWS_MSVC_64BIT)
@@ -223,7 +223,7 @@ JVX_APP_FACTORY_HOST_CLASSNAME::shutdownHostFactory(jvxApiString* errorMessage, 
 // ==============================================================================
 
 jvxErrorType
-JVX_APP_FACTORY_HOST_CLASSNAME::boot_configure(jvxApiString* errorMessage, IjvxCommandLine* commLine, 
+JVX_APP_FACTORY_HOST_CLASSNAME::boot_configure(jvxApiString* errorMessage, AYF::IjvxCommandLine* commLine, 
 	IjvxReport* report_ptr, IjvxReportOnConfig* report_on_config_ptr, IjvxReportStateSwitch* report_on_state_switch_ptr, jvxHandle* context)
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -1246,17 +1246,17 @@ JVX_APP_FACTORY_HOST_CLASSNAME::shutdown_stop(jvxApiString* errorMessage, jvxHan
 }
 
 void 
-JVX_APP_FACTORY_HOST_CLASSNAME::init_command_line_parameters(IjvxCommandLine* commLine)
+JVX_APP_FACTORY_HOST_CLASSNAME::init_command_line_parameters(AYF::IjvxCommandLine* commLine)
 {
 }
 
 void
-JVX_APP_FACTORY_HOST_CLASSNAME::register_command_line_parameters(IjvxCommandLine* commLine)
+JVX_APP_FACTORY_HOST_CLASSNAME::register_command_line_parameters(AYF::IjvxCommandLine* commLine)
 {
 }
 
 void
-JVX_APP_FACTORY_HOST_CLASSNAME::read_command_line_parameters(IjvxCommandLine* commLine)
+JVX_APP_FACTORY_HOST_CLASSNAME::read_command_line_parameters(AYF::IjvxCommandLine* commLine)
 {
 }
 
@@ -1383,12 +1383,12 @@ JVX_APP_FACTORY_HOST_CLASSNAME::static_unload_loop()
 }
 
 void 
-JVX_APP_FACTORY_HOST_CLASSNAME::command_line_specify_specific(IjvxCommandLine* cmdLine)
+JVX_APP_FACTORY_HOST_CLASSNAME::command_line_specify_specific(AYF::IjvxCommandLine* cmdLine)
 {
 }
 
 void 
-JVX_APP_FACTORY_HOST_CLASSNAME::command_line_read_specific(IjvxCommandLine* cmdLine)
+JVX_APP_FACTORY_HOST_CLASSNAME::command_line_read_specific(AYF::IjvxCommandLine* cmdLine)
 {
 }
 

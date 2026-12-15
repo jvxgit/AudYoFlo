@@ -345,7 +345,7 @@ JVX_APPHOST_CLASSNAME::shutdownHostFactory(jvxApiString* errorMessage, jvxHandle
 }
 
 void 
-JVX_APPHOST_CLASSNAME::init_command_line_parameters(IjvxCommandLine* commLine)
+JVX_APPHOST_CLASSNAME::init_command_line_parameters(AYF::IjvxCommandLine* commLine)
 {
 		 		_command_line_parameters_hosttype.num_slots_max = 1;
 			_command_line_parameters_hosttype.num_subslots_max = 1;
@@ -353,7 +353,7 @@ JVX_APPHOST_CLASSNAME::init_command_line_parameters(IjvxCommandLine* commLine)
 }
 
 void
-JVX_APPHOST_CLASSNAME::register_command_line_parameters(IjvxCommandLine* commLine)
+JVX_APPHOST_CLASSNAME::register_command_line_parameters(AYF::IjvxCommandLine* commLine)
 {
 	commLine->register_option("--num_slots_max", "-smax", "Specify default number of slots", "1", true, JVX_DATAFORMAT_SIZE);
 	commLine->register_option("--num_subslots_max", "-ssmax", "Specify default number of subslots", "1", true, JVX_DATAFORMAT_SIZE);
@@ -361,7 +361,7 @@ JVX_APPHOST_CLASSNAME::register_command_line_parameters(IjvxCommandLine* commLin
 }
 
 void
-JVX_APPHOST_CLASSNAME::read_command_line_parameters(IjvxCommandLine* commLine)
+JVX_APPHOST_CLASSNAME::read_command_line_parameters(AYF::IjvxCommandLine* commLine)
 {
 	jvxErrorType resL = JVX_NO_ERROR;
 	jvxSize opt_sz = 0;

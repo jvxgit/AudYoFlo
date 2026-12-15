@@ -15,7 +15,7 @@ CjvxPacketFilterRule::~CjvxPacketFilterRule()
 }
 
 jvxErrorType 
-CjvxPacketFilterRule::initialize(IjvxHiddenInterface* hRef)
+CjvxPacketFilterRule::initialize(AYF::IjvxHiddenInterface* hRef)
 {
 	jvxErrorType res = CjvxObject::_initialize(hRef);
 	return(res);

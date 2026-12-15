@@ -28,7 +28,7 @@ CjvxObjectMin::_state(jvxState* stat)
 }
 
 jvxErrorType
-CjvxObjectMin::_initialize(IjvxHiddenInterface* hostRef)
+CjvxObjectMin::_initialize(AYF::IjvxHiddenInterface* hostRef)
 {
 	if (_common_set_min.theState == JVX_STATE_NONE)
 	{

@@ -1,5 +1,5 @@
 #ifndef JVX_STATEMACHINE_FULL_SKIP_INIT_TERM
-virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxHiddenInterface* hostRef)override
+virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxHiddenInterface* hostRef)override
 	{
 		return(AYF::CjvxObject::_initialize(hostRef));
 	};

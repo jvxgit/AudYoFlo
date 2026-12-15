@@ -23,7 +23,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_tag(jvxAudioFileTagType tp, jvxApiString* val)override;
 
 	//! API: Initialize the objects
-	virtual jvxErrorType JVX_CALLINGCONVENTION  initialize(IjvxHiddenInterface* theHost)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION  initialize(AYF::IjvxHiddenInterface* theHost)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION  activate(const char* fName, jvxEndpointClass descr, jvxFileDescriptionEndpoint_open* fileDescr)override;
 

@@ -47,7 +47,7 @@ CjvxResampler::~CjvxResampler()
 }
 
 jvxErrorType
-CjvxResampler::initialize(IjvxHiddenInterface* hostRef)
+CjvxResampler::initialize(AYF::IjvxHiddenInterface* hostRef)
 {
 	jvxErrorType res = AYF::CjvxObject::_initialize(hostRef);
 	if(res == JVX_NO_ERROR)

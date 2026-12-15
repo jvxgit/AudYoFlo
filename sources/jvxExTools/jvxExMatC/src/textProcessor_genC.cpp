@@ -95,7 +95,7 @@ textProcessor_core::generateCode(const std::string& outFilenameH, const std::str
 	streamH << "\t return JVX_NO_ERROR;" << std::endl;
 	streamH << "};" << std::endl;
 	streamH << std::endl;
-	streamH << "static " << MACRO_FUNCTION_RETURN_CALLCONVENTION << " requestExternalCallHandle(IjvxHiddenInterface* theHost, IjvxExternalCall** thePtr, jvxSize idx = 0, const char* filter_descriptor = NULL)" << std::endl;
+	streamH << "static " << MACRO_FUNCTION_RETURN_CALLCONVENTION << " requestExternalCallHandle(AYF::IjvxHiddenInterface* theHost, IjvxExternalCall** thePtr, jvxSize idx = 0, const char* filter_descriptor = NULL)" << std::endl;
 	streamH << "{" << std::endl;
 	streamH << "\t IjvxToolsHost* theTools = NULL;" << std::endl;
 	streamH << "\t AYF::IjvxObject* theObj = NULL;" << std::endl;
@@ -115,7 +115,7 @@ textProcessor_core::generateCode(const std::string& outFilenameH, const std::str
 	streamH << "};" << std::endl;
 	streamH << std::endl;
 
-	streamH << "static " << MACRO_FUNCTION_RETURN_CALLCONVENTION << " returnExternalCallHandle(IjvxHiddenInterface* theHost, IjvxExternalCall* thePtr)" << std::endl;
+	streamH << "static " << MACRO_FUNCTION_RETURN_CALLCONVENTION << " returnExternalCallHandle(AYF::IjvxHiddenInterface* theHost, IjvxExternalCall* thePtr)" << std::endl;
 	streamH << "{" << std::endl;
 	streamH << "\t IjvxToolsHost* theTools = NULL;" << std::endl;
 	streamH << "\t AYF::IjvxObject* theObj = NULL;" << std::endl;

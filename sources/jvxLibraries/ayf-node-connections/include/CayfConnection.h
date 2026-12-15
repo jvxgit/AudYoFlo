@@ -74,7 +74,7 @@ namespace AyfConnection
 	{
 	public:
 		CayfConnectionConfig() {};
-		CayfConnectionConfig(IjvxHiddenInterface* hostRefArg,
+		CayfConnectionConfig(AYF::IjvxHiddenInterface* hostRefArg,
 			AYF::IjvxObject* ownerArg,
 			std::list<CayfConnectionComponent> modSpecLinearArg,
 			jvxLinkDataDescriptor* anchorInArg,
@@ -103,7 +103,7 @@ namespace AyfConnection
 			descrorProcess(descrorProcessArg),
 			copyAttachedData(copyAttachedDataArg) {};
 
-		IjvxHiddenInterface* hostRef = nullptr;
+		AYF::IjvxHiddenInterface* hostRef = nullptr;
 		AYF::IjvxObject* owner = nullptr;
 		std::list<CayfConnectionComponent> modSpecLinear;
 		HjvxMicroConnection_hooks_simple* bwdRefSpl = nullptr;
@@ -120,7 +120,7 @@ namespace AyfConnection
 	};
 
 	class CayfConnection: 
-		// public IjvxHiddenInterface, // We must be a hidden interface to become the owner of the nodes
+		// public AYF::IjvxHiddenInterface, // We must be a hidden interface to become the owner of the nodes
 		public AYF::CjvxObjectMin
 	{
 	private:
@@ -213,7 +213,7 @@ namespace AyfConnection
 			jvxSize mt_mask, jvxSize idx_stage,
 			jvxLinkDataDescriptor* lkDataOut);
 
-		// Interface "IjvxHiddenInterface"
+		// Interface "AYF::IjvxHiddenInterface"
 		/*
 		virtual jvxErrorType JVX_CALLINGCONVENTION request_hidden_interface(jvxInterfaceType, jvxHandle**)override;
 		virtual jvxErrorType JVX_CALLINGCONVENTION return_hidden_interface(jvxInterfaceType, jvxHandle*)override;
@@ -242,7 +242,7 @@ namespace AyfConnection
 		jvxErrorType unregister_nodes(const std::string& modName);
 
 		// Interface "IjvxCoreStateMachine"
-		jvxErrorType initialize(IjvxHiddenInterface* hostRef);
+		jvxErrorType initialize(AYF::IjvxHiddenInterface* hostRef);
 		jvxErrorType select(AYF::IjvxObject* owner) ;
 		jvxErrorType activate() ;
 		jvxErrorType deactivate() ;

@@ -20,7 +20,7 @@ protected:
 
 	AYF::IjvxObject* objRef = nullptr;
 	CjvxProperties* propRef = nullptr;
-	IjvxHiddenInterface* theHostRef = nullptr;
+	AYF::IjvxHiddenInterface* theHostRef = nullptr;
 	
 	CjvxLogSignalsToFile theLogger;
 
@@ -33,7 +33,7 @@ public:
 	virtual JVX_CALLINGCONVENTION ~Cjvx_logfile_core();
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION lfc_activate(AYF::IjvxObject* objRef,
-		CjvxProperties* prpRef, IjvxHiddenInterface* hRef,
+		CjvxProperties* prpRef, AYF::IjvxHiddenInterface* hRef,
 		const std::string& logger_prop_prefix, jvxSize numFramesLog, jvxSize timeoutMsec, 
 		const char* gTitle_spec = NULL, const char* fPrefix_spec = NULL,
 		const char* textActivate_spec = NULL, const char* textLogfilePrefix_spec = NULL);

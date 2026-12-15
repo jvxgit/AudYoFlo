@@ -12,7 +12,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION check_status(jvxBitField curStat, jvxApiString* reason_if_not) = 0;
 };
 
-JVX_INTERFACE IjvxDataConnectionCommon: public IjvxHiddenInterface, public AYF::IjvxObject
+JVX_INTERFACE IjvxDataConnectionCommon: public AYF::IjvxHiddenInterface, public AYF::IjvxObject
 {
 public:
 	virtual JVX_CALLINGCONVENTION ~IjvxDataConnectionCommon(){};

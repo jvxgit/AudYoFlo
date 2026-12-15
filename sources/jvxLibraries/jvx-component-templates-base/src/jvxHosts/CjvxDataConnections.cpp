@@ -17,7 +17,7 @@ CjvxDataConnections::~CjvxDataConnections()
 }
 
 void 
-CjvxDataConnections::_set_system_refs(IjvxHiddenInterface* theHostRef, IjvxReport* theReportArg)
+CjvxDataConnections::_set_system_refs(AYF::IjvxHiddenInterface* theHostRef, IjvxReport* theReportArg)
 {
 	_common_set_data_connection.theHost = theHostRef;
 	_common_set_data_connection.theReport = theReportArg;

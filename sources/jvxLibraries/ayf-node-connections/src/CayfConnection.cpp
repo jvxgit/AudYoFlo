@@ -617,7 +617,7 @@ namespace AyfConnection
 	// ========================================================================
 
 	jvxErrorType
-		CayfConnection::initialize(IjvxHiddenInterface* hostRef)
+		CayfConnection::initialize(AYF::IjvxHiddenInterface* hostRef)
 	{
 		return AYF::CjvxObjectMin::_initialize(hostRef);
 	}
@@ -803,8 +803,8 @@ CayfConnection::create_micro_connection()
 		locMicroConnection->set_location_info(jvxComponentIdentification(JVX_SIZE_SLOT_OFF_SYSTEM,
 			JVX_SIZE_SLOT_OFF_SYSTEM, JVX_SIZE_UNSELECTED));
 
-		IjvxHiddenInterface** ptrIf = nullptr;
-		JVX_DSP_SAFE_ALLOCATE_FIELD_CPP_Z(ptrIf, IjvxHiddenInterface*, registeredNodes.size());
+		AYF::IjvxHiddenInterface** ptrIf = nullptr;
+		JVX_DSP_SAFE_ALLOCATE_FIELD_CPP_Z(ptrIf, AYF::IjvxHiddenInterface*, registeredNodes.size());
 
 		const char** ptrIcon = nullptr;
 		JVX_DSP_SAFE_ALLOCATE_FIELD_CPP_Z(ptrIcon, const char*, registeredNodes.size());

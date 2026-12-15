@@ -25,7 +25,7 @@ public:
 
 	~CjvxMexCalls();
 
-	jvxErrorType select(IjvxHiddenInterface* theHost, AYF::CjvxProperties* theProps, const char* c_postfix = "", const char* component_specified = NULL);
+	jvxErrorType select(AYF::IjvxHiddenInterface* theHost, AYF::CjvxProperties* theProps, const char* c_postfix = "", const char* component_specified = NULL);
 
 	jvxErrorType unselect();
 

@@ -92,7 +92,7 @@ public:
 	// =====================================================================================
 
 	//! Initialize the module, set size of buffer and strategy
-	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(jvxSize numberBytesBuffer, jvxSize szDataFieldWriteAtOnce = -1, IjvxHiddenInterface* hostRef = NULL) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(jvxSize numberBytesBuffer, jvxSize szDataFieldWriteAtOnce = -1, AYF::IjvxHiddenInterface* hostRef = NULL) override;
 
 	//! Function to return the current value for timing
 	virtual jvxErrorType JVX_CALLINGCONVENTION timestamp_us(jvxInt64* timing) override;

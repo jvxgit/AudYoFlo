@@ -124,7 +124,7 @@ CjvxAuNCodec::activate()
 void
 CjvxAuNCodec::createMicroConnections(jvxSize id_lane)
 {
-	IjvxHiddenInterface* interfaces[2];
+	AYF::IjvxHiddenInterface* interfaces[2];
 	const char* icon_names[2];
 	const char* ocon_names[2];
 	if (connection_lane[id_lane].micro_connection == NULL)
@@ -168,7 +168,7 @@ void
 CjvxAuNCodec::releaseMicroConnections(jvxSize id_lane)
 {
 	jvxErrorType resL = JVX_NO_ERROR;
-	IjvxHiddenInterface* interfaces[2];
+	AYF::IjvxHiddenInterface* interfaces[2];
 	const char* icon_names[2];
 	const char* ocon_names[2];
 	if (connection_lane[id_lane].micro_connection)

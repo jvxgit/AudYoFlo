@@ -123,7 +123,7 @@ protected:
 	std::string ttip_core;
 	std::string ttip_show;
 	jvxBool contentOnly = true;
-	IjvxHiddenInterface* theHostRef;
+	AYF::IjvxHiddenInterface* theHostRef;
 	std::string delayedActionName;
 	jvxCBitField delayedActionOperations;
 	jvxCBitField delayedActionPending;
@@ -139,7 +139,7 @@ protected:
 public:
 	CjvxSaWrapperElementBase(QWidget* uiRefLoc, CjvxQtSaWidgetWrapper* backRefLoc, IjvxAccessProperties* propRefIn,
 		std::string propertyNameLoc, std::vector<std::string> paramLstLoc, const std::string& tag, const std::string& selector_lst, const std::string& uiObjectName,
-		const std::string& propPrefix, jvxBool verboseLoc, jvxSize uId, IjvxHiddenInterface* hostRef);
+		const std::string& propPrefix, jvxBool verboseLoc, jvxSize uId, AYF::IjvxHiddenInterface* hostRef);
 
 	virtual ~CjvxSaWrapperElementBase();
 

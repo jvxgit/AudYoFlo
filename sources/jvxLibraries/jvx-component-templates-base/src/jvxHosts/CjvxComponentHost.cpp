@@ -4,7 +4,7 @@
 namespace AYF {
 
 jvxErrorType
-CjvxComponentHost::static_local_select(IjvxHiddenInterface* theHinterface,
+CjvxComponentHost::static_local_select(AYF::IjvxHiddenInterface* theHinterface,
 	IjvxCoreStateMachine* theObjectSm,
 	AYF::IjvxObject* theObject,
 	const jvxComponentIdentification& tpId,
@@ -24,7 +24,7 @@ CjvxComponentHost::static_local_select(IjvxHiddenInterface* theHinterface,
 }
 
 jvxErrorType
-CjvxComponentHost::static_local_unselect(IjvxHiddenInterface* theHinterface,
+CjvxComponentHost::static_local_unselect(AYF::IjvxHiddenInterface* theHinterface,
 	AYF::IjvxObject* theObject, const jvxComponentIdentification& tpIdOld,
 	IjvxCoreStateMachine* theObjectSm, jvxComponentType tpRemapped)
 {
@@ -1909,7 +1909,7 @@ CjvxComponentHost::_select_component(jvxComponentIdentification& tp, jvxSize idx
 								res = theTech->initialize(hIfRef);
 								if (res == JVX_NO_ERROR)
 								{
-									IjvxHiddenInterface* theHinterface = static_cast<IjvxHiddenInterface*>(theTech);
+									AYF::IjvxHiddenInterface* theHinterface = static_cast<AYF::IjvxHiddenInterface*>(theTech);
 									IjvxCoreStateMachine* theObjectSm = static_cast<IjvxCoreStateMachine*>(theTech);
 									AYF::IjvxObject* theObject = static_cast<AYF::IjvxObject*>(theTech);
 									tp.uId = uid;
@@ -2071,7 +2071,7 @@ CjvxComponentHost::_select_component(jvxComponentIdentification& tp, jvxSize idx
 										if (uIdInst)
 											uIdInst->obtain_unique_id(&uid, nm.c_str());
 
-										IjvxHiddenInterface* theHinterface = static_cast<IjvxHiddenInterface*>(theNewDevice);
+										AYF::IjvxHiddenInterface* theHinterface = static_cast<AYF::IjvxHiddenInterface*>(theNewDevice);
 										IjvxCoreStateMachine* theObjectSm = static_cast<IjvxCoreStateMachine*>(theNewDevice);
 										AYF::IjvxObject* theObject = static_cast<AYF::IjvxObject*>(theNewDevice);
 										tp.uId = uid;
@@ -3030,7 +3030,7 @@ CjvxComponentHost::_unselect_selected_component(jvxComponentIdentification& tp)
 					{
 						if (JVX_CHECK_SIZE_SELECTED(elmIt_tech->technologyInstances.selTech[tp.slotid].idSel))
 						{
-							IjvxHiddenInterface* theHinterface = static_cast<IjvxHiddenInterface*>(elmIt_tech->technologyInstances.selTech[tp.slotid].theHandle_shortcut_tech);
+							AYF::IjvxHiddenInterface* theHinterface = static_cast<AYF::IjvxHiddenInterface*>(elmIt_tech->technologyInstances.selTech[tp.slotid].theHandle_shortcut_tech);
 							IjvxStateMachine* theObjectSm = static_cast<IjvxStateMachine*>(elmIt_tech->technologyInstances.selTech[tp.slotid].theHandle_shortcut_tech);
 							AYF::IjvxObject* theObject = static_cast<AYF::IjvxObject*>(elmIt_tech->technologyInstances.selTech[tp.slotid].theHandle_shortcut_tech);
 
@@ -3127,7 +3127,7 @@ CjvxComponentHost::_unselect_selected_component(jvxComponentIdentification& tp)
 					{
 						if (elmIt_dev->technologyInstances.selTech[tp.slotid].theHandle_shortcut_dev[tp.slotsubid].dev != NULL)
 						{
-							IjvxHiddenInterface* theHinterface = static_cast<IjvxHiddenInterface*>(
+							AYF::IjvxHiddenInterface* theHinterface = static_cast<AYF::IjvxHiddenInterface*>(
 								elmIt_dev->technologyInstances.selTech[tp.slotid].theHandle_shortcut_dev[tp.slotsubid].dev);
 							IjvxStateMachine* theObjectSm = static_cast<IjvxStateMachine*>(elmIt_dev->technologyInstances.selTech[tp.slotid].theHandle_shortcut_dev[tp.slotsubid].dev);
 							AYF::IjvxObject* theObject = static_cast<AYF::IjvxObject*>(elmIt_dev->technologyInstances.selTech[tp.slotid].theHandle_shortcut_dev[tp.slotsubid].dev);
@@ -3503,7 +3503,7 @@ CjvxComponentHost::_request_hidden_interface_selected_component(const jvxCompone
 	jvxErrorType res = JVX_NO_ERROR;
 	if (myState() == JVX_STATE_ACTIVE)
 	{
-		IjvxHiddenInterface* theIface = NULL;
+		AYF::IjvxHiddenInterface* theIface = NULL;
 
 		std::vector<oneTechnologyType>::iterator elmIt_tech;
 		elmIt_tech = jvx_findItemSelectorInList_one<oneTechnologyType, jvxComponentType>(_common_set_types.registeredTechnologyTypes, tp.tp, 0);
@@ -3513,7 +3513,7 @@ CjvxComponentHost::_request_hidden_interface_selected_component(const jvxCompone
 			{
 				if (elmIt_tech->technologyInstances.selTech[tp.slotid].theHandle_shortcut_tech)
 				{
-					theIface = static_cast<IjvxHiddenInterface*>(elmIt_tech->technologyInstances.selTech[tp.slotid].theHandle_shortcut_tech);
+					theIface = static_cast<AYF::IjvxHiddenInterface*>(elmIt_tech->technologyInstances.selTech[tp.slotid].theHandle_shortcut_tech);
 				}
 				else
 				{
@@ -3537,7 +3537,7 @@ CjvxComponentHost::_request_hidden_interface_selected_component(const jvxCompone
 					{
 						if (elmIt_dev->technologyInstances.selTech[tp.slotid].theHandle_shortcut_dev[tp.slotsubid].dev)
 						{
-							theIface = static_cast<IjvxHiddenInterface*>(elmIt_dev->technologyInstances.selTech[tp.slotid].theHandle_shortcut_dev[tp.slotsubid].dev);
+							theIface = static_cast<AYF::IjvxHiddenInterface*>(elmIt_dev->technologyInstances.selTech[tp.slotid].theHandle_shortcut_dev[tp.slotsubid].dev);
 						}
 						else
 						{
@@ -3565,7 +3565,7 @@ CjvxComponentHost::_request_hidden_interface_selected_component(const jvxCompone
 					{
 						if (elmIt_ep->instances.theHandle_shortcut[tp.slotid].obj)
 						{
-							theIface = static_cast<IjvxHiddenInterface*>(elmIt_ep->instances.theHandle_shortcut[tp.slotid].obj);
+							theIface = static_cast<AYF::IjvxHiddenInterface*>(elmIt_ep->instances.theHandle_shortcut[tp.slotid].obj);
 						}
 						else
 						{
@@ -3607,7 +3607,7 @@ CjvxComponentHost::_return_hidden_interface_selected_component(const jvxComponen
 	jvxErrorType res = JVX_NO_ERROR;
 	if (myState() == JVX_STATE_ACTIVE)
 	{
-		IjvxHiddenInterface* theIface = NULL;
+		AYF::IjvxHiddenInterface* theIface = NULL;
 
 		std::vector<oneTechnologyType>::iterator elmIt_tech;
 		elmIt_tech = jvx_findItemSelectorInList_one<oneTechnologyType, jvxComponentType>(_common_set_types.registeredTechnologyTypes, tp.tp, 0);
@@ -3617,7 +3617,7 @@ CjvxComponentHost::_return_hidden_interface_selected_component(const jvxComponen
 			{
 				if (elmIt_tech->technologyInstances.selTech[tp.slotid].theHandle_shortcut_tech)
 				{
-					theIface = static_cast<IjvxHiddenInterface*>(elmIt_tech->technologyInstances.selTech[tp.slotid].theHandle_shortcut_tech);
+					theIface = static_cast<AYF::IjvxHiddenInterface*>(elmIt_tech->technologyInstances.selTech[tp.slotid].theHandle_shortcut_tech);
 				}
 				else
 				{
@@ -3641,7 +3641,7 @@ CjvxComponentHost::_return_hidden_interface_selected_component(const jvxComponen
 					{
 						if (elmIt_dev->technologyInstances.selTech[tp.slotid].theHandle_shortcut_dev[tp.slotsubid].dev)
 						{
-							theIface = static_cast<IjvxHiddenInterface*>(elmIt_dev->technologyInstances.selTech[tp.slotid].theHandle_shortcut_dev[tp.slotsubid].dev);
+							theIface = static_cast<AYF::IjvxHiddenInterface*>(elmIt_dev->technologyInstances.selTech[tp.slotid].theHandle_shortcut_dev[tp.slotsubid].dev);
 						}
 						else
 						{
@@ -3669,7 +3669,7 @@ CjvxComponentHost::_return_hidden_interface_selected_component(const jvxComponen
 					{
 						if (elmIt_ep->instances.theHandle_shortcut[tp.slotid].obj)
 						{
-							theIface = static_cast<IjvxHiddenInterface*>(elmIt_ep->instances.theHandle_shortcut[tp.slotid].obj);
+							theIface = static_cast<AYF::IjvxHiddenInterface*>(elmIt_ep->instances.theHandle_shortcut[tp.slotid].obj);
 						}
 						else
 						{

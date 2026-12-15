@@ -39,7 +39,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION  postprocess()override;
 
 	//! API: Initialize the objects
-	virtual jvxErrorType JVX_CALLINGCONVENTION  initialize(IjvxHiddenInterface* theHost)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION  initialize(AYF::IjvxHiddenInterface* theHost)override;
 
 	//! API: Terminate the objects, opposite of initialize
 	virtual jvxErrorType JVX_CALLINGCONVENTION  terminate()override;

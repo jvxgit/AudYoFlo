@@ -352,7 +352,7 @@ CayfFullHostClass::returnReferencePropertiesObject(jvx_propertyReferenceTriple& 
 // ================================================================================
 
 jvxErrorType 
-CayfFullHostClass::invite_external_components(IjvxHiddenInterface* hostRef, jvxBool isInvite)
+CayfFullHostClass::invite_external_components(AYF::IjvxHiddenInterface* hostRef, jvxBool isInvite)
 {
 	if (isInvite)
 	{

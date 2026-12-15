@@ -10,7 +10,7 @@ JVX_INTERFACE IjvxLocalTextLog : public AYF::IjvxObject
 {
 public:
 	virtual JVX_CALLINGCONVENTION ~IjvxLocalTextLog() {};
-	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxHiddenInterface* hostRef) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxHiddenInterface* hostRef) = 0;
 	virtual jvxErrorType JVX_CALLINGCONVENTION terminate() = 0;
 	virtual jvxErrorType JVX_CALLINGCONVENTION start(jvxSize bsize) = 0;
 	virtual jvxErrorType JVX_CALLINGCONVENTION stop() = 0;

@@ -10,7 +10,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION done_configuration() = 0;
 };
 
-JVX_INTERFACE IjvxConfiguration: public IjvxInterfaceReference
+JVX_INTERFACE IjvxConfiguration: public AYF::IjvxInterfaceReference
 {
 public:
 	virtual JVX_CALLINGCONVENTION ~IjvxConfiguration(){};

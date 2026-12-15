@@ -12,7 +12,7 @@ public:
 		T(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 	{
 		// Attach cross link to initialize CjvxHostInteraction
-		CjvxHostInteraction::hostRefPass = static_cast<IjvxHiddenInterface*>(this);
+		CjvxHostInteraction::hostRefPass = static_cast<AYF::IjvxHiddenInterface*>(this);
 	};
 
 	virtual JVX_CALLINGCONVENTION ~CjvxComConHostTpl()

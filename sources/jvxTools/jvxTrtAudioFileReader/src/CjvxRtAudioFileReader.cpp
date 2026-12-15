@@ -130,7 +130,7 @@ CjvxRtAudioFileReader::progress(jvxSize* myprogress)
 }
 
 jvxErrorType 
-CjvxRtAudioFileReader::initialize(IjvxHiddenInterface* hostRef)
+CjvxRtAudioFileReader::initialize(AYF::IjvxHiddenInterface* hostRef)
 {
 	jvxErrorType res = _initialize(hostRef);
 	if(res == JVX_NO_ERROR)

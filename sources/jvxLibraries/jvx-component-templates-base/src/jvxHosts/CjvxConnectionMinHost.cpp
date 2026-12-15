@@ -40,12 +40,12 @@ CjvxConnectionMinHost::~CjvxConnectionMinHost()
  * Initialize the current component
  */
 jvxErrorType
-CjvxConnectionMinHost::initialize(IjvxHiddenInterface* theOtherhost)
+CjvxConnectionMinHost::initialize(AYF::IjvxHiddenInterface* theOtherhost)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	if (theOtherhost == NULL)
 	{
-		theOtherhost = static_cast<IjvxHiddenInterface*>(this);
+		theOtherhost = static_cast<AYF::IjvxHiddenInterface*>(this);
 	}
 	else
 	{

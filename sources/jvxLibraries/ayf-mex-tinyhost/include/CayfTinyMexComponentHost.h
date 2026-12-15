@@ -9,7 +9,7 @@
 
 class CayfTinyMexComponentHost : 
 	public CjvxCToMatlabConverter, public CjvxPropertiesToMatlabConverter,
-	public IjvxHiddenInterface, public IjvxToolsHost
+	public AYF::IjvxHiddenInterface, public IjvxToolsHost
 {
 protected:
 
@@ -39,7 +39,7 @@ public:
 	jvxErrorType get_props_component(int nlhs, mxArray* plhs[], int nrhs, const mxArray* prhs[], jvxBool& dedicatedReturn, int offsetlhs = 0, int offsetrhs = 0);
 	jvxErrorType set_props_component(int nlhs, mxArray* plhs[], int nrhs, const mxArray* prhs[], jvxBool& dedicatedReturn, int offsetlhs = 0, int offsetrhs = 0);
 
-	// Interface == IjvxHiddenInterface ==
+	// Interface == AYF::IjvxHiddenInterface ==
 	jvxErrorType request_hidden_interface(jvxInterfaceType, jvxHandle**) override;
 	jvxErrorType return_hidden_interface(jvxInterfaceType, jvxHandle*) override;
 	jvxErrorType object_hidden_interface(AYF::IjvxObject** objRef) override;

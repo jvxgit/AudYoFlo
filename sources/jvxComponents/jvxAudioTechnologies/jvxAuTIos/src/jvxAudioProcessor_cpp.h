@@ -8,7 +8,7 @@ class jvxAudioProcessor_cpp
 private:
     void* reference_obj_c;
     jvxState theState;
-    IjvxHiddenInterface* theHostRef;
+    AYF::IjvxHiddenInterface* theHostRef;
     jvxTimeStampData refTStamp;
     
 public:
@@ -20,7 +20,7 @@ public:
     
     // -- Technology specific stuff --
     
-    jvxErrorType initializeTechnology(IjvxHiddenInterface* hostRef);
+    jvxErrorType initializeTechnology(AYF::IjvxHiddenInterface* hostRef);
     jvxErrorType terminateTechnology();
     
     jvxErrorType get_number_input_ports(jvxSize* num);

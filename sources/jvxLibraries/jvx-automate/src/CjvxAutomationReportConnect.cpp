@@ -16,7 +16,7 @@ CjvxAutomationReportConnect::~CjvxAutomationReportConnect()
 }
 
 jvxErrorType
-CjvxAutomationReportConnect::initialize(IjvxHiddenInterface* hostRef)
+CjvxAutomationReportConnect::initialize(AYF::IjvxHiddenInterface* hostRef)
 {
 	return (AYF::CjvxObject::_initialize(hostRef));
 }

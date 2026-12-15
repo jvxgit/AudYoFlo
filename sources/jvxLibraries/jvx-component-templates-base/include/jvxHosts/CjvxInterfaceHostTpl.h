@@ -24,7 +24,7 @@ public:
 	};
 
 	// ===================================================================================================
-	// Interface <IjvxHiddenInterface>
+	// Interface <AYF::IjvxHiddenInterface>
 	// ===================================================================================================
 	virtual jvxErrorType JVX_CALLINGCONVENTION request_hidden_interface(jvxInterfaceType tp, jvxHandle** hdl)override
 	{

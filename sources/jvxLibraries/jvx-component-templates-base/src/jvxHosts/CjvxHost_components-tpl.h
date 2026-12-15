@@ -204,7 +204,7 @@ CjvxComponentHost::t_select_component(std::vector<oneObjType<T>>& registeredType
 								std::string nm = jvxComponentIdentification_txt(tp_select);
 								uIdInst->obtain_unique_id(&uid, nm.c_str());
 
-								IjvxHiddenInterface* theHinterface = static_cast<IjvxHiddenInterface*>(theObj);
+								AYF::IjvxHiddenInterface* theHinterface = static_cast<AYF::IjvxHiddenInterface*>(theObj);
 								IjvxCoreStateMachine* theObjectSm = static_cast<IjvxCoreStateMachine*>(theObj);
 								AYF::IjvxObject* theObject = static_cast<AYF::IjvxObject*>(theObj);
 								tp_select.uId = uid;
@@ -457,7 +457,7 @@ CjvxComponentHost::t_unselect_component(std::vector<oneObjType<T>>& registeredOb
 
 					if (JVX_CHECK_SIZE_SELECTED(elmIt_ob_remove->instances.theHandle_shortcut[tp.slotid].idSel))
 					{
-						IjvxHiddenInterface* theHinterface = static_cast<IjvxHiddenInterface*>(elmIt_ob_remove->instances.theHandle_shortcut[tp.slotid].obj);
+						AYF::IjvxHiddenInterface* theHinterface = static_cast<AYF::IjvxHiddenInterface*>(elmIt_ob_remove->instances.theHandle_shortcut[tp.slotid].obj);
 						IjvxCoreStateMachine* theObjectSm = static_cast<IjvxCoreStateMachine*>(elmIt_ob_remove->instances.theHandle_shortcut[tp.slotid].obj);
 						AYF::IjvxObject* theObject = static_cast<AYF::IjvxObject*>(elmIt_ob_remove->instances.theHandle_shortcut[tp.slotid].obj);
 						prerun_stateswitch(JVX_STATE_SWITCH_UNSELECT, tp);

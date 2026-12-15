@@ -6,10 +6,10 @@
 class CjvxGenericWrapperTechnology;
 
 class CjvxGenericWrapperTechnology_hostRelocator :
-	public IjvxHiddenInterface, public IjvxReport
+	public AYF::IjvxHiddenInterface, public IjvxReport
 {
 	CjvxGenericWrapperTechnology* connectedTech;
-	IjvxHiddenInterface* theHostRef;
+	AYF::IjvxHiddenInterface* theHostRef;
 	IjvxReport* theReport;
 
 public:
@@ -17,7 +17,7 @@ public:
 	CjvxGenericWrapperTechnology_hostRelocator();
 	~CjvxGenericWrapperTechnology_hostRelocator();
 
-	void init(CjvxGenericWrapperTechnology* ref, IjvxHiddenInterface* hostRef);
+	void init(CjvxGenericWrapperTechnology* ref, AYF::IjvxHiddenInterface* hostRef);
 	void terminate();
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_simple_text_message(const char* txt, jvxReportPriority prio) override;

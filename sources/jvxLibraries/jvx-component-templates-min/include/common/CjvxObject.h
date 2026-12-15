@@ -126,7 +126,7 @@ public:
 	 jvxErrorType _requestComponentSpecialization(jvxHandle** obj, jvxComponentIdentification* compTp, jvxBool* multipleObjects, jvxApiString* subComponentDescriptor);
 
 	 // =========================================================================
-	  // Interface IjvxHiddenInterface
+	  // Interface AYF::IjvxHiddenInterface
 	 // =========================================================================
 	 jvxErrorType _request_hidden_interface(jvxInterfaceType tp, jvxHandle** hdl);
 	 jvxErrorType _return_hidden_interface(jvxInterfaceType tp, jvxHandle* hdl);

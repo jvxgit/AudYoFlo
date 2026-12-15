@@ -59,7 +59,7 @@ CjvxSaWrapperElementBase::CjvxSaWrapperElementBase(QWidget* uiRefLoc,
 	const std::string& uiObjectNameLoc,
 	const std::string& propertyPrefix,
 	jvxBool verboseLoc,
-	jvxSize uId, IjvxHiddenInterface* hostRef)
+	jvxSize uId, AYF::IjvxHiddenInterface* hostRef)
 {
 	theHostRef = hostRef;
 	procId = 0;
