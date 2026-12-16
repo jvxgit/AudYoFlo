@@ -476,7 +476,7 @@ CjvxNetworkSlaveDevice::set_property(
 }
 
 jvxErrorType 
-CjvxNetworkSlaveDevice::put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxNetworkSlaveDevice::put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 								     jvxHandle* sectionToContainAllSubsectionsForMe, 
 								     const char* filename,
 								     jvxInt32 lineno)
@@ -524,7 +524,7 @@ CjvxNetworkSlaveDevice::put_configuration(jvxCallManagerConfiguration* callConf,
 
 
 jvxErrorType 
-CjvxNetworkSlaveDevice::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxNetworkSlaveDevice::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	std::vector<std::string> warns;

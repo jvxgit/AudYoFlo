@@ -224,7 +224,7 @@ CjvxAudioFileReaderTechnology::trigger_close_file_core(std::pair<IjvxDevice*, Cj
 }
 
 jvxErrorType
-CjvxAudioFileReaderTechnology::put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor,
+CjvxAudioFileReaderTechnology::put_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno )
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -256,7 +256,7 @@ CjvxAudioFileReaderTechnology::put_configuration(jvxCallManagerConfiguration* ca
 
 jvxErrorType 
 CjvxAudioFileReaderTechnology::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	
 	genFileReader_technology::get_configuration_all(callMan,

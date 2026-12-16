@@ -1031,7 +1031,7 @@ exit_fwd:
 
 jvxErrorType 
 CjvxAuNConvert::put_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename,
 	jvxInt32 lineno)
@@ -1049,7 +1049,7 @@ CjvxAuNConvert::put_configuration(jvxCallManagerConfiguration* callMan,
 
 jvxErrorType 
 CjvxAuNConvert::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxErrorType res = JVX_NO_ERROR;

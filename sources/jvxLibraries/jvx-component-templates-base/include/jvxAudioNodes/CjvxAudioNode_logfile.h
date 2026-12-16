@@ -39,13 +39,13 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION deactivate()override;
 	
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 			jvxHandle* sectionToContainAllSubsectionsForMe, 
 			const char* filename,
 			jvxInt32 lineno)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,	jvxHandle* sectionWhereToAddAllSubsections)override;
+		AYF::IjvxConfigProcessor* processor,	jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION set_property(
 		jvxCallManagerProperties& callGate,

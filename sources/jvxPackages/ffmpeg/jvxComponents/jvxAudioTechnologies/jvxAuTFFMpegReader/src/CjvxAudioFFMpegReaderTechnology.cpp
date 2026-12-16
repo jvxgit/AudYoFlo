@@ -237,7 +237,7 @@ CjvxAudioFFMpegReaderTechnology::trigger_close_file_core(std::pair<IjvxDevice*, 
 }
 
 jvxErrorType
-CjvxAudioFFMpegReaderTechnology::put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor,
+CjvxAudioFFMpegReaderTechnology::put_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno )
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -269,7 +269,7 @@ CjvxAudioFFMpegReaderTechnology::put_configuration(jvxCallManagerConfiguration* 
 
 jvxErrorType 
 CjvxAudioFFMpegReaderTechnology::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	
 	genFileReader_technology::get_configuration_all(callMan,

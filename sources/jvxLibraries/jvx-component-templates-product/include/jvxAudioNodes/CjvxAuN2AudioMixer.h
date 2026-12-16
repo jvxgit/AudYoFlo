@@ -30,9 +30,9 @@ public:
 	virtual void reallocateLinearFields(jvxBool isInput, jvxSize lenField) = 0;
 	virtual void fillLinearFields(jvxBool isInput, jvxSize cnt, std::shared_ptr<CjvxChannelSpecificAttach>&) = 0;
 	virtual void propUpdateLinearFields(CjvxProperties* props, jvxBool isInput) = 0;
-	virtual void putConfiguration_attached(jvxBool isInput, std::shared_ptr<CjvxChannelSpecificAttach>&, IjvxConfigProcessor* processor,
+	virtual void putConfiguration_attached(jvxBool isInput, std::shared_ptr<CjvxChannelSpecificAttach>&, AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, const std::string& prefix) = 0;
-	virtual void getConfiguration_attached(jvxBool isInput, std::shared_ptr<CjvxChannelSpecificAttach>&, IjvxConfigProcessor* processor,
+	virtual void getConfiguration_attached(jvxBool isInput, std::shared_ptr<CjvxChannelSpecificAttach>&, AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, const std::string& prefix) = 0;
 	virtual void reportPropertyUpdateChannels(jvxBool isInput) = 0;
 };
@@ -246,20 +246,20 @@ public:
 	// =============================================================================
 
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename,
 		jvxInt32 lineno)override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections)override;
 
-	void addChannelsStorageConfig(IjvxConfigProcessor* processor,
+	void addChannelsStorageConfig(AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections, const std::string& prefix,
 		std::map<std::string, std::list<oneEntryChannel> >& channelsInStorage,
 		jvxBool isInput);
 
-	void getChannelsStorageConfig(IjvxConfigProcessor* processor,
+	void getChannelsStorageConfig(AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, const std::string& prefix,
 		std::map<std::string, std::list<oneEntryChannel> >& channelsInStorage,
 		jvxBool isInput);

@@ -16,10 +16,10 @@ public:
 	virtual JVX_CALLINGCONVENTION ~CjvxGenericRs232Device();
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe,
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename = "", jvxInt32 lineno = -1)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	void select_connection_specific() override;

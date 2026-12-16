@@ -14,7 +14,7 @@ HjvxPropertyStreamUdpSocket::HjvxPropertyStreamUdpSocket()
 }
 
 jvxErrorType
-HjvxPropertyStreamUdpSocket::initialize(HjvxPropertyStreamUdpSocket_report* reportRef, IjvxToolsHost* toolsRef, AYF::IjvxHiddenInterface* theHostRef, jvxBool client)
+HjvxPropertyStreamUdpSocket::initialize(HjvxPropertyStreamUdpSocket_report* reportRef, AYF::IjvxToolsHost* toolsRef, AYF::IjvxHiddenInterface* theHostRef, jvxBool client)
 {
 	if (theState == JVX_STATE_INIT)
 	{
@@ -194,7 +194,7 @@ HjvxPropertyStreamUdpSocket::open_socket(jvxBool startasclient, jvxSize buffer_r
 
 				res = theSocket->start_port(0, &cfgC,
 					JVX_CONNECT_PRIVATE_ARG_TYPE_SOCKET_CLIENT_PRIVATE,
-					static_cast<IjvxConnection_report*>(this));
+					static_cast<AYF::IjvxConnection_report*>(this));
 			}
 			else
 			{
@@ -205,7 +205,7 @@ HjvxPropertyStreamUdpSocket::open_socket(jvxBool startasclient, jvxSize buffer_r
 
 				res = theSocket->start_port(0, &cfgS,
 					JVX_CONNECT_PRIVATE_ARG_TYPE_SOCKET_SERVER_PRIVATE,
-					static_cast<IjvxConnection_report*>(this));
+					static_cast<AYF::IjvxConnection_report*>(this));
 			}
 			if (res == JVX_NO_ERROR)
 			{

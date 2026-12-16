@@ -252,10 +252,10 @@ public:
 	// Interface IjvxConfigurationExtender_report
 	// =======================================================================================
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration_ext(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)override;
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration_ext(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename, jvxInt32 lineno)override;
 
@@ -294,9 +294,9 @@ public:
 	virtual void get_configuration_specific_ext(jvxCallManagerConfiguration* callConf,
 		IjvxConfigurationExtender* ext) override;
 	virtual void get_configuration_specific(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* cfg, jvxConfigData* data) override;
+		AYF::IjvxConfigProcessor* cfg, jvxConfigData* data) override;
 	virtual void put_configuration_specific(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* cfg, jvxConfigData* data, const char* fName) override;
+		AYF::IjvxConfigProcessor* cfg, jvxConfigData* data, const char* fName) override;
 	void put_configuration_specific_ext(jvxCallManagerConfiguration* callConf,
 		IjvxConfigurationExtender* ext) override;
 	void report_config_file_read_successful(jvxCallManagerConfiguration* callConf, const char* fName) override;
@@ -394,11 +394,11 @@ public:
 	
 	// =============================================================================================
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor,
+	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename = "", jvxInt32 lineno = -1) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
 
 	// JVX_PROPERTIES_FORWARD_C_CALLBACK_DECLARE(cb_set_options);
 

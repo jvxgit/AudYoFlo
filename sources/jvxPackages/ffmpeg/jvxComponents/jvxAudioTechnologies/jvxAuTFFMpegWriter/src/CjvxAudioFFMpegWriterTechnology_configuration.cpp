@@ -1,7 +1,7 @@
 #include "CjvxAudioFFMpegWriterTechnology.h"
 
 jvxErrorType
-CjvxAudioFFMpegWriterTechnology::put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor,
+CjvxAudioFFMpegWriterTechnology::put_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno )
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -97,7 +97,7 @@ CjvxAudioFFMpegWriterTechnology::put_configuration(jvxCallManagerConfiguration* 
 
 jvxErrorType 
 CjvxAudioFFMpegWriterTechnology::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	
 	genFFMpegWriter_technology::get_configuration_all(callMan,

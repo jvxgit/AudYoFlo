@@ -89,79 +89,79 @@ jvxBool checkComponentType(jvxComponentType tp, jvxBool skipAssert = false)
 		}
 		break;
 	case JVX_COMPONENT_DATALOGGER:
-		if (std::is_same<T, IjvxDataLogger>::value)
+		if (std::is_same<T, AYF::IjvxDataLogger>::value)
 		{
 			result = true;
 		}
 		break;
 	case JVX_COMPONENT_DATALOGREADER:
-		if (std::is_same<T, IjvxDataLogReader>::value)
+		if (std::is_same<T, AYF::IjvxDataLogReader>::value)
 		{
 			result = true;
 		}
 		break;
 	case JVX_COMPONENT_CONNECTION:
-		if (std::is_same<T, IjvxConnection>::value)
+		if (std::is_same<T, AYF::IjvxConnection>::value)
 		{
 			result = true;
 		}
 		break;
 	case JVX_COMPONENT_CONFIG_PROCESSOR:
-		if (std::is_same<T, IjvxConfigProcessor>::value)
+		if (std::is_same<T, AYF::IjvxConfigProcessor>::value)
 		{
 			result = true;
 		}
 		break;
 	case JVX_COMPONENT_EXTERNAL_CALL:
-		if (std::is_same<T, IjvxExternalCall>::value)
+		if (std::is_same<T, AYF::IjvxExternalCall>::value)
 		{
 			result = true;
 		}
 		break;
 	case JVX_COMPONENT_THREADCONTROLLER:
-		if (std::is_same<T, IjvxThreadController>::value)
+		if (std::is_same<T, AYF::IjvxThreadController>::value)
 		{
 			result = true;
 		}
 		break;
 	case JVX_COMPONENT_THREADS:
-		if (std::is_same<T, IjvxThreads>::value)
+		if (std::is_same<T, AYF::IjvxThreads>::value)
 		{
 			result = true;
 		}
 		break;
 	case JVX_COMPONENT_SHARED_MEMORY:
-		if (std::is_same<T, IjvxSharedMemory>::value)
+		if (std::is_same<T, AYF::IjvxSharedMemory>::value)
 		{
 			result = true;
 		}
 		break;
 	case JVX_COMPONENT_TEXT2SPEECH:
-		if (std::is_same<T, IjvxText2Speech>::value)
+		if (std::is_same<T, AYF::IjvxText2Speech>::value)
 		{
 			result = true;
 		}
 		break;
 	case JVX_COMPONENT_SYSTEM_TEXT_LOG:
-		if (std::is_same<T, IjvxTextLog>::value)
+		if (std::is_same<T, AYF::IjvxTextLog>::value)
 		{
 			result = true;
 		}
 		break;
 	case JVX_COMPONENT_LOCAL_TEXT_LOG:
-		if (std::is_same<T, IjvxLocalTextLog>::value)
+		if (std::is_same<T, AYF::IjvxLocalTextLog>::value)
 		{
 			result = true;
 		}
 		break;
 	case JVX_COMPONENT_CRYPT:
-		if (std::is_same<T, IjvxCrypt>::value)
+		if (std::is_same<T, AYF::IjvxCrypt>::value)
 		{
 			result = true;
 		}
 		break;
 	case JVX_COMPONENT_WEBSERVER:
-		if (std::is_same<T, IjvxWebServer>::value)
+		if (std::is_same<T, AYF::IjvxWebServer>::value)
 		{
 			result = true;
 		}
@@ -173,19 +173,19 @@ jvxBool checkComponentType(jvxComponentType tp, jvxBool skipAssert = false)
 		}
 		break;
 	case JVX_COMPONENT_PACKETFILTER_RULE:
-		if (std::is_same<T, IjvxPacketFilterRule>::value)
+		if (std::is_same<T, AYF::IjvxPacketFilterRule>::value)
 		{
 			result = true;
 		}
 		break;
 	case JVX_COMPONENT_LOGREMOTEHANDLER:
-		if (std::is_same<T, IjvxLogRemoteHandler>::value)
+		if (std::is_same<T, AYF::IjvxLogRemoteHandler>::value)
 		{
 			result = true;
 		}
 		break;
 	case JVX_COMPONENT_GLOBAL_LOCK:
-		if (std::is_same<T, IjvxGlobalLock>::value)
+		if (std::is_same<T, AYF::IjvxGlobalLock>::value)
 		{
 			result = true;
 		}
@@ -226,9 +226,9 @@ struct refComp
 };
 
 template <typename T>
-refComp<T> reqRefTool(IjvxToolsHost* tHost, const jvxComponentIdentification& tp = jvxComponentIdentification(), jvxSize fId = 0, const char* fTag = nullptr,
+refComp<T> reqRefTool(AYF::IjvxToolsHost* tHost, const jvxComponentIdentification& tp = jvxComponentIdentification(), jvxSize fId = 0, const char* fTag = nullptr,
 	jvxBitField filter_stateMask = (jvxBitField)JVX_STATE_DONTCARE, 
-	IjvxReferenceSelector* decider = nullptr)
+	AYF::IjvxReferenceSelector* decider = nullptr)
 {
 	refComp<T> inst;
 	jvxComponentIdentification cpTpCopy = tp;
@@ -262,7 +262,7 @@ refComp<T> reqRefTool(IjvxToolsHost* tHost, const jvxComponentIdentification& tp
 }
 
 template <typename T>
-void retRefTool(IjvxToolsHost* tHost, refComp<T>& inst, jvxComponentType tp = JVX_COMPONENT_UNKNOWN)
+void retRefTool(AYF::IjvxToolsHost* tHost, refComp<T>& inst, jvxComponentType tp = JVX_COMPONENT_UNKNOWN)
 {
 	jvxComponentType cpTpCopy = tp;
 	if (tHost)
@@ -288,7 +288,7 @@ void retRefTool(IjvxToolsHost* tHost, refComp<T>& inst, jvxComponentType tp = JV
 	}
 }
 
-// IjvxToolsHost or IjvxPropertyExtenderSimpleToolsHost
+// AYF::IjvxToolsHost or IjvxPropertyExtenderSimpleToolsHost
 template <typename T, typename S>
 refComp<T> reqInstTool(S* tHost, jvxComponentType tp, jvxSize fId = 0, const char* fTag = nullptr)
 {
@@ -308,7 +308,7 @@ refComp<T> reqInstTool(S* tHost, jvxComponentType tp, jvxSize fId = 0, const cha
 	return inst;
 }
 
-// IjvxToolsHost or IjvxPropertyExtenderSimpleToolsHost
+// AYF::IjvxToolsHost or IjvxPropertyExtenderSimpleToolsHost
 template <typename T, typename S>
 jvxErrorType retInstTool(S* tHost, jvxComponentType tp, refComp<T>& inst, jvxSize fId = 0, const char* fTag = nullptr)
 {

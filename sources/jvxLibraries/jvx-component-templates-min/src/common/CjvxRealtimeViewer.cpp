@@ -1159,7 +1159,7 @@ CjvxRealtimeViewer::~CjvxRealtimeViewer()
 
 	jvxErrorType 
 		CjvxRealtimeViewer::_get_configuration(jvxCallManagerConfiguration* callConf, 
-			IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost, getConfigurationPrivateData theCallback, std::string postfixMainSection)
+			AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost, getConfigurationPrivateData theCallback, std::string postfixMainSection)
 	{
 		jvxSize i,j,k;
 		jvxConfigData* datTmp1 = NULL;
@@ -1310,7 +1310,7 @@ CjvxRealtimeViewer::~CjvxRealtimeViewer()
 	}
 
 	jvxErrorType 
-		CjvxRealtimeViewer::_put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* theReader, jvxHandle* ir,  IjvxHost* theHost, const char* fName, int lineno, std::vector<std::string>& warnings, putConfigurationPrivateData putConfig, std::string postfixMainSection)
+		CjvxRealtimeViewer::_put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* theReader, jvxHandle* ir,  IjvxHost* theHost, const char* fName, int lineno, std::vector<std::string>& warnings, putConfigurationPrivateData putConfig, std::string postfixMainSection)
 	{
 		jvxSize i,j,k,l;
 		jvxConfigData* datTmp1 = NULL;

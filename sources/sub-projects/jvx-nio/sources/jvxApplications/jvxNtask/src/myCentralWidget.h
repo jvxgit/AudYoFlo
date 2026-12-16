@@ -45,11 +45,11 @@ public:
 	virtual void inform_inactive(const jvxComponentIdentification& tp, IjvxAccessProperties* propRef) override;
 
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration_ext(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration_ext(jvxCallManagerConfiguration* callConf, 
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, 
 		const char* filename, jvxInt32 lineno) override;
 

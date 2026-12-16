@@ -40,7 +40,7 @@ CjvxTxt2Speech_mix::initialize()
 }
 	
 jvxErrorType 
-CjvxTxt2Speech_mix::prepare(IjvxText2Speech* coreHdlI, std::string txtPrefix, jvxSize srate, jvxSize buffersize, 
+CjvxTxt2Speech_mix::prepare(AYF::IjvxText2Speech* coreHdlI, std::string txtPrefix, jvxSize srate, jvxSize buffersize, 
 	jvxSize num_channels, jvxSize out_chan_offset)
 {
 	jvxSize i;

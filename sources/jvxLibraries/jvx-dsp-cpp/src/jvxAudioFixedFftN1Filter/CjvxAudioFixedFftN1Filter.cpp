@@ -38,7 +38,7 @@ CjvxAudioFixedFftN1Filter::clear_config()
 
 jvxErrorType 
 CjvxAudioFixedFftN1Filter::allocate_config(
-		IjvxConfigProcessor* theConfigHdl, 
+		AYF::IjvxConfigProcessor* theConfigHdl, 
 		jvxConfigData* theLocalSection, 
 		const std::string& token_scan,
 		std::string& errorDescr)

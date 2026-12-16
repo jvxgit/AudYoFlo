@@ -57,7 +57,7 @@ public:
 
 
 
-class CjvxWebServerHost: public IjvxWebServerCo_report, public IjvxWebServerWs_report
+class CjvxWebServerHost: public AYF::IjvxWebServerCo_report, public AYF::IjvxWebServerWs_report
 {
 protected:
 
@@ -67,7 +67,7 @@ protected:
 		jvxSize identify;
 	};
 
-	IjvxWebServer* hdl;
+	AYF::IjvxWebServer* hdl;
 	IjvxHost* hostHdl;
 
 	struct
@@ -111,7 +111,7 @@ public:
 
 	CjvxWebServerHost();
 
-	jvxErrorType start_webserver(IjvxWebServer* server, IjvxHost* hostRef,
+	jvxErrorType start_webserver(AYF::IjvxWebServer* server, IjvxHost* hostRef,
 		IjvxWebServerHost_hooks* theHooksPass = NULL);
 
 	jvxErrorType stop_webserver();

@@ -25,7 +25,7 @@ private:
 
 
 	AYF::IjvxObject* theText2Speech_obj;
-	IjvxText2Speech* theText2Speech_hdl;
+	AYF::IjvxText2Speech* theText2Speech_hdl;
 
 	struct
 	{
@@ -58,13 +58,13 @@ private:
 	JVX_PROPERTIES_FORWARD_C_CALLBACK_DECLARE(set_processing_props);
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename,
 		jvxInt32 lineno)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_property(

@@ -20,7 +20,7 @@ protected:
 	IjvxDataChainInterceptorReport* myReport = nullptr;
 	IjvxConnectorFactory* myParent = nullptr;
 	
-	IjvxToolsHost* toolsHost = nullptr;
+	AYF::IjvxToolsHost* toolsHost = nullptr;
 	AYF::IjvxUniqueId* uniqueId = nullptr;
 
 	IjvxConnectorBridge* conn_in = nullptr;
@@ -74,7 +74,7 @@ public:
 
 	jvxErrorType check_master_common();
 	jvxErrorType description_interceptor(jvxApiString* str);
-	void set_tools_host(IjvxToolsHost* toolshost);
+	void set_tools_host(AYF::IjvxToolsHost* toolshost);
 	void tag(jvxDataChainConnectorTag tagParam);
 
 	void updateName(const char*  newNm);

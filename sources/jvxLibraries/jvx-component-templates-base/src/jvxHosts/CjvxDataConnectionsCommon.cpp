@@ -263,7 +263,7 @@ CjvxDataConnectionCommon::_remove_connection()
 
 jvxErrorType
 CjvxDataConnectionCommon::_get_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section)
+	AYF::IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section)
 {
 	
 	jvxConfigData* datBridge = NULL;

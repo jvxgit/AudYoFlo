@@ -219,7 +219,7 @@ textProcessor_core::produceOutput_c_prepare(onePropertyDefinition& elm)
 		elm.generateConfigFileEntry = false;
 		break;
 	case JVX_PROPERTY_DECODER_LOCAL_TEXT_LOG:
-		elm.tokenType = "IjvxLocalTextLog";
+		elm.tokenType = "AYF::IjvxLocalTextLog";
 		elm.associateExternal = true;
 		elm.installable = true;
 		elm.generateConfigFileEntry = false;
@@ -4060,7 +4060,7 @@ textProcessor_core::generateCode_oneElement_c(onePropertyElement theElm,
 		
 		streamReadConfig << "\t// Comment: " << theElm.thePropertySection.comment << std::endl;
 		streamReadConfig << "\tinline void put_configuration__" << funcSectionName 
-			<< "(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* theReader, jvxHandle* ir, std::vector<std::string>* warnings_properties = nullptr, const std::string* replace_this = nullptr, const std::string* replace_by_this = nullptr" << std::flush;
+			<< "(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, std::vector<std::string>* warnings_properties = nullptr, const std::string* replace_this = nullptr, const std::string* replace_by_this = nullptr" << std::flush;
 		for(auto elm: locPropReturnSelLst)
 		{
 			streamReadConfig << ", std::vector<std::string>* " << elm << " = nullptr" << std::flush;
@@ -4077,7 +4077,7 @@ textProcessor_core::generateCode_oneElement_c(onePropertyElement theElm,
 
 		streamWriteConfig << "\t// Comment: " << theElm.thePropertySection.comment << std::endl;
 		streamWriteConfig << "\tinline void get_configuration__" << funcSectionName << "(jvxCallManagerConfiguration* callConf, "
-			<< "IjvxConfigProcessor* theReader, jvxHandle* ir, const std::string* replace_this = NULL, const std::string* replace_by_this = NULL)" << std::endl;
+			<< "AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, const std::string* replace_this = NULL, const std::string* replace_by_this = NULL)" << std::endl;
 		streamWriteConfig << "\t{" << std::endl;
 		streamWriteConfig << "\t\t// Get configuration to store the property values." << std::endl;
 		streamWriteConfig << "\t\tjvxCBitField whattodo = JVX_PROPERTY_FLAGTAG_OPERATE_DO_NOTHING;" << std::endl;
@@ -5029,7 +5029,7 @@ textProcessor_core::generateCode_c(const std::string& outFilenameH, const std::s
 
 	// Put config
 	osOutFileH << "\t// All functions called at once." << std::endl;
-	osOutFileH << "\tinline void put_configuration_all(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* theReader, jvxHandle* ir, std::vector<std::string>* warnings_properties = nullptr" << std::flush;
+	osOutFileH << "\tinline void put_configuration_all(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, std::vector<std::string>* warnings_properties = nullptr" << std::flush;
 	/*
 	for(auto elmOuter: lstPutConfigFunctionArgs)
 	{
@@ -5067,7 +5067,7 @@ textProcessor_core::generateCode_c(const std::string& outFilenameH, const std::s
 
 	// Get config
 	osOutFileH << "\t// All functions called at once." << std::endl;
-	osOutFileH << "\tinline void get_configuration_all(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* theReader, jvxHandle* ir)" << std::endl;
+	osOutFileH << "\tinline void get_configuration_all(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* theReader, jvxHandle* ir)" << std::endl;
 	osOutFileH << "\t{" << std::endl;
 	for(i = 0; i < lstRegisterFunctions.size(); i++)
 	{

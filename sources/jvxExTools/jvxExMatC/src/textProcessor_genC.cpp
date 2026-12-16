@@ -18,7 +18,7 @@ textProcessor_core::generateCode(const std::string& outFilenameH, const std::str
 
 	streamInit << "\n//==========================================" << std::endl;
 	streamInit << "static " << MACRO_FUNCTION_RETURN_CALLCONVENTION << " " << INIT_EXTERNAL_CALL_HANDLE << "(" << EXTERNAL_CALL_HANDLE_TYPE << "* " 
-		<< THE_EXTERNAL_CALL_HANDLER << ", IjvxExternalCallTarget* fObject, std::string& _theExtCallObjectName)" << std::endl;
+		<< THE_EXTERNAL_CALL_HANDLER << ", AYF::IjvxExternalCallTarget* fObject, std::string& _theExtCallObjectName)" << std::endl;
 	streamInit << "{" << std::endl;
 	streamInit << "\tjvxErrorType res = JVX_NO_ERROR;" << std::endl;
 
@@ -95,9 +95,9 @@ textProcessor_core::generateCode(const std::string& outFilenameH, const std::str
 	streamH << "\t return JVX_NO_ERROR;" << std::endl;
 	streamH << "};" << std::endl;
 	streamH << std::endl;
-	streamH << "static " << MACRO_FUNCTION_RETURN_CALLCONVENTION << " requestExternalCallHandle(AYF::IjvxHiddenInterface* theHost, IjvxExternalCall** thePtr, jvxSize idx = 0, const char* filter_descriptor = NULL)" << std::endl;
+	streamH << "static " << MACRO_FUNCTION_RETURN_CALLCONVENTION << " requestExternalCallHandle(AYF::IjvxHiddenInterface* theHost, AYF::IjvxExternalCall** thePtr, jvxSize idx = 0, const char* filter_descriptor = NULL)" << std::endl;
 	streamH << "{" << std::endl;
-	streamH << "\t IjvxToolsHost* theTools = NULL;" << std::endl;
+	streamH << "\t AYF::IjvxToolsHost* theTools = NULL;" << std::endl;
 	streamH << "\t AYF::IjvxObject* theObj = NULL;" << std::endl;
 	streamH << "\t jvxErrorType res = JVX_NO_ERROR;" << std::endl;
 	streamH << "\t *thePtr = NULL;" << std::endl;
@@ -115,9 +115,9 @@ textProcessor_core::generateCode(const std::string& outFilenameH, const std::str
 	streamH << "};" << std::endl;
 	streamH << std::endl;
 
-	streamH << "static " << MACRO_FUNCTION_RETURN_CALLCONVENTION << " returnExternalCallHandle(AYF::IjvxHiddenInterface* theHost, IjvxExternalCall* thePtr)" << std::endl;
+	streamH << "static " << MACRO_FUNCTION_RETURN_CALLCONVENTION << " returnExternalCallHandle(AYF::IjvxHiddenInterface* theHost, AYF::IjvxExternalCall* thePtr)" << std::endl;
 	streamH << "{" << std::endl;
-	streamH << "\t IjvxToolsHost* theTools = NULL;" << std::endl;
+	streamH << "\t AYF::IjvxToolsHost* theTools = NULL;" << std::endl;
 	streamH << "\t AYF::IjvxObject* theObj = NULL;" << std::endl;
 	streamH << "\t jvxErrorType res = JVX_NO_ERROR;" << std::endl;
 	streamH << "\t res = theHost->request_hidden_interface(JVX_INTERFACE_TOOLS_HOST, reinterpret_cast<jvxHandle**>(&theTools));" << std::endl;
@@ -135,7 +135,7 @@ textProcessor_core::generateCode(const std::string& outFilenameH, const std::str
 	for(unsigned int i = 0; i < allFs.lstFunctions.size(); i++)
 	{
 		streamH << std::endl;
-		streamH << MACRO_FUNCTION_RETURN_CALLCONVENTION << " " << allFs.lstFunctions[i].nameFunctionC << "(" << EXTERNAL_CALL_HANDLE_TYPE << "* " << THE_EXTERNAL_CALL_HANDLER << ", IjvxExternalCallTarget* object, int nlhs, " << MACRO_TYPE_EXTERNAL_DATA
+		streamH << MACRO_FUNCTION_RETURN_CALLCONVENTION << " " << allFs.lstFunctions[i].nameFunctionC << "(" << EXTERNAL_CALL_HANDLE_TYPE << "* " << THE_EXTERNAL_CALL_HANDLER << ", AYF::IjvxExternalCallTarget* object, int nlhs, " << MACRO_TYPE_EXTERNAL_DATA
 			<< "** plhs, int nrhs, const " << MACRO_TYPE_EXTERNAL_DATA << "** prhs, int offset_nlhs, int offset_nrhs)" << std::endl;
 		streamH << "{" << std::endl;
 		streamH << "\t jvxErrorType res = JVX_NO_ERROR;" << std::endl;
@@ -145,7 +145,7 @@ textProcessor_core::generateCode(const std::string& outFilenameH, const std::str
 		streamH << "\tif(hObject == NULL)" << std::endl;
 		streamH << "\t{" << std::endl;
 		streamH << "\t\ttheExtCallHandler->postMessageExternal(\"" << "(" << allFs.friendlyNameReferenceClass << "::"
-						<< allFs.lstFunctions[i].nameFunctionCpp << ")" << " Object does not provide an entry of type <IjvxExternalCallTarget>. The most likely reason is that your object was not derived from this class.\\n\");" << std::endl;
+						<< allFs.lstFunctions[i].nameFunctionCpp << ")" << " Object does not provide an entry of type <AYF::IjvxExternalCallTarget>. The most likely reason is that your object was not derived from this class.\\n\");" << std::endl;
 		streamH << "\t\treturn(JVX_ERROR_INTERNAL);" << std::endl;
 		streamH << "\t}" << std::endl;
 

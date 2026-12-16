@@ -25,13 +25,13 @@ protected:
 
 	jvxCBitField state_outfile;
 
-	IjvxToolsHost* tHost;
+	AYF::IjvxToolsHost* tHost;
 	AYF::IjvxHiddenInterface* hHost;
 
 public:
 	CjvxRtOutputWriter();
 
-	jvxErrorType initialize(IjvxToolsHost* tHost, AYF::IjvxHiddenInterface* hHost);
+	jvxErrorType initialize(AYF::IjvxToolsHost* tHost, AYF::IjvxHiddenInterface* hHost);
 	jvxErrorType terminate();
 
 	jvxErrorType set_fname_prefix(const std::string& fnamep);

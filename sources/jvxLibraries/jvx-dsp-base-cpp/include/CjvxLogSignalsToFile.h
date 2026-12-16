@@ -19,8 +19,8 @@ private:
 	} oneLogFileLane;
 
 	AYF::IjvxObject* theDataLogger_obj;
-	IjvxDataLogger* theDataLogger_hdl;
-	IjvxToolsHost* theToolsHost;		
+	AYF::IjvxDataLogger* theDataLogger_hdl;
+	AYF::IjvxToolsHost* theToolsHost;		
 	AYF::IjvxHiddenInterface* theHost;
 
 	std::vector<oneLogFileLane> theStoreLanes;

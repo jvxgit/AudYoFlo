@@ -1313,7 +1313,7 @@ CjvxDataConnectionRule::release_master(IjvxConnectionMasterFactory* theFactory, 
 // + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + + 
 
 jvxErrorType
-CjvxDataConnectionRule::get_configuration(IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section, jvxFlagTag flagtag)
+CjvxDataConnectionRule::get_configuration(AYF::IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section, jvxFlagTag flagtag)
 {
 	jvxConfigData* datTmp = NULL;
 	jvxConfigData* datBridge = NULL;

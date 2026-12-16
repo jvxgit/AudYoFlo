@@ -11,7 +11,7 @@ extern "C"
 
 #define JVX_INTEGRATE_CRC_REMOTE_CALL
 
-class CjvxRemoteCall: public IjvxRemoteCall, public IjvxConnection_report, public AYF::CjvxObject
+class CjvxRemoteCall: public IjvxRemoteCall, public AYF::IjvxConnection_report, public AYF::CjvxObject
 {
 	typedef enum
 	{
@@ -46,7 +46,7 @@ class CjvxRemoteCall: public IjvxRemoteCall, public IjvxConnection_report, publi
 	} jvxRcChannelStatus;
 private:
 
-	IjvxConnection* myConnection;
+	AYF::IjvxConnection* myConnection;
 	jvxSize portId;
 	IjvxRemoteCall_callback* reportManager;
 	jvxSize globalCount;
@@ -140,7 +140,7 @@ public:
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION supportsOperationMode(jvxRCOperationMode mode, jvxBool* doesSupport)override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxHiddenInterface* hostRef, IjvxConnection* theConnection,
+	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxHiddenInterface* hostRef, AYF::IjvxConnection* theConnection,
 							      jvxRCOperationMode mode, jvxHandle* configStruct, IjvxRemoteCall_callback* backRef)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION start(jvxHandle* connectionPrivate, jvxConnectionPrivateTypeEnum whatsthis, jvxSize idPort,
@@ -225,7 +225,7 @@ public:
 	jvxDspBaseErrorType ic_rc_report_transfer_terminated( jvxSize processing_id, jvxSize processing_counter, jvxDspBaseErrorType resulTransfer, const char* err_description);
 
 	// ==================================================================
-	// C++ callbacks for IjvxConnection callbacks
+	// C++ callbacks for AYF::IjvxConnection callbacks
 	// ==================================================================
 	virtual jvxErrorType JVX_CALLINGCONVENTION provide_data_and_length(jvxByte**, jvxSize*, jvxSize* offset, jvxSize id_port,
 									   jvxHandle* addInfo, jvxConnectionPrivateTypeEnum whatsthis)override;

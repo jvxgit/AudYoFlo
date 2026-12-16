@@ -4,7 +4,7 @@
 #include "realtimeViewer_helpers.h"
 
 jvxErrorType 
-mexJvxHost::configurationFromFile(std::string fName, IjvxHost* theHost,IjvxToolsHost* theTools, IjvxReport* theReport)
+mexJvxHost::configurationFromFile(std::string fName, IjvxHost* theHost,AYF::IjvxToolsHost* theTools, IjvxReport* theReport)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	std::string content;
@@ -14,7 +14,7 @@ mexJvxHost::configurationFromFile(std::string fName, IjvxHost* theHost,IjvxTools
 	std::string secName;
 	std::vector<std::string> warnings;
 	AYF::IjvxObject* cryptObj = NULL;
-	IjvxCrypt* cryptRef = NULL;
+	AYF::IjvxCrypt* cryptRef = NULL;
 	jvxCallManagerConfiguration callConf;
 	theTools->reference_tool(JVX_COMPONENT_CRYPT, &cryptObj, 0, NULL);
 	if(cryptObj)
@@ -33,7 +33,7 @@ mexJvxHost::configurationFromFile(std::string fName, IjvxHost* theHost,IjvxTools
 	if(res == JVX_NO_ERROR)
 	{
 		AYF::IjvxObject* obj = NULL;
-		IjvxConfigProcessor* cfgProc = NULL;
+		AYF::IjvxConfigProcessor* cfgProc = NULL;
 
 		theTools->reference_tool(JVX_COMPONENT_CONFIG_PROCESSOR, &obj, 0, NULL);
 		if(obj)
@@ -155,7 +155,7 @@ mexJvxHost::configurationFromFile(std::string fName, IjvxHost* theHost,IjvxTools
 }
 
 jvxErrorType 
-mexJvxHost::configurationToFile(std::string& fName, IjvxHost* theHost, IjvxToolsHost* theTools, IjvxReport* theReport)
+mexJvxHost::configurationToFile(std::string& fName, IjvxHost* theHost, AYF::IjvxToolsHost* theTools, IjvxReport* theReport)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	std::string content;
@@ -165,7 +165,7 @@ mexJvxHost::configurationToFile(std::string& fName, IjvxHost* theHost, IjvxTools
 	if(res == JVX_NO_ERROR)
 	{
 		AYF::IjvxObject* obj = NULL;
-		IjvxConfigProcessor* cfgProc = NULL;
+		AYF::IjvxConfigProcessor* cfgProc = NULL;
 		IjvxConfiguration* cfg = NULL;
 		jvxConfigData* datTmp1 = NULL, * datTmp2 = NULL;
 		jvxApiString fldStr;
@@ -753,7 +753,7 @@ mexJvxHost::export_config_struct(int nlhs, mxArray* plhs[], int nrhs, const mxAr
 					involvedHost.hHost->request_hidden_interface_selected_component(tpAll[tpC], JVX_INTERFACE_CONFIGURATION, reinterpret_cast<jvxHandle**>(&iface));
 					if (iface)
 					{
-						IjvxToolsHost* theTools = NULL;
+						AYF::IjvxToolsHost* theTools = NULL;
 						involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_TOOLS_HOST, reinterpret_cast<jvxHandle**>(&theTools));
 						if (theTools)
 						{
@@ -761,7 +761,7 @@ mexJvxHost::export_config_struct(int nlhs, mxArray* plhs[], int nrhs, const mxAr
 							theTools->reference_tool(JVX_COMPONENT_CONFIG_PROCESSOR, &theCfgObj, 0, NULL);
 							if (theCfgObj)
 							{
-								IjvxConfigProcessor* theProc = NULL;
+								AYF::IjvxConfigProcessor* theProc = NULL;
 								theCfgObj->request_specialization(reinterpret_cast<jvxHandle**>(&theProc), NULL, NULL);
 								if (theProc)
 								{
@@ -933,7 +933,7 @@ mexJvxHost::export_config_string(int nlhs, mxArray* plhs[], int nrhs, const mxAr
 					involvedHost.hHost->request_hidden_interface_selected_component(tpAll[tpC], JVX_INTERFACE_CONFIGURATION, reinterpret_cast<jvxHandle**>(&iface));
 					if (iface)
 					{
-						IjvxToolsHost* theTools = NULL;
+						AYF::IjvxToolsHost* theTools = NULL;
 						involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_TOOLS_HOST, reinterpret_cast<jvxHandle**>(&theTools));
 						if (theTools)
 						{
@@ -941,7 +941,7 @@ mexJvxHost::export_config_string(int nlhs, mxArray* plhs[], int nrhs, const mxAr
 							theTools->reference_tool(JVX_COMPONENT_CONFIG_PROCESSOR, &theCfgObj, 0, NULL);
 							if (theCfgObj)
 							{
-								IjvxConfigProcessor* theProc = NULL;
+								AYF::IjvxConfigProcessor* theProc = NULL;
 								theCfgObj->request_specialization(reinterpret_cast<jvxHandle**>(&theProc), NULL, NULL);
 								if (theProc)
 								{
@@ -1088,7 +1088,7 @@ mexJvxHost::convert_string_config_struct(int nlhs, mxArray* plhs[], int nrhs, co
 
 			if (parametersOk)
 			{
-				IjvxToolsHost* theTools = NULL;
+				AYF::IjvxToolsHost* theTools = NULL;
 				involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_TOOLS_HOST, reinterpret_cast<jvxHandle**>(&theTools));
 				if (theTools)
 				{
@@ -1096,7 +1096,7 @@ mexJvxHost::convert_string_config_struct(int nlhs, mxArray* plhs[], int nrhs, co
 					theTools->reference_tool(JVX_COMPONENT_CONFIG_PROCESSOR, &theCfgObj, 0, NULL);
 					if (theCfgObj)
 					{
-						IjvxConfigProcessor* theProc = NULL;
+						AYF::IjvxConfigProcessor* theProc = NULL;
 						theCfgObj->request_specialization(reinterpret_cast<jvxHandle**>(&theProc), NULL, NULL);
 						if (theProc)
 						{

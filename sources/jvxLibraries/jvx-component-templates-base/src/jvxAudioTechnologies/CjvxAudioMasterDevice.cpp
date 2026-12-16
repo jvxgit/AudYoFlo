@@ -105,7 +105,7 @@ JVX_PROPERTIES_FORWARD_C_CALLBACK_EXECUTE_FULL(CjvxAudioMasterDevice, base_param
 
 jvxErrorType
 CjvxAudioMasterDevice::put_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe,
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename, jvxInt32 lineno)
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -145,7 +145,7 @@ CjvxAudioMasterDevice::put_configuration(jvxCallManagerConfiguration* callConf,
 
 jvxErrorType
 CjvxAudioMasterDevice::get_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 
 	// Write all parameters from this class

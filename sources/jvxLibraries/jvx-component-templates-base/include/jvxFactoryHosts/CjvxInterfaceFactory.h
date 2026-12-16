@@ -10,7 +10,7 @@ namespace AYF {
 
 template <class T>
 class CjvxInterfaceFactory : public CjvxDefaultInterfaceFactory<T>,
-		public IjvxToolsHost, public AYF::IjvxProperties, public CjvxProperties,
+		public AYF::IjvxToolsHost, public AYF::IjvxProperties, public CjvxProperties,
 		public CjvxHost_genpcg
 {
 public:
@@ -26,7 +26,7 @@ public:
 
 #include "codeFragments/simplify/jvxProperties_simplify.h"
 
-	// Interface <IjvxToolsHost>: open
+	// Interface <AYF::IjvxToolsHost>: open
 
 };
 

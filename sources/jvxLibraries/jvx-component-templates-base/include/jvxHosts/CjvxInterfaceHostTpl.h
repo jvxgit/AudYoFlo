@@ -44,7 +44,7 @@ public:
 			case JVX_INTERFACE_TOOLS_HOST:
 				if (hdl)
 				{
-					*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxToolsHost*>(this));
+					*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxToolsHost*>(this));
 				}
 				break;
 			case JVX_INTERFACE_UNIQUE_ID:
@@ -94,7 +94,7 @@ public:
 				break;
 
 			case JVX_INTERFACE_TOOLS_HOST:
-				if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxToolsHost*>(this)))
+				if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxToolsHost*>(this)))
 				{
 					res = JVX_NO_ERROR;
 				}

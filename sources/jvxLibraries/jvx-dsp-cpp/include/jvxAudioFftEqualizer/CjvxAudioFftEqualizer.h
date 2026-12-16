@@ -48,7 +48,7 @@ public:
 	~CjvxAudioFftEqualizer();
 
 	jvxErrorType clear_config();
-	jvxErrorType allocate_config(IjvxConfigProcessor* theConfigHdl, jvxConfigData* theLocalSection, std::string& errorDescr, jvxSize delay_max);
+	jvxErrorType allocate_config(AYF::IjvxConfigProcessor* theConfigHdl, jvxConfigData* theLocalSection, std::string& errorDescr, jvxSize delay_max);
 
 	jvxErrorType prepare_eq(jvxSize bsize);
 	jvxErrorType process_eq_iplace(jvxData** bufs, jvxSize numChannels, jvxSize bsize);

@@ -9,7 +9,7 @@
 
 class CayfTinyMexComponentHost : 
 	public CjvxCToMatlabConverter, public CjvxPropertiesToMatlabConverter,
-	public AYF::IjvxHiddenInterface, public IjvxToolsHost
+	public AYF::IjvxHiddenInterface, public AYF::IjvxToolsHost
 {
 protected:
 
@@ -44,12 +44,12 @@ public:
 	jvxErrorType return_hidden_interface(jvxInterfaceType, jvxHandle*) override;
 	jvxErrorType object_hidden_interface(AYF::IjvxObject** objRef) override;
 
-	// Interface == IjvxToolsHost ==
+	// Interface == AYF::IjvxToolsHost ==
 	jvxErrorType number_tools(const jvxComponentIdentification&, jvxSize* num) override;
 	jvxErrorType identification_tool(const jvxComponentIdentification&, jvxSize idx, jvxApiString* description, jvxApiString* descriptor, jvxBool* multipleInstances) override;
 	jvxErrorType reference_tool(const jvxComponentIdentification&, AYF::IjvxObject** theObject,
 		jvxSize filter_id, const char* filter_descriptor, jvxBitField filter_stateMask = (jvxBitField)JVX_STATE_DONTCARE,
-		IjvxReferenceSelector* decider = nullptr) override;
+		AYF::IjvxReferenceSelector* decider = nullptr) override;
 	jvxErrorType return_reference_tool(const jvxComponentIdentification&, AYF::IjvxObject* theObject) override;
 	jvxErrorType instance_tool(jvxComponentType, AYF::IjvxObject** theObject, jvxSize filter_id, const char* filter_descriptor) override;
 	jvxErrorType return_instance_tool(jvxComponentType tp, AYF::IjvxObject* theObject, jvxSize filter_id, const char* filter_descriptor) override;

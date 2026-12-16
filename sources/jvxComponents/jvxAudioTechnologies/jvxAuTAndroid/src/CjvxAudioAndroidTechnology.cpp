@@ -142,7 +142,7 @@ CjvxAudioAndroidTechnology::deactivate()
 
 jvxErrorType
 CjvxAudioAndroidTechnology::put_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename, jvxInt32 lineno)
 {
@@ -156,7 +156,7 @@ CjvxAudioAndroidTechnology::put_configuration(jvxCallManagerConfiguration* callM
 
 jvxErrorType
 CjvxAudioAndroidTechnology::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	genAndroid_technology::get_configuration__config_select(

@@ -2,7 +2,7 @@
 
 jvxErrorType
 CjvxAuNBinauralRender::put_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename,
 	jvxInt32 lineno)
@@ -21,7 +21,7 @@ CjvxAuNBinauralRender::put_configuration(jvxCallManagerConfiguration* callMan,
 
 jvxErrorType
 CjvxAuNBinauralRender::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	std::vector<std::string> warns;

@@ -39,7 +39,7 @@ CjvxOfflineAudioDevice::select(AYF::IjvxObject* theOwner)
 #ifdef JVX_EXTERNAL_CALL_ENABLED
 		_theExtCallHandler = NULL;
 		requestExternalCallHandle(_common_set_min.theHostRef, &_theExtCallHandler);
-		initExternalCallhandler(_theExtCallHandler, static_cast<IjvxExternalCallTarget*>(this), _theExtCallObjectName);
+		initExternalCallhandler(_theExtCallHandler, static_cast<AYF::IjvxExternalCallTarget*>(this), _theExtCallObjectName);
 #endif
 	}
 	return(res);
@@ -99,7 +99,7 @@ CjvxOfflineAudioDevice::deactivate()
 
 jvxErrorType
 CjvxOfflineAudioDevice::put_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno)
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -132,7 +132,7 @@ CjvxOfflineAudioDevice::put_configuration(jvxCallManagerConfiguration* callConf,
 
 jvxErrorType
 CjvxOfflineAudioDevice::get_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	// Write all parameters from base class
 	AYF::CjvxAudioDevice::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);

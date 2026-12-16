@@ -159,7 +159,7 @@ main(int argc, char** argv)
 
 
 	AYF::IjvxObject* theObject = NULL;
-	IjvxConfigProcessor* theReader = NULL;
+	AYF::IjvxConfigProcessor* theReader = NULL;
 	jvxErrorType res = jvxTconfigProcessor_init(&theObject);
 	jvxComponentIdentification tp = JVX_COMPONENT_UNKNOWN;
 

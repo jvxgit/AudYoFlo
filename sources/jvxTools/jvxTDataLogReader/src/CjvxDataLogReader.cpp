@@ -12,7 +12,7 @@ CjvxDataLogReader::CjvxDataLogReader(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_DATALOGREADER);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDataLogReader*>(this));
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxDataLogReader*>(this));
 	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	fileHandle.fPtr = NULL;
 

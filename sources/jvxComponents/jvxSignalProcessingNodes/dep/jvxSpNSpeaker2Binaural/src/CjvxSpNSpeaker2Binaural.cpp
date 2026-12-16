@@ -158,7 +158,7 @@ CjvxSpNSpeaker2Binaural::read_eq_settings(const std::string& token,
 	const std::string& txt, const std::string& fName)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxConfigProcessor* confProc = NULL;
+	AYF::IjvxConfigProcessor* confProc = NULL;
 	AYF::IjvxObject* cfgObj = NULL;
 
 	if ((std::string)token == "speaker_eq")
@@ -330,7 +330,7 @@ CjvxSpNSpeaker2Binaural::process_buffers_icon(jvxSize mt_mask, jvxSize idx_stage
 
 jvxErrorType 
 CjvxSpNSpeaker2Binaural::put_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename,
 	jvxInt32 lineno)
@@ -368,7 +368,7 @@ CjvxSpNSpeaker2Binaural::put_configuration(jvxCallManagerConfiguration* callMan,
 
 jvxErrorType 
 CjvxSpNSpeaker2Binaural::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxErrorType res = CjvxBareNode1io_zerocopy::get_configuration(
@@ -547,7 +547,7 @@ CjvxSpNSpeaker2Binaural::try_read_eq_file(const std::string& fName)
 	if (resL == JVX_NO_ERROR)
 	{
 		AYF::IjvxObject* cfgObj = NULL;
-		IjvxConfigProcessor* confProc = NULL;
+		AYF::IjvxConfigProcessor* confProc = NULL;
 
 		_common_set.theToolsHost->reference_tool(JVX_COMPONENT_CONFIG_PROCESSOR, &cfgObj, 0, NULL);
 		if (cfgObj)

@@ -18,7 +18,7 @@ CjvxComponentHostTools::t_reference_tool(std::vector<oneObjType<T>>& registeredT
 	AYF::IjvxObject** theObject, jvxSize filter_id,
 	const char* filter_token,
 	jvxBitField filter_stateMask,
-	IjvxReferenceSelector* decider)
+	AYF::IjvxReferenceSelector* decider)
 {
 	jvxSize i = 0, cnt = 0;
 	jvxApiString fldStr;

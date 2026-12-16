@@ -21,7 +21,7 @@ struct CjvxWebControlNodeWsEvent
 class CjvxWebControlNodeWsHandle : public IjvxReportSystem
 {
 private:
-	IjvxWebServer* wsOut = nullptr;
+	AYF::IjvxWebServer* wsOut = nullptr;
 	jvxHandle* wsConn = nullptr;
 	JVX_MUTEX_HANDLE safeAccessCommands;
 
@@ -30,7 +30,7 @@ public:
 	jvxState stat = JVX_STATE_INIT;
 	IjvxSubReport* subReport = nullptr;
 
-	CjvxWebControlNodeWsHandle(IjvxWebServer* serv, jvxHandle* connArg);
+	CjvxWebControlNodeWsHandle(AYF::IjvxWebServer* serv, jvxHandle* connArg);
 	~CjvxWebControlNodeWsHandle();
 	void lock();
 	void unlock();

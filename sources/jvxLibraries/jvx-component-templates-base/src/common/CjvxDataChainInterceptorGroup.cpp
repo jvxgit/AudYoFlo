@@ -231,7 +231,7 @@ CjvxDataChainInterceptorGroup::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE
 				theThreadObj->request_specialization(reinterpret_cast<jvxHandle**>(&theThreadHandle), NULL, NULL, NULL);
 				assert(theThreadHandle);
 
-				resL = AYF_ITHREAD_INITIALIZE(theThreadHandle, static_cast<IjvxThreads_report*>(this), "CjvxDataChainInterceptorGroup");
+				resL = AYF_ITHREAD_INITIALIZE(theThreadHandle, static_cast<AYF::IjvxThreads_report*>(this), "CjvxDataChainInterceptorGroup");
 				assert(resL == JVX_NO_ERROR);
 			}
 		}

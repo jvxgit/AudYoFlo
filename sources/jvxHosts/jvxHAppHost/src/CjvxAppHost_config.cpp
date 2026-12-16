@@ -14,7 +14,7 @@
 
 jvxErrorType
 CjvxAppHost::put_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno)
 {
 	jvxConfigData* datTmp = NULL, *datTmpLoc = NULL, *datTmpOut = NULL;
@@ -443,7 +443,7 @@ CjvxAppHost::put_configuration(jvxCallManagerConfiguration* callConf,
 
 jvxErrorType
 CjvxAppHost::get_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxSize i,j,k,h;
 	jvxConfigData* datTmp = NULL;

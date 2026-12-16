@@ -98,7 +98,7 @@
 #define POSTFIX_PROTOTYPES "prototypes"
 
 // Code generation
-#define EXTERNAL_CALL_HANDLE_TYPE "IjvxExternalCall"
+#define EXTERNAL_CALL_HANDLE_TYPE "AYF::IjvxExternalCall"
 #define INIT_EXTERNAL_CALL_HANDLE "initExternalCallhandler"
 #define TERMINATE_EXTERNAL_CALL_HANDLE "terminateExternalCallhandler"
 #define THE_EXTERNAL_CALL_HANDLER "theExtCallHandler"

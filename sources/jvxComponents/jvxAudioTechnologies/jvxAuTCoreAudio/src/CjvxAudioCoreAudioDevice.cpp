@@ -477,7 +477,7 @@ CjvxAudioCoreAudioDevice::set_property(jvxCallManagerProperties& callGate,
 
 jvxErrorType
 CjvxAudioCoreAudioDevice::put_configuration(jvxCallManagerConfiguration* callConf, 
-	IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	std::vector<std::string> warnings;
@@ -510,7 +510,7 @@ CjvxAudioCoreAudioDevice::put_configuration(jvxCallManagerConfiguration* callCon
 
 jvxErrorType
 CjvxAudioCoreAudioDevice::get_configuration(jvxCallManagerConfiguration* callConf, 
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 // Write all parameters from base class
 	AYF::CjvxAudioDevice::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);

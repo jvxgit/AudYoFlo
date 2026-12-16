@@ -87,7 +87,7 @@ CjvxNodeBase1io::is_ready(jvxBool* suc, jvxApiString* reasonIfNot)
 
 jvxErrorType
 CjvxNodeBase1io::put_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename,
 	jvxInt32 lineno)
@@ -113,7 +113,7 @@ CjvxNodeBase1io::put_configuration(jvxCallManagerConfiguration* callConf,
 	return JVX_NO_ERROR;
 }
 jvxErrorType
-CjvxNodeBase1io::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxNodeBase1io::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	node_inout.get_configuration_all(callConf, processor, sectionWhereToAddAllSubsections);

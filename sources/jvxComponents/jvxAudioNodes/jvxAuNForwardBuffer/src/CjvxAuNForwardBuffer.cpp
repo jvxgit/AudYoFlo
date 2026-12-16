@@ -62,7 +62,7 @@ CjvxAuNForwardBuffer::activate()
 		genForwardBuffer_node::register_callbacks(static_cast<AYF::CjvxProperties*>(this),
 			set_bypass_buffer, set_buffer_mode, this, nullptr);
 		// Obtain the thread handle here
-		refThreads = reqInstTool<IjvxThreads, IjvxToolsHost>(
+		refThreads = reqInstTool<AYF::IjvxThreads, AYF::IjvxToolsHost>(
 			_common_set.theToolsHost,
 			JVX_COMPONENT_THREADS);
 		assert(refThreads.cpPtr);
@@ -85,7 +85,7 @@ CjvxAuNForwardBuffer::deactivate()
 			reRouting.numChannels = 0;
 		}
 
-		retInstTool<IjvxThreads>(
+		retInstTool<AYF::IjvxThreads>(
 			_common_set.theToolsHost,
 			JVX_COMPONENT_THREADS,
 			refThreads);
@@ -416,7 +416,7 @@ CjvxAuNForwardBuffer::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 				{
 					// Start the secondary thread to collect data on input side
 					resL = AYF_ITHREAD_INITIALIZE(refThreads.cpPtr,
-						static_cast<IjvxThreads_report*>(this), "CjvxAuNForwardBuffer#2");
+						static_cast<AYF::IjvxThreads_report*>(this), "CjvxAuNForwardBuffer#2");
 					assert(resL == JVX_NO_ERROR);
 				}
 			}
@@ -425,7 +425,7 @@ CjvxAuNForwardBuffer::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 				if (dataFlowOperation_output == JVX_DATAFLOW_PUSH_ASYNC)
 				{
 					// Start the secondary thread for output
-					resL = AYF_ITHREAD_INITIALIZE(refThreads.cpPtr, static_cast<IjvxThreads_report*>(this), "CjvxAuNForwardBuffer#1");
+					resL = AYF_ITHREAD_INITIALIZE(refThreads.cpPtr, static_cast<AYF::IjvxThreads_report*>(this), "CjvxAuNForwardBuffer#1");
 					assert(resL == JVX_NO_ERROR);
 				}
 			}
@@ -1121,7 +1121,7 @@ CjvxAuNForwardBuffer::accept_negotiate_output(jvxLinkDataTransferType tp, jvxLin
 
 jvxErrorType
 CjvxAuNForwardBuffer::put_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename,
 	jvxInt32 lineno)
@@ -1135,7 +1135,7 @@ CjvxAuNForwardBuffer::put_configuration(jvxCallManagerConfiguration* callMan,
 
 jvxErrorType
 CjvxAuNForwardBuffer::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	std::vector<std::string> warns;

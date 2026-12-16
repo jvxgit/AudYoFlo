@@ -973,7 +973,7 @@ CjvxDataConnectionsProcess::deassociate_master()
 
 void
 CjvxDataConnectionsProcess::get_configuration_local(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section)
+	AYF::IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section)
 {
 	jvxConfigData* datTmp = NULL;
 	IjvxConnectionMasterFactory* masFac = NULL;
@@ -1241,7 +1241,7 @@ CjvxDataConnectionsProcess::postprocess_local()
 }
 
 jvxErrorType
-CjvxDataConnectionsProcess::put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxDataConnectionsProcess::put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno)
 {
 	jvxSize i;
@@ -1271,7 +1271,7 @@ CjvxDataConnectionsProcess::put_configuration(jvxCallManagerConfiguration* callC
 
 jvxErrorType
 CjvxDataConnectionsProcess::get_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxErrorType res = CjvxDataConnectionCommon::_get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
 	if (res == JVX_NO_ERROR)

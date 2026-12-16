@@ -803,7 +803,7 @@ uMainWindow::post_hook_stateswitch(jvxStateSwitch ss, const jvxComponentIdentifi
 // =============================================================================
 
 jvxErrorType
-uMainWindow_specific::put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor,
+uMainWindow_specific::put_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno)
 {
 	std::vector<std::string> warns;
@@ -813,7 +813,7 @@ uMainWindow_specific::put_configuration(jvxCallManagerConfiguration* callMan, Ij
 
 jvxErrorType
 uMainWindow_specific::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	genQtAudioHost::get_configuration_all(callMan, processor, sectionWhereToAddAllSubsections);
 	return JVX_NO_ERROR;

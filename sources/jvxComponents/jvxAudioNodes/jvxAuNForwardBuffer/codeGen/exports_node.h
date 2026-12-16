@@ -379,7 +379,7 @@ public:
 	//=================================================
 
 	// Comment: capture
-	inline void put_configuration__capture(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* theReader, jvxHandle* ir, std::vector<std::string>& warnings_properties, const std::string* replace_this = NULL, const std::string* replace_by_this = NULL)
+	inline void put_configuration__capture(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, std::vector<std::string>& warnings_properties, const std::string* replace_this = NULL, const std::string* replace_by_this = NULL)
 	{
 		// Put configuration to initialize the properties.
 		jvxCBitField whattodo = JVX_PROPERTY_FLAGTAG_OPERATE_DO_NOTHING;
@@ -427,7 +427,7 @@ public:
 	};
 
 	// Comment: monitor
-	inline void put_configuration__monitor(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* theReader, jvxHandle* ir, std::vector<std::string>& warnings_properties, const std::string* replace_this = NULL, const std::string* replace_by_this = NULL)
+	inline void put_configuration__monitor(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, std::vector<std::string>& warnings_properties, const std::string* replace_this = NULL, const std::string* replace_by_this = NULL)
 	{
 		// Put configuration to initialize the properties.
 		jvxCBitField whattodo = JVX_PROPERTY_FLAGTAG_OPERATE_DO_NOTHING;
@@ -439,7 +439,7 @@ public:
 	//=================================================
 
 	// Comment: capture
-	inline void get_configuration__capture(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* theReader, jvxHandle* ir, const std::string* replace_this = NULL, const std::string* replace_by_this = NULL)
+	inline void get_configuration__capture(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, const std::string* replace_this = NULL, const std::string* replace_by_this = NULL)
 	{
 		// Get configuration to store the property values.
 		jvxCBitField whattodo = JVX_PROPERTY_FLAGTAG_OPERATE_DO_NOTHING;
@@ -475,7 +475,7 @@ public:
 	};
 
 	// Comment: monitor
-	inline void get_configuration__monitor(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* theReader, jvxHandle* ir, const std::string* replace_this = NULL, const std::string* replace_by_this = NULL)
+	inline void get_configuration__monitor(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, const std::string* replace_this = NULL, const std::string* replace_by_this = NULL)
 	{
 		// Get configuration to store the property values.
 		jvxCBitField whattodo = JVX_PROPERTY_FLAGTAG_OPERATE_DO_NOTHING;
@@ -589,13 +589,13 @@ public:
 		unregister__monitor(theProps);
 	};
 	// All functions called at once.
-	inline void put_configuration_all(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* theReader, jvxHandle* ir, std::vector<std::string>& warnings_properties)
+	inline void put_configuration_all(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, std::vector<std::string>& warnings_properties)
 	{
 		put_configuration__capture(callConf, theReader, ir, warnings_properties);
 		put_configuration__monitor(callConf, theReader, ir, warnings_properties);
 	};
 	// All functions called at once.
-	inline void get_configuration_all(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* theReader, jvxHandle* ir)
+	inline void get_configuration_all(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* theReader, jvxHandle* ir)
 	{
 		get_configuration__capture(callConf, theReader, ir);
 		get_configuration__monitor(callConf, theReader, ir);

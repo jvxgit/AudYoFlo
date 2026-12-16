@@ -645,7 +645,7 @@ CjvxFullHost::load_config_content_module(const char* modName, jvxConfigData** cf
 		if (!inst->second.cfgString.empty())
 		{
 			jvxComponentIdentification tpCfg(JVX_COMPONENT_CONFIG_PROCESSOR, JVX_SIZE_UNSELECTED, JVX_SIZE_UNSELECTED);
-			auto cfg = reqRefTool<IjvxConfigProcessor>(this, tpCfg);
+			auto cfg = reqRefTool<AYF::IjvxConfigProcessor>(this, tpCfg);
 			if (cfg.cpPtr)
 			{
 
@@ -655,7 +655,7 @@ CjvxFullHost::load_config_content_module(const char* modName, jvxConfigData** cf
 					cfg.cpPtr->getConfigurationHandle(cfgData);
 				}
 			}
-			retRefTool<IjvxConfigProcessor>(this, cfg, tpCfg.tp);
+			retRefTool<AYF::IjvxConfigProcessor>(this, cfg, tpCfg.tp);
 		}
 		res = JVX_NO_ERROR;
 	}
@@ -672,7 +672,7 @@ CjvxFullHost::release_config_content_module(const char* modName, jvxConfigData* 
 		if (cfgData)
 		{
 			jvxComponentIdentification tpCfg(JVX_COMPONENT_CONFIG_PROCESSOR, JVX_SIZE_UNSELECTED, JVX_SIZE_UNSELECTED);
-			auto cfg = reqRefTool<IjvxConfigProcessor>(this, tpCfg);
+			auto cfg = reqRefTool<AYF::IjvxConfigProcessor>(this, tpCfg);
 			if (cfg.cpPtr)
 			{
 				cfg.cpPtr->removeHandle(cfgData);

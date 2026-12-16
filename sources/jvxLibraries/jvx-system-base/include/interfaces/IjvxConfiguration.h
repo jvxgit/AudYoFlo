@@ -15,11 +15,11 @@ JVX_INTERFACE IjvxConfiguration: public AYF::IjvxInterfaceReference
 public:
 	virtual JVX_CALLINGCONVENTION ~IjvxConfiguration(){};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor,
+	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename = "", jvxInt32 lineno = -1 ) = 0;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan, 
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) = 0;
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) = 0;
 };
 
 #endif

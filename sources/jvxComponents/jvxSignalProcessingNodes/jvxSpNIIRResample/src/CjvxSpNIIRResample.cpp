@@ -469,7 +469,7 @@ CjvxSpNIIRResample::process_buffers_icon(jvxSize mt_mask, jvxSize idx_stage)
 
 jvxErrorType
 CjvxSpNIIRResample::put_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename,
 	jvxInt32 lineno)
@@ -487,7 +487,7 @@ CjvxSpNIIRResample::put_configuration(jvxCallManagerConfiguration* callMan,
 
 jvxErrorType
 CjvxSpNIIRResample::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxErrorType res = JVX_NO_ERROR;

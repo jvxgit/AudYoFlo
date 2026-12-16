@@ -12,7 +12,7 @@ CjvxNodeBase::CjvxNodeBase(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 
 jvxErrorType
 CjvxNodeBase::put_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename,
 	jvxInt32 lineno)
@@ -25,7 +25,7 @@ CjvxNodeBase::put_configuration(jvxCallManagerConfiguration* callConf,
 	return JVX_NO_ERROR;
 }
 jvxErrorType
-CjvxNodeBase::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxNodeBase::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	/*

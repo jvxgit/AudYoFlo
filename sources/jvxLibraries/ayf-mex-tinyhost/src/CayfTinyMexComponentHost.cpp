@@ -32,7 +32,7 @@ CayfTinyMexComponentHost::request_hidden_interface(jvxInterfaceType tp, jvxHandl
 	case JVX_INTERFACE_TOOLS_HOST:
 		if (retPtr)
 		{
-			*retPtr = static_cast<IjvxToolsHost*>(this);
+			*retPtr = static_cast<AYF::IjvxToolsHost*>(this);
 		}
 		return JVX_NO_ERROR;
 		break;
@@ -48,7 +48,7 @@ CayfTinyMexComponentHost::return_hidden_interface(jvxInterfaceType tp, jvxHandle
 	switch (tp)
 	{
 	case JVX_INTERFACE_TOOLS_HOST:
-		if (retPtr == static_cast<IjvxToolsHost*>(this))
+		if (retPtr == static_cast<AYF::IjvxToolsHost*>(this))
 		{
 			return JVX_NO_ERROR;
 		}
@@ -94,7 +94,7 @@ CayfTinyMexComponentHost::identification_tool(const jvxComponentIdentification&,
 jvxErrorType
 CayfTinyMexComponentHost::reference_tool(const jvxComponentIdentification& cpId, AYF::IjvxObject** theObject,
 	jvxSize filter_id, const char* filter_descriptor, jvxBitField filter_stateMask,
-	IjvxReferenceSelector* decider)
+	AYF::IjvxReferenceSelector* decider)
 {
 	jvxErrorType res = JVX_ERROR_UNSUPPORTED;
 	switch (cpId.tp)

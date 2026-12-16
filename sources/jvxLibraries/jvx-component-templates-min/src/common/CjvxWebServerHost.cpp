@@ -26,7 +26,7 @@ CjvxWebServerHost::right_before_start()
 }
 
 jvxErrorType
-CjvxWebServerHost::start_webserver(IjvxWebServer* server, IjvxHost* hostRef,
+CjvxWebServerHost::start_webserver(AYF::IjvxWebServer* server, IjvxHost* hostRef,
 	IjvxWebServerHost_hooks* theHooksPass)
 {
 	jvxSize i;
@@ -84,7 +84,7 @@ CjvxWebServerHost::start_webserver(IjvxWebServer* server, IjvxHost* hostRef,
 					resL = hdl->register_co_handler(&Uid,
 						theJvxWebServerCoHostDefinitions[i].purp,
 						(jvxHandle*)expressionSeed.c_str(),
-						static_cast<IjvxWebServerCo_report*>(this));
+						static_cast<AYF::IjvxWebServerCo_report*>(this));
 					assert(resL == JVX_NO_ERROR);
 
 					entry.linkToHelper = JVX_SIZE_UNSELECTED;
@@ -115,7 +115,7 @@ CjvxWebServerHost::start_webserver(IjvxWebServer* server, IjvxHost* hostRef,
 						resL = hdl->register_co_handler(&Uid,
 							theJvxWebServerCoHostDefinitions[i].purp,
 							(jvxHandle*)theComponentName.c_str(),
-							static_cast<IjvxWebServerCo_report*>(this));
+							static_cast<AYF::IjvxWebServerCo_report*>(this));
 						assert(resL == JVX_NO_ERROR);
 
 						entry.linkToHelper = j;
@@ -170,7 +170,7 @@ CjvxWebServerHost::start_webserver(IjvxWebServer* server, IjvxHost* hostRef,
 					resL = hdl->register_ws_handler(&Uid,
 						theJvxWebServerWsHostDefinitions[i].purp,
 						(jvxHandle*)expressionSeed.c_str(),
-						static_cast<IjvxWebServerWs_report*>(this));
+						static_cast<AYF::IjvxWebServerWs_report*>(this));
 					assert(resL == JVX_NO_ERROR);
 
 					entry.linkToHelper = JVX_SIZE_UNSELECTED;
@@ -206,7 +206,7 @@ CjvxWebServerHost::start_webserver(IjvxWebServer* server, IjvxHost* hostRef,
 						resL = hdl->register_ws_handler(&Uid,
 							theJvxWebServerWsHostDefinitions[i].purp,
 							(jvxHandle*)theComponentName.c_str(),
-							static_cast<IjvxWebServerWs_report*>(this));
+							static_cast<AYF::IjvxWebServerWs_report*>(this));
 						assert(resL == JVX_NO_ERROR);
 
 						entry.linkToHelper = j;

@@ -64,7 +64,7 @@ CjvxGenericConnectionDevice::~CjvxGenericConnectionDevice()
 }
 
 void
-CjvxGenericConnectionDevice::setPortId(int id, IjvxConnection* theRs232ToolArg, AYF::IjvxObject* theRs232ObjArg)
+CjvxGenericConnectionDevice::setPortId(int id, AYF::IjvxConnection* theRs232ToolArg, AYF::IjvxObject* theRs232ObjArg)
 {
 	theConnectionTool = theRs232ToolArg;
 	theConnectionObj = theRs232ObjArg;

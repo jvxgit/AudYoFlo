@@ -186,13 +186,13 @@ JVX_MEXCALL_PUT_CONFIGURATION_NO_BASE(CjvxAudioNode_mexCall)
 JVX_MEXCALL_GET_CONFIGURATION_NO_BASE(CjvxAudioNode_mexCall)
 /*
 jvxErrorType
-CjvxAudioNode_mexCall::put_configuration(IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe, jvxFlagTag flagtag, const char* filename, jvxInt32 lineno )
+CjvxAudioNode_mexCall::put_configuration(AYF::IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe, jvxFlagTag flagtag, const char* filename, jvxInt32 lineno )
 {
 	return(CjvxMexCalls::put_configuration(processor, this->_common_set_min.theState, sectionToContainAllSubsectionsForMe, flagtag, filename, lineno));
 }
 
 jvxErrorType
-CjvxAudioNode_mexCall::get_configuration(IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections, jvxFlagTag flagtag)
+CjvxAudioNode_mexCall::get_configuration(AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections, jvxFlagTag flagtag)
 {
 	return(CjvxMexCalls::get_configuration(processor, sectionWhereToAddAllSubsections, flagtag));
 }

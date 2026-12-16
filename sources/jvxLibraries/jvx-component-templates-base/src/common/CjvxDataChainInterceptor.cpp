@@ -52,7 +52,7 @@ CjvxDataChainInterceptor::supports_connector_class_ocon(
 }
 
 void
-CjvxDataChainInterceptor::set_tools_host(IjvxToolsHost* toolsHostPar)
+CjvxDataChainInterceptor::set_tools_host(AYF::IjvxToolsHost* toolsHostPar)
 {
 	toolsHost = toolsHostPar;
 }

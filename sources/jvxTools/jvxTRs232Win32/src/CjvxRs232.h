@@ -33,7 +33,7 @@ public:
 	{
 		jvxRs232Config cfg;
 		JVX_RS232_HANDLE hdl = JVX_INVALID_HANDLE_VALUE;
-		IjvxConnection_report* theReport = nullptr;
+		AYF::IjvxConnection_report* theReport = nullptr;
 
 		struct
 		{
@@ -85,7 +85,7 @@ public:
 
 } ;
 
-class CjvxRs232: public IjvxConnection, public AYF::CjvxObject
+class CjvxRs232: public AYF::IjvxConnection, public AYF::CjvxObject
 {
 private:
 	struct
@@ -120,7 +120,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION state_port(jvxSize idPort, jvxState* theState) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION start_port(jvxSize idPort, jvxHandle* cfg, jvxConnectionPrivateTypeEnum whatsthis, 
-		IjvxConnection_report* theReport)override;
+		AYF::IjvxConnection_report* theReport)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_constraints_buffer(jvxSize idPort, jvxSize* bytesPrepend, 
 		jvxSize* fldMinSize, jvxSize* fldMaxSize)override;

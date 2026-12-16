@@ -53,7 +53,7 @@ CjvxBareNode1io_logfile::deactivate()
 
 jvxErrorType
 CjvxBareNode1io_logfile::put_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, 
 	const char* filename,
 	jvxInt32 lineno)
@@ -81,7 +81,7 @@ CjvxBareNode1io_logfile::put_configuration(jvxCallManagerConfiguration* callConf
 
 jvxErrorType
 CjvxBareNode1io_logfile::get_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxErrorType res = CjvxBareNode1io::get_configuration(callConf, processor,sectionWhereToAddAllSubsections);

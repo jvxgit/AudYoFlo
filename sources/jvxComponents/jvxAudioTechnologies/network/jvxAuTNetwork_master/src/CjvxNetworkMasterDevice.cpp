@@ -392,7 +392,7 @@ CjvxNetworkMasterDevice::set_property(jvxCallManagerProperties& callGate,
 
 jvxErrorType
 CjvxNetworkMasterDevice::put_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename,
 	jvxInt32 lineno)
@@ -435,7 +435,7 @@ CjvxNetworkMasterDevice::put_configuration(jvxCallManagerConfiguration* callConf
 
 
 jvxErrorType 
-CjvxNetworkMasterDevice::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxNetworkMasterDevice::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	std::vector<std::string> warns;

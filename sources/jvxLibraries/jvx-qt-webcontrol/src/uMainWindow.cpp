@@ -1381,12 +1381,12 @@ uMainWindow::get_configuration_specific_ext(jvxCallManagerConfiguration* callCon
 }
 
 void
-uMainWindow::get_configuration_specific(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* cfg, jvxConfigData* data)
+uMainWindow::get_configuration_specific(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* cfg, jvxConfigData* data)
 {
 }
 
 void
-uMainWindow::put_configuration_specific(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* cfg, jvxConfigData* data, const char* fName)
+uMainWindow::put_configuration_specific(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* cfg, jvxConfigData* data, const char* fName)
 {
 }
 

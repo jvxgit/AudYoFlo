@@ -12,7 +12,7 @@ class mainCentral_host_ww_log_web: public mainCentral_host_ww_log,
 private:
 	struct
 	{
-		IjvxWebServer* hdl;
+		AYF::IjvxWebServer* hdl;
 		AYF::IjvxObject* obj;
 		jvxErrorType res_mthread;
 		QTimer* myTimer;

@@ -39,7 +39,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION attach_component_chain(
 		const char* str, jvxComponentType tp = JVX_COMPONENT_AUDIO_NODE, 
 		jvxBool activateBeforeAttach = false, jvxSize* uniqueId = nullptr,
-		IjvxReferenceSelector* deciderArg = nullptr) = 0;
+		AYF::IjvxReferenceSelector* deciderArg = nullptr) = 0;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION attach_component_chain(
 		const char* str, AYF::IjvxObject* theObj,  

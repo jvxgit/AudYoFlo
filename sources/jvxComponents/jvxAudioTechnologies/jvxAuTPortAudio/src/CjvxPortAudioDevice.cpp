@@ -702,7 +702,7 @@ CjvxPortAudioDevice::set_property(jvxCallManagerProperties& callGate,
 
 jvxErrorType
 CjvxPortAudioDevice::put_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno )
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -736,7 +736,7 @@ CjvxPortAudioDevice::put_configuration(jvxCallManagerConfiguration* callConf,
 
 jvxErrorType
 CjvxPortAudioDevice::get_configuration(jvxCallManagerConfiguration* callConf, 
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	// Write all parameters from base class

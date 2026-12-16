@@ -74,11 +74,11 @@ public:
     // Interface IjvxConfiguration
 
   	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf, 
-		IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe, 
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe, 
 		const char* filename = "", jvxInt32 lineno = -1 )override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(
         jvxCallManagerConfiguration* callConf, 
-    	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections
+    	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections
     )override;
 
     // Interface IjvxDataProcessorSelector

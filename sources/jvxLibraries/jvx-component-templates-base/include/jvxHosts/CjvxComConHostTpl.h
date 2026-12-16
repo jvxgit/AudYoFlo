@@ -90,7 +90,7 @@ public:
 #include "codeFragments/simplify/jvxComponentHost_simplify.h"
 
 	// ====================================================================================
-	// Interface IjvxToolsHost
+	// Interface AYF::IjvxToolsHost
 	// ====================================================================================
 
 #include "codeFragments/simplify/jvxComponentHostTools_simplify.h"

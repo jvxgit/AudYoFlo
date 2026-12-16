@@ -55,7 +55,7 @@ public:
 // =====================================================================
 
 class CjvxAuNForwardBuffer: public AYF::CjvxBareNode1ioRearrange, 
-	public IjvxThreads_report, public CjvxAudioStackBuffer,
+	public AYF::IjvxThreads_report, public CjvxAudioStackBuffer,
 	public genForwardBuffer_node
 {
 private:
@@ -80,7 +80,7 @@ protected:
 	};
 	*/
 
-	refComp<IjvxThreads> refThreads;
+	refComp<AYF::IjvxThreads> refThreads;
 
 	// The forward buffer can be configured for input as well as for output functionality
 	jvxOperationMode buffermode = jvxOperationMode::JVX_FORWARDBUFFER_BUFFER_INPUT;
@@ -152,13 +152,13 @@ public:
 	JVX_PROPERTIES_FORWARD_C_CALLBACK_DECLARE(set_buffer_mode);
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename,
 		jvxInt32 lineno)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	// ==================================================================================================

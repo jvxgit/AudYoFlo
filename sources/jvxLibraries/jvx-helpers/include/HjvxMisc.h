@@ -1496,7 +1496,7 @@ class jvxostream : public std::streambuf, public jvx_lock_log
 {
 	
 private:
-	IjvxTextLog* theLog = nullptr;
+	AYF::IjvxTextLog* theLog = nullptr;
 	char* theBuffer = nullptr;
 	jvxState theStat;
 	std::string moduleName;
@@ -1532,7 +1532,7 @@ public:
 	void setOriginTag(const std::string& tag, jvxBool acquire);
 	void addTag(const std::string& tagOrigin);
 #endif
-	jvxErrorType setReference(IjvxTextLog* theRef, char* theBufferP, jvxSize szBufP);
+	jvxErrorType setReference(AYF::IjvxTextLog* theRef, char* theBufferP, jvxSize szBufP);
 	jvxErrorType unsetReference();
 	virtual int sync() override;
 	virtual int overflow(int ch)override;
@@ -1548,9 +1548,9 @@ class jvxrtst_backup
 {
 
 public:
-	IjvxToolsHost* theToolsHost = nullptr;
+	AYF::IjvxToolsHost* theToolsHost = nullptr;
 	AYF::IjvxObject* theTextLogger_obj = nullptr;
-	IjvxTextLog* theTextLogger_hdl = nullptr;
+	AYF::IjvxTextLog* theTextLogger_hdl = nullptr;
 	std::string theModuleName;
 	jvxostream jvxos;
 	char* jvxlst_buf = nullptr;

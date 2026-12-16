@@ -1114,7 +1114,7 @@ CjvxDataConnections::_try_auto_connect(IjvxDataConnections* allConnections, Ijvx
 
 jvxErrorType
 CjvxDataConnections::get_configuration_dataproc(jvxCallManagerConfiguration* callConf, 
-	IjvxConfigProcessor* theWriter, jvxConfigData* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* theWriter, jvxConfigData* sectionWhereToAddAllSubsections)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSize cnt = 0;
@@ -1192,7 +1192,7 @@ CjvxDataConnections::get_configuration_dataproc(jvxCallManagerConfiguration* cal
 
 jvxErrorType
 CjvxDataConnections::get_configuration_dataproc_rules(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* theWriter, jvxConfigData* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* theWriter, jvxConfigData* sectionWhereToAddAllSubsections)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSize cnt = 0;

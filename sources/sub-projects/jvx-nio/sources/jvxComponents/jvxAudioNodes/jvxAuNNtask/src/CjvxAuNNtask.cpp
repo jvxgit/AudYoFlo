@@ -148,7 +148,7 @@ CjvxAuNNtaskLog::process_buffers_icon_ntask(jvxLinkDataDescriptor* theData_in,
 // ======================================================================================
 
 jvxErrorType 
-CjvxAuNNtaskLog::put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxAuNNtaskLog::put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, 
 	const char* filename,
 	jvxInt32 lineno)
@@ -181,7 +181,7 @@ CjvxAuNNtaskLog::put_configuration(jvxCallManagerConfiguration* callConf, IjvxCo
 // ==================================================================================================
 
 jvxErrorType 
-CjvxAuNNtaskLog::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxAuNNtaskLog::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxErrorType res = AYF::CjvxBareNtask::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
@@ -335,7 +335,7 @@ CjvxAuNNtaskm::postprocess_connect_icon_ntask(jvxLinkDataDescriptor* theData_in,
 }
 
 jvxErrorType
-CjvxAuNNtaskm::put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxAuNNtaskm::put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename,
 	jvxInt32 lineno)
@@ -355,7 +355,7 @@ CjvxAuNNtaskm::put_configuration(jvxCallManagerConfiguration* callConf, IjvxConf
 }
 
 jvxErrorType
-CjvxAuNNtaskm::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxAuNNtaskm::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxErrorType res = AYF::CjvxBareNtask::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);

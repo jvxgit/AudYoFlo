@@ -215,7 +215,7 @@ CayfATTypical::return_hidden_interface(jvxInterfaceType tp, jvxHandle* hdl)
 }
 
 jvxErrorType 
-CayfATTypical::put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor,
+CayfATTypical::put_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno)
 {
 	if (_common_set_min.theState == JVX_STATE_ACTIVE)
@@ -227,7 +227,7 @@ CayfATTypical::put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfi
 
 jvxErrorType 
 CayfATTypical::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	if (_common_set_min.theState >= JVX_STATE_ACTIVE)
 	{

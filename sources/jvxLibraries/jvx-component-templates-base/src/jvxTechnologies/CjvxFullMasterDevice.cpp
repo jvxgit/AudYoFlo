@@ -160,7 +160,7 @@ CjvxFullMasterDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 }
 
 jvxErrorType 
-CjvxFullMasterDevice::put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor,
+CjvxFullMasterDevice::put_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno)
 {
 	return JVX_NO_ERROR;
@@ -168,7 +168,7 @@ CjvxFullMasterDevice::put_configuration(jvxCallManagerConfiguration* callMan, Ij
 
 jvxErrorType
 CjvxFullMasterDevice::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	return JVX_NO_ERROR;
 }

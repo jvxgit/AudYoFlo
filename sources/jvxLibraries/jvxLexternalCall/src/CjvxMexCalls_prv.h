@@ -9,7 +9,7 @@
 /**
  * Class to encapsulate mexcall functoionality for integration in various classes
  *///===============================================================================
-class CjvxMexCalls_prv:  public genMexCall_node, public IjvxExternalCallTarget
+class CjvxMexCalls_prv:  public genMexCall_node, public AYF::IjvxExternalCallTarget
 {
 	CjvxMexCalls& parent;
 	//IjvxExternalCall* _theExtCallHandler = nullptr;
@@ -119,11 +119,11 @@ public:
 	jvxErrorType deactivate();
 	
 	jvxErrorType put_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor, jvxState theState, jvxHandle* sectionToContainAllSubsectionsForMe,
+		AYF::IjvxConfigProcessor* processor, jvxState theState, jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename, jvxInt32 lineno);
 	
 	jvxErrorType get_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections);
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections);
 
 	jvxErrorType prepare();
 	

@@ -17,7 +17,7 @@ public:
 	jvxBool swbValid = false;
 };
 
-class CjvxPixBufRendering : public IjvxThreads_report
+class CjvxPixBufRendering : public AYF::IjvxThreads_report
 {
 public:
 	jvxInt64 texture_id = JVX_SIZE_UNSELECTED;
@@ -34,7 +34,7 @@ public:
 	PixelBufferTexturePluginFrameAvailableCallback frame_available_cb = nullptr;
 	PixelBufferTexturePluginNotifyCallback notify_cb = nullptr;
 
-	refComp< IjvxThreads> ref;
+	refComp< AYF::IjvxThreads> ref;
 
 	jvxLockWithVariable<jvxOneThreadBufferCombo>* lockHandle = nullptr;
 	jvxTimeStampData tStamp;

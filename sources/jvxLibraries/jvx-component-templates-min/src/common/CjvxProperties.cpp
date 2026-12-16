@@ -934,7 +934,7 @@ CjvxProperties::_set_property(
 					}
 					else if (selection->propDescriptor->decTp == JVX_PROPERTY_DECODER_LOCAL_TEXT_LOG)
 					{
-						IjvxLocalTextLog* localLog = (IjvxLocalTextLog*)selection->references.fld;
+						AYF::IjvxLocalTextLog* localLog = (AYF::IjvxLocalTextLog*)selection->references.fld;
 						jvxApiString* fldIn = (jvxApiString*)fld;
 						if (localLog && fldIn)
 						{
@@ -1681,7 +1681,7 @@ CjvxProperties::_get_property(
 							}
 							else if (selection->propDescriptor->decTp == JVX_PROPERTY_DECODER_LOCAL_TEXT_LOG)
 							{
-								IjvxLocalTextLog* localLog = (IjvxLocalTextLog*)selection->references.fld;
+								AYF::IjvxLocalTextLog* localLog = (AYF::IjvxLocalTextLog*)selection->references.fld;
 								jvxApiString* fldRet = (jvxApiString*)fld;
 								jvxSize numCharsLost = 0;
 								jvxBool newReadStarted = false;
@@ -1891,8 +1891,8 @@ CjvxProperties::_get_property(
 				
 				if (numElementsLocal == 1)
 				{
-					const jvx::propertyRawPointerType::CjvxRawPointerTypeExternalPointer<IjvxLocalTextLog>* ptrRawLog =
-						castPropRawPointer< const jvx::propertyRawPointerType::CjvxRawPointerTypeExternalPointer<IjvxLocalTextLog> >(
+					const jvx::propertyRawPointerType::CjvxRawPointerTypeExternalPointer<AYF::IjvxLocalTextLog>* ptrRawLog =
+						castPropRawPointer< const jvx::propertyRawPointerType::CjvxRawPointerTypeExternalPointer<AYF::IjvxLocalTextLog> >(
 							selection->rawpointer, selection->propDescriptor->format);
 
 					const jvx::propertyRawPointerType::CjvxRawPointerTypeExternalPointer<IjvxPropertyExtender>* ptrRawExtFrom =
@@ -1912,10 +1912,10 @@ CjvxProperties::_get_property(
 							
 							if (ptrRawLog)
 							{
-								IjvxLocalTextLog** localLogCont = ptrRawLog->typedPointer();
+								AYF::IjvxLocalTextLog** localLogCont = ptrRawLog->typedPointer();
 								if (localLogCont)
 								{
-									IjvxLocalTextLog* localLog = *localLogCont;
+									AYF::IjvxLocalTextLog* localLog = *localLogCont;
 									jvxApiString* fldRet = (jvxApiString*)fld;
 									jvxSize numCharsLost = 0;
 									jvxBool newReadStarted = false;
@@ -2158,7 +2158,7 @@ CjvxProperties::_install_property_reference(
 					(selection->rawpointer->etype() == jvx::propertyRawPointerType::elementType::JVX_FIELD_RAW_POINTER_TEXT_LOG_POINTER) &&
 					(ptrRaw->etype() == jvx::propertyRawPointerType::elementType::JVX_FIELD_RAW_POINTER_TEXT_LOG))
 				{
-					res = _install_match_external<IjvxLocalTextLog>(selection, *ptrRaw);
+					res = _install_match_external<AYF::IjvxLocalTextLog>(selection, *ptrRaw);
 				}
 
 				if (

@@ -171,7 +171,7 @@ jvxErrorType static_allocateData(jvxHandle** privateData, jvxSize* sz, AYF::jvxR
 	return(JVX_NO_ERROR);
 }
 	
-jvxErrorType static_putConfiguration(IjvxConfigProcessor* theReader, jvxConfigData* readEntriesFrom, jvxHandle* privateDataItem, jvxSize sz, AYF::jvxRealtimePrivateMemoryDecoderEnum decodeId, 
+jvxErrorType static_putConfiguration(AYF::IjvxConfigProcessor* theReader, jvxConfigData* readEntriesFrom, jvxHandle* privateDataItem, jvxSize sz, AYF::jvxRealtimePrivateMemoryDecoderEnum decodeId, 
 									 jvxInt16 itemId)
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -302,7 +302,7 @@ jvxErrorType static_putConfiguration(IjvxConfigProcessor* theReader, jvxConfigDa
 	return(res);
 }
 
-jvxErrorType static_getConfiguration(IjvxConfigProcessor* theReader, jvxConfigData* writeEntriesTo, jvxHandle* privateDataItem, jvxSize sz, AYF::jvxRealtimePrivateMemoryDecoderEnum decodeId, jvxInt16 itemId)
+jvxErrorType static_getConfiguration(AYF::IjvxConfigProcessor* theReader, jvxConfigData* writeEntriesTo, jvxHandle* privateDataItem, jvxSize sz, AYF::jvxRealtimePrivateMemoryDecoderEnum decodeId, jvxInt16 itemId)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	std::string entry;

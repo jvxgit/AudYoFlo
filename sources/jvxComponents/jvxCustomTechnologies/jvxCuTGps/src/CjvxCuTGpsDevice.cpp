@@ -61,7 +61,7 @@ CjvxCuTGpsDevice::report_observer_timeout()
 
 jvxErrorType 
 CjvxCuTGpsDevice::put_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, 
 	const char* filename, jvxInt32 lineno)
 {
@@ -85,7 +85,7 @@ CjvxCuTGpsDevice::put_configuration(jvxCallManagerConfiguration* callConf,
 
 jvxErrorType 
 CjvxCuTGpsDevice::get_configuration(jvxCallManagerConfiguration* callConf, 
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	

@@ -629,8 +629,8 @@ jvxErrorType
 CjvxPluginProcessor::getConfiguration(std::string& txtOut)
 {	
 	
-	IjvxToolsHost* tHost = reqInterface<IjvxToolsHost>(facHost);
-	refComp<IjvxConfigProcessor> cfg = reqRefTool< IjvxConfigProcessor>(
+	AYF::IjvxToolsHost* tHost = reqInterface<AYF::IjvxToolsHost>(facHost);
+	refComp<AYF::IjvxConfigProcessor> cfg = reqRefTool< AYF::IjvxConfigProcessor>(
 		tHost, JVX_COMPONENT_CONFIG_PROCESSOR);
 	if (cfg.cpPtr)
 	{
@@ -663,7 +663,7 @@ CjvxPluginProcessor::getConfiguration(std::string& txtOut)
 			txtOut = astr.std_str();
 		}
 	}
-	retRefTool<IjvxConfigProcessor>(tHost, cfg, JVX_COMPONENT_CONFIG_PROCESSOR);
+	retRefTool<AYF::IjvxConfigProcessor>(tHost, cfg, JVX_COMPONENT_CONFIG_PROCESSOR);
 	return JVX_NO_ERROR;
 }
 
@@ -671,8 +671,8 @@ jvxErrorType
 CjvxPluginProcessor::putConfiguration(const std::string& txtOut)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxToolsHost* tHost = reqInterface<IjvxToolsHost>(facHost);
-	refComp<IjvxConfigProcessor> cfg = reqRefTool< IjvxConfigProcessor>(
+	AYF::IjvxToolsHost* tHost = reqInterface<AYF::IjvxToolsHost>(facHost);
+	refComp<AYF::IjvxConfigProcessor> cfg = reqRefTool< AYF::IjvxConfigProcessor>(
 		tHost, JVX_COMPONENT_CONFIG_PROCESSOR);
 	if (cfg.cpPtr)
 	{
@@ -712,7 +712,7 @@ CjvxPluginProcessor::putConfiguration(const std::string& txtOut)
 		}
 		unlock_processing();
 	}
-	retRefTool<IjvxConfigProcessor>(tHost, cfg, JVX_COMPONENT_CONFIG_PROCESSOR);
+	retRefTool<AYF::IjvxConfigProcessor>(tHost, cfg, JVX_COMPONENT_CONFIG_PROCESSOR);
 	return JVX_NO_ERROR;
 }
 // ===========================================================================

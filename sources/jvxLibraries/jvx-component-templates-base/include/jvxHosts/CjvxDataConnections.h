@@ -190,10 +190,10 @@ public:
 	jvxErrorType _try_auto_connect(IjvxDataConnections* allConnections, IjvxHost* theHost);
 
 	jvxErrorType get_configuration_dataproc(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* theWriter, jvxConfigData* sectionWhereToAddAllSubsections);
+		AYF::IjvxConfigProcessor* theWriter, jvxConfigData* sectionWhereToAddAllSubsections);
 
 	jvxErrorType get_configuration_dataproc_rules(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* theWriter, jvxConfigData* sectionWhereToAddAllSubsections);
+		AYF::IjvxConfigProcessor* theWriter, jvxConfigData* sectionWhereToAddAllSubsections);
 
 	jvxErrorType remove_connections_involved_factories(IjvxConnectorFactory* rem_this, 
 		IjvxConnectionMasterFactory* and_this);

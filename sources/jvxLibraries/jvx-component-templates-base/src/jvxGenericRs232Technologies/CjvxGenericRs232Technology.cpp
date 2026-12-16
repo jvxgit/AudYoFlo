@@ -40,7 +40,7 @@ CjvxGenericRs232Technology::deactivate()
 }
 
 jvxErrorType
-CjvxGenericRs232Technology::initializeConnectionCoreModule(IjvxConnection* conn)
+CjvxGenericRs232Technology::initializeConnectionCoreModule(AYF::IjvxConnection* conn)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	if (JVX_CHECK_SIZE_SELECTED(numPortsPolled))

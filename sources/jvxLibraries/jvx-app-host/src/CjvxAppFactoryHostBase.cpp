@@ -1098,7 +1098,7 @@ JVX_APP_FACTORY_HOST_CLASSNAME::shutdown_postprocess(jvxApiString* errorMessage,
 		{
 			jvxComponentIdentification tpCfg(JVX_COMPONENT_CONFIG_PROCESSOR, JVX_SIZE_UNSELECTED, JVX_SIZE_UNSELECTED);
 			AYF::IjvxObject* obj = NULL;
-			IjvxConfigProcessor* cfgProc = NULL;
+			AYF::IjvxConfigProcessor* cfgProc = NULL;
 			this->involvedComponents.theTools.hTools->reference_tool(tpCfg, &obj, 0, NULL);
 			if (obj)
 			{

@@ -125,7 +125,7 @@ CjvxComponentHostTools::_reference_tool(const jvxComponentIdentification& tp,
 	AYF::IjvxObject** theObject, jvxSize filter_id,
 	const char* filter_descriptor, 
 	jvxBitField filter_stateMask,
-	IjvxReferenceSelector* decider)
+	AYF::IjvxReferenceSelector* decider)
 {
 	jvxSize i = 0;
 	jvxSize cnt = 0;
@@ -1007,7 +1007,7 @@ CjvxComponentHostTools::_return_instance_tool(jvxComponentType tp, AYF::IjvxObje
 jvxErrorType 
 CjvxComponentHostTools::map_reference_tool(const jvxComponentIdentification& tp, AYF::IjvxObject** theObject, jvxSize filter_id,
 	const char* filter_descriptor, jvxBitField filter_stateMask ,
-	IjvxReferenceSelector* decider )
+	AYF::IjvxReferenceSelector* decider )
 {
 	return _reference_tool(tp, theObject, filter_id,
 		filter_descriptor, filter_stateMask,

@@ -351,8 +351,8 @@ uMainWindow::pushed_start()
 		{
 			// LEFT TO RIGHT
 			(*elm).thRule_core->preprare_rule(context_id, 
-				static_cast<IjvxOnePacketQueue_queue*>(&queues.leftrightqueue), static_cast<IjvxOnePacketQueue_send*>(&queues.leftrightqueue),
-				static_cast<IjvxOnePacketQueue_queue*>(&queues.rightleftqueue), static_cast<IjvxOnePacketQueue_send*>(&queues.rightleftqueue));
+				static_cast<AYF::IjvxOnePacketQueue_queue*>(&queues.leftrightqueue), static_cast<AYF::IjvxOnePacketQueue_send*>(&queues.leftrightqueue),
+				static_cast<AYF::IjvxOnePacketQueue_queue*>(&queues.rightleftqueue), static_cast<AYF::IjvxOnePacketQueue_send*>(&queues.rightleftqueue));
 		}
 
 		context_id = 1;
@@ -360,8 +360,8 @@ uMainWindow::pushed_start()
 		for (; elm != filters.fRules.end(); elm++)
 		{
 			(*elm).thRule_core->preprare_rule(context_id, 
-				static_cast<IjvxOnePacketQueue_queue*>(&queues.rightleftqueue), static_cast<IjvxOnePacketQueue_send*>(&queues.rightleftqueue),
-				static_cast<IjvxOnePacketQueue_queue*>(&queues.leftrightqueue), static_cast<IjvxOnePacketQueue_send*>(&queues.leftrightqueue));
+				static_cast<AYF::IjvxOnePacketQueue_queue*>(&queues.rightleftqueue), static_cast<AYF::IjvxOnePacketQueue_send*>(&queues.rightleftqueue),
+				static_cast<AYF::IjvxOnePacketQueue_queue*>(&queues.leftrightqueue), static_cast<AYF::IjvxOnePacketQueue_send*>(&queues.leftrightqueue));
 		}
 
 		JVX_GET_TICKCOUNT_US_SETREF(&tStamp);
@@ -375,10 +375,10 @@ uMainWindow::pushed_start()
 
 		queues.leftrightqueue.initialize(this, CjvxOneQueueGateway::JVX_PACKETFILTER_LEFT_TO_RIGHT, 
 			JVX_NUMBER_ENTRIES_QUEUE, JVX_MTU_SIZE_MAX, JVX_DEFAULT_TIMEOUT_PACKET_DELAY_MS, 
-			static_cast<IjvxOnePacketQueue_send*>(&queues.rightleftqueue), "Left To Right Queue");
+			static_cast<AYF::IjvxOnePacketQueue_send*>(&queues.rightleftqueue), "Left To Right Queue");
 		queues.rightleftqueue.initialize(this, CjvxOneQueueGateway::JVX_PACKETFILTER_RIGHT_TO_LEFT, 
 			JVX_NUMBER_ENTRIES_QUEUE, JVX_MTU_SIZE_MAX, JVX_DEFAULT_TIMEOUT_PACKET_DELAY_MS, 
-			static_cast<IjvxOnePacketQueue_send*>(&queues.leftrightqueue), "Right To Left Queue");
+			static_cast<AYF::IjvxOnePacketQueue_send*>(&queues.leftrightqueue), "Right To Left Queue");
 
 		jvx_connect_spec_pcap cfgPcap;
 
@@ -874,13 +874,13 @@ uMainWindow::get_configuration_specific_ext(jvxCallManagerConfiguration* callCon
 }
 
 void 
-uMainWindow::get_configuration_specific(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* cfg, jvxConfigData* data)
+uMainWindow::get_configuration_specific(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* cfg, jvxConfigData* data)
 {
 
 }
 
 void 
-uMainWindow::put_configuration_specific(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* cfg, jvxConfigData* data, const char* fName)
+uMainWindow::put_configuration_specific(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* cfg, jvxConfigData* data, const char* fName)
 {
 }
 

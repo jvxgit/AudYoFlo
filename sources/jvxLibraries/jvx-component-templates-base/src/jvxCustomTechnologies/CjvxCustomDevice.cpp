@@ -46,7 +46,7 @@ CjvxCustomDevice::deactivate()
 }
 
 jvxErrorType
-CjvxCustomDevice::put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxCustomDevice::put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno)
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -77,7 +77,7 @@ CjvxCustomDevice::put_configuration(jvxCallManagerConfiguration* callConf, IjvxC
 
 jvxErrorType
 CjvxCustomDevice::get_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 
 	// Write all parameters from this class

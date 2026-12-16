@@ -63,11 +63,11 @@ private:
 
 		struct
 		{
-			IjvxToolsHost* theToolsHost;
+			AYF::IjvxToolsHost* theToolsHost;
 			struct
 			{
 				AYF::IjvxObject* object;
-				IjvxThreadController* hdl;
+				AYF::IjvxThreadController* hdl;
 			} coreHdl;
 
 			jvxBool syncAudioThreadAssoc;
@@ -151,11 +151,11 @@ public:
 	// ===================================================================================
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan, 
-		IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe,
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename = "", jvxInt32 lineno = -1) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan, 
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)override;
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	// ===================================================================================
 	// ===================================================================================

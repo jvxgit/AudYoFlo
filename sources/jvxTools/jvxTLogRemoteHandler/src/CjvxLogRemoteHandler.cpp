@@ -6,7 +6,7 @@ namespace _myJvxTools {
 		AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 	{
 		_common_set.theComponentType.unselected(JVX_COMPONENT_LOGREMOTEHANDLER);
-		_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxLogRemoteHandler*>(this));
+		_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxLogRemoteHandler*>(this));
 		_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	}
 	

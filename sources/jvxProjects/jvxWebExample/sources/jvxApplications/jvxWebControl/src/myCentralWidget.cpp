@@ -331,7 +331,7 @@ myCentralWidget::inform_update_window(jvxCBitField prio)
 }
 
 jvxErrorType
-myCentralWidget::get_configuration_ext(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+myCentralWidget::get_configuration_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	/*
@@ -353,7 +353,7 @@ myCentralWidget::get_configuration_ext(jvxCallManagerConfiguration* callConf, Ij
 };
 
 jvxErrorType
-myCentralWidget::put_configuration_ext(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+myCentralWidget::put_configuration_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, 
 	const char* filename, jvxInt32 lineno)
 {

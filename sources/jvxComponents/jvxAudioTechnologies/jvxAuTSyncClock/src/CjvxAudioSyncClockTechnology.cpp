@@ -67,7 +67,7 @@ CjvxAudioSyncClockTechnology::deactivate()
 // =======================================================================================
 
 jvxErrorType
-CjvxAudioSyncClockTechnology::put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor,
+CjvxAudioSyncClockTechnology::put_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno )
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -81,7 +81,7 @@ CjvxAudioSyncClockTechnology::put_configuration(jvxCallManagerConfiguration* cal
 
 jvxErrorType 
 CjvxAudioSyncClockTechnology::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	genSyncClock_technology::get_configuration__config_select(callMan, processor, sectionWhereToAddAllSubsections);
 	return JVX_NO_ERROR;

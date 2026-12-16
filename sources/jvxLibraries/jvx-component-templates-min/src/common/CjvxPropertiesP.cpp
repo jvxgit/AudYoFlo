@@ -662,7 +662,7 @@ CjvxProperties::set_property(
 					}
 					else if (selection->propDescriptor->decTp == JVX_PROPERTY_DECODER_LOCAL_TEXT_LOG)
 					{
-						IjvxLocalTextLog* localLog = (IjvxLocalTextLog*)selection->references.fld;
+						AYF::IjvxLocalTextLog* localLog = (AYF::IjvxLocalTextLog*)selection->references.fld;
 						jvxApiString* fldIn = (jvxApiString*)fld;
 						if (localLog && fldIn)
 						{
@@ -1398,7 +1398,7 @@ CjvxProperties::get_property(
 							}
 							else if (selection->propDescriptor->decTp == JVX_PROPERTY_DECODER_LOCAL_TEXT_LOG)
 							{
-								IjvxLocalTextLog* localLog = (IjvxLocalTextLog*)selection->references.fld;
+								AYF::IjvxLocalTextLog* localLog = (AYF::IjvxLocalTextLog*)selection->references.fld;
 								jvxApiString* fldRet = (jvxApiString*)fld;
 								jvxSize numCharsLost = 0;
 								jvxBool newReadStarted = false;

@@ -27,7 +27,7 @@
  * An application in C has tp provide and register function pointer referenes
  * which can be called from within External.
  *///=====================================================
-class CjvxExternalCall: public IjvxExternalCall, public CjvxCToMatlabConverter, public AYF::CjvxObject
+class CjvxExternalCall: public AYF::IjvxExternalCall, public CjvxCToMatlabConverter, public AYF::CjvxObject
 {
 public:
 
@@ -35,7 +35,7 @@ public:
 	typedef struct
 	{
 		//! Pointer to the object for callback
-		IjvxExternalCallTarget* fObject;
+		AYF::IjvxExternalCallTarget* fObject;
 
 		//! Registered function
 		std::string objectName;
@@ -77,7 +77,7 @@ public:
 	//! Register a specific function to be callable from Matlab (or other external interpreter)
 	virtual jvxErrorType JVX_CALLINGCONVENTION registerFunction(const char* objectName,
 								    const char* fName, jvxExternalFunction fPtr,
-		const char* fDescription = "", IjvxExternalCallTarget* fObject = NULL, const char** inParameters = NULL,
+		const char* fDescription = "", AYF::IjvxExternalCallTarget* fObject = NULL, const char** inParameters = NULL,
 		int numInParameters = 0, const char** outParameters = NULL, int numOutPars = 0)override;
 
 	//! Function to unregister a new callback

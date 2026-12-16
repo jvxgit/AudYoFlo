@@ -41,7 +41,7 @@ jvxErrorType
 CjvxSocket::ic_scallback_report_denied_incoming(const char* description, jvxSize ifidx)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxConnection_report* theReport = NULL;
+	AYF::IjvxConnection_report* theReport = NULL;
 	theReport = runtime.server.ifaces[ifidx].theReport;
 	if (theReport)
 	{
@@ -57,7 +57,7 @@ jvxErrorType
 CjvxSocket::ic_scallback_report_connect_incoming(jvxSize channelId, const char* description, jvxSize ifidx)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxConnection_report* theReport = NULL;
+	AYF::IjvxConnection_report* theReport = NULL;
 	jvx_socket_connection_tcp_private myConnData;
 	theReport = runtime.server.ifaces[ifidx].theReport;
 	if (theReport)
@@ -76,7 +76,7 @@ jvxErrorType
 CjvxSocket::ic_scallback_report_disconnect_incoming(jvxSize channelId, jvxSize ifidx)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxConnection_report* theReport = NULL;
+	AYF::IjvxConnection_report* theReport = NULL;
 	theReport = runtime.server.ifaces[ifidx].theReport;
 	if (theReport)
 	{

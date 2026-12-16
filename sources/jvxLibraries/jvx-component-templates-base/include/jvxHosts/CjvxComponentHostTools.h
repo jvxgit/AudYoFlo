@@ -19,7 +19,7 @@ public:
 	
 	virtual jvxErrorType JVX_CALLINGCONVENTION _reference_tool(const jvxComponentIdentification& tp, AYF::IjvxObject** theObject, jvxSize filter_id,
 		const char* filter_descriptor, jvxBitField filter_stateMask = (jvxBitField)JVX_STATE_DONTCARE,
-		IjvxReferenceSelector* decider = nullptr) override;
+		AYF::IjvxReferenceSelector* decider = nullptr) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION _return_reference_tool(const jvxComponentIdentification&, 
 		AYF::IjvxObject* theObject) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION _instance_tool(jvxComponentType, AYF::IjvxObject** theObject, 
@@ -29,7 +29,7 @@ public:
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION map_reference_tool(const jvxComponentIdentification& tp, AYF::IjvxObject** theObject, jvxSize filter_id,
 		const char* filter_descriptor, jvxBitField filter_stateMask = (jvxBitField)JVX_STATE_DONTCARE,
-		IjvxReferenceSelector* decider = nullptr) override;
+		AYF::IjvxReferenceSelector* decider = nullptr) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION map_return_reference_tool(const jvxComponentIdentification&,
 		AYF::IjvxObject* theObject) override;
 
@@ -40,7 +40,7 @@ public:
 		AYF::IjvxObject** theObject, jvxSize filter_id,
 		const char* filter_descriptor,
 		jvxBitField filter_stateMask,
-		IjvxReferenceSelector* decider = nullptr);
+		AYF::IjvxReferenceSelector* decider = nullptr);
 
 	template <class T> jvxErrorType t_return_reference_tool(
 		std::vector<oneObjType<T>>& registeredTypes,

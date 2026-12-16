@@ -138,7 +138,7 @@ CjvxAuNBitstreamDecoder::activate()
 			for (i = 0; i < num; i++)
 			{
 				refComp<IjvxAudioCodec> retI;
-				retI = reqInstTool<IjvxAudioCodec, IjvxToolsHost>(_common_set.theToolsHost, JVX_COMPONENT_AUDIO_CODEC, i);
+				retI = reqInstTool<IjvxAudioCodec, AYF::IjvxToolsHost>(_common_set.theToolsHost, JVX_COMPONENT_AUDIO_CODEC, i);
 				if (retI.cpPtr)
 				{
 					lstCodecInstances[i] = retI;
@@ -190,7 +190,7 @@ CjvxAuNBitstreamDecoder::deactivate()
 		{
 			for (std::pair<jvxSize, refComp<IjvxAudioCodec>> elm : lstCodecInstances)
 			{
-				retInstTool<IjvxAudioCodec, IjvxToolsHost>(_common_set.theToolsHost, JVX_COMPONENT_AUDIO_CODEC, elm.second, elm.first);
+				retInstTool<IjvxAudioCodec, AYF::IjvxToolsHost>(_common_set.theToolsHost, JVX_COMPONENT_AUDIO_CODEC, elm.second, elm.first);
 			}
 		}
 
@@ -302,7 +302,7 @@ CjvxAuNBitstreamDecoder::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 
 jvxErrorType
 CjvxAuNBitstreamDecoder::put_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename,
 	jvxInt32 lineno)
@@ -316,7 +316,7 @@ CjvxAuNBitstreamDecoder::put_configuration(jvxCallManagerConfiguration* callMan,
 
 jvxErrorType
 CjvxAuNBitstreamDecoder::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	std::vector<std::string> warns;

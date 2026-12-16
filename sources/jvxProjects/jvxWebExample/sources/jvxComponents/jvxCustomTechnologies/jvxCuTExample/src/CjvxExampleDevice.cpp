@@ -182,7 +182,7 @@ CjvxExampleDevice::stop()
 
 jvxErrorType
 CjvxExampleDevice::put_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, 
 	const char* filename, jvxInt32 lineno)
 {
@@ -204,7 +204,7 @@ CjvxExampleDevice::put_configuration(jvxCallManagerConfiguration* callConf,
 
 jvxErrorType
 CjvxExampleDevice::get_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
     jvxErrorType res = AYF::CjvxCustomDevice::get_configuration(callConf, processor,

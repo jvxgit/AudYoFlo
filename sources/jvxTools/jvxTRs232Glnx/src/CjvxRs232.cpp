@@ -65,7 +65,7 @@ CjvxRs232::CjvxRs232(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected( JVX_COMPONENT_CONNECTION);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxConnection*>(this));
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConnection*>(this));
 	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	_common_set.theComponentSubTypeDescriptor = "/";
 	_common_set.theComponentSubTypeDescriptor += JVX_CONNECTION_TAG_RS232;
@@ -218,7 +218,7 @@ CjvxRs232::state_port(jvxSize idPort, jvxState* theState)
 }
 
 jvxErrorType
-CjvxRs232::start_port(jvxSize idPort, jvxHandle* cfgIn, jvxConnectionPrivateTypeEnum whatsthis, IjvxConnection_report* theReport)
+CjvxRs232::start_port(jvxSize idPort, jvxHandle* cfgIn, jvxConnectionPrivateTypeEnum whatsthis, AYF::IjvxConnection_report* theReport)
 {
     jvxErrorType res = JVX_NO_ERROR;
     struct termios options;

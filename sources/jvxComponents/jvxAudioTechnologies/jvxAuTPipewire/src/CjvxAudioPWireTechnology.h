@@ -239,10 +239,10 @@ public:
 	void sort_unsorted_devices();
 	jvxBool  check_device_ready(oneDevice* theDevice);
 
-	jvxErrorType put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor,
+	jvxErrorType put_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename = "", jvxInt32 lineno = -1) override;
 	jvxErrorType get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
 
 	void metadata_property_report(uint32_t id, const char *key, const char *type, const char *value);
 

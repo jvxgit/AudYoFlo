@@ -12,7 +12,7 @@ protected:
 	struct 
 	{
 		AYF::IjvxObject* theObj = nullptr;
-		IjvxThreads* theHdl = nullptr;
+		AYF::IjvxThreads* theHdl = nullptr;
 	} threads;
 	
 public:

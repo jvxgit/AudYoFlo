@@ -244,7 +244,7 @@ private:
 			struct
 			{
 				AYF::IjvxObject* object;
-				IjvxThreadController* hdl;
+				AYF::IjvxThreadController* hdl;
 			} coreHdl;
 
 			jvxBool asyncAudioThreadAssoc;
@@ -621,11 +621,11 @@ public:
 	/* ========================================*/
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe,
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename = "", jvxInt32 lineno = -1) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callConf, 
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)override;
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION feature_class(jvxBitField* ft)override;
 
@@ -797,7 +797,7 @@ public:
 
 	static jvxErrorType static_process_async(jvxHandle* privateData_thread, jvxInt64 timestamp_us, jvxSize* delta_ms);
 
-    void printout_config(IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe, std::string prefix);
+    void printout_config(AYF::IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe, std::string prefix);
 
 	jvxErrorType buildPropertiesSubDevice_noLock();
 	jvxErrorType rebuildPropertiesSubDevice_noLock();

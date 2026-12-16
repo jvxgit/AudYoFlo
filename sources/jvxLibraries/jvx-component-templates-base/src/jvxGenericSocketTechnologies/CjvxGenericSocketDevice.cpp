@@ -19,7 +19,7 @@ CjvxGenericSocketDevice::~CjvxGenericSocketDevice()
 
 
 jvxErrorType
-CjvxGenericSocketDevice::put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxGenericSocketDevice::put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,  const char* filename, jvxInt32 lineno)
 {
 	jvxSize i;
@@ -37,7 +37,7 @@ CjvxGenericSocketDevice::put_configuration(jvxCallManagerConfiguration* callConf
 }
 
 jvxErrorType
-CjvxGenericSocketDevice::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxGenericSocketDevice::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	if (_common_set_min.theState >= JVX_STATE_SELECTED)
@@ -90,7 +90,7 @@ CjvxGenericSocketDevice::activate_connection_port()
 	cfgToken += ",";
 	cfgToken += jvx_size2String(CjvxGenericSocketDevice_pcg::socket_settings.remote_port.value);;
 
-	return this->theConnectionTool->start_port(idDevice, (jvxHandle*)cfgToken.c_str(), JVX_CONNECT_PRIVATE_ARG_TYPE_INPUT_STRING, static_cast<IjvxConnection_report*>(this));
+	return this->theConnectionTool->start_port(idDevice, (jvxHandle*)cfgToken.c_str(), JVX_CONNECT_PRIVATE_ARG_TYPE_INPUT_STRING, static_cast<AYF::IjvxConnection_report*>(this));
 }
 
 jvxErrorType

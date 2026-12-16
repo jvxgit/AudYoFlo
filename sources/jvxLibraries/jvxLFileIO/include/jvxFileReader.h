@@ -33,7 +33,7 @@
 /**
  * Class to realize the buffered file reading. Multiple instances should also be ok
  *///=============================================================================
-class jvxFileReader : public IjvxThreads_report
+class jvxFileReader : public AYF::IjvxThreads_report
 {
 
 private:
@@ -89,7 +89,7 @@ private:
 	} eval;
 
 	IjvxAudioReader* hdlReader = nullptr;
-	IjvxThreads* theThread = nullptr;
+	AYF::IjvxThreads* theThread = nullptr;
 
 public:
 
@@ -103,7 +103,7 @@ public:
 
 	//! Open the input file
 	jvxErrorType activate(std::string fName, jvxEndpointClass descrEndpoint, 
-		jvxFileDescriptionEndpoint_open* fileDescr, IjvxThreads* threadHd = nullptr);
+		jvxFileDescriptionEndpoint_open* fileDescr, AYF::IjvxThreads* threadHd = nullptr);
 
 	//! Close the input file
 	jvxErrorType deactivate();

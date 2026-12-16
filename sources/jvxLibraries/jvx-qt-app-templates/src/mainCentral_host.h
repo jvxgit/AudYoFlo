@@ -14,7 +14,7 @@ protected:
 	IjvxHost* theHostRef;
 	IjvxMainWindowControl* mwCtrlRef;
 	IjvxReport* theReport;
-	IjvxToolsHost* theToolsHost;
+	AYF::IjvxToolsHost* theToolsHost;
 	//std::vector<std::vector<jvx_propertyReferenceTriple> > theTriples;
 	std::vector<std::vector<IjvxAccessProperties*> > thePropReferenes;
 	jvxSize num_flat_slots_init;

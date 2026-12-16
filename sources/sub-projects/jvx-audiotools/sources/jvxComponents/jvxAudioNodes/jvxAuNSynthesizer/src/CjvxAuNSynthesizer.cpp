@@ -156,7 +156,7 @@ CjvxAuNSynthesizer::postprocess_sender_to_receiver(jvxLinkDataDescriptor* theDat
 }
 
 jvxErrorType 
-CjvxAuNSynthesizer::put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxAuNSynthesizer::put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 								     jvxHandle* sectionToContainAllSubsectionsForMe, 
 								     const char* filename,
 								     jvxInt32 lineno)
@@ -173,7 +173,7 @@ CjvxAuNSynthesizer::put_configuration(jvxCallManagerConfiguration* callConf, Ijv
 	return(res);}
 
 jvxErrorType 
-CjvxAuNSynthesizer::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxAuNSynthesizer::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 								     jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxErrorType res = JVX_NO_ERROR;

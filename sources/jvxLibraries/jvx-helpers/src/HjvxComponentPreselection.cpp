@@ -6,7 +6,7 @@
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	theObj = NULL;
-	IjvxToolsHost* theToolsHost = NULL;
+	AYF::IjvxToolsHost* theToolsHost = NULL;
 	switch(tp.tp)
 	{
 #include "codeFragments/components/Hjvx_caseStatement_maincomponents.h"
@@ -36,7 +36,7 @@
 void jvx_returnReferenceComponentType(const jvxComponentIdentification& tp, AYF::IjvxObject* theObj, bool addressesStandardComponent, IjvxHost* hostRef)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxToolsHost* theToolsHost = NULL;
+	AYF::IjvxToolsHost* theToolsHost = NULL;
 
 	switch(tp.tp)
 	{

@@ -8,12 +8,12 @@ class CjvxCoreControllerDevice: public AYF::CjvxApplicationControllerDevice, pub
 {
 	struct
 	{
-		IjvxToolsHost* theToolsHost;
+		AYF::IjvxToolsHost* theToolsHost;
 
 		struct
 		{
 			AYF::IjvxObject* object;
-			IjvxThreadController* hdl;
+			AYF::IjvxThreadController* hdl;
 		} coreHdl;
 
 		jvxBool subModuleLoaded;

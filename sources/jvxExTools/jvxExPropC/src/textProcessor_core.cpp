@@ -239,7 +239,7 @@ textProcessor_core::checkForConsistency()
 // ==========================================================================
 
 bool
-textProcessor_core::scanInputFromIr(jvxConfigData* theMainSection, IjvxConfigProcessor* theReader, 
+textProcessor_core::scanInputFromIr(jvxConfigData* theMainSection, AYF::IjvxConfigProcessor* theReader, 
 	std::string& purefilenameOutput, jvxBool pluginSupportMode, const std::string& assocClassName)
 {
 	jvxSize  i;
@@ -395,7 +395,7 @@ textProcessor_core::scanInputFromIr(jvxConfigData* theMainSection, IjvxConfigPro
 
 
 bool
-textProcessor_core::processOneGroupSection(jvxConfigData* theContent, std::string prefix, IjvxConfigProcessor* theReader, onePropertyElement& theElement, 
+textProcessor_core::processOneGroupSection(jvxConfigData* theContent, std::string prefix, AYF::IjvxConfigProcessor* theReader, onePropertyElement& theElement, 
 	const std::vector<std::string>& lstPrefixes, std::vector<oneCallback>& lstCallbacks, propertiesPassThrough* passthrough, jvxBool pluginSupportMode,
 	jvxSize groupidArg)
 {

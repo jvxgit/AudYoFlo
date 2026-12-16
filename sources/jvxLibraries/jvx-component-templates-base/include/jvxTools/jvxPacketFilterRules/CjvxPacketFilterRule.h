@@ -9,7 +9,7 @@
 
 namespace AYF {
 
-class CjvxPacketFilterRule: public IjvxPacketFilterRule, public CjvxObject, 
+class CjvxPacketFilterRule: public AYF::IjvxPacketFilterRule, public CjvxObject, 
 	public AYF::IjvxProperties, public CjvxProperties, public CjvxPacketFilterRules_genpcg
 {
 protected:
@@ -25,8 +25,8 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION activate() override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION preprare_rule(jvxSize context_id,
-		IjvxOnePacketQueue_queue*regularQueue, IjvxOnePacketQueue_send* regularSend,
-		IjvxOnePacketQueue_queue* irregularQueue, IjvxOnePacketQueue_send* irregularSend)override;
+		AYF::IjvxOnePacketQueue_queue*regularQueue, AYF::IjvxOnePacketQueue_send* regularSend,
+		AYF::IjvxOnePacketQueue_queue* irregularQueue, AYF::IjvxOnePacketQueue_send* irregularSend)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION process_rule(jvxByte* fld, jvxSize numBytesUsed, jvxHandle* ptr_tag_add, jvxSize id_tag_add, jvxSize context_id, jvxBool* packet_remove) override;
 

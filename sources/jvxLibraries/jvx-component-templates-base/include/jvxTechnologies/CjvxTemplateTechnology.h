@@ -376,7 +376,7 @@ public:
 	};	
 
 	jvxErrorType _put_configuration_active(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename,
 		jvxInt32 lineno)
 	{
@@ -444,7 +444,7 @@ public:
 		return JVX_NO_ERROR;
 	};
 
-	jvxErrorType _get_configuration_active(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+	jvxErrorType _get_configuration_active(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections)
 	{
 		jvxConfigData* datProxies = nullptr;

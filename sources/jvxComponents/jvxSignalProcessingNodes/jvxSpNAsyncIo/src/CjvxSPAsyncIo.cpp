@@ -1327,7 +1327,7 @@ JVX_ASYNCIO_CLASSNAME::constraint_parameters_primary_chain(const jvxLinkDataDesc
 
 jvxErrorType
 JVX_ASYNCIO_CLASSNAME::put_configuration(jvxCallManagerConfiguration* callConf, 
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, 
 	const char* filename, jvxInt32 lineno)
 {
@@ -1366,7 +1366,7 @@ JVX_ASYNCIO_CLASSNAME::put_configuration(jvxCallManagerConfiguration* callConf,
 }
 
 jvxErrorType
-JVX_ASYNCIO_CLASSNAME::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+JVX_ASYNCIO_CLASSNAME::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxErrorType res = AYF::CjvxBareNtask::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);

@@ -7,7 +7,7 @@ CjvxWebServer::CjvxWebServer(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), AYF::CjvxProperties(module_name, *this)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_WEBSERVER);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxWebServer*>(this));
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxWebServer*>(this));
 	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	_common_set.theInterfaceFactory = static_cast<AYF::IjvxInterfaceFactory*>(this);
 	_common_set_min.theState = JVX_STATE_NONE;
@@ -46,7 +46,7 @@ CjvxWebServer::initialize()
 jvxErrorType 
 CjvxWebServer::register_co_handler(jvxSize* unique_handler_id, 
 									jvxCBitField purp, jvxHandle* identification, 									
-									IjvxWebServerCo_report* bwd)
+									AYF::IjvxWebServerCo_report* bwd)
 {
 
 	if(_common_set_min.theState == JVX_STATE_INIT)
@@ -68,7 +68,7 @@ CjvxWebServer::register_co_handler(jvxSize* unique_handler_id,
 jvxErrorType
 CjvxWebServer::register_ws_handler(jvxSize* unique_handler_id,
 	jvxCBitField purp, jvxHandle* identification,
-	IjvxWebServerWs_report* bwd)
+	AYF::IjvxWebServerWs_report* bwd)
 {
 
 	if (_common_set_min.theState == JVX_STATE_INIT)

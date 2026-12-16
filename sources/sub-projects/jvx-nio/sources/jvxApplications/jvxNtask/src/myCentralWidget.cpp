@@ -70,7 +70,7 @@ myCentralWidget::inform_update_window_periodic()
 // ===========================================================================================
 
 jvxErrorType 
-myCentralWidget::get_configuration_ext(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+myCentralWidget::get_configuration_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxSize i,j;
@@ -87,7 +87,7 @@ myCentralWidget::get_configuration_ext(jvxCallManagerConfiguration* callConf, Ij
 }
 
 jvxErrorType
-myCentralWidget::put_configuration_ext(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+myCentralWidget::put_configuration_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, 
 	const char* filename, jvxInt32 lineno)
 {

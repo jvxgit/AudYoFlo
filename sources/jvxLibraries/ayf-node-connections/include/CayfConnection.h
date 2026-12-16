@@ -49,13 +49,13 @@ namespace AyfConnection
 		CayfConnectionComponent(const std::string& modNameArg, jvxComponentType tpArg, 
 			jvxBool tryActivateArg = false, 
 			jvxSize uIdArg = JVX_SIZE_UNSELECTED,
-			IjvxReferenceSelector* deciderArg = nullptr,
+			AYF::IjvxReferenceSelector* deciderArg = nullptr,
 			const std::string& outputConnectorNameArg = "default") :
 			modName(modNameArg), tp(tpArg), tryActivateComponent(tryActivateArg), 
 			uId(uIdArg), decider(deciderArg),
 			outputConnectorName(outputConnectorNameArg) {};
 		CayfConnectionComponent(const std::string& modNameArg, AYF::IjvxObject* theObjArg, jvxBool tryActivateArg = false, jvxSize uIdArg = JVX_SIZE_UNSELECTED,
-			IjvxReferenceSelector* deciderArg = nullptr,
+			AYF::IjvxReferenceSelector* deciderArg = nullptr,
 			const std::string& outputConnectorNameArg = "default") :
 			modName(modNameArg), theObj(theObjArg), tryActivateComponent(tryActivateArg), uId(uIdArg),
 			decider(deciderArg),
@@ -66,7 +66,7 @@ namespace AyfConnection
 		jvxBool tryActivateComponent = false;
 		jvxComponentType tp = JVX_COMPONENT_UNKNOWN;
 		AYF::IjvxObject* theObj = nullptr;
-		IjvxReferenceSelector* decider = nullptr;
+		AYF::IjvxReferenceSelector* decider = nullptr;
 		std::string outputConnectorName = "default";		
 	};
 
@@ -233,12 +233,12 @@ namespace AyfConnection
 
 		void test_run_complete(jvxErrorType lastResult);
 		jvxErrorType register_node(const std::string& modName, AYF::IjvxObject* theObj, jvxBool activatedInSystem = false,
-			IjvxConfigProcessor* confProc = nullptr, jvxConfigData* secConfig = nullptr, jvxSize uid = JVX_SIZE_UNSELECTED,
+			AYF::IjvxConfigProcessor* confProc = nullptr, jvxConfigData* secConfig = nullptr, jvxSize uid = JVX_SIZE_UNSELECTED,
 			const std::string& inConnName = "default", const std::string& outConnName = "default");
 		jvxErrorType unregister_node(AYF::IjvxObject* theObj);
 
 		jvxErrorType register_node(const std::string& modName, jvxComponentType tp, jvxBool activateNode = true, jvxSize uid = JVX_SIZE_UNSELECTED, 
-			IjvxReferenceSelector* decider = nullptr, const std::string& inConnName = "default", const std::string& outConnName = "default");
+			AYF::IjvxReferenceSelector* decider = nullptr, const std::string& inConnName = "default", const std::string& outConnName = "default");
 		jvxErrorType unregister_nodes(const std::string& modName);
 
 		// Interface "IjvxCoreStateMachine"

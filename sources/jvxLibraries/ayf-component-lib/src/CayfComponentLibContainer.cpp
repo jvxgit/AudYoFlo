@@ -220,7 +220,7 @@ CayfComponentLibContainer::startBindingInner(IjvxHost* hostRef)
 {
 	jvxApiString realRegName = modName;
 	IjvxMinHost* minHostRef = nullptr;
-	IjvxConfigProcessor* confProcHdl = nullptr;
+	AYF::IjvxConfigProcessor* confProcHdl = nullptr;
 	jvxComponentIdentification cpTpOrig;
 
 	CayfComponentLib* deviceEntryObject = allocateDeviceObject(startParams.passthroughMode, this, regToken.c_str());

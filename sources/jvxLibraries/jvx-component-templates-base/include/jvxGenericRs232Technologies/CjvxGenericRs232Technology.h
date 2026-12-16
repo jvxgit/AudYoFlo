@@ -19,7 +19,7 @@ public:
 	jvxErrorType activate() override;
 	jvxErrorType deactivate() override;
 
-	jvxErrorType initializeConnectionCoreModule(IjvxConnection* conn) override;
+	jvxErrorType initializeConnectionCoreModule(AYF::IjvxConnection* conn) override;
 };
 
 

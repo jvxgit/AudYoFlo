@@ -20,7 +20,7 @@ namespace JVX_PROJECT_NAMESPACE {
 		requestExternalCallHandle(_common_set_min.theHostRef, &_theExtCallHandler);
 
 		// Initialize it
-		initExternalCallhandler(_theExtCallHandler, static_cast<IjvxExternalCallTarget*>(this), _theExtCallObjectName);
+		initExternalCallhandler(_theExtCallHandler, static_cast<AYF::IjvxExternalCallTarget*>(this), _theExtCallObjectName);
 	}
 
 	void CayfAuNStarter::terminateExternalCall()

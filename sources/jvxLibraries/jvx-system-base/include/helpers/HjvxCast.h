@@ -40,7 +40,7 @@ jvxInterfaceType getInterfaceType()
 	{
 		tp = JVX_INTERFACE_REPORT_SYSTEM;
 	}
-	else if (std::is_same<T, IjvxToolsHost>::value)
+	else if (std::is_same<T, AYF::IjvxToolsHost>::value)
 	{
 		tp = JVX_INTERFACE_TOOLS_HOST;
 	}
@@ -143,7 +143,7 @@ jvxInterfaceType getInterfaceType()
 	{
 		tp = JVX_INTERFACE_DATA_CONNECTIONS;
 	}
-	else if (std::is_same<T, IjvxToolsHost>::value)
+	else if (std::is_same<T, AYF::IjvxToolsHost>::value)
 	{
 		tp = JVX_INTERFACE_AUTO_DATA_CONNECT;
 	}
@@ -458,12 +458,12 @@ T* castPropRawPointer(const jvx::propertyRawPointerType::IjvxRawPointerType* ptr
 		atp = jvx::propertyRawPointerType::apiType::JVX_RAW_POINTER_API_TYPE_DLL;
 	}
 
-	else if (std::is_same < T, const jvx::propertyRawPointerType::CjvxRawPointerTypeExternalPointer<IjvxLocalTextLog> >::value)
+	else if (std::is_same < T, const jvx::propertyRawPointerType::CjvxRawPointerTypeExternalPointer<AYF::IjvxLocalTextLog> >::value)
 	{
 		etp = jvx::propertyRawPointerType::elementType::JVX_FIELD_RAW_POINTER_TEXT_LOG_POINTER;
 		atp = jvx::propertyRawPointerType::apiType::JVX_RAW_POINTER_API_TYPE_LOCAL;
 	}
-	else if (std::is_same < T, const jvx::propertyRawPointerType::CjvxRawPointerTypeExternal<IjvxLocalTextLog> >::value)
+	else if (std::is_same < T, const jvx::propertyRawPointerType::CjvxRawPointerTypeExternal<AYF::IjvxLocalTextLog> >::value)
 	{
 		etp = jvx::propertyRawPointerType::elementType::JVX_FIELD_RAW_POINTER_TEXT_LOG;
 		atp = jvx::propertyRawPointerType::apiType::JVX_RAW_POINTER_API_TYPE_DLL;

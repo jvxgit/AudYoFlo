@@ -19,7 +19,7 @@ enum class ayfHostBindingType
 };
 
 typedef jvxErrorType(*ayf_register_object_host_fptr)(const char* nm, jvxApiString& nmAsRegistered, AYF::IjvxObject* regMe,
-	IjvxMinHost** hostOnReturn, IjvxConfigProcessor** cfgOnReturn);
+	IjvxMinHost** hostOnReturn, AYF::IjvxConfigProcessor** cfgOnReturn);
 typedef jvxErrorType(*ayf_unregister_object_host_fptr)(AYF::IjvxObject* regMe);
 typedef jvxErrorType(*ayf_load_config_content_fptr)(AYF::IjvxObject* priObj, jvxConfigData** datOnReturn, const char* fName);
 typedef jvxErrorType(*ayf_release_config_content_fptr)(AYF::IjvxObject* priObj, jvxConfigData* datOnReturn);

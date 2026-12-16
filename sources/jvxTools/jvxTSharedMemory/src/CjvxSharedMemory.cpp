@@ -9,7 +9,7 @@ CjvxSharedMemory::CjvxSharedMemory(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_SHARED_MEMORY);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxSharedMemory*>(this));
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxSharedMemory*>(this));
 	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	myUniqueSeed = 1;
 
@@ -39,7 +39,7 @@ jvxErrorType
 CjvxSharedMemory::terminate()
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	std::list<IjvxSharedMemoryListener*> listeners;
+	std::list<AYF::IjvxSharedMemoryListener*> listeners;
 	jvxSize uId = JVX_SIZE_UNSELECTED;
 
 	if (_common_set_min.theState == JVX_STATE_ACTIVE)
@@ -117,7 +117,7 @@ CjvxSharedMemory::terminate()
 //! Initialize the module, set size of buffer and strategy
 jvxErrorType 
 CjvxSharedMemory::create_area(const char* name, const char* description, jvxSize* uId,
-	jvxDataFormat format, jvxSize numElements, IjvxSharedMemoryOwner* theOwner,
+	jvxDataFormat format, jvxSize numElements, AYF::IjvxSharedMemoryOwner* theOwner,
 	jvxComponentIdentification origin, jvxSharedMemoryAccessMode mode)
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -182,11 +182,11 @@ CjvxSharedMemory::create_area(const char* name, const char* description, jvxSize
 }
 
 jvxErrorType 
-CjvxSharedMemory::destroy_area(jvxSize uId, IjvxSharedMemoryOwner* theOwner)
+CjvxSharedMemory::destroy_area(jvxSize uId, AYF::IjvxSharedMemoryOwner* theOwner)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 
-	std::list<IjvxSharedMemoryListener*> listeners;
+	std::list<AYF::IjvxSharedMemoryListener*> listeners;
 	jvxSize uIdLocal = JVX_SIZE_UNSELECTED;
 	std::string descr;
 	jvxComponentIdentification cpId;
@@ -317,7 +317,7 @@ CjvxSharedMemory::description_area(jvxSize uId, jvxApiString* nm, jvxApiString* 
 }
 
 jvxErrorType
-CjvxSharedMemory::start_observe_shared_memory(IjvxSharedMemoryListener* theListener, const char* wc_report, jvxComponentIdentification cp_id)
+CjvxSharedMemory::start_observe_shared_memory(AYF::IjvxSharedMemoryListener* theListener, const char* wc_report, jvxComponentIdentification cp_id)
 {
 	auto elm = global_listener.find(theListener);
 	if (elm == global_listener.end())
@@ -336,7 +336,7 @@ CjvxSharedMemory::start_observe_shared_memory(IjvxSharedMemoryListener* theListe
 }
 
 jvxErrorType 
-CjvxSharedMemory::stop_observe_shared_memory(IjvxSharedMemoryListener* theListener)
+CjvxSharedMemory::stop_observe_shared_memory(AYF::IjvxSharedMemoryListener* theListener)
 {
 	auto elm = global_listener.find(theListener);
 	if (elm != global_listener.end())
@@ -350,7 +350,7 @@ CjvxSharedMemory::stop_observe_shared_memory(IjvxSharedMemoryListener* theListen
 // ====================================================================================
 
 jvxErrorType
-CjvxSharedMemory::start_observe_area(jvxSize uId, IjvxSharedMemoryListener* theListener)
+CjvxSharedMemory::start_observe_area(jvxSize uId, AYF::IjvxSharedMemoryListener* theListener)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 
@@ -388,7 +388,7 @@ CjvxSharedMemory::start_observe_area(jvxSize uId, IjvxSharedMemoryListener* theL
 }
 
 jvxErrorType
-CjvxSharedMemory::stop_observe_area(jvxSize uId, IjvxSharedMemoryListener* theListener)
+CjvxSharedMemory::stop_observe_area(jvxSize uId, AYF::IjvxSharedMemoryListener* theListener)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	
@@ -424,9 +424,9 @@ CjvxSharedMemory::stop_observe_area(jvxSize uId, IjvxSharedMemoryListener* theLi
 
 jvxErrorType
 CjvxSharedMemory::try_lock_area(jvxSize uId, 
-	IjvxSharedMemoryListener* listener, 
+	AYF::IjvxSharedMemoryListener* listener, 
 	jvxSharedMemoryAccessMode acc,
-	IjvxSharedMemoryOwner** owner,
+	AYF::IjvxSharedMemoryOwner** owner,
 	jvxHandle** mem,
 	jvxDataFormat* form,
 	jvxSize* num ,
@@ -518,10 +518,10 @@ CjvxSharedMemory::try_lock_area(jvxSize uId,
 }
 
 jvxErrorType
-CjvxSharedMemory::unlock_area(jvxSize uId, IjvxSharedMemoryListener* theListener, jvxBool content_written)
+CjvxSharedMemory::unlock_area(jvxSize uId, AYF::IjvxSharedMemoryListener* theListener, jvxBool content_written)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	std::list<IjvxSharedMemoryListener*> listeners;
+	std::list<AYF::IjvxSharedMemoryListener*> listeners;
 	jvxSize uIdLocal = JVX_SIZE_UNSELECTED;
 
 	if (_common_set_min.theState != JVX_STATE_ACTIVE)

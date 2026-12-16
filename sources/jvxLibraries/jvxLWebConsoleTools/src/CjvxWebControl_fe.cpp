@@ -1523,7 +1523,7 @@ CjvxWebControl_fe::report_os_specific(jvxSize commandId, void* context)
 
 jvxErrorType 
 CjvxWebControl_fe::get_configuration_ext(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxValue val;
@@ -1550,7 +1550,7 @@ CjvxWebControl_fe::get_configuration_ext(jvxCallManagerConfiguration* callConf,
 }
 
 jvxErrorType 
-CjvxWebControl_fe::put_configuration_ext(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxWebControl_fe::put_configuration_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, 
 	const char* filename, jvxInt32 lineno)
 {

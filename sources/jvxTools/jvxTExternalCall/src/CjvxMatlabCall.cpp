@@ -126,7 +126,7 @@ CjvxExternalCall::external_call( jvxInt32 nlhs, jvxExternalDataType **plhs, jvxI
 					{
 						cpprhs = (const jvxExternalDataType**)&prhs[2];
 					}
-					res = this->_lst_functions[i].fPtr(static_cast<IjvxExternalCall*>(this), this->_lst_functions[i].fObject, nlhs, (jvxExternalDataType**)plhs, cpnrhs, cpprhs, offset_nlhs, offset_nrhs+2);
+					res = this->_lst_functions[i].fPtr(static_cast<AYF::IjvxExternalCall*>(this), this->_lst_functions[i].fObject, nlhs, (jvxExternalDataType**)plhs, cpnrhs, cpprhs, offset_nlhs, offset_nrhs+2);
 					if(res != JVX_NO_ERROR)
 					{
 						// PTR->postMessageExternal(((std::string)"Error: Call of function\"" + nFunction + "\" failed, error code: " + jvx_int2String(fRet) +"\n").c_str());
@@ -190,7 +190,7 @@ CjvxExternalCall::external_call( jvxInt32 nlhs, jvxExternalDataType **plhs, jvxI
  * - -1: a function with the same name has been registered before
  *///=====================================================
 jvxErrorType
-CjvxExternalCall::registerFunction(const char* objectName, const char* fName, jvxExternalFunction fPtr, const char* fDescription, IjvxExternalCallTarget* fObject,
+CjvxExternalCall::registerFunction(const char* objectName, const char* fName, jvxExternalFunction fPtr, const char* fDescription, AYF::IjvxExternalCallTarget* fObject,
 									const char** inputParams, int numInParams, const char** outputParams, int numOutParams)
 {
 	unsigned short i;
@@ -467,7 +467,7 @@ CjvxExternalCall::CjvxExternalCall(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	this->_common_set.theComponentType.unselected(JVX_COMPONENT_EXTERNAL_CALL);
-	this->_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxExternalCall*>(this));
+	this->_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxExternalCall*>(this));
 	this->_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 #ifdef VERBOSE

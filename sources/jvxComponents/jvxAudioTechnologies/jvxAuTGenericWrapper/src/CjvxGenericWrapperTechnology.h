@@ -49,7 +49,7 @@ private:
 
 	struct runtimeT
 	{
-		IjvxToolsHost* theToolsHost = nullptr;
+		AYF::IjvxToolsHost* theToolsHost = nullptr;
 		std::vector<oneTechnologyElement> theTechnologies;	
 		std::string entrySelect = "";
 		std::string entrySelectDefault = "";
@@ -80,11 +80,11 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION deactivate()override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe,
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename, jvxInt32 lineno)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)override;
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION system_ready() override;
 

@@ -8,7 +8,7 @@ class CjvxAudioSyncClockTechnology;
 
 class CjvxAudioSyncClockDevice : public AYF::CjvxAudioDevice, public IjvxConfigurationDone,
 #ifndef JVX_SYNCED_CLOCK_WINDOWS
-	public IjvxThreads_report,
+	public AYF::IjvxThreads_report,
 #endif
 	public genSyncClock_device
 {
@@ -45,7 +45,7 @@ private:
 	// jvxTick tStampAbsolute;
 
 #ifndef JVX_SYNCED_CLOCK_WINDOWS
-	refComp<IjvxThreads> threads;
+	refComp<AYF::IjvxThreads> threads;
 #else
 	MMRESULT timerId = 0;
 #endif

@@ -46,7 +46,7 @@ public:
 
 class CjvxAuNBinauralRender : public AYF::CjvxBareNode1ioRearrange, 
 	public IjvxPropertyExtender, public IjvxPropertyExtenderSpatialDirectionDirect,
-	public IjvxPropertyExtenderHrtfDispenser_report, public IjvxThreads_report,
+	public IjvxPropertyExtenderHrtfDispenser_report, public AYF::IjvxThreads_report,
 	public genBinauralRender_node
 {
 private:
@@ -68,7 +68,7 @@ private:
 	jvxOneRenderCore* render_pri = nullptr;
 	jvxOneRenderCore* render_sec = nullptr;
 
-	refComp<IjvxThreads> threads;
+	refComp<AYF::IjvxThreads> threads;
 	JVX_MUTEX_HANDLE safeAccessUpdateBgrd;
 	
 	jvxRenderingUpdateStatus updateHRir = jvxRenderingUpdateStatus::JVX_RENDERING_UPDATE_OFF;
@@ -109,13 +109,13 @@ public:
 	// =========================================================================================================
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename,
 		jvxInt32 lineno)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	// =========================================================================================================

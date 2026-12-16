@@ -14,7 +14,7 @@ class mexConfigWriter: public CjvxCToMatlabConverter
 {
 	struct
 	{
-		IjvxConfigProcessor* theHdl;
+		AYF::IjvxConfigProcessor* theHdl;
 		AYF::IjvxObject* theObj;
 	} theWriter;
 
@@ -32,16 +32,16 @@ public:
 
 	jvxErrorType produceFile(std::string fName, const mxArray* inputStruct, mxArray*& returnStruct, const std::string& fldName = "MAIN_SECTION");
 	
-	jvxErrorType writeStruct(const mxArray* inputStruct, IjvxConfigProcessor* process, jvxConfigData* theSectionAll);
+	jvxErrorType writeStruct(const mxArray* inputStruct, AYF::IjvxConfigProcessor* process, jvxConfigData* theSectionAll);
 	
-	jvxErrorType writeNumeric(const mxArray* inputStruct, IjvxConfigProcessor* processor, jvxConfigData*& theSectionWriteTo, std::string name);
+	jvxErrorType writeNumeric(const mxArray* inputStruct, AYF::IjvxConfigProcessor* processor, jvxConfigData*& theSectionWriteTo, std::string name);
 
-	jvxErrorType writeCharacter(const mxArray* inputStruct, IjvxConfigProcessor* processor, jvxConfigData*& theSectionWriteTo, std::string name);
+	jvxErrorType writeCharacter(const mxArray* inputStruct, AYF::IjvxConfigProcessor* processor, jvxConfigData*& theSectionWriteTo, std::string name);
 
-	jvxErrorType writeCell(const mxArray* inputStruct, IjvxConfigProcessor* process, jvxConfigData*& theSectionWriteTo, std::string name);
+	jvxErrorType writeCell(const mxArray* inputStruct, AYF::IjvxConfigProcessor* process, jvxConfigData*& theSectionWriteTo, std::string name);
 
 
-	jvxErrorType decideType(const mxArray* inputStruct, IjvxConfigProcessor* processor, jvxConfigData*& theSectionProduce, std::string name);
+	jvxErrorType decideType(const mxArray* inputStruct, AYF::IjvxConfigProcessor* processor, jvxConfigData*& theSectionProduce, std::string name);
 
 };
 

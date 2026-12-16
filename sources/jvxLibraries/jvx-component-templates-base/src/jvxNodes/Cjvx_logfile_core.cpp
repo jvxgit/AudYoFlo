@@ -64,7 +64,7 @@ Cjvx_logfile_core::lfc_deactivate()
 
 jvxErrorType
 Cjvx_logfile_core::lfc_put_configuration_active(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, 
 	const char* filename,
 	jvxInt32 lineno,
@@ -84,7 +84,7 @@ Cjvx_logfile_core::lfc_put_configuration_active(jvxCallManagerConfiguration* cal
 
 jvxErrorType
 Cjvx_logfile_core::lfc_get_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	CjvxNode_logfile_genpcg::get_configuration_all(callConf, processor, sectionWhereToAddAllSubsections);

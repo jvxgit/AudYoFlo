@@ -36,7 +36,7 @@ public:
 	IjvxMinHost* globalHostRef = nullptr;
 
 	AYF::IjvxObject* confProcObj = nullptr;
-	IjvxConfigProcessor* confProcHdl = nullptr;
+	AYF::IjvxConfigProcessor* confProcHdl = nullptr;
 
 	// This pointer is reserved for the functions in the <CjvxHostJsonCommandsProperties>
 	// base class to address a component if we are not in the scheme with components located 
@@ -48,7 +48,7 @@ public:
 	CayfGlobalHostClass(); 
 	~CayfGlobalHostClass();
 
-	jvxErrorType register_module_host(const char* nm, jvxApiString& nmAsRegistered, AYF::IjvxObject* regMe, IjvxMinHost** hostOnReturn, IjvxConfigProcessor** cfgOnReturn);
+	jvxErrorType register_module_host(const char* nm, jvxApiString& nmAsRegistered, AYF::IjvxObject* regMe, IjvxMinHost** hostOnReturn, AYF::IjvxConfigProcessor** cfgOnReturn);
 	jvxErrorType unregister_module_host(AYF::IjvxObject* regMe);
 
 	jvxErrorType load_config_content(AYF::IjvxObject* priObj, jvxConfigData** datOnReturn, const char* fName);

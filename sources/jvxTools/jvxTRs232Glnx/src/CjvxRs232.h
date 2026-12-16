@@ -35,7 +35,7 @@ typedef struct
       {
 		
       JVX_RS232_HANDLE hdl;
-      IjvxConnection_report* theReport;
+      AYF::IjvxConnection_report* theReport;
 
 		
 
@@ -64,7 +64,7 @@ typedef struct
     std::string fileNamePath;
     std::string friendlyName;
     int fd;
-    IjvxConnection_report* theReport;
+    AYF::IjvxConnection_report* theReport;
     jvxState theState;
     jvxRs232Config cfg;
     int line_status;
@@ -111,7 +111,7 @@ typedef struct
 
 } oneRs232Port;
 
-class CjvxRs232: public IjvxConnection, public AYF::CjvxObject
+class CjvxRs232: public AYF::IjvxConnection, public AYF::CjvxObject
 {
 private:
 	struct
@@ -143,7 +143,7 @@ public:
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION state_port(jvxSize idPort, jvxState* theState);
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION start_port(jvxSize idPort, jvxHandle* cfg, jvxConnectionPrivateTypeEnum whatsthis, IjvxConnection_report* theReport);
+	virtual jvxErrorType JVX_CALLINGCONVENTION start_port(jvxSize idPort, jvxHandle* cfg, jvxConnectionPrivateTypeEnum whatsthis, AYF::IjvxConnection_report* theReport);
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_constraints_buffer(jvxSize idPort, jvxSize* bytesPrepend, jvxSize* fldMinSize, jvxSize* fldMaxSize);
 

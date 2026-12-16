@@ -92,7 +92,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION _connector_factory_is_involved(IjvxConnectorFactory* rem_this);
 	virtual jvxErrorType JVX_CALLINGCONVENTION _remove_connection();
 	virtual jvxErrorType JVX_CALLINGCONVENTION _get_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section);
+		AYF::IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section);
 	virtual jvxErrorType JVX_CALLINGCONVENTION _set_connection_context(IjvxDataConnections* context);
 	virtual jvxErrorType JVX_CALLINGCONVENTION _set_connection_association(const char* tag, jvxComponentIdentification cpTp);
 	virtual jvxErrorType JVX_CALLINGCONVENTION _connection_association(jvxApiString* tagOnRet, jvxComponentIdentification* cpTp);
@@ -109,7 +109,7 @@ public:
 	virtual void set_name_unique_descriptor(IjvxCallProt* fdb) = 0;
 #endif
 
-	virtual void get_configuration_local(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section) = 0;
+	virtual void get_configuration_local(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section) = 0;
 	virtual jvxErrorType create_bridge_check() = 0;
 	virtual IjvxConnectionMaster* get_master_ref() = 0;
 	virtual jvxErrorType remove_bridge_local(jvxSize unique_id) = 0;

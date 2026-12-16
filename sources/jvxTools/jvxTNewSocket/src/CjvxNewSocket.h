@@ -6,7 +6,7 @@
 #include "CjvxSockets.h"
 
 class CjvxNewSocket: public IjvxSocketsClient_report, public IjvxSocketsConnection_report, 
-	public IjvxConnection, public AYF::CjvxObject
+	public AYF::IjvxConnection, public AYF::CjvxObject
 {
 private:
 	CjvxSocketsClientFactory sFac;
@@ -20,7 +20,7 @@ private:
 	jvxSize fldReadSz = 0;
 	
 	jvxSize myId = JVX_SIZE_UNSELECTED;
-	IjvxConnection_report* theReport = nullptr;
+	AYF::IjvxConnection_report* theReport = nullptr;
 
 	IjvxSocketsConnection* theConnectionHandle = nullptr;
 	JVX_MUTEX_HANDLE safeAccessHandles;
@@ -50,7 +50,7 @@ public:
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION start_port(jvxSize idPort, jvxHandle* cfg,
 							      jvxConnectionPrivateTypeEnum whatsthis,
-							      IjvxConnection_report* theReport)override;
+							      AYF::IjvxConnection_report* theReport)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_constraints_buffer(jvxSize idPort, jvxSize* bytesPrepend,
 									  jvxSize* fldMinSize, jvxSize* fldMaxSize)override;

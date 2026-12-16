@@ -58,11 +58,11 @@ public:
 	jvxErrorType request_hidden_interface(jvxInterfaceType tp, jvxHandle** hdl)override;
 	jvxErrorType return_hidden_interface(jvxInterfaceType tp, jvxHandle* hdl)override;
 
-	jvxErrorType put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor,
+	jvxErrorType put_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename = "", jvxInt32 lineno = -1) override;
 
 	jvxErrorType get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
 
 	// ===========================================================================================
 	jvxErrorType prepareAudioTechnologyOnStateSwitch(jvxStateSwitch ss, AYF::IjvxProperties* theProp, const std::string& lookforAudioTechWC);

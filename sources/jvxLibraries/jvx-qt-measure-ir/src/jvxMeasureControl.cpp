@@ -412,14 +412,14 @@ jvxMeasureControl::report_widget_specific(jvxSize id, jvxHandle* spec)
 
 jvxErrorType
 jvxMeasureControl::get_configuration_ext(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	return JVX_NO_ERROR;
 }
 
 jvxErrorType
 jvxMeasureControl::put_configuration_ext(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename, jvxInt32 lineno)
 {

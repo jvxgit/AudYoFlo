@@ -8,7 +8,7 @@
 
 #include "common/CjvxObject.h"
 
-class CjvxDataLogReader: public IjvxDataLogReader, public AYF::CjvxObject
+class CjvxDataLogReader: public AYF::IjvxDataLogReader, public AYF::CjvxObject
 {
 private:
 

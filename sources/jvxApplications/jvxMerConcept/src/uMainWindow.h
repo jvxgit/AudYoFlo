@@ -69,7 +69,7 @@ private:
 
 		struct
 		{
-			IjvxToolsHost* hTools;
+			AYF::IjvxToolsHost* hTools;
 		} theTools;
 
 		struct

@@ -783,7 +783,7 @@ CjvxGenericWrapperTechnology::removeOutputFile_nolock(std::string& name)
 
 jvxErrorType
 CjvxGenericWrapperTechnology::put_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, 
 	jvxInt32 lineno)
 {
@@ -1166,7 +1166,7 @@ CjvxGenericWrapperTechnology::put_configuration(jvxCallManagerConfiguration* cal
 }
 
 jvxErrorType
-CjvxGenericWrapperTechnology::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxGenericWrapperTechnology::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxSize i;

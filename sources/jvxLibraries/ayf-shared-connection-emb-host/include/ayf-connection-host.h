@@ -5,7 +5,7 @@
 extern "C"
 {
 	jvxErrorType ayf_register_module_host(const char* nm, jvxApiString& nmAsRegistered, AYF::IjvxObject* regMe, 
-		IjvxMinHost** hostOnReturn, IjvxConfigProcessor** confProcReturn);
+		IjvxMinHost** hostOnReturn, AYF::IjvxConfigProcessor** confProcReturn);
 	jvxErrorType ayf_unregister_module_host(AYF::IjvxObject* regMe);
 
 	jvxErrorType ayf_load_config_content(AYF::IjvxObject* priObj, jvxConfigData** datOnReturn, const char* fName);

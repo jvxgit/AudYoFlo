@@ -52,7 +52,7 @@ class mexJvxHost: public CjvxCToMatlabConverter, public CjvxPropertiesToMatlabCo
 	{
 		IjvxHost* theHdl;
 		AYF::IjvxObject* theObj;
-		IjvxToolsHost* hTools;
+		AYF::IjvxToolsHost* hTools;
 	} jvxhost;
 	*/
 	
@@ -64,7 +64,7 @@ class mexJvxHost: public CjvxCToMatlabConverter, public CjvxPropertiesToMatlabCo
 		struct
 		{
 			AYF::IjvxObject* theObj = nullptr;
-			IjvxExternalCall* theHdl = nullptr;
+			AYF::IjvxExternalCall* theHdl = nullptr;
 			jvxSize idRef = JVX_SIZE_UNSELECTED;
 		} fromHost;
 	} externalCall;
@@ -308,8 +308,8 @@ public:
 	void mexReturnSequencerStatus(mxArray*& plhs, jvxSequencerStatus status, jvxSize idxSeq, jvxSequencerQueueType qTp, jvxSize idxStep, jvxBool loopEn);
 
 	// Read and write configfiles
-	jvxErrorType configurationFromFile(std::string fName, IjvxHost* theHost,IjvxToolsHost* theTools, IjvxReport* theReport);
-	jvxErrorType configurationToFile(std::string& fName, IjvxHost* theHost, IjvxToolsHost* theTools, IjvxReport* theReport);
+	jvxErrorType configurationFromFile(std::string fName, IjvxHost* theHost,AYF::IjvxToolsHost* theTools, IjvxReport* theReport);
+	jvxErrorType configurationToFile(std::string& fName, IjvxHost* theHost, AYF::IjvxToolsHost* theTools, IjvxReport* theReport);
 
 	/* INTERFACE IjvxReport */
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_simple_text_message(const char* txt, jvxReportPriority prio)override;
@@ -375,8 +375,8 @@ public:
 	virtual void inform_config_read_stop(jvxErrorType resRead, const char* nmFile, jvxHandle* context) override;
 
 	virtual void get_configuration_specific_ext(jvxCallManagerConfiguration* callConf, IjvxConfigurationExtender* ext) override;
-	virtual void get_configuration_specific(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* cfg, jvxConfigData* data) override;
-	virtual void put_configuration_specific(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* cfg, jvxConfigData* data, const char* fName) override;
+	virtual void get_configuration_specific(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* cfg, jvxConfigData* data) override;
+	virtual void put_configuration_specific(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* cfg, jvxConfigData* data, const char* fName) override;
 	virtual void put_configuration_specific_ext(jvxCallManagerConfiguration* callConf, IjvxConfigurationExtender* ext) override;
 
 	virtual void report_config_file_read_successful(jvxCallManagerConfiguration* callConf, const char* fName) override;

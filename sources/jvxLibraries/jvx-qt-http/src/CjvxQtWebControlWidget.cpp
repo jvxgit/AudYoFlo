@@ -385,7 +385,7 @@ CjvxQtWebControlWidget::set_report(IjvxQtWebControlWidget_report* ptr)
 
 jvxErrorType
 CjvxQtWebControlWidget::get_configuration_ext(jvxCallManagerConfiguration* callConf, 
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxConfigData* datTmp = NULL;
@@ -410,7 +410,7 @@ CjvxQtWebControlWidget::get_configuration_ext(jvxCallManagerConfiguration* callC
 
 jvxErrorType
 CjvxQtWebControlWidget::put_configuration_ext(jvxCallManagerConfiguration* callConf, 
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, 
 	const char* filename, jvxInt32 lineno)
 {

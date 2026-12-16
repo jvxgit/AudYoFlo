@@ -29,7 +29,7 @@ JVX_MEXCALL_POSTPROCESS_SENDER_TO_RECEIVER(CjvxAuNmyNewProject, AYF::CjvxAudioNo
 JVX_MEXCALL_BEFORE_POSTPROCESS_RECEIVER_TO_SENDER(CjvxAuNmyNewProject, AYF::CjvxAudioNode)
 
 jvxErrorType
-CjvxAuNmyNewProject::put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxAuNmyNewProject::put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, 
 	jvxInt32 lineno)
 {
@@ -46,7 +46,7 @@ CjvxAuNmyNewProject::put_configuration(jvxCallManagerConfiguration* callConf, Ij
 }
 
 jvxErrorType
-CjvxAuNmyNewProject::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxAuNmyNewProject::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxErrorType res = AYF::CjvxAudioNode::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
@@ -59,7 +59,7 @@ CjvxAuNmyNewProject::get_configuration(jvxCallManagerConfiguration* callConf, Ij
 #else
 
 jvxErrorType
-CjvxAuNmyNewProject::put_configuration(IjvxConfigProcessor* processor,
+CjvxAuNmyNewProject::put_configuration(AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename,
 	jvxInt32 lineno)
@@ -77,7 +77,7 @@ CjvxAuNmyNewProject::put_configuration(IjvxConfigProcessor* processor,
 }
 
 jvxErrorType
-CjvxAuNmyNewProject::get_configuration(IjvxConfigProcessor* processor,
+CjvxAuNmyNewProject::get_configuration(AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxErrorType res = AYF::CjvxAudioNode::get_configuration(processor,

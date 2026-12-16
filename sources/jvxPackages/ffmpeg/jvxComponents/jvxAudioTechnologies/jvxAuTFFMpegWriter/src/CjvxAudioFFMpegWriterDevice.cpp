@@ -326,9 +326,9 @@ CjvxAudioFFMpegWriterDevice::activate()
 		if (!config_compact.empty())
 		{
 			jvxComponentIdentification tp = JVX_COMPONENT_CONFIG_PROCESSOR;
-			refComp<IjvxConfigProcessor> cfg;
+			refComp<AYF::IjvxConfigProcessor> cfg;
 			tp.slotid = JVX_SIZE_SLOT_OFF_SYSTEM;
-			cfg = reqRefTool<IjvxConfigProcessor>(_common_set.theToolsHost, JVX_COMPONENT_CONFIG_PROCESSOR);
+			cfg = reqRefTool<AYF::IjvxConfigProcessor>(_common_set.theToolsHost, JVX_COMPONENT_CONFIG_PROCESSOR);
 			if (cfg.cpPtr)
 			{
 				jvxErrorType resL = cfg.cpPtr->parseTextField(config_compact.c_str(), "STORED", 0);
@@ -346,7 +346,7 @@ CjvxAudioFFMpegWriterDevice::activate()
 						cfg.cpPtr->removeHandle(datSec);
 					}
 				}
-				retRefTool<IjvxConfigProcessor>(_common_set.theToolsHost, cfg, JVX_COMPONENT_CONFIG_PROCESSOR);
+				retRefTool<AYF::IjvxConfigProcessor>(_common_set.theToolsHost, cfg, JVX_COMPONENT_CONFIG_PROCESSOR);
 			}
 		}
 	}
@@ -421,7 +421,7 @@ CjvxAudioFFMpegWriterDevice::postprocess()
 // ===============================================================================
 
 jvxErrorType
-CjvxAudioFFMpegWriterDevice::put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxAudioFFMpegWriterDevice::put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno)
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -438,7 +438,7 @@ CjvxAudioFFMpegWriterDevice::put_configuration(jvxCallManagerConfiguration* call
 }
 
 jvxErrorType
-CjvxAudioFFMpegWriterDevice::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+CjvxAudioFFMpegWriterDevice::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	// Write all parameters from base class
     AYF::CjvxAudioDevice::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);

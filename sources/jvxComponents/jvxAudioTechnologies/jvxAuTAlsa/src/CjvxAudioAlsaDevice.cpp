@@ -452,7 +452,7 @@ CjvxAudioAlsaDevice::set_property(jvxCallManagerProperties& callGate,
 
 
 jvxErrorType
-CjvxAudioAlsaDevice::put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor, 
+CjvxAudioAlsaDevice::put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor, 
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno)
 {
     jvxSize i;
@@ -486,7 +486,7 @@ CjvxAudioAlsaDevice::put_configuration(jvxCallManagerConfiguration* callConf, Ij
 }
 
 jvxErrorType
-CjvxAudioAlsaDevice::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+CjvxAudioAlsaDevice::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 // Write all parameters from base class
     AYF::CjvxAudioDevice::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);

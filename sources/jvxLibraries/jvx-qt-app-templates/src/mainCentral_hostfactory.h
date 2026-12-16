@@ -18,7 +18,7 @@ protected:
 	IjvxFactoryHost* theHostRef;
 	IjvxMainWindowControl* mwCtrlRef;
 	IjvxReport* theReport;
-	IjvxToolsHost* theToolsHost;
+	AYF::IjvxToolsHost* theToolsHost;
 	jvx::propertyAddress::CjvxPropertyAddressDescriptor ident;
 	jvx::propertyDetail::CjvxTranferDetail trans;
 

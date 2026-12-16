@@ -42,14 +42,14 @@ public:
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION lfc_put_configuration_active(
 		jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename,
 		jvxInt32 lineno,
 		std::vector<std::string>& warns);
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION lfc_get_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections);
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION lfc_set_property(

@@ -40,7 +40,7 @@ jvxErrorType
 CjvxSocket::ic_ccallback_report_unsuccesful_outgoing(jvx_connect_fail_reason reason, jvxSize ifidx)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxConnection_report* theReport = NULL;
+	AYF::IjvxConnection_report* theReport = NULL;
 	theReport = runtime.client.ifaces[ifidx].theReport;
 	if (theReport)
 	{
@@ -56,7 +56,7 @@ jvxErrorType
 CjvxSocket::ic_ccallback_report_connect_outgoing(jvxSize ifidx)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxConnection_report* theReport = NULL;
+	AYF::IjvxConnection_report* theReport = NULL;
 	theReport = runtime.client.ifaces[ifidx].theReport;
 	if (theReport)
 	{
@@ -72,7 +72,7 @@ jvxErrorType
 CjvxSocket::ic_ccallback_report_disconnect_outgoing(jvxSize ifidx)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxConnection_report* theReport = NULL;
+	AYF::IjvxConnection_report* theReport = NULL;
 	theReport = runtime.client.ifaces[ifidx].theReport;
 	if (theReport)
 	{

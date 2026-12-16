@@ -93,7 +93,7 @@ int main(int argc, char* argv[])
 	IjvxRemoteCall* myRemoteCall = NULL;
 
 	AYF::IjvxObject* mySocketo = NULL;
-	IjvxConnection* mySocket = NULL;
+	AYF::IjvxConnection* mySocket = NULL;
 
 	int cnt = 1;
 	jvxErrorType resRemote = JVX_NO_ERROR;
@@ -108,7 +108,7 @@ int main(int argc, char* argv[])
 #ifdef JVX_RS232_ACTIVE
 	jvxRs232Config cfgRs232;
 	AYF::IjvxObject* myRs232o = NULL;
-	IjvxConnection* myRs232 = NULL;
+	AYF::IjvxConnection* myRs232 = NULL;
 #endif
 
 #ifdef JVX_RS232_ACTIVE

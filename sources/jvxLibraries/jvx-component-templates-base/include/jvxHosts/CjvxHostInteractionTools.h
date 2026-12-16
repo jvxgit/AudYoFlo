@@ -20,7 +20,7 @@ public:
 	
 	virtual jvxErrorType _reference_tool(const jvxComponentIdentification& tp, AYF::IjvxObject** theObject,
 			jvxSize filter_id, const char* filter_descriptor, jvxBitField filter_stateMask,
-			IjvxReferenceSelector* decider) 
+			AYF::IjvxReferenceSelector* decider) 
 	{
 		jvxSize i = 0;
 		jvxSize cnt = 0;

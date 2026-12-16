@@ -165,7 +165,7 @@ public:
 
 	virtual jvxErrorType release_master(IjvxConnectionMasterFactory* theFactory, IjvxConnectionMaster* theM);
 
-	jvxErrorType get_configuration(IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section, jvxFlagTag flagtag);
+	jvxErrorType get_configuration(AYF::IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section, jvxFlagTag flagtag);
 };
 
 

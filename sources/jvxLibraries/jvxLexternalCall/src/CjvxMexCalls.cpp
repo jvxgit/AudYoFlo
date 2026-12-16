@@ -44,7 +44,7 @@ CjvxMexCalls::deactivate()
 };
 
 jvxErrorType
-CjvxMexCalls::put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxMexCalls::put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 				jvxState theState,
 				jvxHandle* sectionToContainAllSubsectionsForMe,
 				const char* filename,
@@ -57,7 +57,7 @@ CjvxMexCalls::put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfi
 }
 
 jvxErrorType
-CjvxMexCalls::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxMexCalls::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 				jvxHandle* sectionWhereToAddAllSubsections)
 {
 	CjvxMexCalls_prv* prv = reinterpret_cast<CjvxMexCalls_prv*>(theSubclass);

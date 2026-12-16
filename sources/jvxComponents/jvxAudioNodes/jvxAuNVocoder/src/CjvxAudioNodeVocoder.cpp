@@ -463,7 +463,7 @@ CjvxAudioNodeVocoder::postprocess()
 }
 
 jvxErrorType CjvxAudioNodeVocoder::put_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno)
 {
 	std::vector<std::string> warnings;
@@ -474,7 +474,7 @@ jvxErrorType CjvxAudioNodeVocoder::put_configuration(jvxCallManagerConfiguration
 	return JVX_NO_ERROR;
 }
 
-jvxErrorType CjvxAudioNodeVocoder::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+jvxErrorType CjvxAudioNodeVocoder::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	if(_common_set_min.theState >= JVX_STATE_ACTIVE)

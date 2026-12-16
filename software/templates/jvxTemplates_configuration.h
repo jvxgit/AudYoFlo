@@ -21,7 +21,7 @@ typedef struct
 
 template<typename T1, typename T2> static void put_configuration_technology(jvxCallManagerConfiguration* callConf,
 	T1& theStruct, T2& theList,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* datTmp, 
 	const char* filename, jvxInt32 lineno,
 	std::string tokena,
@@ -597,7 +597,7 @@ template<typename T1, typename T2> static void put_configuration_technology(jvxC
 template<typename T> static void get_configuration_technology(
 	jvxCallManagerConfiguration* callConf,
 	T& theStruct,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* datTmp, 
 	std::string tokena,
 	std::string tokenb,
@@ -905,7 +905,7 @@ typedef struct
 template<typename T1, typename T2> static void put_configuration_component_node(
 	jvxCallManagerConfiguration* callConf, 
 	T1& theStruct, T2& theList,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* datTmp, 
 	const char* filename, jvxInt32 lineno,
 	std::string tokena,
@@ -1219,7 +1219,7 @@ template<typename T1, typename T2> static void put_configuration_component_node(
 template<typename T> static void get_configuration_component_node(
 	jvxCallManagerConfiguration* callConf,
 	T& theStruct,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* datTmp, 
 	std::string tokena,
 	std::string token1,

@@ -30,7 +30,7 @@ reference_tool(const jvxComponentIdentification& tp,
 	AYF::IjvxObject** theObject, jvxSize filter_id,
 	const char* filter_descriptor,
 	jvxBitField filter_stateMask,
-	IjvxReferenceSelector* decider) override
+	AYF::IjvxReferenceSelector* decider) override
 {
 	if (tp == JVX_COMPONENT_HOST)
 	{

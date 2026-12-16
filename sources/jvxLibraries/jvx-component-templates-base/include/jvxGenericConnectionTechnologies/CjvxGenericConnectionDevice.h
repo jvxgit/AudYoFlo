@@ -34,7 +34,7 @@ class CjvxTechnology;
 class CjvxGenericConnectionDevice : public IjvxDevice, public CjvxDevice,
 	public CjvxObject, public AYF::IjvxProperties,
 	public CjvxProperties, public IjvxSequencerControl,
-	public CjvxSequencerControl, public IjvxConnection_report,
+	public CjvxSequencerControl, public AYF::IjvxConnection_report,
 	public IjvxConfiguration,
 	public CjvxGenericConnectionDevice_pcg
 {
@@ -48,7 +48,7 @@ protected:
 	jvxBool fullPingPong;
 
 	AYF::IjvxObject* theConnectionObj = nullptr;
-	IjvxConnection* theConnectionTool = nullptr;
+	AYF::IjvxConnection* theConnectionTool = nullptr;
 	jvxSize idDevice;
 
 	jvxHandle* theObserverThread = nullptr;
@@ -145,7 +145,7 @@ public:
 		jvxConnectionPrivateTypeEnum whatsthis)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_event(jvxBitField eventMask, jvxSize id_port, jvxHandle* addInfo, jvxConnectionPrivateTypeEnum whatsthis)override;
 
-	void setPortId(int id, IjvxConnection* theRs232Tool, AYF::IjvxObject* theRs232Obj);
+	void setPortId(int id, AYF::IjvxConnection* theRs232Tool, AYF::IjvxObject* theRs232Obj);
 
 	/* MESSAGE QUEUE FOR RS-232 MESSAGES*/
 	// Static member functions for MESSAGE QUEUE

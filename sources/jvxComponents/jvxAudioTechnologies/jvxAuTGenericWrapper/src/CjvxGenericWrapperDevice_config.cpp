@@ -1,7 +1,7 @@
 #include "CjvxGenericWrapperDevice.h"
 
 void
-CjvxGenericWrapperDevice::printout_config(IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe, std::string prefix)
+CjvxGenericWrapperDevice::printout_config(AYF::IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe, std::string prefix)
 {
     jvxSize i;
     jvxSize num, num2 = 0;
@@ -37,7 +37,7 @@ CjvxGenericWrapperDevice::printout_config(IjvxConfigProcessor* processor, jvxHan
 }
 
 jvxErrorType
-CjvxGenericWrapperDevice::put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxGenericWrapperDevice::put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno)
 {
 	jvxSize i;
@@ -152,7 +152,7 @@ CjvxGenericWrapperDevice::put_configuration(jvxCallManagerConfiguration* callCon
 }
 
 jvxErrorType
-CjvxGenericWrapperDevice::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxGenericWrapperDevice::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	std::vector<std::string> warning;

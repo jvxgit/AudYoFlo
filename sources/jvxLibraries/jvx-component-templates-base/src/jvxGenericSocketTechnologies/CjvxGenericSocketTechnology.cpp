@@ -72,7 +72,7 @@ CjvxGenericSocketTechnology::deactivate()
 // ==============================================================================
 
 jvxErrorType
-CjvxGenericSocketTechnology::initializeConnectionCoreModule(IjvxConnection* conn)
+CjvxGenericSocketTechnology::initializeConnectionCoreModule(AYF::IjvxConnection* conn)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	std::string txtConfigure;
@@ -125,7 +125,7 @@ CjvxGenericSocketTechnology::return_hidden_interface(jvxInterfaceType tp, jvxHan
 };
 
 jvxErrorType 
-CjvxGenericSocketTechnology::put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor,
+CjvxGenericSocketTechnology::put_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename , jvxInt32 lineno )
 {
 	if (_common_set_min.theState == JVX_STATE_SELECTED)
@@ -139,7 +139,7 @@ CjvxGenericSocketTechnology::put_configuration(jvxCallManagerConfiguration* call
 
 jvxErrorType 
 CjvxGenericSocketTechnology::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {	
 	if (_common_set_min.theState >= JVX_STATE_SELECTED)
 	{

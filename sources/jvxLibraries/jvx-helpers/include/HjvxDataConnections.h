@@ -88,15 +88,15 @@ jvxErrorType jvx_rule_from_dropzone(IjvxDataConnections* theDatConnections, jvxC
 // ====================================================================================
 
 jvxErrorType jvx_put_configuration_dataproc(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* theReader, jvxConfigData* sectionToLookFor, const char* fName,
+	AYF::IjvxConfigProcessor* theReader, jvxConfigData* sectionToLookFor, const char* fName,
 	int lineno, IjvxDataConnections* theDatConnections, std::vector<std::string>& warnMess);
 
 jvxErrorType jvx_put_configuration_dataproc_rules(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* theReader, jvxConfigData* sectionToLookFor, const char* fName,
+	AYF::IjvxConfigProcessor* theReader, jvxConfigData* sectionToLookFor, const char* fName,
 	int lineno, IjvxDataConnections* theDatConnections, std::vector<std::string>& warnMess);
 
 jvxErrorType jvx_put_configuration_dataproc_processes_groups(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* theReader, jvxConfigData* theSection,
+	AYF::IjvxConfigProcessor* theReader, jvxConfigData* theSection,
 	const char* fName, int lineno, IjvxDataConnections* theDatConnections, std::vector<std::string>& warnMess,
 	jvxBool isProcess);
 

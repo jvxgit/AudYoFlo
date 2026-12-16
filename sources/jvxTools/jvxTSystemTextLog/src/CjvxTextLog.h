@@ -11,7 +11,7 @@
 // https://github.com/JochenKalmbach/StackWalker
 #endif
 
-class CjvxTextLog: public IjvxTextLog, public AYF::CjvxObject
+class CjvxTextLog: public AYF::IjvxTextLog, public AYF::CjvxObject
 {
 	enum
 	{

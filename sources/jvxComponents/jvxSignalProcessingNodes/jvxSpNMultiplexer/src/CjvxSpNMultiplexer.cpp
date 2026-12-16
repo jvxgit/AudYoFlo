@@ -208,7 +208,7 @@ JVX_PROPERTIES_FORWARD_C_CALLBACK_EXECUTE_FULL(CjvxSpNMultiplexer, set_config)
 
 jvxErrorType
 CjvxSpNMultiplexer::put_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename,
 	jvxInt32 lineno)
@@ -236,7 +236,7 @@ CjvxSpNMultiplexer::put_configuration(jvxCallManagerConfiguration* callMan,
 
 jvxErrorType
 CjvxSpNMultiplexer::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::get_configuration(callMan,

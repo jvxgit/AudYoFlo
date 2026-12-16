@@ -1452,9 +1452,9 @@ void
 CjvxQtMeasureAudio_ir::clicked_exportMeasure()
 {
 	jvxSize i,j,cnt = 0;
-	IjvxToolsHost* theToolsHost = NULL;
+	AYF::IjvxToolsHost* theToolsHost = NULL;
 	AYF::IjvxObject* theOutputObj = NULL;
-	IjvxConfigProcessor* theOutputHandle = NULL;
+	AYF::IjvxConfigProcessor* theOutputHandle = NULL;
 	jvxConfigData* theSection = NULL;
 	jvxConfigData* theSubSection = NULL;
 	jvxConfigData* theData = NULL;
@@ -1814,7 +1814,7 @@ CjvxQtMeasureAudio_ir::toggle_store()
 }
 
 jvxErrorType
-CjvxQtMeasureAudio_ir::get_configuration_ext(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxQtMeasureAudio_ir::get_configuration_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxSize i;
@@ -1837,7 +1837,7 @@ CjvxQtMeasureAudio_ir::get_configuration_ext(jvxCallManagerConfiguration* callCo
 }
 
 jvxErrorType 
-CjvxQtMeasureAudio_ir::put_configuration_ext(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxQtMeasureAudio_ir::put_configuration_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, 
 	const char* filename, jvxInt32 lineno)
 {

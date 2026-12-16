@@ -9,7 +9,7 @@
 
 namespace _myJvxTools {
 
-class CjvxLogRemoteHandler : public IjvxLogRemoteHandler, public AYF::CjvxObject
+class CjvxLogRemoteHandler : public AYF::IjvxLogRemoteHandler, public AYF::CjvxObject
 {
 public:
 

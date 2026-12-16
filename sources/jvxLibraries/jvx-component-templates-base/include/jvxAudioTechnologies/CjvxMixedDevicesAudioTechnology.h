@@ -121,7 +121,7 @@ public:
 	// ====================================================================
 
 	jvxErrorType put_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe,
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename = "", jvxInt32 lineno = -1)override
 	{
 		std::vector<std::string> warnings;
@@ -133,7 +133,7 @@ public:
 	};
 
 	jvxErrorType get_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)override
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)override
 	{
 		this->_get_configuration_active(callConf, processor, sectionWhereToAddAllSubsections);
 		return JVX_NO_ERROR;

@@ -459,7 +459,7 @@ CjvxFlexibleTextControlDevice::~CjvxFlexibleTextControlDevice()
 
 jvxErrorType 
 CjvxFlexibleTextControlDevice::init(
-	IjvxConfigProcessor* confProc, 
+	AYF::IjvxConfigProcessor* confProc, 
 	const std::string& fname_config, 
 	IjvxFlexibleTextControlDevice_interact* report, 
 	AYF::CjvxProperties* prop_ref_arg,
@@ -646,7 +646,7 @@ CjvxFlexibleTextControlDevice::repair_backslash(const std::string& in)
 }
 
 jvxErrorType
-CjvxFlexibleTextControlDevice::parse_input(IjvxConfigProcessor* confProc, std::vector<std::string>& errs)
+CjvxFlexibleTextControlDevice::parse_input(AYF::IjvxConfigProcessor* confProc, std::vector<std::string>& errs)
 {
 	jvxErrorType res = JVX_NO_ERROR, resL = JVX_NO_ERROR;
 	jvxConfigData* myConfigHdl = NULL;
@@ -2828,7 +2828,7 @@ CjvxFlexibleTextControlDevice::property_set(jvxPropertyCategoryType category, jv
 }
 
 jvxSize 
-CjvxFlexibleTextControlDevice::check_callback_id(jvxConfigData* datTmp, IjvxConfigProcessor* confProc)
+CjvxFlexibleTextControlDevice::check_callback_id(jvxConfigData* datTmp, AYF::IjvxConfigProcessor* confProc)
 {
 	jvxSize id = JVX_SIZE_UNSELECTED;
 
@@ -2848,7 +2848,7 @@ CjvxFlexibleTextControlDevice::check_callback_id(jvxConfigData* datTmp, IjvxConf
 }
 
 jvxBool
-CjvxFlexibleTextControlDevice::check_verbose(jvxConfigData* datTmp, IjvxConfigProcessor* confProc)
+CjvxFlexibleTextControlDevice::check_verbose(jvxConfigData* datTmp, AYF::IjvxConfigProcessor* confProc)
 {
 	jvxConfigData* datTmpTmp = NULL;
 	jvxApiString strRet;
@@ -2869,7 +2869,7 @@ CjvxFlexibleTextControlDevice::check_verbose(jvxConfigData* datTmp, IjvxConfigPr
 }
 
 jvxSize
-CjvxFlexibleTextControlDevice::check_length(jvxConfigData* datTmp, IjvxConfigProcessor* confProc)
+CjvxFlexibleTextControlDevice::check_length(jvxConfigData* datTmp, AYF::IjvxConfigProcessor* confProc)
 {
 	jvxConfigData* datTmpTmp = NULL;
 	jvxValue val;

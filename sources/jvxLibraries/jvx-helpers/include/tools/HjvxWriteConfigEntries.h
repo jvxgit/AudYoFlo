@@ -8,7 +8,7 @@
  *********************************************************************************/
 
 template<typename T> jvxErrorType
-HjvxConfigProcessor_writeEntry_assignment(IjvxConfigProcessor* theReader, 
+HjvxConfigProcessor_writeEntry_assignment(AYF::IjvxConfigProcessor* theReader, 
 	jvxConfigData* theSection, const std::string& nmToken, 
 	T* entry,
 	jvxAccessRightFlags_rwcd* acc_flags = NULL, jvxConfigModeFlags* cfg_flags = NULL,
@@ -52,7 +52,7 @@ HjvxConfigProcessor_writeEntry_assignment(IjvxConfigProcessor* theReader,
 
 
 jvxErrorType
-HjvxConfigProcessor_writeEntry_assignmentBitField(IjvxConfigProcessor* theReader, jvxConfigData* theSection, 
+HjvxConfigProcessor_writeEntry_assignmentBitField(AYF::IjvxConfigProcessor* theReader, jvxConfigData* theSection, 
 	const std::string& nmToken, jvxBitField* entry,
 	jvxAccessRightFlags_rwcd* acc_flags = NULL, jvxConfigModeFlags* cfg_flags = NULL,
 	jvxCBitField whattodo = JVX_PROPERTY_FLAGTAG_OPERATE_WRITE_CONTENT);
@@ -62,7 +62,7 @@ HjvxConfigProcessor_writeEntry_assignmentBitField(IjvxConfigProcessor* theReader
  *********************************************************************************/
 
 template<typename T> jvxErrorType
-HjvxConfigProcessor_writeEntry_1dList(IjvxConfigProcessor* theReader, jvxConfigData* theSection, 
+HjvxConfigProcessor_writeEntry_1dList(AYF::IjvxConfigProcessor* theReader, jvxConfigData* theSection, 
 	const std::string& nmToken, T* entries, jvxSize numValues,
 	jvxAccessRightFlags_rwcd* acc_flags = NULL, jvxConfigModeFlags* cfg_flags = NULL,
 	jvxCBitField whattodo = JVX_PROPERTY_FLAGTAG_OPERATE_WRITE_CONTENT)
@@ -115,7 +115,7 @@ HjvxConfigProcessor_writeEntry_1dList(IjvxConfigProcessor* theReader, jvxConfigD
  *********************************************************************************/
 
 template<typename T> jvxErrorType
-HjvxConfigProcessor_writeEntry_1dList(IjvxConfigProcessor* theReader, jvxConfigData* theSection, 
+HjvxConfigProcessor_writeEntry_1dList(AYF::IjvxConfigProcessor* theReader, jvxConfigData* theSection, 
 	const std::string& nmToken, std::vector<T>& entries,
 	jvxAccessRightFlags_rwcd* acc_flags = NULL, jvxConfigModeFlags* cfg_flags = NULL,
 	jvxCBitField whattodo = JVX_PROPERTY_FLAGTAG_OPERATE_WRITE_CONTENT)
@@ -179,26 +179,26 @@ HjvxConfigProcessor_writeEntry_1dList(IjvxConfigProcessor* theReader, jvxConfigD
  * Write string / string list entries to config file
  *********************************************************************************/
 jvxErrorType
-HjvxConfigProcessor_writeEntry_assignmentStringList(IjvxConfigProcessor* theReader, 
+HjvxConfigProcessor_writeEntry_assignmentStringList(AYF::IjvxConfigProcessor* theReader, 
 	jvxConfigData* theSection, const std::string& nmToken, 
 	std::vector<std::string>* entries,
 	jvxAccessRightFlags_rwcd* acc_flags = NULL, jvxConfigModeFlags* cfg_flags = NULL,
 	jvxCBitField whattodo = JVX_PROPERTY_FLAGTAG_OPERATE_WRITE_CONTENT);
 
 jvxErrorType
-HjvxConfigProcessor_writeEntry_assignmentSelectionList(IjvxConfigProcessor* theReader, jvxConfigData* theSection, const std::string& nmToken, 
+HjvxConfigProcessor_writeEntry_assignmentSelectionList(AYF::IjvxConfigProcessor* theReader, jvxConfigData* theSection, const std::string& nmToken, 
 	jvxSelectionList_cpp* entries, bool onlySelectionToFile = false,
 	jvxAccessRightFlags_rwcd* acc_flags = NULL, jvxConfigModeFlags* cfg_flags = NULL,
 	jvxCBitField whattodo = JVX_PROPERTY_FLAGTAG_OPERATE_WRITE_CONTENT);
 
 jvxErrorType
-HjvxConfigProcessor_writeEntry_assignmentString(IjvxConfigProcessor* theReader, jvxConfigData* theSection, 
+HjvxConfigProcessor_writeEntry_assignmentString(AYF::IjvxConfigProcessor* theReader, jvxConfigData* theSection, 
 	const std::string& nmToken, std::string* entry,
 	jvxAccessRightFlags_rwcd* acc_flags = NULL, jvxConfigModeFlags* cfg_flags = NULL,
 	jvxCBitField whattodo = JVX_PROPERTY_FLAGTAG_OPERATE_WRITE_CONTENT);
 
 jvxErrorType
-HjvxConfigProcessor_writeEntry_assignmentValueInRange(IjvxConfigProcessor* theReader, 
+HjvxConfigProcessor_writeEntry_assignmentValueInRange(AYF::IjvxConfigProcessor* theReader, 
 	jvxConfigData* theSection, const std::string& nmToken, jvxValueInRange* entries,
 	bool onlySelectionToFile = false,
 	jvxAccessRightFlags_rwcd* acc_flags = NULL, jvxConfigModeFlags* cfg_flags = NULL,

@@ -23,8 +23,12 @@
 #include "typedefs/TjvxTypes_cpp.h"
 #endif
 
-namespace AYF { JVX_INTERFACE IjvxObject; }
-namespace AYF { JVX_INTERFACE IjvxGlobalInstance; }
+// Forward declarations
+namespace AYF { 
+
+	JVX_INTERFACE IjvxObject; 
+	JVX_INTERFACE IjvxGlobalInstance; 
+}
 
 #include "typedefs/TjvxLinkDataDescriptor.h"
 #include "typedefs/TjvxConnector.h"
@@ -137,7 +141,7 @@ namespace AYF { JVX_INTERFACE IjvxGlobalInstance; }
 #include "interfaces/tools/IjvxGlobalLock.h"
 
 
-// Dependency for this header: IjvxRemoteCall uses IjvxConnection!!
+// Dependency for this header: IjvxRemoteCall uses AYF::IjvxConnection!!
 #include "interfaces/tools/IjvxRemoteCall.h"
 
 // Hidden interfaces

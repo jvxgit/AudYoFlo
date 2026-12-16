@@ -67,12 +67,12 @@ public:
 	// Interface IjvxConfiguration
 	// ===================================================================================================
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(IjvxConfigProcessor* processor,
+	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, jvxFlagTag flagtag,
 		const char* filename,
 		jvxInt32 lineno, jvxConfigurationPurpose = JVX_CONFIGURATION_PURPOSE_CONFIG_ON_SYSTEM_STARTSTOP)override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(IjvxConfigProcessor* processor,
+	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections, jvxFlagTag flagtag, jvxConfigurationPurpose = JVX_CONFIGURATION_PURPOSE_CONFIG_ON_SYSTEM_STARTSTOP)override;
 
 	// ===================================================================================================

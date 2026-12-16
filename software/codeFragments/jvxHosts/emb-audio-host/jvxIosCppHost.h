@@ -39,7 +39,7 @@ class jvxIosCppHost: public IjvxReport, public IjvxReportOnConfig,
     {
         AYF::IjvxObject* hObject;
         IjvxHost* hHost;
-        IjvxToolsHost* hTools;
+        AYF::IjvxToolsHost* hTools;
         
         std::vector<oneAddedStaticComponent> addedStaticObjects;
 
@@ -113,10 +113,10 @@ public:
     
     jvxErrorType configureFromFile(const char* fName_config);
     
-    jvxErrorType rtv_get_configuration(IjvxConfigProcessor* theReader, jvxHandle* ir, jvxFlagTag flagtag, IjvxHost* theHost, 
+    jvxErrorType rtv_get_configuration(AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, jvxFlagTag flagtag, IjvxHost* theHost, 
 		AYF::CjvxRealtimeViewer& theViewer, AYF::jvxRealtimeViewerType configurationType);
     
-    jvxErrorType rtv_put_configuration(IjvxConfigProcessor* theReader, jvxHandle* ir, jvxFlagTag flagtag, IjvxHost* theHost, const char* fName, 
+    jvxErrorType rtv_put_configuration(AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, jvxFlagTag flagtag, IjvxHost* theHost, const char* fName, 
 		int lineno, std::vector<std::string>& warnings, AYF::CjvxRealtimeViewer& theViewer, AYF::jvxRealtimeViewerType configurationType);
     
     jvxErrorType configurationToFile(const char* fName_config);

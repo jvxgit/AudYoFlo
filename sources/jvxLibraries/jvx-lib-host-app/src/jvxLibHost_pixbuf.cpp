@@ -57,15 +57,15 @@ jvxLibHost::pixbuffer_local_create_cb(
 	tdg->szBuf /= jvxDataFormatGroup_getsize_div(JVX_DATAFORMAT_GROUP_VIDEO_RGBA32);
 
 	jvxLibHost* hostRef = reinterpret_cast<jvxLibHost*>(priv_data);
-	IjvxToolsHost* tools = reqInterface<IjvxToolsHost>(hostRef->involvedHost.hHost);
+	AYF::IjvxToolsHost* tools = reqInterface<AYF::IjvxToolsHost>(hostRef->involvedHost.hHost);
 
 	if (tools)
 	{
-		 tdg->ref = reqInstTool<IjvxThreads, IjvxToolsHost>(tools, JVX_COMPONENT_THREADS);
+		 tdg->ref = reqInstTool<AYF::IjvxThreads, AYF::IjvxToolsHost>(tools, JVX_COMPONENT_THREADS);
 
 	}
 
-	retInterface<IjvxToolsHost>(hostRef->involvedHost.hHost, tools);
+	retInterface<AYF::IjvxToolsHost>(hostRef->involvedHost.hHost, tools);
 
 	tdg->addressArg = arg;
 	tdg->ctxtArg = ctxt;
@@ -278,14 +278,14 @@ jvxLibHost::pixbuffer_local_destroy_cb(int64_t texture_id, void* priv_data)
 	tdg->ref.cpPtr->terminate();
 
 	jvxLibHost* hostRef = reinterpret_cast<jvxLibHost*>(priv_data);
-	IjvxToolsHost* tools = reqInterface<IjvxToolsHost>(hostRef->involvedHost.hHost);
+	AYF::IjvxToolsHost* tools = reqInterface<AYF::IjvxToolsHost>(hostRef->involvedHost.hHost);
 
 	if (tools)
 	{
-		retInstTool<IjvxThreads,IjvxToolsHost>(tools, JVX_COMPONENT_THREADS, tdg->ref);
+		retInstTool<AYF::IjvxThreads,AYF::IjvxToolsHost>(tools, JVX_COMPONENT_THREADS, tdg->ref);
 
 	}
-	retInterface<IjvxToolsHost>(hostRef->involvedHost.hHost, tools);
+	retInterface<AYF::IjvxToolsHost>(hostRef->involvedHost.hHost, tools);
 
 
 	AYF::IjvxObject* theObj = nullptr;

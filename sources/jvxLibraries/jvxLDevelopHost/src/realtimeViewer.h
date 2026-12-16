@@ -71,9 +71,9 @@ public:
 	void updateWindow_content();
 
 	void updateWindow();
-	jvxErrorType get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost);
+	jvxErrorType get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost);
 
-	jvxErrorType put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost, 
+	jvxErrorType put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost, 
 		const char* fName, int lineno, std::vector<std::string>& warnings);
 
 	void createAllWidgetsFromConfiguration();

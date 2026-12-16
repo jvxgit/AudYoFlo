@@ -57,7 +57,7 @@ virtual jvxErrorType JVX_CALLINGCONVENTION remove_connection()override
 	return _remove_connection();
 }
 /*
-virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section, jvxFlagTag flagtag)
+virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(AYF::IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section, jvxFlagTag flagtag)
 {
 	return _get_configuration(theWriter, add_to_this_section, flagtag);
 }

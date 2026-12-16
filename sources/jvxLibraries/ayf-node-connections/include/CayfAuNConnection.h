@@ -69,7 +69,7 @@ namespace AyfConnection
 
 		virtual jvxErrorType JVX_CALLINGCONVENTION attach_component_chain(
 			const char* str, jvxComponentType tp, jvxBool activateBeforeAttach = false,
-			jvxSize* uniqueId = nullptr, IjvxReferenceSelector* deciderArg = nullptr) override
+			jvxSize* uniqueId = nullptr, AYF::IjvxReferenceSelector* deciderArg = nullptr) override
 		{
 			jvxSize uIdLoc = uid++;
 			lstMods.push_back(AyfConnection::CayfConnectionComponent(str, tp, activateBeforeAttach, uIdLoc, deciderArg));

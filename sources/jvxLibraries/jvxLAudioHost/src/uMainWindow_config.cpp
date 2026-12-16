@@ -254,7 +254,7 @@ uMainWindow::reopen_config()
 
 jvxErrorType
 uMainWindow::rtv_get_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost, AYF::CjvxRealtimeViewer& theViewer, AYF::jvxRealtimeViewerType configurationType)
+	AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost, AYF::CjvxRealtimeViewer& theViewer, AYF::jvxRealtimeViewerType configurationType)
 {
 	std::string postfix = "";
 	switch(configurationType)
@@ -273,7 +273,7 @@ uMainWindow::rtv_get_configuration(jvxCallManagerConfiguration* callConf,
 
 jvxErrorType
 uMainWindow::rtv_put_configuration(jvxCallManagerConfiguration* callConf, 
-	IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost, const char* fName, int lineno, std::vector<std::string>& warnings, AYF::CjvxRealtimeViewer& theViewer, AYF::jvxRealtimeViewerType configurationType)
+	AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost, const char* fName, int lineno, std::vector<std::string>& warnings, AYF::CjvxRealtimeViewer& theViewer, AYF::jvxRealtimeViewerType configurationType)
 	{
 		std::string postfix = "";
 		switch(configurationType)
@@ -309,7 +309,7 @@ uMainWindow::get_configuration_specific_ext(jvxCallManagerConfiguration* callCon
 }
 
 void
-uMainWindow::get_configuration_specific(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* cfg, jvxConfigData* data)
+uMainWindow::get_configuration_specific(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* cfg, jvxConfigData* data)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	this->rtv_get_configuration(callConf, cfg, data, this->involvedHost.hHost, viewer_props, AYF::JVX_REALTIME_VIEWER_VIEW_PROPERTIES);
@@ -318,7 +318,7 @@ uMainWindow::get_configuration_specific(jvxCallManagerConfiguration* callConf, I
 
 void
 uMainWindow::put_configuration_specific(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* cfg, jvxConfigData* data,  const char* fName)
+	AYF::IjvxConfigProcessor* cfg, jvxConfigData* data,  const char* fName)
 {
 	jvxSize i;
 	std::vector<std::string > warnings;

@@ -14,7 +14,7 @@ JVX_QT_WIDGET_TERMINATE_DEFINE(IjvxQtMenuComponentsBridge, jvxQtMenuComponentsBr
 void
 jvx_menu_host_bridge_components::createMenues(configureHost_features* host_features_arg,
 	IjvxHost* hHost_arg,
-	IjvxToolsHost* hTools_arg,
+	AYF::IjvxToolsHost* hTools_arg,
 	QMenu* menuConfiguration_arg,
 	jvxComponentIdentification* tpAll_arg,
 	jvxBool* skipStateSelected_arg,

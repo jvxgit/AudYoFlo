@@ -299,18 +299,18 @@ CayfComponentLib::initialize(AYF::IjvxHiddenInterface* hostRef)
 	{
 		// 
 	*/
-	IjvxToolsHost* toolsHost = reqInterface<IjvxToolsHost>(hostRef);
+	AYF::IjvxToolsHost* toolsHost = reqInterface<AYF::IjvxToolsHost>(hostRef);
 	if (toolsHost)
 	{
-		embHost.retCfgProc = reqRefTool<IjvxConfigProcessor>(toolsHost, embHost.tp);
-		retInterface<IjvxToolsHost>(hostRef, toolsHost);
+		embHost.retCfgProc = reqRefTool<AYF::IjvxConfigProcessor>(toolsHost, embHost.tp);
+		retInterface<AYF::IjvxToolsHost>(hostRef, toolsHost);
 	}
 	embHost.hostRef = reqInterface<IjvxHost>(hostRef);
 	return initialize(embHost.hostRef, embHost.retCfgProc.cpPtr, _common_set.theModuleName);
 }
 
 jvxErrorType
-CayfComponentLib::initialize(IjvxMinHost* hostRef, IjvxConfigProcessor* confProc, const std::string& realRegName)
+CayfComponentLib::initialize(IjvxMinHost* hostRef, AYF::IjvxConfigProcessor* confProc, const std::string& realRegName)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	res = AYF::CjvxObject::_initialize(hostRef);
@@ -356,11 +356,11 @@ CayfComponentLib::terminate()
 
 	res = terminate(bind);
 
-	IjvxToolsHost* toolsHost = reqInterface<IjvxToolsHost>(hostRefLoc);
+	AYF::IjvxToolsHost* toolsHost = reqInterface<AYF::IjvxToolsHost>(hostRefLoc);
 	if (toolsHost)
 	{
-		retRefTool<IjvxConfigProcessor>(toolsHost, embHost.retCfgProc, embHost.tp.tp);
-		retInterface<IjvxToolsHost>(embHost.hostRef, toolsHost);
+		retRefTool<AYF::IjvxConfigProcessor>(toolsHost, embHost.retCfgProc, embHost.tp.tp);
+		retInterface<AYF::IjvxToolsHost>(embHost.hostRef, toolsHost);
 	}
 	retInterface<IjvxHost>(hostRefLoc, embHost.hostRef);
 

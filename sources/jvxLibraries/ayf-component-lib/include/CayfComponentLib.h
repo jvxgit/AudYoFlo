@@ -163,7 +163,7 @@ protected:
 	std::string mainNodeName = "CayfComponentLibMainNode";
 
 	CayfComponentLibContainer* parent = nullptr;
-	IjvxConfigProcessor* confProcHdl = nullptr;
+	AYF::IjvxConfigProcessor* confProcHdl = nullptr;
 	jvxConfigData* cfgDataInit = nullptr;
 
 	jvxBool exposeFactories = true;
@@ -258,7 +258,7 @@ private:
 	struct
 	{
 		jvxComponentIdentification tp = JVX_COMPONENT_CONFIG_PROCESSOR;
-		refComp<IjvxConfigProcessor> retCfgProc;
+		refComp<AYF::IjvxConfigProcessor> retCfgProc;
 		IjvxHost* hostRef = nullptr;
 	} embHost;
 
@@ -276,7 +276,7 @@ public:
 	static jvxErrorType unpopulateBindingRefs();
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxHiddenInterface* hostRef) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxMinHost* hostRef, IjvxConfigProcessor* confProc, const std::string& realRegName);
+	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxMinHost* hostRef, AYF::IjvxConfigProcessor* confProc, const std::string& realRegName);
 	
 	virtual jvxErrorType JVX_CALLINGCONVENTION terminate()override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION terminate(ayfHostBindingReferencesMinHost*& bindOnReturn);

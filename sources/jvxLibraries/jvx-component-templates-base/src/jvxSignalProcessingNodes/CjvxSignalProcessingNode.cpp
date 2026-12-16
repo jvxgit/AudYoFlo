@@ -661,7 +661,7 @@ JVX_PROCESSINGNODE_CLASSNAME::before_postprocess_receiver_to_sender(jvxLinkDataD
 
 jvxErrorType
 JVX_PROCESSINGNODE_CLASSNAME::put_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename,
 	jvxInt32 lineno)
@@ -721,7 +721,7 @@ JVX_PROCESSINGNODE_CLASSNAME::set_property(jvxHandle* fld,
 #endif
 
 jvxErrorType
-JVX_PROCESSINGNODE_CLASSNAME::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+JVX_PROCESSINGNODE_CLASSNAME::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 				 jvxHandle* sectionWhereToAddAllSubsections)
 {
      return JVX_NO_ERROR;

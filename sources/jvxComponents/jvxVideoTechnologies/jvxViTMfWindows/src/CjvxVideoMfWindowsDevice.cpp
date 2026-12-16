@@ -441,7 +441,7 @@ CjvxVideoMfWindowsDevice::set_property(jvxCallManagerProperties& callGate,
 
 jvxErrorType
 CjvxVideoMfWindowsDevice::put_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, 
 	const char* filename, jvxInt32 lineno)
 {
@@ -473,7 +473,7 @@ CjvxVideoMfWindowsDevice::put_configuration(jvxCallManagerConfiguration* callCon
 
 jvxErrorType
 CjvxVideoMfWindowsDevice::get_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	// Write all parameters from base class
 	AYF::CjvxVideoDevice::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);

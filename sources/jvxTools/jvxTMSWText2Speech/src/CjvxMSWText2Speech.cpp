@@ -16,7 +16,7 @@ CjvxMSWText2Speech::CjvxMSWText2Speech(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_TEXT2SPEECH);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxText2Speech*>(this));
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxText2Speech*>(this));
 	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 	_common_set_min.theDescription = "MS Windows API Text2 Speech";
@@ -65,7 +65,7 @@ CjvxMSWText2Speech::prepare()
 }
 
 jvxErrorType
-CjvxMSWText2Speech::add_task(const char* txtFld, jvxText2SpeechFormat* out_format, IjvxText2Speech_report* backward_ref, jvxSize* uniqueId)
+CjvxMSWText2Speech::add_task(const char* txtFld, jvxText2SpeechFormat* out_format, AYF::IjvxText2Speech_report* backward_ref, jvxSize* uniqueId)
 {
 	jvxErrorType res = JVX_ERROR_WRONG_STATE;
 	if (_common_set_min.theState == JVX_STATE_PROCESSING)
@@ -242,7 +242,7 @@ CjvxMSWText2Speech::ic_thread_wokeup(jvxInt64 timestamp_us)
 		elm = theTasks.begin();
 		assert(elm != theTasks.end());
 
-		IjvxText2Speech_report* rep = elm->reportHandle;
+		AYF::IjvxText2Speech_report* rep = elm->reportHandle;
 		jvxSize uId = elm->selector;
 		std::string mess = elm->text;
 		format = elm->format;

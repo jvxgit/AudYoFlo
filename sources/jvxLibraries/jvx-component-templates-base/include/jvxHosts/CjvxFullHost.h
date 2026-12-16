@@ -28,7 +28,7 @@
 	}
 */
 // CjvxConnectionFHost = IjvxDataConnections, CjvxDataConnections, CjvxToolsInterfaceFactory
-// CjvxToolsInterfaceFactory = CjvxDefaultInterfaceFactory, IjvxToolsHost, AYF::IjvxUniqueId, CjvxUniqueId,
+// CjvxToolsInterfaceFactory = CjvxDefaultInterfaceFactory, AYF::IjvxToolsHost, AYF::IjvxUniqueId, CjvxUniqueId,
 //			AYF::IjvxProperties, CjvxProperties,
 //			CjvxHostInteraction, IjvxConfiguration, IjvxConfigurationExtender,
 //			CjvxFactoryHost_genpcg

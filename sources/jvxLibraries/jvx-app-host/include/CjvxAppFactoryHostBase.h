@@ -49,7 +49,7 @@ protected:
 
 		struct
 		{
-			IjvxToolsHost* hTools;
+			AYF::IjvxToolsHost* hTools;
 		} theTools;
 
 		std::vector<oneAddedStaticComponent> addedStaticObjects;
@@ -63,7 +63,7 @@ protected:
 	AYF::IjvxCommandLine* command_line;
 	IjvxBootSteps* boot_steps;
 
-	IjvxSectionOriginList* lstSectionsFile = nullptr;
+	AYF::IjvxSectionOriginList* lstSectionsFile = nullptr;
 
 	std::string cfg_filename_in_use;
 	std::string cfg_filename_olay_in_use;
@@ -122,9 +122,9 @@ public:
 	virtual void get_configuration_specific_ext(jvxCallManagerConfiguration* callConf,
 		IjvxConfigurationExtender* ext) = 0;
 	virtual void get_configuration_specific(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* cfg, jvxConfigData* data) = 0;
+		AYF::IjvxConfigProcessor* cfg, jvxConfigData* data) = 0;
 	virtual void put_configuration_specific(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* cfg, jvxConfigData* data, const char* fName) = 0;
+		AYF::IjvxConfigProcessor* cfg, jvxConfigData* data, const char* fName) = 0;
 	virtual void put_configuration_specific_ext(jvxCallManagerConfiguration* callConf,
 		IjvxConfigurationExtender* ext) = 0;
 
@@ -176,7 +176,7 @@ protected:
 
 		struct
 		{
-			IjvxToolsHost* hTools;
+			AYF::IjvxToolsHost* hTools;
 		} theTools;
 
 		std::vector<oneAddedStaticComponent> addedStaticObjects;
@@ -220,8 +220,8 @@ public:
 	virtual void inform_config_read_stop(jvxErrorType resRead, const char* nmfile, jvxHandle* context) = 0;
 
 	virtual void get_configuration_specific_ext(IjvxConfigurationExtender* ext, jvxFlagTag flagtag) = 0;
-	virtual void get_configuration_specific(IjvxConfigProcessor* cfg, jvxConfigData* data, jvxFlagTag flagtag) = 0;
-	virtual void put_configuration_specific(IjvxConfigProcessor* cfg, jvxConfigData* data, jvxFlagTag flagtag, const char* fName) = 0;
+	virtual void get_configuration_specific(AYF::IjvxConfigProcessor* cfg, jvxConfigData* data, jvxFlagTag flagtag) = 0;
+	virtual void put_configuration_specific(AYF::IjvxConfigProcessor* cfg, jvxConfigData* data, jvxFlagTag flagtag, const char* fName) = 0;
 	virtual void put_configuration_specific_ext(IjvxConfigurationExtender* ext, jvxFlagTag flagtag) = 0;
 
 	virtual void report_config_file_read_successful(const char* fName, jvxFlagTag flagtag) = 0;

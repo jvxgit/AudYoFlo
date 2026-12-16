@@ -205,7 +205,7 @@ CjvxAuNChannelRearrange::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxH
 
 jvxErrorType
 CjvxAuNChannelRearrange::put_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename,
 	jvxInt32 lineno)
@@ -230,7 +230,7 @@ CjvxAuNChannelRearrange::put_configuration(jvxCallManagerConfiguration* callMan,
 
 jvxErrorType
 CjvxAuNChannelRearrange::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	std::vector<std::string> warns;

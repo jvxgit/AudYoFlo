@@ -110,7 +110,7 @@ public:
 		jvxErrorType res = JVX_NO_ERROR;
 		jvxSize i;
 		AYF::IjvxObject* cfProcObj = NULL;
-		IjvxConfigProcessor* hdlProcObj = NULL;
+		AYF::IjvxConfigProcessor* hdlProcObj = NULL;
 		jvxErrorType resL = JVX_NO_ERROR;
 		std::vector<std::string> errs;
 

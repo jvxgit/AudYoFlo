@@ -325,7 +325,7 @@ CjvxAudioFileReaderDevice::postprocess()
 // ===============================================================================
 
 jvxErrorType
-CjvxAudioFileReaderDevice::put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxAudioFileReaderDevice::put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno)
 {
     jvxSize i;
@@ -343,7 +343,7 @@ CjvxAudioFileReaderDevice::put_configuration(jvxCallManagerConfiguration* callCo
 }
 
 jvxErrorType
-CjvxAudioFileReaderDevice::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+CjvxAudioFileReaderDevice::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	// Write all parameters from base class
     AYF::CjvxAudioDevice::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);

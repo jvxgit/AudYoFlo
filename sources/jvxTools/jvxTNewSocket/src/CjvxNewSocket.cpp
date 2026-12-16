@@ -8,7 +8,7 @@ CjvxNewSocket::CjvxNewSocket(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_CONNECTION);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxConnection*>(this));
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConnection*>(this));
 	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	_common_set.theComponentSubTypeDescriptor = "/";
 	_common_set.theComponentSubTypeDescriptor += JVX_CONNECTION_TAG_SOCKET;
@@ -107,7 +107,7 @@ CjvxNewSocket::state_port(jvxSize idPort, jvxState* theState)
 }
 
 jvxErrorType 
-CjvxNewSocket::start_port(jvxSize idPort, jvxHandle* cfgIn, jvxConnectionPrivateTypeEnum whatsthis, IjvxConnection_report* theReportIn)
+CjvxNewSocket::start_port(jvxSize idPort, jvxHandle* cfgIn, jvxConnectionPrivateTypeEnum whatsthis, AYF::IjvxConnection_report* theReportIn)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	if (_common_set_min.theState >= JVX_STATE_INIT)

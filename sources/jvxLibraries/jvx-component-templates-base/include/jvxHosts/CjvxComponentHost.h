@@ -93,7 +93,7 @@ public:
 
 	virtual jvxErrorType map_reference_tool(const jvxComponentIdentification& tp, AYF::IjvxObject** theObject, jvxSize filter_id,
 		const char* filter_descriptor, jvxBitField filter_stateMask = (jvxBitField)JVX_STATE_DONTCARE,
-		IjvxReferenceSelector* decider = nullptr) = 0;
+		AYF::IjvxReferenceSelector* decider = nullptr) = 0;
 	virtual jvxErrorType map_return_reference_tool(const jvxComponentIdentification&, 
 		AYF::IjvxObject* theObject) = 0;
 

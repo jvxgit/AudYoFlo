@@ -2683,7 +2683,7 @@ mexJvxHost::external_call(int nlhs, mxArray* plhs[], int nrhs, const mxArray* pr
 			{
 				int nlhsloc = JVX_MAX(nlhs - 1, 0);
 				int nrhsloc = JVX_MAX(nrhs - 1, 0);
-				res = ((IjvxExternalCall*)externalCall.fromHost.theHdl)->external_call(nlhsloc, (jvxExternalDataType**)(&plhs[1]), nrhsloc, (const jvxExternalDataType**)(&prhs[1]), 1, 1);
+				res = ((AYF::IjvxExternalCall*)externalCall.fromHost.theHdl)->external_call(nlhsloc, (jvxExternalDataType**)(&plhs[1]), nrhsloc, (const jvxExternalDataType**)(&prhs[1]), 1, 1);
 				if(res == JVX_NO_ERROR)
 				{
 					if(nlhs > 0)
@@ -3173,14 +3173,14 @@ mexJvxHost::get_configuration_specific_ext(jvxCallManagerConfiguration* callConf
 }
 
 void
-mexJvxHost::get_configuration_specific(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* cfgProc, jvxConfigData* datTmp1)
+mexJvxHost::get_configuration_specific(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* cfgProc, jvxConfigData* datTmp1)
 {
 	viewer_plots._get_configuration(callConf, cfgProc, datTmp1, involvedHost.hHost, static_getConfiguration, "plots");
 	viewer_props._get_configuration(callConf, cfgProc, datTmp1, involvedHost.hHost, static_getConfiguration, "props");
 }
 
 void
-mexJvxHost::put_configuration_specific(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* cfgProc, jvxConfigData* datTmp1, const char* fName)
+mexJvxHost::put_configuration_specific(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* cfgProc, jvxConfigData* datTmp1, const char* fName)
 {
 	/*
  * Realtime viewer does not make sense in Matlab host. However, we handle it here to keep those entries in the

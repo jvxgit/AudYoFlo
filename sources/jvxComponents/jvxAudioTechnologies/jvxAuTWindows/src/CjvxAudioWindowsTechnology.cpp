@@ -47,7 +47,7 @@ CjvxAudioWindowsTechnology::deactivate()
 
 jvxErrorType 
 CjvxAudioWindowsTechnology::put_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe,
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename, jvxInt32 lineno)
 {
 	std::vector<std::string> warnings;
@@ -71,7 +71,7 @@ CjvxAudioWindowsTechnology::put_configuration(jvxCallManagerConfiguration* callC
 
 jvxErrorType 
 CjvxAudioWindowsTechnology::get_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	genWindows_technology::get_configuration_all(callConf, processor, sectionWhereToAddAllSubsections);
 	return JVX_NO_ERROR;

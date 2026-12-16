@@ -397,7 +397,7 @@ CjvxMixMatrix::stop()
 // ==============================================================
 
 jvxErrorType
-CjvxMixMatrix::put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxMixMatrix::put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, 
 	const char* filename,
 	jvxInt32 lineno)
@@ -455,7 +455,7 @@ CjvxMixMatrix::put_configuration(jvxCallManagerConfiguration* callConf, IjvxConf
 }
 
 jvxErrorType
-CjvxMixMatrix::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxMixMatrix::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxSize i;

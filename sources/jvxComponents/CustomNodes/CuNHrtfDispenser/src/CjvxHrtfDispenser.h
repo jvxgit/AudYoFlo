@@ -23,13 +23,13 @@ public:
 
 	jvxErrorType put_configuration(
 		jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename,
 		jvxInt32 lineno) override;
 	jvxErrorType get_configuration(
 		jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	JVX_PROPERTIES_FORWARD_C_CALLBACK_DECLARE(select_sofa_file);

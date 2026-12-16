@@ -96,7 +96,7 @@ protected:
 
 #ifdef JVX_BUFFERING_LOGFILE
 	AYF::IjvxObject* logFileObj;
-	IjvxDataLogger* logFileHdl;
+	AYF::IjvxDataLogger* logFileHdl;
 #endif
 
 protected:
@@ -138,7 +138,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION connect_chain(JVX_CONNECTION_FEEDBACK_TYPE(fdb))override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION disconnect_chain(JVX_CONNECTION_FEEDBACK_TYPE(fdb)) override;
 
-	virtual void get_configuration_local(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section)override;
+	virtual void get_configuration_local(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section)override;
 	virtual jvxErrorType create_bridge_check()override;
 	virtual IjvxConnectionMaster* get_master_ref()override;
 
@@ -156,11 +156,11 @@ public:
 	// ===============================================================================
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename = "", jvxInt32 lineno = -1) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
 
 	// ===============================================================================
 

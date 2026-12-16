@@ -3,7 +3,7 @@
 
 #include "jvx.h"
 
-class CjvxSectionOriginList : public IjvxSectionOriginList
+class CjvxSectionOriginList : public AYF::IjvxSectionOriginList
 {
 public:
 	class CjvxOneOutputContent

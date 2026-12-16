@@ -273,27 +273,27 @@ public:
 	// Put/get configuration
 	// ==========================================================================================
 	virtual jvxErrorType _put_configuration_seq(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllEntries, 
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllEntries, 
 		const char* filename = "", jvxInt32 lineno = -1);
 
 	virtual jvxErrorType _get_configuration_seq(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections, AYF::IjvxObject* me_object);
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections, AYF::IjvxObject* me_object);
 
 	jvxErrorType put_configuration_seq_v1_0(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 			jvxHandle* sectionAll, 
 			const char* filename, jvxInt32 lineno);
 	jvxErrorType put_configuration_seq_v2_0(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionAll, 
 		const char* filename, jvxInt32 lineno);
 
 	jvxErrorType get_configuration_seq_v2_0(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections, 
 		AYF::IjvxObject* me_object);
 	jvxErrorType get_configuration_seq_v1_0(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections, 
 		AYF::IjvxObject* me_object);
 
@@ -301,7 +301,7 @@ public:
 	// Helpers
 	// ==========================================================================================
 
-	void addOneStepSequencerConfig(IjvxConfigProcessor* processor, jvxConfigData* oneStep, 
+	void addOneStepSequencerConfig(AYF::IjvxConfigProcessor* processor, jvxConfigData* oneStep, 
 		const std::string& nameSeq, jvxSize idSeq, jvxSequencerQueueType qTp);
 
 	std::vector<oneSequence>::iterator findSequenceNameInList(std::vector<oneSequence>& all_sequences, std::string description);

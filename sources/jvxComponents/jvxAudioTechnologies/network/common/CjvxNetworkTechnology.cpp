@@ -207,7 +207,7 @@ CjvxNetworkTechnology::set_property(jvxCallManagerProperties& callGate,
 
 jvxErrorType 
 CjvxNetworkTechnology::put_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename, jvxInt32 lineno)
 {
@@ -222,7 +222,7 @@ CjvxNetworkTechnology::put_configuration(jvxCallManagerConfiguration* callConf,
 
 jvxErrorType 
 CjvxNetworkTechnology::get_configuration(jvxCallManagerConfiguration* callConf, 
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	genNetworkMaster_technology::get_configuration_all(callConf, processor, sectionWhereToAddAllSubsections);

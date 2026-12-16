@@ -36,7 +36,7 @@ class CjvxWebControlNode: public AYF::CjvxApplicationControllerNode,
 
 	IjvxCommandInterpreter* cmdInterpreter = nullptr;
 	IjvxHost* hostRef = nullptr;
-	refComp<IjvxWebServer> webServ;
+	refComp<AYF::IjvxWebServer> webServ;
 	jvxState statWSInit = JVX_STATE_NONE;	 
 	jvxBool silentMode = false;
 

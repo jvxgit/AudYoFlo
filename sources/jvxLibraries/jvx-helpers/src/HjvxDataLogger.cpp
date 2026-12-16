@@ -24,7 +24,7 @@ HjvxDataLogger::_state(jvxState& stateReturn)
 
 // Start in state JVX_STATE_INIT
 jvxErrorType
-HjvxDataLogger::_activate(IjvxDataLogger* logFileRef, jvxSize numFramesMemory, jvxBool nonBlockingWrite, jvxInt32 timeoutstop_ms)
+HjvxDataLogger::_activate(AYF::IjvxDataLogger* logFileRef, jvxSize numFramesMemory, jvxBool nonBlockingWrite, jvxInt32 timeoutstop_ms)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	if (_theState == JVX_STATE_INIT)
@@ -416,7 +416,7 @@ HjvxDataLogger::_deactivate()
 };
 
 jvxErrorType
-HjvxDataLogger::_handle_logfile(IjvxDataLogger** hdlOnReturn)
+HjvxDataLogger::_handle_logfile(AYF::IjvxDataLogger** hdlOnReturn)
 {
 	if (hdlOnReturn)
 	{

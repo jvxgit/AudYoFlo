@@ -74,7 +74,7 @@ CjvxWebControlNode::activate()
 		cmdInterpreter = reqInterface<IjvxCommandInterpreter>(_common_set_min.theHostRef);
 		hostRef = reqInterface<IjvxHost>(_common_set_min.theHostRef);
 
-		webServ = reqRefTool<IjvxWebServer>(_common_set.theToolsHost, JVX_COMPONENT_WEBSERVER);
+		webServ = reqRefTool<AYF::IjvxWebServer>(_common_set.theToolsHost, JVX_COMPONENT_WEBSERVER);
 		
 		acceptNewEvents = true;
 		if (webServ.cpPtr)
@@ -167,7 +167,7 @@ restart_end_loop_conn:
 		}
 		if (webServ.cpPtr)
 		{
-			retRefTool<IjvxWebServer>(_common_set.theToolsHost, webServ, JVX_COMPONENT_WEBSERVER);
+			retRefTool<AYF::IjvxWebServer>(_common_set.theToolsHost, webServ, JVX_COMPONENT_WEBSERVER);
 		}
 		if (hostRef)
 		{

@@ -17,7 +17,7 @@
 #include <iostream>
 
 
-class CjvxMSWText2Speech : public IjvxText2Speech, public AYF::CjvxObject
+class CjvxMSWText2Speech : public AYF::IjvxText2Speech, public AYF::CjvxObject
 {
 private:
 
@@ -27,14 +27,14 @@ private:
 	typedef struct
 	{
 		std::string text;
-		IjvxText2Speech_report* reportHandle;
+		AYF::IjvxText2Speech_report* reportHandle;
 		jvxSize selector;
 		jvxText2SpeechFormat format;
 	} oneEntryQueue;
 
 	std::vector<oneEntryQueue> theTasks;
 	jvxBool thread_run;
-	IjvxText2Speech_report* rep;
+	AYF::IjvxText2Speech_report* rep;
 	jvxSize uId;
 	std::string mess;
 	jvxText2SpeechFormat format;
@@ -54,7 +54,7 @@ public:
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION prepare();
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION add_task(const char* txtFld, jvxText2SpeechFormat* out_format, IjvxText2Speech_report* backward_ref, jvxSize* uniqueId);
+	virtual jvxErrorType JVX_CALLINGCONVENTION add_task(const char* txtFld, jvxText2SpeechFormat* out_format, AYF::IjvxText2Speech_report* backward_ref, jvxSize* uniqueId);
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION remove_task(jvxSize uniqueId);
 

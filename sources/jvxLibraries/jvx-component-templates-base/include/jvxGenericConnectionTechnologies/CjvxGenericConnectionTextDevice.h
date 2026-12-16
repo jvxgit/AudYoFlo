@@ -40,7 +40,7 @@ class CjvxGenericConnectionTextDevice : public T, public CjvxGenericConnectionTe
 		jvxBool useLocalTextLog;
 
 		AYF::IjvxObject* theLocalTextLog_obj;
-		IjvxLocalTextLog* theLocalTextLog;
+		AYF::IjvxLocalTextLog* theLocalTextLog;
 
 	} localTxtLog;
 
@@ -86,7 +86,7 @@ public:
 
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno) override
 	{
 		jvxSize i;
@@ -110,7 +110,7 @@ public:
 		return(JVX_NO_ERROR);
 	}
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections) override
 	{
 		jvxErrorType res = T::get_configuration(callConf, processor,
@@ -420,7 +420,7 @@ public:
 				localTxtLog.theLocalTextLog->attach_entry(("Starting local text log" + runtime.separatorToken_rcv).c_str());
 
 				jvxCallManagerProperties callMan;
-				T::install_property_reference(callMan, jvx::propertyRawPointerType::CjvxRawPointerTypeExternal<IjvxLocalTextLog>(localTxtLog.theLocalTextLog),
+				T::install_property_reference(callMan, jvx::propertyRawPointerType::CjvxRawPointerTypeExternal<AYF::IjvxLocalTextLog>(localTxtLog.theLocalTextLog),
 											  jPAD("/text_log_collect"));
 				//CjvxGenericRs232TextDevice_pcg::associate__rs232_log(static_cast<CjvxProperties*>(this), localTxtLog.theLocalTextLog);
 			}
@@ -434,7 +434,7 @@ public:
 		if (localTxtLog.theLocalTextLog)
 		{
 			jvxCallManagerProperties callMan;
-			T::uninstall_property_reference(callMan, jvx::propertyRawPointerType::CjvxRawPointerTypeExternal<IjvxLocalTextLog>(localTxtLog.theLocalTextLog),
+			T::uninstall_property_reference(callMan, jvx::propertyRawPointerType::CjvxRawPointerTypeExternal<AYF::IjvxLocalTextLog>(localTxtLog.theLocalTextLog),
 											jPAD("/text_log_collect"));
 			// CjvxGenericRs232TextDevice_pcg::deassociate__rs232_log(static_cast<CjvxProperties*>(this));
 

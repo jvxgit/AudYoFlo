@@ -172,7 +172,7 @@ CjvxHrtfDispenser::prop_extender_specialization(jvxHandle** prop_extender, jvxPr
 jvxErrorType 
 CjvxHrtfDispenser::put_configuration(
 	jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename,
 	jvxInt32 lineno)
@@ -280,7 +280,7 @@ CjvxHrtfDispenser::put_configuration(
 jvxErrorType 
 CjvxHrtfDispenser::get_configuration(
 	jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxSize i;

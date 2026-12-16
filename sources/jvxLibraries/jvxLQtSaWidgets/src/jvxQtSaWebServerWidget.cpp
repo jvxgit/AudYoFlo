@@ -18,7 +18,7 @@ jvxQtSaWebServerWidget::~jvxQtSaWebServerWidget()
 }
 	
 jvxErrorType 
-jvxQtSaWebServerWidget::initialize(IjvxWebServer* theLink)
+jvxQtSaWebServerWidget::initialize(AYF::IjvxWebServer* theLink)
 {
 	if(this->theLinkServer == NULL)
 	{

@@ -926,7 +926,7 @@ CjvxConsoleHost_be_drivehost::sequencer_callback(jvxSize sequenceId, jvxSize ste
 
 jvxErrorType
 CjvxConsoleHost_be_drivehost::get_configuration_ext(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxValue val;
@@ -969,7 +969,7 @@ CjvxConsoleHost_be_drivehost::get_configuration_ext(jvxCallManagerConfiguration*
 
 jvxErrorType
 CjvxConsoleHost_be_drivehost::put_configuration_ext(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, 
 	const char* filename, jvxInt32 lineno)
 {

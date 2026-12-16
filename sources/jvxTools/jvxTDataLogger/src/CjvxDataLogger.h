@@ -10,7 +10,7 @@
 
 namespace _myJvxTools {
 
-class CjvxDataLogger: public IjvxDataLogger, public AYF::CjvxObject
+class CjvxDataLogger: public AYF::IjvxDataLogger, public AYF::CjvxObject
 {
 public:
 

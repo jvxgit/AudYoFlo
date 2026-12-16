@@ -20,9 +20,9 @@ protected:
 
 	struct
 	{
-		IjvxToolsHost* theToolsHost;
+		AYF::IjvxToolsHost* theToolsHost;
 		AYF::IjvxObject* theConnectionObj;
-		IjvxConnection* theConnectionRef;
+		AYF::IjvxConnection* theConnectionRef;
 	} subcomponents;
 
 public:
@@ -50,7 +50,7 @@ public:
 // #include "codeFragments/simplify/jvxInterfaceReference_simplify.h"
 
 	virtual CjvxGenericConnectionDevice* allocate_device(const std::string& pName, jvxSize id) = 0;
-	virtual jvxErrorType initializeConnectionCoreModule(IjvxConnection* conn) = 0;
+	virtual jvxErrorType initializeConnectionCoreModule(AYF::IjvxConnection* conn) = 0;
 };
 
 

@@ -548,7 +548,7 @@ CjvxConsoleHost_be_drivehost::handle_step_process_non_usual_return(IjvxSequencer
 }
 
 jvxErrorType
-CjvxConsoleHost_be_drivehost::put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor,
+CjvxConsoleHost_be_drivehost::put_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno)
 {
 	std::vector<std::string> warns;
@@ -558,7 +558,7 @@ CjvxConsoleHost_be_drivehost::put_configuration(jvxCallManagerConfiguration* cal
 
 jvxErrorType
 CjvxConsoleHost_be_drivehost::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	genConsoleHost::get_configuration_all(callMan, processor, sectionWhereToAddAllSubsections);
 	return JVX_NO_ERROR;

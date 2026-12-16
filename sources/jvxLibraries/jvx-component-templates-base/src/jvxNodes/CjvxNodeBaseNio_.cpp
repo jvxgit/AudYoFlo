@@ -289,7 +289,7 @@ CjvxNodeBaseNio::is_ready(jvxBool* suc, jvxApiString* reasonIfNot)
 
 
 jvxErrorType
-CjvxNodeBaseNio::put_configuration(IjvxConfigProcessor* processor,
+CjvxNodeBaseNio::put_configuration(AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, jvxFlagTag flagtag,
 	const char* filename,
 	jvxInt32 lineno)
@@ -308,7 +308,7 @@ CjvxNodeBaseNio::put_configuration(IjvxConfigProcessor* processor,
 	return JVX_NO_ERROR;
 }
 jvxErrorType
-CjvxNodeBaseNio::get_configuration(IjvxConfigProcessor* processor,
+CjvxNodeBaseNio::get_configuration(AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections, jvxFlagTag flagtag)
 {
 	CjvxNode_genpcg::get_configuration_all(processor, sectionWhereToAddAllSubsections, flagtag);

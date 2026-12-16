@@ -24,7 +24,7 @@ CjvxWebControlNodeWsEvent::CjvxWebControlNodeWsEvent(const std::string& argTxt, 
 	txt = argTxt;
 }
 
-CjvxWebControlNodeWsHandle::CjvxWebControlNodeWsHandle(IjvxWebServer* serv, jvxHandle* connArg)
+CjvxWebControlNodeWsHandle::CjvxWebControlNodeWsHandle(AYF::IjvxWebServer* serv, jvxHandle* connArg)
 {
 	wsOut = serv;
 	wsConn = connArg;

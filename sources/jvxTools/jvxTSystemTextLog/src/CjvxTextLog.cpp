@@ -52,7 +52,7 @@ static void prefilterEntriesJson(CjvxJsonElementList& elmLst, std::string& txtSt
 CjvxTextLog::CjvxTextLog(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_SYSTEM_TEXT_LOG);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxTextLog*>(this));
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxTextLog*>(this));
 	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 	buffer.characterBuffer = NULL; 

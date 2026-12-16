@@ -813,7 +813,7 @@ CjvxAuNMeasure::postprocess_sender_to_receiver(jvxLinkDataDescriptor* theData JV
 }
 
 jvxErrorType
-CjvxAuNMeasure::put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxAuNMeasure::put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 								     jvxHandle* sectionToContainAllSubsectionsForMe, 
 								     const char* filename,
 								     jvxInt32 lineno)
@@ -972,7 +972,7 @@ CjvxAuNMeasure::put_configuration(jvxCallManagerConfiguration* callConf, IjvxCon
 	return(res);}
 
 jvxErrorType
-CjvxAuNMeasure::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+CjvxAuNMeasure::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxConfigData* newSec = NULL,* newLocSec = NULL;
 	jvxSize i;

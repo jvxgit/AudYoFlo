@@ -137,14 +137,14 @@ CjvxSignalProcessingNode_mexCall::process_st(jvxLinkDataDescriptor* theData, jvx
 };
 
 jvxErrorType
-CjvxSignalProcessingNode_mexCall::put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxSignalProcessingNode_mexCall::put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno)
 {
 	return(CjvxMexCalls::put_configuration(callConf, processor, this->_common_set_min.theState, sectionToContainAllSubsectionsForMe, filename, lineno));
 }
 
 jvxErrorType
-CjvxSignalProcessingNode_mexCall::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxSignalProcessingNode_mexCall::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	return(CjvxMexCalls::get_configuration(callConf, processor, sectionWhereToAddAllSubsections));

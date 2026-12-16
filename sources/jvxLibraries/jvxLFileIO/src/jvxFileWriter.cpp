@@ -86,7 +86,7 @@ jvxErrorType
 jvxFileWriter::activate(
 	std::string fName, jvxEndpointClass descrEndpoint, 
 	jvxFileDescriptionEndpoint_open* fileDescr,
-	IjvxThreads* threadHdl)
+	AYF::IjvxThreads* threadHdl)
 {
 		jvxErrorType res = JVX_NO_ERROR;
 	int errCode = 0;

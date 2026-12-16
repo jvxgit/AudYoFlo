@@ -16,7 +16,7 @@ namespace AYF {
 class CjvxDataConnectionsGroup;
 
 class CjvxDataChainInterceptorGroup: public CjvxDataChainInterceptor, 
-	public IjvxThreads_report, public IjvxDataConnectionShortcut
+	public AYF::IjvxThreads_report, public IjvxDataConnectionShortcut
 {
 private:
 	
@@ -106,7 +106,7 @@ private:
 	AYF::IjvxObject* theThreadObj;
 
 	//! Handle to realize a thread instance with member function callbacks
-	IjvxThreads* theThreadHandle;
+	AYF::IjvxThreads* theThreadHandle;
 
 	//! Effective number of pipeline stages
 	jvxSize eff_number_pipelinestages;

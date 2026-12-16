@@ -6,9 +6,9 @@ class CjvxComponentTempConfig
 	protected:
 		IjvxHost* theRealHost;
 		AYF::IjvxObject* theConfigProc_obj;
-		IjvxConfigProcessor* theConfigProc;
+		AYF::IjvxConfigProcessor* theConfigProc;
 		AYF::IjvxHiddenInterface* theHostRef;
-		IjvxToolsHost* theToolsHost;
+		AYF::IjvxToolsHost* theToolsHost;
 	public:
 		CjvxComponentTempConfig();
 

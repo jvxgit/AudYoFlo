@@ -30,7 +30,7 @@ CjvxNBareTaskDevice::~CjvxNBareTaskDevice()
 
 jvxErrorType
 CjvxNBareTaskDevice::put_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 				    jvxHandle* sectionToContainAllSubsectionsForMe, 
 				    const char* filename, jvxInt32 lineno)
 {
@@ -48,7 +48,7 @@ CjvxNBareTaskDevice::put_configuration(jvxCallManagerConfiguration* callConf,
 
 jvxErrorType
 CjvxNBareTaskDevice::get_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 					jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxErrorType res = JVX_NO_ERROR;

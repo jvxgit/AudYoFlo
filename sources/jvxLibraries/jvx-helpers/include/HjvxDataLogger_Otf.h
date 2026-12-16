@@ -19,7 +19,7 @@ class HjvxDataLogger_Otf
 protected:
 	
 	AYF::IjvxObject* theDataLogger_obj;
-	IjvxDataLogger* theDataLogger_hdl;
+	AYF::IjvxDataLogger* theDataLogger_hdl;
 	jvxState status;
 	JVX_MUTEX_HANDLE safeAccess_Otf;
 	std::string nmFile;

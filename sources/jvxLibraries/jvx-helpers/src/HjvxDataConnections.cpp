@@ -100,7 +100,7 @@ jvx_start_process(IjvxDataConnections* allConnections,
 // =======================================================================================================
 
 jvxErrorType jvx_put_configuration_dataproc(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* theReader, jvxConfigData* sectionToLookFor,
+	AYF::IjvxConfigProcessor* theReader, jvxConfigData* sectionToLookFor,
 	const char* fName, int lineno, IjvxDataConnections* theDatConnections, std::vector<std::string>& warnMess)
 {
 	jvxConfigData* theSection = NULL;
@@ -160,7 +160,7 @@ jvxErrorType jvx_put_configuration_dataproc(jvxCallManagerConfiguration* callCon
 
 void put_configuration_existing_process_group(
 	jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* theReader,
+	AYF::IjvxConfigProcessor* theReader,
 	jvxConfigData* theProcess,
 	const char* fName, int lineno,
 	jvxBool isProcess,
@@ -197,7 +197,7 @@ void put_configuration_existing_process_group(
 
 
 jvxErrorType jvx_put_configuration_dataproc_processes_groups(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* theReader, jvxConfigData* theSection,
+	AYF::IjvxConfigProcessor* theReader, jvxConfigData* theSection,
 	const char* fName, int lineno, IjvxDataConnections* theDatConnections, std::vector<std::string>& warnMess,
 	jvxBool isProcess)
 {
@@ -881,7 +881,7 @@ jvxErrorType jvx_put_configuration_dataproc_processes_groups(jvxCallManagerConfi
 }
 
 jvxErrorType jvx_put_configuration_dataproc_rules(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* theReader, jvxConfigData* sectionToLookForIn,
+	AYF::IjvxConfigProcessor* theReader, jvxConfigData* sectionToLookForIn,
 	const char* fName, int lineno, IjvxDataConnections* theDatConnections, std::vector<std::string>& warnMess)
 {
 	/* Connection rules can be added by program code in the project hook function

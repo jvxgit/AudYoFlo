@@ -320,7 +320,7 @@ CjvxAuNAnalyze::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHandle* da
 
 jvxErrorType 
 CjvxAuNAnalyze::put_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename,
 	jvxInt32 lineno)
@@ -340,7 +340,7 @@ CjvxAuNAnalyze::put_configuration(jvxCallManagerConfiguration* callMan,
 
 jvxErrorType 
 CjvxAuNAnalyze::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxErrorType res = AYF::CjvxBareNode1io::get_configuration(callMan, processor, sectionWhereToAddAllSubsections);

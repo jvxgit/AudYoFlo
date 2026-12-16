@@ -166,7 +166,7 @@ jvxLibHost::set_request_command_handler(CjvxHandleRequestCommands_callbacks* ref
 }
 
 jvxErrorType 
-jvxLibHost::put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor,
+jvxLibHost::put_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename , jvxInt32 lineno )
 {
 	std::vector<std::string> warns;
@@ -176,7 +176,7 @@ jvxLibHost::put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigPr
 
 jvxErrorType
 jvxLibHost::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	genLibHost::get_configuration_all(callMan, processor, sectionWhereToAddAllSubsections);
 	return JVX_NO_ERROR;

@@ -26,8 +26,8 @@ CjvxOnePacketQueue::~CjvxOnePacketQueue()
 
 jvxErrorType 
 CjvxOnePacketQueue::initialize(jvxSize numberEntriesMax, jvxSize maxLengthPacket,
-		jvxSize defTimeout_msec, IjvxOnePacketQueue_send* outRegular,
-		IjvxOnePacketQueue_report* processPacketRef, const std::string& name)
+		jvxSize defTimeout_msec, AYF::IjvxOnePacketQueue_send* outRegular,
+		AYF::IjvxOnePacketQueue_report* processPacketRef, const std::string& name)
 {
 	jvxSize i;
 	jvxErrorType res = JVX_NO_ERROR;

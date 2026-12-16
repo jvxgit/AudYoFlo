@@ -64,7 +64,7 @@ namespace AyfConnection
 		CayfConnection::register_node(
 			const std::string& modName, 
 			AYF::IjvxObject* theObj, jvxBool activatedInSystem, 
-			IjvxConfigProcessor* confProc, jvxConfigData* secConfig, jvxSize uid,
+			AYF::IjvxConfigProcessor* confProc, jvxConfigData* secConfig, jvxSize uid,
 			const std::string& inConnName, const std::string& outConnName)
 	{
 		jvxErrorType res = JVX_ERROR_WRONG_STATE;
@@ -125,7 +125,7 @@ namespace AyfConnection
 	// =================================================================
 	jvxErrorType
 		CayfConnection::register_node(const std::string& modName, jvxComponentType tp,
-			jvxBool activateNode, jvxSize uid, IjvxReferenceSelector* decider,
+			jvxBool activateNode, jvxSize uid, AYF::IjvxReferenceSelector* decider,
 			const std::string& inConnName, const std::string& outConnName )
 	{
 		jvxErrorType res = JVX_ERROR_WRONG_STATE;
@@ -135,7 +135,7 @@ namespace AyfConnection
 			if (_common_set_min.theHostRef)
 			{
 				IjvxHost* theHost = reqInterface<IjvxHost>(_common_set_min.theHostRef);
-				IjvxToolsHost* theToolsHost = reqInterface<IjvxToolsHost>(_common_set_min.theHostRef);
+				AYF::IjvxToolsHost* theToolsHost = reqInterface<AYF::IjvxToolsHost>(_common_set_min.theHostRef);
 				if (theToolsHost && theHost)
 				{
 					res = JVX_ERROR_ELEMENT_NOT_FOUND;
@@ -151,7 +151,7 @@ namespace AyfConnection
 						{
 							res = register_node(modName, ptrStrNode.objPtr);
 						}
-						retInterface<IjvxToolsHost>(_common_set_min.theHostRef, theToolsHost);
+						retInterface<AYF::IjvxToolsHost>(_common_set_min.theHostRef, theToolsHost);
 					}
 					else
 					{*/
@@ -181,7 +181,7 @@ namespace AyfConnection
 							res = register_node(modName, ptrStrNode.objPtr, activatedInSystem, nullptr, nullptr, uid);
 						}						
 					}
-					retInterface<IjvxToolsHost>(_common_set_min.theHostRef, theToolsHost);					
+					retInterface<AYF::IjvxToolsHost>(_common_set_min.theHostRef, theToolsHost);					
 				}
 			}
 		}
@@ -198,7 +198,7 @@ namespace AyfConnection
 			if (_common_set_min.theHostRef)
 			{
 				IjvxHost* theHost = reqInterface<IjvxHost>(_common_set_min.theHostRef);
-				IjvxToolsHost* theToolsHost = reqInterface<IjvxToolsHost>(_common_set_min.theHostRef);
+				AYF::IjvxToolsHost* theToolsHost = reqInterface<AYF::IjvxToolsHost>(_common_set_min.theHostRef);
 				if (theToolsHost)
 				{
 					res = JVX_ERROR_ELEMENT_NOT_FOUND;
@@ -232,7 +232,7 @@ namespace AyfConnection
 							contLoop = false;
 						}
 					}
-					retInterface<IjvxToolsHost>(_common_set_min.theHostRef, theToolsHost);
+					retInterface<AYF::IjvxToolsHost>(_common_set_min.theHostRef, theToolsHost);
 				}
 			}
 		}

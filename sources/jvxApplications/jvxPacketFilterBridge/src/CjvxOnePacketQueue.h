@@ -35,8 +35,8 @@ private:
 	jvx_thread_handler myThreadHandler;
 	jvxSize defaultTimeout_ms;
 
-	IjvxOnePacketQueue_send* regularOutput;
-	IjvxOnePacketQueue_report* processingLink;
+	AYF::IjvxOnePacketQueue_send* regularOutput;
+	AYF::IjvxOnePacketQueue_report* processingLink;
 
 	std::string myName;
 
@@ -50,8 +50,8 @@ public:
 	CjvxOnePacketQueue();
 	~CjvxOnePacketQueue();
 	jvxErrorType initialize(jvxSize numberEntriesMax, jvxSize maxLengthPacket, 
-		jvxSize defTimeout_msec, IjvxOnePacketQueue_send* outOtherLink, 
-		IjvxOnePacketQueue_report* processPacketRef, const std::string& name);
+		jvxSize defTimeout_msec, AYF::IjvxOnePacketQueue_send* outOtherLink, 
+		AYF::IjvxOnePacketQueue_report* processPacketRef, const std::string& name);
 
 	jvxErrorType terminate();
 	

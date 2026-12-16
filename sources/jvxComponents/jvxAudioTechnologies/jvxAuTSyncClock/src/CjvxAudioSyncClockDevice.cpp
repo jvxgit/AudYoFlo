@@ -133,7 +133,7 @@ CjvxAudioSyncClockDevice::activate()
 		AYF::CjvxAudioDevice::properties_active.buffersize.value = 1024;
 
 #ifndef JVX_SYNCED_CLOCK_WINDOWS
-		threads = reqInstTool<IjvxThreads, IjvxToolsHost>(_common_set.theToolsHost, JVX_COMPONENT_THREADS);
+		threads = reqInstTool<AYF::IjvxThreads, AYF::IjvxToolsHost>(_common_set.theToolsHost, JVX_COMPONENT_THREADS);
 		assert(threads.cpPtr);
 		AYF_ITHREAD_INITIALIZE(threads.cpPtr, this, "CjvxAudioSyncClockDevice");
 		// threads.cpPtr->initialize(this);
@@ -153,7 +153,7 @@ CjvxAudioSyncClockDevice::deactivate()
 	{
 #ifndef JVX_SYNCED_CLOCK_WINDOWS
 		threads.cpPtr->terminate();
-		retInstTool<IjvxThreads>(_common_set.theToolsHost, JVX_COMPONENT_THREADS, threads);
+		retInstTool<AYF::IjvxThreads>(_common_set.theToolsHost, JVX_COMPONENT_THREADS, threads);
 		threads.cpPtr = nullptr;
 		threads.objPtr = nullptr;
 #endif

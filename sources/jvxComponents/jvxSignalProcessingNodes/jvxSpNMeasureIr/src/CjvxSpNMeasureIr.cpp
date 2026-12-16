@@ -85,7 +85,7 @@ CjvxSpNMeasureIr::activate()
 			localTextLog.thehdl->attach_entry(("Starting local text log" + localTextLog.separatorToken).c_str());
 
 			jvxCallManagerProperties callGate;
-			install_property_reference(callGate, jvx::propertyRawPointerType::CjvxRawPointerTypeExternal<IjvxLocalTextLog>(localTextLog.thehdl),
+			install_property_reference(callGate, jvx::propertyRawPointerType::CjvxRawPointerTypeExternal<AYF::IjvxLocalTextLog>(localTextLog.thehdl),
 				jPAD("/local_text_log"));
 		}
 		else
@@ -106,7 +106,7 @@ CjvxSpNMeasureIr::deactivate()
 		{
 			jvxCallManagerProperties callGate;
 			uninstall_property_reference(callGate, 
-				jvx::propertyRawPointerType::CjvxRawPointerTypeExternal<IjvxLocalTextLog>(localTextLog.thehdl),
+				jvx::propertyRawPointerType::CjvxRawPointerTypeExternal<AYF::IjvxLocalTextLog>(localTextLog.thehdl),
 				jPAD("/local_text_log"));
 
 			localTextLog.thehdl->stop();
@@ -400,7 +400,7 @@ CjvxSpNMeasureIr::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 		}
 
 		AYF::IjvxObject* theConfObj = NULL;
-		IjvxConfigProcessor* proc = NULL;
+		AYF::IjvxConfigProcessor* proc = NULL;
 		_common_set.theToolsHost->reference_tool(JVX_COMPONENT_CONFIG_PROCESSOR, &theConfObj, 0, NULL);
 		if (theConfObj)
 		{

@@ -138,7 +138,7 @@ public:
 	};
 
 	jvxErrorType put_configuration(jvxCallManagerConfiguration* callConf,
-			IjvxConfigProcessor* processor,
+			AYF::IjvxConfigProcessor* processor,
 			jvxHandle* sectionToContainAllSubsectionsForMe,
 			const char* filename,
 			jvxInt32 lineno)
@@ -155,7 +155,7 @@ public:
 		return res;
 	};
 
-	jvxErrorType get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+	jvxErrorType get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections)
 	{
 		jvxErrorType res = T::get_configuration(callConf, processor,

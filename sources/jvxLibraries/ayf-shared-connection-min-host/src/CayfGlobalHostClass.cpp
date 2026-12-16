@@ -30,7 +30,7 @@ CayfGlobalHostClass::~CayfGlobalHostClass()
 
 
 jvxErrorType 
-CayfGlobalHostClass::register_module_host(const char* nm, jvxApiString& nmAsRegistered, AYF::IjvxObject* regMe, IjvxMinHost** hostOnReturn, IjvxConfigProcessor** cfgOnReturn)
+CayfGlobalHostClass::register_module_host(const char* nm, jvxApiString& nmAsRegistered, AYF::IjvxObject* regMe, IjvxMinHost** hostOnReturn, AYF::IjvxConfigProcessor** cfgOnReturn)
 {
 #ifdef VERBOSE_OUTPUT
 	std::cout << "Trying to register module <" << nm << ">." << std::endl;
@@ -86,7 +86,7 @@ CayfGlobalHostClass::register_module_host(const char* nm, jvxApiString& nmAsRegi
 		jvxTconfigProcessor_init(&confProcObj);
 		if (confProcObj)
 		{
-			this->confProcHdl = castFromObject<IjvxConfigProcessor>(confProcObj);
+			this->confProcHdl = castFromObject<AYF::IjvxConfigProcessor>(confProcObj);
 		}
 	
 		jvxErrorType resC;

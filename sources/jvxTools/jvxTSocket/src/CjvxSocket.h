@@ -7,14 +7,14 @@
 #include "jvx_connect_client_st.h"
 #include "jvx_connect_server_st.h"
 
-class CjvxSocket: public IjvxConnection, public AYF::CjvxObject
+class CjvxSocket: public AYF::IjvxConnection, public AYF::CjvxObject
 {
 private:
 
 	typedef struct
 	{
 		jvx_connect_client_if* theIf;
-		IjvxConnection_report* theReport;
+		AYF::IjvxConnection_report* theReport;
 		/*
 		struct
 		{
@@ -30,7 +30,7 @@ private:
 	typedef struct
 	{
 		jvx_connect_server_if* theIf;
-		IjvxConnection_report* theReport;
+		AYF::IjvxConnection_report* theReport;
 		/*
 		struct
 		{
@@ -96,7 +96,7 @@ public:
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION start_port(jvxSize idPort, jvxHandle* cfg,
 							      jvxConnectionPrivateTypeEnum whatsthis,
-							      IjvxConnection_report* theReport)override;
+							      AYF::IjvxConnection_report* theReport)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_constraints_buffer(jvxSize idPort, jvxSize* bytesPrepend,
 									  jvxSize* fldMinSize, jvxSize* fldMaxSize)override;

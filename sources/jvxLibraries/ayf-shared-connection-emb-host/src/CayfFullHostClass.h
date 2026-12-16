@@ -72,7 +72,7 @@ public:
 	IjvxMinHost* globalHostRef = nullptr;
 
 	AYF::IjvxObject* confProcObj = nullptr;
-	IjvxConfigProcessor* confProcHdl = nullptr;
+	AYF::IjvxConfigProcessor* confProcHdl = nullptr;
 
 	// This pointer is reserved for the functions in the <CjvxHostJsonCommandsProperties>
 	// base class to address a component if we are not in the scheme with components located 

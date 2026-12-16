@@ -624,7 +624,7 @@ jvx_sequencer_widget::getReferenceComponentType(jvxComponentIdentification tp, A
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	theObj = NULL;
-	IjvxToolsHost* theToolsHost = NULL;
+	AYF::IjvxToolsHost* theToolsHost = NULL;
 	switch(tp.tp)
 	{
 #include "codeFragments/components/Hjvx_caseStatement_maincomponents.h"
@@ -654,7 +654,7 @@ void
 jvx_sequencer_widget::returnReferenceComponentType(jvxComponentIdentification tp, AYF::IjvxObject* theObj, bool isStandardCommand)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxToolsHost* theToolsHost = NULL;
+	AYF::IjvxToolsHost* theToolsHost = NULL;
 
 	switch(tp.tp)
 	{

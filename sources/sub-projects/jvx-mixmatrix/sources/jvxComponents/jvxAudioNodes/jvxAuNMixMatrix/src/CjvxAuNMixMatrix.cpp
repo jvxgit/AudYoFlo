@@ -125,7 +125,7 @@ CjvxAuNMixMatrix::set_property(jvxCallManagerProperties& callGate,
 }
 
 jvxErrorType 
-CjvxAuNMixMatrix::put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxAuNMixMatrix::put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename,
 	jvxInt32 lineno)
@@ -144,7 +144,7 @@ CjvxAuNMixMatrix::put_configuration(jvxCallManagerConfiguration* callConf, IjvxC
 }
 
 jvxErrorType 
-CjvxAuNMixMatrix::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxAuNMixMatrix::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxErrorType res = AYF::CjvxAudioNode::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);

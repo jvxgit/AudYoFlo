@@ -1,7 +1,7 @@
 #include "ayf-hrtf-tools.h"
 
 void
-CayfConnectToHrtfDispenser::try_obtain_reference_hrtfdispenser(IjvxToolsHost* tHost, std::function<void(IjvxPropertyExtenderHrtfDispenser* pExt)> onPropObtained)
+CayfConnectToHrtfDispenser::try_obtain_reference_hrtfdispenser(AYF::IjvxToolsHost* tHost, std::function<void(IjvxPropertyExtenderHrtfDispenser* pExt)> onPropObtained)
 {
 	if (propExtProvide == nullptr)
 	{

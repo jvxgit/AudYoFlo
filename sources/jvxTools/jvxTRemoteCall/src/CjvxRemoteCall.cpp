@@ -81,7 +81,7 @@ CjvxRemoteCall::supportsOperationMode(jvxRCOperationMode mode, jvxBool* doesSupp
 }
 
 jvxErrorType
-CjvxRemoteCall::initialize(AYF::IjvxHiddenInterface* hostRef, IjvxConnection* conn, jvxRCOperationMode mode, jvxHandle* configStruct, IjvxRemoteCall_callback* backRef)
+CjvxRemoteCall::initialize(AYF::IjvxHiddenInterface* hostRef, AYF::IjvxConnection* conn, jvxRCOperationMode mode, jvxHandle* configStruct, IjvxRemoteCall_callback* backRef)
 {
 	jvxErrorType res = _initialize(hostRef);
 	jvxApiString fldStr ;
@@ -216,7 +216,7 @@ CjvxRemoteCall::start(jvxHandle* connectionPrivate, jvxConnectionPrivateTypeEnum
 		resL = jvx_remote_call_init(&hdlRemoteCall);
 		assert(resL == JVX_DSP_NO_ERROR);
 		portId = idPortIn;
-		res = myConnection->start_port(portId, connectionPrivate, whatsthis, static_cast<IjvxConnection_report*>(this));
+		res = myConnection->start_port(portId, connectionPrivate, whatsthis, static_cast<AYF::IjvxConnection_report*>(this));
 		assert(res == JVX_NO_ERROR);
 		if (whatToAddress == JVX_REMOTE_CALL_ADDRESS_RS232)
 		{

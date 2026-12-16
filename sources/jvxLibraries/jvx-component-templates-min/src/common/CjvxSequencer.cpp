@@ -1162,7 +1162,7 @@ CjvxSequencer::_switch_sequences(jvxSize idx1, jvxSize idx2)
 // ==========================================================================================
 jvxErrorType
 CjvxSequencer::_put_configuration_seq(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllEntries, 
 	const char* filename, jvxInt32 lineno)
 {
@@ -1198,7 +1198,7 @@ CjvxSequencer::_put_configuration_seq(jvxCallManagerConfiguration* callConf,
 jvxErrorType
 CjvxSequencer::put_configuration_seq_v1_0(
 	jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionAll, 
 	const char* filename, jvxInt32 lineno)
 {
@@ -1457,7 +1457,7 @@ CjvxSequencer::put_configuration_seq_v1_0(
 }
 
 void
-CjvxSequencer::addOneStepSequencerConfig(IjvxConfigProcessor* processor, 
+CjvxSequencer::addOneStepSequencerConfig(AYF::IjvxConfigProcessor* processor, 
 	jvxConfigData* oneStep, const std::string& nameSeq, 
 	jvxSize idSeq, jvxSequencerQueueType qTp)
 {
@@ -1606,7 +1606,7 @@ CjvxSequencer::addOneStepSequencerConfig(IjvxConfigProcessor* processor,
 
 jvxErrorType
 CjvxSequencer::put_configuration_seq_v2_0(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxConfigData* sectionAll, 
 	const char* filename, jvxInt32 lineno)
 {
@@ -1761,7 +1761,7 @@ CjvxSequencer::_update_config_sequences()
 
 jvxErrorType
 CjvxSequencer::get_configuration_seq_v2_0(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections, 
 	AYF::IjvxObject* me_object)
 {
@@ -1981,7 +1981,7 @@ CjvxSequencer::get_configuration_seq_v2_0(jvxCallManagerConfiguration* callConf,
 
 jvxErrorType
 CjvxSequencer::get_configuration_seq_v1_0(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections, AYF::IjvxObject* me_object)
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -2214,7 +2214,7 @@ CjvxSequencer::get_configuration_seq_v1_0(jvxCallManagerConfiguration* callConf,
 
 jvxErrorType
 CjvxSequencer::_get_configuration_seq(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections, AYF::IjvxObject* me_object)
 {
 	switch (_common_set_sequencer.version_cfg_major)

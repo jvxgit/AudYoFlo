@@ -534,7 +534,7 @@ CjvxDataConnectionsGroup::disconnect_chain(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 
 void
 CjvxDataConnectionsGroup::get_configuration_local(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section)
+	AYF::IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section)
 {
 	jvxConfigData* datTmp = NULL;
 	IjvxConnectionMasterFactory* masFac = NULL;
@@ -1066,7 +1066,7 @@ CjvxDataConnectionsGroup::stop_thread_pipeline(CjvxDataChainInterceptorGroup* en
 // ===========================================================================================
 
 jvxErrorType
-CjvxDataConnectionsGroup::put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxDataConnectionsGroup::put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,  const char* filename, jvxInt32 lineno)
 {
 	jvxSize i;
@@ -1129,7 +1129,7 @@ CjvxDataConnectionsGroup::put_configuration(jvxCallManagerConfiguration* callCon
 
 jvxErrorType
 CjvxDataConnectionsGroup::get_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	if (JVX_CHECK_SIZE_SELECTED(this->connRuleId))

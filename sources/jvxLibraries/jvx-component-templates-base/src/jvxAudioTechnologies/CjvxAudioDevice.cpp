@@ -269,7 +269,7 @@ CjvxAudioDevice::stop_property_group(jvxCallManagerProperties& callGate)
 
 jvxErrorType
 CjvxAudioDevice::put_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe,
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename, jvxInt32 lineno)
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -309,7 +309,7 @@ CjvxAudioDevice::put_configuration(jvxCallManagerConfiguration* callConf,
 
 jvxErrorType
 CjvxAudioDevice::get_configuration(jvxCallManagerConfiguration* callConf, 
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 
 	// Write all parameters from this class

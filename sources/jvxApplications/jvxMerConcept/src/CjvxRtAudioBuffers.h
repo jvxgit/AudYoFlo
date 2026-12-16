@@ -57,8 +57,8 @@ public:
 	jvxErrorType write_frame_position(jvxData** data, jvxSize number_samples, jvxData progress);
 	jvxErrorType postprocess_write();
 
-	jvxErrorType save_session(IjvxConfigProcessor* proc);
-	jvxErrorType open_session(IjvxConfigProcessor* proc);
+	jvxErrorType save_session(AYF::IjvxConfigProcessor* proc);
+	jvxErrorType open_session(AYF::IjvxConfigProcessor* proc);
 
 	jvxErrorType addEntry(CjvxOneAudioBuffer* newBuffer);
 	jvxErrorType addRecordedEntry();

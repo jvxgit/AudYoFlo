@@ -44,7 +44,7 @@ CjvxAudioPWireTechnology::deactivate()
 }
 
 jvxErrorType 
-CjvxAudioPWireTechnology::put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor,
+CjvxAudioPWireTechnology::put_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno)
 {
 	jvxErrorType res = AYF::CjvxMixedDevicesAudioTechnology<CjvxAudioPWireDevice>::put_configuration(callMan,
@@ -58,7 +58,7 @@ CjvxAudioPWireTechnology::put_configuration(jvxCallManagerConfiguration* callMan
 
 jvxErrorType 
 CjvxAudioPWireTechnology::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxErrorType res = AYF::CjvxMixedDevicesAudioTechnology<CjvxAudioPWireDevice>::get_configuration(callMan, processor, sectionWhereToAddAllSubsections);
 	if (res == JVX_NO_ERROR)

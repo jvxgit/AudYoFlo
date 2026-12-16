@@ -254,7 +254,7 @@ public:
 	}
 
 	// ===================================================================================================
-	// Interface <IjvxToolsHost>
+	// Interface <AYF::IjvxToolsHost>
 	// ===================================================================================================
 	jvxErrorType number_tools(const jvxComponentIdentification& tp, jvxSize* num)override
 	{
@@ -267,7 +267,7 @@ public:
 	};
 
 	jvxErrorType reference_tool(const jvxComponentIdentification& tp, AYF::IjvxObject** theObject, jvxSize filter_id, const char* filter_descriptor,
-		jvxBitField filter_stateMask = (jvxBitField)JVX_STATE_DONTCARE, IjvxReferenceSelector* decider = nullptr) override
+		jvxBitField filter_stateMask = (jvxBitField)JVX_STATE_DONTCARE, AYF::IjvxReferenceSelector* decider = nullptr) override
 	{
 		// If there is a filter, deactivate id return
 		if (filter_descriptor)
@@ -309,7 +309,7 @@ public:
 	// Interface <IjvxConfiguration>
 	// ===================================================================================================
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename = "", jvxInt32 lineno = -1)override
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename = "", jvxInt32 lineno = -1)override
 	{
 		jvxConfigData* datTmp = NULL, * datTmpLoc = NULL, * datTmpOut = NULL;
 		jvxApiValueList datLst;
@@ -424,7 +424,7 @@ public:
 	};
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)override
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)override
 	{
 		jvxSize i, j, k, h;
 		jvxConfigData* datTmp = NULL;

@@ -12,7 +12,7 @@ CjvxOneQueueGateway::~CjvxOneQueueGateway()
 
 jvxErrorType
 CjvxOneQueueGateway::initialize(uMainWindow* ref, packetQueueType tp, jvxSize numberEntriesMax, 
-	jvxSize maxLengthPacket, jvxSize defTimeout_msec, IjvxOnePacketQueue_send* irregularLnk, 
+	jvxSize maxLengthPacket, jvxSize defTimeout_msec, AYF::IjvxOnePacketQueue_send* irregularLnk, 
 	const std::string& nmQueue)
 {
 	association = tp;

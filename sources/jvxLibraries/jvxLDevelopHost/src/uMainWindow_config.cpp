@@ -424,14 +424,14 @@ uMainWindow::get_configuration_specific_ext(jvxCallManagerConfiguration* callCon
 
 void
 uMainWindow::get_configuration_specific(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* cfgProc, jvxConfigData* datTmp1)
+	AYF::IjvxConfigProcessor* cfgProc, jvxConfigData* datTmp1)
 {
 	this->subWidgets.realtimeViewer.props.theWidget->get_configuration(callConf, cfgProc, datTmp1,  this->involvedHost.hHost);
 	this->subWidgets.realtimeViewer.plots.theWidget->get_configuration(callConf, cfgProc, datTmp1, this->involvedHost.hHost);
 }
 
 void
-uMainWindow::put_configuration_specific(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* cfg, jvxConfigData* data,  const char* fName)
+uMainWindow::put_configuration_specific(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* cfg, jvxConfigData* data,  const char* fName)
 {
 	jvxSize i;
 	std::vector<std::string > lst;

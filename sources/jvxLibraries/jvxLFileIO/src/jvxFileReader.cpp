@@ -108,7 +108,7 @@ jvxFileReader::initialize()
 
 jvxErrorType
 jvxFileReader::activate(std::string fName, jvxEndpointClass descrEndpoint, 
-	jvxFileDescriptionEndpoint_open* fileDescr, IjvxThreads* threadHdl)
+	jvxFileDescriptionEndpoint_open* fileDescr, AYF::IjvxThreads* threadHdl)
 {
 	jvxWavReader* hdlReaderW = NULL;
 	jvxErrorType res = JVX_NO_ERROR;

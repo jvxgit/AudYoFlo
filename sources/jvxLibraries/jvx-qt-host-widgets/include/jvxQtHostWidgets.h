@@ -79,7 +79,7 @@ public:
 
 	virtual void createMenues(configureHost_features* host_features_arg,
 		IjvxHost* hHost_arg,
-		IjvxToolsHost* hTools_arg,
+		AYF::IjvxToolsHost* hTools_arg,
 		QMenu* menuConfiguration_arg,
 		jvxComponentIdentification* tpAll_arg,
 		jvxBool* skipStateSelected_arg,

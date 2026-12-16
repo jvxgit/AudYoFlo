@@ -121,7 +121,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION iterator_chain(IjvxConnectionIterator** it) override;
 
 	virtual void get_configuration_local(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section)override;
+		AYF::IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section)override;
 	virtual jvxErrorType create_bridge_check()override;
 	virtual IjvxConnectionMaster* get_master_ref()override;
 	virtual jvxErrorType remove_bridge_local(jvxSize unique_id)override;
@@ -136,11 +136,11 @@ public:
 	// ===============================================================================
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename = "", jvxInt32 lineno = -1) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
 
 	// ===============================================================================
 

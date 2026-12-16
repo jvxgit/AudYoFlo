@@ -508,7 +508,7 @@ CrealtimeViewer::newText_name()
 }
 
 jvxErrorType
-CrealtimeViewer::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost)
+CrealtimeViewer::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost)
 {
 	std::string postfix = "";
 	switch (this->configurationType)
@@ -529,7 +529,7 @@ CrealtimeViewer::get_configuration(jvxCallManagerConfiguration* callConf, IjvxCo
 };
 
 jvxErrorType
-CrealtimeViewer::put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost, const char* fName, int lineno, std::vector<std::string>& warnings)
+CrealtimeViewer::put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost, const char* fName, int lineno, std::vector<std::string>& warnings)
 {
 	std::string postfix = "";
 	switch (this->configurationType)

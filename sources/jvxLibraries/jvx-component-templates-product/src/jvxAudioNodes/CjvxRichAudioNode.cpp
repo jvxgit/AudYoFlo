@@ -159,7 +159,7 @@ CjvxRichAudioNode::deactivate()
 }
 
 jvxErrorType
-CjvxRichAudioNode::put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxRichAudioNode::put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
                                      jvxHandle* sectionToContainAllSubsectionsForMe, 
                                      const char* filename,
                                      jvxInt32 lineno)
@@ -179,7 +179,7 @@ CjvxRichAudioNode::put_configuration(jvxCallManagerConfiguration* callConf, Ijvx
 }
 
 jvxErrorType
-CjvxRichAudioNode::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxRichAudioNode::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
                                      jvxHandle* sectionWhereToAddAllSubsections)
 {
     jvxErrorType res = AYF::CjvxAudioNode::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);

@@ -351,8 +351,8 @@ private:
 public:
 
 	textProcessor_core(){};
-	bool scanInputFromIr(jvxConfigData* theMainSection, IjvxConfigProcessor* theReader, std::string& purefilenameOutput, jvxBool pluginSupportMode, const std::string& assocClassName);
-	bool processOneGroupSection(jvxConfigData* theContent, std::string prefix, IjvxConfigProcessor* theReader, onePropertyElement& theGroup, 
+	bool scanInputFromIr(jvxConfigData* theMainSection, AYF::IjvxConfigProcessor* theReader, std::string& purefilenameOutput, jvxBool pluginSupportMode, const std::string& assocClassName);
+	bool processOneGroupSection(jvxConfigData* theContent, std::string prefix, AYF::IjvxConfigProcessor* theReader, onePropertyElement& theGroup, 
 		const std::vector<std::string>& lstPrefixes, std::vector<oneCallback>& lstCallbacks, propertiesPassThrough* passthrough,
 		jvxBool pluginSupportMode, jvxSize groupidArg);
 

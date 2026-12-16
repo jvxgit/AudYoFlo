@@ -300,10 +300,10 @@ public:
 	// =====================================================================
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration_ext(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration_ext(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename, jvxInt32 lineno) override;
 
@@ -376,12 +376,12 @@ public:
 		const char* sec_name,
 		jvxConfigData** secDat,
 		set_markers& oneSet,
-		IjvxConfigProcessor* processor);
+		AYF::IjvxConfigProcessor* processor);
 
 	void read_single_marker(
 		jvxConfigData* secDatArg,
 		set_markers& oneSet,
-		IjvxConfigProcessor* processor);
+		AYF::IjvxConfigProcessor* processor);
 
 	void trigger_proc_equalizer(IjvxQtAcousticMeasurement_process* proc, jvxSize tagId);
 	void trigger_proc_pass2ir(IjvxQtAcousticMeasurement_process* proc, jvxSize tagId);

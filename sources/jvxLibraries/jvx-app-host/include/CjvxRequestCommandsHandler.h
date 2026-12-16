@@ -76,7 +76,7 @@ public:
 	struct
 	{
 		AYF::IjvxObject* obj = nullptr;
-		IjvxLogRemoteHandler* hdl = nullptr;
+		AYF::IjvxLogRemoteHandler* hdl = nullptr;
 	} log_stream;
 
 	JVX_THREAD_ID mainThreadId = JVX_THREAD_ID_INVALID;

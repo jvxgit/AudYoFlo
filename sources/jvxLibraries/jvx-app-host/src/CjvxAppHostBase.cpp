@@ -265,7 +265,7 @@ JVX_APPHOST_CLASSNAME::shutdownHostFactory(jvxApiString* errorMessage, jvxHandle
 		// If we have received the pointers from the component, release it.
 		if (if_report_automate_ || if_autoconnect_)
 		{
-			IjvxToolsHost* tools = nullptr;
+			AYF::IjvxToolsHost* tools = nullptr;
 			involvedHost.hHost->request_hidden_interface(JVX_INTERFACE_TOOLS_HOST, reinterpret_cast<jvxHandle**>(&tools));
 			if (tools)
 			{
@@ -625,7 +625,7 @@ JVX_APPHOST_CLASSNAME::on_components_before_configure()
 		}
 		if(!modSelectionStringAutomate.empty())
 		{
-			IjvxToolsHost* tools = nullptr;
+			AYF::IjvxToolsHost* tools = nullptr;
 			involvedHost.hHost->request_hidden_interface(JVX_INTERFACE_TOOLS_HOST, reinterpret_cast<jvxHandle**>(&tools));
 			if (tools)
 			{
@@ -819,7 +819,7 @@ jvxErrorType
 JVX_APPHOST_CLASSNAME::on_components_stop()
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxToolsHost* tools = nullptr;
+	AYF::IjvxToolsHost* tools = nullptr;
 
 	// First part
 	onComponentsConfigured = false;

@@ -228,9 +228,9 @@ private:
 
 	struct
 	{
-		IjvxToolsHost* theToolsHost;
+		AYF::IjvxToolsHost* theToolsHost;
 		AYF::IjvxObject* theDataLogger_obj;
-		IjvxDataLogger* theDataLogger_hdl;
+		AYF::IjvxDataLogger* theDataLogger_hdl;
 		jvxByte** fldWrite_rawaudio;
 		jvxSize* idxWrite_rawaudio;
 		jvxByte* fldWrite_timing;
@@ -257,12 +257,12 @@ public:
 		const jvx::propertyDetail::CjvxTranferDetail& trans)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 								     jvxHandle* sectionToContainAllSubsectionsForMe,
 								     const char* filename = "",
 								     jvxInt32 lineno = -1)override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 								     jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION is_ready(jvxBool* suc, jvxApiString* reasonIfNot)override;

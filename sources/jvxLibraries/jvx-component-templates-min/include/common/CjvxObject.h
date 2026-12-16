@@ -62,7 +62,7 @@ protected:
 		std::string theErrordescr;
 
 		// The following references are typically set in the objects activate function, CjvxObject.cpp, CjvxObject::_activate()
-		IjvxToolsHost* theToolsHost = nullptr;	
+		AYF::IjvxToolsHost* theToolsHost = nullptr;	
 		AYF::IjvxUniqueId* theUniqueId = nullptr;
 		IjvxReport* theReport = nullptr;
 

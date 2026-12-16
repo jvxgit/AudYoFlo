@@ -322,14 +322,14 @@ jvxLibHost::command_line_read_specific(AYF::IjvxCommandLine* cmdLine)
 
 void 
 jvxLibHost::get_configuration_specific(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* cfg, jvxConfigData* data)
+	AYF::IjvxConfigProcessor* cfg, jvxConfigData* data)
 {
 	// Forward towards GUI host
 }
 
 void 
 jvxLibHost::put_configuration_specific(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* cfg, jvxConfigData* data, const char* fName)
+	AYF::IjvxConfigProcessor* cfg, jvxConfigData* data, const char* fName)
 {
 	// Forward towards GUI host
 }

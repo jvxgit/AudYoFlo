@@ -12,7 +12,7 @@ CjvxThreadController::CjvxThreadController(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLA
 	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected( JVX_COMPONENT_THREADCONTROLLER);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxThreadController*>(this));
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxThreadController*>(this));
 	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	JVX_INITIALIZE_MUTEX(safeAccessLists);
 

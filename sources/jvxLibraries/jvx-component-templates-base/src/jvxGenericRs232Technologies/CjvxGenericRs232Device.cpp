@@ -54,7 +54,7 @@ CjvxGenericRs232Device::~CjvxGenericRs232Device()
 
 
 jvxErrorType
-CjvxGenericRs232Device::put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxGenericRs232Device::put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,  const char* filename, jvxInt32 lineno)
 {
 	jvxSize i;
@@ -72,7 +72,7 @@ CjvxGenericRs232Device::put_configuration(jvxCallManagerConfiguration* callConf,
 }
 
 jvxErrorType
-CjvxGenericRs232Device::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxGenericRs232Device::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	if (_common_set_min.theState >= JVX_STATE_SELECTED)
@@ -249,7 +249,7 @@ CjvxGenericRs232Device::activate_connection_port()
 	jvx_bitSet(cfg.reportEnum, JVX_RS232_REPORT_CONNECTION_ESTABLISHED_SHIFT);
 	jvx_bitSet(cfg.reportEnum, JVX_RS232_REPORT_CONNECTION_STOPPED_SHIFT); // No CTS 
 
-	return this->theConnectionTool->start_port(idDevice, &cfg, JVX_CONNECT_PRIVATE_ARG_TYPE_RS232_CONFIG, static_cast<IjvxConnection_report*>(this));
+	return this->theConnectionTool->start_port(idDevice, &cfg, JVX_CONNECT_PRIVATE_ARG_TYPE_RS232_CONFIG, static_cast<AYF::IjvxConnection_report*>(this));
 }
 
 jvxErrorType

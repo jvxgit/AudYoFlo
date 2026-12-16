@@ -7055,7 +7055,7 @@ jvxostream::setActive(jvxBool activeArg)
 }
 
 jvxErrorType 
-jvxostream::setReference(IjvxTextLog* theRef, char* theBufferP, jvxSize szBufP)
+jvxostream::setReference(AYF::IjvxTextLog* theRef, char* theBufferP, jvxSize szBufP)
 {
 	if (theStat != JVX_STATE_NONE)
 	{

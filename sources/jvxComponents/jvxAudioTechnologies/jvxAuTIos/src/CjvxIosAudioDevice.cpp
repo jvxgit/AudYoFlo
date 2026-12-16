@@ -722,7 +722,7 @@ CjvxIosAudioDevice::set_property(jvxCallManagerProperties* callGate,
 
 jvxErrorType
 CjvxIosAudioDevice::put_configuration(jvxCallManagerConfiguration* callConf, 
-		IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe, 
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe, 
 		const char* filename, jvxInt32 lineno )
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -773,7 +773,7 @@ CjvxIosAudioDevice::put_configuration(jvxCallManagerConfiguration* callConf,
 
 jvxErrorType
 CjvxIosAudioDevice::get_configuration(jvxCallManagerConfiguration* callConf, 
-    	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+    	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
     // Write all parameters from base class
 	AYF::CjvxAudioDevice::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
