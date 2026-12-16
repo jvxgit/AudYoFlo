@@ -24,6 +24,8 @@ if(CMAKE_HOST_WIN32)
 	set(fftw_libd "${fftw_libdir}/libfftw3.${JVX_LIB_FILE_EXTENSION}")
 	message("Trying to build fftw, look for libraries in ${fftw_libdir}")
 	if(NOT EXISTS "${fftw_libf}" OR NOT EXISTS "${fftw_libd}")
+	
+		# message(FATAL_ERROR "Stop hier: <${JVX_OS}>!")
 		if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${targetfolder}")
 
 			message("fftw-3.3 sub project not available. Starting script to download it.")
@@ -38,12 +40,12 @@ if(CMAKE_HOST_WIN32)
 		endif()
 
 		# This builds fftw and fftw3f. ADDITIONAL_FEATURE_TOKENS_CMAKE_THIRD_PARTY may contain build information for cross compilation
-		if(${JVX_OS} MATCHES "android")
+		if(${JVX_OS} MATCHES "Android")
 			message("Android Target, building fftw in <${CMAKE_CURRENT_SOURCE_DIR}/${targetfolder}/${archtoken}>")
 			message("compile_android_win.bat ${archtoken} ${CMAKE_BUILD_TYPE} ${targetfolder} ${ADDITIONAL_FEATURE_TOKENS_CMAKE_THIRD_PARTY}")
 			execute_process(COMMAND cmd /c "compile_android_win.bat ${archtoken} ${CMAKE_BUILD_TYPE} ${targetfolder} ${ADDITIONAL_FEATURE_TOKENS_CMAKE_THIRD_PARTY}" WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/build
 				RESULT_VARIABLE fftw_result)
-
+			
 		else() # DSpace target!!
 			message("DSpace Target, building fftw in <${CMAKE_CURRENT_SOURCE_DIR}/${targetfolder}/${archtoken}>")
 
@@ -62,7 +64,7 @@ if(CMAKE_HOST_WIN32)
 
 		# The scripts' exit codes only reflect their last step, so also check that both libraries were produced
 		if(NOT fftw_result EQUAL 0 OR NOT EXISTS "${fftw_libf}" OR NOT EXISTS "${fftw_libd}")
-			message(FATAL_ERROR "Building fftw failed (exit code ${fftw_result}), libraries missing in <${fftw_libdir}>. "
+			message(FATAL_ERROR "Building fftw failed (exit code ${fftw_result}), library <${fftw_libf}> or <${fftw_libd}>  missing in <${fftw_libdir}>. "
 				"Remove <${CMAKE_CURRENT_SOURCE_DIR}/${targetfolder}/${archtoken}> and check the output above.")
 		endif()
 	else()

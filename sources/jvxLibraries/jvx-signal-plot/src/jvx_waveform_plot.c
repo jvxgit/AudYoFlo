@@ -1,3 +1,4 @@
+#include <math.h>
 #include "jvx_waveform_plot.h"
 
 typedef struct
