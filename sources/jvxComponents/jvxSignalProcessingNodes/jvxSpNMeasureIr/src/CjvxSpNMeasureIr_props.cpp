@@ -503,7 +503,7 @@ void
 CjvxSpNMeasureIr::read_result(const std::string fName, jvxBool& updateUi)
 {
 	oneMeasurementResult oneResult;
-	IjvxRtAudioFileReader* theReader = NULL;
+	AYF::IjvxRtAudioFileReader* theReader = NULL;
 	AYF::IjvxConfigProcessor* confHdl = NULL;
 	AYF::IjvxObject* confObj = NULL;
 	AYF::IjvxObject* readObj = NULL;

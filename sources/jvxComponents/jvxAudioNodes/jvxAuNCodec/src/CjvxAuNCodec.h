@@ -17,7 +17,7 @@ private:
 	typedef struct
 	{
 		AYF::IjvxObject* codecObj;
-		IjvxAudioCodec* theCodec;
+		AYF::IjvxAudioCodec* theCodec;
 		std::string description;
 		std::string descriptor;
 		jvxSize id;
@@ -26,8 +26,8 @@ private:
 	typedef struct
 	{
 		jvxData* inputBuffer;
-		IjvxAudioEncoder* theEncoder;
-		IjvxAudioDecoder* theDecoder;
+		AYF::IjvxAudioEncoder* theEncoder;
+		AYF::IjvxAudioDecoder* theDecoder;
 		AYF::IjvxProperties* theEncProps;
 		AYF::IjvxProperties* theDecProps;
 		AYF::IjvxObject* theEncObj;
@@ -47,8 +47,8 @@ private:
 		jvxLinkDataDescriptor descr_encoder_in;
 		jvxLinkDataDescriptor descr_decoder_out;
 		jvxState stat;
-		IjvxAudioEncoder* theEncoder;
-		IjvxAudioDecoder* theDecoder;
+		AYF::IjvxAudioEncoder* theEncoder;
+		AYF::IjvxAudioDecoder* theDecoder;
 		oneConnectionLane()
 		{
 			micro_connection = NULL;

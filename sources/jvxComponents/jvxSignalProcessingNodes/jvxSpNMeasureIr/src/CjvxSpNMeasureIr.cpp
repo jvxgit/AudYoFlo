@@ -408,7 +408,7 @@ CjvxSpNMeasureIr::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 		}
 
 		AYF::IjvxObject* theWriterObj = NULL;
-		IjvxRtAudioFileWriter* 	theWriterHdl = NULL;
+		AYF::IjvxRtAudioFileWriter* 	theWriterHdl = NULL;
 		_common_set.theToolsHost->instance_tool(JVX_COMPONENT_RT_AUDIO_FILE_WRITER, &theWriterObj, 0, NULL);
 
 		if (theWriterObj)

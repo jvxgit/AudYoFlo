@@ -6,13 +6,13 @@
 namespace AyfConnection
 {
 	template <class T>
-	class CayfAuNConnection : public T, public AYF::IjvxPropertyExtender, public IjvxPropertyExtenderChainControl
+	class CayfAuNConnection : public T, public AYF::IjvxPropertyExtender, public AYF::IjvxPropertyExtenderChainControl
 	{
 	protected:
 		AyfConnection::CayfConnection theConnection;
 		std::list<AyfConnection::CayfConnectionComponent> lstMods;
 		jvxSize uid = 1;
-		IayfConnectionStateSwitchNode* stateSwitchHandler = nullptr;
+		AYF::IayfConnectionStateSwitchNode* stateSwitchHandler = nullptr;
 		jvxBool isFlexibleConnection = false;
 		std::string nmProcess = "simple-connection-chain";
 		std::string descrProcess = "Simple Connection";
@@ -61,7 +61,7 @@ namespace AyfConnection
 			return res;
 		};
 
-		virtual jvxErrorType JVX_CALLINGCONVENTION set_stateswitch_node_handler(IayfConnectionStateSwitchNode* ssCb) override
+		virtual jvxErrorType JVX_CALLINGCONVENTION set_stateswitch_node_handler(AYF::IayfConnectionStateSwitchNode* ssCb) override
 		{
 			stateSwitchHandler = ssCb;
 			return JVX_NO_ERROR;

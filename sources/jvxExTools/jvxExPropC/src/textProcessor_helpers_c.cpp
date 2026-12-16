@@ -4531,7 +4531,7 @@ textProcessor_core::produceOutput_c_AudioPluginIds(
 	out << "#ifdef JVX_WITHPLUGIN_EXTENDER" << std::endl;
 
 	out << "\t// Function to register input and output properties"  << std::endl;
-	out << "\tinline jvxErrorType plugins_extender_register(IjvxPropertyExtenderStreamAudioPlugin* plugExt, IjvxAudioPluginReport* rep)" << std::endl;
+	out << "\tinline jvxErrorType plugins_extender_register(AYF::IjvxPropertyExtenderStreamAudioPlugin* plugExt, AYF::IjvxAudioPluginReport* rep)" << std::endl;
 	out << "\t{" << std::endl;
 	out << "\t\tjvxErrorType res = JVX_NO_ERROR;" << std::endl;
 	out << "\t\tassert(rep);" << std::endl;
@@ -4573,7 +4573,7 @@ textProcessor_core::produceOutput_c_AudioPluginIds(
 	out << std::endl;
 
 	out << "\t// Function to unregister input and output properties" << std::endl;
-	out << "\tinline jvxErrorType plugins_extender_unregister(IjvxPropertyExtenderStreamAudioPlugin* plugExt, IjvxAudioPluginReport* rep)" << std::endl;
+	out << "\tinline jvxErrorType plugins_extender_unregister(AYF::IjvxPropertyExtenderStreamAudioPlugin* plugExt, AYF::IjvxAudioPluginReport* rep)" << std::endl;
 	out << "\t{" << std::endl;
 	out << "\t\tjvxErrorType res = JVX_NO_ERROR;" << std::endl;
 	out << "\t\tassert(rep);" << std::endl;

@@ -1,7 +1,7 @@
 #include "ayf-hrtf-tools.h"
 
 void
-CayfConnectToHrtfDispenser::try_obtain_reference_hrtfdispenser(AYF::IjvxToolsHost* tHost, std::function<void(IjvxPropertyExtenderHrtfDispenser* pExt)> onPropObtained)
+CayfConnectToHrtfDispenser::try_obtain_reference_hrtfdispenser(AYF::IjvxToolsHost* tHost, std::function<void(AYF::IjvxPropertyExtenderHrtfDispenser* pExt)> onPropObtained)
 {
 	if (propExtProvide == nullptr)
 	{
@@ -22,7 +22,7 @@ CayfConnectToHrtfDispenser::try_obtain_reference_hrtfdispenser(AYF::IjvxToolsHos
 					if (propExt)
 					{
 						// Here we obtain the property extender interface and the extender chain control interface
-						propExtProvide = castPropIfExtender< IjvxPropertyExtenderHrtfDispenser>(propExt);
+						propExtProvide = castPropIfExtender< AYF::IjvxPropertyExtenderHrtfDispenser>(propExt);
 
 						if (propExtProvide && onPropObtained)
 						{

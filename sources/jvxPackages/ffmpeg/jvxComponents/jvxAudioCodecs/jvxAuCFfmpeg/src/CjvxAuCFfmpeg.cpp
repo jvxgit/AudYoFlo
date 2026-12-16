@@ -10,7 +10,7 @@ CjvxAuCFfmpegAudioCodec::CjvxAuCFfmpegAudioCodec(JVX_CONSTRUCTOR_ARGUMENTS_MACRO
 }
 
 jvxErrorType
-CjvxAuCFfmpegAudioCodec::request_encoder(IjvxAudioEncoder** encoder_on_return)
+CjvxAuCFfmpegAudioCodec::request_encoder(AYF::IjvxAudioEncoder** encoder_on_return)
 {
 	if (encoder_on_return)
 	{
@@ -30,7 +30,7 @@ CjvxAuCFfmpegAudioCodec::request_encoder(IjvxAudioEncoder** encoder_on_return)
 }
 
 jvxErrorType
-CjvxAuCFfmpegAudioCodec::request_decoder(IjvxAudioDecoder** decoder_on_return)
+CjvxAuCFfmpegAudioCodec::request_decoder(AYF::IjvxAudioDecoder** decoder_on_return)
 {
 	if (decoder_on_return)
 	{

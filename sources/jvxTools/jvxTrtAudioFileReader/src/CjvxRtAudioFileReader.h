@@ -6,7 +6,7 @@
 #include "common/CjvxObject.h"
 #include "jvxFileReader.h"
 
-class CjvxRtAudioFileReader : public IjvxRtAudioFileReader, public AYF::CjvxObject, private jvxFileReader
+class CjvxRtAudioFileReader : public AYF::IjvxRtAudioFileReader, public AYF::CjvxObject, private jvxFileReader
 {
 protected:
 	struct

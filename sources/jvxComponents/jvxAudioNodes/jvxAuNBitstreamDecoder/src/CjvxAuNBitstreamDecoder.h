@@ -14,10 +14,10 @@
 
 class CjvxAuNBitstreamDecoder: 
 	public JVX_LOCAL_BASE_CLASS,
-	public IayfConnectionStateSwitchNode,
+	public AYF::IayfConnectionStateSwitchNode,
 	public genBitstreamDecoder_node,
 	// public AYF::IjvxPropertyExtender, <- already implemented!!
-	public IjvxPropertyExtenderSimpleToolsHostInstall,
+	public AYF::IjvxPropertyExtenderSimpleToolsHostInstall,
 	public genBitstreamDecoder_node_select
 {
 private:
@@ -45,13 +45,13 @@ private:
 	jvxBiStreamClass theBstreamClass = jvxBiStreamClass::JVX_AUDIO_BITSTREAM_NONE;
 	audio_params_wav params_wav;
 
-	std::map<jvxSize, refComp<IjvxAudioCodec> > lstCodecInstances;
+	std::map<jvxSize, refComp<AYF::IjvxAudioCodec> > lstCodecInstances;
 	jvxSize id_selected = JVX_SIZE_UNSELECTED;
 
 	std::string config_token;
 
-	IjvxAudioCodec* ptrCodec = nullptr;
-	IjvxAudioDecoder* theDecoder = nullptr;
+	AYF::IjvxAudioCodec* ptrCodec = nullptr;
+	AYF::IjvxAudioDecoder* theDecoder = nullptr;
 	AYF::IjvxProperties* theDecoderProps = nullptr;
 
 	jvxSize uIdl = JVX_SIZE_UNSELECTED;
@@ -59,7 +59,7 @@ private:
 	jvxLinkDataDescriptor decoderDescrIn;
 	jvxLinkDataDescriptor decoderDescrOut;
 
-	IjvxPropertyExtenderSimpleToolsHost* registeredToolsHost = nullptr;
+	AYF::IjvxPropertyExtenderSimpleToolsHost* registeredToolsHost = nullptr;
 
 public:
 
@@ -106,7 +106,7 @@ public:
 	virtual jvxErrorType prop_extender_specialization(jvxHandle** prop_extender, jvxPropertyExtenderType tp)override;
 
 	// Interface IjvxPropertyExtenderSimpleToolsHostInstall
-	virtual jvxErrorType install(IjvxPropertyExtenderSimpleToolsHost* installThis) override;
-	virtual jvxErrorType uninstall(IjvxPropertyExtenderSimpleToolsHost* uninstallThis) override;
+	virtual jvxErrorType install(AYF::IjvxPropertyExtenderSimpleToolsHost* installThis) override;
+	virtual jvxErrorType uninstall(AYF::IjvxPropertyExtenderSimpleToolsHost* uninstallThis) override;
 
 };

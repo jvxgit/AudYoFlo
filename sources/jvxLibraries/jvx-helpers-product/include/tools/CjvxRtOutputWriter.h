@@ -12,7 +12,7 @@ class CjvxRtOutputWriter
 protected:
 	std::string fNamePrefix;
 	JVX_MUTEX_HANDLE lock;
-	IjvxRtAudioFileWriter* writer;
+	AYF::IjvxRtAudioFileWriter* writer;
 	AYF::IjvxObject* writer_obj;
 	jvxSize buffersize;
 	jvxSize samplerate;

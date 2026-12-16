@@ -10,8 +10,8 @@ class CjvxAuCFfmpegAudioCodec : public AYF::CjvxAudioCodec
 public:
 	CjvxAuCFfmpegAudioCodec(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE);
 
-	jvxErrorType request_encoder(IjvxAudioEncoder** encoder_on_return);
-	jvxErrorType request_decoder(IjvxAudioDecoder** decoder_on_return);
+	jvxErrorType request_encoder(AYF::IjvxAudioEncoder** encoder_on_return);
+	jvxErrorType request_decoder(AYF::IjvxAudioDecoder** decoder_on_return);
 };
 
 #endif

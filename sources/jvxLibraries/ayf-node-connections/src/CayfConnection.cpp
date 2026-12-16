@@ -243,7 +243,7 @@ namespace AyfConnection
 
 	jvxErrorType
 		CayfConnection::init_connect(const CayfConnectionConfig& cfgArg,
-			IayfConnectionStateSwitchNode* cbSs , jvxSize idConnDependsOn, jvxBool fwdTestChain,
+			AYF::IayfConnectionStateSwitchNode* cbSs , jvxSize idConnDependsOn, jvxBool fwdTestChain,
 			jvxBool allowSeqCtrlArg)
 	{
 		cfg = cfgArg;

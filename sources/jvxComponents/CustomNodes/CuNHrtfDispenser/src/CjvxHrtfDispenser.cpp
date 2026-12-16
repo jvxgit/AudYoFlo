@@ -161,7 +161,7 @@ CjvxHrtfDispenser::prop_extender_specialization(jvxHandle** prop_extender, jvxPr
 	switch (tp)
 	{
 	case jvxPropertyExtenderType::JVX_PROPERTY_EXTENDER_HRTF_DISPENSER:
-		JVX_PTR_SAFE_ASSIGN(prop_extender, reinterpret_cast<jvxHandle*>(static_cast<IjvxPropertyExtenderHrtfDispenser*>(theDispenser)));
+		JVX_PTR_SAFE_ASSIGN(prop_extender, reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxPropertyExtenderHrtfDispenser*>(theDispenser)));
 		return JVX_NO_ERROR;
 	default:
 		break;

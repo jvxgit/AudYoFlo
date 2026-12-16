@@ -3,7 +3,7 @@
 
 #include "common/CjvxObject.h"
 
-class CjvxDataConverter: public IjvxDataConverter, public AYF::CjvxObject
+class CjvxDataConverter: public AYF::IjvxDataConverter, public AYF::CjvxObject
 {
 public:
 

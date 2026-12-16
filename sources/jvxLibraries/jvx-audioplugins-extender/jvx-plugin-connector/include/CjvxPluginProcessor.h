@@ -13,7 +13,7 @@
 
 #include "CayfConnection.h"
 
-class CjvxPluginProcessor: public IjvxAudioPluginRuntime
+class CjvxPluginProcessor: public AYF::IjvxAudioPluginRuntime
 {
 protected:
 	class oneComponentDescriptor
@@ -42,7 +42,7 @@ protected:
 	jvxLinkDataDescriptor descr_conn_out;
 	std::list< oneComponentDescriptor> registeredComponents;
 
-	IjvxPropertyExtenderStreamAudioPlugin* theExtender = nullptr;
+	AYF::IjvxPropertyExtenderStreamAudioPlugin* theExtender = nullptr;
 
 	struct
 	{
@@ -80,7 +80,7 @@ public:
 
 	// =====================================================================
 
-	jvxErrorType initialize(IjvxPropertyExtenderStreamAudioPlugin* extender);
+	jvxErrorType initialize(AYF::IjvxPropertyExtenderStreamAudioPlugin* extender);
 	jvxErrorType terminate();
 
 	jvxErrorType add_config_text(const std::string& config, const std::string& text);

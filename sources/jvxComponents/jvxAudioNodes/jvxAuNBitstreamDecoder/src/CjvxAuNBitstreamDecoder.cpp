@@ -75,7 +75,7 @@ CjvxAuNBitstreamDecoder::prop_extender_specialization(jvxHandle** prop_extender,
 	case jvxPropertyExtenderType::JVX_PROPERTY_EXTENDER_SIMPLE_TOOLS_HOST:
 		if (prop_extender)
 		{
-			*prop_extender = static_cast<IjvxPropertyExtenderSimpleToolsHostInstall*>(this);
+			*prop_extender = static_cast<AYF::IjvxPropertyExtenderSimpleToolsHostInstall*>(this);
 		}
 		res = JVX_NO_ERROR;
 		break;
@@ -86,7 +86,7 @@ CjvxAuNBitstreamDecoder::prop_extender_specialization(jvxHandle** prop_extender,
 };
 
 jvxErrorType
-CjvxAuNBitstreamDecoder::install(IjvxPropertyExtenderSimpleToolsHost* installThis)
+CjvxAuNBitstreamDecoder::install(AYF::IjvxPropertyExtenderSimpleToolsHost* installThis)
 {
 	jvxErrorType res = JVX_ERROR_DUPLICATE_ENTRY;
 	if (registeredToolsHost == nullptr)
@@ -98,7 +98,7 @@ CjvxAuNBitstreamDecoder::install(IjvxPropertyExtenderSimpleToolsHost* installThi
 }
 
 jvxErrorType
-CjvxAuNBitstreamDecoder::uninstall(IjvxPropertyExtenderSimpleToolsHost* uninstallThis)
+CjvxAuNBitstreamDecoder::uninstall(AYF::IjvxPropertyExtenderSimpleToolsHost* uninstallThis)
 {
 	jvxErrorType res = JVX_ERROR_ELEMENT_NOT_FOUND;
 	if (registeredToolsHost == uninstallThis)
@@ -124,8 +124,8 @@ CjvxAuNBitstreamDecoder::activate()
 			registeredToolsHost->number_tools(JVX_COMPONENT_AUDIO_CODEC, &num);
 			for (i = 0; i < num; i++)
 			{
-				refComp<IjvxAudioCodec> retI;
-				retI = reqInstTool<IjvxAudioCodec, IjvxPropertyExtenderSimpleToolsHost>(registeredToolsHost, JVX_COMPONENT_AUDIO_CODEC, i);
+				refComp<AYF::IjvxAudioCodec> retI;
+				retI = reqInstTool<AYF::IjvxAudioCodec, AYF::IjvxPropertyExtenderSimpleToolsHost>(registeredToolsHost, JVX_COMPONENT_AUDIO_CODEC, i);
 				if (retI.cpPtr)
 				{
 					lstCodecInstances[i] = retI;
@@ -137,8 +137,8 @@ CjvxAuNBitstreamDecoder::activate()
 			_common_set.theToolsHost->number_tools(JVX_COMPONENT_AUDIO_CODEC, &num);
 			for (i = 0; i < num; i++)
 			{
-				refComp<IjvxAudioCodec> retI;
-				retI = reqInstTool<IjvxAudioCodec, AYF::IjvxToolsHost>(_common_set.theToolsHost, JVX_COMPONENT_AUDIO_CODEC, i);
+				refComp<AYF::IjvxAudioCodec> retI;
+				retI = reqInstTool<AYF::IjvxAudioCodec, AYF::IjvxToolsHost>(_common_set.theToolsHost, JVX_COMPONENT_AUDIO_CODEC, i);
 				if (retI.cpPtr)
 				{
 					lstCodecInstances[i] = retI;
@@ -181,16 +181,16 @@ CjvxAuNBitstreamDecoder::deactivate()
 		if (registeredToolsHost)
 		{
 			// Release all codecs
-			for (std::pair<jvxSize, refComp<IjvxAudioCodec>> elm : lstCodecInstances)
+			for (std::pair<jvxSize, refComp<AYF::IjvxAudioCodec>> elm : lstCodecInstances)
 			{
-				retInstTool<IjvxAudioCodec, IjvxPropertyExtenderSimpleToolsHost>(registeredToolsHost, JVX_COMPONENT_AUDIO_CODEC, elm.second, elm.first);
+				retInstTool<AYF::IjvxAudioCodec, AYF::IjvxPropertyExtenderSimpleToolsHost>(registeredToolsHost, JVX_COMPONENT_AUDIO_CODEC, elm.second, elm.first);
 			}
 		}
 		else if (_common_set.theToolsHost)
 		{
-			for (std::pair<jvxSize, refComp<IjvxAudioCodec>> elm : lstCodecInstances)
+			for (std::pair<jvxSize, refComp<AYF::IjvxAudioCodec>> elm : lstCodecInstances)
 			{
-				retInstTool<IjvxAudioCodec, AYF::IjvxToolsHost>(_common_set.theToolsHost, JVX_COMPONENT_AUDIO_CODEC, elm.second, elm.first);
+				retInstTool<AYF::IjvxAudioCodec, AYF::IjvxToolsHost>(_common_set.theToolsHost, JVX_COMPONENT_AUDIO_CODEC, elm.second, elm.first);
 			}
 		}
 
@@ -229,7 +229,7 @@ CjvxAuNBitstreamDecoder::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 		if (theDecoder == nullptr)
 		{
 			id_selected = JVX_SIZE_UNSELECTED;
-			for (std::pair<jvxSize, refComp<IjvxAudioCodec> > elm : lstCodecInstances)
+			for (std::pair<jvxSize, refComp<AYF::IjvxAudioCodec> > elm : lstCodecInstances)
 			{
 				jvxApiString astr;
 				jvxBool compr = false;

@@ -45,14 +45,14 @@ public:
 };
 
 class CjvxAuNBinauralRender : public AYF::CjvxBareNode1ioRearrange, 
-	public AYF::IjvxPropertyExtender, public IjvxPropertyExtenderSpatialDirectionDirect,
-	public IjvxPropertyExtenderHrtfDispenser_report, public AYF::IjvxThreads_report,
+	public AYF::IjvxPropertyExtender, public AYF::IjvxPropertyExtenderSpatialDirectionDirect,
+	public AYF::IjvxPropertyExtenderHrtfDispenser_report, public AYF::IjvxThreads_report,
 	public genBinauralRender_node
 {
 private:
 
 	// This pointer reference should be non-null on state ACTIVE and higher - it is set in state SELECTED
-	IjvxPropertyExtenderHrtfDispenser* theHrtfDispenser = nullptr;
+	AYF::IjvxPropertyExtenderHrtfDispenser* theHrtfDispenser = nullptr;
 
 	// Property containing azimuth (first array element) and inclination angle (second element) of rendered source.
 	jvxData source_direction_angles_deg_set[2] = { 0.0, 90.0 };

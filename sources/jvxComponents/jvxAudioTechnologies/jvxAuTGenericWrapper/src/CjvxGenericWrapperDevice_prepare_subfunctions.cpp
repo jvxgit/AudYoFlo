@@ -1409,8 +1409,8 @@ CjvxGenericWrapperDevice::prepare_inputprocessing()
 			assert(processingControl.computedParameters.form_hw == processingControl.computedParameters.form_sw);
 			// *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  *
 			// Allocate resamplers
-			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.resamplersIn_hdl, IjvxResampler*, processingControl.inProc.params_fixed_runtime.chanshw_in);
-			memset(proc_fields.resamplersIn_hdl, 0, sizeof(IjvxResampler*)*processingControl.inProc.params_fixed_runtime.chanshw_in);
+			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.resamplersIn_hdl, AYF::IjvxResampler*, processingControl.inProc.params_fixed_runtime.chanshw_in);
+			memset(proc_fields.resamplersIn_hdl, 0, sizeof(AYF::IjvxResampler*)*processingControl.inProc.params_fixed_runtime.chanshw_in);
 			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.resamplersIn_obj, AYF::IjvxObject*, processingControl.inProc.params_fixed_runtime.chanshw_in);
 			memset(proc_fields.resamplersIn_obj, 0, sizeof(AYF::IjvxObject*)*processingControl.inProc.params_fixed_runtime.chanshw_in);
 			// *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  *
@@ -1477,8 +1477,8 @@ CjvxGenericWrapperDevice::prepare_inputprocessing()
 
 			// *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  *
 			// Allocate resamplers
-			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.resamplersIn_hdl, IjvxResampler*, processingControl.inProc.params_fixed_runtime.chanshw_in);
-			memset(proc_fields.resamplersIn_hdl, 0, sizeof(IjvxResampler*)*processingControl.inProc.params_fixed_runtime.chanshw_in);
+			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.resamplersIn_hdl, AYF::IjvxResampler*, processingControl.inProc.params_fixed_runtime.chanshw_in);
+			memset(proc_fields.resamplersIn_hdl, 0, sizeof(AYF::IjvxResampler*)*processingControl.inProc.params_fixed_runtime.chanshw_in);
 			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.resamplersIn_obj, AYF::IjvxObject*, processingControl.inProc.params_fixed_runtime.chanshw_in);
 			memset(proc_fields.resamplersIn_obj, 0, sizeof(AYF::IjvxObject*)*processingControl.inProc.params_fixed_runtime.chanshw_in);
 			// *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  *
@@ -1561,8 +1561,8 @@ CjvxGenericWrapperDevice::prepare_inputprocessing()
 
 			// *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  *
 			// Allocate converters
-			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.convertersIn_hdl, IjvxDataConverter*, processingControl.inProc.params_fixed_runtime.chanshw_in);
-			memset(proc_fields.convertersIn_hdl, 0, sizeof(IjvxDataConverter*)*processingControl.inProc.params_fixed_runtime.chanshw_in);
+			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.convertersIn_hdl, AYF::IjvxDataConverter*, processingControl.inProc.params_fixed_runtime.chanshw_in);
+			memset(proc_fields.convertersIn_hdl, 0, sizeof(AYF::IjvxDataConverter*)*processingControl.inProc.params_fixed_runtime.chanshw_in);
 			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.convertersIn_obj, AYF::IjvxObject*, processingControl.inProc.params_fixed_runtime.chanshw_in);
 			memset(proc_fields.convertersIn_obj, 0, sizeof(AYF::IjvxObject*)*processingControl.inProc.params_fixed_runtime.chanshw_in);
 			// *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  *
@@ -1622,8 +1622,8 @@ CjvxGenericWrapperDevice::prepare_inputprocessing()
 
 			// *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  *
 			// Allocate converters
-			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.convertersIn_hdl, IjvxDataConverter*, processingControl.inProc.params_fixed_runtime.chanshw_in);
-			memset(proc_fields.convertersIn_hdl, 0, sizeof(IjvxDataConverter*)*processingControl.inProc.params_fixed_runtime.chanshw_in);
+			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.convertersIn_hdl, AYF::IjvxDataConverter*, processingControl.inProc.params_fixed_runtime.chanshw_in);
+			memset(proc_fields.convertersIn_hdl, 0, sizeof(AYF::IjvxDataConverter*)*processingControl.inProc.params_fixed_runtime.chanshw_in);
 			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.convertersIn_obj, AYF::IjvxObject*, processingControl.inProc.params_fixed_runtime.chanshw_in);
 			memset(proc_fields.convertersIn_obj, 0, sizeof(AYF::IjvxObject*)*processingControl.inProc.params_fixed_runtime.chanshw_in);
 			// *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  *
@@ -1701,16 +1701,16 @@ CjvxGenericWrapperDevice::prepare_inputprocessing()
 
 			// *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  *
 			// Allocate resamplers
-			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.resamplersIn_hdl, IjvxResampler*, processingControl.inProc.params_fixed_runtime.chanshw_in);
-			memset(proc_fields.resamplersIn_hdl, 0, sizeof(IjvxResampler*)*processingControl.inProc.params_fixed_runtime.chanshw_in);
+			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.resamplersIn_hdl, AYF::IjvxResampler*, processingControl.inProc.params_fixed_runtime.chanshw_in);
+			memset(proc_fields.resamplersIn_hdl, 0, sizeof(AYF::IjvxResampler*)*processingControl.inProc.params_fixed_runtime.chanshw_in);
 			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.resamplersIn_obj, AYF::IjvxObject*, processingControl.inProc.params_fixed_runtime.chanshw_in);
 			memset(proc_fields.resamplersIn_obj, 0, sizeof(AYF::IjvxObject*)*processingControl.inProc.params_fixed_runtime.chanshw_in);
 			// *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  *
 
 			// *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  *
 			// Allocate converters
-			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.convertersIn_hdl, IjvxDataConverter*, processingControl.inProc.params_fixed_runtime.chanshw_in);
-			memset(proc_fields.convertersIn_hdl, 0, sizeof(IjvxDataConverter*)*processingControl.inProc.params_fixed_runtime.chanshw_in);
+			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.convertersIn_hdl, AYF::IjvxDataConverter*, processingControl.inProc.params_fixed_runtime.chanshw_in);
+			memset(proc_fields.convertersIn_hdl, 0, sizeof(AYF::IjvxDataConverter*)*processingControl.inProc.params_fixed_runtime.chanshw_in);
 			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.convertersIn_obj, AYF::IjvxObject*, processingControl.inProc.params_fixed_runtime.chanshw_in);
 			memset(proc_fields.convertersIn_obj, 0, sizeof(AYF::IjvxObject*)*processingControl.inProc.params_fixed_runtime.chanshw_in);
 			// *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  *
@@ -1800,16 +1800,16 @@ CjvxGenericWrapperDevice::prepare_inputprocessing()
 
 			// *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  *
 			// Allocate resamplers
-			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.resamplersIn_hdl, IjvxResampler*, processingControl.inProc.params_fixed_runtime.chanshw_in);
-			memset(proc_fields.resamplersIn_hdl, 0, sizeof(IjvxResampler*)*processingControl.inProc.params_fixed_runtime.chanshw_in);
+			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.resamplersIn_hdl, AYF::IjvxResampler*, processingControl.inProc.params_fixed_runtime.chanshw_in);
+			memset(proc_fields.resamplersIn_hdl, 0, sizeof(AYF::IjvxResampler*)*processingControl.inProc.params_fixed_runtime.chanshw_in);
 			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.resamplersIn_obj, AYF::IjvxObject*, processingControl.inProc.params_fixed_runtime.chanshw_in);
 			memset(proc_fields.resamplersIn_obj, 0, sizeof(AYF::IjvxObject*)*processingControl.inProc.params_fixed_runtime.chanshw_in);
 			// *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  *
 
 			// *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  *
 			// Allocate converters
-			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.convertersIn_hdl, IjvxDataConverter*, processingControl.inProc.params_fixed_runtime.chanshw_in);
-			memset(proc_fields.convertersIn_hdl, 0, sizeof(IjvxDataConverter*)*processingControl.inProc.params_fixed_runtime.chanshw_in);
+			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.convertersIn_hdl, AYF::IjvxDataConverter*, processingControl.inProc.params_fixed_runtime.chanshw_in);
+			memset(proc_fields.convertersIn_hdl, 0, sizeof(AYF::IjvxDataConverter*)*processingControl.inProc.params_fixed_runtime.chanshw_in);
 			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.convertersIn_obj, AYF::IjvxObject*, processingControl.inProc.params_fixed_runtime.chanshw_in);
 			memset(proc_fields.convertersIn_obj, 0, sizeof(AYF::IjvxObject*)*processingControl.inProc.params_fixed_runtime.chanshw_in);
 			// *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  *
@@ -1979,7 +1979,7 @@ CjvxGenericWrapperDevice::postprocess_inputprocessing()
 
 			}
 
-			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.resamplersIn_hdl, IjvxResampler*);
+			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.resamplersIn_hdl, AYF::IjvxResampler*);
 			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.resamplersIn_obj, AYF::IjvxObject*);
 			deallocateBufferA();
 			/*
@@ -2017,7 +2017,7 @@ CjvxGenericWrapperDevice::postprocess_inputprocessing()
 			}
 
 			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.circularBuffersIn, CIRCBUFFER*);
-			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.resamplersIn_hdl, IjvxResampler*);
+			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.resamplersIn_hdl, AYF::IjvxResampler*);
 			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.resamplersIn_obj, AYF::IjvxObject*);
 			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.ptrB_in, jvxByte*);
 			deallocateBufferA();
@@ -2049,7 +2049,7 @@ CjvxGenericWrapperDevice::postprocess_inputprocessing()
 
 			}
 
-			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.convertersIn_hdl, IjvxDataConverter*);
+			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.convertersIn_hdl, AYF::IjvxDataConverter*);
 			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.convertersIn_obj, AYF::IjvxObject*);
 			deallocateBufferA();
 			/*
@@ -2086,7 +2086,7 @@ CjvxGenericWrapperDevice::postprocess_inputprocessing()
 				JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.ptrB_in[i], jvxByte);
 			}
 			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.circularBuffersIn, CIRCBUFFER*);
-			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.convertersIn_hdl, IjvxDataConverter*);
+			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.convertersIn_hdl, AYF::IjvxDataConverter*);
 			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.convertersIn_obj, AYF::IjvxObject*);
 			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.ptrB_in, jvxByte*);
 			deallocateBufferA();
@@ -2127,10 +2127,10 @@ CjvxGenericWrapperDevice::postprocess_inputprocessing()
 				JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.ptrB_in[i], jvxByte);
 			}
 
-			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.resamplersIn_hdl, IjvxResampler*);
+			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.resamplersIn_hdl, AYF::IjvxResampler*);
 			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.resamplersIn_obj, AYF::IjvxObject*);
 
-			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.convertersIn_hdl, IjvxDataConverter*);
+			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.convertersIn_hdl, AYF::IjvxDataConverter*);
 			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.convertersIn_obj, AYF::IjvxObject*);
 
 			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.ptrB_in, jvxByte*);
@@ -2180,10 +2180,10 @@ CjvxGenericWrapperDevice::postprocess_inputprocessing()
 			}
 
 			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.circularBuffersIn, CIRCBUFFER*);
-			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.resamplersIn_hdl, IjvxResampler*);
+			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.resamplersIn_hdl, AYF::IjvxResampler*);
 			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.resamplersIn_obj, AYF::IjvxObject*);
 
-			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.convertersIn_hdl, IjvxDataConverter*);
+			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.convertersIn_hdl, AYF::IjvxDataConverter*);
 			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.convertersIn_obj, AYF::IjvxObject*);
 
 			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.ptrB_in, jvxByte*);
@@ -2369,8 +2369,8 @@ CjvxGenericWrapperDevice::prepare_outputprocessing(jvxSize prepend, jvxSize appe
 
 			// *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  *
 			// Allocate resamplers
-			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.resamplersOut_hdl, IjvxResampler*, processingControl.inProc.params_fixed_runtime.chanshw_out);
-			memset(proc_fields.resamplersOut_hdl, 0, sizeof(IjvxResampler*)*processingControl.inProc.params_fixed_runtime.chanshw_out);
+			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.resamplersOut_hdl, AYF::IjvxResampler*, processingControl.inProc.params_fixed_runtime.chanshw_out);
+			memset(proc_fields.resamplersOut_hdl, 0, sizeof(AYF::IjvxResampler*)*processingControl.inProc.params_fixed_runtime.chanshw_out);
 			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.resamplersOut_obj, AYF::IjvxObject*, processingControl.inProc.params_fixed_runtime.chanshw_out);
 			memset(proc_fields.resamplersOut_obj, 0, sizeof(AYF::IjvxObject*)*processingControl.inProc.params_fixed_runtime.chanshw_out);
 			// *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  *
@@ -2412,8 +2412,8 @@ CjvxGenericWrapperDevice::prepare_outputprocessing(jvxSize prepend, jvxSize appe
 
 			// *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  *
 			// Allocate resamplers
-			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.resamplersOut_hdl, IjvxResampler*, processingControl.inProc.params_fixed_runtime.chanshw_out);
-			memset(proc_fields.resamplersOut_hdl, 0, sizeof(IjvxResampler*)*processingControl.inProc.params_fixed_runtime.chanshw_out);
+			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.resamplersOut_hdl, AYF::IjvxResampler*, processingControl.inProc.params_fixed_runtime.chanshw_out);
+			memset(proc_fields.resamplersOut_hdl, 0, sizeof(AYF::IjvxResampler*)*processingControl.inProc.params_fixed_runtime.chanshw_out);
 			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.resamplersOut_obj, AYF::IjvxObject*, processingControl.inProc.params_fixed_runtime.chanshw_out);
 			memset(proc_fields.resamplersOut_obj, 0, sizeof(AYF::IjvxObject*)*processingControl.inProc.params_fixed_runtime.chanshw_out);
 			// *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  *
@@ -2472,8 +2472,8 @@ CjvxGenericWrapperDevice::prepare_outputprocessing(jvxSize prepend, jvxSize appe
 
 			// *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  *
 			// Allocate converters
-			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.convertersOut_hdl, IjvxDataConverter*, processingControl.inProc.params_fixed_runtime.chanshw_out);
-			memset(proc_fields.convertersOut_hdl, 0, sizeof(IjvxDataConverter*)*processingControl.inProc.params_fixed_runtime.chanshw_out);
+			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.convertersOut_hdl, AYF::IjvxDataConverter*, processingControl.inProc.params_fixed_runtime.chanshw_out);
+			memset(proc_fields.convertersOut_hdl, 0, sizeof(AYF::IjvxDataConverter*)*processingControl.inProc.params_fixed_runtime.chanshw_out);
 			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.convertersOut_obj, AYF::IjvxObject*, processingControl.inProc.params_fixed_runtime.chanshw_out);
 			memset(proc_fields.convertersOut_obj, 0, sizeof(AYF::IjvxObject*)*processingControl.inProc.params_fixed_runtime.chanshw_out);
 			// *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  *
@@ -2513,8 +2513,8 @@ CjvxGenericWrapperDevice::prepare_outputprocessing(jvxSize prepend, jvxSize appe
 
 			// *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  *
 			// Allocate converters
-			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.convertersOut_hdl, IjvxDataConverter*, processingControl.inProc.params_fixed_runtime.chanshw_out);
-			memset(proc_fields.convertersOut_hdl, 0, sizeof(IjvxDataConverter*)*processingControl.inProc.params_fixed_runtime.chanshw_out);
+			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.convertersOut_hdl, AYF::IjvxDataConverter*, processingControl.inProc.params_fixed_runtime.chanshw_out);
+			memset(proc_fields.convertersOut_hdl, 0, sizeof(AYF::IjvxDataConverter*)*processingControl.inProc.params_fixed_runtime.chanshw_out);
 			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.convertersOut_obj, AYF::IjvxObject*, processingControl.inProc.params_fixed_runtime.chanshw_out);
 			memset(proc_fields.convertersOut_obj, 0, sizeof(AYF::IjvxObject*)*processingControl.inProc.params_fixed_runtime.chanshw_out);
 			// *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  *
@@ -2570,16 +2570,16 @@ CjvxGenericWrapperDevice::prepare_outputprocessing(jvxSize prepend, jvxSize appe
 
 			// *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  *
 			// Allocate resamplers
-			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.resamplersOut_hdl, IjvxResampler*, processingControl.inProc.params_fixed_runtime.chanshw_out);
-			memset(proc_fields.resamplersOut_hdl, 0, sizeof(IjvxResampler*)*processingControl.inProc.params_fixed_runtime.chanshw_out);
+			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.resamplersOut_hdl, AYF::IjvxResampler*, processingControl.inProc.params_fixed_runtime.chanshw_out);
+			memset(proc_fields.resamplersOut_hdl, 0, sizeof(AYF::IjvxResampler*)*processingControl.inProc.params_fixed_runtime.chanshw_out);
 			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.resamplersOut_obj, AYF::IjvxObject*, processingControl.inProc.params_fixed_runtime.chanshw_out);
 			memset(proc_fields.resamplersOut_obj, 0, sizeof(AYF::IjvxObject*)*processingControl.inProc.params_fixed_runtime.chanshw_out);
 			// *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  *
 
 			// *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  *
 			// Allocate converters
-			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.convertersOut_hdl, IjvxDataConverter*, processingControl.inProc.params_fixed_runtime.chanshw_out);
-			memset(proc_fields.convertersOut_hdl, 0, sizeof(IjvxDataConverter*)*processingControl.inProc.params_fixed_runtime.chanshw_out);
+			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.convertersOut_hdl, AYF::IjvxDataConverter*, processingControl.inProc.params_fixed_runtime.chanshw_out);
+			memset(proc_fields.convertersOut_hdl, 0, sizeof(AYF::IjvxDataConverter*)*processingControl.inProc.params_fixed_runtime.chanshw_out);
 			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.convertersOut_obj, AYF::IjvxObject*, processingControl.inProc.params_fixed_runtime.chanshw_out);
 			memset(proc_fields.convertersOut_obj, 0, sizeof(AYF::IjvxObject*)*processingControl.inProc.params_fixed_runtime.chanshw_out);
 			// *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  *
@@ -2647,16 +2647,16 @@ CjvxGenericWrapperDevice::prepare_outputprocessing(jvxSize prepend, jvxSize appe
 
 			// *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  *
 			// Allocate resamplers
-			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.resamplersOut_hdl, IjvxResampler*, processingControl.inProc.params_fixed_runtime.chanshw_out);
-			memset(proc_fields.resamplersOut_hdl, 0, sizeof(IjvxResampler*)*processingControl.inProc.params_fixed_runtime.chanshw_out);
+			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.resamplersOut_hdl, AYF::IjvxResampler*, processingControl.inProc.params_fixed_runtime.chanshw_out);
+			memset(proc_fields.resamplersOut_hdl, 0, sizeof(AYF::IjvxResampler*)*processingControl.inProc.params_fixed_runtime.chanshw_out);
 			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.resamplersOut_obj, AYF::IjvxObject*, processingControl.inProc.params_fixed_runtime.chanshw_out);
 			memset(proc_fields.resamplersOut_obj, 0, sizeof(AYF::IjvxObject*)*processingControl.inProc.params_fixed_runtime.chanshw_out);
 			// *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  *
 
 			// *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  *
 			// Allocate converters
-			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.convertersOut_hdl, IjvxDataConverter*, processingControl.inProc.params_fixed_runtime.chanshw_out);
-			memset(proc_fields.convertersOut_hdl, 0, sizeof(IjvxDataConverter*)*processingControl.inProc.params_fixed_runtime.chanshw_out);
+			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.convertersOut_hdl, AYF::IjvxDataConverter*, processingControl.inProc.params_fixed_runtime.chanshw_out);
+			memset(proc_fields.convertersOut_hdl, 0, sizeof(AYF::IjvxDataConverter*)*processingControl.inProc.params_fixed_runtime.chanshw_out);
 			JVX_DSP_SAFE_ALLOCATE_FIELD(proc_fields.convertersOut_obj, AYF::IjvxObject*, processingControl.inProc.params_fixed_runtime.chanshw_out);
 			memset(proc_fields.convertersOut_obj, 0, sizeof(AYF::IjvxObject*)*processingControl.inProc.params_fixed_runtime.chanshw_out);
 			// *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  * *  *
@@ -2796,7 +2796,7 @@ CjvxGenericWrapperDevice::postprocess_outputprocessing()
 				proc_fields.resamplersOut_hdl[i] = NULL;
 
 			}
-			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.resamplersOut_hdl, IjvxResampler*);
+			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.resamplersOut_hdl, AYF::IjvxResampler*);
 			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.resamplersOut_obj, AYF::IjvxObject*);
 
 			deallocateBufferA_out();
@@ -2824,7 +2824,7 @@ CjvxGenericWrapperDevice::postprocess_outputprocessing()
 				JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.ptrB_out[i], jvxByte);
 			}
 			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.circularBuffersOut, CIRCBUFFER*);
-			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.resamplersOut_hdl, IjvxResampler*);
+			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.resamplersOut_hdl, AYF::IjvxResampler*);
 			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.resamplersOut_obj, AYF::IjvxObject*);
 			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.ptrB_out, jvxByte*);
 			deallocateBufferA_out();
@@ -2844,7 +2844,7 @@ CjvxGenericWrapperDevice::postprocess_outputprocessing()
 				proc_fields.convertersOut_hdl[i] = NULL;
 
 			}
-			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.convertersOut_hdl, IjvxDataConverter*);
+			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.convertersOut_hdl, AYF::IjvxDataConverter*);
 			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.convertersOut_obj, AYF::IjvxObject*);
 			deallocateBufferA_out();
 			break;
@@ -2871,7 +2871,7 @@ CjvxGenericWrapperDevice::postprocess_outputprocessing()
 				JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.ptrB_out[i], jvxByte);
 			}
 			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.circularBuffersOut, CIRCBUFFER*);
-			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.convertersOut_hdl, IjvxDataConverter*);
+			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.convertersOut_hdl, AYF::IjvxDataConverter*);
 			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.convertersOut_obj, AYF::IjvxObject*);
 			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.ptrB_out, jvxByte*);
 			deallocateBufferA_out();
@@ -2901,10 +2901,10 @@ CjvxGenericWrapperDevice::postprocess_outputprocessing()
 
 				JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.ptrB_out[i], jvxByte);
 			}
-			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.resamplersOut_hdl, IjvxResampler*);
+			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.resamplersOut_hdl, AYF::IjvxResampler*);
 			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.resamplersOut_obj, AYF::IjvxObject*);
 
-			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.convertersOut_hdl, IjvxDataConverter*);
+			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.convertersOut_hdl, AYF::IjvxDataConverter*);
 			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.convertersOut_obj, AYF::IjvxObject*);
 
 			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.ptrB_out, jvxByte*);
@@ -2944,9 +2944,9 @@ CjvxGenericWrapperDevice::postprocess_outputprocessing()
 				JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.ptrC_out[i], jvxByte);
 			}
 			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.circularBuffersOut, CIRCBUFFER*);
-			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.resamplersOut_hdl, IjvxResampler*);
+			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.resamplersOut_hdl, AYF::IjvxResampler*);
 			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.resamplersOut_obj, AYF::IjvxObject*);
-			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.convertersOut_hdl, IjvxDataConverter*);
+			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.convertersOut_hdl, AYF::IjvxDataConverter*);
 			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.convertersOut_obj, AYF::IjvxObject*);
 
 			JVX_DSP_SAFE_DELETE_FIELD_TYPE(proc_fields.ptrB_out, jvxByte*);

@@ -31,7 +31,7 @@ CjvxPluginProcessor::~CjvxPluginProcessor()
 }
 
 jvxErrorType
-CjvxPluginProcessor::initialize(IjvxPropertyExtenderStreamAudioPlugin* ext)
+CjvxPluginProcessor::initialize(AYF::IjvxPropertyExtenderStreamAudioPlugin* ext)
 {
 	parameter_reset();
 
@@ -733,7 +733,7 @@ CjvxPluginProcessor::handle_message_from_controller(
 	jvxApiStringList strl; 
 	jvxAudioPluginBinaryParamHeader* hdr = (jvxAudioPluginBinaryParamHeader*)bHdr;
 	jvxAudioPluginBinaryLinFieldHeader* hdrlf = (jvxAudioPluginBinaryLinFieldHeader*)hdr;
-	IjvxAudioPluginReport* rep_ref = nullptr;
+	AYF::IjvxAudioPluginReport* rep_ref = nullptr;
 	jvxAudioPluginBinaryField_trigger* trigger_ids = nullptr;
 	jvxAudioPluginBinaryField_sync_norm* update_ids = nullptr;
 	jvxAudioPluginBinaryField_sync_norm* ptrParam = nullptr;

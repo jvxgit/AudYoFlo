@@ -132,7 +132,7 @@ namespace AyfConnection
 		std::string nameProcess;
 		jvxSize numAttemptsNewProcess = 100; // Limit the number of simpe connections with the same name
 		HjvxMicroConnection* microConn = nullptr;
-		IayfConnectionStateSwitchNode* ssCb = nullptr;
+		AYF::IayfConnectionStateSwitchNode* ssCb = nullptr;
 		jvxSize idProcDepends = JVX_SIZE_UNSELECTED;
 		jvxBool fwdTestToDepend = false;
 		jvxBool allowSeqCtrl = true;
@@ -156,7 +156,7 @@ namespace AyfConnection
 		 * outside chain. This typically is desired on EFFICIENT connections.
 		 */
 		jvxErrorType init_connect(const CayfConnectionConfig& cfg,
-			IayfConnectionStateSwitchNode* cbSs = nullptr,
+			AYF::IayfConnectionStateSwitchNode* cbSs = nullptr,
 			jvxSize idConnDependsOn = JVX_SIZE_UNSELECTED, 
 			jvxBool fwdTestChain = false, jvxBool allowSeqCtrlArg = true);
 

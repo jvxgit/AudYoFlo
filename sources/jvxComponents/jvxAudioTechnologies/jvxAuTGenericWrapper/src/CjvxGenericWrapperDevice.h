@@ -278,7 +278,7 @@ private:
 		struct
 		{
 			AYF::IjvxObject* theObj;
-			IjvxResampler* theHdl;
+			AYF::IjvxResampler* theHdl;
 		} resampler_proto;
 
 		struct
@@ -378,9 +378,9 @@ private:
 		operationSequence seq_operation_out;
 
 		// ***************************************************
-		IjvxResampler** resamplersIn_hdl;
+		AYF::IjvxResampler** resamplersIn_hdl;
 		AYF::IjvxObject** resamplersIn_obj;
-		IjvxDataConverter** convertersIn_hdl;
+		AYF::IjvxDataConverter** convertersIn_hdl;
 		AYF::IjvxObject** convertersIn_obj;
 		CIRCBUFFER** circularBuffersIn;
 		jvxByte*** ptrA_in_net;
@@ -393,9 +393,9 @@ private:
 		// ***************************************************
 
 		// ***************************************************
-		IjvxResampler** resamplersOut_hdl;
+		AYF::IjvxResampler** resamplersOut_hdl;
 		AYF::IjvxObject** resamplersOut_obj;
-		IjvxDataConverter** convertersOut_hdl;
+		AYF::IjvxDataConverter** convertersOut_hdl;
 		AYF::IjvxObject** convertersOut_obj;
 		CIRCBUFFER** circularBuffersOut;
 		jvxByte*** ptrA_out_net;

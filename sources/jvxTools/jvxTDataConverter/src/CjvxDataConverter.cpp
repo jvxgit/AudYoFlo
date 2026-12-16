@@ -9,7 +9,7 @@ CjvxDataConverter::CjvxDataConverter(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_DATACONVERTER);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDataConverter*>(this));
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxDataConverter*>(this));
 	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	
 	whichConversion = ERROR_ERROR;
