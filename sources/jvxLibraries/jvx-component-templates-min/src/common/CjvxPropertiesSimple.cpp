@@ -303,7 +303,7 @@ CjvxPropertiesSimple::CjvxPropertiesSimple()
 	}
 
 	jvxErrorType 
-		CjvxPropertiesSimple::init_properties(IjvxAccessProperties* thePropRefLoc)
+		CjvxPropertiesSimple::init_properties(AYF::IjvxAccessProperties* thePropRefLoc)
 	{
 		jvxErrorType res = JVX_NO_ERROR;;
 

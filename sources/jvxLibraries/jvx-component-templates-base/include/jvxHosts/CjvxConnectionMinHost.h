@@ -11,9 +11,9 @@
 namespace AYF {
 
 class CjvxConnectionMinHost: 
-	public CjvxDefaultInterfaceFactory<IjvxMinHost>,
-	public IjvxDataConnections, public CjvxDataConnections,
-	public IjvxReportSystem
+	public CjvxDefaultInterfaceFactory<AYF::IjvxMinHost>,
+	public AYF::IjvxDataConnections, public CjvxDataConnections,
+	public AYF::IjvxReportSystem
 {
 public:
 
@@ -21,7 +21,7 @@ public:
 	virtual JVX_CALLINGCONVENTION ~CjvxConnectionMinHost();
 
 	// ================================================================================================
-	// Interface IjvxCoreStateMachine
+	// Interface AYF::IjvxCoreStateMachine
 	// ================================================================================================
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxHiddenInterface* theOtherHost) override;
@@ -41,7 +41,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION return_hidden_interface(jvxInterfaceType tp, jvxHandle* hdl) override;
 
 	// ====================================================================================
-	// Interface IjvxReportSystem
+	// Interface AYF::IjvxReportSystem
 	// ====================================================================================
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION request_command(const CjvxReportCommandRequest& request) override;

@@ -15,12 +15,12 @@
 
 namespace AYF {
 
-class CjvxNodeBase1io : public IjvxNode, public CjvxObject,
+class CjvxNodeBase1io : public AYF::IjvxNode, public CjvxObject,
 	public AYF::IjvxProperties, public CjvxProperties,
-	public IjvxSequencerControl, public CjvxSequencerControl,
-	public IjvxConnectorFactory, public CjvxConnectorFactory,
-	public IjvxInputConnector, public IjvxOutputConnector, public CjvxInputOutputConnector,
-	public IjvxConfiguration, public IjvxManipulate
+	public AYF::IjvxSequencerControl, public CjvxSequencerControl,
+	public AYF::IjvxConnectorFactory, public CjvxConnectorFactory,
+	public AYF::IjvxInputConnector, public AYF::IjvxOutputConnector, public CjvxInputOutputConnector,
+	public AYF::IjvxConfiguration, public AYF::IjvxManipulate
 {
 protected:
 
@@ -70,7 +70,7 @@ public:
 #include "codeFragments/simplify/jvxConnectorFactory_simplify.h"
 
 	// ===================================================================================================
-	// Interface IjvxConfiguration
+	// Interface AYF::IjvxConfiguration
 	// ===================================================================================================
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan,

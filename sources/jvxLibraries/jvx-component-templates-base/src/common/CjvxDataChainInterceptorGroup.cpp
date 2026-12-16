@@ -29,11 +29,11 @@
 namespace AYF {
 
 CjvxDataChainInterceptorGroup::CjvxDataChainInterceptorGroup(
-	IjvxConnectorFactory* myParentRef, AYF::IjvxObject* objPar, 
+	AYF::IjvxConnectorFactory* myParentRef, AYF::IjvxObject* objPar, 
 		const std::string& name_connection,
 		const std::string& name_bridge,
 		jvxSize cnt_interceptor,
-		IjvxDataChainInterceptorReport* repRef, jvxBool dedicatedThread, jvxBool boostThread,
+		AYF::IjvxDataChainInterceptorReport* repRef, jvxBool dedicatedThread, jvxBool boostThread,
 		CjvxDataConnectionsGroup* parentRef):
 	CjvxDataChainInterceptor(myParentRef, objPar,  name_connection, name_bridge, cnt_interceptor,repRef,
 		dedicatedThread,  boostThread), myGroupParent(parentRef)
@@ -72,7 +72,7 @@ CjvxDataChainInterceptorGroup::~CjvxDataChainInterceptorGroup()
 }
 
 void 
-CjvxDataChainInterceptorGroup::set_output_connector(IjvxInputConnector* iconPar)
+CjvxDataChainInterceptorGroup::set_output_connector(AYF::IjvxInputConnector* iconPar)
 {
 	icon = iconPar;
 }
@@ -829,7 +829,7 @@ CjvxDataChainInterceptorGroup::process_stop_icon(jvxSize idx_stage, jvxBool shif
 // ======================================================================================================
 
 jvxErrorType 
-CjvxDataChainInterceptorGroup::try_run_processing(IjvxConnectionMaster* master_ref)
+CjvxDataChainInterceptorGroup::try_run_processing(AYF::IjvxConnectionMaster* master_ref)
 {
 	jvxErrorType res = JVX_ERROR_ELEMENT_NOT_FOUND;
 	if(theData_in)

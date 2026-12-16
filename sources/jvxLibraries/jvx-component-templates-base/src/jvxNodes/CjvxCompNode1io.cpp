@@ -20,7 +20,7 @@ CjvxCompNode1io::activate()
 
 	if (res == JVX_NO_ERROR)
 	{
-		JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(static_cast<IjvxDataProcessor*>(this) , static_cast<AYF::IjvxObject*>(this), 
+		JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(static_cast<AYF::IjvxDataProcessor*>(this) , static_cast<AYF::IjvxObject*>(this), 
 			"default", NULL, _common_set.theModuleName.c_str());
 	}
 	return(res);

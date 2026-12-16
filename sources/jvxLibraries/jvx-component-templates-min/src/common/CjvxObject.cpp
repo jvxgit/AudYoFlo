@@ -41,7 +41,7 @@ CjvxObjectCore::_postprocess()
 	if (_common_set_min.theState == JVX_STATE_PREPARED)
 	{
 		/*
-		JVX_SAFE_DELETE_FLD(_common_set_processing.theEndpoints, IjvxDataProcessor*);
+		JVX_SAFE_DELETE_FLD(_common_set_processing.theEndpoints, AYF::IjvxDataProcessor*);
 		_common_set_processing.theNumberEndpoints = 0;
 		*/
 		_common_set_min.theState = JVX_STATE_ACTIVE;
@@ -360,7 +360,7 @@ CjvxObject::_interface_factory(AYF::IjvxInterfaceFactory** refOnReturn)
 // =========================================================================
 
 // State handling functions
-//jvxErrorType CjvxObject::_initialize(IjvxHost* hostRef = NULL)
+//jvxErrorType CjvxObject::_initialize(AYF::IjvxHost* hostRef = NULL)
 
 jvxErrorType
 CjvxObject::_system_ready()
@@ -384,7 +384,7 @@ CjvxObject::_select(AYF::IjvxObject* newOwner)
 		_common_set.register_host_id = JVX_SIZE_UNSELECTED;
 		if (_common_set_min.theHostRef)
 		{
-			IjvxHost* theHost = NULL;
+			AYF::IjvxHost* theHost = NULL;
 			_common_set_min.theHostRef->request_hidden_interface(JVX_INTERFACE_HOST, reinterpret_cast<jvxHandle**>(&theHost));
 			if (theHost)
 			{
@@ -752,7 +752,7 @@ CjvxObject::_report_text_message(const char* txt, jvxReportPriority prio)
 	jvxErrorType res = JVX_NO_ERROR;
 	if (_common_set_min.theHostRef)
 	{
-		IjvxReport* theReport = NULL;
+		AYF::IjvxReport* theReport = NULL;
 		res = _common_set_min.theHostRef->request_hidden_interface(JVX_INTERFACE_REPORT, reinterpret_cast<jvxHandle**>(&theReport));
 		if ((res == JVX_NO_ERROR) && theReport)
 		{
@@ -775,7 +775,7 @@ CjvxObject::_report_command_request(
 	jvxErrorType res = JVX_NO_ERROR;
 	if (_common_set_min.theHostRef)
 	{
-		IjvxReport* theReport = NULL;
+		AYF::IjvxReport* theReport = NULL;
 		res = _common_set_min.theHostRef->request_hidden_interface(JVX_INTERFACE_REPORT, reinterpret_cast<jvxHandle**>(&theReport));
 		if ((res == JVX_NO_ERROR) && theReport)
 		{
@@ -796,14 +796,14 @@ CjvxObject::_request_command(const CjvxReportCommandRequest& request)
 	jvxErrorType res = JVX_NO_ERROR;
 	if (_common_set_min.theHostRef)
 	{
-		IjvxReport* theReport = reqInterface<IjvxReport>(_common_set_min.theHostRef);
-		IjvxReportSystem* theReportSystem = reqInterface<IjvxReportSystem>(_common_set_min.theHostRef);
-		IjvxReportSystem* theReportSystemUse = theReportSystem;
+		AYF::IjvxReport* theReport = reqInterface<AYF::IjvxReport>(_common_set_min.theHostRef);
+		AYF::IjvxReportSystem* theReportSystem = reqInterface<AYF::IjvxReportSystem>(_common_set_min.theHostRef);
+		AYF::IjvxReportSystem* theReportSystemUse = theReportSystem;
 		if (theReport)
 		{
 			if (!theReportSystemUse)
 			{
-				theReportSystemUse = static_cast<IjvxReportSystem*>(theReport);
+				theReportSystemUse = static_cast<AYF::IjvxReportSystem*>(theReport);
 			}
 		}
 		if (theReportSystemUse)
@@ -812,11 +812,11 @@ CjvxObject::_request_command(const CjvxReportCommandRequest& request)
 		}
 		if (theReport)
 		{
-			retInterface<IjvxReport>(_common_set_min.theHostRef, theReport);
+			retInterface<AYF::IjvxReport>(_common_set_min.theHostRef, theReport);
 		}
 		if (theReportSystem)
 		{
-			retInterface<IjvxReportSystem>(_common_set_min.theHostRef, theReportSystem);
+			retInterface<AYF::IjvxReportSystem>(_common_set_min.theHostRef, theReportSystem);
 		}
 	}
 	else
@@ -834,7 +834,7 @@ CjvxObject::_report_property_has_changed(jvxPropertyCategoryType cat, jvxSize id
 	jvxErrorType res = JVX_NO_ERROR;
 	if (_common_set_min.theHostRef)
 	{
-		IjvxReport* theReport = NULL;
+		AYF::IjvxReport* theReport = NULL;
 		res = _common_set_min.theHostRef->request_hidden_interface(JVX_INTERFACE_REPORT, reinterpret_cast<jvxHandle**>(&theReport));
 		if ((res == JVX_NO_ERROR) && theReport)
 		{
@@ -856,7 +856,7 @@ CjvxObject::_request_test_chain_master(jvxSize processId)
 	jvxErrorType res = JVX_NO_ERROR;
 	if (_common_set_min.theHostRef)
 	{
-		IjvxReport* theReport = NULL;
+		AYF::IjvxReport* theReport = NULL;
 		res = _common_set_min.theHostRef->request_hidden_interface(JVX_INTERFACE_REPORT, reinterpret_cast<jvxHandle**>(&theReport));
 		if ((res == JVX_NO_ERROR) && theReport)
 		{
@@ -879,7 +879,7 @@ CjvxObject::_report_take_over_property(jvxHandle* fld, jvxSize numElements, jvxD
 	jvxErrorType res = JVX_NO_ERROR;
 	if (_common_set_min.theHostRef)
 	{
-		IjvxReport* theReport = NULL;
+		AYF::IjvxReport* theReport = NULL;
 		res = _common_set_min.theHostRef->request_hidden_interface(JVX_INTERFACE_REPORT, reinterpret_cast<jvxHandle**>(&theReport));
 		if ((res == JVX_NO_ERROR) && theReport)
 		{
@@ -962,10 +962,10 @@ CjvxObject::_request_unique_object_id(jvxSize* uId)
 	return JVX_NO_ERROR;
 }
 
-IjvxReport*
+AYF::IjvxReport*
 CjvxObject::_request_report()
 {
-	IjvxReport* theReport = NULL;
+	AYF::IjvxReport* theReport = NULL;
 	jvxErrorType res = JVX_NO_ERROR;
 	if (_common_set_min.theHostRef)
 	{
@@ -983,7 +983,7 @@ CjvxObject::_request_report()
 }
 
 void
-CjvxObject::_release_report(IjvxReport* theReport)
+CjvxObject::_release_report(AYF::IjvxReport* theReport)
 {
 	if (_common_set_min.theHostRef)
 	{

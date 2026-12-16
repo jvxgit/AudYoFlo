@@ -21,11 +21,11 @@ private:
 protected:
 	struct oneInputConnectorElement
 	{
-		IjvxInputConnectorSelect* theConnector = nullptr;
+		AYF::IjvxInputConnectorSelect* theConnector = nullptr;
 		//jvxSize uId;
 		jvxSize refCnt = 0;
 		// CjvxConnectorFactory_report* report = nullptr;
-		//std::vector<IjvxOutputConnector*> connectsto;
+		//std::vector<AYF::IjvxOutputConnector*> connectsto;
 	public:
 		oneInputConnectorElement()
 		{
@@ -38,10 +38,10 @@ protected:
 	
 	struct oneOutputConnectorElement
 	{
-		IjvxOutputConnectorSelect* theConnector;
+		AYF::IjvxOutputConnectorSelect* theConnector;
 		jvxSize refCnt;
 		// CjvxConnectorFactory_report* report;
-		//std::vector<IjvxOutputConnector*> connectsto;
+		//std::vector<AYF::IjvxOutputConnector*> connectsto;
 	public:
 		oneOutputConnectorElement()
 		{
@@ -53,8 +53,8 @@ protected:
 
 	struct
 	{
-		std::map<IjvxInputConnectorSelect*, oneInputConnectorElement> input_connectors;
-		std::map<IjvxOutputConnectorSelect*, oneOutputConnectorElement> output_connectors;
+		std::map<AYF::IjvxInputConnectorSelect*, oneInputConnectorElement> input_connectors;
+		std::map<AYF::IjvxOutputConnectorSelect*, oneOutputConnectorElement> output_connectors;
 		jvxState theStatus;
 	} _common_set_conn_factory;
 
@@ -70,31 +70,31 @@ protected:
 
 	jvxErrorType _number_output_connectors(jvxSize* num_out_connectors);
 
-	jvxErrorType _reference_input_connector(jvxSize idx, IjvxInputConnectorSelect** ref);
+	jvxErrorType _reference_input_connector(jvxSize idx, AYF::IjvxInputConnectorSelect** ref);
 
-	jvxErrorType _return_reference_input_connector(IjvxInputConnectorSelect* ref) ;
+	jvxErrorType _return_reference_input_connector(AYF::IjvxInputConnectorSelect* ref) ;
 
-	jvxErrorType  _reference_output_connector(jvxSize idx, IjvxOutputConnectorSelect** ref );
+	jvxErrorType  _reference_output_connector(jvxSize idx, AYF::IjvxOutputConnectorSelect** ref );
 
-	jvxErrorType _return_reference_output_connector(IjvxOutputConnectorSelect* ref);
+	jvxErrorType _return_reference_output_connector(AYF::IjvxOutputConnectorSelect* ref);
 
-	IjvxInputConnectorSelect* connector_input_name(const std::string& token);
-	IjvxOutputConnectorSelect* connector_output_name(const std::string& token);
+	AYF::IjvxInputConnectorSelect* connector_input_name(const std::string& token);
+	AYF::IjvxOutputConnectorSelect* connector_output_name(const std::string& token);
 };
 
 #ifdef JVX_GLOBAL_BUFFERING_VERBOSE
 #define JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(dataProc, obj, name, master_ptr, dbg_hint) \
 	{ \
 		oneInputConnectorElement newElmIn; \
-		newElmIn.theConnector = static_cast<IjvxInputConnector*>(this); \
+		newElmIn.theConnector = static_cast<AYF::IjvxInputConnector*>(this); \
 		/* newElmIn.report = NULL;*/ \
 		oneOutputConnectorElement newElmOut; \
-		newElmOut.theConnector = static_cast<IjvxOutputConnector*>(this); \
+		newElmOut.theConnector = static_cast<AYF::IjvxOutputConnector*>(this); \
 		/* newElmOut.report = NULL;*/ \
 		_common_set_conn_factory.input_connectors[newElmIn.theConnector] = newElmIn; \
 		_common_set_conn_factory.output_connectors[newElmOut.theConnector] = newElmOut; \
 		AYF::CjvxInputOutputConnector::lds_activate(dataProc, obj, \
-			static_cast<IjvxConnectorFactory*>(this), master_ptr, \
+			static_cast<AYF::IjvxConnectorFactory*>(this), master_ptr, \
 			name, newElmIn.theConnector, newElmOut.theConnector, dbg_hint); \
 		AYF::CjvxConnectorFactory::_activate_factory(obj); \
 	}
@@ -102,17 +102,17 @@ protected:
 #define JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(dataProc, obj, name, master_ptr, dbg_hint) \
 	{ \
 		oneInputConnectorElement newElmIn; \
-		newElmIn.theConnector = static_cast<IjvxInputConnectorSelect*>(this); \
+		newElmIn.theConnector = static_cast<AYF::IjvxInputConnectorSelect*>(this); \
 		/* newElmIn.report = NULL;*/ \
 		oneOutputConnectorElement newElmOut; \
-		newElmOut.theConnector = static_cast<IjvxOutputConnectorSelect*>(this); \
+		newElmOut.theConnector = static_cast<AYF::IjvxOutputConnectorSelect*>(this); \
 		/* newElmOut.report = NULL; */ \
 		_common_set_conn_factory.input_connectors[newElmIn.theConnector] = newElmIn; \
 		_common_set_conn_factory.output_connectors[newElmOut.theConnector] = newElmOut; \
 		AYF::CjvxInputOutputConnector::lds_activate(dataProc, obj, \
-			static_cast<IjvxConnectorFactory*>(this), master_ptr, \
-			name, static_cast<IjvxInputConnector*>(this), \
-			static_cast<IjvxOutputConnector*>(this)); \
+			static_cast<AYF::IjvxConnectorFactory*>(this), master_ptr, \
+			name, static_cast<AYF::IjvxInputConnector*>(this), \
+			static_cast<AYF::IjvxOutputConnector*>(this)); \
 		AYF::CjvxConnectorFactory::_activate_factory(obj); \
 	}
 #endif

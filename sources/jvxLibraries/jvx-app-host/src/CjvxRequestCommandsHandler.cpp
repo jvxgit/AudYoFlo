@@ -98,10 +98,10 @@ CjvxRequestCommandsHandler::request_command(const CjvxReportCommandRequest& requ
 			ptrReq = castCommandRequest<CjvxReportCommandRequest_uid>(request);
 			if (ptrReq)
 			{
-				IjvxDataConnections* theDataConnections = NULL;
+				AYF::IjvxDataConnections* theDataConnections = NULL;
 				if (hostRef)
 				{
-					theDataConnections = reqInterfaceObj<IjvxDataConnections>(hostRef);
+					theDataConnections = reqInterfaceObj<AYF::IjvxDataConnections>(hostRef);
 					if (theDataConnections)
 					{
 						jvxSize num = 0;
@@ -129,7 +129,7 @@ CjvxRequestCommandsHandler::request_command(const CjvxReportCommandRequest& requ
 								}
 							}
 						}
-						retInterfaceObj<IjvxDataConnections>(hostRef, theDataConnections);
+						retInterfaceObj<AYF::IjvxDataConnections>(hostRef, theDataConnections);
 					}
 				}
 			}
@@ -166,10 +166,10 @@ CjvxRequestCommandsHandler::request_command(const CjvxReportCommandRequest& requ
 			ptrReq = castCommandRequest<CjvxReportCommandRequest_uid>(request);
 			if (ptrReq)
 			{
-				IjvxDataConnections* theDataConnections = NULL;
+				AYF::IjvxDataConnections* theDataConnections = NULL;
 				if (hostRef)
 				{
-					theDataConnections = reqInterfaceObj<IjvxDataConnections>(hostRef);
+					theDataConnections = reqInterfaceObj<AYF::IjvxDataConnections>(hostRef);
 					if (theDataConnections)
 					{
 						jvxSize num = 0;
@@ -201,7 +201,7 @@ CjvxRequestCommandsHandler::request_command(const CjvxReportCommandRequest& requ
 								}
 							}
 						}
-						retInterfaceObj<IjvxDataConnections>(hostRef, theDataConnections);
+						retInterfaceObj<AYF::IjvxDataConnections>(hostRef, theDataConnections);
 					}
 				}
 			}
@@ -313,10 +313,10 @@ CjvxRequestCommandsHandler::request_command_in_main_thread(CjvxReportCommandRequ
 				ptrReq = castCommandRequest<CjvxReportCommandRequest_uid>(*request);
 				if (ptrReq)
 				{
-					IjvxDataConnections* theDataConnections = NULL;
+					AYF::IjvxDataConnections* theDataConnections = NULL;
 					if (hostRef)
 					{
-						theDataConnections = reqInterfaceObj<IjvxDataConnections>(hostRef);
+						theDataConnections = reqInterfaceObj<AYF::IjvxDataConnections>(hostRef);
 						if (theDataConnections)
 						{
 							jvxSize num = 0;
@@ -336,7 +336,7 @@ CjvxRequestCommandsHandler::request_command_in_main_thread(CjvxReportCommandRequ
 									fwd_request->run_mainthread_triggerTestChainDone();
 								}
 							}
-							retInterfaceObj<IjvxDataConnections>(hostRef, theDataConnections);
+							retInterfaceObj<AYF::IjvxDataConnections>(hostRef, theDataConnections);
 						}
 					}
 				}
@@ -375,11 +375,11 @@ CjvxRequestCommandsHandler::run_all_tests()
 	{
 		jvxCBitField requestStart = 0;
 		jvxSize numTested = 0;
-		IjvxDataConnections* theDataConnections = reqInterfaceObj<IjvxDataConnections>(hostRef);
+		AYF::IjvxDataConnections* theDataConnections = reqInterfaceObj<AYF::IjvxDataConnections>(hostRef);
 		if (theDataConnections)
 		{
 			theDataConnections->trigger_process_test_all(&numTested);
-			retInterfaceObj<IjvxDataConnections>(hostRef, theDataConnections);
+			retInterfaceObj<AYF::IjvxDataConnections>(hostRef, theDataConnections);
 		}
 		if (numTested)
 		{

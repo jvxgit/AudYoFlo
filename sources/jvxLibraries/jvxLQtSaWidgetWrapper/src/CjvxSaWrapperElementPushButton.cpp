@@ -4,7 +4,7 @@
 #include <QVariant>
 
 CjvxSaWrapperElementPushButton::CjvxSaWrapperElementPushButton(QPushButton* uiRefLoc, CjvxQtSaWidgetWrapper* backRefLoc,
-	IjvxAccessProperties* propRefIn,
+	AYF::IjvxAccessProperties* propRefIn,
 	std::string propertyGetSetTagLoc, std::vector<std::string> paramLstLoc,
 	const std::string& tag_cp, const std::string& tag_key, const std::string& uiObjectNameLoc,
 	const std::string&prefix, jvxBool verboseLoc, jvxSize uId,

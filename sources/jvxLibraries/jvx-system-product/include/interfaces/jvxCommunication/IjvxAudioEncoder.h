@@ -1,7 +1,7 @@
 #ifndef _IJVXAUDIOENCODER_H__
 #define _IJVXAUDIOENCODER_H__
 
-JVX_INTERFACE IjvxAudioEncoder: public AYF::IjvxInterfaceFactory, public IjvxStateMachine
+JVX_INTERFACE IjvxAudioEncoder: public AYF::IjvxInterfaceFactory, public AYF::IjvxStateMachine
 {
 public:	
 	

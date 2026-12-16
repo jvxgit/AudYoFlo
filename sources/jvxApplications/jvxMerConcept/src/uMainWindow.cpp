@@ -133,7 +133,7 @@ uMainWindow::report_internals_have_changed(jvxComponentType tp, AYF::IjvxObject*
 	jvxErrorType res = JVX_NO_ERROR;
 
 	// Follow deployment of properties as specified in the configuration lines
-	IjvxConfigurationLine* theConfigLine = NULL;
+	AYF::IjvxConfigurationLine* theConfigLine = NULL;
 
 	// Config parameters to config line
 	res = this->involvedComponents.theHost.hHost->request_hidden_interface(JVX_INTERFACE_CONFIGURATIONLINE, reinterpret_cast<jvxHandle**>(&theConfigLine));

@@ -12,7 +12,7 @@ namespace JVX_PROJECT_NAMESPACE {
 
 class CjvxNetworkTechnology: 
 	public AYF::CjvxAudioTechnology, 
-	public IjvxConfiguration, 
+	public AYF::IjvxConfiguration, 
 	public CjvxComponentTempConfig,
 	public genNetworkMaster_technology
 {
@@ -62,7 +62,7 @@ public:
 	void informDeviceUnselected();
 
 	virtual jvxErrorType initializeUnderlyingConnection() = 0;
-	virtual IjvxDevice* allocateOneDevice(const char* fldTxt, jvxSize idx) = 0;
+	virtual AYF::IjvxDevice* allocateOneDevice(const char* fldTxt, jvxSize idx) = 0;
 };
 
 #ifdef JVX_PROJECT_NAMESPACE

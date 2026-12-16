@@ -5,13 +5,13 @@
 #endif
 
 jvxErrorType 
-jvx_start_process(IjvxDataConnections* allConnections, 
+jvx_start_process(AYF::IjvxDataConnections* allConnections, 
 	oneStartedConnection& theContainer, 
 	jvxBool verbose_mode, jvxBool report_global 
 	JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxSize cnt = 0;
-	IjvxDataConnectionProcess* theProcess = NULL;
+	AYF::IjvxDataConnectionProcess* theProcess = NULL;
 	jvxSize the_conn_id = JVX_SIZE_UNSELECTED;
 
 #ifndef JVX_SKIP_EVENT_JSON
@@ -101,7 +101,7 @@ jvx_start_process(IjvxDataConnections* allConnections,
 
 jvxErrorType jvx_put_configuration_dataproc(jvxCallManagerConfiguration* callConf,
 	AYF::IjvxConfigProcessor* theReader, jvxConfigData* sectionToLookFor,
-	const char* fName, int lineno, IjvxDataConnections* theDatConnections, std::vector<std::string>& warnMess)
+	const char* fName, int lineno, AYF::IjvxDataConnections* theDatConnections, std::vector<std::string>& warnMess)
 {
 	jvxConfigData* theSection = NULL;
 	jvxErrorType res = JVX_NO_ERROR;
@@ -165,12 +165,12 @@ void put_configuration_existing_process_group(
 	const char* fName, int lineno,
 	jvxBool isProcess,
 	jvxSize uIdCreated, 
-	IjvxDataConnections* theDatConnections)
+	AYF::IjvxDataConnections* theDatConnections)
 {
 	if (isProcess)
 	{
-		IjvxDataConnectionProcess* proc = NULL;
-		IjvxConfiguration* cfgHdl = NULL;
+		AYF::IjvxDataConnectionProcess* proc = NULL;
+		AYF::IjvxConfiguration* cfgHdl = NULL;
 		theDatConnections->reference_connection_process_uid(uIdCreated, &proc);
 		proc->request_hidden_interface(JVX_INTERFACE_CONFIGURATION, reinterpret_cast<jvxHandle**>(&cfgHdl));
 		if (cfgHdl)
@@ -182,8 +182,8 @@ void put_configuration_existing_process_group(
 	}
 	else
 	{
-		IjvxDataConnectionGroup* grp = NULL;
-		IjvxConfiguration* cfgHdl = NULL;
+		AYF::IjvxDataConnectionGroup* grp = NULL;
+		AYF::IjvxConfiguration* cfgHdl = NULL;
 		theDatConnections->reference_connection_group_uid(uIdCreated, &grp);
 		grp->request_hidden_interface(JVX_INTERFACE_CONFIGURATION, reinterpret_cast<jvxHandle**>(&cfgHdl));
 		if (cfgHdl)
@@ -198,7 +198,7 @@ void put_configuration_existing_process_group(
 
 jvxErrorType jvx_put_configuration_dataproc_processes_groups(jvxCallManagerConfiguration* callConf,
 	AYF::IjvxConfigProcessor* theReader, jvxConfigData* theSection,
-	const char* fName, int lineno, IjvxDataConnections* theDatConnections, std::vector<std::string>& warnMess,
+	const char* fName, int lineno, AYF::IjvxDataConnections* theDatConnections, std::vector<std::string>& warnMess,
 	jvxBool isProcess)
 {
 	
@@ -266,7 +266,7 @@ jvxErrorType jvx_put_configuration_dataproc_processes_groups(jvxCallManagerConfi
 						theDatConnections->number_connections_process(&num);
 						for (i = 0; i < num; i++)
 						{
-							IjvxDataConnectionProcess* theProc = NULL;
+							AYF::IjvxDataConnectionProcess* theProc = NULL;
 							theDatConnections->reference_connection_process(i, &theProc);
 							if (theProc)
 							{
@@ -288,7 +288,7 @@ jvxErrorType jvx_put_configuration_dataproc_processes_groups(jvxCallManagerConfi
 						theDatConnections->number_connections_group(&num);
 						for (i = 0; i < num; i++)
 						{
-							IjvxDataConnectionGroup* theGrp = NULL;
+							AYF::IjvxDataConnectionGroup* theGrp = NULL;
 							theDatConnections->reference_connection_group(i, &theGrp);
 							if (theGrp)
 							{
@@ -882,7 +882,7 @@ jvxErrorType jvx_put_configuration_dataproc_processes_groups(jvxCallManagerConfi
 
 jvxErrorType jvx_put_configuration_dataproc_rules(jvxCallManagerConfiguration* callConf,
 	AYF::IjvxConfigProcessor* theReader, jvxConfigData* sectionToLookForIn,
-	const char* fName, int lineno, IjvxDataConnections* theDatConnections, std::vector<std::string>& warnMess)
+	const char* fName, int lineno, AYF::IjvxDataConnections* theDatConnections, std::vector<std::string>& warnMess)
 {
 	/* Connection rules can be added by program code in the project hook function
 	 * OR may be stored in the config file. Typically, all rules are stored but 
@@ -919,7 +919,7 @@ jvxErrorType jvx_put_configuration_dataproc_rules(jvxCallManagerConfiguration* c
 	jvxBool interceptors = false;
 	jvxBool essential = false;
 
-	IjvxDataConnectionRule* theNewRule = NULL;
+	AYF::IjvxDataConnectionRule* theNewRule = NULL;
 
 	res = theReader->getReferenceEntryCurrentSection_name(sectionToLookForIn, &sectionRules, "process_connect_rule_section");
 	if (res == JVX_NO_ERROR)
@@ -1268,7 +1268,7 @@ jvxErrorType jvx_put_configuration_dataproc_rules(jvxCallManagerConfiguration* c
 			jvxBool removeNewOne = false;
 			for (k = 0; k < numAll; k++)
 			{
-				IjvxDataConnectionRule* ruleCompare = NULL;
+				AYF::IjvxDataConnectionRule* ruleCompare = NULL;
 				jvxSize uIdComp;
 				jvxSize numB1 = 0;
 				jvxSize numB2 = 0;
@@ -1364,7 +1364,7 @@ exit_err:
 // =========================================================================================================
 
 jvxErrorType 
-jvx_match_slots(IjvxHost* theHost, jvxComponentIdentification& tpThis, const jvxComponentIdentification& tpToThis)
+jvx_match_slots(AYF::IjvxHost* theHost, jvxComponentIdentification& tpThis, const jvxComponentIdentification& tpToThis)
 {
 	assert(theHost);
 
@@ -1466,7 +1466,7 @@ jvx_match_slots(IjvxHost* theHost, jvxComponentIdentification& tpThis, const jvx
 
 
 jvxErrorType 
-jvx_rule_from_dropzone(IjvxDataConnections* theDatConnections, jvxConnectionRuleDropzone* dropzone)
+jvx_rule_from_dropzone(AYF::IjvxDataConnections* theDatConnections, jvxConnectionRuleDropzone* dropzone)
 {
 	jvxSize cnt = 0;
 	std::string token;
@@ -1492,7 +1492,7 @@ jvx_rule_from_dropzone(IjvxDataConnections* theDatConnections, jvxConnectionRule
 
 	std::string wildcard21;
 	std::string wildcard22;
-	IjvxDataConnectionRule* theNewRule = NULL;
+	AYF::IjvxDataConnectionRule* theNewRule = NULL;
 	jvxDataConnectionRuleParameters params;
 
 	std::list<jvxConnectionRuleBridge>::iterator elm;
@@ -1541,7 +1541,7 @@ jvx_rule_from_dropzone(IjvxDataConnections* theDatConnections, jvxConnectionRule
 	assert(res == JVX_NO_ERROR);
 	for (k = 0; k < numAll; k++)
 	{
-		IjvxDataConnectionRule* ruleCompare = NULL;
+		AYF::IjvxDataConnectionRule* ruleCompare = NULL;
 		jvxSize uIdComp;
 		jvxSize numB1 = 0;
 		jvxSize numB2 = 0;

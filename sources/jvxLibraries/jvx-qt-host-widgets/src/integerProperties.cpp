@@ -101,7 +101,7 @@ integerProperties::updateWindow()
 
 	lineEdit_decoder_hint->setText(jvxPropertyDecoderHintType_txt((jvxSize)propertyParams.decTp));
 //		jvxDecoderHintType decTp;
-//		IjvxHost* theLink;
+//		AYF::IjvxHost* theLink;
 
 	if((propertyParams.theProps) && (propertyParams.theObj))
 	{

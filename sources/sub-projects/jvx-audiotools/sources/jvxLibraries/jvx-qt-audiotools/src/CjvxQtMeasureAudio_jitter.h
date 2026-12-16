@@ -30,9 +30,9 @@ private:
 
 	Q_OBJECT
 
-	IjvxHost* theHost;
+	AYF::IjvxHost* theHost;
 	//jvx_propertyReferenceTriple theTripleAuN;
-	IjvxAccessProperties* propRef;
+	AYF::IjvxAccessProperties* propRef;
 
 	jvxBool seqRunning;
 
@@ -78,19 +78,19 @@ public:
 	CjvxQtMeasureAudio_jitter(QWidget* parent);
 
 	~CjvxQtMeasureAudio_jitter();
-	virtual void init(IjvxHost* theHost, jvxCBitField mode = 0, jvxHandle* specPtr = NULL, AYF::IjvxQtSpecificWidget_report* bwd = NULL)override;
+	virtual void init(AYF::IjvxHost* theHost, jvxCBitField mode = 0, jvxHandle* specPtr = NULL, AYF::IjvxQtSpecificWidget_report* bwd = NULL)override;
 
 	virtual void getMyQWidget(QWidget** retWidget, jvxSize id)override;
 
 	virtual void terminate()override;
 
-	virtual jvxErrorType addPropertyReference(IjvxAccessProperties* propRef, const std::string& prefixArg = "", const std::string& identArg = "")override;
+	virtual jvxErrorType addPropertyReference(AYF::IjvxAccessProperties* propRef, const std::string& prefixArg = "", const std::string& identArg = "")override;
 
 	virtual void activate()override;
 
 	virtual void deactivate()override;
 
-	virtual jvxErrorType removePropertyReference(IjvxAccessProperties* propRef)override;
+	virtual jvxErrorType removePropertyReference(AYF::IjvxAccessProperties* propRef)override;
 
 	virtual void processing_started()override;
 

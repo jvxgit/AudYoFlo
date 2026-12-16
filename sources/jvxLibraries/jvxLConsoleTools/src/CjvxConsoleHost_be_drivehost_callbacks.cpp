@@ -48,9 +48,9 @@ CjvxConsoleHost_be_drivehost::report_internals_have_changed(const jvxComponentId
 
 	TjvxEventLoopElement evelm;
 
-	evelm.origin_fe = static_cast<IjvxEventLoop_frontend*>(this);
+	evelm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(this);
 	evelm.priv_fe = NULL;
-	evelm.target_be = static_cast<IjvxEventLoop_backend*>(this);
+	evelm.target_be = static_cast<AYF::IjvxEventLoop_backend*>(this);
 	evelm.priv_be = NULL;
 
 	evelm.param = (jvxHandle*)(summarizeit);
@@ -95,10 +95,10 @@ CjvxConsoleHost_be_drivehost::request_command(const CjvxReportCommandRequest& re
 		const CjvxReportCommandRequest_uid* ptrReq = castCommandRequest<CjvxReportCommandRequest_uid>(request);
 		if (ptrReq)
 		{
-			IjvxDataConnections* theDataConnections = NULL;
+			AYF::IjvxDataConnections* theDataConnections = NULL;
 			if (involvedComponents.theHost.hFHost)
 			{
-				theDataConnections = reqInterfaceObj<IjvxDataConnections>(involvedComponents.theHost.hFHost);
+				theDataConnections = reqInterfaceObj<AYF::IjvxDataConnections>(involvedComponents.theHost.hFHost);
 				if (theDataConnections)
 				{
 					jvxSize num = 0;
@@ -134,7 +134,7 @@ CjvxConsoleHost_be_drivehost::request_command(const CjvxReportCommandRequest& re
 							this->report_command_request(requestStart, NULL, 0);
 						}
 					}
-					retInterfaceObj<IjvxDataConnections>(involvedComponents.theHost.hFHost, theDataConnections);
+					retInterfaceObj<AYF::IjvxDataConnections>(involvedComponents.theHost.hFHost, theDataConnections);
 				}
 			}
 		}
@@ -209,7 +209,7 @@ CjvxConsoleHost_be_drivehost::request_command(const CjvxReportCommandRequest& re
 #endif
 }
 
-jvxErrorType CjvxConsoleHost_be_drivehost::interface_sub_report(IjvxSubReport** subReport)
+jvxErrorType CjvxConsoleHost_be_drivehost::interface_sub_report(AYF::IjvxSubReport** subReport)
 {
 	return JVX_ERROR_UNSUPPORTED;
 }
@@ -431,7 +431,7 @@ jvxErrorType
 CjvxConsoleHost_be_drivehost::process_event(TjvxEventLoopElement* theQueueElement)
 {
 	jvxSize message_id = theQueueElement->message_id;
-	IjvxEventLoop_frontend* origin = theQueueElement->origin_fe;
+	AYF::IjvxEventLoop_frontend* origin = theQueueElement->origin_fe;
 	jvxHandle* priv_fe = theQueueElement->priv_fe;
 	jvxHandle* param = theQueueElement->param;
 	jvxSize sz_param = theQueueElement->sz_param;
@@ -450,7 +450,7 @@ CjvxConsoleHost_be_drivehost::process_event(TjvxEventLoopElement* theQueueElemen
 	}
 
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxSequencer* sequencer = NULL;
+	AYF::IjvxSequencer* sequencer = NULL;
 	jvxSize mID = 0;
 	if (event_type == (JVX_EVENTLOOP_EVENT_SPECIFIC))
 	{
@@ -477,7 +477,7 @@ CjvxConsoleHost_be_drivehost::process_event(TjvxEventLoopElement* theQueueElemen
 			std::list<jvxHandle*>::iterator elmp = elm->second.theIfs.begin();
 			for (; elmp != elm->second.theIfs.end(); elmp++)
 			{
-				IjvxReport* theRep = (IjvxReport*)(*elmp);
+				AYF::IjvxReport* theRep = (AYF::IjvxReport*)(*elmp);
 				theRep->report_internals_have_changed(summarizeit->origin, NULL, summarizeit->cat, summarizeit->propId, 
 					summarizeit->onlyContent, summarizeit->offs_start, summarizeit->numE, JVX_COMPONENT_UNKNOWN);
 			}
@@ -519,13 +519,13 @@ CjvxConsoleHost_be_drivehost::process_event(TjvxEventLoopElement* theQueueElemen
 	else if (event_type == JVX_EVENTLOOP_EVENT_TRIGGER_EXTERNAL_MODULE_FACTORY_INVITE)
 	{
 		assert(paramType == JVX_EVENTLOOP_DATAFORMAT_HANDLE_PTR);
-		IjvxExternalModuleFactory* triggerThis = (IjvxExternalModuleFactory*)param;
+		AYF::IjvxExternalModuleFactory* triggerThis = (AYF::IjvxExternalModuleFactory*)param;
 		res = involvedComponents.theHost.hFHost->trigger_external_factory(triggerThis, true);
 	}
 	else if (event_type == JVX_EVENTLOOP_EVENT_TRIGGER_EXTERNAL_MODULE_FACTORY_UNINVITE)
 	{
 		assert(paramType == JVX_EVENTLOOP_DATAFORMAT_HANDLE_PTR);
-		IjvxExternalModuleFactory* triggerThis = (IjvxExternalModuleFactory*)param;
+		AYF::IjvxExternalModuleFactory* triggerThis = (AYF::IjvxExternalModuleFactory*)param;
 		res = involvedComponents.theHost.hFHost->trigger_external_factory(triggerThis, false);
 	}
 
@@ -1059,9 +1059,9 @@ CjvxConsoleHost_be_drivehost::report_command_request_inThread(jvxCBitField reque
 	if (
 		(jvx_cbitTest(request, JVX_REPORT_REQUEST_TEST_CHAIN_MASTER_SHIFT)))
 	{
-		IjvxDataConnections* theDataConnections = NULL;
-		IjvxDataConnectionProcess* theRef = NULL;
-		IjvxConnectionMaster* theMas = NULL;
+		AYF::IjvxDataConnections* theDataConnections = NULL;
+		AYF::IjvxDataConnectionProcess* theRef = NULL;
+		AYF::IjvxConnectionMaster* theMas = NULL;
 		JVX_CONNECTION_FEEDBACK_TYPE_DEFINE(fdb);
 		jvxBool testOk = false;
 
@@ -1111,11 +1111,11 @@ void
 CjvxConsoleHost_be_drivehost::trigger_immediate_sequencerStep()
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxSequencer* seqPtr = nullptr;
+	AYF::IjvxSequencer* seqPtr = nullptr;
 	if (involvedHost.hHost)
 	{
 		jvxSequencerStatus stat = JVX_SEQUENCER_STATUS_NONE;
-		seqPtr = reqInterface<IjvxSequencer>(involvedHost.hHost);
+		seqPtr = reqInterface<AYF::IjvxSequencer>(involvedHost.hHost);
 		if (seqPtr)
 		{
 			res = JVX_ERROR_WRONG_STATE;
@@ -1129,7 +1129,7 @@ CjvxConsoleHost_be_drivehost::trigger_immediate_sequencerStep()
 					seqPtr->trigger_complete_process_extern(tt);
 				}
 			}
-			retInterface<IjvxSequencer>(involvedHost.hHost, seqPtr);
+			retInterface<AYF::IjvxSequencer>(involvedHost.hHost, seqPtr);
 		}
 	}	
 }
@@ -1234,7 +1234,7 @@ CjvxConsoleHost_be_drivehost::report_immediate_error(jvxErrorType resError, cons
 }
 
 jvxErrorType 
-CjvxConsoleHost_be_drivehost::request_if_command_forward(IjvxReportSystemForward** fwdCalls)
+CjvxConsoleHost_be_drivehost::request_if_command_forward(AYF::IjvxReportSystemForward** fwdCalls)
 {
 	if (fwdCalls)
 	{

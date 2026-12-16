@@ -22,7 +22,7 @@ class CjvxWebControlNode: public AYF::CjvxApplicationControllerNode,
 	public AYF::IjvxSchedule,
 	public AYF::CjvxWebServerHost,
 	public genAppCtrWeb_device
-	// public IjvxConfiguration
+	// public AYF::IjvxConfiguration
 {
 	struct oneThreadWorker
 	{
@@ -34,8 +34,8 @@ class CjvxWebControlNode: public AYF::CjvxApplicationControllerNode,
 		jvxSize endCnt = 0;
 	};
 
-	IjvxCommandInterpreter* cmdInterpreter = nullptr;
-	IjvxHost* hostRef = nullptr;
+	AYF::IjvxCommandInterpreter* cmdInterpreter = nullptr;
+	AYF::IjvxHost* hostRef = nullptr;
 	refComp<AYF::IjvxWebServer> webServ;
 	jvxState statWSInit = JVX_STATE_NONE;	 
 	jvxBool silentMode = false;

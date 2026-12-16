@@ -88,7 +88,7 @@ CjvxAuN2AudioMixer::update_channels_on_test(const jvxLinkDataDescriptor* datIn, 
 			jvxApiString astr;
 			std::string nmMaster = "Link#" + jvx_size2String(uId);
 
-			IjvxConnectionMasterFactory* masFac = nullptr;
+			AYF::IjvxConnectionMasterFactory* masFac = nullptr;
 			datIn->con_link.master->parent_master_factory(&masFac);
 			if (masFac)
 			{
@@ -218,7 +218,7 @@ CjvxAuN2AudioMixer::update_channels_on_test(const jvxLinkDataDescriptor* datIn, 
 			jvxApiString astr;
 			std::string nmMaster = "Link#" + jvx_size2String(uId);
 
-			IjvxConnectionMasterFactory* masFac = nullptr;
+			AYF::IjvxConnectionMasterFactory* masFac = nullptr;
 			datOut->con_link.master->parent_master_factory(&masFac);
 			if (masFac)
 			{

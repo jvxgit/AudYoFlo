@@ -14,7 +14,7 @@ CjvxGenericWrapperDevice::start()
 		{
 			res = onInit.connectedDevice->start();
 		}
-		onInit.parentRef->on_device_caps_changed(static_cast<IjvxDevice*>(this));
+		onInit.parentRef->on_device_caps_changed(static_cast<AYF::IjvxDevice*>(this));
 	}
 	return(res);
 }
@@ -32,7 +32,7 @@ CjvxGenericWrapperDevice::stop()
 		{
 			res = onInit.connectedDevice->stop();
 		}
-		onInit.parentRef->on_device_caps_changed(static_cast<IjvxDevice*>(this));
+		onInit.parentRef->on_device_caps_changed(static_cast<AYF::IjvxDevice*>(this));
 	}
 
 	return(res);

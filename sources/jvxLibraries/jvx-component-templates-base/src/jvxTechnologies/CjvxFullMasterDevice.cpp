@@ -6,7 +6,7 @@ CjvxFullMasterDevice::CjvxFullMasterDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLA
 	CjvxSimpleMasterDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
 {
 	_common_set.theComponentType.unselected(tpComp);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDevice*>(this));
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxDevice*>(this));
 	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 };
 
@@ -25,7 +25,7 @@ CjvxFullMasterDevice::activate()
 		CjvxFullMasterDevice_genpcg::register_all(static_cast<CjvxProperties*>(this));
 
 		JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<AYF::IjvxObject*>(this), "default",
-			static_cast<IjvxConnectionMaster*>(this), _common_set.theModuleName.c_str());
+			static_cast<AYF::IjvxConnectionMaster*>(this), _common_set.theModuleName.c_str());
 		JVX_ACTIVATE_DEFAULT_ONE_CONNECTOR_MASTER(static_cast<CjvxObject*>(this), "default");
 	}
 	return res;

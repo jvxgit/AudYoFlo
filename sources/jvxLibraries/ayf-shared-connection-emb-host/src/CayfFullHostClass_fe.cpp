@@ -27,7 +27,7 @@ CayfFullHostClass::report_cancel_event(TjvxEventLoopElement* theQueueElement)
 jvxErrorType
 CayfFullHostClass::report_assign_output(TjvxEventLoopElement* theQueueElement, jvxErrorType sucOperation, jvxHandle* priv) 
 {
-	if (theQueueElement->origin_fe == static_cast<IjvxEventLoop_frontend*>(this))
+	if (theQueueElement->origin_fe == static_cast<AYF::IjvxEventLoop_frontend*>(this))
 	{
 		assert(theQueueElement->paramType == JVX_EVENTLOOP_DATAFORMAT_JVXJSONMULTFIELDS);
 		CjvxJsonElementList* jlst = (CjvxJsonElementList*)theQueueElement->param;
@@ -79,7 +79,7 @@ CayfFullHostClass::trigger_sync(jvxFrontendTriggerType tp, jvxHandle* load, jvxB
 }
 
 jvxErrorType
-CayfFullHostClass::request_if_command_forward(IjvxReportSystemForward** fwdCalls) 
+CayfFullHostClass::request_if_command_forward(AYF::IjvxReportSystemForward** fwdCalls) 
 {
 	return JVX_NO_ERROR;
 }
@@ -87,7 +87,7 @@ CayfFullHostClass::request_if_command_forward(IjvxReportSystemForward** fwdCalls
 
 
 jvxErrorType
-CayfFullHostClass::add_reference_event_loop(IjvxEventLoopObject* eventLoop) 
+CayfFullHostClass::add_reference_event_loop(AYF::IjvxEventLoopObject* eventLoop) 
 {
 	assert(evLoop == nullptr);
 	JVX_LOCK_MUTEX(safeAccess);
@@ -98,7 +98,7 @@ CayfFullHostClass::add_reference_event_loop(IjvxEventLoopObject* eventLoop)
 }
 
 jvxErrorType 
-CayfFullHostClass::clear_reference_event_loop(IjvxEventLoopObject* eventLoop) 
+CayfFullHostClass::clear_reference_event_loop(AYF::IjvxEventLoopObject* eventLoop) 
 {
 	assert(evLoop);
 	JVX_LOCK_MUTEX(safeAccess);
@@ -108,7 +108,7 @@ CayfFullHostClass::clear_reference_event_loop(IjvxEventLoopObject* eventLoop)
 }
 
 jvxErrorType 
-CayfFullHostClass::set_pri_reference_event_backend(IjvxEventLoop_backend_ctrl* theBackend) 
+CayfFullHostClass::set_pri_reference_event_backend(AYF::IjvxEventLoop_backend_ctrl* theBackend) 
 {
 	assert(priBeHandle == nullptr);
 	JVX_LOCK_MUTEX(safeAccess);
@@ -118,7 +118,7 @@ CayfFullHostClass::set_pri_reference_event_backend(IjvxEventLoop_backend_ctrl* t
 }
 
 jvxErrorType 
-CayfFullHostClass::clear_pri_reference_event_backend(IjvxEventLoop_backend_ctrl* theBackend) 
+CayfFullHostClass::clear_pri_reference_event_backend(AYF::IjvxEventLoop_backend_ctrl* theBackend) 
 {
 	assert(priBeHandle);
 	JVX_LOCK_MUTEX(safeAccess);
@@ -128,13 +128,13 @@ CayfFullHostClass::clear_pri_reference_event_backend(IjvxEventLoop_backend_ctrl*
 }
 
 jvxErrorType 
-CayfFullHostClass::add_sec_reference_event_backend(IjvxEventLoop_backend* theBackend) 
+CayfFullHostClass::add_sec_reference_event_backend(AYF::IjvxEventLoop_backend* theBackend) 
 {
 	return JVX_NO_ERROR;
 }
 
 jvxErrorType 
-CayfFullHostClass::clear_sec_reference_event_backend(IjvxEventLoop_backend* theBackend) 
+CayfFullHostClass::clear_sec_reference_event_backend(AYF::IjvxEventLoop_backend* theBackend) 
 {
 	return JVX_NO_ERROR;
 }

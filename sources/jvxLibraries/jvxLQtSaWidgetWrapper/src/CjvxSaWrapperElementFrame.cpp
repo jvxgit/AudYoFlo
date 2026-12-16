@@ -5,7 +5,7 @@
 #include <QGridLayout>
 #include <QLineEdit>
 CjvxSaWrapperElementFrame::CjvxSaWrapperElementFrame(QWidget* uiRefLoc, CjvxQtSaWidgetWrapper* backRefLoc,
-	IjvxAccessProperties* propRefIn, std::string propertyGetSetTagLoc,
+	AYF::IjvxAccessProperties* propRefIn, std::string propertyGetSetTagLoc,
 	std::vector<std::string> paramLstLoc, const std::string& tag_cp, const std::string& tag_key, const std::string& uiObjectNameLoc,
 	const std::string& prefix, jvxBool verboseLoc, jvxSize uId,
 	AYF::IjvxHiddenInterface* hostRef) :

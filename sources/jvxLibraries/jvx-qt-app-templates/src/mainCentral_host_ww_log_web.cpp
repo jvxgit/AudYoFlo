@@ -12,7 +12,7 @@ mainCentral_host_ww_log_web::mainCentral_host_ww_log_web(QWidget* parent) : main
 }
 
 void
-mainCentral_host_ww_log_web::init_submodule(IjvxHost* theHost)
+mainCentral_host_ww_log_web::init_submodule(AYF::IjvxHost* theHost)
 {
 	jvxSize i, j;
 

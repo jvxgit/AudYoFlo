@@ -41,7 +41,7 @@
 #include "codeFragments/commandline/CjvxCommandline.h"
 class QDockWidget_ext;
 
-class uMainWindow: public QMainWindow, public Ui::MainWindow, public IjvxReport, public IjvxExternalAudioChannels_data, public CjvxCommandline, public IjvxSequencer_report
+class uMainWindow: public QMainWindow, public Ui::MainWindow, public AYF::IjvxReport, public IjvxExternalAudioChannels_data, public CjvxCommandline, public AYF::IjvxSequencer_report
 {
 	friend QDockWidget_ext;
 
@@ -64,7 +64,7 @@ private:
 		struct
 		{
 			AYF::IjvxObject* hobject;
-			IjvxHost* hHost;
+			AYF::IjvxHost* hHost;
 		} theHost;
 
 		struct
@@ -130,7 +130,7 @@ private:
 	struct
 	{
 		AYF::IjvxObject* theObject;
-		IjvxTechnology* theTech;
+		AYF::IjvxTechnology* theTech;
 		IjvxExternalAudioChannels* theChannels;
 		jvxSize inId;
 		jvxSize outId;

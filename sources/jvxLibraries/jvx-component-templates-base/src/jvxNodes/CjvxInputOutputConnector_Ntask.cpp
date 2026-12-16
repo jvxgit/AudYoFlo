@@ -7,8 +7,8 @@
 
 namespace AYF {
 
-CjvxCommonNtask::CjvxCommonNtask(jvxSize ctxId, const char* descr, IjvxConnectorFactory* par, IjvxInputOutputConnectorNtask* report,
-	IjvxConnectionMaster* aM,
+CjvxCommonNtask::CjvxCommonNtask(jvxSize ctxId, const char* descr, AYF::IjvxConnectorFactory* par, IjvxInputOutputConnectorNtask* report,
+	AYF::IjvxConnectionMaster* aM,
 	AYF::IjvxObject* objRef,
 	jvxSize ctxtSubId) : CjvxCommonNVtask(ctxId,
 		descr,
@@ -26,15 +26,15 @@ CjvxCommonNtask::CjvxCommonNtask(jvxSize ctxId, const char* descr, IjvxConnector
 	
 CjvxInputConnectorNtask::CjvxInputConnectorNtask(jvxSize ctxId,
 	const char* descr,
-	IjvxConnectorFactory* par,
+	AYF::IjvxConnectorFactory* par,
 	IjvxInputOutputConnectorNtask* report,
-	IjvxConnectionMaster* aM,
+	AYF::IjvxConnectionMaster* aM,
 	AYF::IjvxObject* objRef,
 	jvxSize ctxtSubId) :
 	CjvxInputConnectorNVtask(),
 	common_ntask(ctxId, descr, par, report, aM, objRef, ctxtSubId)
 {
-	//std::vector<IjvxOutputConnector*> ocons;
+	//std::vector<AYF::IjvxOutputConnector*> ocons;
 	_common_set_icon_ntask.ocon = NULL;
 	_common_nvtask = static_cast<CjvxCommonNVtask*>(&common_ntask);
 	JVX_INITIALIZE_MUTEX(safeAccessConnection);
@@ -61,9 +61,9 @@ CjvxInputConnectorNtask::set_reference(CjvxOutputConnectorNtask*ref)
 // =======================================================================================================
 
 jvxErrorType
-CjvxInputConnectorNtask::select_connect_icon(IjvxConnectorBridge* bri, IjvxConnectionMaster* master,
-	IjvxDataConnectionCommon* ass_connection_common,
-	IjvxInputConnector** replace_connector )
+CjvxInputConnectorNtask::select_connect_icon(AYF::IjvxConnectorBridge* bri, AYF::IjvxConnectionMaster* master,
+	AYF::IjvxDataConnectionCommon* ass_connection_common,
+	AYF::IjvxInputConnector** replace_connector )
 {
 	jvxBool detectedProblem = false;
 	// To and from conector must be associated in the same process/group
@@ -106,8 +106,8 @@ CjvxInputConnectorNtask::select_connect_icon(IjvxConnectorBridge* bri, IjvxConne
 }
 
 jvxErrorType
-CjvxInputConnectorNtask::unselect_connect_icon(IjvxConnectorBridge* bri,
-	IjvxInputConnector* replace_connector)
+CjvxInputConnectorNtask::unselect_connect_icon(AYF::IjvxConnectorBridge* bri,
+	AYF::IjvxInputConnector* replace_connector)
 {
 	if (_common_nvtask->_common_set_comnvtask.conBridge == bri)
 	{
@@ -627,7 +627,7 @@ CjvxInputConnectorNtask::number_next(jvxSize* num)
 	if (num)
 	{
 		*num = 0;
-		IjvxInputConnector* icon = nullptr;
+		AYF::IjvxInputConnector* icon = nullptr;
 		if (!_common_nvtask->_common_set_comnvtask.associatedMaster) // If this pointer is non-zero, the icon is the end of a chain.
 		{
 			if (_common_set_icon_ntask.ocon)
@@ -644,7 +644,7 @@ CjvxInputConnectorNtask::number_next(jvxSize* num)
 }
 
 jvxErrorType 
-CjvxInputConnectorNtask::reference_next_handle(jvxSize idx, IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon)
+CjvxInputConnectorNtask::reference_next_handle(jvxSize idx, AYF::IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon)
 {
 	if (idx == 0)
 	{
@@ -653,7 +653,7 @@ CjvxInputConnectorNtask::reference_next_handle(jvxSize idx, IjvxConnectionIterat
 			*next = nullptr;
 			if (!_common_nvtask->_common_set_comnvtask.associatedMaster) // If this pointer is non-zero, the icon is the end of a chain.
 			{
-				IjvxInputConnector* icon = nullptr;
+				AYF::IjvxInputConnector* icon = nullptr;
 				if (_common_set_icon_ntask.ocon)
 				{
 					_common_set_icon_ntask.ocon->descriptor_connector(nmOcon);
@@ -661,7 +661,7 @@ CjvxInputConnectorNtask::reference_next_handle(jvxSize idx, IjvxConnectionIterat
 					if (icon)
 					{
 						icon->descriptor_connector(nmIcon);
-						*next = static_cast<IjvxConnectionIterator*>(icon);
+						*next = static_cast<AYF::IjvxConnectionIterator*>(icon);
 						return JVX_NO_ERROR;
 					}
 				}
@@ -699,13 +699,13 @@ CjvxInputConnectorNtask::return_reference_component(AYF::IjvxObject* ptrObjRet)
 // ==========================================================================================================
 // ==========================================================================================================
 
-CjvxOutputConnectorNtask::CjvxOutputConnectorNtask(jvxSize ctxId, const char* descr, IjvxConnectorFactory* par,
-	IjvxInputOutputConnectorNtask* report, IjvxConnectionMaster* aM, AYF::IjvxObject* objRef,
+CjvxOutputConnectorNtask::CjvxOutputConnectorNtask(jvxSize ctxId, const char* descr, AYF::IjvxConnectorFactory* par,
+	IjvxInputOutputConnectorNtask* report, AYF::IjvxConnectionMaster* aM, AYF::IjvxObject* objRef,
 	jvxSize ctxtSubId) :
 	CjvxOutputConnectorNVtask(),
 	common_ntask(ctxId, descr, par, report, aM, objRef,  ctxtSubId)
 {
-	//std::vector<IjvxOutputConnector*> icons;
+	//std::vector<AYF::IjvxOutputConnector*> icons;
 	//_common_set_icon_ntask.theData_out = NULL;
 	jvx_initDataLinkDescriptor(&_common_set_ocon_nvtask.theData_out);
 	_common_set_ocon_ntask.icon = NULL;
@@ -726,9 +726,9 @@ CjvxOutputConnectorNtask::set_reference(CjvxInputConnectorNtask*ref)
 // =======================================================================================================
 
 jvxErrorType
-CjvxOutputConnectorNtask::select_connect_ocon(IjvxConnectorBridge* bri, IjvxConnectionMaster* master,
-	IjvxDataConnectionCommon* ass_connection_common,
-	IjvxOutputConnector** replace_connector)
+CjvxOutputConnectorNtask::select_connect_ocon(AYF::IjvxConnectorBridge* bri, AYF::IjvxConnectionMaster* master,
+	AYF::IjvxDataConnectionCommon* ass_connection_common,
+	AYF::IjvxOutputConnector** replace_connector)
 	{
 		jvxBool detectedProblem = false;
 
@@ -771,8 +771,8 @@ CjvxOutputConnectorNtask::select_connect_ocon(IjvxConnectorBridge* bri, IjvxConn
 	}
 
 jvxErrorType
-CjvxOutputConnectorNtask::unselect_connect_ocon(IjvxConnectorBridge* bri,
-	IjvxOutputConnector* replace_connector)
+CjvxOutputConnectorNtask::unselect_connect_ocon(AYF::IjvxConnectorBridge* bri,
+	AYF::IjvxOutputConnector* replace_connector)
 {
 	//if (_common_set_comntask.conBridge == bri)
 	//{
@@ -974,7 +974,7 @@ CjvxOutputConnectorNtask::process_buffers_ocon(jvxSize mt_mask, jvxSize idx_stag
 }
 
 jvxErrorType
-CjvxOutputConnectorNtask::connected_icon(IjvxInputConnector** icon)
+CjvxOutputConnectorNtask::connected_icon(AYF::IjvxInputConnector** icon)
 {
 	if (icon)
 	{

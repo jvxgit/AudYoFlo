@@ -47,7 +47,7 @@ struct oneDBaslot
 	std::string description;
 };
 
-class ayfHrtfDispenser : public IjvxPropertyExtender, public IjvxPropertyExtenderHrtfDispenser
+class ayfHrtfDispenser : public AYF::IjvxPropertyExtender, public IjvxPropertyExtenderHrtfDispenser
 {
 private:
 

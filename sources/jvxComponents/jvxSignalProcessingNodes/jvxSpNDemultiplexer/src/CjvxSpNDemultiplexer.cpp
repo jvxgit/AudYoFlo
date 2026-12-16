@@ -34,7 +34,7 @@ CjvxSpNDemultiplexer::activate()
 
 		// The input connector "default" of the base class is not exposed: all connections
 		// on the input side involve the connectors in#<idx>
-		_common_set_conn_factory.input_connectors.erase(static_cast<IjvxInputConnectorSelect*>(this));
+		_common_set_conn_factory.input_connectors.erase(static_cast<AYF::IjvxInputConnectorSelect*>(this));
 
 		res = update_input_connectors(genDemultiplexer_node::config.number_input_connectors.value);
 		if (res != JVX_NO_ERROR)
@@ -56,7 +56,7 @@ CjvxSpNDemultiplexer::deactivate()
 		// Remove all input connectors
 		for (auto& elm : inputConnectors)
 		{
-			_common_set_conn_factory.input_connectors.erase(static_cast<IjvxInputConnectorSelect*>(elm));
+			_common_set_conn_factory.input_connectors.erase(static_cast<AYF::IjvxInputConnectorSelect*>(elm));
 			elm->deactivate();
 			JVX_SAFE_DELETE_OBJECT(elm);
 		}
@@ -74,7 +74,7 @@ CjvxSpNDemultiplexer::deactivate()
 // =====================================================================================
 
 jvxErrorType
-CjvxSpNDemultiplexer::check_input_connector_available(CjvxSpNDemultiplexerInputConnector* iconn, IjvxDataConnectionCommon* ass_connection_common)
+CjvxSpNDemultiplexer::check_input_connector_available(CjvxSpNDemultiplexerInputConnector* iconn, AYF::IjvxDataConnectionCommon* ass_connection_common)
 {
 	// Connectors can only be involved in a connection as long as nothing is in operation
 	if (_common_set_min.theState != JVX_STATE_ACTIVE)
@@ -151,7 +151,7 @@ CjvxSpNDemultiplexer::update_input_connectors(jvxSize numConnectorsNew)
 		CjvxSpNDemultiplexerInputConnector* iconn = inputConnectors.back();
 		inputConnectors.pop_back();
 
-		_common_set_conn_factory.input_connectors.erase(static_cast<IjvxInputConnectorSelect*>(iconn));
+		_common_set_conn_factory.input_connectors.erase(static_cast<AYF::IjvxInputConnectorSelect*>(iconn));
 		iconn->deactivate();
 		JVX_SAFE_DELETE_OBJECT(iconn);
 	}
@@ -162,7 +162,7 @@ CjvxSpNDemultiplexer::update_input_connectors(jvxSize numConnectorsNew)
 		CjvxSpNDemultiplexerInputConnector* iconn = nullptr;
 		JVX_SAFE_ALLOCATE_OBJECT(iconn, CjvxSpNDemultiplexerInputConnector(this, idx));
 
-		iconn->activate(static_cast<AYF::IjvxObject*>(this), static_cast<IjvxConnectorFactory*>(this),
+		iconn->activate(static_cast<AYF::IjvxObject*>(this), static_cast<AYF::IjvxConnectorFactory*>(this),
 			"in#" + jvx_size2String(idx), this, idx);
 		iconn->report_trans = this;
 

@@ -379,7 +379,7 @@ extern "C"
 
 	// =======================================================================================
 
-	jvxErrorType ayf_embedding_proxy_host_set(IjvxHost* hostRefOnInit)
+	jvxErrorType ayf_embedding_proxy_host_set(AYF::IjvxHost* hostRefOnInit)
 	{
 		return JVX_NO_ERROR;
 	}

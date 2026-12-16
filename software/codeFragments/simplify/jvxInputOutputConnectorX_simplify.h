@@ -7,7 +7,7 @@
 			JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 #else
 		return AYF::CjvxInputOutputConnector::_connect_connect_ocon(
-			jvxChainConnectArguments(uIdMain, static_cast<IjvxConnectionMaster*>(this)) 
+			jvxChainConnectArguments(uIdMain, static_cast<AYF::IjvxConnectionMaster*>(this)) 
 				JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 #endif
 	};
@@ -21,7 +21,7 @@
 			JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 #else
 		return AYF::CjvxInputOutputConnector::_disconnect_connect_ocon(
-			jvxChainConnectArguments(_common_set_ocon.theData_out.con_link.uIdConn, static_cast<IjvxConnectionMaster*>(this))
+			jvxChainConnectArguments(_common_set_ocon.theData_out.con_link.uIdConn, static_cast<AYF::IjvxConnectionMaster*>(this))
 			JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 #endif
 	};

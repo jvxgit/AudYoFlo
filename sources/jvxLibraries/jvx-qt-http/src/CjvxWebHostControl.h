@@ -31,7 +31,7 @@ public:
 	virtual void webcontrol_report_error() = 0;
 };
 
-class CjvxWebHostControl: public QObject, public IjvxHttpApi
+class CjvxWebHostControl: public QObject, public AYF::IjvxHttpApi
 {
 protected:
 	typedef struct
@@ -66,7 +66,7 @@ protected:
 	jvxSize uniqueId_ws;
 	std::map<jvxSize, oneWebSocket> theWsockets;
 	jvxBool stopWorkDueToStop;
-	IjvxFactoryHost* theHost;
+	AYF::IjvxFactoryHost* theHost;
 
 #ifdef JVX_OBJECTS_WITH_TEXTLOG
 	CjvxLogEmbedding embLog;
@@ -80,7 +80,7 @@ private:
 public:
 	CjvxWebHostControl(QObject* parent);
 	~CjvxWebHostControl();
-	jvxErrorType initialize(CjvxWebHostControl_hooks* hooks, IjvxFactoryHost* theHost);
+	jvxErrorType initialize(CjvxWebHostControl_hooks* hooks, AYF::IjvxFactoryHost* theHost);
 	jvxErrorType terminate();
 	jvxErrorType activate();
 	jvxErrorType deactivate();
@@ -114,30 +114,30 @@ public:
 
 	jvxErrorType trigger_send_post_request(jvxSize GunId = JVX_SIZE_UNSELECTED, 
 		jvxSize IGunId = JVX_SIZE_UNSELECTED, 
-		IjvxHttpApi_httpreport* rep = NULL,
+		AYF::IjvxHttpApi_httpreport* rep = NULL,
 		jvxHandle* priv = NULL);
 
 	jvxErrorType trigger_send_put_request(jvxSize GunId = JVX_SIZE_UNSELECTED, 
 		jvxSize IGunId = JVX_SIZE_UNSELECTED, 
-		IjvxHttpApi_httpreport* rep = NULL, 
+		AYF::IjvxHttpApi_httpreport* rep = NULL, 
 		jvxHandle* priv = NULL);
 
 	jvxErrorType trigger_send_get_request(jvxSize GunId = JVX_SIZE_UNSELECTED, 
 		jvxSize IGunId = JVX_SIZE_UNSELECTED, 
-		IjvxHttpApi_httpreport* rep = NULL, 
+		AYF::IjvxHttpApi_httpreport* rep = NULL, 
 		jvxHandle* priv = NULL);
 
-	jvxErrorType open_websocket(jvxSize* uId, IjvxHttpApi_wsreport* rep, jvxHandle* priv);
+	jvxErrorType open_websocket(jvxSize* uId, AYF::IjvxHttpApi_wsreport* rep, jvxHandle* priv);
 	jvxErrorType close_websocket(jvxSize uId);
 
 	
 
 	// ==========================================================================
-	virtual jvxErrorType request_transfer_get(const std::string& uri, jvxSize GuniqueId, jvxSize IGuniqueId, IjvxHttpApi_httpreport* rep, jvxHandle* priv) override;
-	virtual jvxErrorType request_transfer_put(const std::string& uri, const std::string& content, jvxSize GuniqueId, jvxSize IGuniqueId, IjvxHttpApi_httpreport* rep, jvxHandle* priv) override;
-	virtual jvxErrorType request_transfer_post(const std::string& uri, const std::string& content, jvxSize GuniqueId, jvxSize IGuniqueId, IjvxHttpApi_httpreport* rep, jvxHandle* priv) override;
+	virtual jvxErrorType request_transfer_get(const std::string& uri, jvxSize GuniqueId, jvxSize IGuniqueId, AYF::IjvxHttpApi_httpreport* rep, jvxHandle* priv) override;
+	virtual jvxErrorType request_transfer_put(const std::string& uri, const std::string& content, jvxSize GuniqueId, jvxSize IGuniqueId, AYF::IjvxHttpApi_httpreport* rep, jvxHandle* priv) override;
+	virtual jvxErrorType request_transfer_post(const std::string& uri, const std::string& content, jvxSize GuniqueId, jvxSize IGuniqueId, AYF::IjvxHttpApi_httpreport* rep, jvxHandle* priv) override;
 	
-	virtual jvxErrorType request_connect_websocket(const std::string& uri, jvxSize* uId, IjvxHttpApi_wsreport* rep, jvxHandle* priv) override;
+	virtual jvxErrorType request_connect_websocket(const std::string& uri, jvxSize* uId, AYF::IjvxHttpApi_wsreport* rep, jvxHandle* priv) override;
 	virtual jvxErrorType request_disconnect_websocket(jvxSize uId) override;
 	virtual jvxErrorType request_transfer_websocket(jvxSize uId, jvxWebServerWebSocketFrameType opcode, const char* hdr) override;
 	virtual jvxErrorType request_kill_all()override;

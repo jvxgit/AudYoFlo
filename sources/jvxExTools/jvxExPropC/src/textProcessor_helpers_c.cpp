@@ -195,7 +195,7 @@ textProcessor_core::produceOutput_c_prepare(onePropertyDefinition& elm)
 		switch (elm.decoderType)
 		{
 		case JVX_PROPERTY_DECODER_PROPERTY_EXTENDER_INTERFACE:
-			elm.tokenType = "IjvxPropertyExtender";
+			elm.tokenType = "AYF::IjvxPropertyExtender";
 			break;
 		}
 		elm.generateConfigFileEntry = false;

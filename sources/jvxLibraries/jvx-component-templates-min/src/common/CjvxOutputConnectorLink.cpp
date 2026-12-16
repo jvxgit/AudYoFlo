@@ -8,7 +8,7 @@ CjvxOutputConnectorLink::CjvxOutputConnectorLink()
 }
 
 jvxErrorType 
-CjvxOutputConnectorLink::_check_common_ocon(IjvxDataConnectionCommon*, IjvxConnectionMaster*)
+CjvxOutputConnectorLink::_check_common_ocon(AYF::IjvxDataConnectionCommon*, AYF::IjvxConnectionMaster*)
 {
 	return JVX_NO_ERROR;
 }

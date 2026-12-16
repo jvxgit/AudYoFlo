@@ -13,7 +13,7 @@ namespace AYF {
 
 class CjvxNBareTaskDevice : public CjvxBareDeviceNtask,
 	public AYF::IjvxProperties, public CjvxProperties,
-	public IjvxConfiguration
+	public AYF::IjvxConfiguration
 {
 private:
 	
@@ -72,7 +72,7 @@ public:
 
 	// This callback is within the test chain. It is the task to move the chain forward in the callback - therefore the refto pointer is passed as an argument
 	virtual jvxErrorType JVX_CALLINGCONVENTION test_connect_ocon_ntask(jvxLinkDataDescriptor* theData_out,
-		jvxSize idTask, IjvxInputConnector* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
+		jvxSize idTask, AYF::IjvxInputConnector* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 
 	// This callback is within the test chain. It is the task to move the chain forward in the callback - therefore the refto pointer is passed as an argument
 	virtual jvxErrorType JVX_CALLINGCONVENTION start_connect_icon_ntask(jvxLinkDataDescriptor* theData_in,

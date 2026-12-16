@@ -44,7 +44,7 @@ CjvxQtOpenGlVideoWidget::~CjvxQtOpenGlVideoWidget()
 }
 
 void
-CjvxQtOpenGlVideoWidget::init_cfg(const ayfGlPropertyConnectCongig* cfgProps, IjvxHost* theHost, jvxCBitField mode, jvxHandle* specPtr, AYF::IjvxQtSpecificWidget_report* bwd)
+CjvxQtOpenGlVideoWidget::init_cfg(const ayfGlPropertyConnectCongig* cfgProps, AYF::IjvxHost* theHost, jvxCBitField mode, jvxHandle* specPtr, AYF::IjvxQtSpecificWidget_report* bwd)
 {
 	if (cfgProps)
 		glCfg = *cfgProps;
@@ -52,7 +52,7 @@ CjvxQtOpenGlVideoWidget::init_cfg(const ayfGlPropertyConnectCongig* cfgProps, Ij
 	this->init(theHost, mode, specPtr, bwd);
 }
 void
-CjvxQtOpenGlVideoWidget::init(IjvxHost* theHostRef, jvxCBitField mode, jvxHandle* specPtr, AYF::IjvxQtSpecificWidget_report* bwd )
+CjvxQtOpenGlVideoWidget::init(AYF::IjvxHost* theHostRef, jvxCBitField mode, jvxHandle* specPtr, AYF::IjvxQtSpecificWidget_report* bwd )
 {
 	jvxSize i;
 	this->setupUi(this);
@@ -94,7 +94,7 @@ CjvxQtOpenGlVideoWidget::terminate()
 }
 
 jvxErrorType
-CjvxQtOpenGlVideoWidget::addPropertyReference(IjvxAccessProperties* propRefIn, const std::string& prefixArg, const std::string& ident)
+CjvxQtOpenGlVideoWidget::addPropertyReference(AYF::IjvxAccessProperties* propRefIn, const std::string& prefixArg, const std::string& ident)
 {
 	if (propRef == NULL)
 	{
@@ -119,7 +119,7 @@ CjvxQtOpenGlVideoWidget::deactivate()
 }
 
 jvxErrorType
-CjvxQtOpenGlVideoWidget::removePropertyReference(IjvxAccessProperties* propRefIn)
+CjvxQtOpenGlVideoWidget::removePropertyReference(AYF::IjvxAccessProperties* propRefIn)
 {
 	if (propRef)
 	{

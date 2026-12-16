@@ -38,7 +38,7 @@ CjvxAuNMeasureIr2Dev::system_ready()
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	AYF::IjvxObject* theHostObj = NULL;
-	IjvxHost* theHostHdl = NULL;
+	AYF::IjvxHost* theHostHdl = NULL;
 	jvxComponentIdentification cpHost;
 	jvxComponentIdentification cpDev;
 	_common_set_min.theHostRef->object_hidden_interface(&theHostObj);
@@ -86,7 +86,7 @@ CjvxAuNMeasureIr2Dev::system_about_to_shutdown()
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	AYF::IjvxObject* theHostObj = NULL;
-	IjvxHost* theHostHdl = NULL;
+	AYF::IjvxHost* theHostHdl = NULL;
 	jvxComponentIdentification cpHost;
 	_common_set_min.theHostRef->object_hidden_interface(&theHostObj);
 	if (theHostObj)

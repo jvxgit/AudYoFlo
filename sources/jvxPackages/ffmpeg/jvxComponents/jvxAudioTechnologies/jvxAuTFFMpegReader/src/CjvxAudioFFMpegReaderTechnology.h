@@ -8,13 +8,13 @@
 
 class CjvxAudioFFMpegReaderTechnology : 
 	public AYF::CjvxTemplateTechnologyVD<CjvxAudioFFMpegReaderDevice>,
-	public IjvxConfiguration, public IjvxConfigurationDone,
+	public AYF::IjvxConfiguration, public AYF::IjvxConfigurationDone,
 	public genFileReader_technology
 {
 private:
 
 	// We keep a secondary map to store the pointers to the "real" pointers
-	std::map<IjvxDevice*, CjvxAudioFFMpegReaderDevice*> lstDevType;
+	std::map<AYF::IjvxDevice*, CjvxAudioFFMpegReaderDevice*> lstDevType;
 
 	std::list<std::string> fNamesOnConfig;
 	std::string selectedFile;
@@ -26,7 +26,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION activate()override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION deactivate()override;
 
-	virtual jvxErrorType return_device(IjvxDevice* dev) override;
+	virtual jvxErrorType return_device(AYF::IjvxDevice* dev) override;
 
 	// ===============================================================
 	// ===============================================================
@@ -67,7 +67,7 @@ public:
 		std::string& devSpec,
 		jvxSize& idSelectNew);
 	void update_local_properties(jvxBool trig_host, jvxSize idSelectNew);
-	void trigger_close_file_core(std::pair<IjvxDevice*, CjvxAudioFFMpegReaderDevice*> elm);
+	void trigger_close_file_core(std::pair<AYF::IjvxDevice*, CjvxAudioFFMpegReaderDevice*> elm);
 	jvxErrorType request_kill_device(CjvxAudioFFMpegReaderDevice* devPtr);
 };
 

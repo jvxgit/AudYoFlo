@@ -277,7 +277,7 @@ uMainWindow::initializeHost()
 			}
 		}
 
-		this->involvedComponents.theHost.hHost->set_external_report_target(static_cast<IjvxReport*>(this));
+		this->involvedComponents.theHost.hHost->set_external_report_target(static_cast<AYF::IjvxReport*>(this));
 
 		res = this->bootup_specific();
 
@@ -293,8 +293,8 @@ uMainWindow::initializeHost()
 	}
 
 	// Pass host reference to sequencer ui
-	//this->subWidgets.sequences.theWidget->setHostRef(this->involvedComponents.theHost.hHost, static_cast<IjvxReport*>(this));
-	//this->subWidgets.realtimeViewer.theWidget->setHostRef(this->involvedComponents.theHost.hHost, static_cast<IjvxReport*>(this));
+	//this->subWidgets.sequences.theWidget->setHostRef(this->involvedComponents.theHost.hHost, static_cast<AYF::IjvxReport*>(this));
+	//this->subWidgets.realtimeViewer.theWidget->setHostRef(this->involvedComponents.theHost.hHost, static_cast<AYF::IjvxReport*>(this));
 
 	//this->subWidgets.sequences.theWidget->updateWindow_rebuild();
 

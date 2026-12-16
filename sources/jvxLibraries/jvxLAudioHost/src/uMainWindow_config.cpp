@@ -180,8 +180,8 @@ uMainWindow::reopen_config()
 		assert(0);
 	}
 
-	res = boot_configure(&errMess, static_cast<AYF::IjvxCommandLine*>(&commLine), static_cast<IjvxReport*>(this),
-		static_cast<IjvxReportOnConfig*>(this), static_cast<IjvxReportStateSwitch*>(this), NULL);
+	res = boot_configure(&errMess, static_cast<AYF::IjvxCommandLine*>(&commLine), static_cast<AYF::IjvxReport*>(this),
+		static_cast<AYF::IjvxReportOnConfig*>(this), static_cast<AYF::IjvxReportStateSwitch*>(this), NULL);
 	if (res != JVX_NO_ERROR)
 	{
 		assert(0);
@@ -254,7 +254,7 @@ uMainWindow::reopen_config()
 
 jvxErrorType
 uMainWindow::rtv_get_configuration(jvxCallManagerConfiguration* callConf,
-	AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost, AYF::CjvxRealtimeViewer& theViewer, AYF::jvxRealtimeViewerType configurationType)
+	AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, AYF::IjvxHost* theHost, AYF::CjvxRealtimeViewer& theViewer, AYF::jvxRealtimeViewerType configurationType)
 {
 	std::string postfix = "";
 	switch(configurationType)
@@ -273,7 +273,7 @@ uMainWindow::rtv_get_configuration(jvxCallManagerConfiguration* callConf,
 
 jvxErrorType
 uMainWindow::rtv_put_configuration(jvxCallManagerConfiguration* callConf, 
-	AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost, const char* fName, int lineno, std::vector<std::string>& warnings, AYF::CjvxRealtimeViewer& theViewer, AYF::jvxRealtimeViewerType configurationType)
+	AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, AYF::IjvxHost* theHost, const char* fName, int lineno, std::vector<std::string>& warnings, AYF::CjvxRealtimeViewer& theViewer, AYF::jvxRealtimeViewerType configurationType)
 	{
 		std::string postfix = "";
 		switch(configurationType)
@@ -291,7 +291,7 @@ uMainWindow::rtv_put_configuration(jvxCallManagerConfiguration* callConf,
 	};
 
 void
-uMainWindow::get_configuration_specific_ext(jvxCallManagerConfiguration* callConf, IjvxConfigurationExtender* ext)
+uMainWindow::get_configuration_specific_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigurationExtender* ext)
 {
 	jvxValue val;
 
@@ -338,7 +338,7 @@ uMainWindow::put_configuration_specific(jvxCallManagerConfiguration* callConf,
 }
 
 void
-uMainWindow::put_configuration_specific_ext(jvxCallManagerConfiguration* callConf, IjvxConfigurationExtender* ext)
+uMainWindow::put_configuration_specific_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigurationExtender* ext)
 {
 	jvxValue val;
 	jvxConfigSectionTypes myCfgTp = JVX_CONFIG_SECTION_TYPE_UNKNOWN;

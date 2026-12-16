@@ -200,7 +200,7 @@ typedef enum
 	JVX_INTERFACE_CONFIGURATION,
 	JVX_INTERFACE_TOOLS_HOST,
 
-	// Report interface is more than IjvxReport as it holds the old report functions
+	// Report interface is more than AYF::IjvxReport as it holds the old report functions
 	JVX_INTERFACE_REPORT,
 
 	// ReportSystem interface is the "new" interface for system report messages

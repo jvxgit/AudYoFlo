@@ -68,7 +68,7 @@ protected:
 	};
 
 	AYF::IjvxWebServer* hdl;
-	IjvxHost* hostHdl;
+	AYF::IjvxHost* hostHdl;
 
 	struct
 	{
@@ -111,7 +111,7 @@ public:
 
 	CjvxWebServerHost();
 
-	jvxErrorType start_webserver(AYF::IjvxWebServer* server, IjvxHost* hostRef,
+	jvxErrorType start_webserver(AYF::IjvxWebServer* server, AYF::IjvxHost* hostRef,
 		IjvxWebServerHost_hooks* theHooksPass = NULL);
 
 	jvxErrorType stop_webserver();

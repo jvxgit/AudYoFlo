@@ -30,13 +30,13 @@
 namespace AYF {
 
 class JVX_PROCESSINGNODE_CLASSNAME: 
-	public IjvxNode, public CjvxObject, 
+	public AYF::IjvxNode, public CjvxObject, 
 	public AYF::IjvxProperties, public CjvxProperties,
-	public IjvxSequencerControl, public CjvxSequencerControl,
-	public IjvxDataProcessor, public CjvxDataProcessor,
-	public IjvxConnectorFactory, public CjvxConnectorFactory,
-	public IjvxInputConnector, public IjvxOutputConnector, public CjvxInputOutputConnector,
-	public IjvxConfiguration,
+	public AYF::IjvxSequencerControl, public CjvxSequencerControl,
+	public AYF::IjvxDataProcessor, public CjvxDataProcessor,
+	public AYF::IjvxConnectorFactory, public CjvxConnectorFactory,
+	public AYF::IjvxInputConnector, public AYF::IjvxOutputConnector, public CjvxInputOutputConnector,
+	public AYF::IjvxConfiguration,
 	public JVX_PROCESSINGNODE_CLASSNAME_GEN
 {
 protected:
@@ -78,7 +78,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION postprocess() override;
 
 	// ===================================================================================================
-	// Interface IjvxDataProcessor
+	// Interface AYF::IjvxDataProcessor
 	// ===================================================================================================
 #ifdef ACCEPT_ONLY_ACCEPT_MATCH_DATA_STRUCT_INPUT
 #pragma error ACCEPT_ONLY_ACCEPT_MATCH_DATA_STRUCT_INPUT
@@ -111,7 +111,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION before_postprocess_receiver_to_sender(jvxLinkDataDescriptor* theData JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))override;
 
 	// ===================================================================================================
-	// Interface IjvxConfiguration
+	// Interface AYF::IjvxConfiguration
 	// ===================================================================================================
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(

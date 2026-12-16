@@ -39,8 +39,8 @@ public:
 
 	jvxErrorType available_to_connect_ocon() override;
 
-	jvxErrorType select_connect_ocon(IjvxConnectorBridge* obj, IjvxConnectionMaster* master,
-		IjvxDataConnectionCommon* ass_connection_common, IjvxOutputConnector** replace_connector) override;
+	jvxErrorType select_connect_ocon(AYF::IjvxConnectorBridge* obj, AYF::IjvxConnectionMaster* master,
+		AYF::IjvxDataConnectionCommon* ass_connection_common, AYF::IjvxOutputConnector** replace_connector) override;
 };
 
 #endif

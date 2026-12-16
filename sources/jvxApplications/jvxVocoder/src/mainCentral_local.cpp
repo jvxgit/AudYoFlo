@@ -12,7 +12,7 @@
 
 // =================================================================================
 void
-mainCentral::init_submodule(IjvxHost* theHost)
+mainCentral::init_submodule(AYF::IjvxHost* theHost)
 {
 	theHostRef = theHost;
 	this->setupUi(this);
@@ -29,7 +29,7 @@ mainCentral::terminate_submodule( )
 }
 
 void 
-mainCentral::init_extend_specific_widgets(IjvxMainWindowControl* ctrl, AYF::IjvxQtSpecificWidget_report* rep_spec_widgets)
+mainCentral::init_extend_specific_widgets(AYF::IjvxMainWindowControl* ctrl, AYF::IjvxQtSpecificWidget_report* rep_spec_widgets)
 {
 }
 
@@ -49,19 +49,19 @@ mainCentral::get_reference_feature(jvxHandle** priv)
 }
 
 void 
-mainCentral::inform_select(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)
+mainCentral::inform_select(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)
 {
 
 }
 
 void 
-mainCentral::inform_unselect(const jvxComponentIdentification& tp, IjvxAccessProperties* propRef)
+mainCentral::inform_unselect(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* propRef)
 {
 }
 
 /* Some project specific simplifying callbacks */
 void
-mainCentral::inform_active(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)
+mainCentral::inform_active(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)
 {
 
 	switch(tp.tp)
@@ -77,7 +77,7 @@ mainCentral::inform_active(const jvxComponentIdentification& tp, IjvxAccessPrope
 }
 
 void
-mainCentral::inform_inactive(const jvxComponentIdentification&  tp, IjvxAccessProperties* propRef)
+mainCentral::inform_inactive(const jvxComponentIdentification&  tp, AYF::IjvxAccessProperties* propRef)
 {
 	switch(tp.tp)
 	{
@@ -192,7 +192,7 @@ mainCentral::button_out1()
 	jvxErrorType res = JVX_NO_ERROR;
 	jvx_propertyReferenceTriple theTripleNode;
 	jvxSelectionList selLst;
-	IjvxHost* theHostRef = NULL;
+	AYF::IjvxHost* theHostRef = NULL;
 	jvxCallManagerProperties callGate;
 	if(theHostRef)
 	{

@@ -400,7 +400,7 @@ CjvxBareNode1io::prepare_autostart()
 		{
 			if (_common_set_node_base_1io.involveStateSwitchHost)
 			{
-				IjvxHost* hh = reqInterface<IjvxHost>(_common_set_min.theHostRef);
+				AYF::IjvxHost* hh = reqInterface<AYF::IjvxHost>(_common_set_min.theHostRef);
 				if (hh)
 				{
 					hh->switch_state_component(_common_set.theComponentType, JVX_STATE_SWITCH_PREPARE);
@@ -429,7 +429,7 @@ CjvxBareNode1io::postprocess_autostart()
 		{
 			if (_common_set_node_base_1io.involveStateSwitchHost)
 			{
-				IjvxHost* hh = reqInterface<IjvxHost>(_common_set_min.theHostRef);
+				AYF::IjvxHost* hh = reqInterface<AYF::IjvxHost>(_common_set_min.theHostRef);
 				if (hh)
 				{
 					hh->switch_state_component(_common_set.theComponentType, JVX_STATE_SWITCH_POSTPROCESS);
@@ -459,7 +459,7 @@ CjvxBareNode1io::start_autostart()
 		{
 			if (_common_set_node_base_1io.involveStateSwitchHost)
 			{
-				IjvxHost* hh = reqInterface<IjvxHost>(_common_set_min.theHostRef);
+				AYF::IjvxHost* hh = reqInterface<AYF::IjvxHost>(_common_set_min.theHostRef);
 				if (hh)
 				{
 					hh->switch_state_component(_common_set.theComponentType, JVX_STATE_SWITCH_START);
@@ -488,7 +488,7 @@ CjvxBareNode1io::stop_autostart()
 		{
 			if (_common_set_node_base_1io.involveStateSwitchHost)
 			{
-				IjvxHost* hh = reqInterface<IjvxHost>(_common_set_min.theHostRef);
+				AYF::IjvxHost* hh = reqInterface<AYF::IjvxHost>(_common_set_min.theHostRef);
 				if (hh)
 				{
 					hh->switch_state_component(_common_set.theComponentType, JVX_STATE_SWITCH_STOP);

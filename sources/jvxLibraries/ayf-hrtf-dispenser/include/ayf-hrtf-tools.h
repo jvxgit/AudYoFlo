@@ -3,11 +3,11 @@
 
 #include "jvx.h"
 
-class CayfConnectToHrtfDispenser: public IjvxPropertyExtender
+class CayfConnectToHrtfDispenser: public AYF::IjvxPropertyExtender
 {
 public:
 	jvxComponentIdentification tpNode = JVX_COMPONENT_CUSTOM_NODE;
-	refComp <IjvxNode> ptrNode;
+	refComp <AYF::IjvxNode> ptrNode;
 	IjvxPropertyExtenderHrtfDispenser* propExtProvide = nullptr;
 	jvxErrorType supports_prop_extender_type(jvxPropertyExtenderType tp);
 	jvxErrorType prop_extender_specialization(jvxHandle** prop_extender, jvxPropertyExtenderType tp);

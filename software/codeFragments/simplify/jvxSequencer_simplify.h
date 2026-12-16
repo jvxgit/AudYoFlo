@@ -1,5 +1,5 @@
 	// ====================================================================================
-	// Interface IjvxSequencer
+	// Interface AYF::IjvxSequencer
 	// ====================================================================================
 
 		// Return the current status of the sequencer
@@ -187,7 +187,7 @@
 	};
 
 	// Run a process which is composed of a list of sequences
-	virtual jvxErrorType JVX_CALLINGCONVENTION run_process(IjvxSequencer_report* report, 
+	virtual jvxErrorType JVX_CALLINGCONVENTION run_process(AYF::IjvxSequencer_report* report, 
 		jvxUInt64 eventMask, jvxSize granularity_state)override
 	{
 		return(_run_process(report, reinterpret_cast<jvxHandle*>(this), eventMask, -1, granularity_state));
@@ -209,7 +209,7 @@
 		return(_read_step_type_process_extern(theElementType));
 	};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION add_sequencer_task(IjvxSequencerTask* theTask, jvxSize* uIdTask) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION add_sequencer_task(AYF::IjvxSequencerTask* theTask, jvxSize* uIdTask) override
 	{
 		return _add_sequencer_task(theTask, uIdTask);
 	};

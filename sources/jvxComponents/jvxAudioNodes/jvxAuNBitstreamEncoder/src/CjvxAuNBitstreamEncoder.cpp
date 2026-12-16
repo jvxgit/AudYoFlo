@@ -32,7 +32,7 @@ CjvxAuNBitstreamEncoder::select(AYF::IjvxObject* parent)
 		genBitstreamEncoder_node_select::allocate_all();
 		genBitstreamEncoder_node_select::register_all(this);
 
-		genBitstreamEncoder_node_select::ext_tools_host.ex_interface.ptr = static_cast<IjvxPropertyExtender*>(this);
+		genBitstreamEncoder_node_select::ext_tools_host.ex_interface.ptr = static_cast<AYF::IjvxPropertyExtender*>(this);
 	}
 	return res;
 }
@@ -216,7 +216,7 @@ CjvxAuNBitstreamEncoder::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 	std::string token;
 	jvxApiString astr;
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxDataConnectionProcess* theProc = nullptr;
+	AYF::IjvxDataConnectionProcess* theProc = nullptr;
 
 	if (theEncoder == nullptr)
 	{
@@ -407,7 +407,7 @@ CjvxAuNBitstreamEncoder::transfer_forward_icon(jvxLinkDataTransferType tp, jvxHa
 // ==========================================================================================
 
 jvxErrorType
-CjvxAuNBitstreamEncoder::runStateSwitch(jvxStateSwitch ss, IjvxSimpleNode* node,
+CjvxAuNBitstreamEncoder::runStateSwitch(jvxStateSwitch ss, AYF::IjvxSimpleNode* node,
 	const char* moduleName, AYF::IjvxObject* theOwner)
 {
 	return JVX_ERROR_UNSUPPORTED;
@@ -420,7 +420,7 @@ CjvxAuNBitstreamEncoder::componentsAboutToConnect()
 }
 
 jvxErrorType
-CjvxAuNBitstreamEncoder::runTestChainComplete(jvxErrorType lastResult, IjvxSimpleNode* node, const char* moduleName, jvxSize uniqueId)
+CjvxAuNBitstreamEncoder::runTestChainComplete(jvxErrorType lastResult, AYF::IjvxSimpleNode* node, const char* moduleName, jvxSize uniqueId)
 {
 	return JVX_NO_ERROR;
 }

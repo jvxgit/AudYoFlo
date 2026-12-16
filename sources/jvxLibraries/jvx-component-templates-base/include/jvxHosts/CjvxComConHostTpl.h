@@ -30,20 +30,20 @@ public:
 		case JVX_INTERFACE_HOSTTYPEHANDLER:
 			if (hdl)
 			{
-				*hdl = static_cast<IjvxHostTypeHandler*>(this);
+				*hdl = static_cast<AYF::IjvxHostTypeHandler*>(this);
 			}
 			break;	
 		
 		case JVX_INTERFACE_HOST:
 			if (hdl)
 			{
-				*hdl = static_cast<IjvxHost*>(this);
+				*hdl = static_cast<AYF::IjvxHost*>(this);
 			}
 			break;
 
 		default:
 
-			res = CjvxInterfaceHostTplConnections<IjvxHost, CjvxComponentHostTools>::request_hidden_interface(tp, hdl);
+			res = CjvxInterfaceHostTplConnections<AYF::IjvxHost, CjvxComponentHostTools>::request_hidden_interface(tp, hdl);
 
 		}
 		return(res);
@@ -58,7 +58,7 @@ public:
 			// The interfaces are here due to the template argument T=CjvxComponentHostTools
 
 		case JVX_INTERFACE_HOSTTYPEHANDLER:
-			if (hdl == static_cast<IjvxHostTypeHandler*>(this))
+			if (hdl == static_cast<AYF::IjvxHostTypeHandler*>(this))
 			{
 				res = JVX_NO_ERROR;
 			}
@@ -69,7 +69,7 @@ public:
 			break;
 
 		case JVX_INTERFACE_HOST:
-			if (hdl == static_cast<IjvxHost*>(this))
+			if (hdl == static_cast<AYF::IjvxHost*>(this))
 			{
 				res = JVX_NO_ERROR;
 			}
@@ -80,13 +80,13 @@ public:
 			break;
 
 		default:
-			res = CjvxInterfaceHostTplConnections<IjvxHost, CjvxComponentHostTools>::return_hidden_interface(tp, hdl);
+			res = CjvxInterfaceHostTplConnections<AYF::IjvxHost, CjvxComponentHostTools>::return_hidden_interface(tp, hdl);
 
 		}
 		return res;
 	};
 	
-	// Second part is IjvxComponentHost realized by mix-in!
+	// Second part is AYF::IjvxComponentHost realized by mix-in!
 #include "codeFragments/simplify/jvxComponentHost_simplify.h"
 
 	// ====================================================================================

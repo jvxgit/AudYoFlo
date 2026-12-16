@@ -20,8 +20,8 @@ namespace AYF {
 
 	class CjvxAudioDecoder : public IjvxAudioDecoder, public CjvxObject, 
 		public AYF::IjvxProperties, public CjvxProperties,
-		public IjvxConnectorFactory, public CjvxConnectorFactory,
-		public IjvxInputConnector, public IjvxOutputConnector, public CjvxInputOutputConnector
+		public AYF::IjvxConnectorFactory, public CjvxConnectorFactory,
+		public AYF::IjvxInputConnector, public AYF::IjvxOutputConnector, public CjvxInputOutputConnector
 	{
 	protected:
 		wav_params params;

@@ -47,7 +47,7 @@ public:
 
 
 class CjvxGenericWrapperDevice: public JVX_MY_BASE_CLASS_D, 
-	public IjvxDataProcessor, 
+	public AYF::IjvxDataProcessor, 
 	public genGenericWrapper_device
 {
 
@@ -145,7 +145,7 @@ private:
 	
 	struct
 	{
-		IjvxDevice* connectedDevice;
+		AYF::IjvxDevice* connectedDevice;
 		CjvxGenericWrapperTechnology* parentRef;
 		CjvxGenericWrapperFiles* theFilesRef;
 		CjvxGenericWrapperExtReferences* theExtRef;
@@ -633,9 +633,9 @@ public:
 	/* ========================================*/
 	/* ========================================*/
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION select_master(IjvxDataConnectionProcess* ref) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select_master(AYF::IjvxDataConnectionProcess* ref) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION unselect_master() override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION associated_process(IjvxDataConnectionProcess** ref) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION associated_process(AYF::IjvxDataConnectionProcess** ref) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION connect_chain_master(const jvxChainConnectArguments& args,
 		const jvxLinkDataDescriptor_con_params* i_params JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION disconnect_chain_master(const jvxChainConnectArguments& args 
@@ -680,12 +680,12 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION reference_component(AYF::IjvxObject** refPtrRet,jvxApiString* lContext) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_component(AYF::IjvxObject* refPtrRet) override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION iterator_chain(IjvxConnectionIterator** it) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION iterator_chain(AYF::IjvxConnectionIterator** it) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION number_next(jvxSize* num) override;	
-	virtual jvxErrorType JVX_CALLINGCONVENTION reference_next_handle(jvxSize idx, IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon) override;	
+	virtual jvxErrorType JVX_CALLINGCONVENTION reference_next_handle(jvxSize idx, AYF::IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon) override;	
 
 	jvxErrorType number_next_x(jvxSize* num);
-	jvxErrorType reference_next_handle_x(jvxSize idx, IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon);
+	jvxErrorType reference_next_handle_x(jvxSize idx, AYF::IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon);
 
 	jvxErrorType prepare_connect_icon_x(JVX_CONNECTION_FEEDBACK_TYPE(fdb));
 	jvxErrorType postprocess_connect_icon_x(JVX_CONNECTION_FEEDBACK_TYPE(fdb));
@@ -694,8 +694,8 @@ public:
 	jvxErrorType test_connect_icon_core(JVX_CONNECTION_FEEDBACK_TYPE(fdb));
 
 	//! Set the start values when alocating devices
-	jvxErrorType setDeviceReferences(IjvxDevice* theDevice, CjvxGenericWrapperTechnology* theParent, jvxDeviceCapabilities caps, const std::string& name);
-	jvxErrorType deviceReference(IjvxDevice** theDevice);
+	jvxErrorType setDeviceReferences(AYF::IjvxDevice* theDevice, CjvxGenericWrapperTechnology* theParent, jvxDeviceCapabilities caps, const std::string& name);
+	jvxErrorType deviceReference(AYF::IjvxDevice** theDevice);
 
 	//! Add input file
 	//jvxErrorType addInputFile_nolock(std::string name);

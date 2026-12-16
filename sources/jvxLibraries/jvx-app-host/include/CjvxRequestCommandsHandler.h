@@ -57,18 +57,18 @@ public:
 
 };
 
-class CjvxRequestCommandsHandler : public IjvxReportSystemForward
+class CjvxRequestCommandsHandler : public AYF::IjvxReportSystemForward
 {
 public:
 	// Host handle set and removed in
 	// 1) boot_initialize_base
 	// 2) shutdown_terminate_base
-	IjvxHost* hostRef = nullptr;
+	AYF::IjvxHost* hostRef = nullptr;
 
 	// Host handle set and removed in
 	// 1) on_components_before_configure
 	// 2) shutdownHostFactory
-	IjvxReportSystem* automationReport = nullptr;
+	AYF::IjvxReportSystem* automationReport = nullptr;
 
 	// Pointer sto couple the application and its member function to the code from CjvxHandleRequestCommands.
 	// Could be assigned in uMainWindow::uMainWindow()

@@ -8,7 +8,7 @@ struct jvxOneMasterTask
 		std::string nmMaster;
 		std::string nmConnector;
 		jvxSize idCntxt;
-		IjvxConnectionMaster* theMaster;
+		AYF::IjvxConnectionMaster* theMaster;
 	public:
 		jvxOneMasterTask()
 		{

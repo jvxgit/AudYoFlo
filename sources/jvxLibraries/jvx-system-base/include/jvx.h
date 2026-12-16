@@ -141,7 +141,7 @@ namespace AYF {
 #include "interfaces/tools/IjvxGlobalLock.h"
 
 
-// Dependency for this header: IjvxRemoteCall uses AYF::IjvxConnection!!
+// Dependency for this header: AYF::IjvxRemoteCall uses AYF::IjvxConnection!!
 #include "interfaces/tools/IjvxRemoteCall.h"
 
 // Hidden interfaces

@@ -99,7 +99,7 @@ protected:
 	// Some cross references from driving object
 	AYF::IjvxHiddenInterface* theHostRef;
 	AYF::CjvxProperties* thePropsRef;
-	IjvxReport* theReportRef;
+	AYF::IjvxReport* theReportRef;
 
 	jvxSize local_slotid;
 	jvxSize local_slotsubid;

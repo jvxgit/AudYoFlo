@@ -75,7 +75,7 @@ jvxErrorType
 CjvxConsoleHost_be_drivehost::act_start_sequencer(CjvxJsonElementList& jelmret)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxSequencer* sequencer = NULL;
+	AYF::IjvxSequencer* sequencer = NULL;
 	jvxSize num = 0;
 	jvxSize mID = 0;
 	std::string errTxt;
@@ -90,15 +90,15 @@ CjvxConsoleHost_be_drivehost::act_start_sequencer(CjvxJsonElementList& jelmret)
 		{
 			JVX_GET_TICKCOUNT_US_SETREF(&runtime.myTimerRef);
 			runtime.firstError = "";
-			res = sequencer->run_process(static_cast<IjvxSequencer_report*>(this),
+			res = sequencer->run_process(static_cast<AYF::IjvxSequencer_report*>(this),
 				(jvxCBitField)-1, theHostFeatures.granularity_state_report);
 			if (res == JVX_NO_ERROR)
 			{
 				TjvxEventLoopElement evelm;
 
-				evelm.origin_fe = static_cast<IjvxEventLoop_frontend*>(this);
+				evelm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(this);
 				evelm.priv_fe = reinterpret_cast<jvxHandle*>(this);
-				evelm.target_be = static_cast<IjvxEventLoop_backend*>(this);
+				evelm.target_be = static_cast<AYF::IjvxEventLoop_backend*>(this);
 				evelm.priv_be = reinterpret_cast<jvxHandle*>(this);
 
 				evelm.param = NULL;
@@ -161,7 +161,7 @@ jvxErrorType
 CjvxConsoleHost_be_drivehost::act_stop_sequencer(CjvxJsonElementList& jelmret, jvxBool full_stop)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxSequencer* sequencer = NULL;
+	AYF::IjvxSequencer* sequencer = NULL;
 	jvxSize num = 0;
 	jvxSize mID = 0;
 	std::string errTxt;

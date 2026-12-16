@@ -15,8 +15,8 @@ protected:
 
 	jvxBool isTech = true;
 	AYF::IjvxObject* theObjectMain = nullptr;
-	IjvxTechnology* theTech = nullptr;
-	IjvxDevice* theDev = nullptr;
+	AYF::IjvxTechnology* theTech = nullptr;
+	AYF::IjvxDevice* theDev = nullptr;
 	jvx_propertyReferenceTriple theTriple;
 
 	AYF::IjvxObject* theGlobalConfigProcessor = nullptr;

@@ -20,7 +20,7 @@ static QColor jvxRealtimePlotColorType_translate[JVX_REALTIME_PLOT_COLOR_NUM] =
 /**
  * Constructor: Set section and group id and also the realtime update callbacks.
  *///==================================================================================================
-realtimeViewerTDSPlot::realtimeViewerTDSPlot(realtimeViewerPlots* parent, IjvxHost* hostRef, AYF::CjvxRealtimeViewer* rtvRef, IjvxReport* report, jvxSize sectionId,
+realtimeViewerTDSPlot::realtimeViewerTDSPlot(realtimeViewerPlots* parent, AYF::IjvxHost* hostRef, AYF::CjvxRealtimeViewer* rtvRef, AYF::IjvxReport* report, jvxSize sectionId,
 	jvxSize groupId, jvxComponentIdentification* tpAllI) :
 	QWidget(parent), realtimeViewer_base("realtimeViewerOneProperty", hostRef, rtvRef, report), tpAll(tpAllI)
 {

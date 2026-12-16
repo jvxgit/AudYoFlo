@@ -119,7 +119,7 @@ CjvxQtMeasureAudio_ir::remove_measurement(jvxSize id)
 }
 
 void
-CjvxQtMeasureAudio_ir::init(IjvxHost* theHostRef, jvxCBitField mode, jvxHandle* specPtr, AYF::IjvxQtSpecificWidget_report* bwd)
+CjvxQtMeasureAudio_ir::init(AYF::IjvxHost* theHostRef, jvxCBitField mode, jvxHandle* specPtr, AYF::IjvxQtSpecificWidget_report* bwd)
 {
 	jvxSize i;
 	this->setupUi(this);
@@ -202,13 +202,13 @@ CjvxQtMeasureAudio_ir::init(IjvxHost* theHostRef, jvxCBitField mode, jvxHandle* 
 
 	updatePlots();
 
-	IjvxConfigurationExtender* cfgExt = NULL;
+	AYF::IjvxConfigurationExtender* cfgExt = NULL;
 	if (theHost)
 	{
 		theHost->request_hidden_interface(JVX_INTERFACE_CONFIGURATION_EXTENDER, reinterpret_cast<jvxHandle**>(&cfgExt));
 		if (cfgExt)
 		{
-			cfgExt->register_extension(static_cast<IjvxConfigurationExtender_report*>(this), "JVX_AEC_HOST_EXPORTED_IRS");
+			cfgExt->register_extension(static_cast<AYF::IjvxConfigurationExtender_report*>(this), "JVX_AEC_HOST_EXPORTED_IRS");
 			theHost->return_hidden_interface(JVX_INTERFACE_CONFIGURATION_EXTENDER, reinterpret_cast<jvxHandle*>(cfgExt));
 			cfgExt = NULL;
 		}
@@ -237,7 +237,7 @@ CjvxQtMeasureAudio_ir::getMyQWidget(QWidget**retWidget, jvxSize id)
 void
 CjvxQtMeasureAudio_ir::terminate()
 {
-	IjvxConfigurationExtender* cfgExt = NULL;
+	AYF::IjvxConfigurationExtender* cfgExt = NULL;
 	if (theHost)
 	{
 		theHost->request_hidden_interface(JVX_INTERFACE_CONFIGURATION_EXTENDER, reinterpret_cast<jvxHandle**>(&cfgExt));
@@ -252,7 +252,7 @@ CjvxQtMeasureAudio_ir::terminate()
 }
 
 jvxErrorType
-CjvxQtMeasureAudio_ir::addPropertyReference(IjvxAccessProperties* thePropRef, const std::string& prefixArg, const std::string&)
+CjvxQtMeasureAudio_ir::addPropertyReference(AYF::IjvxAccessProperties* thePropRef, const std::string& prefixArg, const std::string&)
 {
 	if (propRef == NULL)
 	{
@@ -276,7 +276,7 @@ CjvxQtMeasureAudio_ir::deactivate()
 }
 
 jvxErrorType
-CjvxQtMeasureAudio_ir::removePropertyReference(IjvxAccessProperties*)
+CjvxQtMeasureAudio_ir::removePropertyReference(AYF::IjvxAccessProperties*)
 {
 	if (propRef)
 	{

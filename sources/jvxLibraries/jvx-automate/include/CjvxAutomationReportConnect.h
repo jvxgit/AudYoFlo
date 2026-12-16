@@ -6,9 +6,9 @@
 #include "CayfAutomationModuleHandler.h"
 
 class CjvxAutomationReportConnect :
-	public CjvxAutomationReport, public IjvxAutoDataConnect,
+	public CjvxAutomationReport, public AYF::IjvxAutoDataConnect,
 	public CayfAutomationModules::CayfAutomationModuleHandler,
-	public IjvxSimpleComponent, public AYF::CjvxObject
+	public AYF::IjvxSimpleComponent, public AYF::CjvxObject
 {
 protected:
 
@@ -60,16 +60,16 @@ public:
 	virtual jvxErrorType request_command(const CjvxReportCommandRequest& request)override;
 
 	// ======================================================================================
-	// Interface IjvxAutoDataConnect
+	// Interface AYF::IjvxAutoDataConnect
 	// ======================================================================================
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_connection_factory_to_be_added(
 		jvxComponentIdentification tp_activated,
-		IjvxConnectorFactory* toadd		
+		AYF::IjvxConnectorFactory* toadd		
 	) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_connection_factory_removed(
 		jvxComponentIdentification tp_activated,
-		IjvxConnectorFactory* toremove		
+		AYF::IjvxConnectorFactory* toremove		
 	) override;
 
 #include "codeFragments/simplify/jvxObjects_simplify.h"

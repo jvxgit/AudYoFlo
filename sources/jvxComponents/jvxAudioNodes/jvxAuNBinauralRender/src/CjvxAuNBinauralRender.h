@@ -45,7 +45,7 @@ public:
 };
 
 class CjvxAuNBinauralRender : public AYF::CjvxBareNode1ioRearrange, 
-	public IjvxPropertyExtender, public IjvxPropertyExtenderSpatialDirectionDirect,
+	public AYF::IjvxPropertyExtender, public IjvxPropertyExtenderSpatialDirectionDirect,
 	public IjvxPropertyExtenderHrtfDispenser_report, public AYF::IjvxThreads_report,
 	public genBinauralRender_node
 {

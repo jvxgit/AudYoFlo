@@ -19,8 +19,8 @@ CjvxSpNMultiplexerOutputConnector::available_to_connect_ocon()
 }
 
 jvxErrorType
-CjvxSpNMultiplexerOutputConnector::select_connect_ocon(IjvxConnectorBridge* obj, IjvxConnectionMaster* master,
-	IjvxDataConnectionCommon* ass_connection_common, IjvxOutputConnector** replace_connector)
+CjvxSpNMultiplexerOutputConnector::select_connect_ocon(AYF::IjvxConnectorBridge* obj, AYF::IjvxConnectionMaster* master,
+	AYF::IjvxDataConnectionCommon* ass_connection_common, AYF::IjvxOutputConnector** replace_connector)
 {
 	jvxErrorType res = parent->check_output_connector_available(this, ass_connection_common);
 	if (res == JVX_NO_ERROR)

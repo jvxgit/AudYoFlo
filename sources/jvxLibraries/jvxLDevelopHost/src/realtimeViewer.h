@@ -24,8 +24,8 @@ private:
 
 	struct
 	{
-		IjvxHost* theHostRef;
-		IjvxReport* report;
+		AYF::IjvxHost* theHostRef;
+		AYF::IjvxReport* report;
 	} references;
 
 	int period_ms;
@@ -57,7 +57,7 @@ public:
 	void setPeriod_ms(jvxInt32 period_ms);
 
 	void init();
-	void setHostRef(IjvxHost* theHostRef, IjvxReport* report);
+	void setHostRef(AYF::IjvxHost* theHostRef, AYF::IjvxReport* report);
 
 
 	void updateWindow_insertTab(AYF::jvxRealtimeViewerType tp, int idInsert);
@@ -71,9 +71,9 @@ public:
 	void updateWindow_content();
 
 	void updateWindow();
-	jvxErrorType get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost);
+	jvxErrorType get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, AYF::IjvxHost* theHost);
 
-	jvxErrorType put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost, 
+	jvxErrorType put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, AYF::IjvxHost* theHost, 
 		const char* fName, int lineno, std::vector<std::string>& warnings);
 
 	void createAllWidgetsFromConfiguration();

@@ -56,22 +56,22 @@ extern "C"
 
 extern "C"
 {
-	jvxErrorType ayf_register_factory_host(const char* nm, jvxApiString& nmAsRegistered, IjvxExternalModuleFactory* regMe, int argc, const char* argv[])
+	jvxErrorType ayf_register_factory_host(const char* nm, jvxApiString& nmAsRegistered, AYF::IjvxExternalModuleFactory* regMe, int argc, const char* argv[])
 	{
 		return globalHostInstance.register_factory_host(nm, nmAsRegistered, regMe, argc, argv);
 	}
 
-	jvxErrorType ayf_unregister_factory_host(IjvxExternalModuleFactory* regMe)
+	jvxErrorType ayf_unregister_factory_host(AYF::IjvxExternalModuleFactory* regMe)
 	{
 		return globalHostInstance.unregister_factory_host(regMe);
 	}
 
-	jvxErrorType ayf_load_config_content_factory_host(IjvxExternalModuleFactory* priIf, jvxConfigData** datOnReturn, const char* fName)
+	jvxErrorType ayf_load_config_content_factory_host(AYF::IjvxExternalModuleFactory* priIf, jvxConfigData** datOnReturn, const char* fName)
 	{
 		return globalHostInstance.load_config_content(priIf, datOnReturn, fName);
 	}
 
-	jvxErrorType ayf_release_config_content_factory_host(IjvxExternalModuleFactory* priIf, jvxConfigData* datOnReturn)
+	jvxErrorType ayf_release_config_content_factory_host(AYF::IjvxExternalModuleFactory* priIf, jvxConfigData* datOnReturn)
 	{
 		return globalHostInstance.release_config_content(priIf, datOnReturn);
 	}
@@ -93,7 +93,7 @@ extern "C"
 		{
 			if (theFeaturesH->hHost)
 			{
-				theFeaturesH->hHost->add_external_factory(static_cast<IjvxExternalModuleFactory*>(&globalHostInstance));
+				theFeaturesH->hHost->add_external_factory(static_cast<AYF::IjvxExternalModuleFactory*>(&globalHostInstance));
 			}
 			globalHostInstance.setHost(theFeaturesH->hHost);
 
@@ -112,7 +112,7 @@ extern "C"
 			jvx_invalidate_host_features(theFeaturesH);
 			if (theFeaturesH->hHost)
 			{
-				theFeaturesH->hHost->remove_external_factory(static_cast<IjvxExternalModuleFactory*>(&globalHostInstance));
+				theFeaturesH->hHost->remove_external_factory(static_cast<AYF::IjvxExternalModuleFactory*>(&globalHostInstance));
 				globalHostInstance.setHost(nullptr);
 			}
 		}
@@ -121,6 +121,6 @@ extern "C"
 }
 
 /*
-virtual jvxErrorType JVX_CALLINGCONVENTION add_external_factory(IjvxExternalModuleFactory* oneModFactory) = 0;
-virtual jvxErrorType JVX_CALLINGCONVENTION remove_external_factory(IjvxExternalModuleFactory* oneModFactory) = 0;
+virtual jvxErrorType JVX_CALLINGCONVENTION add_external_factory(AYF::IjvxExternalModuleFactory* oneModFactory) = 0;
+virtual jvxErrorType JVX_CALLINGCONVENTION remove_external_factory(AYF::IjvxExternalModuleFactory* oneModFactory) = 0;
 */

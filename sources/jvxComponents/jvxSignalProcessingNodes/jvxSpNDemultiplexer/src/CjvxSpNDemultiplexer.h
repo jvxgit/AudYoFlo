@@ -115,7 +115,7 @@ public:
 	// ===================================================================================
 	// Entries for the input connectors
 	// ===================================================================================
-	jvxErrorType check_input_connector_available(CjvxSpNDemultiplexerInputConnector* iconn, IjvxDataConnectionCommon* ass_connection_common);
+	jvxErrorType check_input_connector_available(CjvxSpNDemultiplexerInputConnector* iconn, AYF::IjvxDataConnectionCommon* ass_connection_common);
 
 	jvxErrorType icon_connect(CjvxSpNDemultiplexerInputConnector* iconn, jvxLinkDataDescriptor* theData JVX_CONNECTION_FEEDBACK_TYPE_A(fdb));
 	jvxErrorType icon_disconnect(CjvxSpNDemultiplexerInputConnector* iconn, jvxLinkDataDescriptor* theData JVX_CONNECTION_FEEDBACK_TYPE_A(fdb));
@@ -139,7 +139,7 @@ public:
 		callback_process_stop_in_lock clbk,
 		jvxHandle* priv_ptr);
 
-	jvxErrorType icon_reference_next_handle(jvxSize idx, IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon);
+	jvxErrorType icon_reference_next_handle(jvxSize idx, AYF::IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon);
 
 protected:
 

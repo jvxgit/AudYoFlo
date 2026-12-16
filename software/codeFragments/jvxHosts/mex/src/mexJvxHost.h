@@ -41,8 +41,8 @@
 #define TIMEOUT_WAIT_MAX_PROCESS_COMPLETE_MS 5000
 
 class mexJvxHost: public CjvxCToMatlabConverter, public CjvxPropertiesToMatlabConverter,
-	public IjvxReport,
-	public IjvxSequencer_report, public AYF::CjvxReportMessageQueue, 
+	public AYF::IjvxReport,
+	public AYF::IjvxSequencer_report, public AYF::CjvxReportMessageQueue, 
 	public AYF::IjvxPrintf , public JVX_APPHOST_PRODUCT_CLASSNAME
 {
 	//! Reference to underlying fileReader functionality module
@@ -50,7 +50,7 @@ class mexJvxHost: public CjvxCToMatlabConverter, public CjvxPropertiesToMatlabCo
 	/*
 	struct
 	{
-		IjvxHost* theHdl;
+		AYF::IjvxHost* theHdl;
 		AYF::IjvxObject* theObj;
 		AYF::IjvxToolsHost* hTools;
 	} jvxhost;
@@ -271,47 +271,47 @@ public:
 	void mexReturnStructComponentStatus(mxArray*& plhs, const jvxComponentIdentification& tp);
 	
 	void mexReturnStructCommandsComponents(mxArray*& plhs, const jvxComponentIdentification& tp);
-	void mexReturnStructOneCommand(mxArray*& plhs, IjvxSequencerControl* theControl, AYF::IjvxObject* theObj, jvxSize idx);
+	void mexReturnStructOneCommand(mxArray*& plhs, AYF::IjvxSequencerControl* theControl, AYF::IjvxObject* theObj, jvxSize idx);
 
 	void mexReturnStructConditionsComponents(mxArray*& plhs, const jvxComponentIdentification& tp);
-	void mexReturnStructOneCondition(mxArray*& plhs, IjvxSequencerControl* theControl, AYF::IjvxObject* theObj, jvxSize idx);
+	void mexReturnStructOneCondition(mxArray*& plhs, AYF::IjvxSequencerControl* theControl, AYF::IjvxObject* theObj, jvxSize idx);
 
 	void mexReturnStructRelativeJumpsComponents(mxArray*& plhs, const jvxComponentIdentification& tp);
-	void mexReturnStructOneRelJump(mxArray*& plhs, IjvxSequencerControl* theControl, AYF::IjvxObject* theObj, jvxSize idx);
+	void mexReturnStructOneRelJump(mxArray*& plhs, AYF::IjvxSequencerControl* theControl, AYF::IjvxObject* theObj, jvxSize idx);
 
 	void mexReturnStructSequencer(mxArray*& plhs);
-	void mexReturnStructOneSequence(mxArray*& plhs, jvxSize idxSequence, IjvxSequencer* theSequencer, AYF::IjvxObject* theObj);
-	void mexReturnStructOneSequenceStepQueue(mxArray*& plhs, jvxSize idxSequence, jvxSequencerQueueType qtp, jvxSize num,  IjvxSequencer* theSequencer, AYF::IjvxObject* theObj);
-	void mexReturnStructOneSequenceStep(mxArray*& plhs, jvxSize idxSequence, jvxSequencerQueueType qtp, jvxSize stepId, IjvxSequencer* theSequencer, AYF::IjvxObject* theObj);
+	void mexReturnStructOneSequence(mxArray*& plhs, jvxSize idxSequence, AYF::IjvxSequencer* theSequencer, AYF::IjvxObject* theObj);
+	void mexReturnStructOneSequenceStepQueue(mxArray*& plhs, jvxSize idxSequence, jvxSequencerQueueType qtp, jvxSize num,  AYF::IjvxSequencer* theSequencer, AYF::IjvxObject* theObj);
+	void mexReturnStructOneSequenceStep(mxArray*& plhs, jvxSize idxSequence, jvxSequencerQueueType qtp, jvxSize stepId, AYF::IjvxSequencer* theSequencer, AYF::IjvxObject* theObj);
 
 	void mexReturnStructConnectionRules(mxArray*& plhs, const std::string& nmRule, jvxSize idRule);
-	void mexReturnStructOneConnectionRule(mxArray*& plhs, jvxSize mxId, IjvxDataConnectionRule* theDataConnectionRule);
+	void mexReturnStructOneConnectionRule(mxArray*& plhs, jvxSize mxId, AYF::IjvxDataConnectionRule* theDataConnectionRule);
 	void mexReturnConnectionRuleMaster(mxArray*& plhs, const jvxComponentIdentification& cpId,
 		const std::string& selFac, const std::string& selMasCon);
-	void mexReturnConnectionRuleBridges(mxArray*& plhs, IjvxDataConnectionRule* theConRul);
-	void mexReturnStructOneConnectionRuleBridge(mxArray*& plhs, jvxSize id, IjvxDataConnectionRule* theConRul);
+	void mexReturnConnectionRuleBridges(mxArray*& plhs, AYF::IjvxDataConnectionRule* theConRul);
+	void mexReturnStructOneConnectionRuleBridge(mxArray*& plhs, jvxSize id, AYF::IjvxDataConnectionRule* theConRul);
 
 	void mexReturnStructConnectionProcesses(mxArray*& plhs, const std::string& nmConnection, jvxSize idConnection);
-	void mexReturnStructOneConnectionProcess(mxArray*& plhs, jvxSize mxId, IjvxDataConnectionProcess* theDataConnectionProc);
-	void mexReturnConnectionAssociatedMaster(mxArray*& plhs, IjvxConnectionMaster* master);
-	void mexReturnConnectionProcessBridges(mxArray*& plhs, IjvxDataConnectionProcess* theDataConnectionProc);
-	void mexReturnStructOneConnectionProcessBridge(mxArray*& plhs, IjvxConnectorBridge* theBridge);
-	void mexReturnOutputConnector(mxArray*& plhs, IjvxOutputConnector* theOCon);
-	void mexReturnInputConnector(mxArray*& plhs, IjvxInputConnector* theICon);
+	void mexReturnStructOneConnectionProcess(mxArray*& plhs, jvxSize mxId, AYF::IjvxDataConnectionProcess* theDataConnectionProc);
+	void mexReturnConnectionAssociatedMaster(mxArray*& plhs, AYF::IjvxConnectionMaster* master);
+	void mexReturnConnectionProcessBridges(mxArray*& plhs, AYF::IjvxDataConnectionProcess* theDataConnectionProc);
+	void mexReturnStructOneConnectionProcessBridge(mxArray*& plhs, AYF::IjvxConnectorBridge* theBridge);
+	void mexReturnOutputConnector(mxArray*& plhs, AYF::IjvxOutputConnector* theOCon);
+	void mexReturnInputConnector(mxArray*& plhs, AYF::IjvxInputConnector* theICon);
 
 	/*void mexReturnConnectionRuleMaster(mxArray*& plhs, const jvxComponentIdentification& cpId,
 		const std::string& selFac, const std::string& selMasCon);
-	void mexReturnConnectionRuleBridges(mxArray*& plhs, IjvxDataConnectionRule* theConRul);
-	void mexReturnStructOneConnectionRuleBridge(mxArray*& plhs, jvxSize id, IjvxDataConnectionRule* theConRul);*/
+	void mexReturnConnectionRuleBridges(mxArray*& plhs, AYF::IjvxDataConnectionRule* theConRul);
+	void mexReturnStructOneConnectionRuleBridge(mxArray*& plhs, jvxSize id, AYF::IjvxDataConnectionRule* theConRul);*/
 
 
 	void mexReturnSequencerStatus(mxArray*& plhs, jvxSequencerStatus status, jvxSize idxSeq, jvxSequencerQueueType qTp, jvxSize idxStep, jvxBool loopEn);
 
 	// Read and write configfiles
-	jvxErrorType configurationFromFile(std::string fName, IjvxHost* theHost,AYF::IjvxToolsHost* theTools, IjvxReport* theReport);
-	jvxErrorType configurationToFile(std::string& fName, IjvxHost* theHost, AYF::IjvxToolsHost* theTools, IjvxReport* theReport);
+	jvxErrorType configurationFromFile(std::string fName, AYF::IjvxHost* theHost,AYF::IjvxToolsHost* theTools, AYF::IjvxReport* theReport);
+	jvxErrorType configurationToFile(std::string& fName, AYF::IjvxHost* theHost, AYF::IjvxToolsHost* theTools, AYF::IjvxReport* theReport);
 
-	/* INTERFACE IjvxReport */
+	/* INTERFACE AYF::IjvxReport */
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_simple_text_message(const char* txt, jvxReportPriority prio)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_internals_have_changed(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
@@ -330,11 +330,11 @@ public:
 		jvxSize szSpecificData)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION request_command(const CjvxReportCommandRequest& request) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION interface_sub_report(IjvxSubReport** subReport) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION interface_sub_report(AYF::IjvxSubReport** subReport) override;
 
   virtual jvxErrorType JVX_CALLINGCONVENTION report_os_specific(jvxSize commandId, void* context)override;
 
-	/* INTERFACE IjvxSequencer_report */
+	/* INTERFACE AYF::IjvxSequencer_report */
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_event(jvxSequencerStatus stat, jvxCBitField event_mask, const char* description, jvxSize sequenceId, jvxSize stepId,
 		jvxSequencerQueueType tp, jvxSequencerElementType stp, jvxSize fId, jvxSize current_state,
 		jvxBool indicateFirstError)override;
@@ -374,10 +374,10 @@ public:
 	virtual void inform_config_read_start(const char* nmfile, jvxHandle* context) override;
 	virtual void inform_config_read_stop(jvxErrorType resRead, const char* nmFile, jvxHandle* context) override;
 
-	virtual void get_configuration_specific_ext(jvxCallManagerConfiguration* callConf, IjvxConfigurationExtender* ext) override;
+	virtual void get_configuration_specific_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigurationExtender* ext) override;
 	virtual void get_configuration_specific(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* cfg, jvxConfigData* data) override;
 	virtual void put_configuration_specific(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* cfg, jvxConfigData* data, const char* fName) override;
-	virtual void put_configuration_specific_ext(jvxCallManagerConfiguration* callConf, IjvxConfigurationExtender* ext) override;
+	virtual void put_configuration_specific_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigurationExtender* ext) override;
 
 	virtual void report_config_file_read_successful(jvxCallManagerConfiguration* callConf, const char* fName) override;
 };

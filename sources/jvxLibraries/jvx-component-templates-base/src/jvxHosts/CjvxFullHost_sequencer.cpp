@@ -88,7 +88,7 @@ CjvxHostBdx1::prepareCompone(IjvxScannerDevice* theDevice)
 */
 
 jvxBool 
-CjvxFullHost::process_to_be_controlled_in_sequencer(IjvxDataConnectionProcess* theProc)
+CjvxFullHost::process_to_be_controlled_in_sequencer(AYF::IjvxDataConnectionProcess* theProc)
 {
 	jvxSize theControlUid = JVX_SIZE_UNSELECTED;
 	jvxBool allowSeqCtrl = true;
@@ -153,11 +153,11 @@ CjvxFullHost::sequencer_step(jvxInt64 timestamp_us, jvxSize* delta_ms)
 	// ====================================================================
 	while(run)
 	{
-		IjvxTechnology* theTech = NULL;
-		IjvxDevice* theDev = NULL;
-		IjvxNode* theNode = NULL;
+		AYF::IjvxTechnology* theTech = NULL;
+		AYF::IjvxDevice* theDev = NULL;
+		AYF::IjvxNode* theNode = NULL;
 
-		IjvxSequencerControl* theSeqContr = NULL;
+		AYF::IjvxSequencerControl* theSeqContr = NULL;
 		jvxBool success = false;
 		std::string label_next_step ;
 		std::string label_next_seq;
@@ -166,7 +166,7 @@ CjvxFullHost::sequencer_step(jvxInt64 timestamp_us, jvxSize* delta_ms)
 		jvxBool reportEndOfSequence = false;
 		jvxSize thePcOffset = 0;
 		jvxSize numProcesses = 0;
-		IjvxDataConnectionProcess* theProc = NULL;
+		AYF::IjvxDataConnectionProcess* theProc = NULL;
 		jvxBool indicateFirstError = (_common_set_sequencer.operationStack.size() == 1);
 
 		if((!_common_set_sequencer.stepping_active) && (!_common_set_sequencer.stepping_break_active))
@@ -513,15 +513,15 @@ CjvxFullHost::sequencer_step(jvxInt64 timestamp_us, jvxSize* delta_ms)
 					switch(theStep->step_target.tp)
 					{
 #include "codeFragments/components/Hjvx_caseStatement_technologies.h"
-						theTech = reinterpret_cast<IjvxTechnology*>(hdl);
+						theTech = reinterpret_cast<AYF::IjvxTechnology*>(hdl);
 						foundType = true;
 						break;
 #include "codeFragments/components/Hjvx_caseStatement_devices.h"
-						theDev = reinterpret_cast<IjvxDevice*>(hdl);
+						theDev = reinterpret_cast<AYF::IjvxDevice*>(hdl);
 						foundType = true;
 						break;
 #include "codeFragments/components/Hjvx_caseStatement_nodes.h"
-						theNode = reinterpret_cast<IjvxNode*>(hdl);
+						theNode = reinterpret_cast<AYF::IjvxNode*>(hdl);
 						foundType = true;
 						break;
 					}

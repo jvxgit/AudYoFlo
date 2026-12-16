@@ -66,8 +66,8 @@ namespace AYF {
 		jvxBitField iconsSelected;
 		jvxBitField oconsSelected;
 
-		IjvxConnectionMaster* associatedMaster = nullptr;
-		IjvxDataConnectionCommon* associatedCommon = nullptr;
+		AYF::IjvxConnectionMaster* associatedMaster = nullptr;
+		AYF::IjvxDataConnectionCommon* associatedCommon = nullptr;
 
 		jvxOneConnectorTaskRuntime()
 		{

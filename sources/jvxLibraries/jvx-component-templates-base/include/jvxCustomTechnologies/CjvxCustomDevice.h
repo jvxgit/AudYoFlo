@@ -17,14 +17,14 @@
 
 namespace AYF {
 
-class CjvxCustomDevice: public IjvxDevice, public CjvxDevice, public CjvxObject, 
+class CjvxCustomDevice: public AYF::IjvxDevice, public CjvxDevice, public CjvxObject, 
 	public AYF::IjvxProperties, public CjvxProperties,
-	public IjvxSequencerControl, public CjvxSequencerControl,
-	public IjvxConfiguration,
-	public IjvxConnectorFactory, public CjvxConnectorFactory,
-	public IjvxInputConnector, public IjvxOutputConnector, public CjvxInputOutputConnector,
-	public IjvxConnectionMaster, public CjvxConnectionMaster,
-	public IjvxConnectionMasterFactory, public CjvxConnectionMasterFactory,
+	public AYF::IjvxSequencerControl, public CjvxSequencerControl,
+	public AYF::IjvxConfiguration,
+	public AYF::IjvxConnectorFactory, public CjvxConnectorFactory,
+	public AYF::IjvxInputConnector, public AYF::IjvxOutputConnector, public CjvxInputOutputConnector,
+	public AYF::IjvxConnectionMaster, public CjvxConnectionMaster,
+	public AYF::IjvxConnectionMasterFactory, public CjvxConnectionMasterFactory,
 	public CjvxCustomDevice_genpcg
 {
 protected:
@@ -65,7 +65,7 @@ public:
 	// =======================================================================
 #include "codeFragments/simplify/jvxProperties_simplify.h"
 
-	// Interface IjvxConfiguration
+	// Interface AYF::IjvxConfiguration
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan,
 		AYF::IjvxConfigProcessor* processor,

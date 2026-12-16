@@ -5,7 +5,7 @@
 CjvxAppHost::CjvxAppHost(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	AYF::CjvxFullHost(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxHost*>(this));
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxHost*>(this));
 	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 #ifdef JVX_HOST_USE_ONLY_STATIC_OBJECTS
@@ -69,40 +69,40 @@ CjvxAppHost::request_hidden_interface(jvxInterfaceType tp, jvxHandle** hdl)
 	case JVX_INTERFACE_CONFIGURATION:
 		if(hdl)
 		{
-			*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxConfiguration*>(this));
+			*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfiguration*>(this));
 		}
 		return(JVX_NO_ERROR);
 	case JVX_INTERFACE_CONFIGURATION_DONE:
 		if (hdl)
 		{
-			*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxConfigurationDone*>(this));
+			*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfigurationDone*>(this));
 		}
 		return(JVX_NO_ERROR);
 	case JVX_INTERFACE_CONFIGURATIONLINE:
 		if(hdl)
 		{
-			*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxConfigurationLine*>(this));
+			*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfigurationLine*>(this));
 		}
 		return(JVX_NO_ERROR);
 
 	case JVX_INTERFACE_PROPERTY_POOL:
 		if (hdl)
 		{
-			*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxPropertyPool*>(this));
+			*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxPropertyPool*>(this));
 		}
 		return(JVX_NO_ERROR);
 
 	case JVX_INTERFACE_CONFIGURATION_EXTENDER:
 		if (hdl)
 		{
-			*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxConfigurationExtender*>(this));
+			*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfigurationExtender*>(this));
 		}
 		return(JVX_NO_ERROR);
 
 	case JVX_INTERFACE_CONFIGURATION_ATTACH:
 		if (hdl)
 		{
-			*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxConfigurationAttach*>(this));
+			*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfigurationAttach*>(this));
 		}
 		return(JVX_NO_ERROR); 
 	}
@@ -115,39 +115,39 @@ CjvxAppHost::return_hidden_interface(jvxInterfaceType tp, jvxHandle* hdl)
 	switch(tp)
 	{
 	case JVX_INTERFACE_CONFIGURATION:
-		if(hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxConfiguration*>(this)))
+		if(hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfiguration*>(this)))
 		{
 			return(JVX_NO_ERROR);
 		}
 		return(JVX_ERROR_INVALID_ARGUMENT);
 	case JVX_INTERFACE_CONFIGURATION_DONE:
-		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxConfigurationDone*>(this)))
+		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfigurationDone*>(this)))
 		{
 			return(JVX_NO_ERROR);
 		}
 		return(JVX_ERROR_INVALID_ARGUMENT);
 	case JVX_INTERFACE_CONFIGURATIONLINE:
-		if(hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxConfigurationLine*>(this)))
+		if(hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfigurationLine*>(this)))
 		{
 			return(JVX_NO_ERROR);
 		}
 		return(JVX_ERROR_INVALID_ARGUMENT);
 
 	case JVX_INTERFACE_PROPERTY_POOL:
-		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxPropertyPool*>(this)))
+		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxPropertyPool*>(this)))
 		{
 			return(JVX_NO_ERROR);
 		}
 		return(JVX_ERROR_INVALID_ARGUMENT);
 
 	case JVX_INTERFACE_CONFIGURATION_EXTENDER:
-		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxConfigurationExtender*>(this)))
+		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfigurationExtender*>(this)))
 		{
 			return(JVX_NO_ERROR);
 		}
 		return(JVX_ERROR_INVALID_ARGUMENT);
 	case JVX_INTERFACE_CONFIGURATION_ATTACH:
-		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxConfigurationAttach*>(this)))
+		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfigurationAttach*>(this)))
 		{
 			return(JVX_NO_ERROR);
 		}
@@ -169,7 +169,7 @@ CjvxAppHost::activate_selected_component(const jvxComponentIdentification& tp)
 }
 
 jvxErrorType
-CjvxAppHost::attach_configuration_submodule(const char* prefix, IjvxConfiguration* cfg)
+CjvxAppHost::attach_configuration_submodule(const char* prefix, AYF::IjvxConfiguration* cfg)
 {
 	auto elm = std::find_if(registeredConfigSubmodules.begin(), registeredConfigSubmodules.end(), [&](const CjvxConfigurationSubModule& elm) 
 		{ return elm.prefix == prefix; });
@@ -185,7 +185,7 @@ CjvxAppHost::attach_configuration_submodule(const char* prefix, IjvxConfiguratio
 }
 
 jvxErrorType
-CjvxAppHost::detach_configuration_submodule(IjvxConfiguration* cfg)
+CjvxAppHost::detach_configuration_submodule(AYF::IjvxConfiguration* cfg)
 {
 	auto elm = std::find_if(registeredConfigSubmodules.begin(), registeredConfigSubmodules.end(), [&](const CjvxConfigurationSubModule& elm)
 		{ return elm.cfgRef == cfg; });

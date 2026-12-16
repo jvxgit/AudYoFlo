@@ -6,14 +6,14 @@ JVX_APP_FACTORY_HOST_CLASSNAME::configureFromFile(jvxCallManagerConfiguration* c
 	const std::string& fName, std::list<std::string>& filepaths, jvxHandle* context)
 {
 	jvxConfigSectionTypes myCfgTp = JVX_CONFIG_SECTION_TYPE_UNKNOWN;
-	IjvxConfigurationExtender* cfgExt = NULL;
+	AYF::IjvxConfigurationExtender* cfgExt = NULL;
 	jvxValue readVal;
 	jvxSize i;
 	jvxErrorType res = JVX_NO_ERROR;
 	//std::string content;
 	jvxConfigData* datTmp1 = NULL, *datTmp2 = NULL;
 	jvxApiString  fldStr;
-	IjvxConfiguration* cfg = NULL;
+	AYF::IjvxConfiguration* cfg = NULL;
 	
 	
 	jvxComponentIdentification tpCfg(JVX_COMPONENT_CONFIG_PROCESSOR, JVX_SIZE_UNSELECTED, JVX_SIZE_UNSELECTED);
@@ -270,7 +270,7 @@ JVX_APP_FACTORY_HOST_CLASSNAME::configureFromFile(jvxCallManagerConfiguration* c
 jvxErrorType
 JVX_APP_FACTORY_HOST_CLASSNAME::configureComplete()
 {
-	IjvxConfigurationDone* cfg = nullptr;
+	AYF::IjvxConfigurationDone* cfg = nullptr;
 	jvxErrorType res = this->involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_CONFIGURATION_DONE, (jvxHandle**)&cfg);
 	if ((res == JVX_NO_ERROR) && cfg)
 	{
@@ -292,11 +292,11 @@ JVX_APP_FACTORY_HOST_CLASSNAME::configureToFile(jvxCallManagerConfiguration* cal
 
 	AYF::IjvxObject* obj = NULL;
 	AYF::IjvxConfigProcessor* cfgProc = NULL;
-	IjvxConfiguration* cfg = NULL;
+	AYF::IjvxConfiguration* cfg = NULL;
 	jvxConfigData* datTmp1 = NULL, * datTmp2 = NULL;
 	jvxApiString  fldStr;
 	jvxValue val((jvxInt16)0);
-	IjvxConfigurationExtender* cfgExt = NULL;
+	AYF::IjvxConfigurationExtender* cfgExt = NULL;
 
 	res = involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_CONFIGURATION_EXTENDER, (jvxHandle**)&cfgExt);
 	if ((res == JVX_NO_ERROR) && cfgExt)

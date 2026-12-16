@@ -8,7 +8,7 @@ JVX_INTERFACE IjvxQtOpenGlVideoWidget : public AYF::IjvxQtSpecificHWidget
 {
  public:
 	virtual ~IjvxQtOpenGlVideoWidget() {};
-	virtual void init_cfg(const ayfGlPropertyConnectCongig* cfgProps, IjvxHost* theHost, 
+	virtual void init_cfg(const ayfGlPropertyConnectCongig* cfgProps, AYF::IjvxHost* theHost, 
 		jvxCBitField mode = 0, jvxHandle* specPtr = NULL, AYF::IjvxQtSpecificWidget_report* bwd = NULL) = 0;
 };
 

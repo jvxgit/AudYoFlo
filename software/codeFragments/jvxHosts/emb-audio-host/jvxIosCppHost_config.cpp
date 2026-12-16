@@ -8,7 +8,7 @@ jvxIosCppHost::configureFromFile(const char* fName)
 	std::string content;
 	jvxConfigData* datTmp1 = NULL, *datTmp2 = NULL;
 	jvxString* fldStr = NULL;
-	IjvxConfiguration* cfg = NULL;
+	AYF::IjvxConfiguration* cfg = NULL;
 	std::string secName;
 	std::vector<std::string> warnings;
 	jvxInt16 valI;
@@ -162,7 +162,7 @@ jvxIosCppHost::configurationToFile(const char* fName)
 	{
 		AYF::IjvxObject* obj = NULL;
 		AYF::IjvxConfigProcessor* cfgProc = NULL;
-		IjvxConfiguration* cfg = NULL;
+		AYF::IjvxConfiguration* cfg = NULL;
 		jvxConfigData* datTmp1 = NULL, * datTmp2 = NULL;
 		jvxString* fldStr = NULL;
 
@@ -244,7 +244,7 @@ jvxIosCppHost::configurationToFile(const char* fName)
 }
 
 jvxErrorType
-jvxIosCppHost::rtv_get_configuration(AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost, AYF::CjvxRealtimeViewer& theViewer, AYF::jvxRealtimeViewerType configurationType)
+jvxIosCppHost::rtv_get_configuration(AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, AYF::IjvxHost* theHost, AYF::CjvxRealtimeViewer& theViewer, AYF::jvxRealtimeViewerType configurationType)
 {
     std::string postfix = "";
     switch(configurationType)
@@ -262,7 +262,7 @@ jvxIosCppHost::rtv_get_configuration(AYF::IjvxConfigProcessor* theReader, jvxHan
 };
 
 jvxErrorType
-jvxIosCppHost::rtv_put_configuration(AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost, const char* fName, int lineno, std::vector<std::string>& warnings, AYF::CjvxRealtimeViewer& theViewer, AYF::jvxRealtimeViewerType configurationType)
+jvxIosCppHost::rtv_put_configuration(AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, AYF::IjvxHost* theHost, const char* fName, int lineno, std::vector<std::string>& warnings, AYF::CjvxRealtimeViewer& theViewer, AYF::jvxRealtimeViewerType configurationType)
 {
     std::string postfix = "";
     switch(configurationType)

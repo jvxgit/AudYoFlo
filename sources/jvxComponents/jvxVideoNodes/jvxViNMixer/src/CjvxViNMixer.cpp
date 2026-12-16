@@ -119,7 +119,7 @@ CjvxViNMixer::activate_connectors()
 
 	oneInputConnectorElement newElmIn; 
 
-	newElmIn.theConnector = static_cast<IjvxInputConnectorSelect*>(this);
+	newElmIn.theConnector = static_cast<AYF::IjvxInputConnectorSelect*>(this);
 	_common_set_conn_factory.input_connectors[newElmIn.theConnector] = newElmIn;
 
 	AYF::CjvxConnectorCollection<AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::conName = "mix-in";
@@ -138,7 +138,7 @@ CjvxViNMixer::activate_connectors()
 
 	oneOutputConnectorElement newElmOut;
 
-	newElmOut.theConnector = static_cast<IjvxOutputConnectorSelect*>(this);
+	newElmOut.theConnector = static_cast<AYF::IjvxOutputConnectorSelect*>(this);
 	_common_set_conn_factory.output_connectors[newElmOut.theConnector] = newElmOut;
 
 	AYF::CjvxConnectorCollection < AYF::CjvxSingleOutputConnector, AYF::CjvxSingleOutputConnectorMulti>::conName = "mix-out";
@@ -153,9 +153,9 @@ CjvxViNMixer::activate_connectors()
 	// ===================================================================
 
 	AYF::CjvxInputOutputConnector::lds_activate(nullptr, static_cast<AYF::IjvxObject*>(this),
-		static_cast<IjvxConnectorFactory*>(this), nullptr,
-		"video", static_cast<IjvxInputConnector*>(this),
-		static_cast<IjvxOutputConnector*>(this));
+		static_cast<AYF::IjvxConnectorFactory*>(this), nullptr,
+		"video", static_cast<AYF::IjvxInputConnector*>(this),
+		static_cast<AYF::IjvxOutputConnector*>(this));
 	AYF::CjvxConnectorFactory::_activate_factory(this);
 
 }
@@ -644,9 +644,9 @@ CjvxViNMixer::activate_connectors()
 	CjvxViNMixer::report_real_master_connect(AYF::CjvxSingleInputConnector* ioconn)
 	{
 		std::string newName = "";		
-		IjvxComponentHost* hh = nullptr;
+		AYF::IjvxComponentHost* hh = nullptr;
 		
-		auto var = reqRefTool<IjvxDevice>(_common_set.theToolsHost, ioconn->cpIdRealMaster, JVX_SIZE_SLOT_RETAIN);
+		auto var = reqRefTool<AYF::IjvxDevice>(_common_set.theToolsHost, ioconn->cpIdRealMaster, JVX_SIZE_SLOT_RETAIN);
 		if (var.objPtr)
 		{
 			jvxApiString fName;
@@ -666,9 +666,9 @@ CjvxViNMixer::activate_connectors()
 		CjvxViNMixer::report_real_master_disconnect(AYF::CjvxSingleInputConnector* ioconn)
 	{
 		std::string newName = "";
-		IjvxComponentHost* hh = nullptr;
+		AYF::IjvxComponentHost* hh = nullptr;
 
-		auto var = reqRefTool<IjvxDevice>(_common_set.theToolsHost, ioconn->cpIdRealMaster, JVX_SIZE_SLOT_RETAIN);
+		auto var = reqRefTool<AYF::IjvxDevice>(_common_set.theToolsHost, ioconn->cpIdRealMaster, JVX_SIZE_SLOT_RETAIN);
 		if (var.objPtr)
 		{
 			auto elm = AYF::CjvxConnectorCollection < AYF::CjvxSingleInputConnector, AYF::CjvxSingleInputConnectorMulti>::selectedConnectors.find(ioconn);

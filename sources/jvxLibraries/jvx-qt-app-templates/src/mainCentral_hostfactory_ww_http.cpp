@@ -162,7 +162,7 @@ mainCentral_hostfactory_ww_http::clear_slots_http(jvxComponentIdentification tp)
 
 jvxErrorType
 mainCentral_hostfactory_ww_http::trigger_transfer_simple_property(
-	IjvxAccessProperties* propRef, jvxSize appUid, jvxBool do_set,
+	AYF::IjvxAccessProperties* propRef, jvxSize appUid, jvxBool do_set,
 	jvxHandle* fld_ptr, jvxSize fld_sz, 
 	jvxDataFormat fld_form, jvxBool fld_content_only, 
 	const char* fld_descror, jvxBool binList, jvxContext* ctxt)
@@ -179,7 +179,7 @@ mainCentral_hostfactory_ww_http::trigger_transfer_simple_property(
 		jvxSize* mySlot = create_slot_http(cpId);
 
 		// Trigger get property on custom device. Values will be available later
-		res = propRef->property_start_delayed_group(callGate, static_cast<IjvxAccessProperties_delayed_report*>(this),
+		res = propRef->property_start_delayed_group(callGate, static_cast<AYF::IjvxAccessProperties_delayed_report*>(this),
 			(jvxHandle*)intptr_t(appUid), jPSCH(mySlot));
 		if (res == JVX_ERROR_COMPONENT_BUSY)
 		{
@@ -210,7 +210,7 @@ mainCentral_hostfactory_ww_http::trigger_transfer_simple_property(
 }
 
 jvxErrorType
-mainCentral_hostfactory_ww_http::trigger_transfer_property_list(IjvxAccessProperties* propRef, jvxSize appUid, const char* wildcard)
+mainCentral_hostfactory_ww_http::trigger_transfer_property_list(AYF::IjvxAccessProperties* propRef, jvxSize appUid, const char* wildcard)
 {
 	jvxErrorType res = JVX_ERROR_INVALID_ARGUMENT;
 	if (propRef)
@@ -238,7 +238,7 @@ mainCentral_hostfactory_ww_http::trigger_transfer_property_list(IjvxAccessProper
 jvxErrorType
 mainCentral_hostfactory_ww_http::complete_transfer_simple_property(
 	jvxSize uniqueId_http,
-	IjvxAccessProperties* propRef, jvxSize appUid, jvxBool do_set,
+	AYF::IjvxAccessProperties* propRef, jvxSize appUid, jvxBool do_set,
 	jvxHandle* fld_ptr, jvxSize fld_sz,
 	jvxDataFormat fld_form, jvxBool fld_content_only,
 	const char* fld_descror, jvxBool binList, jvxContext* ctxt)
@@ -270,7 +270,7 @@ mainCentral_hostfactory_ww_http::complete_transfer_simple_property(
 jvxErrorType
 mainCentral_hostfactory_ww_http::complete_transfer_property_list(
 	jvxSize uniqueId_http,
-	IjvxAccessProperties* propRef, 
+	AYF::IjvxAccessProperties* propRef, 
 	const char* wildcard)
 {
 	jvxErrorType res = JVX_NO_ERROR;

@@ -9,7 +9,7 @@
 
 namespace AYF {
 
-class CjvxCustomTechnology: public IjvxTechnology, public CjvxTechnology,
+class CjvxCustomTechnology: public AYF::IjvxTechnology, public CjvxTechnology,
 	public AYF::IjvxProperties, public CjvxProperties
 {
 protected:
@@ -31,16 +31,16 @@ public:
 
 	// ======================================================
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION request_device(jvxSize idx, IjvxDevice** dev, jvxCBitField requestFlags)override
+	virtual jvxErrorType JVX_CALLINGCONVENTION request_device(jvxSize idx, AYF::IjvxDevice** dev, jvxCBitField requestFlags)override
   {
     return(CjvxTechnology::_request_device(idx, dev, requestFlags));
   };
-	virtual jvxErrorType JVX_CALLINGCONVENTION return_device(IjvxDevice* dev)override
+	virtual jvxErrorType JVX_CALLINGCONVENTION return_device(AYF::IjvxDevice* dev)override
   {
     return(CjvxTechnology::_return_device(dev));
   };
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION ident_device(jvxSize* idx, IjvxDevice* dev)override
+	virtual jvxErrorType JVX_CALLINGCONVENTION ident_device(jvxSize* idx, AYF::IjvxDevice* dev)override
 	{
 		return(CjvxTechnology::_ident_device(idx, dev));
 	};

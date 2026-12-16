@@ -14,7 +14,7 @@ CjvxAutomationReport::~CjvxAutomationReport()
 }
 
 void
-CjvxAutomationReport::set_system_references(IjvxReportSystem* reportArg, IjvxHost* refHostRefArg)
+CjvxAutomationReport::set_system_references(AYF::IjvxReportSystem* reportArg, AYF::IjvxHost* refHostRefArg)
 {
 	refSystemReport = reportArg;
 	refHostRef = refHostRefArg;	
@@ -232,8 +232,8 @@ CjvxAutomationReport::handle_report_uid(jvxReportCommandRequest req, jvxComponen
 	CjvxAutomationReport::callSpecificParameters* params)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxDataConnections* conn = nullptr;
-	IjvxSequencer* seq = nullptr;
+	AYF::IjvxDataConnections* conn = nullptr;
+	AYF::IjvxSequencer* seq = nullptr;
 	std::map<AYF::IjvxObject*, oneHandledComponent>::iterator elm;
 	switch (req)
 	{
@@ -268,13 +268,13 @@ CjvxAutomationReport::handle_report_uid(jvxReportCommandRequest req, jvxComponen
 
 	case jvxReportCommandRequest::JVX_REPORT_COMMAND_REQUEST_REPORT_PROCESS_CONNECTED:
 
-		conn = reqInterface< IjvxDataConnections>(refHostRef);
-		seq = reqInterface<IjvxSequencer>(refHostRef);
+		conn = reqInterface< AYF::IjvxDataConnections>(refHostRef);
+		seq = reqInterface<AYF::IjvxSequencer>(refHostRef);
 		if (conn)
 		{
-			IjvxDataConnectionProcess* proc = nullptr;
-			IjvxConnectionMaster* master = nullptr;
-			IjvxConnectionMasterFactory* masfac = nullptr;
+			AYF::IjvxDataConnectionProcess* proc = nullptr;
+			AYF::IjvxConnectionMaster* master = nullptr;
+			AYF::IjvxConnectionMasterFactory* masfac = nullptr;
 			AYF::IjvxObject* mas_obj = nullptr;
 			conn->reference_connection_process_uid(uid, &proc);
 			if (proc)
@@ -407,12 +407,12 @@ CjvxAutomationReport::handle_report_uid(jvxReportCommandRequest req, jvxComponen
 				// proc->set_reference_report(static_cast<IjvxDataConnectionCommon_report*>(this));
 				conn->return_reference_connection_process(proc);
 			}
-			retInterface< IjvxDataConnections>(refHostRef, conn);
+			retInterface< AYF::IjvxDataConnections>(refHostRef, conn);
 			conn = nullptr;
 		}
 		if (seq)
 		{
-			retInterface<IjvxSequencer>(refHostRef, seq);
+			retInterface<AYF::IjvxSequencer>(refHostRef, seq);
 		}
 		break;
 	}
@@ -440,7 +440,7 @@ CjvxAutomationReport::complete_dead_device_sequencer_immediate(
 	{
 		if (elm->second.theTask)
 		{
-			IjvxSequencer* seq = reqInterface<IjvxSequencer>(refHostRef);
+			AYF::IjvxSequencer* seq = reqInterface<AYF::IjvxSequencer>(refHostRef);
 			assert(seq);
 		
 			// A task is pending if it is not waiting and not complete
@@ -474,7 +474,7 @@ CjvxAutomationReport::complete_dead_device_sequencer_immediate(
 			delete elm->second.theTask;
 			elm->second.theTask = NULL;
 
-			retInterface<IjvxSequencer>(refHostRef, seq);
+			retInterface<AYF::IjvxSequencer>(refHostRef, seq);
 		}
 	}
 }

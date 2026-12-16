@@ -33,7 +33,7 @@
 namespace AYF {
 
 template <class T> class CjvxTemplateTechnology: 
-	public IjvxTechnology, public CjvxTechnology,
+	public AYF::IjvxTechnology, public CjvxTechnology,
 	public AYF::IjvxProperties, public CjvxProperties
 {
 protected:
@@ -46,7 +46,7 @@ protected:
 		T* new_dev = nullptr;
 
 		// This is the parent device which is actually the proxy
-		IjvxDevice* parent = nullptr;
+		AYF::IjvxDevice* parent = nullptr;
 	};
 
 	/** 
@@ -54,7 +54,7 @@ protected:
 	 * grants access to an infinite number of instances. 
 	 * Note that all devices must be returned on program termination.
 	 */
-	std::map<IjvxDevice*,oneRequestedDevice> lookupDevice;
+	std::map<AYF::IjvxDevice*,oneRequestedDevice> lookupDevice;
 	
 	//! Use this variable to generate devices with token <deviceNamePrefix> # i
 	std::string deviceNamePrefix = "Single Device";
@@ -71,7 +71,7 @@ protected:
 	 */
 	jvxBool actAsProxy_init = false;
 
-	std::list<IjvxDevice*> proxyDevices_configure;
+	std::list<AYF::IjvxDevice*> proxyDevices_configure;
 
 public:
 
@@ -83,7 +83,7 @@ public:
 	{
 		JVX_OBJECT_ASSIGN_INTERFACE_FACTORY(this);
 		_common_set.theComponentType.tp = tpComp;
-		_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxTechnology*>(this));
+		_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxTechnology*>(this));
 		_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 		_common_set.theInterfaceFactory = static_cast<AYF::IjvxInterfaceFactory*>(this);
 		
@@ -132,7 +132,7 @@ public:
 
 				// Whatever to be done for initialization
 				oneDeviceWrapper elm;
-				elm.hdlDev = static_cast<IjvxDevice*>(newDevice);
+				elm.hdlDev = static_cast<AYF::IjvxDevice*>(newDevice);
 				elm.actsAsProxy = actAsProxy_init;
 				_common_tech_set.lstDevices.push_back(elm);
 			}
@@ -169,7 +169,7 @@ public:
 
 	// ======================================================
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION request_device(jvxSize idx, IjvxDevice** dev, jvxCBitField requestFlags)override
+	virtual jvxErrorType JVX_CALLINGCONVENTION request_device(jvxSize idx, AYF::IjvxDevice** dev, jvxCBitField requestFlags)override
 	{
 		jvxErrorType res = JVX_NO_ERROR;		
 
@@ -201,7 +201,7 @@ public:
 
 				// Store in list for requested devices
 				newElm.new_dev = newDevice;
-				IjvxDevice* ptrRegister = static_cast<IjvxDevice*>(newElm.new_dev);
+				AYF::IjvxDevice* ptrRegister = static_cast<AYF::IjvxDevice*>(newElm.new_dev);
 				lookupDevice[ptrRegister] = newElm;
 				uId++;
 
@@ -260,7 +260,7 @@ public:
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION proxy_device_on_configure(jvxSize idx)
 	{
-		IjvxDevice* dev = nullptr;
+		AYF::IjvxDevice* dev = nullptr;
 		jvxCBitField requestFlags = 0;
 		jvxErrorType res = request_device(idx, &dev, requestFlags);
 		if (res == JVX_NO_ERROR)
@@ -271,17 +271,17 @@ public:
 		return res;
 	};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION return_device(IjvxDevice* dev)override
+	virtual jvxErrorType JVX_CALLINGCONVENTION return_device(AYF::IjvxDevice* dev)override
 	{
 		jvxErrorType res = JVX_NO_ERROR;
 		jvxBool foundLookup = false;
-		IjvxDevice* parentRef = NULL;
+		AYF::IjvxDevice* parentRef = NULL;
 
 		// Check if device is in lookup list
 		auto elm = lookupDevice.find(dev);
 		if (elm != lookupDevice.end())
 		{
-			parentRef = static_cast<IjvxDevice*>(elm->second.parent);
+			parentRef = static_cast<AYF::IjvxDevice*>(elm->second.parent);
 			foundLookup = true;
 			local_deallocate_device(&elm->second.new_dev, nullptr);
 			if (elm->second.new_dev)
@@ -310,7 +310,7 @@ public:
 		auto elmD = _common_tech_set.lstDevices.begin();
 		for (; elmD != _common_tech_set.lstDevices.end(); elmD++)
 		{
-			if (parentRef == static_cast<IjvxDevice*>(elmD->hdlDev))
+			if (parentRef == static_cast<AYF::IjvxDevice*>(elmD->hdlDev))
 			{
 				assert(elmD->refCnt > 0);
 				elmD->refCnt--;
@@ -325,7 +325,7 @@ public:
 		return res;
 	};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION ident_device(jvxSize* idx, IjvxDevice* dev)override
+	virtual jvxErrorType JVX_CALLINGCONVENTION ident_device(jvxSize* idx, AYF::IjvxDevice* dev)override
 	{
 		jvxErrorType res = JVX_NO_ERROR;
 		jvxSize id = JVX_SIZE_UNSELECTED;
@@ -335,7 +335,7 @@ public:
 		auto elmD = _common_tech_set.lstDevices.begin();
 		for (; elmD != _common_tech_set.lstDevices.end(); elmD++, cnt++)
 		{
-			if (dev == static_cast<IjvxDevice*>(elmD->hdlDev))
+			if (dev == static_cast<AYF::IjvxDevice*>(elmD->hdlDev))
 			{				
 				break;
 			}
@@ -351,7 +351,7 @@ public:
 			auto elm = lookupDevice.begin();
 			for (; elm != lookupDevice.end(); elm++, cnt++)
 			{
-				if (dev == static_cast<IjvxDevice*>(elm->second.new_dev))
+				if (dev == static_cast<AYF::IjvxDevice*>(elm->second.new_dev))
 				{
 					break;
 				}
@@ -455,7 +455,7 @@ public:
 			if (elm.actsAsProxy)
 			{
 				jvxApiString astr;
-				IjvxDevice* dev = elm.hdlDev;
+				AYF::IjvxDevice* dev = elm.hdlDev;
 				jvxConfigData* datOneProxy = nullptr;
 				jvxConfigData* datProxySubElements = nullptr;
 				std::string token = "JVX_PROXY_" + jvx_size2String(cnt);

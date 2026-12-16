@@ -137,7 +137,7 @@ CjvxAudioFFMpegWriterTechnology::get_configuration(jvxCallManagerConfiguration* 
 					processor->addSubsectionToSection(locSec, subSec);
 				}
 
-				IjvxConfiguration* cfgs = static_cast<IjvxConfiguration*>(oneElm.second);
+				AYF::IjvxConfiguration* cfgs = static_cast<AYF::IjvxConfiguration*>(oneElm.second);
 				if (cfgs)
 				{
 					// Store local configuration as part of the technology config section

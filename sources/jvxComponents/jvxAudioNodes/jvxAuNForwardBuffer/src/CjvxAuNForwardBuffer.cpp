@@ -1205,7 +1205,7 @@ CjvxAuNForwardBuffer::request_hidden_interface(jvxInterfaceType tp, jvxHandle** 
 	switch (tp)
 	{
 	case JVX_INTERFACE_MANIPULATE:
-		*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxManipulate*>(this));
+		*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxManipulate*>(this));
 		break;
 	default:
 		res = AYF::CjvxBareNode1ioRearrange::request_hidden_interface(tp, hdl);
@@ -1221,7 +1221,7 @@ CjvxAuNForwardBuffer::return_hidden_interface(jvxInterfaceType tp, jvxHandle* hd
 	switch (tp)
 	{
 	case JVX_INTERFACE_MANIPULATE:
-		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxManipulate*>(this)))
+		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxManipulate*>(this)))
 		{
 			res = JVX_NO_ERROR;
 		}

@@ -35,7 +35,7 @@ CjvxSpNMultiplexer::activate()
 		// The output connector "default" of the base class is not exposed: all connections
 		// on the output side involve the connectors out#<idx>. The connector remains in
 		// operation as an unconnected (terminated) output of the base class
-		_common_set_conn_factory.output_connectors.erase(static_cast<IjvxOutputConnectorSelect*>(this));
+		_common_set_conn_factory.output_connectors.erase(static_cast<AYF::IjvxOutputConnectorSelect*>(this));
 
 		res = update_output_connectors(genMultiplexer_node::config.number_output_connectors.value);
 		if (res != JVX_NO_ERROR)
@@ -57,7 +57,7 @@ CjvxSpNMultiplexer::deactivate()
 		// Remove all output connectors
 		for (auto& elm : outputConnectors)
 		{
-			_common_set_conn_factory.output_connectors.erase(static_cast<IjvxOutputConnectorSelect*>(elm));
+			_common_set_conn_factory.output_connectors.erase(static_cast<AYF::IjvxOutputConnectorSelect*>(elm));
 			elm->deactivate();
 			JVX_SAFE_DELETE_OBJECT(elm);
 		}
@@ -75,7 +75,7 @@ CjvxSpNMultiplexer::deactivate()
 // =====================================================================================
 
 jvxErrorType
-CjvxSpNMultiplexer::check_output_connector_available(CjvxSpNMultiplexerOutputConnector* oconn, IjvxDataConnectionCommon* ass_connection_common)
+CjvxSpNMultiplexer::check_output_connector_available(CjvxSpNMultiplexerOutputConnector* oconn, AYF::IjvxDataConnectionCommon* ass_connection_common)
 {
 	// Connectors can only be involved in a connection as long as nothing is in operation
 	if (_common_set_min.theState != JVX_STATE_ACTIVE)
@@ -139,7 +139,7 @@ CjvxSpNMultiplexer::update_output_connectors(jvxSize numConnectorsNew)
 		CjvxSpNMultiplexerOutputConnector* oconn = outputConnectors.back();
 		outputConnectors.pop_back();
 
-		_common_set_conn_factory.output_connectors.erase(static_cast<IjvxOutputConnectorSelect*>(oconn));
+		_common_set_conn_factory.output_connectors.erase(static_cast<AYF::IjvxOutputConnectorSelect*>(oconn));
 		oconn->deactivate();
 		JVX_SAFE_DELETE_OBJECT(oconn);
 	}
@@ -150,7 +150,7 @@ CjvxSpNMultiplexer::update_output_connectors(jvxSize numConnectorsNew)
 		CjvxSpNMultiplexerOutputConnector* oconn = nullptr;
 		JVX_SAFE_ALLOCATE_OBJECT(oconn, CjvxSpNMultiplexerOutputConnector(this, idx));
 
-		oconn->activate(static_cast<AYF::IjvxObject*>(this), static_cast<IjvxConnectorFactory*>(this),
+		oconn->activate(static_cast<AYF::IjvxObject*>(this), static_cast<AYF::IjvxConnectorFactory*>(this),
 			"out#" + jvx_size2String(idx), this, idx);
 		oconn->report_trans = this;
 

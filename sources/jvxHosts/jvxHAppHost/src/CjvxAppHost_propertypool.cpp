@@ -54,7 +54,7 @@ CjvxAppHost::report_property_changed(
 		jvxSize propId, jvxPropertyCategoryType category, jvxBool contentOnly,
 		jvxSize offsetStart, jvxSize numElements, jvxComponentIdentification tpOrigin)
 {
-	return _report_property_changed(static_cast<IjvxHost*>(this), propId, 
+	return _report_property_changed(static_cast<AYF::IjvxHost*>(this), propId, 
 		category, contentOnly, offsetStart, numElements, tpOrigin);
 }
 		

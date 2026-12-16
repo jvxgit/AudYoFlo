@@ -3,7 +3,7 @@ CayfGlobalHostClass globalHostInstance;
 
 extern "C"
 {
-	jvxErrorType ayf_register_object_host(const char* nm, jvxApiString& nmAsRegistered, AYF::IjvxObject* regMe, IjvxMinHost** hostOnReturn, AYF::IjvxConfigProcessor** cfgOnReturn)
+	jvxErrorType ayf_register_object_host(const char* nm, jvxApiString& nmAsRegistered, AYF::IjvxObject* regMe, AYF::IjvxMinHost** hostOnReturn, AYF::IjvxConfigProcessor** cfgOnReturn)
 	{
 		return globalHostInstance.register_module_host(nm, nmAsRegistered, regMe, hostOnReturn, cfgOnReturn);
 	}

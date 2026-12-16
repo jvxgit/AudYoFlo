@@ -84,7 +84,7 @@ CjvxAudioFFMpegWriterTechnology::update_local_properties(jvxBool trig_host, jvxS
 	idSel = JVX_SIZE_UNSELECTED;
 	cnt = 0;
 	genFFMpegWriter_technology::file_params.device_lists.value.entries.clear();
-	for (std::pair<IjvxDevice*, CjvxAudioFFMpegWriterDevice*> elm : lstDevType)
+	for (std::pair<AYF::IjvxDevice*, CjvxAudioFFMpegWriterDevice*> elm : lstDevType)
 	{
 		genFFMpegWriter_technology::file_params.device_lists.value.entries.push_back(
 			elm.second->_common_set_min.theDescription);

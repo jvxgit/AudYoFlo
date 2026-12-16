@@ -11,7 +11,7 @@
 CjvxAudioCoreAudioDevice::CjvxAudioCoreAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 		AYF::CjvxAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDevice*>(this));
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxDevice*>(this));
 
 	_common_set_audio_device.formats.push_back(JVX_DATAFORMAT_DATA);
 	_common_set_audio_device.formats.push_back(JVX_DATAFORMAT_16BIT_LE);

@@ -180,7 +180,7 @@ jvxBool jvx_componentMatch(jvxComponentIdentification tpOrigin, jvxComponentIden
 // ====================================================================================
 jvxErrorType
 CjvxPropertyPool::_report_property_changed(
-	IjvxHost* host, jvxSize propId, 
+	AYF::IjvxHost* host, jvxSize propId, 
 	jvxPropertyCategoryType category, jvxBool contentOnly, 
 	jvxSize offsetStart,
 	jvxSize numElements, 

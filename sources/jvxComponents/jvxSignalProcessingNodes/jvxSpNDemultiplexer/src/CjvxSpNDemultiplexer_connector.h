@@ -42,8 +42,8 @@ public:
 	CjvxSpNDemultiplexerInputConnector(CjvxSpNDemultiplexer* parentArg, jvxSize idxArg);
 
 	jvxErrorType available_to_connect_icon() override;
-	jvxErrorType select_connect_icon(IjvxConnectorBridge* obj, IjvxConnectionMaster* master,
-		IjvxDataConnectionCommon* ass_connection_common, IjvxInputConnector** replace_connector) override;
+	jvxErrorType select_connect_icon(AYF::IjvxConnectorBridge* obj, AYF::IjvxConnectionMaster* master,
+		AYF::IjvxDataConnectionCommon* ass_connection_common, AYF::IjvxInputConnector** replace_connector) override;
 
 	jvxErrorType connect_connect_icon(jvxLinkDataDescriptor* theData JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 	jvxErrorType disconnect_connect_icon(jvxLinkDataDescriptor* theData JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
@@ -71,7 +71,7 @@ public:
 
 	// The chain is continued on the output connector "default" of the demultiplexer
 	jvxErrorType number_next(jvxSize* num) override;
-	jvxErrorType reference_next_handle(jvxSize idx, IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon) override;
+	jvxErrorType reference_next_handle(jvxSize idx, AYF::IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon) override;
 };
 
 #endif

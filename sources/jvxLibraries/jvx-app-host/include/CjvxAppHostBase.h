@@ -9,7 +9,7 @@
 #define JVX_APPHOST_CLASSNAME CjvxAppHostBase
 #endif
 
-class JVX_APPHOST_CLASSNAME : public JVX_APP_FACTORY_HOST_CLASSNAME, public IjvxReportStateSwitch, public IjvxBootSteps
+class JVX_APPHOST_CLASSNAME : public JVX_APP_FACTORY_HOST_CLASSNAME, public AYF::IjvxReportStateSwitch, public AYF::IjvxBootSteps
 {
 protected:
 	
@@ -21,7 +21,7 @@ protected:
 	
 	struct
 	{
-		IjvxHost* hHost;
+		AYF::IjvxHost* hHost;
 	} involvedHost;
 
 	std::map<jvxComponentIdentification, jvx_componentIdPropsCombo> theRegisteredComponentReferenceTriples;
@@ -36,8 +36,8 @@ protected:
 	jvxBool onSequencerStarted = false;
 	jvxBool onConnectionsStarted = false;
 
-	IjvxReportSystem* if_report_automate_ = nullptr;
-	IjvxAutoDataConnect* if_autoconnect_ = nullptr;	
+	AYF::IjvxReportSystem* if_report_automate_ = nullptr;
+	AYF::IjvxAutoDataConnect* if_autoconnect_ = nullptr;	
 
 	std::string modSelectionStringAutomate;
 
@@ -65,7 +65,7 @@ public:
 
 	jvxBool check_system_build_integrity();
 
-	jvxErrorType reference_properties(const jvxComponentIdentification& tpId, IjvxAccessProperties** accProps);
+	jvxErrorType reference_properties(const jvxComponentIdentification& tpId, AYF::IjvxAccessProperties** accProps);
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION on_connection_rules_started()  override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION on_components_before_configure() override;

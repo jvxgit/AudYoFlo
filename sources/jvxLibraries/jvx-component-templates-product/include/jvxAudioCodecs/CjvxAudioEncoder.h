@@ -19,8 +19,8 @@ namespace AYF {
 
 	class CjvxAudioEncoder : public IjvxAudioEncoder, public CjvxObject, 
 		public AYF::IjvxProperties, public CjvxProperties,
-		public IjvxConnectorFactory, public CjvxConnectorFactory,
-		public IjvxInputConnector, public IjvxOutputConnector, public CjvxInputOutputConnector
+		public AYF::IjvxConnectorFactory, public CjvxConnectorFactory,
+		public AYF::IjvxInputConnector, public AYF::IjvxOutputConnector, public CjvxInputOutputConnector
 	{
 	protected:
 
@@ -83,7 +83,7 @@ namespace AYF {
 #undef JVX_CONNECTION_MASTER_SKIP_TEST_CONNECT_ICON
 
 	// ==================================================
-	//virtual jvxErrorType JVX_CALLINGCONVENTION connect_connect_ocon(IjvxConnectionMaster* theMaster JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
+	//virtual jvxErrorType JVX_CALLINGCONVENTION connect_connect_ocon(AYF::IjvxConnectionMaster* theMaster JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 	//virtual jvxErrorType JVX_CALLINGCONVENTION disconnect_connect_ocon(JVX_CONNECTION_FEEDBACK_TYPE(fdb)) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb)) override;
 	

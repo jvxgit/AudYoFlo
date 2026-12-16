@@ -130,7 +130,7 @@ bool JVX_CHECK_STATUS_PROPERTY_ONLY_READ(jvxPropertyAccessType accessTp)
 }
 
 jvxErrorType jvx_componentIdentification_properties_direct_add(
-	IjvxHost* hHost,
+	AYF::IjvxHost* hHost,
 	std::map<jvxComponentIdentification, jvx_componentIdPropsCombo>& theRegisteredComponentReferenceTriples,
 	jvxComponentIdentification tp, jvx_componentIdPropsCombo* refElmReturn)
 {
@@ -208,7 +208,7 @@ jvxErrorType jvx_componentIdentification_properties_find(
 }
 
 jvxErrorType jvx_componentIdentification_properties_erase(
-	IjvxHost* hHost,
+	AYF::IjvxHost* hHost,
 	std::map<jvxComponentIdentification, jvx_componentIdPropsCombo>& theRegisteredComponentReferenceTriples,
 	jvxComponentIdentification tp)
 {
@@ -621,7 +621,7 @@ jvxErrorType jvx_getPropertyDescription(AYF::IjvxProperties* theProps,
 	return(res);
 }
 
-jvxErrorType jvx_getPropertyDescription(IjvxHost* theHost, 
+jvxErrorType jvx_getPropertyDescription(AYF::IjvxHost* theHost, 
 	jvx::propertyDescriptor::IjvxPropertyDescriptor& theDescr, 
 	jvxComponentIdentification tp, 
 	jvx::propertyAddress::IjvxPropertyAddress& ident,
@@ -716,7 +716,7 @@ jvxErrorType jvx_props_property(AYF::IjvxProperties* theProps,
 	return(res);
 }
 
-jvxErrorType jvx_get_property(IjvxHost* theHost, jvxHandle* fld, 
+jvxErrorType jvx_get_property(AYF::IjvxHost* theHost, jvxHandle* fld, 
 	jvxSize offsetStart,
 	jvxSize numElements,
 	jvxDataFormat format,
@@ -1595,7 +1595,7 @@ namespace jvx {
 				return res;
 			}
 
-			jvxErrorType fromString(IjvxAccessProperties* propRef,
+			jvxErrorType fromString(AYF::IjvxAccessProperties* propRef,
 				jvxCallManagerProperties& callGate,
 				const jvx::propertyDescriptor::CjvxPropertyDescriptorCore& theDescr,
 				std::string loadTarget, std::string loadTargetPP,
@@ -2362,7 +2362,7 @@ namespace jvx {
 				return res;
 			}
 
-			jvxErrorType toString(IjvxAccessProperties* propRef, jvxCallManagerProperties& callGate,
+			jvxErrorType toString(AYF::IjvxAccessProperties* propRef, jvxCallManagerProperties& callGate,
 				const jvxPropertyDescriptor& theDescr, std::string& retVal, std::string& retValPostProcess,
 				jvxSize numDigits, jvxBool binList, jvxSize offStart, jvxSize numElms, jvxBool contentOnly, jvxBool* noEntry, jvxCBitField fineTuningParams)
 			{

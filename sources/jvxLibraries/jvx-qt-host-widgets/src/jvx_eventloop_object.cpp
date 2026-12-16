@@ -124,7 +124,7 @@ CjvxQtEventLoop::event_schedule(TjvxEventLoopElement* newElm, jvxErrorType* res_
 
 jvxErrorType 
 CjvxQtEventLoop::event_clear(jvxSize event_id,
-	IjvxEventLoop_frontend* fe_filter, IjvxEventLoop_backend* be_filter)
+	AYF::IjvxEventLoop_frontend* fe_filter, AYF::IjvxEventLoop_backend* be_filter)
 {
 	return JVX_ERROR_UNSUPPORTED;
 }
@@ -136,25 +136,25 @@ CjvxQtEventLoop::events_process()
 }
 
 jvxErrorType
-CjvxQtEventLoop::frontend_block(IjvxEventLoop_frontend* fe_filter)
+CjvxQtEventLoop::frontend_block(AYF::IjvxEventLoop_frontend* fe_filter)
 {
 	return JVX_ERROR_UNSUPPORTED;
 }
 
 jvxErrorType
-CjvxQtEventLoop::frontend_unblock(IjvxEventLoop_frontend* fe_filter)
+CjvxQtEventLoop::frontend_unblock(AYF::IjvxEventLoop_frontend* fe_filter)
 {
 	return JVX_ERROR_UNSUPPORTED;
 }
 
 jvxErrorType
-CjvxQtEventLoop::backend_block(IjvxEventLoop_backend* fe_filter)
+CjvxQtEventLoop::backend_block(AYF::IjvxEventLoop_backend* fe_filter)
 {
 	return JVX_ERROR_UNSUPPORTED;
 }
 
 jvxErrorType
-CjvxQtEventLoop::backend_unblock(IjvxEventLoop_backend* fe_filter)
+CjvxQtEventLoop::backend_unblock(AYF::IjvxEventLoop_backend* fe_filter)
 {
 	return JVX_ERROR_UNSUPPORTED;
 }

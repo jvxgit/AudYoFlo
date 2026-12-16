@@ -15,7 +15,7 @@ class CjvxAuNBitstreamEncoder:
 	public JVX_LOCAL_BASE_CLASS,
 	public IayfConnectionStateSwitchNode,	
 	public genBitstreamEncoder_node,
-	// public IjvxPropertyExtender, <- already implemented!!
+	// public AYF::IjvxPropertyExtender, <- already implemented!!
 	public IjvxPropertyExtenderSimpleToolsHostInstall,
 	public genBitstreamEncoder_node_select
 {
@@ -70,11 +70,11 @@ public:
 	jvxErrorType activate_encoder();
 	jvxErrorType deactivate_encoder();
 
-	virtual jvxErrorType runStateSwitch(jvxStateSwitch ss, IjvxSimpleNode* node, const char* moduleName, AYF::IjvxObject* theOwner = nullptr) override;
+	virtual jvxErrorType runStateSwitch(jvxStateSwitch ss, AYF::IjvxSimpleNode* node, const char* moduleName, AYF::IjvxObject* theOwner = nullptr) override;
 	virtual jvxErrorType componentsAboutToConnect() override;
-	virtual jvxErrorType runTestChainComplete(jvxErrorType lastResult, IjvxSimpleNode* node, const char* moduleName, jvxSize uniqueId) override;
+	virtual jvxErrorType runTestChainComplete(jvxErrorType lastResult, AYF::IjvxSimpleNode* node, const char* moduleName, jvxSize uniqueId) override;
 
-	// Interface IjvxPropertyExtender
+	// Interface AYF::IjvxPropertyExtender
 	virtual jvxErrorType supports_prop_extender_type(jvxPropertyExtenderType tp) override;
 	virtual jvxErrorType prop_extender_specialization(jvxHandle** prop_extender, jvxPropertyExtenderType tp)override;
 

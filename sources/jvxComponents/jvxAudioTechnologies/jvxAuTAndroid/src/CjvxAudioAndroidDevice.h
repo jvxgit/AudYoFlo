@@ -11,7 +11,7 @@
 
 class CjvxAudioAndroidTechnology;
 
-class CjvxAudioAndroidDevice : public AYF::CjvxAudioDevice, public IjvxConfigurationDone,
+class CjvxAudioAndroidDevice : public AYF::CjvxAudioDevice, public AYF::IjvxConfigurationDone,
 	public genAndroid_device
 #ifndef JVX_USE_PART_ANDROIDAUDIO_NO_API
 	, public oboe::AudioStreamDataCallback

@@ -4,8 +4,8 @@
 //#include "realtimeViewerOnePolarPlot.h"
 #include "realtimeViewer_helpers.h"
 
-realtimeViewerPlots::realtimeViewerPlots(QWidget* parent, AYF::CjvxRealtimeViewer* theRef, IjvxHost* hostRef, std::string& descr, jvxSize sectionId, 
-	IjvxReport* report, jvxComponentIdentification*tpAllI): QWidget(parent),
+realtimeViewerPlots::realtimeViewerPlots(QWidget* parent, AYF::CjvxRealtimeViewer* theRef, AYF::IjvxHost* hostRef, std::string& descr, jvxSize sectionId, 
+	AYF::IjvxReport* report, jvxComponentIdentification*tpAllI): QWidget(parent),
 	realtimeViewer_base("realtimeViewerOneProperty", hostRef, theRef, report), tpAll(tpAllI)
 {
 	references.sectionId = sectionId;

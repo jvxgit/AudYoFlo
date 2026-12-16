@@ -42,7 +42,7 @@ CjvxNodeBaseNio::reportPreferredParameters(jvxPropertyCategoryType cat, jvxSize 
 	jvxBool requiresCorrection = false;
 	jvxBool transferAll = false;
 
-	IjvxDataConnectionProcess* theProc = NULL;
+	AYF::IjvxDataConnectionProcess* theProc = NULL;
 	jvxSize uId = JVX_SIZE_UNSELECTED;
 	jvxErrorType res = JVX_ERROR_NOT_READY;
 

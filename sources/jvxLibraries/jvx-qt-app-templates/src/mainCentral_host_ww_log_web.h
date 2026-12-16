@@ -25,7 +25,7 @@ public:
 
 	mainCentral_host_ww_log_web(QWidget* parent);
 	
-	void init_submodule(IjvxHost* theHost)override;
+	void init_submodule(AYF::IjvxHost* theHost)override;
 
 	// ==========================================================
 

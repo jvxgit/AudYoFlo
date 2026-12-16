@@ -3,7 +3,7 @@
 CjvxAutomationReportConnect::CjvxAutomationReportConnect(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxSimpleComponent*>(this));
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxSimpleComponent*>(this));
 	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	_common_set.theInterfaceFactory = static_cast<AYF::IjvxInterfaceFactory*>(this);
 
@@ -31,11 +31,11 @@ CjvxAutomationReportConnect::activate()
 		log << "Activated <" << nmComponent << ">." << std::endl;
 		JVX_STOP_LOCK_LOG(JVX_CREATE_CODE_LOCATION_TAG);
 
-		IjvxReport* theReport = nullptr;
+		AYF::IjvxReport* theReport = nullptr;
 		_common_set_min.theHostRef->request_hidden_interface(JVX_INTERFACE_REPORT, reinterpret_cast<jvxHandle**>(&theReport));
 		AYF::IjvxObject* obj = nullptr;
 		_common_set_min.theHostRef->object_hidden_interface(&obj);
-		IjvxHost* hostRef = castFromObject<IjvxHost>(obj);
+		AYF::IjvxHost* hostRef = castFromObject<AYF::IjvxHost>(obj);
 		this->set_system_references(theReport, hostRef);
 	}
 	return res;
@@ -92,7 +92,7 @@ CjvxAutomationReportConnect::handle_report_uid(jvxReportCommandRequest req,
 	JVX_CONNECTION_FEEDBACK_TYPE_DEFINE_CLASS(fdb);
 	JVX_CONNECTION_FEEDBACK_TYPE_DEFINE_CLASS_INIT(fdb);
 	jvxBool addBeforeStart = true;
-	IjvxDataConnections* con = nullptr;
+	AYF::IjvxDataConnections* con = nullptr;
 	switch (req)
 	{
 	case jvxReportCommandRequest::JVX_REPORT_COMMAND_REQUEST_REPORT_PROCESS_CONNECTED:
@@ -102,11 +102,11 @@ CjvxAutomationReportConnect::handle_report_uid(jvxReportCommandRequest req,
 		log << __FUNCTION__ << " - Report process connect for Uid <" << uid << ">." << std::endl;
 		JVX_STOP_LOCK_LOG(JVX_CREATE_CODE_LOCATION_TAG);
 
-		con = reqInterface<IjvxDataConnections>(refHostRef);
+		con = reqInterface<AYF::IjvxDataConnections>(refHostRef);
 		if (con)
 		{
 			jvxSize i;
-			IjvxDataConnectionProcess* proc = nullptr;
+			AYF::IjvxDataConnectionProcess* proc = nullptr;
 			con->reference_connection_process_uid(uid, &proc);
 			if (proc)
 			{
@@ -122,7 +122,7 @@ CjvxAutomationReportConnect::handle_report_uid(jvxReportCommandRequest req,
 #endif
 				CayfAutomationModules::CayfAutomationModuleHandler::try_associate_process(uid, dstr.std_str());
 
-				IjvxConnectionIterator* it = nullptr;
+				AYF::IjvxConnectionIterator* it = nullptr;
 				jvxApiString nmOcon;
 				jvxApiString nmIcon;
 
@@ -158,7 +158,7 @@ CjvxAutomationReportConnect::handle_report_uid(jvxReportCommandRequest req,
 						{
 							for (i = 0; i < nn; i++)
 							{
-								IjvxConnectionIterator* itn = nullptr;
+								AYF::IjvxConnectionIterator* itn = nullptr;
 								it->reference_next_handle(i, &itn, nullptr, nullptr);
 							}
 						}
@@ -240,11 +240,11 @@ CjvxAutomationReportConnect::request_hidden_interface(jvxInterfaceType tp, jvxHa
 	{
 	case JVX_INTERFACE_AUTO_DATA_CONNECT:
 
-		*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxAutoDataConnect*>(this));
+		*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxAutoDataConnect*>(this));
 		break;
 	case JVX_INTERFACE_REPORT_SYSTEM:
 
-		*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxReportSystem*>(this));
+		*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxReportSystem*>(this));
 		break;
 
 	default:
@@ -258,7 +258,7 @@ CjvxAutomationReportConnect::request_hidden_interface(jvxInterfaceType tp, jvxHa
 jvxErrorType 
 CjvxAutomationReportConnect::report_connection_factory_to_be_added(
 	jvxComponentIdentification tp_activated,
-	IjvxConnectorFactory* toadd
+	AYF::IjvxConnectorFactory* toadd
 )
 {
 	CayfAutomationModules::CayfAutomationModuleHandler::try_activate_submodules(tp_activated);
@@ -271,7 +271,7 @@ CjvxAutomationReportConnect::report_connection_factory_to_be_added(
 jvxErrorType 
 CjvxAutomationReportConnect::report_connection_factory_removed(
 	jvxComponentIdentification tp_deactivated,
-	IjvxConnectorFactory* toremove) 
+	AYF::IjvxConnectorFactory* toremove) 
 {
 	CayfAutomationModules::CayfAutomationModuleHandler::try_deactivate_submodules(tp_deactivated);
 	// Deactivate the required sub modules. If the type is not matched, function return JVX_ERROR_INVALID_SETTING
@@ -290,7 +290,7 @@ CjvxAutomationReportConnect::return_hidden_interface(jvxInterfaceType tp, jvxHan
 	switch (tp)
 	{
 	case JVX_INTERFACE_AUTO_DATA_CONNECT:
-		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxAutoDataConnect*>(this)))
+		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxAutoDataConnect*>(this)))
 		{
 			res = JVX_NO_ERROR;
 		}
@@ -300,7 +300,7 @@ CjvxAutomationReportConnect::return_hidden_interface(jvxInterfaceType tp, jvxHan
 		}
 		break;
 	case JVX_INTERFACE_REPORT_SYSTEM:
-		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxReportSystem*>(this)))
+		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxReportSystem*>(this)))
 		{
 			res = JVX_NO_ERROR;
 		}

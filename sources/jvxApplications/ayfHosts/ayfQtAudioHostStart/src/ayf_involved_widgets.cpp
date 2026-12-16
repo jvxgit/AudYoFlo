@@ -84,7 +84,7 @@ extern "C"
 		configureHost_features_local(theFeaturesF);
 
 		//theStaticAutomation.setHostReference(theFeaturesF->hHost);
-		//theFeaturesF->automation.if_report_automate = static_cast<IjvxReportSystem*>(&theStaticAutomation);
+		//theFeaturesF->automation.if_report_automate = static_cast<AYF::IjvxReportSystem*>(&theStaticAutomation);
 	}
 	return(JVX_NO_ERROR);
 }

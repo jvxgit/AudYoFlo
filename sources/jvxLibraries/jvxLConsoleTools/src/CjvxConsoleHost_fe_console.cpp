@@ -42,7 +42,7 @@ CjvxConsoleHost_fe_console::~CjvxConsoleHost_fe_console()
 }
 
 jvxErrorType
-CjvxConsoleHost_fe_console::add_reference_event_loop(IjvxEventLoopObject* eventLoop)
+CjvxConsoleHost_fe_console::add_reference_event_loop(AYF::IjvxEventLoopObject* eventLoop)
 {
 	if (theState == JVX_STATE_INIT)
 	{
@@ -57,7 +57,7 @@ CjvxConsoleHost_fe_console::add_reference_event_loop(IjvxEventLoopObject* eventL
 }
 
 jvxErrorType
-CjvxConsoleHost_fe_console::clear_reference_event_loop(IjvxEventLoopObject* eventLoop)
+CjvxConsoleHost_fe_console::clear_reference_event_loop(AYF::IjvxEventLoopObject* eventLoop)
 {
 	if (theState == JVX_STATE_INIT)
 	{
@@ -74,7 +74,7 @@ CjvxConsoleHost_fe_console::clear_reference_event_loop(IjvxEventLoopObject* even
 // ===========================================================================
 
 jvxErrorType
-CjvxConsoleHost_fe_console::set_pri_reference_event_backend(IjvxEventLoop_backend_ctrl* theBackend)
+CjvxConsoleHost_fe_console::set_pri_reference_event_backend(AYF::IjvxEventLoop_backend_ctrl* theBackend)
 {
 	if (theBackend)
 	{
@@ -90,7 +90,7 @@ CjvxConsoleHost_fe_console::set_pri_reference_event_backend(IjvxEventLoop_backen
 }
 
 jvxErrorType
-CjvxConsoleHost_fe_console::clear_pri_reference_event_backend(IjvxEventLoop_backend_ctrl* theBackend)
+CjvxConsoleHost_fe_console::clear_pri_reference_event_backend(AYF::IjvxEventLoop_backend_ctrl* theBackend)
 {
 	if (theBackend)
 	{
@@ -109,7 +109,7 @@ CjvxConsoleHost_fe_console::clear_pri_reference_event_backend(IjvxEventLoop_back
 // ===========================================================================
 
 jvxErrorType
-CjvxConsoleHost_fe_console::add_sec_reference_event_backend(IjvxEventLoop_backend* backend)
+CjvxConsoleHost_fe_console::add_sec_reference_event_backend(AYF::IjvxEventLoop_backend* backend)
 {
 	std::list<jvxOneBackendAndState>::iterator elm = std::find(linkedSecBackends.begin(), linkedSecBackends.end(), backend);
 	if (elm != linkedSecBackends.end())
@@ -124,7 +124,7 @@ CjvxConsoleHost_fe_console::add_sec_reference_event_backend(IjvxEventLoop_backen
 }
 
 jvxErrorType
-CjvxConsoleHost_fe_console::clear_sec_reference_event_backend(IjvxEventLoop_backend* backend)
+CjvxConsoleHost_fe_console::clear_sec_reference_event_backend(AYF::IjvxEventLoop_backend* backend)
 {
 	std::list<jvxOneBackendAndState>::iterator elm = std::find(linkedSecBackends.begin(), linkedSecBackends.end(), backend);
 	if (elm == linkedSecBackends.end())
@@ -152,7 +152,7 @@ CjvxConsoleHost_fe_console::start_timer(jvxSize time_diff_msec)
 	memcpy(newStr, inputText.c_str(), inputText.size());
 
 	res = evLop->event_schedule(
-		static_cast<IjvxEventLoop_frontend*>(this), NULL,
+		static_cast<AYF::IjvxEventLoop_frontend*>(this), NULL,
 		evBackend, NULL,
 		&mId, newStr, JVX_EVENTLOOP_DATAFORMAT_STRING,
 		JVX_EVENTLOOP_EVENT_TEXT_INPUT, JVX_EVENTLOOP_REQUEST_TRIGGER_RESPONSE,
@@ -237,7 +237,7 @@ CjvxConsoleHost_fe_console::trigger_sync(jvxFrontendTriggerType tp, jvxHandle* l
 	{
 	case jvxFrontendTriggerType::JVX_FRONTEND_WRITE_SYNC_TRIGGER_EXT_FACTORY_INVITE:
 
-		evLElm.origin_fe = static_cast<IjvxEventLoop_frontend*>(this);
+		evLElm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(this);
 		evLElm.priv_fe = NULL;
 		evLElm.target_be = linkedPriBackend.be;
 		evLElm.priv_be = NULL;
@@ -255,7 +255,7 @@ CjvxConsoleHost_fe_console::trigger_sync(jvxFrontendTriggerType tp, jvxHandle* l
 		break;
 	case jvxFrontendTriggerType::JVX_FRONTEND_WRITE_SYNC_TRIGGER_EXT_FACTORY_UNINVITE:
 
-		evLElm.origin_fe = static_cast<IjvxEventLoop_frontend*>(this);
+		evLElm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(this);
 		evLElm.priv_fe = NULL;
 		evLElm.target_be = linkedPriBackend.be;
 		evLElm.priv_be = NULL;
@@ -300,7 +300,7 @@ CjvxConsoleHost_fe_console::trigger_deactivate()
 		// Reset condition
 		whatToDo = 0;
 
-		evLElm.origin_fe = static_cast<IjvxEventLoop_frontend*>(this);
+		evLElm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(this);
 		evLElm.priv_fe = NULL;
 		evLElm.target_be = linkedPriBackend.be;
 		evLElm.priv_be = NULL;
@@ -375,7 +375,7 @@ CjvxConsoleHost_fe_console::start(int argc, char* argv[])
 
 		TjvxEventLoopElement evLElm;
 
-		evLElm.origin_fe = static_cast<IjvxEventLoop_frontend*>(this);
+		evLElm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(this);
 		evLElm.priv_fe = NULL;
 		evLElm.target_be = linkedPriBackend.be;
 		evLElm.priv_be = NULL;
@@ -462,7 +462,7 @@ CjvxConsoleHost_fe_console::start(int argc, char* argv[])
 				intptr_t myCharCptr = myChar;
 				TjvxEventLoopElement elm;
 
-				elm.origin_fe = static_cast<IjvxEventLoop_frontend*>(this);
+				elm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(this);
 				elm.priv_fe = NULL;
 				elm.target_be = linkedPriBackend.be;
 				elm.priv_be = NULL;
@@ -522,7 +522,7 @@ CjvxConsoleHost_fe_console::start(int argc, char* argv[])
 				intptr_t myCharCptr = myChar;
 				TjvxEventLoopElement elm;
 
-				elm.origin_fe = static_cast<IjvxEventLoop_frontend*>(this);
+				elm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(this);
 				elm.priv_fe = NULL;
 				elm.target_be = linkedPriBackend.be;
 				elm.priv_be = NULL;
@@ -553,7 +553,7 @@ CjvxConsoleHost_fe_console::start(int argc, char* argv[])
 
 						TjvxEventLoopElement elm;
 
-						elm.origin_fe = static_cast<IjvxEventLoop_frontend*>(this);
+						elm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(this);
 						elm.priv_fe = NULL;
 						elm.target_be = linkedPriBackend.be;
 						elm.priv_be = NULL;
@@ -609,7 +609,7 @@ CjvxConsoleHost_fe_console::start(int argc, char* argv[])
 #endif
 						TjvxEventLoopElement elm;
 
-						elm.origin_fe = static_cast<IjvxEventLoop_frontend*>(this);
+						elm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(this);
 						elm.priv_fe = NULL;
 						elm.target_be = linkedPriBackend.be;
 						elm.priv_be = NULL;
@@ -629,7 +629,7 @@ CjvxConsoleHost_fe_console::start(int argc, char* argv[])
 					{
 						TjvxEventLoopElement elm;
 
-						elm.origin_fe = static_cast<IjvxEventLoop_frontend*>(this);
+						elm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(this);
 						elm.priv_fe = NULL;
 						elm.target_be = linkedPriBackend.be;
 						elm.priv_be = NULL;
@@ -658,7 +658,7 @@ CjvxConsoleHost_fe_console::start(int argc, char* argv[])
 					std::string* newStr = new std::string;
 					*newStr = inputText;
 					res = evLop->event_schedule(
-						static_cast<IjvxEventLoop_frontend*>(this), NULL,
+						static_cast<AYF::IjvxEventLoop_frontend*>(this), NULL,
 						evBackend, NULL,
 						&mId, (jvxHandle*)newStr, JVX_EVENTLOOP_DATAFORMAT_STDSTRING,
 						JVX_EVENTLOOP_EVENT_TEXT_INPUT, JVX_EVENTLOOP_REQUEST_TRIGGER_RESPONSE,
@@ -681,7 +681,7 @@ CjvxConsoleHost_fe_console::start(int argc, char* argv[])
 			{
 				TjvxEventLoopElement elm;
 				std::string mess = "Console host entering non-interactive mode. Console inputs will no longer be considered.";
-				elm.origin_fe = static_cast<IjvxEventLoop_frontend*>(this);
+				elm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(this);
 				elm.priv_fe = NULL;
 				elm.target_be = linkedPriBackend.be;
 				elm.priv_be = NULL;
@@ -781,7 +781,7 @@ CjvxConsoleHost_fe_console::handle_ctrl_c(jvxBool ctrlcpressed, jvxBool config_n
 			}
 			else
 			{
-				elm.origin_fe = static_cast<IjvxEventLoop_frontend*>(this);
+				elm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(this);
 				elm.priv_fe = NULL;
 				elm.target_be = linkedPriBackend.be;
 				elm.priv_be = NULL;
@@ -803,7 +803,7 @@ CjvxConsoleHost_fe_console::handle_ctrl_c(jvxBool ctrlcpressed, jvxBool config_n
 		else
 		{
 			intptr_t myCharCptr = JVX_CHARACTER_SPECIAL_CHAR_CTRLC;
-			elm.origin_fe = static_cast<IjvxEventLoop_frontend*>(this);
+			elm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(this);
 			elm.priv_fe = NULL;
 			elm.target_be = linkedPriBackend.be;
 			elm.priv_be = NULL;
@@ -876,7 +876,7 @@ CjvxConsoleHost_fe_console::report_process_event(TjvxEventLoopElement* theQueueE
 		res = myHostRef->request_hidden_interface(JVX_INTERFACE_CONFIGURATION_EXTENDER, reinterpret_cast<jvxHandle**>(&config.hostRefConfigExtender));
 		if ((res == JVX_NO_ERROR) && config.hostRefConfigExtender)
 		{
-			res = config.hostRefConfigExtender->register_extension(static_cast<IjvxConfigurationExtender_report*>(this), JVX_WEBCONTROL_SECTION);
+			res = config.hostRefConfigExtender->register_extension(static_cast<AYF::IjvxConfigurationExtender_report*>(this), JVX_WEBCONTROL_SECTION);
 		}
 		*/
 
@@ -884,8 +884,8 @@ CjvxConsoleHost_fe_console::report_process_event(TjvxEventLoopElement* theQueueE
 	case JVX_EVENTLOOP_EVENT_DEACTIVATE:
 
 		// Clear event loop
-		evLop->frontend_block(static_cast<IjvxEventLoop_frontend*>(this));
-		evLop->event_clear(JVX_SIZE_UNSELECTED, static_cast<IjvxEventLoop_frontend*>(this), NULL);
+		evLop->frontend_block(static_cast<AYF::IjvxEventLoop_frontend*>(this));
+		evLop->event_clear(JVX_SIZE_UNSELECTED, static_cast<AYF::IjvxEventLoop_frontend*>(this), NULL);
 
 		// Not sure: is the break desired or not? It was not there 0n 04.01.2019 HK
 		break;
@@ -1088,7 +1088,7 @@ CjvxConsoleHost_fe_console::report_assign_output(TjvxEventLoopElement* theQueueE
 	assert(jlst);
 
 	if (
-		(theQueueElement->origin_fe == static_cast<IjvxEventLoop_frontend*>(this)) ||
+		(theQueueElement->origin_fe == static_cast<AYF::IjvxEventLoop_frontend*>(this)) ||
 		(printAllRequestsOutput))
 	{
 		if (config.compact_out)
@@ -1313,7 +1313,7 @@ CjvxConsoleHost_fe_console::trigger_sigint_ext_core()
 
 
 jvxErrorType
-CjvxConsoleHost_fe_console::request_if_command_forward(IjvxReportSystemForward** fwdCalls)
+CjvxConsoleHost_fe_console::request_if_command_forward(AYF::IjvxReportSystemForward** fwdCalls)
 {
 	if (fwdCalls)
 	{

@@ -82,12 +82,12 @@ namespace AyfConnection
 				theObj->request_specialization(nullptr, &newNode.cpTp, nullptr);
 				theObj->state(&newNode.statOnInit);
 
-				// Can be IjvxSimpleNode OR IjvxNode
-				newNode.theNode = castFromObject<IjvxNode>(theObj);
+				// Can be AYF::IjvxSimpleNode OR AYF::IjvxNode
+				newNode.theNode = castFromObject<AYF::IjvxNode>(theObj);
 				if (!newNode.theNode)
 				{
 					// Try the simple node - required for audio encoder and decoder
-					newNode.theNode = castFromObject<IjvxSimpleNode>(theObj);
+					newNode.theNode = castFromObject<AYF::IjvxSimpleNode>(theObj);
 				}
 				newNode.activatedInSystem = activatedInSystem;
 				if (newNode.theNode)
@@ -134,7 +134,7 @@ namespace AyfConnection
 			res = JVX_ERROR_NOT_READY;
 			if (_common_set_min.theHostRef)
 			{
-				IjvxHost* theHost = reqInterface<IjvxHost>(_common_set_min.theHostRef);
+				AYF::IjvxHost* theHost = reqInterface<AYF::IjvxHost>(_common_set_min.theHostRef);
 				AYF::IjvxToolsHost* theToolsHost = reqInterface<AYF::IjvxToolsHost>(_common_set_min.theHostRef);
 				if (theToolsHost && theHost)
 				{
@@ -146,7 +146,7 @@ namespace AyfConnection
 					if (activateNode)
 					{
 						jvx_activateObjectInModule(theHost, cpTp, modName, _common_set_min.theOwner, true);
-						refComp<IjvxNode> ptrStrNode = reqRefTool<IjvxNode>(theToolsHost, cpTp, 0, modName.c_str());
+						refComp<AYF::IjvxNode> ptrStrNode = reqRefTool<AYF::IjvxNode>(theToolsHost, cpTp, 0, modName.c_str());
 						if (ptrStrNode.objPtr)
 						{
 							res = register_node(modName, ptrStrNode.objPtr);
@@ -175,7 +175,7 @@ namespace AyfConnection
 					if (res == JVX_NO_ERROR)
 					{
 						res = JVX_ERROR_ELEMENT_NOT_FOUND;
-						refComp<IjvxNode> ptrStrNode = reqRefTool<IjvxNode>(theToolsHost, cpTp, 0, modName.c_str(), JVX_STATE_ACTIVE, decider);
+						refComp<AYF::IjvxNode> ptrStrNode = reqRefTool<AYF::IjvxNode>(theToolsHost, cpTp, 0, modName.c_str(), JVX_STATE_ACTIVE, decider);
 						if (ptrStrNode.objPtr)
 						{
 							res = register_node(modName, ptrStrNode.objPtr, activatedInSystem, nullptr, nullptr, uid);
@@ -197,7 +197,7 @@ namespace AyfConnection
 			res = JVX_ERROR_NOT_READY;
 			if (_common_set_min.theHostRef)
 			{
-				IjvxHost* theHost = reqInterface<IjvxHost>(_common_set_min.theHostRef);
+				AYF::IjvxHost* theHost = reqInterface<AYF::IjvxHost>(_common_set_min.theHostRef);
 				AYF::IjvxToolsHost* theToolsHost = reqInterface<AYF::IjvxToolsHost>(_common_set_min.theHostRef);
 				if (theToolsHost)
 				{
@@ -215,9 +215,9 @@ namespace AyfConnection
 								jvxBool activatedInSystem = elm.activatedInSystem;
 								// This removes a node from the list and prevents loop continuation
 								unregister_node(oPtr);
-								refComp<IjvxNode> ptrStrNode;
+								refComp<AYF::IjvxNode> ptrStrNode;
 								ptrStrNode.objPtr = oPtr;
-								retRefTool<IjvxNode>(theToolsHost, ptrStrNode, cpTp.tp);
+								retRefTool<AYF::IjvxNode>(theToolsHost, ptrStrNode, cpTp.tp);
 								foundOne = true;
 								if (activatedInSystem)
 								{

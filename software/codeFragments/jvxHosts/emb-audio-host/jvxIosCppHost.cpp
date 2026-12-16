@@ -62,7 +62,7 @@ jvxIosCppHost::initialize(callback bwd_cb, void* priv_cb, const char* fName_conf
             theSystemRefs.hHost->select();
             
             // Set cross references such that all report callbacks end up in this class
-            theSystemRefs.hHost->set_external_report_target(static_cast<IjvxReport*>(this));
+            theSystemRefs.hHost->set_external_report_target(static_cast<AYF::IjvxReport*>(this));
             
             // ++++++++++++++++++++++++++++++++++++++++++++++++++++
             // bootup phase BEFORE config file has been processed
@@ -198,7 +198,7 @@ jvxIosCppHost::report_internals_have_changed(jvxComponentType thisismytype, AYF:
     jvxErrorType res = JVX_NO_ERROR;
     
     // Follow deployment of properties as specified in the configuration lines
-    IjvxConfigurationLine* theConfigLine = NULL;
+    AYF::IjvxConfigurationLine* theConfigLine = NULL;
     
     // Config parameters to config line
     res = theSystemRefs.hHost->request_hidden_interface(JVX_INTERFACE_CONFIGURATIONLINE, reinterpret_cast<jvxHandle**>(&theConfigLine));

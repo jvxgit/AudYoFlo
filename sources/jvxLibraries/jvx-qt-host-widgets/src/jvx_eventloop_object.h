@@ -4,7 +4,7 @@
 #include "jvx.h"
 #include <QtCore/QObject>
 
-class CjvxQtEventLoop : public QObject, public IjvxEventLoop
+class CjvxQtEventLoop : public QObject, public AYF::IjvxEventLoop
 {
 private:
 	Q_OBJECT
@@ -35,13 +35,13 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION events_process() override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION event_clear(jvxSize event_id,
-		IjvxEventLoop_frontend* fe_filter, IjvxEventLoop_backend* be_filter) override;
+		AYF::IjvxEventLoop_frontend* fe_filter, AYF::IjvxEventLoop_backend* be_filter) override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION frontend_block(IjvxEventLoop_frontend* fe_filter) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION frontend_unblock(IjvxEventLoop_frontend* fe_filter) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION frontend_block(AYF::IjvxEventLoop_frontend* fe_filter) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION frontend_unblock(AYF::IjvxEventLoop_frontend* fe_filter) override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION backend_block(IjvxEventLoop_backend* fe_filter) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION backend_unblock(IjvxEventLoop_backend* fe_filter) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION backend_block(AYF::IjvxEventLoop_backend* fe_filter) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION backend_unblock(AYF::IjvxEventLoop_backend* fe_filter) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION force_clear_end_event_loop() override;
 

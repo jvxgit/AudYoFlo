@@ -379,7 +379,7 @@ mexJvxHost::mexReturnStructCommandsComponents(mxArray*& plhs, const jvxComponent
 
 	AYF::IjvxObject* theObj = NULL;
 	jvxHandle* theHdl = NULL;
-	IjvxSequencerControl* theControl = NULL;
+	AYF::IjvxSequencerControl* theControl = NULL;
 
 	res = involvedHost.hHost->request_object_selected_component(tp, &theObj);
 	if(res == JVX_NO_ERROR && theObj)
@@ -390,13 +390,13 @@ mexJvxHost::mexReturnStructCommandsComponents(mxArray*& plhs, const jvxComponent
 			switch(tp.tp)
 			{
 #include "codeFragments/components/Hjvx_caseStatement_technologies.h"
-				((IjvxTechnology*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
+				((AYF::IjvxTechnology*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
 				break;
 #include "codeFragments/components/Hjvx_caseStatement_devices.h"
-				((IjvxDevice*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
+				((AYF::IjvxDevice*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
 				break;
 #include "codeFragments/components/Hjvx_caseStatement_nodes.h"
-				((IjvxNode*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
+				((AYF::IjvxNode*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
 				break;
 			}
 
@@ -436,13 +436,13 @@ mexJvxHost::mexReturnStructCommandsComponents(mxArray*& plhs, const jvxComponent
 				switch(tp.tp)
 				{
 #include "codeFragments/components/Hjvx_caseStatement_technologies.h"
-					((IjvxTechnology*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
+					((AYF::IjvxTechnology*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
 					break;
 #include "codeFragments/components/Hjvx_caseStatement_devices.h"
-					((IjvxDevice*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
+					((AYF::IjvxDevice*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
 					break;
 #include "codeFragments/components/Hjvx_caseStatement_nodes.h"
-					((IjvxNode*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
+					((AYF::IjvxNode*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
 					break;
 				}
 			}
@@ -464,7 +464,7 @@ mexJvxHost::mexReturnStructCommandsComponents(mxArray*& plhs, const jvxComponent
 }
 
 void
-mexJvxHost::mexReturnStructOneCommand(mxArray*& plhs, IjvxSequencerControl* theControl, AYF::IjvxObject* theObj, jvxSize idx)
+mexJvxHost::mexReturnStructOneCommand(mxArray*& plhs, AYF::IjvxSequencerControl* theControl, AYF::IjvxObject* theObj, jvxSize idx)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	SZ_MAT_TYPE ndim = 2;
@@ -519,7 +519,7 @@ mexJvxHost::mexReturnStructConditionsComponents(mxArray*& plhs, const jvxCompone
 
 	AYF::IjvxObject* theObj = NULL;
 	jvxHandle* theHdl = NULL;
-	IjvxSequencerControl* theControl = NULL;
+	AYF::IjvxSequencerControl* theControl = NULL;
 
 	res = involvedHost.hHost->request_object_selected_component(tp, &theObj);
 	if(res == JVX_NO_ERROR && theObj)
@@ -530,13 +530,13 @@ mexJvxHost::mexReturnStructConditionsComponents(mxArray*& plhs, const jvxCompone
 			switch(tp.tp)
 			{
 #include "codeFragments/components/Hjvx_caseStatement_technologies.h"
-				((IjvxTechnology*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
+				((AYF::IjvxTechnology*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
 				break;
 #include "codeFragments/components/Hjvx_caseStatement_devices.h"
-				((IjvxDevice*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
+				((AYF::IjvxDevice*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
 				break;
 #include "codeFragments/components/Hjvx_caseStatement_nodes.h"
-				((IjvxNode*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
+				((AYF::IjvxNode*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
 				break;
 			}
 
@@ -576,13 +576,13 @@ mexJvxHost::mexReturnStructConditionsComponents(mxArray*& plhs, const jvxCompone
 				switch(tp.tp)
 				{
 #include "codeFragments/components/Hjvx_caseStatement_technologies.h"
-					((IjvxTechnology*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
+					((AYF::IjvxTechnology*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
 					break;
 #include "codeFragments/components/Hjvx_caseStatement_devices.h"
-					((IjvxDevice*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
+					((AYF::IjvxDevice*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
 					break;
 #include "codeFragments/components/Hjvx_caseStatement_nodes.h"
-					((IjvxNode*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
+					((AYF::IjvxNode*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
 					break;
 				}
 			}
@@ -604,7 +604,7 @@ mexJvxHost::mexReturnStructConditionsComponents(mxArray*& plhs, const jvxCompone
 }
 
 void
-mexJvxHost::mexReturnStructOneCondition(mxArray*& plhs, IjvxSequencerControl* theControl, AYF::IjvxObject* theObj, jvxSize idx)
+mexJvxHost::mexReturnStructOneCondition(mxArray*& plhs, AYF::IjvxSequencerControl* theControl, AYF::IjvxObject* theObj, jvxSize idx)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	SZ_MAT_TYPE ndim = 2;
@@ -657,7 +657,7 @@ mexJvxHost::mexReturnStructRelativeJumpsComponents(mxArray*& plhs, const jvxComp
 
 	AYF::IjvxObject* theObj = NULL;
 	jvxHandle* theHdl = NULL;
-	IjvxSequencerControl* theControl = NULL;
+	AYF::IjvxSequencerControl* theControl = NULL;
 
 	res = involvedHost.hHost->request_object_selected_component(tp, &theObj);
 	if(res == JVX_NO_ERROR && theObj)
@@ -668,13 +668,13 @@ mexJvxHost::mexReturnStructRelativeJumpsComponents(mxArray*& plhs, const jvxComp
 			switch(tp.tp)
 			{
 #include "codeFragments/components/Hjvx_caseStatement_technologies.h"
-				((IjvxTechnology*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
+				((AYF::IjvxTechnology*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
 				break;
 #include "codeFragments/components/Hjvx_caseStatement_devices.h"
-				((IjvxDevice*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
+				((AYF::IjvxDevice*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
 				break;
 #include "codeFragments/components/Hjvx_caseStatement_nodes.h"
-				((IjvxNode*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
+				((AYF::IjvxNode*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
 				break;
 			}
 
@@ -714,13 +714,13 @@ mexJvxHost::mexReturnStructRelativeJumpsComponents(mxArray*& plhs, const jvxComp
 				switch(tp.tp)
 				{
 #include "codeFragments/components/Hjvx_caseStatement_technologies.h"
-					((IjvxTechnology*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
+					((AYF::IjvxTechnology*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
 					break;
 #include "codeFragments/components/Hjvx_caseStatement_devices.h"
-					((IjvxDevice*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
+					((AYF::IjvxDevice*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
 					break;
 #include "codeFragments/components/Hjvx_caseStatement_nodes.h"
-					((IjvxNode*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
+					((AYF::IjvxNode*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
 					break;
 				}
 			}
@@ -742,7 +742,7 @@ mexJvxHost::mexReturnStructRelativeJumpsComponents(mxArray*& plhs, const jvxComp
 }
 
 void
-mexJvxHost::mexReturnStructOneRelJump(mxArray*& plhs, IjvxSequencerControl* theControl, AYF::IjvxObject* theObj, jvxSize idx)
+mexJvxHost::mexReturnStructOneRelJump(mxArray*& plhs, AYF::IjvxSequencerControl* theControl, AYF::IjvxObject* theObj, jvxSize idx)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	SZ_MAT_TYPE ndim = 2;
@@ -789,7 +789,7 @@ mexJvxHost::mexReturnStructConnectionProcesses(mxArray*& plhs, const std::string
 	jvxSize num = 0;
 	std::vector<jvxSize> validIds;
 
-	IjvxDataConnections* theDataConnections = NULL;
+	AYF::IjvxDataConnections* theDataConnections = NULL;
 	plhs = NULL;
 
 	const char** fld = NULL;
@@ -802,7 +802,7 @@ mexJvxHost::mexReturnStructConnectionProcesses(mxArray*& plhs, const std::string
 	theDataConnections->number_connections_process(&num);
 	for (i = 0; i < num; i++)
 	{
-		IjvxDataConnectionProcess* datProc = NULL;
+		AYF::IjvxDataConnectionProcess* datProc = NULL;
 		theDataConnections->reference_connection_process(i, &datProc);
 		assert(datProc);
 
@@ -856,7 +856,7 @@ mexJvxHost::mexReturnStructConnectionProcesses(mxArray*& plhs, const std::string
 
 		for (i = 0; i < num; i++)
 		{
-			IjvxDataConnectionProcess* datProc = NULL;
+			AYF::IjvxDataConnectionProcess* datProc = NULL;
 			theDataConnections->reference_connection_process(validIds[i], &datProc);
 			assert(datProc);
 
@@ -876,7 +876,7 @@ mexJvxHost::mexReturnStructConnectionProcesses(mxArray*& plhs, const std::string
 }
 
 void
-mexJvxHost::mexReturnStructOneConnectionProcess(mxArray*& plhs, jvxSize mxId, IjvxDataConnectionProcess* theDataConnectionProc)
+mexJvxHost::mexReturnStructOneConnectionProcess(mxArray*& plhs, jvxSize mxId, AYF::IjvxDataConnectionProcess* theDataConnectionProc)
 {
 	jvxApiString fldStr;
 	jvxApiString selFac;
@@ -884,7 +884,7 @@ mexJvxHost::mexReturnStructOneConnectionProcess(mxArray*& plhs, jvxSize mxId, Ij
 	std::string name;
 	jvxSize ruleId= JVX_SIZE_UNSELECTED;
 	jvxComponentIdentification cpId;
-	IjvxConnectionMaster* master = NULL;
+	AYF::IjvxConnectionMaster* master = NULL;
 	mxArray* arr = NULL;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSize numFlds = 9;
@@ -981,7 +981,7 @@ mexJvxHost::mexReturnStructOneConnectionProcess(mxArray*& plhs, jvxSize mxId, Ij
 }
 
 void 
-mexJvxHost::mexReturnConnectionAssociatedMaster(mxArray*& plhs, IjvxConnectionMaster* master)
+mexJvxHost::mexReturnConnectionAssociatedMaster(mxArray*& plhs, AYF::IjvxConnectionMaster* master)
 {
 	mxArray* arr = NULL;
 	jvxSize numFlds = 4;
@@ -991,7 +991,7 @@ mexJvxHost::mexReturnConnectionAssociatedMaster(mxArray*& plhs, IjvxConnectionMa
 	jvxApiString strMF;
 	jvxApiString strM;
 	jvxApiString strMD;
-	IjvxConnectionMasterFactory* myPar = NULL;
+	AYF::IjvxConnectionMasterFactory* myPar = NULL;
 
 	SZ_MAT_TYPE ndim = 2;
 	SZ_MAT_TYPE dims[2] = { 1, 1 };
@@ -1032,7 +1032,7 @@ mexJvxHost::mexReturnConnectionAssociatedMaster(mxArray*& plhs, IjvxConnectionMa
 }
 
 void 
-mexJvxHost::mexReturnConnectionProcessBridges(mxArray*& plhs, IjvxDataConnectionProcess* theDataConnectionProc)
+mexJvxHost::mexReturnConnectionProcessBridges(mxArray*& plhs, AYF::IjvxDataConnectionProcess* theDataConnectionProc)
 {
 	jvxSize num = 0;
 	jvxSize i;
@@ -1062,7 +1062,7 @@ mexJvxHost::mexReturnConnectionProcessBridges(mxArray*& plhs, IjvxDataConnection
 
 	for (i = 0; i < num; i++)
 	{
-		IjvxConnectorBridge* theBridge = NULL;
+		AYF::IjvxConnectorBridge* theBridge = NULL;
 
 		arr = NULL;
 		theDataConnectionProc->reference_bridge(i, &theBridge);
@@ -1077,7 +1077,7 @@ mexJvxHost::mexReturnConnectionProcessBridges(mxArray*& plhs, IjvxDataConnection
 }
 
 void
-mexJvxHost::mexReturnStructOneConnectionProcessBridge(mxArray*& plhs, IjvxConnectorBridge* theBridge)
+mexJvxHost::mexReturnStructOneConnectionProcessBridge(mxArray*& plhs, AYF::IjvxConnectorBridge* theBridge)
 {
 	jvxSize numFlds = 3;
 	const char** fld = NULL;
@@ -1098,8 +1098,8 @@ mexJvxHost::mexReturnStructOneConnectionProcessBridge(mxArray*& plhs, IjvxConnec
 
 
 	jvxApiString strB;
-	IjvxOutputConnector* theFromRef = NULL;
-	IjvxInputConnector* theToRef = NULL;
+	AYF::IjvxOutputConnector* theFromRef = NULL;
+	AYF::IjvxInputConnector* theToRef = NULL;
 
 	arr = NULL;
 	theBridge->descriptor_bridge(&strB);
@@ -1121,7 +1121,7 @@ mexJvxHost::mexReturnStructOneConnectionProcessBridge(mxArray*& plhs, IjvxConnec
 }
 
 void
-mexJvxHost::mexReturnOutputConnector(mxArray*& plhs, IjvxOutputConnector* theOCon)
+mexJvxHost::mexReturnOutputConnector(mxArray*& plhs, AYF::IjvxOutputConnector* theOCon)
 {
 	mxArray* arr = NULL;
 	jvxSize numFlds = 3;
@@ -1130,7 +1130,7 @@ mexJvxHost::mexReturnOutputConnector(mxArray*& plhs, IjvxOutputConnector* theOCo
 	jvxComponentIdentification tpId;
 	jvxApiString strC;
 	jvxApiString strF;
-	IjvxConnectorFactory* myPar = NULL;
+	AYF::IjvxConnectorFactory* myPar = NULL;
 
 	SZ_MAT_TYPE ndim = 2;
 	SZ_MAT_TYPE dims[2] = { 1, 1 };
@@ -1164,7 +1164,7 @@ mexJvxHost::mexReturnOutputConnector(mxArray*& plhs, IjvxOutputConnector* theOCo
 }
 
 void
-mexJvxHost::mexReturnInputConnector(mxArray*& plhs, IjvxInputConnector* theICon)
+mexJvxHost::mexReturnInputConnector(mxArray*& plhs, AYF::IjvxInputConnector* theICon)
 {
 	mxArray* arr = NULL;
 	jvxSize numFlds = 3;
@@ -1173,7 +1173,7 @@ mexJvxHost::mexReturnInputConnector(mxArray*& plhs, IjvxInputConnector* theICon)
 	jvxComponentIdentification tpId;
 	jvxApiString strC;
 	jvxApiString strF;
-	IjvxConnectorFactory* myPar = NULL;
+	AYF::IjvxConnectorFactory* myPar = NULL;
 
 	SZ_MAT_TYPE ndim = 2;
 	SZ_MAT_TYPE dims[2] = { 1, 1 };
@@ -1217,7 +1217,7 @@ mexJvxHost::mexReturnStructConnectionRules(mxArray*& plhs, const std::string& nm
 	jvxSize num = 0;
 	std::vector<jvxSize> validIds;
 
-	IjvxDataConnections* theDataConnections = NULL;
+	AYF::IjvxDataConnections* theDataConnections = NULL;
 	plhs = NULL;
 
 	const char** fld = NULL;
@@ -1230,7 +1230,7 @@ mexJvxHost::mexReturnStructConnectionRules(mxArray*& plhs, const std::string& nm
 	theDataConnections->number_connection_rules(&num);
 	for (i = 0; i < num; i++)
 	{
-		IjvxDataConnectionRule* datRule = NULL;
+		AYF::IjvxDataConnectionRule* datRule = NULL;
 		theDataConnections->reference_connection_rule(i, &datRule);
 		assert(datRule);
 
@@ -1284,7 +1284,7 @@ mexJvxHost::mexReturnStructConnectionRules(mxArray*& plhs, const std::string& nm
 
 		for (i = 0; i < num; i++)
 		{
-			IjvxDataConnectionRule* datRule = NULL;
+			AYF::IjvxDataConnectionRule* datRule = NULL;
 			theDataConnections->reference_connection_rule(validIds[i], &datRule);
 			assert(datRule);
 
@@ -1304,7 +1304,7 @@ mexJvxHost::mexReturnStructConnectionRules(mxArray*& plhs, const std::string& nm
 }
 
 void 
-mexJvxHost::mexReturnStructOneConnectionRule(mxArray*& plhs, jvxSize mxId, IjvxDataConnectionRule* theDataConnectionRule)
+mexJvxHost::mexReturnStructOneConnectionRule(mxArray*& plhs, jvxSize mxId, AYF::IjvxDataConnectionRule* theDataConnectionRule)
 {
 	jvxApiString fldStr;
 	jvxApiString selFac;
@@ -1391,7 +1391,7 @@ mexJvxHost::mexReturnConnectionRuleMaster(mxArray*& plhs, const jvxComponentIden
 }
 
 void
-mexJvxHost::mexReturnConnectionRuleBridges(mxArray*& plhs, IjvxDataConnectionRule* theConRul)
+mexJvxHost::mexReturnConnectionRuleBridges(mxArray*& plhs, AYF::IjvxDataConnectionRule* theConRul)
 {
 	jvxSize num = 0;
 	const char** fld = NULL;
@@ -1434,7 +1434,7 @@ mexJvxHost::mexReturnConnectionRuleBridges(mxArray*& plhs, IjvxDataConnectionRul
 }
 
 void 
-mexJvxHost::mexReturnStructOneConnectionRuleBridge(mxArray*& plhs, jvxSize id, IjvxDataConnectionRule* theConRul)
+mexJvxHost::mexReturnStructOneConnectionRuleBridge(mxArray*& plhs, jvxSize id, AYF::IjvxDataConnectionRule* theConRul)
 {
 	mxArray* arr = NULL;
 	jvxSize numFlds = 7;
@@ -1509,7 +1509,7 @@ mexJvxHost::mexReturnStructSequencer(mxArray*& plhs)
 {
 	jvxSize i;
 	jvxSize num = 0;
-	IjvxSequencer* theSequencer = NULL;
+	AYF::IjvxSequencer* theSequencer = NULL;
 	plhs = NULL;
 
 	const char** fld = NULL;
@@ -1561,7 +1561,7 @@ mexJvxHost::mexReturnStructSequencer(mxArray*& plhs)
 }
 
 void
-mexJvxHost::mexReturnStructOneSequence(mxArray*& plhs, jvxSize idxSequence, IjvxSequencer* theSequencer, AYF::IjvxObject* theObj)
+mexJvxHost::mexReturnStructOneSequence(mxArray*& plhs, jvxSize idxSequence, AYF::IjvxSequencer* theSequencer, AYF::IjvxObject* theObj)
 {
 	jvxApiString fldStr;
 	jvxApiString fldStrLab;
@@ -1627,7 +1627,7 @@ mexJvxHost::mexReturnStructOneSequence(mxArray*& plhs, jvxSize idxSequence, Ijvx
 
 
 void
-mexJvxHost::mexReturnStructOneSequenceStepQueue(mxArray*& plhs, jvxSize idxSequence, jvxSequencerQueueType qtp, jvxSize num,  IjvxSequencer* theSequencer, AYF::IjvxObject* theObj)
+mexJvxHost::mexReturnStructOneSequenceStepQueue(mxArray*& plhs, jvxSize idxSequence, jvxSequencerQueueType qtp, jvxSize num,  AYF::IjvxSequencer* theSequencer, AYF::IjvxObject* theObj)
 {
 	jvxSize i;
 	const char** fld = NULL;
@@ -1661,7 +1661,7 @@ mexJvxHost::mexReturnStructOneSequenceStepQueue(mxArray*& plhs, jvxSize idxSeque
 }
 
 void
-mexJvxHost::mexReturnStructOneSequenceStep(mxArray*& plhs, jvxSize idxSequence, jvxSequencerQueueType qtp, jvxSize stepId, IjvxSequencer* theSequencer, AYF::IjvxObject* theObj)
+mexJvxHost::mexReturnStructOneSequenceStep(mxArray*& plhs, jvxSize idxSequence, jvxSequencerQueueType qtp, jvxSize stepId, AYF::IjvxSequencer* theSequencer, AYF::IjvxObject* theObj)
 {
 	jvxApiString fldStr;
 	jvxApiString fldLabel;

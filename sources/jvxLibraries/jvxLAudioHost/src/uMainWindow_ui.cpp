@@ -232,8 +232,8 @@ uMainWindow::updateWindow(jvxCBitField prio)
 		
 		/*
 		// Check if all processes are ready
-		IjvxDataConnections* theDataConnections = NULL;
-		IjvxDataConnectionProcess* theProc = NULL;
+		AYF::IjvxDataConnections* theDataConnections = NULL;
+		AYF::IjvxDataConnectionProcess* theProc = NULL;
 		jvxState statProc = JVX_STATE_NONE;
 		jvxBool lastTestOk = false;
 		JVX_CONNECTION_FEEDBACK_TYPE_DEFINE(fdb);

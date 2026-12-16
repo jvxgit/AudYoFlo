@@ -111,8 +111,8 @@ public:
 	jvxSize mId = JVX_SIZE_UNSELECTED;
 };
 
-JVX_INTERFACE IjvxEventLoop_frontend;
-JVX_INTERFACE IjvxEventLoop_backend;
+namespace AYF { JVX_INTERFACE IjvxEventLoop_frontend; }
+namespace AYF { JVX_INTERFACE IjvxEventLoop_backend; }
 
 class TjvxEventLoopElement
 {
@@ -121,8 +121,8 @@ public:
 	jvxSize eventType; //jvxOneEventType
 	jvxOneEventClass eventClass;
 	jvxOneEventPriority eventPriority;
-	IjvxEventLoop_frontend* origin_fe;
-	IjvxEventLoop_backend* target_be;
+	AYF::IjvxEventLoop_frontend* origin_fe;
+	AYF::IjvxEventLoop_backend* target_be;
 	jvxHandle* priv_fe;
 	jvxHandle* priv_be;
 	jvxHandle* param;

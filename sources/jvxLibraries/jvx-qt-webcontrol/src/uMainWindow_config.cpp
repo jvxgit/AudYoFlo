@@ -64,7 +64,7 @@ void
 uMainWindow::openConfigFile()
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxSequencer* sequencer = NULL;
+	AYF::IjvxSequencer* sequencer = NULL;
 	jvxState theStat = JVX_STATE_NONE;
 	QString str = QFileDialog::getOpenFileName(this, tr("Open Config File"), tr(".\\"), tr("(*.jvx)"));
 	jvxBool requestHandled = false;
@@ -78,7 +78,7 @@ void
 uMainWindow::openConfigFile_core(const char* fName, jvxBool allowOverlayOnly_config)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxSequencer* sequencer = NULL;
+	AYF::IjvxSequencer* sequencer = NULL;
 	jvxState theStat = JVX_STATE_NONE;
 	jvxBool requestHandled = false;
 	QSplashScreen* spl = NULL;
@@ -256,7 +256,7 @@ uMainWindow::configureFromFile(std::string fName, jvxFlagTag flagtag)
 	std::string content;
 	jvxConfigData* datTmp1 = NULL, *datTmp2 = NULL;
 	jvxApiString fldStr;
-	IjvxConfiguration* cfg = NULL;
+	AYF::IjvxConfiguration* cfg = NULL;
 	std::string secName;
 	std::vector<std::string> warnings;
 	jvxInt16 valI;
@@ -269,7 +269,7 @@ uMainWindow::configureFromFile(std::string fName, jvxFlagTag flagtag)
 	AYF::IjvxObject* theCryptObj = NULL;
 	AYF::IjvxCrypt* theCryptInst = NULL;
 
-	IjvxConfigurationExtender* cfgExt = NULL;
+	AYF::IjvxConfigurationExtender* cfgExt = NULL;
 	if(theHost.hThost)
 	{
 		resL = theHost.hThost->reference_tool(tpCrypt, &theCryptObj, 0, NULL);
@@ -472,8 +472,8 @@ uMainWindow::configurationToFile(std::string& fName, jvxFlagTag flagtag)
 	{
 		AYF::IjvxObject* obj = NULL;
 		AYF::IjvxConfigProcessor* cfgProc = NULL;
-		IjvxConfiguration* cfg = NULL;
-		IjvxConfigurationExtender* cfgExt = NULL;
+		AYF::IjvxConfiguration* cfg = NULL;
+		AYF::IjvxConfigurationExtender* cfgExt = NULL;
 		jvxConfigData* datTmp1 = NULL, * datTmp2 = NULL;
 		jvxApiString fldStr;
 		jvxValue val;

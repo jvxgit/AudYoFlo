@@ -64,7 +64,7 @@ CjvxAudioFFMpegWriterTechnology::deactivate()
 }
 
 jvxErrorType
-CjvxAudioFFMpegWriterTechnology::return_device(IjvxDevice* dev)
+CjvxAudioFFMpegWriterTechnology::return_device(AYF::IjvxDevice* dev)
 {
 	// If we are here, the device was returned. We ay remove it here!
 	jvxErrorType res = AYF::CjvxTemplateTechnologyVD<CjvxAudioFFMpegWriterDevice>::return_device(dev);
@@ -89,10 +89,10 @@ CjvxAudioFFMpegWriterTechnology::return_device(IjvxDevice* dev)
 
 
 void
-CjvxAudioFFMpegWriterTechnology::trigger_close_file_core(std::pair<IjvxDevice*, CjvxAudioFFMpegWriterDevice*> elm)
+CjvxAudioFFMpegWriterTechnology::trigger_close_file_core(std::pair<AYF::IjvxDevice*, CjvxAudioFFMpegWriterDevice*> elm)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxDevice* devPtr = elm.first;
+	AYF::IjvxDevice* devPtr = elm.first;
 	auto elmL = _common_tech_set.lstDevices.begin();
 	for (; elmL != _common_tech_set.lstDevices.end(); elmL++)
 	{
@@ -136,7 +136,7 @@ CjvxAudioFFMpegWriterTechnology::activateOneFile(
 
 #if 0
 	// Avoid file opened multiple times
-	for (std::pair<IjvxDevice*, CjvxAudioFileWriterDevice*> elm : lstDevType)
+	for (std::pair<AYF::IjvxDevice*, CjvxAudioFileWriterDevice*> elm : lstDevType)
 	{
 		if (elm.second->fname == filename_to_be_opened)
 		{
@@ -156,7 +156,7 @@ CjvxAudioFFMpegWriterTechnology::activateOneFile(
 		uId++;
 	}
 
-	IjvxDevice* newDevicePtr = nullptr;
+	AYF::IjvxDevice* newDevicePtr = nullptr;
 
 	newDevice = new CjvxAudioFFMpegWriterDevice(
 		devSpec.c_str(), false,
@@ -166,7 +166,7 @@ CjvxAudioFFMpegWriterTechnology::activateOneFile(
 		JVX_COMPONENT_ACCESS_SUB_COMPONENT,
 		(jvxComponentType)(_common_set.theComponentType.tp + 1),
 		"", NULL);
-	newDevicePtr = static_cast<IjvxDevice*>(newDevice);
+	newDevicePtr = static_cast<AYF::IjvxDevice*>(newDevice);
 
 	jvxAudioFFMpegWriteFiletype fType = jvxAudioFFMpegWriteFiletype::JVX_FFMPEG_FILEWRITER_WAV;
 	jvxSize selFSType = 0;

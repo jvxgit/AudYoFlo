@@ -47,8 +47,8 @@ namespace JVX_PROJECT_NAMESPACE {
 	private:
 		std::vector<TestItem> vectorOfItems;
 		std::list<ItemSignals> listOfItemSignals;
-		IjvxAccessProperties* thePropRef_algo;
-		IjvxAccessProperties* thePropRef_dev;
+		AYF::IjvxAccessProperties* thePropRef_algo;
+		AYF::IjvxAccessProperties* thePropRef_dev;
 
 		int currentTestItem = -1;
 		jvxSize const maxNumOfItems = MAX_NUMBER_OF_ITEMS;
@@ -156,15 +156,15 @@ namespace JVX_PROJECT_NAMESPACE {
 		~myCentralWidget();
 
 
-		virtual void init_submodule(IjvxHost* theHost)override;
+		virtual void init_submodule(AYF::IjvxHost* theHost)override;
 
 		virtual void inform_update_window(jvxCBitField prio)override;
 
 		virtual void inform_update_window_periodic()override;
 
-		virtual void inform_active(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)override;
+		virtual void inform_active(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)override;
 
-		virtual void inform_inactive(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)override;
+		virtual void inform_inactive(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)override;
 
 		virtual void inform_about_to_shutdown()override;
 

@@ -2,7 +2,7 @@
 #define __TJVXPROPERTYRAWPOINTER_H__
 
 namespace AYF { JVX_INTERFACE IjvxLocalTextLog; }
-JVX_INTERFACE IjvxPropertyExtender;
+namespace AYF { JVX_INTERFACE IjvxPropertyExtender; }
 
 namespace jvx
 {
@@ -380,7 +380,7 @@ namespace jvx
 					eTp = elementType::JVX_FIELD_RAW_POINTER_TEXT_LOG;
 					form = JVX_DATAFORMAT_STRING;
 				}
-				if (std::is_same<T, IjvxPropertyExtender>::value)
+				if (std::is_same<T, AYF::IjvxPropertyExtender>::value)
 				{
 					eTp = elementType::JVX_FIELD_RAW_POINTER_EXTENSION_INTERFACE;
 					form = JVX_DATAFORMAT_INTERFACE;
@@ -435,7 +435,7 @@ namespace jvx
 					eTp = elementType::JVX_FIELD_RAW_POINTER_TEXT_LOG_POINTER;
 					form = JVX_DATAFORMAT_STRING;
 				}
-				if (std::is_same<T, IjvxPropertyExtender>::value)
+				if (std::is_same<T, AYF::IjvxPropertyExtender>::value)
 				{
 					eTp = elementType::JVX_FIELD_RAW_POINTER_EXTENSION_INTERFACE_POINTER;
 					form = JVX_DATAFORMAT_INTERFACE;

@@ -9,7 +9,7 @@ CjvxGenericConnectionDevice::CjvxGenericConnectionDevice(JVX_CONSTRUCTOR_ARGUMEN
 	// , embLog.embLog.jvxrtst_local(&embLog.embLog.jvxrtst_bkp_local.jvxos)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_UNKNOWN);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDevice*>(this));
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxDevice*>(this));
 	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	_common_set.theInterfaceFactory = static_cast<AYF::IjvxInterfaceFactory*>(this);
 
@@ -86,7 +86,7 @@ CjvxGenericConnectionDevice::select(AYF::IjvxObject* theOwner)
 
 		if (_common_set_device.report)
 		{
-			_common_set_device.report->on_device_caps_changed(static_cast<IjvxDevice*>(this));
+			_common_set_device.report->on_device_caps_changed(static_cast<AYF::IjvxDevice*>(this));
 		}
 	}
 	return res;
@@ -121,7 +121,7 @@ CjvxGenericConnectionDevice::unselect()
 	{
 		if (_common_set_device.report)
 		{
-			_common_set_device.report->on_device_caps_changed(static_cast<IjvxDevice*>(this));
+			_common_set_device.report->on_device_caps_changed(static_cast<AYF::IjvxDevice*>(this));
 		}
 	}
 	return res;
@@ -228,7 +228,7 @@ CjvxGenericConnectionDevice::activate()
 
 		if (_common_set_device.report)
 		{
-			_common_set_device.report->on_device_caps_changed(static_cast<IjvxDevice*>(this));
+			_common_set_device.report->on_device_caps_changed(static_cast<AYF::IjvxDevice*>(this));
 		}
 	}
 	return(res);
@@ -298,7 +298,7 @@ CjvxGenericConnectionDevice::deactivate()
 
 			if (_common_set_device.report)
 			{
-				_common_set_device.report->on_device_caps_changed(static_cast<IjvxDevice*>(this));
+				_common_set_device.report->on_device_caps_changed(static_cast<AYF::IjvxDevice*>(this));
 			}
 		}
 		

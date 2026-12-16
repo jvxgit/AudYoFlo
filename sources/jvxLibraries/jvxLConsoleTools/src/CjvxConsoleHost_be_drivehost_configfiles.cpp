@@ -7,7 +7,7 @@ CjvxConsoleHost_be_drivehost::try_reopen_config()
 	jvxApiString errMess;
 	std::string message;
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxSequencer* sequencer = NULL;
+	AYF::IjvxSequencer* sequencer = NULL;
 
 	// Do an application specific shutdown
 	//
@@ -125,7 +125,7 @@ void
 CjvxConsoleHost_be_drivehost::openConfigFile_core(const char* fName, jvxBool allowOverlayOnly_config)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxSequencer* sequencer = NULL;
+	AYF::IjvxSequencer* sequencer = NULL;
 	jvxState theStat = JVX_STATE_NONE;
 	jvxBool requestHandled = false;
 	if (allowOverlayOnly_config)
@@ -262,7 +262,7 @@ CjvxConsoleHost_be_drivehost::configureFromFile(std::string fName, jvxFlagTag fl
 	std::string content;
 	jvxConfigData* datTmp1 = NULL, *datTmp2 = NULL;
 	jvxApiString fldStr;
-	IjvxConfiguration* cfg = NULL;
+	AYF::IjvxConfiguration* cfg = NULL;
 	std::string secName;
 	std::vector<std::string> warnings;
 	jvxInt16 valI;
@@ -275,7 +275,7 @@ CjvxConsoleHost_be_drivehost::configureFromFile(std::string fName, jvxFlagTag fl
 	AYF::IjvxObject* theCryptObj = NULL;
 	AYF::IjvxCrypt* theCryptInst = NULL;
 
-	IjvxConfigurationExtender* cfgExt = NULL;
+	AYF::IjvxConfigurationExtender* cfgExt = NULL;
 	if (involvedComponents.theTools.hTools)
 	{
 		res = involvedComponents.theTools.hTools->reference_tool(tpCrypt, &theCryptObj, 0, NULL);
@@ -580,8 +580,8 @@ CjvxConsoleHost_be_drivehost::configurationToFile(std::string& fName, jvxFlagTag
 	{
 		AYF::IjvxObject* obj = NULL;
 		AYF::IjvxConfigProcessor* cfgProc = NULL;
-		IjvxConfiguration* cfg = NULL;
-		IjvxConfigurationExtender* cfgExt = NULL;
+		AYF::IjvxConfiguration* cfg = NULL;
+		AYF::IjvxConfigurationExtender* cfgExt = NULL;
 		jvxConfigData* datTmp1 = NULL, *datTmp2 = NULL;
 		jvxApiString fldStr;
 		jvxValue val;
@@ -744,7 +744,7 @@ CjvxConsoleHost_be_drivehost::configurationToFile(std::string& fName, jvxFlagTag
 #endif
 
 void
-CjvxConsoleHost_be_drivehost::get_configuration_specific_ext(jvxCallManagerConfiguration* callConf, IjvxConfigurationExtender* ext)
+CjvxConsoleHost_be_drivehost::get_configuration_specific_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigurationExtender* ext)
 {
 }
 
@@ -760,6 +760,6 @@ CjvxConsoleHost_be_drivehost::put_configuration_specific(jvxCallManagerConfigura
 }
 
 void
-CjvxConsoleHost_be_drivehost::put_configuration_specific_ext(jvxCallManagerConfiguration* callConf, IjvxConfigurationExtender* ext)
+CjvxConsoleHost_be_drivehost::put_configuration_specific_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigurationExtender* ext)
 {
 }

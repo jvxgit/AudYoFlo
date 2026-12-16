@@ -19,8 +19,8 @@ CjvxSpNDemultiplexerInputConnector::available_to_connect_icon()
 }
 
 jvxErrorType
-CjvxSpNDemultiplexerInputConnector::select_connect_icon(IjvxConnectorBridge* obj, IjvxConnectionMaster* master,
-	IjvxDataConnectionCommon* ass_connection_common, IjvxInputConnector** replace_connector)
+CjvxSpNDemultiplexerInputConnector::select_connect_icon(AYF::IjvxConnectorBridge* obj, AYF::IjvxConnectionMaster* master,
+	AYF::IjvxDataConnectionCommon* ass_connection_common, AYF::IjvxInputConnector** replace_connector)
 {
 	jvxErrorType res = parent->check_input_connector_available(this, ass_connection_common);
 	if (res == JVX_NO_ERROR)
@@ -116,7 +116,7 @@ CjvxSpNDemultiplexerInputConnector::number_next(jvxSize* num)
 }
 
 jvxErrorType
-CjvxSpNDemultiplexerInputConnector::reference_next_handle(jvxSize idx, IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon)
+CjvxSpNDemultiplexerInputConnector::reference_next_handle(jvxSize idx, AYF::IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon)
 {
 	return parent->icon_reference_next_handle(idx, next, nmOcon, nmIcon);
 }

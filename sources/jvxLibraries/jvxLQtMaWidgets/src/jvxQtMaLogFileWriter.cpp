@@ -54,7 +54,7 @@ jvxQtMaLogFileWriter::setWidgetReferences(QComboBox* theCb, jvxQtSaLogFileWriter
 }
 
 void 
-jvxQtMaLogFileWriter::inform_active_subwidget(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)
+jvxQtMaLogFileWriter::inform_active_subwidget(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)
 {
 	jvxSize i;
 	std::vector<std::string> propsCategories;
@@ -70,7 +70,7 @@ jvxQtMaLogFileWriter::inform_active_subwidget(const jvxComponentIdentification& 
 };
 
 void
-jvxQtMaLogFileWriter::inform_inactive_subwidget(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)
+jvxQtMaLogFileWriter::inform_inactive_subwidget(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)
 {
 	if (idSelectLogToFile >= 0)
 	{

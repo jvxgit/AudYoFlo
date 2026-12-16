@@ -6,11 +6,11 @@
 class CjvxGenericWrapperTechnology;
 
 class CjvxGenericWrapperTechnology_hostRelocator :
-	public AYF::IjvxHiddenInterface, public IjvxReport
+	public AYF::IjvxHiddenInterface, public AYF::IjvxReport
 {
 	CjvxGenericWrapperTechnology* connectedTech;
 	AYF::IjvxHiddenInterface* theHostRef;
-	IjvxReport* theReport;
+	AYF::IjvxReport* theReport;
 
 public:
 
@@ -39,7 +39,7 @@ public:
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_os_specific(jvxSize commandId, void* context) override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION interface_sub_report(IjvxSubReport** subReport) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION interface_sub_report(AYF::IjvxSubReport** subReport) override;
 
 	// ========================================================================
 

@@ -5,7 +5,7 @@ extern "C"
 	extern jvxErrorType jvx_default_connection_rules_add_specialization(jvxComponentIdentification* tpEnque, jvxBool is1dev);
 
 
-	jvxErrorType jvx_default_connection_rules_add(IjvxDataConnections* theDataConnectionDefRule)
+	jvxErrorType jvx_default_connection_rules_add(AYF::IjvxDataConnections* theDataConnectionDefRule)
 	{
 		std::cout << __FUNCTION__ << ": Custom connection rules hook function, located in " << __FILE__ << std::endl;
 
@@ -24,7 +24,7 @@ extern "C"
 				&theDataConnectionDefRule_id, &params);
 			if (res == JVX_NO_ERROR)
 			{
-				IjvxDataConnectionRule* theDataConnectionDefRuleHdl = NULL;
+				AYF::IjvxDataConnectionRule* theDataConnectionDefRuleHdl = NULL;
 				jvxSize theDataConnectionDefRule_id_master = JVX_SIZE_UNSELECTED;
 				jvxSize theDataConnectionDefRule_id_slave = JVX_SIZE_UNSELECTED;
 				res = theDataConnectionDefRule->reference_connection_rule_uid(theDataConnectionDefRule_id, &theDataConnectionDefRuleHdl);
@@ -58,7 +58,7 @@ extern "C"
 				&theDataConnectionDefRule_id, &params);
 			if (res == JVX_NO_ERROR)
 			{
-				IjvxDataConnectionRule* theDataConnectionDefRuleHdl = NULL;
+				AYF::IjvxDataConnectionRule* theDataConnectionDefRuleHdl = NULL;
 				jvxSize theDataConnectionDefRule_id_master = JVX_SIZE_UNSELECTED;
 				jvxSize theDataConnectionDefRule_id_slave = JVX_SIZE_UNSELECTED;
 				res = theDataConnectionDefRule->reference_connection_rule_uid(theDataConnectionDefRule_id, &theDataConnectionDefRuleHdl);
@@ -90,7 +90,7 @@ extern "C"
 				&theDataConnectionDefRule_id, &params);
 			if (res == JVX_NO_ERROR)
 			{
-				IjvxDataConnectionRule* theDataConnectionDefRuleHdl = NULL;
+				AYF::IjvxDataConnectionRule* theDataConnectionDefRuleHdl = NULL;
 				jvxSize theDataConnectionDefRule_id_master = JVX_SIZE_UNSELECTED;
 				jvxSize theDataConnectionDefRule_id_slave = JVX_SIZE_UNSELECTED;
 				res = theDataConnectionDefRule->reference_connection_rule_uid(theDataConnectionDefRule_id, &theDataConnectionDefRuleHdl);
@@ -124,7 +124,7 @@ extern "C"
 				&theDataConnectionDefRule_id, &params);
 			if (res == JVX_NO_ERROR)
 			{
-				IjvxDataConnectionRule* theDataConnectionDefRuleHdl = NULL;
+				AYF::IjvxDataConnectionRule* theDataConnectionDefRuleHdl = NULL;
 				jvxSize theDataConnectionDefRule_id_master = JVX_SIZE_UNSELECTED;
 				jvxSize theDataConnectionDefRule_id_slave = JVX_SIZE_UNSELECTED;
 				res = theDataConnectionDefRule->reference_connection_rule_uid(theDataConnectionDefRule_id, &theDataConnectionDefRuleHdl);
@@ -159,7 +159,7 @@ extern "C"
 			{
 				jvxComponentIdentification tpEnqueue = jvxComponentIdentification(JVX_COMPONENT_SIGNAL_PROCESSING_NODE, 2, 0);
 				jvx_default_connection_rules_add_specialization(&tpEnqueue, false);
-				IjvxDataConnectionRule* theDataConnectionDefRuleHdl = NULL;
+				AYF::IjvxDataConnectionRule* theDataConnectionDefRuleHdl = NULL;
 				jvxSize theDataConnectionDefRule_id_master = JVX_SIZE_UNSELECTED;
 				jvxSize theDataConnectionDefRule_id_slave = JVX_SIZE_UNSELECTED;
 				res = theDataConnectionDefRule->reference_connection_rule_uid(theDataConnectionDefRule_id, &theDataConnectionDefRuleHdl);
@@ -209,7 +209,7 @@ extern "C"
 
 extern "C"
 {
-	jvxErrorType jvx_default_connection_rules_add(IjvxDataConnections* theDataConnectionDefRule)
+	jvxErrorType jvx_default_connection_rules_add(AYF::IjvxDataConnections* theDataConnectionDefRule)
 	{
 		std::cout << __FUNCTION__ << ": Custom connection rules hook function, located in " << __FILE__ << std::endl;
 
@@ -225,7 +225,7 @@ extern "C"
 				&theDataConnectionDefRule_id, false, true, true);
 			if (res == JVX_NO_ERROR)
 			{
-				IjvxDataConnectionRule* theDataConnectionDefRuleHdl = NULL;
+				AYF::IjvxDataConnectionRule* theDataConnectionDefRuleHdl = NULL;
 				jvxSize theDataConnectionDefRule_id_master = JVX_SIZE_UNSELECTED;
 				jvxSize theDataConnectionDefRule_id_slave = JVX_SIZE_UNSELECTED;
 				res = theDataConnectionDefRule->reference_connection_rule_uid(theDataConnectionDefRule_id, &theDataConnectionDefRuleHdl);
@@ -266,7 +266,7 @@ extern "C"
 				&theDataConnectionDefRule_id, false, true);
 			if (res == JVX_NO_ERROR)
 			{
-				IjvxDataConnectionRule* theDataConnectionDefRuleHdl = NULL;
+				AYF::IjvxDataConnectionRule* theDataConnectionDefRuleHdl = NULL;
 				jvxSize theDataConnectionDefRule_id_master = JVX_SIZE_UNSELECTED;
 				jvxSize theDataConnectionDefRule_id_slave = JVX_SIZE_UNSELECTED;
 				res = theDataConnectionDefRule->reference_connection_rule_uid(theDataConnectionDefRule_id, &theDataConnectionDefRuleHdl);
@@ -305,7 +305,7 @@ extern "C"
 				&theDataConnectionDefRule_id, false, true);
 			if (res == JVX_NO_ERROR)
 			{
-				IjvxDataConnectionRule* theDataConnectionDefRuleHdl = NULL;
+				AYF::IjvxDataConnectionRule* theDataConnectionDefRuleHdl = NULL;
 				jvxSize theDataConnectionDefRule_id_master = JVX_SIZE_UNSELECTED;
 				jvxSize theDataConnectionDefRule_id_slave = JVX_SIZE_UNSELECTED;
 				res = theDataConnectionDefRule->reference_connection_rule_uid(theDataConnectionDefRule_id, &theDataConnectionDefRuleHdl);

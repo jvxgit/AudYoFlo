@@ -61,7 +61,7 @@ CjvxNBareTaskDevice::get_configuration(jvxCallManagerConfiguration* callConf,
 
 jvxErrorType
 CjvxNBareTaskDevice::test_connect_ocon_ntask(jvxLinkDataDescriptor* theData_out, jvxSize idTask,
-	IjvxInputConnector* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
+	AYF::IjvxInputConnector* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	if (refto)

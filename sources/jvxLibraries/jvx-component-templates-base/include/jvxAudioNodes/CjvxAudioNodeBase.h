@@ -14,12 +14,12 @@
 namespace AYF {
 
 class CjvxAudioNodeBase : 
-	public IjvxNode, public CjvxObject,
+	public AYF::IjvxNode, public CjvxObject,
 	public AYF::IjvxProperties, public CjvxProperties,
-	public IjvxSequencerControl, public CjvxSequencerControl,
-	public IjvxConnectorFactory, public CjvxConnectorFactory,
-	public IjvxInputConnector, public IjvxOutputConnector, public CjvxInputOutputConnector,
-	public IjvxConfiguration, public CjvxAudioNode_genpcg
+	public AYF::IjvxSequencerControl, public CjvxSequencerControl,
+	public AYF::IjvxConnectorFactory, public CjvxConnectorFactory,
+	public AYF::IjvxInputConnector, public AYF::IjvxOutputConnector, public CjvxInputOutputConnector,
+	public AYF::IjvxConfiguration, public CjvxAudioNode_genpcg
 {
 protected:
 	jvxCommonSetNodeParams _common_set_node_params_1io;
@@ -56,7 +56,7 @@ public:
 #include "codeFragments/simplify/jvxSystemStatus_simplify.h"
 
 	// ===================================================================================================
-	// Interface IjvxConfiguration
+	// Interface AYF::IjvxConfiguration
 	// ===================================================================================================
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan, 

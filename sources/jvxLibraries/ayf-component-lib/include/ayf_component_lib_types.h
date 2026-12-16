@@ -55,8 +55,14 @@ struct ayfInitConnectStruct
 	jvxCBool doNotLoadProxy;
 };
 
-// Forward declaration - required for C only
+// Forward declaration - C++ sees the type in namespace AYF, C a plain struct
+#ifdef __cplusplus
+namespace AYF { struct IjvxHost; }
+typedef AYF::IjvxHost ayfIjvxHostType;
+#else
 struct IjvxHost;
+typedef struct IjvxHost ayfIjvxHostType;
+#endif
 
 struct ayfInitParamStruct
 {
@@ -70,7 +76,7 @@ struct ayfInitParamStruct
 	int passthroughMode;
 
 	jvxErrorType lastError;
-	struct IjvxHost* hostRef;
+	ayfIjvxHostType* hostRef;
 };
 
 #define AYF_INIT_PARAM_STRUCT_RESET(paramStr) \

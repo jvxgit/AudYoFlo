@@ -126,7 +126,7 @@ virtual jvxErrorType JVX_CALLINGCONVENTION stop_connect_ocon(JVX_CONNECTION_FEED
 
 // ==============================================================================
 
-virtual jvxErrorType associated_connection_ocon(IjvxDataConnectionCommon** ref) override
+virtual jvxErrorType associated_connection_ocon(AYF::IjvxDataConnectionCommon** ref) override
 {
 	return _associated_connection_ocon(ref);
 }
@@ -141,17 +141,17 @@ virtual jvxErrorType available_to_connect_ocon() override
 // ==============================================================================
 
 
-virtual IjvxOutputConnector* reference_ocon() override
+virtual AYF::IjvxOutputConnector* reference_ocon() override
 {
 	return this;
 }
 
-virtual IjvxOutputConnectorMulti* request_references_ocon(jvxHandle** ctx) override
+virtual AYF::IjvxOutputConnectorMulti* request_references_ocon(jvxHandle** ctx) override
 {
 	return _request_references_ocon();
 }
 
-jvxErrorType return_references_ocon(IjvxOutputConnectorMulti* ptr, jvxHandle* ctx) override
+jvxErrorType return_references_ocon(AYF::IjvxOutputConnectorMulti* ptr, jvxHandle* ctx) override
 {
 	return _return_references_ocon(ptr);
 }
@@ -162,12 +162,12 @@ virtual jvxSize number_connected_ocon() override
 	return _number_connected_ocon();
 }
 
-virtual IjvxOutputConnector* reference_connected_ocon(jvxSize idx) override
+virtual AYF::IjvxOutputConnector* reference_connected_ocon(jvxSize idx) override
 {
 	return _reference_connected_ocon(idx);
 }
 
-virtual jvxErrorType return_connected_ocon(IjvxOutputConnector* ocon) override
+virtual jvxErrorType return_connected_ocon(AYF::IjvxOutputConnector* ocon) override
 {
 	return _return_connected_ocon(ocon);
 }
@@ -185,31 +185,31 @@ virtual jvxErrorType JVX_CALLINGCONVENTION supports_connector_class_ocon(
 
 // ==============================================================================
 
-virtual jvxErrorType JVX_CALLINGCONVENTION select_connect_ocon(IjvxConnectorBridge* obj, IjvxConnectionMaster* master, 
-	IjvxDataConnectionCommon* ass_connection_common, 
-	IjvxOutputConnector** replace_connector) override
+virtual jvxErrorType JVX_CALLINGCONVENTION select_connect_ocon(AYF::IjvxConnectorBridge* obj, AYF::IjvxConnectionMaster* master, 
+	AYF::IjvxDataConnectionCommon* ass_connection_common, 
+	AYF::IjvxOutputConnector** replace_connector) override
 {
 	return _select_connect_ocon(obj, master, ass_connection_common, replace_connector);
 };
 
-virtual jvxErrorType JVX_CALLINGCONVENTION unselect_connect_ocon(IjvxConnectorBridge* obj,
-	IjvxOutputConnector* replace_connector) override
+virtual jvxErrorType JVX_CALLINGCONVENTION unselect_connect_ocon(AYF::IjvxConnectorBridge* obj,
+	AYF::IjvxOutputConnector* replace_connector) override
 {
 	return _unselect_connect_ocon(obj, replace_connector);
 };
 
-virtual jvxErrorType JVX_CALLINGCONVENTION connected_icon(IjvxInputConnector** icon) override
+virtual jvxErrorType JVX_CALLINGCONVENTION connected_icon(AYF::IjvxInputConnector** icon) override
 {
 	return _connected_icon(icon);
 }
 
 #ifndef JVX_INPUT_OUTPUT_SUPPRESS_TRIGGER_CONNECTOR
-virtual jvxErrorType request_trigger_itcon(IjvxTriggerInputConnector** itcon) override
+virtual jvxErrorType request_trigger_itcon(AYF::IjvxTriggerInputConnector** itcon) override
 {
 	return JVX_ERROR_UNSUPPORTED;
 }
 
-virtual jvxErrorType return_trigger_itcon(IjvxTriggerInputConnector* itcon) override
+virtual jvxErrorType return_trigger_itcon(AYF::IjvxTriggerInputConnector* itcon) override
 {
 	return JVX_ERROR_UNSUPPORTED;
 }

@@ -51,7 +51,7 @@ CjvxSaWrapperElementBase::init_propertyPrivate(jvxPropertyCallPrivate* prv, jvxP
 
 CjvxSaWrapperElementBase::CjvxSaWrapperElementBase(QWidget* uiRefLoc,
 	CjvxQtSaWidgetWrapper* backRefLoc,
-	IjvxAccessProperties* propRefIn,
+	AYF::IjvxAccessProperties* propRefIn,
 	std::string propertyNameLoc,
 	std::vector<std::string> paramLstLoc,
 	const std::string& tag_arg,
@@ -466,7 +466,7 @@ CjvxSaWrapperElementBase::updateWindow_core(jvxPropertyCallContext ccontext )
 		}
 		jvxPropertyCallPrivate* newPrivate = new jvxPropertyCallPrivate;
 		init_propertyPrivate(newPrivate, JVX_WIDGET_RWAPPER_UPDATE_WINDOW, "", "", 0);// JVX_SIZE_UNSELECTED); <- correct?  Group id 0 means no association
-		res = propRef->property_start_delayed_group(callGate, static_cast<IjvxAccessProperties_delayed_report*>(this), newPrivate,
+		res = propRef->property_start_delayed_group(callGate, static_cast<AYF::IjvxAccessProperties_delayed_report*>(this), newPrivate,
 			jPSCH(&procId));
 		if (res == JVX_ERROR_COMPONENT_BUSY)
 		{
@@ -505,7 +505,7 @@ CjvxSaWrapperElementBase::updateStatus_core(jvxPropertyCallContext ccontext)
 		}
 		jvxPropertyCallPrivate* newPrivate = new jvxPropertyCallPrivate;
 		init_propertyPrivate(newPrivate, JVX_WIDGET_RWAPPER_UPDATE_WINDOW, "", "", 0);// JVX_SIZE_UNSELECTED); <- correct?  Group id 0 means no association
-		res = propRef->property_start_delayed_group(callGate, static_cast<IjvxAccessProperties_delayed_report*>(this), newPrivate, jPSCH(&procId));
+		res = propRef->property_start_delayed_group(callGate, static_cast<AYF::IjvxAccessProperties_delayed_report*>(this), newPrivate, jPSCH(&procId));
 		if (res == JVX_ERROR_COMPONENT_BUSY)
 		{
 			handleAccessDelayed_stop(__FUNCTION__, operDelayedAccess);
@@ -542,7 +542,7 @@ CjvxSaWrapperElementBase::setProperties_core_ui(jvxPropertyCallContext ccontext)
 		}
 		jvxPropertyCallPrivate* newPrivate = new jvxPropertyCallPrivate;
 		init_propertyPrivate(newPrivate, JVX_WIDGET_RWAPPER_SET_CONTENT, "", "", 0);// JVX_SIZE_UNSELECTED); <- correct?  Group id 0 means no association
-		res = propRef->property_start_delayed_group(callGate, static_cast<IjvxAccessProperties_delayed_report*>(this), newPrivate, jPSCH(&procId));
+		res = propRef->property_start_delayed_group(callGate, static_cast<AYF::IjvxAccessProperties_delayed_report*>(this), newPrivate, jPSCH(&procId));
 		if (res == JVX_ERROR_COMPONENT_BUSY)
 		{
 			handleAccessDelayed_stop(__FUNCTION__, operDelayed);
@@ -580,7 +580,7 @@ CjvxSaWrapperElementBase::setProperties_core_direct(jvxHandle* prop, jvxDataForm
 		}
 		jvxPropertyCallPrivate* newPrivate = new jvxPropertyCallPrivate;
 		init_propertyPrivate(newPrivate, JVX_WIDGET_RWAPPER_SET_CONTENT, "", "", 0);// JVX_SIZE_UNSELECTED); <- correct?  Group id 0 means no association
-		res = propRef->property_start_delayed_group(callGate, static_cast<IjvxAccessProperties_delayed_report*>(this), newPrivate, jPSCH(&procId) );
+		res = propRef->property_start_delayed_group(callGate, static_cast<AYF::IjvxAccessProperties_delayed_report*>(this), newPrivate, jPSCH(&procId) );
 		if (res == JVX_ERROR_COMPONENT_BUSY)
 		{
 			handleAccessDelayed_stop(__FUNCTION__, operDelayed);
@@ -637,7 +637,7 @@ CjvxSaWrapperElementBase::initializeProperty_core(jvxBool checkProperty, jvxProp
 			}
 			jvxPropertyCallPrivate* newPrivate = new jvxPropertyCallPrivate;
 			init_propertyPrivate(newPrivate, JVX_WIDGET_RWAPPER_INITIALIZE, "", "", 0); // Group id 0 means no association
-			res = propRef->property_start_delayed_group(callGate, static_cast<IjvxAccessProperties_delayed_report*>(this), newPrivate, jPSCH(&procId));
+			res = propRef->property_start_delayed_group(callGate, static_cast<AYF::IjvxAccessProperties_delayed_report*>(this), newPrivate, jPSCH(&procId));
 			if (res == JVX_ERROR_COMPONENT_BUSY)
 			{
 				handleAccessDelayed_stop(__FUNCTION__, operDelayed);

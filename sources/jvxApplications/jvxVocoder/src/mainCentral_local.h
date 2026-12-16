@@ -28,7 +28,7 @@ private:
 		} node;
 	} properties;
 
-	IjvxHost* theHostRef;
+	AYF::IjvxHost* theHostRef;
 	jvxBool processing;
 
 	Q_OBJECT
@@ -38,13 +38,13 @@ public:
 	mainCentral(QWidget* parent): QWidget(parent){};
 
 	// ====================================================================
-	void init_submodule(IjvxHost* theHost) override;
+	void init_submodule(AYF::IjvxHost* theHost) override;
 	
 	virtual void get_reference_feature(jvxHandle** priv) override;
 
 	void terminate_submodule() override;
 
-	virtual void init_extend_specific_widgets(IjvxMainWindowControl* ctrl, AYF::IjvxQtSpecificWidget_report* rep_spec_widgets) override;
+	virtual void init_extend_specific_widgets(AYF::IjvxMainWindowControl* ctrl, AYF::IjvxQtSpecificWidget_report* rep_spec_widgets) override;
 
 	virtual void terminate_extend_specific_widgets() override;
 
@@ -56,13 +56,13 @@ public:
 
 	void inform_request_shutdown(jvxBool *requestHandled)override;
 
-	void inform_select(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)override;
+	void inform_select(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)override;
 
-	void inform_unselect(const jvxComponentIdentification& tp, IjvxAccessProperties* propRef)override;
+	void inform_unselect(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* propRef)override;
 
-	void inform_active(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)override;
+	void inform_active(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)override;
 
-	void inform_inactive(const jvxComponentIdentification& tp, IjvxAccessProperties* propRef)override;
+	void inform_inactive(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* propRef)override;
 
 	void inform_sequencer_about_to_start()override;
 

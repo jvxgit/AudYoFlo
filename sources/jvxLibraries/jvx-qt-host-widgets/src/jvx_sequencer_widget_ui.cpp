@@ -42,7 +42,7 @@ jvx_sequencer_widget::updateWindow(jvxBitField whattoupdate)
 {
 	jvxSize i;
 	std::string txt;
-	IjvxSequencer* sequencer = NULL;
+	AYF::IjvxSequencer* sequencer = NULL;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxBool valB;
 	jvxSequencerStatus stat;
@@ -729,7 +729,7 @@ jvx_sequencer_widget::listConditionsInComboBox(jvxComponentIdentification tp, jv
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	AYF::IjvxObject* theObj = NULL;
-	IjvxSequencerControl* theControl = NULL;
+	AYF::IjvxSequencerControl* theControl = NULL;
 	jvxHandle* theHdl = NULL;
 	jvxSize num = 0;
 	jvxSize i;
@@ -747,13 +747,13 @@ jvx_sequencer_widget::listConditionsInComboBox(jvxComponentIdentification tp, jv
 			switch(tp.tp)
 			{
 #include "codeFragments/components/Hjvx_caseStatement_technologies.h"
-				((IjvxTechnology*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
+				((AYF::IjvxTechnology*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
 				break;
 #include "codeFragments/components/Hjvx_caseStatement_devices.h"
-				((IjvxDevice*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
+				((AYF::IjvxDevice*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
 				break;
 #include "codeFragments/components/Hjvx_caseStatement_nodes.h"
-				((IjvxNode*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
+				((AYF::IjvxNode*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
 				break;
 			}
 
@@ -813,13 +813,13 @@ jvx_sequencer_widget::listConditionsInComboBox(jvxComponentIdentification tp, jv
 				switch(tp.tp)
 				{
 #include "codeFragments/components/Hjvx_caseStatement_technologies.h"
-					((IjvxTechnology*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
+					((AYF::IjvxTechnology*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
 					break;
 #include "codeFragments/components/Hjvx_caseStatement_devices.h"
-					((IjvxDevice*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
+					((AYF::IjvxDevice*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
 					break;
 #include "codeFragments/components/Hjvx_caseStatement_nodes.h"
-					((IjvxNode*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
+					((AYF::IjvxNode*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
 					break;
 				}
 				theControl = NULL;
@@ -835,7 +835,7 @@ jvx_sequencer_widget::listCommandsInComboBox(jvxComponentIdentification tp, jvxB
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	AYF::IjvxObject* theObj = NULL;
-	IjvxSequencerControl* theControl = NULL;
+	AYF::IjvxSequencerControl* theControl = NULL;
 	jvxHandle* theHdl = NULL;
 	jvxSize num = 0;
 	jvxSize i;
@@ -853,13 +853,13 @@ jvx_sequencer_widget::listCommandsInComboBox(jvxComponentIdentification tp, jvxB
 			switch(tp.tp)
 			{
 #include "codeFragments/components/Hjvx_caseStatement_technologies.h"
-				((IjvxTechnology*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
+				((AYF::IjvxTechnology*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
 				break;
 #include "codeFragments/components/Hjvx_caseStatement_devices.h"
-				((IjvxDevice*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
+				((AYF::IjvxDevice*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
 				break;
 #include "codeFragments/components/Hjvx_caseStatement_nodes.h"
-				((IjvxNode*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
+				((AYF::IjvxNode*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
 				break;
 			}
 
@@ -933,13 +933,13 @@ jvx_sequencer_widget::listCommandsInComboBox(jvxComponentIdentification tp, jvxB
 				switch(tp.tp)
 				{
 #include "codeFragments/components/Hjvx_caseStatement_technologies.h"
-					((IjvxTechnology*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
+					((AYF::IjvxTechnology*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
 					break;
 #include "codeFragments/components/Hjvx_caseStatement_devices.h"
-					((IjvxDevice*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
+					((AYF::IjvxDevice*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
 					break;
 #include "codeFragments/components/Hjvx_caseStatement_nodes.h"
-					((IjvxNode*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
+					((AYF::IjvxNode*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
 					break;
 				}
 				theControl = NULL;
@@ -955,7 +955,7 @@ jvx_sequencer_widget::listRelativeJumpsInComboBox(jvxComponentIdentification tp)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	AYF::IjvxObject* theObj = NULL;
-	IjvxSequencerControl* theControl = NULL;
+	AYF::IjvxSequencerControl* theControl = NULL;
 	jvxHandle* theHdl = NULL;
 	jvxSize num = 0;
 	jvxSize i;
@@ -973,13 +973,13 @@ jvx_sequencer_widget::listRelativeJumpsInComboBox(jvxComponentIdentification tp)
 			switch(tp.tp)
 			{
 #include "codeFragments/components/Hjvx_caseStatement_technologies.h"
-				((IjvxTechnology*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
+				((AYF::IjvxTechnology*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
 				break;
 #include "codeFragments/components/Hjvx_caseStatement_devices.h"
-				((IjvxDevice*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
+				((AYF::IjvxDevice*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
 				break;
 #include "codeFragments/components/Hjvx_caseStatement_nodes.h"
-				((IjvxNode*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
+				((AYF::IjvxNode*)theHdl)->request_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle**>(&theControl));
 				break;
 			}
 
@@ -1030,13 +1030,13 @@ jvx_sequencer_widget::listRelativeJumpsInComboBox(jvxComponentIdentification tp)
 				switch(tp.tp)
 				{
 #include "codeFragments/components/Hjvx_caseStatement_technologies.h"
-					((IjvxTechnology*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
+					((AYF::IjvxTechnology*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
 					break;
 #include "codeFragments/components/Hjvx_caseStatement_devices.h"
-					((IjvxDevice*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
+					((AYF::IjvxDevice*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
 					break;
 #include "codeFragments/components/Hjvx_caseStatement_nodes.h"
-					((IjvxNode*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
+					((AYF::IjvxNode*)theHdl)->return_hidden_interface(JVX_INTERFACE_SEQUENCERCONTROL, reinterpret_cast<jvxHandle*>(theControl));
 					break;
 				}
 				theControl = NULL;
@@ -1052,7 +1052,7 @@ void
 jvx_sequencer_widget::listAllLabelsInSequence(QComboBox* theBox, QLineEdit* ledit, std::string& txtShow, QLabel* lab, const std::string& labTxt)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxSequencer* sequencer = NULL;
+	AYF::IjvxSequencer* sequencer = NULL;
 	jvxSize num = 0;
 	jvxSize i;
 	jvxApiString fldLabel;
@@ -1102,7 +1102,7 @@ void
 jvx_sequencer_widget::listAllLabelsSequence(QComboBox* theBox, QLineEdit* ledit, std::string& txtShow, QLabel* lab, const std::string& labTxt)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxSequencer* sequencer = NULL;
+	AYF::IjvxSequencer* sequencer = NULL;
 	jvxSize num = 0;
 	jvxSize i;
 	jvxApiString fldLabel;
@@ -1144,7 +1144,7 @@ void
 jvx_sequencer_widget::viewTimeout(QLineEdit* line)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxSequencer* sequencer = NULL;
+	AYF::IjvxSequencer* sequencer = NULL;
 	jvxSize num = 0;
 	std::string txt;
 	jvxSize selectionIdx = JVX_SIZE_UNSELECTED;

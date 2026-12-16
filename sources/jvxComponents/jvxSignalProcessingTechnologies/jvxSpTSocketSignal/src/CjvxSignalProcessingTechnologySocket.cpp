@@ -42,7 +42,7 @@ CjvxSignalProcessingTechnologySocket::activate()
 
 		// Whatever to be done for initialization
 		oneDeviceWrapper elm;
-		elm.hdlDev = static_cast<IjvxDevice*>(newDevice);
+		elm.hdlDev = static_cast<AYF::IjvxDevice*>(newDevice);
 
 		_common_tech_set.lstDevices.push_back(elm);
 #endif
@@ -101,7 +101,7 @@ CjvxSignalProcessingTechnologySocket::deactivate()
 }
 
 jvxErrorType
-CjvxSignalProcessingTechnologySocket::return_device(IjvxDevice* dev)
+CjvxSignalProcessingTechnologySocket::return_device(AYF::IjvxDevice* dev)
 {
 	jvxErrorType res = AYF::CjvxTemplateTechnology<CjvxSignalProcessingDeviceSocket>::return_device(dev);
 	if(res == JVX_NO_ERROR)
@@ -115,7 +115,7 @@ CjvxSignalProcessingTechnologySocket::return_device(IjvxDevice* dev)
 			auto elm = pendig_activate.begin();
 			for (; elm != pendig_activate.end(); elm++)
 			{
-				if (static_cast<IjvxDevice*>(elm->second) == dev)
+				if (static_cast<AYF::IjvxDevice*>(elm->second) == dev)
 				{
 					stillAlive = true;
 					break;
@@ -136,7 +136,7 @@ CjvxSignalProcessingTechnologySocket::return_device(IjvxDevice* dev)
 		auto elm = _common_tech_set.lstDevices.begin();
 		for (; elm != _common_tech_set.lstDevices.end(); elm++)
 		{
-			if (static_cast<IjvxDevice*>(elm->hdlDev) == dev)
+			if (static_cast<AYF::IjvxDevice*>(elm->hdlDev) == dev)
 			{
 				break;
 			}
@@ -302,7 +302,7 @@ CjvxSignalProcessingTechnologySocket::schedule_main_loop(jvxSize rescheduleId, j
 				assert(res == JVX_NO_ERROR); // <- this must be observed :-)
 
 				oneDeviceWrapper elmAdd;
-				elmAdd.hdlDev = static_cast<IjvxDevice*>(elm->second);
+				elmAdd.hdlDev = static_cast<AYF::IjvxDevice*>(elm->second);
 				ident = elm->second->_common_set_min.theDescription;
 				_common_tech_set.lstDevices.push_back(elmAdd);
 			}

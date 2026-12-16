@@ -7,7 +7,7 @@
 CjvxVideoMfWindowsDevice::CjvxVideoMfWindowsDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	AYF::CjvxVideoDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDevice*>(this));
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxDevice*>(this));
 	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	_common_set_properties.reportIfNoChange = true;
 
@@ -47,7 +47,7 @@ CjvxVideoMfWindowsDevice::select(AYF::IjvxObject* owner)
 		_common_set_device.caps.selectable = false;
 		if (_common_set_device.report)
 		{
-			_common_set_device.report->on_device_caps_changed(static_cast<IjvxDevice*>(this));
+			_common_set_device.report->on_device_caps_changed(static_cast<AYF::IjvxDevice*>(this));
 		}
 	}
 	return res;
@@ -62,7 +62,7 @@ CjvxVideoMfWindowsDevice::unselect()
 		_common_set_device.caps.selectable = true;
 		if (_common_set_device.report)
 		{
-			_common_set_device.report->on_device_caps_changed(static_cast<IjvxDevice*>(this));
+			_common_set_device.report->on_device_caps_changed(static_cast<AYF::IjvxDevice*>(this));
 		}
 	}
 	return res;

@@ -157,7 +157,7 @@ jvxAcousticMeasure::getMyQWidget(QWidget** retWidget, jvxSize id )
 // =====================================================================
 
 void
-jvxAcousticMeasure::init(IjvxHost* theHost, jvxCBitField mode, 
+jvxAcousticMeasure::init(AYF::IjvxHost* theHost, jvxCBitField mode, 
 	jvxHandle* specPtr, AYF::IjvxQtSpecificWidget_report* bwd)
 {
 	jvxSize i;
@@ -500,7 +500,7 @@ jvxAcousticMeasure::return_sub_interface(jvxQtInterfaceType ifTp, jvxHandle* hdl
 // =====================================================================
 
 jvxErrorType
-jvxAcousticMeasure::addPropertyReference(IjvxAccessProperties* propRefArg, const std::string& prefixArg, const std::string& identArg)
+jvxAcousticMeasure::addPropertyReference(AYF::IjvxAccessProperties* propRefArg, const std::string& prefixArg, const std::string& identArg)
 {
 	if (propRef == NULL)
 	{
@@ -511,7 +511,7 @@ jvxAcousticMeasure::addPropertyReference(IjvxAccessProperties* propRefArg, const
 }
 
 jvxErrorType
-jvxAcousticMeasure::removePropertyReference(IjvxAccessProperties* propRefIn)
+jvxAcousticMeasure::removePropertyReference(AYF::IjvxAccessProperties* propRefIn)
 {
 	propRef = NULL;
 	return JVX_NO_ERROR;
@@ -594,20 +594,20 @@ jvxAcousticMeasure::set_params_plots()
 }
 
 jvxErrorType
-jvxAcousticMeasure::registerConfigExtensions(IjvxConfigurationExtender* cfgExt)
+jvxAcousticMeasure::registerConfigExtensions(AYF::IjvxConfigurationExtender* cfgExt)
 {
 	if (cfgExt)
 	{
 		nmRegConfig = this->windowTitle().toLatin1().data();
 		nmRegConfig = jvx_replaceCharacter(nmRegConfig, ' ', '_');
 		nmRegConfig = jvx_replaceCharacter(nmRegConfig, '-', '_');
-		cfgExt->register_extension(static_cast<IjvxConfigurationExtender_report*>(this), nmRegConfig.c_str());
+		cfgExt->register_extension(static_cast<AYF::IjvxConfigurationExtender_report*>(this), nmRegConfig.c_str());
 	}
 	return JVX_NO_ERROR;
 }
 
 jvxErrorType
-jvxAcousticMeasure::unregisterConfigExtensions(IjvxConfigurationExtender* cfgExt)
+jvxAcousticMeasure::unregisterConfigExtensions(AYF::IjvxConfigurationExtender* cfgExt)
 {
 	if (cfgExt)
 	{		
@@ -620,19 +620,19 @@ jvxAcousticMeasure::unregisterConfigExtensions(IjvxConfigurationExtender* cfgExt
 
 /*
 jvxErrorType
-jvxAcousticMeasure::request_configuration_ext_report(IjvxConfigurationExtender_report** theConfigExtenderReport)
+jvxAcousticMeasure::request_configuration_ext_report(AYF::IjvxConfigurationExtender_report** theConfigExtenderReport)
 {
 	if (theConfigExtenderReport)
 	{
-		*theConfigExtenderReport = static_cast<IjvxConfigurationExtender_report*>(this);
+		*theConfigExtenderReport = static_cast<AYF::IjvxConfigurationExtender_report*>(this);
 	}
 	return JVX_NO_ERROR;
 }
 
 jvxErrorType 
-jvxAcousticMeasure::return_configuration_ext_report(IjvxConfigurationExtender_report* theConfigExtenderReport)
+jvxAcousticMeasure::return_configuration_ext_report(AYF::IjvxConfigurationExtender_report* theConfigExtenderReport)
 {
-	if (theConfigExtenderReport == static_cast<IjvxConfigurationExtender_report*>(this))
+	if (theConfigExtenderReport == static_cast<AYF::IjvxConfigurationExtender_report*>(this))
 	{
 		return JVX_NO_ERROR;
 	}

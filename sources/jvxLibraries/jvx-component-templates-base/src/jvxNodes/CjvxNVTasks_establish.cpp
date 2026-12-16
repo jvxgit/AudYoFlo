@@ -9,11 +9,11 @@ jvxErrorType
 CjvxNVTasks::report_select_input_vtask(
 	jvxSize ctxtIdx,
 	jvxSize ctxtSubIdx,
-	IjvxConnectorBridge* bri,
-	IjvxConnectionMaster* master,
-	IjvxDataConnectionCommon* ass_connection_common,
-	IjvxInputConnector* expose_connector,
-	IjvxInputConnector** replace_connector)
+	AYF::IjvxConnectorBridge* bri,
+	AYF::IjvxConnectionMaster* master,
+	AYF::IjvxDataConnectionCommon* ass_connection_common,
+	AYF::IjvxInputConnector* expose_connector,
+	AYF::IjvxInputConnector** replace_connector)
 {
 	/*
 	* 
@@ -150,11 +150,11 @@ jvxErrorType
 CjvxNVTasks::report_select_output_vtask(
 	jvxSize ctxtIdx,
 	jvxSize ctxtSubIdx,
-	IjvxConnectorBridge* bri,
-	IjvxConnectionMaster* master,
-	IjvxDataConnectionCommon* ass_connection_common,
-	IjvxOutputConnector* expose_connector,
-	IjvxOutputConnector** replace_connector)
+	AYF::IjvxConnectorBridge* bri,
+	AYF::IjvxConnectionMaster* master,
+	AYF::IjvxDataConnectionCommon* ass_connection_common,
+	AYF::IjvxOutputConnector* expose_connector,
+	AYF::IjvxOutputConnector** replace_connector)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSize ctxtTypeId = ctxtIdx;
@@ -269,8 +269,8 @@ jvxErrorType
 CjvxNVTasks::report_unselect_input_vtask(
 	jvxSize ctxtIdx,
 	jvxSize ctxtSubIdx,
-	IjvxInputConnector* expose_connector,
-	IjvxInputConnector* replace_connector)
+	AYF::IjvxInputConnector* expose_connector,
+	AYF::IjvxInputConnector* replace_connector)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	auto elmTL = _common_set_node_vtask.variableTasks.find(ctxtIdx); // This is the ctxtIdGroup
@@ -319,8 +319,8 @@ jvxErrorType
 CjvxNVTasks::report_unselect_output_vtask(
 	jvxSize ctxtIdx,
 	jvxSize ctxtSubIdx,
-	IjvxOutputConnector* expose_connector,
-	IjvxOutputConnector* replace_connector)
+	AYF::IjvxOutputConnector* expose_connector,
+	AYF::IjvxOutputConnector* replace_connector)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 
@@ -396,7 +396,7 @@ CjvxNVTasks::number_next_icon_vtask(
 jvxErrorType 
 CjvxNVTasks::reference_next_icon_vtask(
 	jvxSize idx,
-	IjvxConnectionIterator** it,
+	AYF::IjvxConnectionIterator** it,
 	jvxSize ctxtId,
 	jvxSize ctxtSubId)
 {
@@ -412,7 +412,7 @@ CjvxNVTasks::reference_next_icon_vtask(
 	{
 		if (idx < ocon.size())
 		{
-			IjvxInputConnector* licon = nullptr;
+			AYF::IjvxInputConnector* licon = nullptr;
 			auto elm = ocon.begin();
 			std::advance(elm, idx);
 			oneConnectorVTask_use<CjvxOutputConnectorVtask, CjvxNegotiate_output>* ptr = *elm;
@@ -423,7 +423,7 @@ CjvxNVTasks::reference_next_icon_vtask(
 				{
 					if (it)
 					{
-						*it = static_cast<IjvxConnectionIterator*>(licon);
+						*it = static_cast<AYF::IjvxConnectionIterator*>(licon);
 					}
 				}
 			}
@@ -453,7 +453,7 @@ CjvxNVTasks::reference_next_icon_ocon_name_vtask(
 	{
 		if (idx < ocon.size())
 		{
-			IjvxInputConnector* licon = nullptr;
+			AYF::IjvxInputConnector* licon = nullptr;
 			auto elm = ocon.begin();
 			std::advance(elm, idx);
 			oneConnectorVTask_use<CjvxOutputConnectorVtask, CjvxNegotiate_output>* ptr = *elm;
@@ -475,9 +475,9 @@ CjvxNVTasks::reference_next_icon_ocon_name_vtask(
 jvxErrorType
 CjvxNVTasks::attach_single_input_connector(CjvxInputConnectorVtask* copyThis, 
 	jvxSize ctxtTypeIdx, jvxSize ctxtIdx,
-	IjvxConnectorBridge* bri,
-	IjvxConnectionMaster* master,
-	IjvxDataConnectionCommon* ass_connection_common, 
+	AYF::IjvxConnectorBridge* bri,
+	AYF::IjvxConnectionMaster* master,
+	AYF::IjvxDataConnectionCommon* ass_connection_common, 
 	std::vector<oneConnectorVTask_use<CjvxInputConnectorVtask, CjvxNegotiate_input>>& icons,
 	jvxBitField* activeInputs)
 {
@@ -509,9 +509,9 @@ CjvxNVTasks::attach_single_output_connector(
 	CjvxOutputConnectorVtask* copyThis,
 	jvxSize ctxtTypeIdx,
 	jvxSize ctxtIdx,
-	IjvxConnectorBridge* bri,
-	IjvxConnectionMaster* master,
-	IjvxDataConnectionCommon* ass_connection_common,
+	AYF::IjvxConnectorBridge* bri,
+	AYF::IjvxConnectionMaster* master,
+	AYF::IjvxDataConnectionCommon* ass_connection_common,
 	std::vector < oneConnectorVTask_use<CjvxOutputConnectorVtask, CjvxNegotiate_output> >& ocons,
 	jvxBitField* activeOutputs)
 {

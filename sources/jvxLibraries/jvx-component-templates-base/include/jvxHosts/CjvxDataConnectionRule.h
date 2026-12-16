@@ -5,7 +5,7 @@
 
 namespace AYF {
 
-class CjvxDataConnectionRule: public IjvxDataConnectionRule
+class CjvxDataConnectionRule: public AYF::IjvxDataConnectionRule
 {
 protected:
 
@@ -103,27 +103,27 @@ public:
 	// ==================================================================================
 
 	virtual jvxErrorType try_connect_direct(
-		IjvxDataConnections* allConnections, 
-		IjvxHost* theHost, 
+		AYF::IjvxDataConnections* allConnections, 
+		AYF::IjvxHost* theHost, 
 		jvxBool* connection_established, 
-		IjvxReport* rep, 
+		AYF::IjvxReport* rep, 
 		jvxSize* proc_id, 
 		jvxBool* rep_global,
 		jvxSize ruleId) override;
 
 	jvxBool _try_auto_connect_bridge_part(
-		IjvxDataConnections* allConnections, 
+		AYF::IjvxDataConnections* allConnections, 
 		CjvxConnectionDescription& theNewConnection, 
-		IjvxHost* theHost, 
-		IjvxReport* rep
+		AYF::IjvxHost* theHost, 
+		AYF::IjvxReport* rep
 	);
 	jvxBool _try_auto_connect_bridge_part_finalize(
-		IjvxDataConnections* allConnections, 
+		AYF::IjvxDataConnections* allConnections, 
 		CjvxConnectionDescription& theNewConnection,
-		IjvxHost* theHost,
+		AYF::IjvxHost* theHost,
 		std::list<idAndBridge>::iterator& elmB,
 		CjvxDescriptBridge& theBridge,
-		IjvxReport* rep
+		AYF::IjvxReport* rep
 	);
 
 	// =====================================================================
@@ -136,7 +136,7 @@ public:
 
 	// =====================================================================
 
-	jvxErrorType cleanup_containers(IjvxDataConnections* allConnections, oneStartedConnection& theContainer);
+	jvxErrorType cleanup_containers(AYF::IjvxDataConnections* allConnections, oneStartedConnection& theContainer);
 	
 	// =====================================================================
 	// If all bridges could be established successfully, start the actual 
@@ -147,23 +147,23 @@ public:
 	// + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + + 
 	// + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + + 
 
-	virtual jvxErrorType get_master_factory(IjvxDataConnections* allConnections, IjvxConnectionMasterFactory** theMF,
+	virtual jvxErrorType get_master_factory(AYF::IjvxDataConnections* allConnections, AYF::IjvxConnectionMasterFactory** theMF,
 		jvxSize* uIdMF, jvxComponentIdentification& idTarget);
 
-	virtual jvxErrorType release_master_factory(IjvxDataConnections* allConnections, IjvxConnectionMasterFactory* theMF);
+	virtual jvxErrorType release_master_factory(AYF::IjvxDataConnections* allConnections, AYF::IjvxConnectionMasterFactory* theMF);
 
 	// + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + + 
 
-	virtual jvxErrorType get_connector_factory(IjvxDataConnections* allConnections, IjvxConnectorFactory** theCF,
+	virtual jvxErrorType get_connector_factory(AYF::IjvxDataConnections* allConnections, AYF::IjvxConnectorFactory** theCF,
 		jvxSize* uIdCF, jvxComponentIdentification& idTarget);
 
-	virtual jvxErrorType release_connector_factory(IjvxDataConnections* allConnections, IjvxConnectorFactory* theCF);
+	virtual jvxErrorType release_connector_factory(AYF::IjvxDataConnections* allConnections, AYF::IjvxConnectorFactory* theCF);
 
 	// + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + + 
 
-	virtual jvxErrorType get_master(IjvxConnectionMasterFactory* theFactory, IjvxConnectionMaster** theM, const std::string & expression);
+	virtual jvxErrorType get_master(AYF::IjvxConnectionMasterFactory* theFactory, AYF::IjvxConnectionMaster** theM, const std::string & expression);
 
-	virtual jvxErrorType release_master(IjvxConnectionMasterFactory* theFactory, IjvxConnectionMaster* theM);
+	virtual jvxErrorType release_master(AYF::IjvxConnectionMasterFactory* theFactory, AYF::IjvxConnectionMaster* theM);
 
 	jvxErrorType get_configuration(AYF::IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section, jvxFlagTag flagtag);
 };

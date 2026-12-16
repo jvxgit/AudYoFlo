@@ -127,8 +127,8 @@ CjvxSpNMixChainEnterLeave::activate()
 jvxErrorType
 CjvxSpNMixChainEnterLeave::deactivate()
 {
-	std::map<IjvxInputConnectorSelect*, oneInputConnectorElement>::iterator elmI;
-	std::map<IjvxOutputConnectorSelect*, oneOutputConnectorElement>::iterator elmO;
+	std::map<AYF::IjvxInputConnectorSelect*, oneInputConnectorElement>::iterator elmI;
+	std::map<AYF::IjvxOutputConnectorSelect*, oneOutputConnectorElement>::iterator elmO;
 	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
@@ -716,7 +716,7 @@ CjvxSpNMixChainEnterLeave::request_hidden_interface(jvxInterfaceType tp, jvxHand
 	switch (tp)
 	{
 	case JVX_INTERFACE_MANIPULATE:
-		if (hdl) *hdl = static_cast<IjvxManipulate*>(this);
+		if (hdl) *hdl = static_cast<AYF::IjvxManipulate*>(this);
 		return JVX_NO_ERROR;
 	default:
 		break;
@@ -730,7 +730,7 @@ CjvxSpNMixChainEnterLeave::return_hidden_interface(jvxInterfaceType tp, jvxHandl
 	switch (tp)
 	{
 	case JVX_INTERFACE_MANIPULATE:
-		if (hdl == static_cast<IjvxManipulate*>(this))
+		if (hdl == static_cast<AYF::IjvxManipulate*>(this))
 		{
 			return JVX_NO_ERROR;
 		}

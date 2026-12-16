@@ -61,15 +61,15 @@ namespace CayfAutomationModules
 	public:
 		CayfAutomationModulesSrc2SnkPreChain();
 
-		jvxErrorType activate(IjvxReport* report,
-			IjvxHost* host,
+		jvxErrorType activate(AYF::IjvxReport* report,
+			AYF::IjvxHost* host,
 			ayfAutoConnect_callbacks* cb,
 			jvxSize purpId,
 			const ayfConnectConfigSrc2SnkPreChain& cfg,
 			AYF::CjvxObjectLog* ptrLog = nullptr);
 
 		void create_bridges(
-			IjvxDataConnectionRule* theDataConnectionDefRuleHdl,
+			AYF::IjvxDataConnectionRule* theDataConnectionDefRuleHdl,
 			jvxComponentIdentification tp_src,
 			jvxComponentIdentification tp_sink,
 			std::list<ayfConnectConfigCpEntryRuntime>& elm,

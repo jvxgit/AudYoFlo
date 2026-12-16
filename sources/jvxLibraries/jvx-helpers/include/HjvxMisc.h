@@ -186,7 +186,7 @@ jvxDataFormat JVX_DATAFORMAT_FROM_POINTER(jvxCBool* ptr);
 #define JVX_PROPERTY_DESCRIBE_IDX_CAT(argId, argCat) ("Prop<" + jvx_size2String( argId) + "," + jvxPropertyCategoryType_txt(argCat) + ">")
 #define JVX_PROPERTY_DESCRIBE_ID(argId) ("Prop[" + jvx_size2String( argId) + "]")
 
-bool jvx_check_property_access_ok(jvxErrorType res, jvxAccessProtocol accProt, const std::string& context, IjvxAccessProperties* ac_prop, const std::string& loc, jvxBool acceptFail = false);
+bool jvx_check_property_access_ok(jvxErrorType res, jvxAccessProtocol accProt, const std::string& context, AYF::IjvxAccessProperties* ac_prop, const std::string& loc, jvxBool acceptFail = false);
 bool jvx_check_property_access_ok(jvxErrorType res, jvxAccessProtocol accProt, const std::string& context, AYF::IjvxProperties* obj, const std::string& loc, jvxBool acceptFail = false);
 bool jvx_check_property_access_ok(jvxErrorType res, jvxAccessProtocol accProt, const std::string& context, const std::string& compId, const std::string& loc, jvxBool acceptFail = false);
 
@@ -667,7 +667,7 @@ namespace jvx {
 
 		jvxErrorType set_property_sellst_entry_from_string(AYF::IjvxProperties* props, jvxCallManagerProperties callMan, const jPA& ident, const jPD& detail, const std::string& tokenRegExp, jvxSize cntSearch);
 
-		jvxApiConnectorList create_factoryConnectorList(IjvxConnectorFactory* theFac, jvxBool addressInput, jvxConnectorSelectType sel);
+		jvxApiConnectorList create_factoryConnectorList(AYF::IjvxConnectorFactory* theFac, jvxBool addressInput, jvxConnectorSelectType sel);
 
 		template <class T>
 		std::list<T> parseNumericExpression(const std::string& txt, jvxBool& err)
@@ -1024,8 +1024,8 @@ void jvx_request_interfaceToObject(AYF::IjvxInterfaceReference* toadd,
 	jvxApiString* descrion = NULL);
 void jvx_return_interfaceToObject(AYF::IjvxInterfaceReference* toadd, AYF::IjvxObject* theObj);
 
-void jvx_commonConnectorToObjectDescription(IjvxCommonConnector* in_con, std::string& txt, const std::string& str);
-void jvx_connectionmasterToObjectDescription(IjvxConnectionMaster* mas, std::string& txt, const std::string& str);
+void jvx_commonConnectorToObjectDescription(AYF::IjvxCommonConnector* in_con, std::string& txt, const std::string& str);
+void jvx_connectionmasterToObjectDescription(AYF::IjvxConnectionMaster* mas, std::string& txt, const std::string& str);
 
 // Groupd some audio config paramaters
 typedef struct
@@ -1068,11 +1068,11 @@ typedef struct
 #ifdef __cplusplus
 
 #ifndef JVX_CPLUSPLUS_NO_STD_FUNCTION
-void jvx_runAllActiveMainComponents(IjvxHost* hostRef, std::function<void(AYF::IjvxObject* theOwner, AYF::IjvxHiddenInterface* iface)> func);
+void jvx_runAllActiveMainComponents(AYF::IjvxHost* hostRef, std::function<void(AYF::IjvxObject* theOwner, AYF::IjvxHiddenInterface* iface)> func);
 #endif
 
 jvxErrorType jvx_activateObjectInModule(
-	IjvxHost* hHostRef, 
+	AYF::IjvxHost* hHostRef, 
 	jvxComponentIdentification& tp, 
 	const std::string& refModuleName, 
 	AYF::IjvxObject* theOwner = nullptr,
@@ -1080,7 +1080,7 @@ jvxErrorType jvx_activateObjectInModule(
 	const std::string& attach_name = "",
 	jvxBool attachUId = false,
 	jvxComponentType cpRemap = JVX_COMPONENT_UNKNOWN);
-jvxErrorType jvx_deactivateObjectInModule(IjvxHost* hHostRef, jvxComponentIdentification& tp);
+jvxErrorType jvx_deactivateObjectInModule(AYF::IjvxHost* hHostRef, jvxComponentIdentification& tp);
 
 JVX_STATIC_INLINE jvxErrorType jvx_errc(jvxDspBaseErrorType errin)
 {
@@ -1299,9 +1299,9 @@ std::string jvx_getCallProtStringLocalError(IjvxCallProt* fdb);
 std::string jvx_getCallProtStringNextErrorTree(IjvxCallProt* fdb, jvxBool& err);
 
 void jvx_getCallProtObject(IjvxCallProt* fdb, AYF::IjvxObject* object, const char* conn, const char* origin, const char* context = NULL, const char* comment = NULL);
-void jvx_getCallProtConnector(IjvxCallProt* fdb, IjvxCommonConnector* refto, const char* origin);
+void jvx_getCallProtConnector(IjvxCallProt* fdb, AYF::IjvxCommonConnector* refto, const char* origin);
 void jvx_getCallProtNoLink(IjvxCallProt* fdb, const std::string& txt_orig, const char* origin, const char* ctxt, const char* comment);
-void jvx_getCallProtFactoryMaster(IjvxCallProt* fdb, IjvxConnectionMasterFactory* refto, const char* origin);
+void jvx_getCallProtFactoryMaster(IjvxCallProt* fdb, AYF::IjvxConnectionMasterFactory* refto, const char* origin);
 #endif
 
 std::string jvx_linkDataParams2String(jvxLinkDataDescriptor* lData);
@@ -1314,7 +1314,7 @@ void jvx_request_test_chain(jvxLinkDataDescriptor* data, AYF::CjvxObject* theObj
 void jvx_check_value(jvxInt64 val, jvxDataFormat form);
 void jvx_check_value(jvxUInt64 val, jvxDataFormat form);
 
-jvxErrorType jvx_add_default_sequence_sequencer(IjvxSequencer* theSequencer,
+jvxErrorType jvx_add_default_sequence_sequencer(AYF::IjvxSequencer* theSequencer,
 	bool onlyIfNoSequence,
 	jvxOneSequencerStepDefinition* defaultSteps_run,
 	jvxSize numSteps_run,
@@ -1323,13 +1323,13 @@ jvxErrorType jvx_add_default_sequence_sequencer(IjvxSequencer* theSequencer,
 	const std::string& nm_def_seq,
 	const std::string& lb_def_seq = "");
 
-void jvx_select_next_avail_slot(IjvxHost* host, jvxComponentType tp, jvxComponentIdentification* tps);
+void jvx_select_next_avail_slot(AYF::IjvxHost* host, jvxComponentType tp, jvxComponentIdentification* tps);
 
-jvxErrorType jvx_activateComponentAsOwnerDevice(IjvxHost* theHostHdl,
+jvxErrorType jvx_activateComponentAsOwnerDevice(AYF::IjvxHost* theHostHdl,
 	jvxComponentType tpTech,const std::string& cpTag, AYF::IjvxObject*& theObjHdl,
 	jvxComponentIdentification& theObjId, AYF::IjvxObject* thisisme);
 
-jvxErrorType jvx_deactivateComponentAsOwnerDevice(IjvxHost* theHostHdl,
+jvxErrorType jvx_deactivateComponentAsOwnerDevice(AYF::IjvxHost* theHostHdl,
 	jvxComponentIdentification& theObjId);
 
 std::string jvx_textMessagePrioToString(std::string message, jvxReportPriority prio);
@@ -1343,7 +1343,7 @@ jvx_create_text_seq_report(const std::string& intro, jvxSize sequenceId,
 std::string jvx_time_string();
 std::string jvx_date_string();
 
-jvxErrorType jvx_reference_iterator_multi(IjvxConnectionIterator* iter, jvxComponentIdentification* cpTp, jvxApiString* modName, jvxApiString* description, jvxApiString* lContext);
+jvxErrorType jvx_reference_iterator_multi(AYF::IjvxConnectionIterator* iter, jvxComponentIdentification* cpTp, jvxApiString* modName, jvxApiString* description, jvxApiString* lContext);
 
 // =================================================================================
 
@@ -1380,7 +1380,7 @@ jvxErrorType jvx_reference_iterator_multi(IjvxConnectionIterator* iter, jvxCompo
 void jvx_getFilesFolderPath(std::vector<std::string>& lst, const std::string& pathName, const std::string& extension);
 #endif
 
-JVX_STATIC_INLINE std::string JVX_DISPLAY_CONNECTOR(IjvxCommonConnector* ref)
+JVX_STATIC_INLINE std::string JVX_DISPLAY_CONNECTOR(AYF::IjvxCommonConnector* ref)
 {
 	jvxApiString connname;
 	std::string txt;
@@ -1389,7 +1389,7 @@ JVX_STATIC_INLINE std::string JVX_DISPLAY_CONNECTOR(IjvxCommonConnector* ref)
 	return txt;
 }
 
-JVX_STATIC_INLINE std::string JVX_DISPLAY_MASTER(IjvxConnectionMaster* ref)
+JVX_STATIC_INLINE std::string JVX_DISPLAY_MASTER(AYF::IjvxConnectionMaster* ref)
 {
 	jvxApiString mastername;
 	std::string txt;

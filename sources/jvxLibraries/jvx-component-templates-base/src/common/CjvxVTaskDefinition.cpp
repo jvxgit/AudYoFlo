@@ -58,10 +58,10 @@ CjvxVTaskDefinition::number_connected_icon(jvxConnectorSelectType sel, jvxHandle
 	return(nn);
 }
 
-IjvxInputConnector* 
+AYF::IjvxInputConnector* 
 CjvxVTaskDefinition::reference_connected_icon(jvxSize idx, jvxConnectorSelectType sel, jvxHandle* ctxt)
 {
-	IjvxInputConnector* retPtr = nullptr;
+	AYF::IjvxInputConnector* retPtr = nullptr;
 	jvxSize nn = 0;
 	jvxSize subId = (int)reinterpret_cast<intptr_t>(ctxt);
 	switch (sel)
@@ -111,7 +111,7 @@ CjvxVTaskDefinition::reference_connected_icon(jvxSize idx, jvxConnectorSelectTyp
 }
 
 jvxErrorType
-CjvxVTaskDefinition::return_connected_icon(IjvxInputConnector* iconArg, jvxConnectorSelectType sel, jvxHandle* ctxt)
+CjvxVTaskDefinition::return_connected_icon(AYF::IjvxInputConnector* iconArg, jvxConnectorSelectType sel, jvxHandle* ctxt)
 {
 	jvxErrorType res = JVX_ERROR_ELEMENT_NOT_FOUND;
 

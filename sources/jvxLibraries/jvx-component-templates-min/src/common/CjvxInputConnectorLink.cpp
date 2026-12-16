@@ -56,7 +56,7 @@ CjvxInputConnectorLink::_stop_connect_common(jvxSize* uId)
 }
 
 jvxErrorType 
-CjvxInputConnectorLink::_check_common_icon(IjvxDataConnectionCommon*, IjvxConnectionMaster*)
+CjvxInputConnectorLink::_check_common_icon(AYF::IjvxDataConnectionCommon*, AYF::IjvxConnectionMaster*)
 {
 	return JVX_NO_ERROR;
 }

@@ -19,10 +19,10 @@ myCentralWidget::myCentralWidget(QWidget* parent) : JVX_MAINCENTRAL_CLASSNAME(pa
 
 void
 #ifdef JVX_COMPILE_REMOTE_CONTROL
-myCentralWidget::init_submodule(IjvxFactoryHost* theHost)
+myCentralWidget::init_submodule(AYF::IjvxFactoryHost* theHost)
 #else
 
-myCentralWidget::init_submodule(IjvxHost* theHost)
+myCentralWidget::init_submodule(AYF::IjvxHost* theHost)
 #endif
 {
 	this->setupUi(this);
@@ -52,7 +52,7 @@ myCentralWidget::inform_internals_have_changed(const jvxComponentIdentification&
 }
 
 void
-myCentralWidget::inform_select(const jvxComponentIdentification& tp, IjvxAccessProperties* propRef)
+myCentralWidget::inform_select(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* propRef)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxApiString astr;
@@ -65,7 +65,7 @@ myCentralWidget::inform_select(const jvxComponentIdentification& tp, IjvxAccessP
 }
 
 void
-myCentralWidget::inform_active(const jvxComponentIdentification& tp, IjvxAccessProperties* propRef)
+myCentralWidget::inform_active(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* propRef)
 {
 	jvxApiString astr;
 	JVX_MAINCENTRAL_CLASSNAME::inform_active(tp, propRef);
@@ -103,7 +103,7 @@ myCentralWidget::inform_active(const jvxComponentIdentification& tp, IjvxAccessP
 
 
 void 
-myCentralWidget::inform_inactive(const jvxComponentIdentification& tp, IjvxAccessProperties* propRef)
+myCentralWidget::inform_inactive(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* propRef)
 {
 #ifndef JVX_COMPILE_REMOTE_CONTROL
 	JVX_MAIN_CENTRAL_TREE_WIDGET_INACTIVE(propRef, propertyTreeWidget);

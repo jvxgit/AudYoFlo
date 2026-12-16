@@ -12,7 +12,7 @@ private:
 	// CjvxSignalProcessingDeviceDeploy* theDeployer;
 	AYF::IjvxObject* theObjDeployHdl;
 	jvxComponentIdentification theObjDeployId;
-	IjvxDevice* theObjDeployDev;
+	AYF::IjvxDevice* theObjDeployDev;
 	AYF::IjvxProperties* theObjDeployProps;
 	IjvxSignalProcessingDeploy* theObjDeployIf;
 	jvxLinkDataDescriptor_con_params params_receive;

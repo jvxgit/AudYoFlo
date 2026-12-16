@@ -8,7 +8,7 @@
 namespace JVX_PROJECT_NAMESPACE {
 #endif
 
-class CjvxAppFactoryHost : public AYF::CjvxFactoryHostTpl< AYF::CjvxInterfaceHostTpl < IjvxFactoryHost, AYF::CjvxHostInteractionTools<AYF::CjvxHostInteraction> > >
+class CjvxAppFactoryHost : public AYF::CjvxFactoryHostTpl< AYF::CjvxInterfaceHostTpl < AYF::IjvxFactoryHost, AYF::CjvxHostInteractionTools<AYF::CjvxHostInteraction> > >
 {
 public:
 

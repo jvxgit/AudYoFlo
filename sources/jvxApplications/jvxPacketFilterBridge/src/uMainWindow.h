@@ -19,7 +19,7 @@
 #define JVX_DEFAULT_TIMEOUT_PACKET_DELAY_MS 20
 #define JVX_PCAP_NUM_FLDS_QUEUE 5
 
-class uMainWindow: public QMainWindow, public Ui::MainWindow, public IjvxReport, 
+class uMainWindow: public QMainWindow, public Ui::MainWindow, public AYF::IjvxReport, 
 	public JVX_APP_FACTORY_HOST_CLASSNAME
 {
 
@@ -123,10 +123,10 @@ public:
 	virtual void inform_config_read_start(const char* nmfile, jvxHandle* context) override;
 	virtual void inform_config_read_stop(jvxErrorType resRead, const char* nmfile, jvxHandle* context)override;
 
-	virtual void get_configuration_specific_ext(jvxCallManagerConfiguration* callConf, IjvxConfigurationExtender* ext)override;
+	virtual void get_configuration_specific_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigurationExtender* ext)override;
 	virtual void get_configuration_specific(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* cfg, jvxConfigData* data) override;
 	virtual void put_configuration_specific(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* cfg, jvxConfigData* data, const char* fName) override;
-	virtual void put_configuration_specific_ext(jvxCallManagerConfiguration* callConf, IjvxConfigurationExtender* ext) override;
+	virtual void put_configuration_specific_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigurationExtender* ext) override;
 
 	virtual void report_config_file_read_successful(jvxCallManagerConfiguration* callConf, const char* fName) override;
 
@@ -143,7 +143,7 @@ public:
 		jvxPropertyCategoryType cat, jvxSize propId, const jvxComponentIdentification& tpTo,
 		jvxPropertyCallPurpose callpurpose = JVX_PROPERTY_CALL_PURPOSE_NONE_SPECIFIC)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_os_specific(jvxSize commandId, void* context) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION interface_sub_report(IjvxSubReport** subReport) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION interface_sub_report(AYF::IjvxSubReport** subReport) override;
 
 	void closeEvent(QCloseEvent* event);
 	

@@ -4,7 +4,7 @@ void
 uMainWindow::start_process()
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxSequencer* sequencer = NULL;
+	AYF::IjvxSequencer* sequencer = NULL;
 	jvxSize num = 0;
 	res = this->involvedComponents.theHost.hHost->request_hidden_interface(JVX_INTERFACE_SEQUENCER, reinterpret_cast<jvxHandle**>(&sequencer));
 	if((res == JVX_NO_ERROR) && sequencer)
@@ -12,7 +12,7 @@ uMainWindow::start_process()
 		if(sequencerStruct.extTrigger)
 		{
 			JVX_GET_TICKCOUNT_US_SETREF(sequencerStruct.tStamp);
-			res = sequencer->run_process(200, static_cast<IjvxSequencer_report*>(this), -1, true);
+			res = sequencer->run_process(200, static_cast<AYF::IjvxSequencer_report*>(this), -1, true);
 			sequencerStruct.runtime.theTimer = new QTimer(this);
 			connect(sequencerStruct.runtime.theTimer, SIGNAL(timeout()), this, SLOT(timerExpired()));
 			sequencerStruct.runtime.theTimer->start(200);
@@ -20,7 +20,7 @@ uMainWindow::start_process()
 		}
 		else
 		{
-			res = sequencer->run_process(200, static_cast<IjvxSequencer_report*>(this), -1, false);
+			res = sequencer->run_process(200, static_cast<AYF::IjvxSequencer_report*>(this), -1, false);
 			sequencerStruct.runtime.externalTrigger = false;
 		}
 		if(res != JVX_NO_ERROR)
@@ -39,7 +39,7 @@ void
 uMainWindow::stop_process()
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxSequencer* sequencer = NULL;
+	AYF::IjvxSequencer* sequencer = NULL;
 	jvxSize num = 0;
 	res = this->involvedComponents.theHost.hHost->request_hidden_interface(JVX_INTERFACE_SEQUENCER, reinterpret_cast<jvxHandle**>(&sequencer));
 	if((res == JVX_NO_ERROR) && sequencer)
@@ -57,7 +57,7 @@ jvxErrorType
 uMainWindow::wait_for_process_stop()
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxSequencer* sequencer = NULL;
+	AYF::IjvxSequencer* sequencer = NULL;
 	jvxSize num = 0;
 	res = this->involvedComponents.theHost.hHost->request_hidden_interface(JVX_INTERFACE_SEQUENCER, reinterpret_cast<jvxHandle**>(&sequencer));
 	if((res == JVX_NO_ERROR) && sequencer)
@@ -262,7 +262,7 @@ void
 uMainWindow::timerExpired()
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxSequencer* sequencer = NULL;
+	AYF::IjvxSequencer* sequencer = NULL;
 	jvxInt64 tStamp = JVX_GET_TICKCOUNT_US_GET(sequencerStruct.tStamp);
 	res = this->involvedComponents.theHost.hHost->request_hidden_interface(JVX_INTERFACE_SEQUENCER, reinterpret_cast<jvxHandle**>(&sequencer));
 	if((res == JVX_NO_ERROR) && sequencer)
@@ -282,7 +282,7 @@ uMainWindow::updateStateSequencer_inThread(jvxUInt64 event_mask, int sequenceId,
 	if(event_mask == JVX_SEQUENCER_EVENT_PROCESS_TERMINATED)
 	{
 		jvxErrorType res = JVX_NO_ERROR;
-		IjvxSequencer* sequencer = NULL;
+		AYF::IjvxSequencer* sequencer = NULL;
 		jvxSize num = 0;
 		res = this->involvedComponents.theHost.hHost->request_hidden_interface(JVX_INTERFACE_SEQUENCER, reinterpret_cast<jvxHandle**>(&sequencer));
 		if((res == JVX_NO_ERROR) && sequencer)
@@ -318,7 +318,7 @@ uMainWindow::updateStateSequencer_outThread(jvxUInt64 event_mask, int sequenceId
 	
 	// Do some specific stuff during sequencer update
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxSequencer* sequencer = NULL;
+	AYF::IjvxSequencer* sequencer = NULL;
 	jvxSize num = 0;
 	res = this->involvedComponents.theHost.hHost->request_hidden_interface(JVX_INTERFACE_SEQUENCER, reinterpret_cast<jvxHandle**>(&sequencer));
 	if((res == JVX_NO_ERROR) && sequencer)

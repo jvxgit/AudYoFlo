@@ -150,7 +150,7 @@ CjvxHostInteraction::_remove_external_component(CjvxObject* meObj, AYF::IjvxObje
 }
 
 jvxErrorType
-CjvxHostInteraction::_set_external_report_target(CjvxObject* meObj, IjvxReport* theHdl)
+CjvxHostInteraction::_set_external_report_target(CjvxObject* meObj, AYF::IjvxReport* theHdl)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxState stat = JVX_STATE_NONE;
@@ -168,7 +168,7 @@ CjvxHostInteraction::_set_external_report_target(CjvxObject* meObj, IjvxReport* 
 }
 
 jvxErrorType
-CjvxHostInteraction::_set_external_report_on_config(CjvxObject* meObj, IjvxReportOnConfig* theHdl)
+CjvxHostInteraction::_set_external_report_on_config(CjvxObject* meObj, AYF::IjvxReportOnConfig* theHdl)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxState stat = JVX_STATE_NONE;
@@ -186,7 +186,7 @@ CjvxHostInteraction::_set_external_report_on_config(CjvxObject* meObj, IjvxRepor
 }
 
 jvxErrorType
-CjvxHostInteraction::_add_external_report_state_switch(IjvxReportStateSwitch* theHdl, const char* tag)
+CjvxHostInteraction::_add_external_report_state_switch(AYF::IjvxReportStateSwitch* theHdl, const char* tag)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	oneEntryReportStateSwitch newElm;
@@ -205,7 +205,7 @@ CjvxHostInteraction::_add_external_report_state_switch(IjvxReportStateSwitch* th
 }
 
 jvxErrorType
-CjvxHostInteraction::_remove_external_report_state_switch(IjvxReportStateSwitch* theHdl)
+CjvxHostInteraction::_remove_external_report_state_switch(AYF::IjvxReportStateSwitch* theHdl)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	auto elm = _common_set_host.registeredStateSwitchHandlers.find(theHdl);
@@ -1168,7 +1168,7 @@ CjvxHostInteraction::_report_boot_complete(jvxBool isComplete)
 }
 
 jvxErrorType
-CjvxHostInteraction::_add_external_factory(IjvxExternalModuleFactory* oneModFactory)
+CjvxHostInteraction::_add_external_factory(AYF::IjvxExternalModuleFactory* oneModFactory)
 {
 	auto elm = extModuleFactories.find(oneModFactory);
 	if (elm == extModuleFactories.end())
@@ -1182,7 +1182,7 @@ CjvxHostInteraction::_add_external_factory(IjvxExternalModuleFactory* oneModFact
 }
 
 jvxErrorType
-CjvxHostInteraction::_remove_external_factory(IjvxExternalModuleFactory* oneModFactory)
+CjvxHostInteraction::_remove_external_factory(AYF::IjvxExternalModuleFactory* oneModFactory)
 {
 	auto elm = extModuleFactories.find(oneModFactory);
 	if (elm == extModuleFactories.end())
@@ -1194,7 +1194,7 @@ CjvxHostInteraction::_remove_external_factory(IjvxExternalModuleFactory* oneModF
 }
 
 jvxErrorType
-CjvxHostInteraction::_trigger_external_factory(IjvxExternalModuleFactory* oneModFactory, jvxBool isInvite)
+CjvxHostInteraction::_trigger_external_factory(AYF::IjvxExternalModuleFactory* oneModFactory, jvxBool isInvite)
 {
 	for (auto elm : extModuleFactories)
 	{

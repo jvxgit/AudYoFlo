@@ -247,8 +247,8 @@ uMainWindow::reopen_config(QString fName, bool allowOverlayOnly_config)
 		}
 #endif
 
-		res = this->boot_configure(&errMess, static_cast<AYF::IjvxCommandLine*>(&commLine), static_cast<IjvxReport*>(this),
-			static_cast<IjvxReportOnConfig*>(this), static_cast<IjvxReportStateSwitch*>(this), NULL);
+		res = this->boot_configure(&errMess, static_cast<AYF::IjvxCommandLine*>(&commLine), static_cast<AYF::IjvxReport*>(this),
+			static_cast<AYF::IjvxReportOnConfig*>(this), static_cast<AYF::IjvxReportStateSwitch*>(this), NULL);
 		if (res != JVX_NO_ERROR)
 		{
 			this->fatalStop("Fatal Error", errMess.c_str());
@@ -319,7 +319,7 @@ uMainWindow::reopen_config(QString fName, bool allowOverlayOnly_config)
 }
 
 void
-uMainWindow::get_configuration_specific_ext(jvxCallManagerConfiguration* callConf, IjvxConfigurationExtender* cfgExt)
+uMainWindow::get_configuration_specific_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigurationExtender* cfgExt)
 {
 	jvxValue val;
 	if (callConf->configModeFlags & JVX_CONFIG_MODE_FULL)
@@ -453,7 +453,7 @@ uMainWindow::put_configuration_specific(jvxCallManagerConfiguration* callConf, A
 }
 
 void
-uMainWindow::put_configuration_specific_ext(jvxCallManagerConfiguration* callConf, IjvxConfigurationExtender* cfgExt)
+uMainWindow::put_configuration_specific_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigurationExtender* cfgExt)
 {
 	jvxConfigSectionTypes secTp;
 	jvxErrorType res = JVX_NO_ERROR;

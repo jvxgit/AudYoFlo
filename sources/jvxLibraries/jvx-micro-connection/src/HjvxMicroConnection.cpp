@@ -60,7 +60,7 @@ HjvxMicroConnection::activate_connection(
 		dbg_hint = "MicroConnection-" + nmprocess;
 		oneInvolvedObject newElm;
 		JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<AYF::IjvxObject*>(this), mioconn,
-			static_cast<IjvxConnectionMaster*>(this), dbg_hint.c_str());
+			static_cast<AYF::IjvxConnectionMaster*>(this), dbg_hint.c_str());
 		JVX_ACTIVATE_DEFAULT_ONE_CONNECTOR_MASTER(static_cast<AYF::CjvxObject*>(this), mastern);
 
 		AYF::CjvxObject::_initialize(href);
@@ -146,7 +146,7 @@ HjvxMicroConnection::activate_connection(
 			
 			if (master && mocon && micon)
 			{
-				IjvxDataConnectionProcess* theProc = NULL;
+				AYF::IjvxDataConnectionProcess* theProc = NULL;
 				JVX_CONNECTION_FEEDBACK_TYPE_DEFINE(fdb);
 				res = theConnections->create_connection_process(nmprocess.c_str(), &uId_process, interceptors, false, false, false, idProcDepends);
 				if (res != JVX_NO_ERROR)
@@ -257,7 +257,7 @@ HjvxMicroConnection::activate_connection(
 		jvxBool all_connectors_ok = true;
 
 		JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<AYF::IjvxObject*>(this), mioconn,
-			static_cast<IjvxConnectionMaster*>(this), dbg_hint.c_str());
+			static_cast<AYF::IjvxConnectionMaster*>(this), dbg_hint.c_str());
 		JVX_ACTIVATE_DEFAULT_ONE_CONNECTOR_MASTER(static_cast<AYF::CjvxObject*>(this), mioconn);
 
 		AYF::CjvxObject::_initialize(href);
@@ -355,7 +355,7 @@ HjvxMicroConnection::activate_connection(
 
 			if (master && mocon && micon)
 			{
-				IjvxDataConnectionProcess* theProc = NULL;
+				AYF::IjvxDataConnectionProcess* theProc = NULL;
 				JVX_CONNECTION_FEEDBACK_TYPE_DEFINE(fdb);
 				res = theConnections->create_connection_process(nmprocess.c_str(), &uId_process, interceptors, false, false, false, idProcDepends);
 				if (res != JVX_NO_ERROR)
@@ -461,7 +461,7 @@ HjvxMicroConnection::activate_connection(
 
 	if (theConnections == NULL)
 	{
-		JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<AYF::IjvxObject*>(this), "default", static_cast<IjvxConnectionMaster*>(this));
+		JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<AYF::IjvxObject*>(this), "default", static_cast<AYF::IjvxConnectionMaster*>(this));
 		JVX_ACTIVATE_DEFAULT_ONE_CONNECTOR_MASTER(static_cast<CjvxObject*>(this), "default");
 
 		CjvxObject::_initialize(href);
@@ -547,7 +547,7 @@ HjvxMicroConnection::activate_connection(
 
 			if (master && mocon && micon)
 			{
-				IjvxDataConnectionProcess* theProc = NULL;
+				AYF::IjvxDataConnectionProcess* theProc = NULL;
 				JVX_CONNECTION_FEEDBACK_TYPE_DEFINE(fdb);
 				res = theConnections->create_connection_process(nmprocess.c_str(), &uId_process, interceptors);
 				if (res != JVX_NO_ERROR)
@@ -617,7 +617,7 @@ HjvxMicroConnection::connect_connection(
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	JVX_CONNECTION_FEEDBACK_TYPE_DEFINE(fdb);
-	IjvxDataConnectionProcess* theProc = NULL;
+	AYF::IjvxDataConnectionProcess* theProc = NULL;
 	if (theConnections)
 	{
 		typeConnection = connTypeArg;
@@ -677,7 +677,7 @@ HjvxMicroConnection::disconnect_connection()
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	JVX_CONNECTION_FEEDBACK_TYPE_DEFINE(fdb);
-	IjvxDataConnectionProcess* theProc = NULL;
+	AYF::IjvxDataConnectionProcess* theProc = NULL;
 	if (theConnections)
 	{
 		// The process may already have been removed if the overall system is being shut down
@@ -737,7 +737,7 @@ jvxErrorType
 HjvxMicroConnection::test_connection(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxDataConnectionProcess* theProc = NULL;
+	AYF::IjvxDataConnectionProcess* theProc = NULL;
 
 	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<AYF::IjvxObject*>(this),
 		_common_set_io_common.descriptor.c_str(),
@@ -902,7 +902,7 @@ HjvxMicroConnection::prepare_connection(jvxBool buffersInPlaceIn, jvxBool buffer
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	JVX_CONNECTION_FEEDBACK_TYPE_DEFINE(fdb);
-	IjvxDataConnectionProcess* theProc = NULL;
+	AYF::IjvxDataConnectionProcess* theProc = NULL;
 	
 	res = AYF::CjvxObject::_prepare();
 	if (res != JVX_NO_ERROR)
@@ -978,7 +978,7 @@ HjvxMicroConnection::start_connection()
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	JVX_CONNECTION_FEEDBACK_TYPE_DEFINE(fdb);
-	IjvxDataConnectionProcess* theProc = NULL;
+	AYF::IjvxDataConnectionProcess* theProc = NULL;
 
 	res = AYF::CjvxObject::_start();
 	if (res != JVX_NO_ERROR)
@@ -1018,7 +1018,7 @@ HjvxMicroConnection::postprocess_connection()
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	JVX_CONNECTION_FEEDBACK_TYPE_DEFINE(fdb);
-	IjvxDataConnectionProcess* theProc = NULL;
+	AYF::IjvxDataConnectionProcess* theProc = NULL;
 
 	res = AYF::CjvxObject::_postprocess();
 	if (res != JVX_NO_ERROR)
@@ -1047,7 +1047,7 @@ HjvxMicroConnection::stop_connection()
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	JVX_CONNECTION_FEEDBACK_TYPE_DEFINE(fdb);
-	IjvxDataConnectionProcess* theProc = NULL;
+	AYF::IjvxDataConnectionProcess* theProc = NULL;
 
 	res = AYF::CjvxObject::_stop();
 	if (res != JVX_NO_ERROR)
@@ -1139,7 +1139,7 @@ HjvxMicroConnection::deactivate_connection()
 jvxErrorType
 HjvxMicroConnection::transfer_forward_connection(jvxLinkDataTransferType tp, jvxHandle* data JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
-	IjvxDataConnectionProcess* theProc = nullptr;
+	AYF::IjvxDataConnectionProcess* theProc = nullptr;
 	jvxErrorType res = theConnections->reference_connection_process_uid(uId_process, &theProc);
 	assert(res == JVX_NO_ERROR);
 
@@ -1498,13 +1498,13 @@ HjvxMicroConnection::connect_chain_master(const jvxChainConnectArguments& args,
 	const jvxLinkDataDescriptor_con_params* init_params JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	res = _activate_master(_common_set_ocon.ocon, static_cast<IjvxConnectionMaster*>(this));
+	res = _activate_master(_common_set_ocon.ocon, static_cast<AYF::IjvxConnectionMaster*>(this));
 	assert(res == JVX_NO_ERROR);
 
 	res = _connect_chain_master(args JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	if (res != JVX_NO_ERROR)
 	{
-		jvxErrorType resL = _deactivate_master(_common_set_ocon.ocon, static_cast<IjvxConnectionMaster*>(this));
+		jvxErrorType resL = _deactivate_master(_common_set_ocon.ocon, static_cast<AYF::IjvxConnectionMaster*>(this));
 		assert(resL == JVX_NO_ERROR);
 	}
 

@@ -16,9 +16,9 @@ public:
 
 	mainCentral_host_ww_log(QWidget* parent);
 
-	void init_submodule(IjvxHost* theHost);
-	void inform_active(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps);
-	void inform_inactive(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps);
+	void init_submodule(AYF::IjvxHost* theHost);
+	void inform_active(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps);
+	void inform_inactive(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps);
 	void inform_update_window(jvxCBitField prio);
 	void inform_update_window_periodic();
 };

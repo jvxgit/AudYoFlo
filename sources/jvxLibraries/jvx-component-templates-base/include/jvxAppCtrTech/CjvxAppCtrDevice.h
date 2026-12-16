@@ -11,10 +11,10 @@
 
 namespace AYF {
 
-class CjvxApplicationControllerDevice: public IjvxDevice, public CjvxDevice, public CjvxObject, 
+class CjvxApplicationControllerDevice: public AYF::IjvxDevice, public CjvxDevice, public CjvxObject, 
 	public AYF::IjvxProperties, public CjvxProperties, 
-	public IjvxSequencerControl, public CjvxSequencerControl, 
-	public IjvxConfiguration, public CjvxApplicationControllerDevice_genpcg
+	public AYF::IjvxSequencerControl, public CjvxSequencerControl, 
+	public AYF::IjvxConfiguration, public CjvxApplicationControllerDevice_genpcg
 {
 protected:
 

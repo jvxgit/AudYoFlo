@@ -94,7 +94,7 @@ class realtimeViewerTDSPlot: public QWidget, public Ui::Form_oneLinearCircPlot, 
 
 public:
 	
-	realtimeViewerTDSPlot(realtimeViewerPlots* parent, IjvxHost* hostRef, AYF::CjvxRealtimeViewer* rtvRef, IjvxReport* report, jvxSize sectionId, jvxSize groupId,
+	realtimeViewerTDSPlot(realtimeViewerPlots* parent, AYF::IjvxHost* hostRef, AYF::CjvxRealtimeViewer* rtvRef, AYF::IjvxReport* report, jvxSize sectionId, jvxSize groupId,
 		jvxComponentIdentification* tpAll);
 	~realtimeViewerTDSPlot();
 

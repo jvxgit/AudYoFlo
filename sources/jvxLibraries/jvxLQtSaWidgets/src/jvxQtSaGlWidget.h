@@ -130,7 +130,7 @@ class CjvxMyGlWidget: public QOpenGLWidget, protected jvxVideoRenderCore_bc
 	//	jvxExternalBuffer* mySwitchBuffer;
 	//} internal_copy;
 
-	IjvxAccessProperties* propRef;
+	AYF::IjvxAccessProperties* propRef;
 	
 	jvx::externalBufferSubType operation_mode;
 	//jvxBool glInitializeWasCalled;
@@ -152,7 +152,7 @@ public:
 
 	void getWidgetReferences(QWidget** myWidgetRef);
 
-	void setConnectLinks(IjvxAccessProperties* propRefIn, ayfGlPropertyConnectCongig* cfgArg, jvx::externalBufferSubType my_operation);
+	void setConnectLinks(AYF::IjvxAccessProperties* propRefIn, ayfGlPropertyConnectCongig* cfgArg, jvx::externalBufferSubType my_operation);
 	void clearConnectLinks();
 
 	jvxErrorType inform_about_to_start(std::function<bool(jvxVideoOverlayConfig& ovlConfig, jvxSize ll)> cb_overlay_update_arg = nullptr);

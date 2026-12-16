@@ -65,7 +65,7 @@ JVX_INTERFACE IjvxQtAcousticMeasurement_process
 public:
 	virtual ~IjvxQtAcousticMeasurement_process() {};
 
-	virtual void init(IjvxQtAcousticMeasurement* refMeasure, IjvxHost* hostRef) = 0;
+	virtual void init(IjvxQtAcousticMeasurement* refMeasure, AYF::IjvxHost* hostRef) = 0;
 	virtual void terminate() = 0;
 	virtual jvxErrorType process_data(jvxMeasurementDataProcessorTask task, jvxHandle* fld, jvxSize tagId) = 0;
 

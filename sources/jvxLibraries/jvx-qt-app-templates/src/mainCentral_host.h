@@ -11,12 +11,12 @@ class mainCentral_host: public QWidget, public mainWindow_UiExtension_host
 {
 
 protected:
-	IjvxHost* theHostRef;
-	IjvxMainWindowControl* mwCtrlRef;
-	IjvxReport* theReport;
+	AYF::IjvxHost* theHostRef;
+	AYF::IjvxMainWindowControl* mwCtrlRef;
+	AYF::IjvxReport* theReport;
 	AYF::IjvxToolsHost* theToolsHost;
 	//std::vector<std::vector<jvx_propertyReferenceTriple> > theTriples;
-	std::vector<std::vector<IjvxAccessProperties*> > thePropReferenes;
+	std::vector<std::vector<AYF::IjvxAccessProperties*> > thePropReferenes;
 	jvxSize num_flat_slots_init;
 	jvxBool seq_started;
 	jvx::propertyAddress::CjvxPropertyAddressDescriptor ident;
@@ -30,11 +30,11 @@ public:
 
 	mainCentral_host(QWidget* parent);
 
-	virtual void init_submodule(IjvxHost* theHost) override;
+	virtual void init_submodule(AYF::IjvxHost* theHost) override;
 
 	virtual void get_reference_feature(jvxHandle** priv) override;
 
-	virtual void init_extend_specific_widgets(IjvxMainWindowControl* ctrl, AYF::IjvxQtSpecificWidget_report* rep_spec_widgets)override;
+	virtual void init_extend_specific_widgets(AYF::IjvxMainWindowControl* ctrl, AYF::IjvxQtSpecificWidget_report* rep_spec_widgets)override;
 
 	virtual void terminate_extend_specific_widgets() override;
 
@@ -54,13 +54,13 @@ public:
 		const jvxComponentIdentification& tpTo,
 		jvxPropertyCallPurpose purp) override;
 
-	virtual void inform_select(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps) override;
+	virtual void inform_select(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps) override;
 
-	virtual void inform_active(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps) override;
+	virtual void inform_active(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps) override;
 
-	virtual void inform_inactive(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps) override;
+	virtual void inform_inactive(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps) override;
 
-	virtual void inform_unselect(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps) override;
+	virtual void inform_unselect(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps) override;
 
 	virtual void inform_sequencer_started() override;
 
@@ -106,7 +106,7 @@ public:
 	virtual jvxSize request_number_flat_slots_init();
 	virtual jvxSize transform_type_location_to_flat_slot(const jvxComponentIdentification& tp);
 
-	IjvxAccessProperties* thePropertyReferences(const jvxComponentIdentification& tp)
+	AYF::IjvxAccessProperties* thePropertyReferences(const jvxComponentIdentification& tp)
 	{
 		jvxSize flat_slot = transform_type_location_to_flat_slot(tp);
 		assert(flat_slot < num_flat_slots_init);

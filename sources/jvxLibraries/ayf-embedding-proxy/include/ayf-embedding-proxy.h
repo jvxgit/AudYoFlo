@@ -19,7 +19,7 @@ enum class ayfHostBindingType
 };
 
 typedef jvxErrorType(*ayf_register_object_host_fptr)(const char* nm, jvxApiString& nmAsRegistered, AYF::IjvxObject* regMe,
-	IjvxMinHost** hostOnReturn, AYF::IjvxConfigProcessor** cfgOnReturn);
+	AYF::IjvxMinHost** hostOnReturn, AYF::IjvxConfigProcessor** cfgOnReturn);
 typedef jvxErrorType(*ayf_unregister_object_host_fptr)(AYF::IjvxObject* regMe);
 typedef jvxErrorType(*ayf_load_config_content_fptr)(AYF::IjvxObject* priObj, jvxConfigData** datOnReturn, const char* fName);
 typedef jvxErrorType(*ayf_release_config_content_fptr)(AYF::IjvxObject* priObj, jvxConfigData* datOnReturn);
@@ -28,10 +28,10 @@ typedef jvxErrorType(*ayf_detach_component_module_fptr)(const char* nm, AYF::Ijv
 typedef jvxErrorType(*ayf_forward_text_command_fptr)(const char* command, AYF::IjvxObject* priObj, jvxApiString& astr);
 
 typedef jvxErrorType(*ayf_register_factory_host_fptr)(const char* nm, jvxApiString& nmAsRegistered,
-	IjvxExternalModuleFactory* regMe, int argc, const char* argv[]);
-typedef jvxErrorType(*ayf_unregister_factory_host_fptr)(IjvxExternalModuleFactory* regMe);
-typedef jvxErrorType(*ayf_load_config_content_factory_host_fptr)(IjvxExternalModuleFactory* regObj, jvxConfigData** datOnReturn, const char* fName);
-typedef jvxErrorType(*ayf_release_config_content_factory_host_fptr)(IjvxExternalModuleFactory* regObj, jvxConfigData* datOnReturn);
+	AYF::IjvxExternalModuleFactory* regMe, int argc, const char* argv[]);
+typedef jvxErrorType(*ayf_unregister_factory_host_fptr)(AYF::IjvxExternalModuleFactory* regMe);
+typedef jvxErrorType(*ayf_load_config_content_factory_host_fptr)(AYF::IjvxExternalModuleFactory* regObj, jvxConfigData** datOnReturn, const char* fName);
+typedef jvxErrorType(*ayf_release_config_content_factory_host_fptr)(AYF::IjvxExternalModuleFactory* regObj, jvxConfigData* datOnReturn);
 
 class ayfHostBindingReferences
 {

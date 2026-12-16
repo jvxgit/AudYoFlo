@@ -16,7 +16,7 @@
 
 #define JVX_PIXEL_SIZE_FONTS_PLOT_AXIS 8
 
-class CjvxQtMeasureAudio_ir : public QWidget, public Ui::widget_measureAudio, public IjvxQtMeasureAudio_ir, public IjvxConfigurationExtender_report
+class CjvxQtMeasureAudio_ir : public QWidget, public Ui::widget_measureAudio, public IjvxQtMeasureAudio_ir, public AYF::IjvxConfigurationExtender_report
 {
 	typedef struct
 	{
@@ -52,9 +52,9 @@ private:
 
 	Q_OBJECT
 
-	IjvxHost* theHost;
+	AYF::IjvxHost* theHost;
 
-	IjvxAccessProperties* propRef;
+	AYF::IjvxAccessProperties* propRef;
 	//jvx_propertyReferenceTriple theTripleAuN;
 
 	jvxBool seqRunning;
@@ -94,19 +94,19 @@ private:
 	CjvxQtMeasureAudio_ir(QWidget* parent);
 
 	~CjvxQtMeasureAudio_ir();
-	virtual void init(IjvxHost* theHost, jvxCBitField mode = 0, jvxHandle* specPtr = NULL, AYF::IjvxQtSpecificWidget_report* bwd = NULL)override;
+	virtual void init(AYF::IjvxHost* theHost, jvxCBitField mode = 0, jvxHandle* specPtr = NULL, AYF::IjvxQtSpecificWidget_report* bwd = NULL)override;
 
 	virtual void getMyQWidget(QWidget** retWidget, jvxSize id)override;
 
 	virtual void terminate()override;
 
-	virtual jvxErrorType addPropertyReference(IjvxAccessProperties* propRef, const std::string&  prefixArg = "", const std::string&  identifierArg = "") override;
+	virtual jvxErrorType addPropertyReference(AYF::IjvxAccessProperties* propRef, const std::string&  prefixArg = "", const std::string&  identifierArg = "") override;
 
 	virtual void activate()override;
 
 	virtual void deactivate()override;
 
-	virtual jvxErrorType removePropertyReference(IjvxAccessProperties* propRef )override;
+	virtual jvxErrorType removePropertyReference(AYF::IjvxAccessProperties* propRef )override;
 
 	virtual void processing_started()override;
 

@@ -5,7 +5,7 @@ namespace AYF {
 
 jvxErrorType
 CjvxComponentHost::static_local_select(AYF::IjvxHiddenInterface* theHinterface,
-	IjvxCoreStateMachine* theObjectSm,
+	AYF::IjvxCoreStateMachine* theObjectSm,
 	AYF::IjvxObject* theObject,
 	const jvxComponentIdentification& tpId,
 	AYF::IjvxObject* theOwner)
@@ -26,7 +26,7 @@ CjvxComponentHost::static_local_select(AYF::IjvxHiddenInterface* theHinterface,
 jvxErrorType
 CjvxComponentHost::static_local_unselect(AYF::IjvxHiddenInterface* theHinterface,
 	AYF::IjvxObject* theObject, const jvxComponentIdentification& tpIdOld,
-	IjvxCoreStateMachine* theObjectSm, jvxComponentType tpRemapped)
+	AYF::IjvxCoreStateMachine* theObjectSm, jvxComponentType tpRemapped)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	assert(theObjectSm);
@@ -91,8 +91,8 @@ CjvxComponentHost::_number_components_system(const jvxComponentIdentification& t
 	}
 	if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 	{
-		std::vector<oneObjType<IjvxNode>>::iterator elmIt_ep;
-		elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
+		std::vector<oneObjType<AYF::IjvxNode>>::iterator elmIt_ep;
+		elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
 
 		if (elmIt_ep != _common_set_types.registeredNodeTypes.end())
 		{
@@ -102,8 +102,8 @@ CjvxComponentHost::_number_components_system(const jvxComponentIdentification& t
 	}
 	if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 	{
-		std::vector<oneObjType<IjvxSimpleComponent>>::iterator elmIt_si;
-		elmIt_si = jvx_findItemSelectorInList_one<oneObjType<IjvxSimpleComponent>, jvxComponentType>(_common_set_types.registeredSimpleTypes, tp.tp, 0);
+		std::vector<oneObjType<AYF::IjvxSimpleComponent>>::iterator elmIt_si;
+		elmIt_si = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxSimpleComponent>, jvxComponentType>(_common_set_types.registeredSimpleTypes, tp.tp, 0);
 
 		if (elmIt_si != _common_set_types.registeredSimpleTypes.end())
 		{
@@ -174,8 +174,8 @@ CjvxComponentHost::_name_component_system(const jvxComponentIdentification& tp, 
 	}
 	if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 	{
-		std::vector<oneObjType<IjvxNode>>::iterator elmIt_ep;
-		elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
+		std::vector<oneObjType<AYF::IjvxNode>>::iterator elmIt_ep;
+		elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
 
 		if (elmIt_ep != _common_set_types.registeredNodeTypes.end())
 		{
@@ -200,8 +200,8 @@ CjvxComponentHost::_name_component_system(const jvxComponentIdentification& tp, 
 	}
 	if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 	{
-		std::vector<oneObjType<IjvxSimpleComponent>>::iterator elmIt_si;
-		elmIt_si = jvx_findItemSelectorInList_one<oneObjType<IjvxSimpleComponent>, jvxComponentType>(_common_set_types.registeredSimpleTypes, tp.tp, 0);
+		std::vector<oneObjType<AYF::IjvxSimpleComponent>>::iterator elmIt_si;
+		elmIt_si = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxSimpleComponent>, jvxComponentType>(_common_set_types.registeredSimpleTypes, tp.tp, 0);
 
 		if (elmIt_si != _common_set_types.registeredSimpleTypes.end())
 		{
@@ -286,8 +286,8 @@ CjvxComponentHost::_description_component_system(const jvxComponentIdentificatio
 	}
 	if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 	{
-		std::vector<oneObjType<IjvxNode>>::iterator elmIt_ep;
-		elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
+		std::vector<oneObjType<AYF::IjvxNode>>::iterator elmIt_ep;
+		elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
 
 		if (elmIt_ep != _common_set_types.registeredNodeTypes.end())
 		{
@@ -325,8 +325,8 @@ CjvxComponentHost::_description_component_system(const jvxComponentIdentificatio
 	}
 	if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 	{
-		std::vector<oneObjType<IjvxSimpleComponent>>::iterator elmIt_si;
-		elmIt_si = jvx_findItemSelectorInList_one<oneObjType<IjvxSimpleComponent>, jvxComponentType>(_common_set_types.registeredSimpleTypes, tp.tp, 0);
+		std::vector<oneObjType<AYF::IjvxSimpleComponent>>::iterator elmIt_si;
+		elmIt_si = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxSimpleComponent>, jvxComponentType>(_common_set_types.registeredSimpleTypes, tp.tp, 0);
 
 		if (elmIt_si != _common_set_types.registeredSimpleTypes.end())
 		{
@@ -400,8 +400,8 @@ CjvxComponentHost::_descriptor_component_system(const jvxComponentIdentification
 	}
 	if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 	{
-		std::vector<oneObjType<IjvxNode>>::iterator elmIt_ep;
-		elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
+		std::vector<oneObjType<AYF::IjvxNode>>::iterator elmIt_ep;
+		elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
 
 		if (elmIt_ep != _common_set_types.registeredNodeTypes.end())
 		{
@@ -426,8 +426,8 @@ CjvxComponentHost::_descriptor_component_system(const jvxComponentIdentification
 	}
 	if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 	{
-		std::vector<oneObjType<IjvxSimpleComponent>>::iterator elmIt_si;
-		elmIt_si = jvx_findItemSelectorInList_one<oneObjType<IjvxSimpleComponent>, jvxComponentType>(_common_set_types.registeredSimpleTypes, tp.tp, 0);
+		std::vector<oneObjType<AYF::IjvxSimpleComponent>>::iterator elmIt_si;
+		elmIt_si = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxSimpleComponent>, jvxComponentType>(_common_set_types.registeredSimpleTypes, tp.tp, 0);
 
 		if (elmIt_si != _common_set_types.registeredSimpleTypes.end())
 		{
@@ -507,8 +507,8 @@ CjvxComponentHost::_module_reference_component_system(const jvxComponentIdentifi
 	}
 	if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 	{
-		std::vector<oneObjType<IjvxNode>>::iterator elmIt_ep;
-		elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
+		std::vector<oneObjType<AYF::IjvxNode>>::iterator elmIt_ep;
+		elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
 
 		if (elmIt_ep != _common_set_types.registeredNodeTypes.end())
 		{
@@ -534,8 +534,8 @@ CjvxComponentHost::_module_reference_component_system(const jvxComponentIdentifi
 	}
 	if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 	{
-		std::vector<oneObjType<IjvxSimpleComponent>>::iterator elmIt_si;
-		elmIt_si = jvx_findItemSelectorInList_one<oneObjType<IjvxSimpleComponent>, jvxComponentType>(_common_set_types.registeredSimpleTypes, tp.tp, 0);
+		std::vector<oneObjType<AYF::IjvxSimpleComponent>>::iterator elmIt_si;
+		elmIt_si = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxSimpleComponent>, jvxComponentType>(_common_set_types.registeredSimpleTypes, tp.tp, 0);
 
 		if (elmIt_si != _common_set_types.registeredSimpleTypes.end())
 		{
@@ -563,7 +563,7 @@ CjvxComponentHost::_feature_class_component_system(const jvxComponentIdentificat
 	jvxErrorType res = JVX_ERROR_ELEMENT_NOT_FOUND;
 	jvxSize num = 0;
 	jvxState stat = JVX_STATE_NONE;
-	IjvxDevice* dev = NULL;
+	AYF::IjvxDevice* dev = NULL;
 
 	std::vector<oneTechnologyType>::iterator elmIt_tech;
 	elmIt_tech = jvx_findItemSelectorInList_one<oneTechnologyType, jvxComponentType>(_common_set_types.registeredTechnologyTypes, tp.tp, 0);
@@ -638,8 +638,8 @@ CjvxComponentHost::_feature_class_component_system(const jvxComponentIdentificat
 	}
 	if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 	{
-		std::vector<oneObjType<IjvxNode>>::iterator elmIt_ep;
-		elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
+		std::vector<oneObjType<AYF::IjvxNode>>::iterator elmIt_ep;
+		elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
 
 		if (elmIt_ep != _common_set_types.registeredNodeTypes.end())
 		{
@@ -665,8 +665,8 @@ CjvxComponentHost::_feature_class_component_system(const jvxComponentIdentificat
 	}
 	if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 	{
-		std::vector<oneObjType<IjvxSimpleComponent>>::iterator elmIt_si;
-		elmIt_si = jvx_findItemSelectorInList_one<oneObjType<IjvxSimpleComponent>, jvxComponentType>(_common_set_types.registeredSimpleTypes, tp.tp, 0);
+		std::vector<oneObjType<AYF::IjvxSimpleComponent>>::iterator elmIt_si;
+		elmIt_si = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxSimpleComponent>, jvxComponentType>(_common_set_types.registeredSimpleTypes, tp.tp, 0);
 
 		if (elmIt_si != _common_set_types.registeredSimpleTypes.end())
 		{
@@ -714,7 +714,7 @@ CjvxComponentHost::_role_component_system(jvxComponentType tp,
 	jvxErrorType res = JVX_ERROR_ELEMENT_NOT_FOUND;
 	jvxSize num = 0;
 	jvxState stat = JVX_STATE_NONE;
-	IjvxDevice* dev = NULL;
+	AYF::IjvxDevice* dev = NULL;
 
 	if (parentTp)
 	{
@@ -764,8 +764,8 @@ CjvxComponentHost::_role_component_system(jvxComponentType tp,
 	}
 	if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 	{
-		std::vector<oneObjType<IjvxNode>>::iterator elmIt_ep;
-		elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp, 0);
+		std::vector<oneObjType<AYF::IjvxNode>>::iterator elmIt_ep;
+		elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp, 0);
 
 		if (elmIt_ep != _common_set_types.registeredNodeTypes.end())
 		{
@@ -778,8 +778,8 @@ CjvxComponentHost::_role_component_system(jvxComponentType tp,
 	}
 	if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 	{
-		std::vector<oneObjType<IjvxSimpleComponent>>::iterator elmIt_si;
-		elmIt_si = jvx_findItemSelectorInList_one<oneObjType<IjvxSimpleComponent>, jvxComponentType>(_common_set_types.registeredSimpleTypes, tp, 0);
+		std::vector<oneObjType<AYF::IjvxSimpleComponent>>::iterator elmIt_si;
+		elmIt_si = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxSimpleComponent>, jvxComponentType>(_common_set_types.registeredSimpleTypes, tp, 0);
 
 		if (elmIt_si != _common_set_types.registeredSimpleTypes.end())
 		{
@@ -831,7 +831,7 @@ CjvxComponentHost::_number_slots_component_system(const jvxComponentIdentificati
 	jvxErrorType res = JVX_ERROR_ELEMENT_NOT_FOUND;
 	jvxSize num = 0;
 	jvxState stat = JVX_STATE_NONE;
-	IjvxDevice* dev = NULL;
+	AYF::IjvxDevice* dev = NULL;
 
 	if (szSlots_current)
 	{
@@ -926,8 +926,8 @@ CjvxComponentHost::_number_slots_component_system(const jvxComponentIdentificati
 	}
 	if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 	{
-		std::vector<oneObjType<IjvxNode>>::iterator elmIt_ep;
-		elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
+		std::vector<oneObjType<AYF::IjvxNode>>::iterator elmIt_ep;
+		elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
 
 		if (elmIt_ep != _common_set_types.registeredNodeTypes.end())
 		{
@@ -952,8 +952,8 @@ CjvxComponentHost::_number_slots_component_system(const jvxComponentIdentificati
 	}
 	if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 	{
-		std::vector<oneObjType<IjvxSimpleComponent>>::iterator elmIt_si;
-		elmIt_si = jvx_findItemSelectorInList_one<oneObjType<IjvxSimpleComponent>, jvxComponentType>(_common_set_types.registeredSimpleTypes, tp.tp, 0);
+		std::vector<oneObjType<AYF::IjvxSimpleComponent>>::iterator elmIt_si;
+		elmIt_si = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxSimpleComponent>, jvxComponentType>(_common_set_types.registeredSimpleTypes, tp.tp, 0);
 
 		if (elmIt_si != _common_set_types.registeredSimpleTypes.end())
 		{
@@ -1008,7 +1008,7 @@ CjvxComponentHost::_number_slots_component_system(const jvxComponentIdentificati
 				int slotidmax = -1;
 				for (jvxSize i = 0; i < num; i++)
 				{
-					IjvxDataConnectionProcess* conProc = NULL;
+					AYF::IjvxDataConnectionProcess* conProc = NULL;
 					AYF::IjvxObject* objRef = NULL;
 					jvxComponentIdentification tp;
 					datConns->reference_connection_process(i, &conProc);
@@ -1048,7 +1048,7 @@ CjvxComponentHost::_number_slots_component_system(const jvxComponentIdentificati
 				int slotidmax = -1;
 				for (jvxSize i = 0; i < num; i++)
 				{
-					IjvxDataConnectionGroup* conGrp = NULL;
+					AYF::IjvxDataConnectionGroup* conGrp = NULL;
 					AYF::IjvxObject* objRef = NULL;
 					jvxComponentIdentification tp;
 					datConns->reference_connection_group(i, &conGrp);
@@ -1183,8 +1183,8 @@ CjvxComponentHost::_module_reference_selected_component(const jvxComponentIdenti
 	}
 	if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 	{
-		std::vector<oneObjType<IjvxNode>>::iterator elmIt_ep;
-		elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
+		std::vector<oneObjType<AYF::IjvxNode>>::iterator elmIt_ep;
+		elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
 
 		if (elmIt_ep != _common_set_types.registeredNodeTypes.end())
 		{
@@ -1211,8 +1211,8 @@ CjvxComponentHost::_module_reference_selected_component(const jvxComponentIdenti
 	}
 	if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 	{
-		std::vector<oneObjType<IjvxSimpleComponent>>::iterator elmIt_si;
-		elmIt_si = jvx_findItemSelectorInList_one<oneObjType<IjvxSimpleComponent>, jvxComponentType>(_common_set_types.registeredSimpleTypes, tp.tp, 0);
+		std::vector<oneObjType<AYF::IjvxSimpleComponent>>::iterator elmIt_si;
+		elmIt_si = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxSimpleComponent>, jvxComponentType>(_common_set_types.registeredSimpleTypes, tp.tp, 0);
 
 		if (elmIt_si != _common_set_types.registeredSimpleTypes.end())
 		{
@@ -1270,7 +1270,7 @@ CjvxComponentHost::_module_reference_selected_component(const jvxComponentIdenti
 				res = JVX_NO_ERROR;
 				jvxSize num = 0;
 				jvxSize i;
-				IjvxDataConnectionProcess* conProc = NULL;
+				AYF::IjvxDataConnectionProcess* conProc = NULL;
 				jvxComponentIdentification tpComp;
 
 				datConns->number_connections_process(&num);
@@ -1298,7 +1298,7 @@ CjvxComponentHost::_module_reference_selected_component(const jvxComponentIdenti
 				res = JVX_NO_ERROR;
 				jvxSize num = 0;
 				jvxSize i;
-				IjvxDataConnectionGroup* conGrp = NULL;
+				AYF::IjvxDataConnectionGroup* conGrp = NULL;
 				jvxComponentIdentification tpComp;
 
 				datConns->number_connections_group(&num);
@@ -1391,8 +1391,8 @@ CjvxComponentHost::_description_selected_component(const jvxComponentIdentificat
 	}
 	if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 	{
-		std::vector<oneObjType<IjvxNode>>::iterator elmIt_ep;
-		elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
+		std::vector<oneObjType<AYF::IjvxNode>>::iterator elmIt_ep;
+		elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
 
 		if (elmIt_ep != _common_set_types.registeredNodeTypes.end())
 		{
@@ -1419,8 +1419,8 @@ CjvxComponentHost::_description_selected_component(const jvxComponentIdentificat
 	}
 	if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 	{
-		std::vector<oneObjType<IjvxSimpleComponent>>::iterator elmIt_si;
-		elmIt_si = jvx_findItemSelectorInList_one<oneObjType<IjvxSimpleComponent>, jvxComponentType>(_common_set_types.registeredSimpleTypes, tp.tp, 0);
+		std::vector<oneObjType<AYF::IjvxSimpleComponent>>::iterator elmIt_si;
+		elmIt_si = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxSimpleComponent>, jvxComponentType>(_common_set_types.registeredSimpleTypes, tp.tp, 0);
 
 		if (elmIt_si != _common_set_types.registeredSimpleTypes.end())
 		{
@@ -1461,7 +1461,7 @@ CjvxComponentHost::_description_selected_component(const jvxComponentIdentificat
 		{
 			jvxSize num = 0;
 			jvxSize i;
-			IjvxDataConnectionProcess* conProc = NULL;
+			AYF::IjvxDataConnectionProcess* conProc = NULL;
 			jvxComponentIdentification tpComp;
 			if (datConns)
 			{
@@ -1485,7 +1485,7 @@ CjvxComponentHost::_description_selected_component(const jvxComponentIdentificat
 		{
 			jvxSize num = 0;
 			jvxSize i;
-			IjvxDataConnectionGroup* conGrp = NULL;
+			AYF::IjvxDataConnectionGroup* conGrp = NULL;
 			jvxComponentIdentification tpComp;
 			if (datConns)
 			{
@@ -1582,8 +1582,8 @@ CjvxComponentHost::_descriptor_selected_component(const jvxComponentIdentificati
 	}
 	if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 	{
-		std::vector<oneObjType<IjvxNode>>::iterator elmIt_ep;
-		elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
+		std::vector<oneObjType<AYF::IjvxNode>>::iterator elmIt_ep;
+		elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
 
 		if (elmIt_ep != _common_set_types.registeredNodeTypes.end())
 		{
@@ -1614,8 +1614,8 @@ CjvxComponentHost::_descriptor_selected_component(const jvxComponentIdentificati
 	}
 	if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 	{
-		std::vector<oneObjType<IjvxSimpleComponent>>::iterator elmIt_si;
-		elmIt_si = jvx_findItemSelectorInList_one<oneObjType<IjvxSimpleComponent>, jvxComponentType>(_common_set_types.registeredSimpleTypes, tp.tp, 0);
+		std::vector<oneObjType<AYF::IjvxSimpleComponent>>::iterator elmIt_si;
+		elmIt_si = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxSimpleComponent>, jvxComponentType>(_common_set_types.registeredSimpleTypes, tp.tp, 0);
 
 		if (elmIt_si != _common_set_types.registeredSimpleTypes.end())
 		{
@@ -1670,7 +1670,7 @@ CjvxComponentHost::_feature_class_selected_component(const jvxComponentIdentific
 	jvxErrorType res = JVX_ERROR_ELEMENT_NOT_FOUND;
 	jvxSize num = 0;
 	jvxState stat = JVX_STATE_NONE;
-	IjvxDevice* dev = NULL;
+	AYF::IjvxDevice* dev = NULL;
 
 	std::vector<oneTechnologyType>::iterator elmIt_tech;
 	elmIt_tech = jvx_findItemSelectorInList_one<oneTechnologyType, jvxComponentType>(_common_set_types.registeredTechnologyTypes, tp.tp, 0);
@@ -1734,8 +1734,8 @@ CjvxComponentHost::_feature_class_selected_component(const jvxComponentIdentific
 	}
 	if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 	{
-		std::vector<oneObjType<IjvxNode>>::iterator elmIt_ep;
-		elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
+		std::vector<oneObjType<AYF::IjvxNode>>::iterator elmIt_ep;
+		elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
 		if (elmIt_ep != _common_set_types.registeredNodeTypes.end())
 		{
 			res = JVX_NO_ERROR;
@@ -1766,8 +1766,8 @@ CjvxComponentHost::_feature_class_selected_component(const jvxComponentIdentific
 	}
 	if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 	{
-		std::vector<oneObjType<IjvxSimpleComponent>>::iterator elmIt_si;
-		elmIt_si = jvx_findItemSelectorInList_one<oneObjType<IjvxSimpleComponent>, jvxComponentType>(_common_set_types.registeredSimpleTypes, tp.tp, 0);
+		std::vector<oneObjType<AYF::IjvxSimpleComponent>>::iterator elmIt_si;
+		elmIt_si = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxSimpleComponent>, jvxComponentType>(_common_set_types.registeredSimpleTypes, tp.tp, 0);
 		if (elmIt_si != _common_set_types.registeredSimpleTypes.end())
 		{
 			res = JVX_NO_ERROR;
@@ -1879,7 +1879,7 @@ CjvxComponentHost::_select_component(jvxComponentIdentification& tp, jvxSize idx
 						if (idx < elmIt_tech->technologyInstances.availableTechnologies.size())
 						{
 							AYF::IjvxObject* theHandle = NULL;
-							IjvxTechnology* theTech = NULL;
+							AYF::IjvxTechnology* theTech = NULL;
 							if (elmIt_tech->technologyInstances.availableTechnologies[idx].common.allowsMultiObjects)
 							{
 								if (elmIt_tech->technologyInstances.selTech[tp.slotid].theHandle_shortcut_tech)
@@ -1910,7 +1910,7 @@ CjvxComponentHost::_select_component(jvxComponentIdentification& tp, jvxSize idx
 								if (res == JVX_NO_ERROR)
 								{
 									AYF::IjvxHiddenInterface* theHinterface = static_cast<AYF::IjvxHiddenInterface*>(theTech);
-									IjvxCoreStateMachine* theObjectSm = static_cast<IjvxCoreStateMachine*>(theTech);
+									AYF::IjvxCoreStateMachine* theObjectSm = static_cast<AYF::IjvxCoreStateMachine*>(theTech);
 									AYF::IjvxObject* theObject = static_cast<AYF::IjvxObject*>(theTech);
 									tp.uId = uid;
 
@@ -2004,7 +2004,7 @@ CjvxComponentHost::_select_component(jvxComponentIdentification& tp, jvxSize idx
 			elmIt_dev = jvx_findItemSelectorInList_one<oneTechnologyType, jvxComponentType>(_common_set_types.registeredTechnologyTypes, tp.tp, 1);
 			if (elmIt_dev != _common_set_types.registeredTechnologyTypes.end())
 			{
-				IjvxDevice* theNewDevice = NULL;
+				AYF::IjvxDevice* theNewDevice = NULL;
 				res = JVX_NO_ERROR;
 				if (tp.slotid < elmIt_dev->technologyInstances.selTech.size())
 				{
@@ -2072,7 +2072,7 @@ CjvxComponentHost::_select_component(jvxComponentIdentification& tp, jvxSize idx
 											uIdInst->obtain_unique_id(&uid, nm.c_str());
 
 										AYF::IjvxHiddenInterface* theHinterface = static_cast<AYF::IjvxHiddenInterface*>(theNewDevice);
-										IjvxCoreStateMachine* theObjectSm = static_cast<IjvxCoreStateMachine*>(theNewDevice);
+										AYF::IjvxCoreStateMachine* theObjectSm = static_cast<AYF::IjvxCoreStateMachine*>(theNewDevice);
 										AYF::IjvxObject* theObject = static_cast<AYF::IjvxObject*>(theNewDevice);
 										tp.uId = uid;
 										prerun_stateswitch(JVX_STATE_SWITCH_SELECT, tp);
@@ -2137,14 +2137,14 @@ CjvxComponentHost::_select_component(jvxComponentIdentification& tp, jvxSize idx
 			}
 			else
 			{ */
-				res = t_select_component<IjvxNode>(_common_set_types.registeredNodeTypes, tp,
+				res = t_select_component<AYF::IjvxNode>(_common_set_types.registeredNodeTypes, tp,
 					idx, theOwner, extend_if_necessary, tpRemap);
 			//}
 		}// 
 
 		if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 		{
-			res = t_select_component<IjvxSimpleComponent>(_common_set_types.registeredSimpleTypes, tp,
+			res = t_select_component<AYF::IjvxSimpleComponent>(_common_set_types.registeredSimpleTypes, tp,
 				idx, theOwner, extend_if_necessary);
 		}// 
 
@@ -2247,8 +2247,8 @@ CjvxComponentHost::_selection_component(const jvxComponentIdentification& tp, jv
 	}
 	if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 	{
-		std::vector<oneObjType<IjvxNode>>::iterator elmIt_ep;
-		elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
+		std::vector<oneObjType<AYF::IjvxNode>>::iterator elmIt_ep;
+		elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
 
 		if (elmIt_ep != _common_set_types.registeredNodeTypes.end())
 		{
@@ -2270,8 +2270,8 @@ CjvxComponentHost::_selection_component(const jvxComponentIdentification& tp, jv
 	}
 	if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 	{
-		std::vector<oneObjType<IjvxSimpleComponent>>::iterator elmIt_si;
-		elmIt_si = jvx_findItemSelectorInList_one<oneObjType<IjvxSimpleComponent>, jvxComponentType>(_common_set_types.registeredSimpleTypes, tp.tp, 0);
+		std::vector<oneObjType<AYF::IjvxSimpleComponent>>::iterator elmIt_si;
+		elmIt_si = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxSimpleComponent>, jvxComponentType>(_common_set_types.registeredSimpleTypes, tp.tp, 0);
 
 		if (elmIt_si != _common_set_types.registeredSimpleTypes.end())
 		{
@@ -2423,7 +2423,7 @@ CjvxComponentHost::_activate_selected_component(const jvxComponentIdentification
 							/*
 							else
 							{
-								_updateAllAfterStateChanged(tp, JVX_STATE_ACTIVE, reinterpret_cast<IjvxHost*>(this));
+								_updateAllAfterStateChanged(tp, JVX_STATE_ACTIVE, reinterpret_cast<AYF::IjvxHost*>(this));
 							}*/
 						}
 						else
@@ -2444,11 +2444,11 @@ CjvxComponentHost::_activate_selected_component(const jvxComponentIdentification
 		}
 		if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 		{
-			res = t_activate_component<IjvxNode>(_common_set_types.registeredNodeTypes, tp);
+			res = t_activate_component<AYF::IjvxNode>(_common_set_types.registeredNodeTypes, tp);
 		}
 		if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 		{
-			res = t_activate_component<IjvxSimpleComponent>(_common_set_types.registeredSimpleTypes, tp);
+			res = t_activate_component<AYF::IjvxSimpleComponent>(_common_set_types.registeredSimpleTypes, tp);
 		}
 		if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 		{
@@ -2573,8 +2573,8 @@ CjvxComponentHost::_is_ready_selected_component(const jvxComponentIdentification
 		}
 		if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 		{
-			std::vector<oneObjType<IjvxNode>>::iterator elmIt_ep;
-			elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
+			std::vector<oneObjType<AYF::IjvxNode>>::iterator elmIt_ep;
+			elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
 
 			if (elmIt_ep != _common_set_types.registeredNodeTypes.end())
 			{
@@ -2619,8 +2619,8 @@ CjvxComponentHost::_is_ready_selected_component(const jvxComponentIdentification
 		}
 		if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 		{
-			std::vector<oneObjType<IjvxSimpleComponent>>::iterator elmIt_si;
-			elmIt_si = jvx_findItemSelectorInList_one<oneObjType<IjvxSimpleComponent>, jvxComponentType>(_common_set_types.registeredSimpleTypes, tp.tp, 0);
+			std::vector<oneObjType<AYF::IjvxSimpleComponent>>::iterator elmIt_si;
+			elmIt_si = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxSimpleComponent>, jvxComponentType>(_common_set_types.registeredSimpleTypes, tp.tp, 0);
 
 			if (elmIt_si != _common_set_types.registeredSimpleTypes.end())
 			{
@@ -2722,8 +2722,8 @@ CjvxComponentHost::_state_selected_component(const jvxComponentIdentification& t
 	}
 	if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 	{
-		std::vector<oneObjType<IjvxNode>>::iterator elmIt_ep;
-		elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
+		std::vector<oneObjType<AYF::IjvxNode>>::iterator elmIt_ep;
+		elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
 
 		if (elmIt_ep != _common_set_types.registeredNodeTypes.end())
 		{
@@ -2746,8 +2746,8 @@ CjvxComponentHost::_state_selected_component(const jvxComponentIdentification& t
 	}
 	if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 	{
-		std::vector<oneObjType<IjvxSimpleComponent>>::iterator elmIt_si;
-		elmIt_si = jvx_findItemSelectorInList_one<oneObjType<IjvxSimpleComponent>, jvxComponentType>(_common_set_types.registeredSimpleTypes, tp.tp, 0);
+		std::vector<oneObjType<AYF::IjvxSimpleComponent>>::iterator elmIt_si;
+		elmIt_si = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxSimpleComponent>, jvxComponentType>(_common_set_types.registeredSimpleTypes, tp.tp, 0);
 
 		if (elmIt_si != _common_set_types.registeredSimpleTypes.end())
 		{
@@ -2962,11 +2962,11 @@ CjvxComponentHost::_deactivate_selected_component(const jvxComponentIdentificati
 		}
 		if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 		{
-			res = t_deactivate_component<IjvxNode>(_common_set_types.registeredNodeTypes, tp);
+			res = t_deactivate_component<AYF::IjvxNode>(_common_set_types.registeredNodeTypes, tp);
 		}
 		if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 		{
-			res = t_deactivate_component<IjvxSimpleComponent>(_common_set_types.registeredSimpleTypes, tp);
+			res = t_deactivate_component<AYF::IjvxSimpleComponent>(_common_set_types.registeredSimpleTypes, tp);
 		}
 		if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 		{
@@ -3031,7 +3031,7 @@ CjvxComponentHost::_unselect_selected_component(jvxComponentIdentification& tp)
 						if (JVX_CHECK_SIZE_SELECTED(elmIt_tech->technologyInstances.selTech[tp.slotid].idSel))
 						{
 							AYF::IjvxHiddenInterface* theHinterface = static_cast<AYF::IjvxHiddenInterface*>(elmIt_tech->technologyInstances.selTech[tp.slotid].theHandle_shortcut_tech);
-							IjvxStateMachine* theObjectSm = static_cast<IjvxStateMachine*>(elmIt_tech->technologyInstances.selTech[tp.slotid].theHandle_shortcut_tech);
+							AYF::IjvxStateMachine* theObjectSm = static_cast<AYF::IjvxStateMachine*>(elmIt_tech->technologyInstances.selTech[tp.slotid].theHandle_shortcut_tech);
 							AYF::IjvxObject* theObject = static_cast<AYF::IjvxObject*>(elmIt_tech->technologyInstances.selTech[tp.slotid].theHandle_shortcut_tech);
 
 							// =========================================================================
@@ -3129,7 +3129,7 @@ CjvxComponentHost::_unselect_selected_component(jvxComponentIdentification& tp)
 						{
 							AYF::IjvxHiddenInterface* theHinterface = static_cast<AYF::IjvxHiddenInterface*>(
 								elmIt_dev->technologyInstances.selTech[tp.slotid].theHandle_shortcut_dev[tp.slotsubid].dev);
-							IjvxStateMachine* theObjectSm = static_cast<IjvxStateMachine*>(elmIt_dev->technologyInstances.selTech[tp.slotid].theHandle_shortcut_dev[tp.slotsubid].dev);
+							AYF::IjvxStateMachine* theObjectSm = static_cast<AYF::IjvxStateMachine*>(elmIt_dev->technologyInstances.selTech[tp.slotid].theHandle_shortcut_dev[tp.slotsubid].dev);
 							AYF::IjvxObject* theObject = static_cast<AYF::IjvxObject*>(elmIt_dev->technologyInstances.selTech[tp.slotid].theHandle_shortcut_dev[tp.slotsubid].dev);
 
 							prerun_stateswitch(JVX_STATE_SWITCH_UNSELECT, tp);
@@ -3199,11 +3199,11 @@ CjvxComponentHost::_unselect_selected_component(jvxComponentIdentification& tp)
 		}
 		if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 		{
-			res = t_unselect_component<IjvxNode>(_common_set_types.registeredNodeTypes, tp);
+			res = t_unselect_component<AYF::IjvxNode>(_common_set_types.registeredNodeTypes, tp);
 		}
 		if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 		{
-			res = t_unselect_component<IjvxSimpleComponent>(_common_set_types.registeredSimpleTypes, tp);
+			res = t_unselect_component<AYF::IjvxSimpleComponent>(_common_set_types.registeredSimpleTypes, tp);
 		}
 
 		if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
@@ -3292,8 +3292,8 @@ CjvxComponentHost::_unique_id_selected_component(const jvxComponentIdentificatio
 	}
 	if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 	{
-		std::vector<oneObjType<IjvxNode>>::iterator elmIt_ep;
-		elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
+		std::vector<oneObjType<AYF::IjvxNode>>::iterator elmIt_ep;
+		elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
 
 		if (elmIt_ep != _common_set_types.registeredNodeTypes.end())
 		{
@@ -3343,7 +3343,7 @@ jvxErrorType
 CjvxComponentHost::_switch_state_component(const jvxComponentIdentification& cpId, jvxStateSwitch sswitch)
 {
 	jvxErrorType res = JVX_ERROR_ELEMENT_NOT_FOUND;
-	IjvxStateMachine* targetObject = nullptr;
+	AYF::IjvxStateMachine* targetObject = nullptr;
 
 	std::vector<oneTechnologyType>::iterator elmIt_tech;
 	elmIt_tech = jvx_findItemSelectorInList_one<oneTechnologyType, jvxComponentType>(_common_set_types.registeredTechnologyTypes, cpId.tp, 0);
@@ -3424,8 +3424,8 @@ CjvxComponentHost::_switch_state_component(const jvxComponentIdentification& cpI
 	}
 	if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 	{
-		std::vector<oneObjType<IjvxNode>>::iterator elmIt_ep;
-		elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, cpId.tp, 0);
+		std::vector<oneObjType<AYF::IjvxNode>>::iterator elmIt_ep;
+		elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, cpId.tp, 0);
 
 		if (elmIt_ep != _common_set_types.registeredNodeTypes.end())
 		{
@@ -3556,8 +3556,8 @@ CjvxComponentHost::_request_hidden_interface_selected_component(const jvxCompone
 			}
 			else
 			{
-				std::vector<oneObjType<IjvxNode>>::iterator elmIt_ep;
-				elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
+				std::vector<oneObjType<AYF::IjvxNode>>::iterator elmIt_ep;
+				elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
 
 				if (elmIt_ep != _common_set_types.registeredNodeTypes.end())
 				{
@@ -3660,8 +3660,8 @@ CjvxComponentHost::_return_hidden_interface_selected_component(const jvxComponen
 			}
 			else
 			{
-				std::vector<oneObjType<IjvxNode>>::iterator elmIt_ep;
-				elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
+				std::vector<oneObjType<AYF::IjvxNode>>::iterator elmIt_ep;
+				elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
 
 				if (elmIt_ep != _common_set_types.registeredNodeTypes.end())
 				{
@@ -3783,8 +3783,8 @@ CjvxComponentHost::_request_object_selected_component(const jvxComponentIdentifi
 		}
 		if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 		{
-			std::vector<oneObjType<IjvxNode>>::iterator elmIt_ep;
-			elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
+			std::vector<oneObjType<AYF::IjvxNode>>::iterator elmIt_ep;
+			elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
 
 			if (elmIt_ep != _common_set_types.registeredNodeTypes.end())
 			{
@@ -3814,8 +3814,8 @@ CjvxComponentHost::_request_object_selected_component(const jvxComponentIdentifi
 		}
 		if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 		{
-			std::vector<oneObjType<IjvxSimpleComponent>>::iterator elmIt_si;
-			elmIt_si = jvx_findItemSelectorInList_one<oneObjType<IjvxSimpleComponent>, jvxComponentType>(_common_set_types.registeredSimpleTypes, tp.tp, 0);
+			std::vector<oneObjType<AYF::IjvxSimpleComponent>>::iterator elmIt_si;
+			elmIt_si = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxSimpleComponent>, jvxComponentType>(_common_set_types.registeredSimpleTypes, tp.tp, 0);
 
 			if (elmIt_si != _common_set_types.registeredSimpleTypes.end())
 			{
@@ -3863,7 +3863,7 @@ CjvxComponentHost::_request_object_selected_component(const jvxComponentIdentifi
 				{
 					jvxSize num = 0;
 					jvxSize i;
-					IjvxDataConnectionProcess* conProc = NULL;
+					AYF::IjvxDataConnectionProcess* conProc = NULL;
 					jvxComponentIdentification tpComp;
 
 					res = JVX_ERROR_ELEMENT_NOT_FOUND;
@@ -3890,7 +3890,7 @@ CjvxComponentHost::_request_object_selected_component(const jvxComponentIdentifi
 				{
 					jvxSize num = 0;
 					jvxSize i;
-					IjvxDataConnectionGroup* conGrp = NULL;
+					AYF::IjvxDataConnectionGroup* conGrp = NULL;
 					jvxComponentIdentification tpComp;
 
 					res = JVX_ERROR_ELEMENT_NOT_FOUND;
@@ -3993,8 +3993,8 @@ CjvxComponentHost::_return_object_selected_component(const jvxComponentIdentific
 		}
 		if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 		{
-			std::vector<oneObjType<IjvxNode>>::iterator elmIt_ep;
-			elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
+			std::vector<oneObjType<AYF::IjvxNode>>::iterator elmIt_ep;
+			elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
 
 			if (elmIt_ep != _common_set_types.registeredNodeTypes.end())
 			{
@@ -4025,8 +4025,8 @@ CjvxComponentHost::_return_object_selected_component(const jvxComponentIdentific
 		}
 		if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 		{
-			std::vector<oneObjType<IjvxSimpleComponent>>::iterator elmIt_si;
-			elmIt_si = jvx_findItemSelectorInList_one<oneObjType<IjvxSimpleComponent>, jvxComponentType>(_common_set_types.registeredSimpleTypes, tp.tp, 0);
+			std::vector<oneObjType<AYF::IjvxSimpleComponent>>::iterator elmIt_si;
+			elmIt_si = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxSimpleComponent>, jvxComponentType>(_common_set_types.registeredSimpleTypes, tp.tp, 0);
 
 			if (elmIt_si != _common_set_types.registeredSimpleTypes.end())
 			{
@@ -4086,7 +4086,7 @@ CjvxComponentHost::_return_object_selected_component(const jvxComponentIdentific
 				{
 					jvxSize num = 0;
 					jvxSize i;
-					IjvxDataConnectionProcess* conProc = NULL;
+					AYF::IjvxDataConnectionProcess* conProc = NULL;
 					jvxComponentIdentification tpComp;
 
 					res = JVX_ERROR_ELEMENT_NOT_FOUND;
@@ -4113,7 +4113,7 @@ CjvxComponentHost::_return_object_selected_component(const jvxComponentIdentific
 				{
 					jvxSize num = 0;
 					jvxSize i;
-					IjvxDataConnectionGroup* conGrp = NULL;
+					AYF::IjvxDataConnectionGroup* conGrp = NULL;
 					jvxComponentIdentification tpComp;
 
 					res = JVX_ERROR_ELEMENT_NOT_FOUND;

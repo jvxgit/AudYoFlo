@@ -61,7 +61,7 @@ CjvxQtMeasureAudio_spectrum::~CjvxQtMeasureAudio_spectrum()
 }
 
 void
-CjvxQtMeasureAudio_spectrum::init(IjvxHost* theHostRef, jvxCBitField mode, jvxHandle* specPtr, AYF::IjvxQtSpecificWidget_report* bwd )
+CjvxQtMeasureAudio_spectrum::init(AYF::IjvxHost* theHostRef, jvxCBitField mode, jvxHandle* specPtr, AYF::IjvxQtSpecificWidget_report* bwd )
 {
 	jvxSize i;
 	this->setupUi(this);
@@ -163,7 +163,7 @@ CjvxQtMeasureAudio_spectrum::terminate()
 }
 
 jvxErrorType
-CjvxQtMeasureAudio_spectrum::addPropertyReference(IjvxAccessProperties* propRefIn, const std::string& prefixArg, const std::string& ident)
+CjvxQtMeasureAudio_spectrum::addPropertyReference(AYF::IjvxAccessProperties* propRefIn, const std::string& prefixArg, const std::string& ident)
 {
 	if (propRef == NULL)
 	{
@@ -192,7 +192,7 @@ CjvxQtMeasureAudio_spectrum::deactivate()
 }
 
 jvxErrorType
-CjvxQtMeasureAudio_spectrum::removePropertyReference(IjvxAccessProperties* propRefIn)
+CjvxQtMeasureAudio_spectrum::removePropertyReference(AYF::IjvxAccessProperties* propRefIn)
 {
 	if (propRef)
 	{

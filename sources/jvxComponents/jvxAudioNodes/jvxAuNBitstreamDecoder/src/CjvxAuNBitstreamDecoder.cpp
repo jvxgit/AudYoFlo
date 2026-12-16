@@ -34,7 +34,7 @@ CjvxAuNBitstreamDecoder::select(AYF::IjvxObject* parent)
 		genBitstreamDecoder_node_select::allocate_all();
 		genBitstreamDecoder_node_select::register_all(this);
 
-		genBitstreamDecoder_node_select::ext_tools_host.ex_interface.ptr = static_cast<IjvxPropertyExtender*>(this);
+		genBitstreamDecoder_node_select::ext_tools_host.ex_interface.ptr = static_cast<AYF::IjvxPropertyExtender*>(this);
 	}
 	return res;
 }
@@ -416,7 +416,7 @@ CjvxAuNBitstreamDecoder::deactivate_decoder()
 // ===================================================================================================
 
 jvxErrorType 
-CjvxAuNBitstreamDecoder::runStateSwitch(jvxStateSwitch ss, IjvxSimpleNode* node, 
+CjvxAuNBitstreamDecoder::runStateSwitch(jvxStateSwitch ss, AYF::IjvxSimpleNode* node, 
 	const char* moduleName, AYF::IjvxObject* theOwner)
 {
 	return JVX_ERROR_UNSUPPORTED;
@@ -429,7 +429,7 @@ CjvxAuNBitstreamDecoder::componentsAboutToConnect()
 }
 
 jvxErrorType 
-CjvxAuNBitstreamDecoder::runTestChainComplete(jvxErrorType lastResult, IjvxSimpleNode* node, const char* moduleName, jvxSize uniqueId)
+CjvxAuNBitstreamDecoder::runTestChainComplete(jvxErrorType lastResult, AYF::IjvxSimpleNode* node, const char* moduleName, jvxSize uniqueId)
 {
 	return JVX_NO_ERROR;
 }

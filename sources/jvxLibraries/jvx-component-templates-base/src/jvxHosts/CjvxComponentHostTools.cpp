@@ -198,7 +198,7 @@ CjvxComponentHostTools::_reference_tool(const jvxComponentIdentification& tp,
 						{
 							if (theObject)
 							{
-								IjvxDevice* theDevice = NULL;
+								AYF::IjvxDevice* theDevice = NULL;
 								_common_set_types.registeredTechnologyTypes[idxSelect].technologyInstances.selTech[tp.slotid].theHandle_shortcut_tech->request_device(filter_id, &theDevice);
 								if (theDevice)
 								{
@@ -247,7 +247,7 @@ CjvxComponentHostTools::_reference_tool(const jvxComponentIdentification& tp,
 						{
 							if (theObject)
 							{
-								IjvxDevice* theDevice = NULL;
+								AYF::IjvxDevice* theDevice = NULL;
 								_common_set_types.registeredTechnologyTypes[idxSelect].technologyInstances.selTech[tp.slotid].theHandle_shortcut_tech->request_device(i, &theDevice);
 								if (theDevice)
 								{
@@ -406,12 +406,12 @@ CjvxComponentHostTools::_reference_tool(const jvxComponentIdentification& tp,
 	// =====================================================================================
 
 	// New template based implementation
-	res = t_reference_tool<IjvxNode>(_common_set_types.registeredNodeTypes,
+	res = t_reference_tool<AYF::IjvxNode>(_common_set_types.registeredNodeTypes,
 		tp, theObject, filter_id, filter_descriptor, filter_stateMask, decider);
 
 	if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 	{
-		res = t_reference_tool<IjvxSimpleComponent>(_common_set_types.registeredSimpleTypes,
+		res = t_reference_tool<AYF::IjvxSimpleComponent>(_common_set_types.registeredSimpleTypes,
 			tp, theObject, filter_id, filter_descriptor, filter_stateMask, decider);
 	}
 
@@ -519,7 +519,7 @@ CjvxComponentHostTools::_return_reference_tool(
 					res = JVX_ERROR_INVALID_ARGUMENT;
 					for (i = 0; i < numDevices; i++)
 					{
-						IjvxDevice* theDevice = NULL;
+						AYF::IjvxDevice* theDevice = NULL;
 						_common_set_types.registeredTechnologyTypes[idxSelect].technologyInstances.selTech[tp.slotid].theHandle_shortcut_tech->request_device(i, &theDevice);
 						if (theObject == static_cast<AYF::IjvxObject*>(theDevice))
 						{
@@ -567,11 +567,11 @@ CjvxComponentHostTools::_return_reference_tool(
 	}
 
 	// For the nodes we only need the type since the object already indicates which instance to release
-	res = t_return_reference_tool<IjvxNode>(_common_set_types.registeredNodeTypes,
+	res = t_return_reference_tool<AYF::IjvxNode>(_common_set_types.registeredNodeTypes,
 		tp.tp, theObject);
 	if (res == JVX_ERROR_ELEMENT_NOT_FOUND)
 	{
-		res = t_return_reference_tool<IjvxSimpleComponent>(_common_set_types.registeredSimpleTypes,
+		res = t_return_reference_tool<AYF::IjvxSimpleComponent>(_common_set_types.registeredSimpleTypes,
 			tp.tp, theObject);
 	}
 

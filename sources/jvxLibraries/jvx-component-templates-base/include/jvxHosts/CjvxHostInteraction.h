@@ -45,8 +45,8 @@ public:
 	jvxComponentType tpRemap = JVX_COMPONENT_UNKNOWN;
 	jvxBool noCfgSave = false;
 	std::string nmExternal;
-	IjvxConnectorFactory* cfac = nullptr;
-	IjvxConnectionMasterFactory* mfac = nullptr;
+	AYF::IjvxConnectorFactory* cfac = nullptr;
+	AYF::IjvxConnectionMasterFactory* mfac = nullptr;
 	oneSelectedObj()
 	{
 		obj = NULL;
@@ -99,14 +99,14 @@ protected:
 	class oneExternalModuleFactory
 	{
 	public:
-		IjvxExternalModuleFactory* theFac;
+		AYF::IjvxExternalModuleFactory* theFac;
 		// What else??
 	};
 
 	class oneEntryReportStateSwitch
 	{
 	public:
-		IjvxReportStateSwitch* ptrReport = nullptr;
+		AYF::IjvxReportStateSwitch* ptrReport = nullptr;
 		std::string tag;
 	};
 
@@ -119,11 +119,11 @@ protected:
 			std::vector<jvxOneComponentModule> availableOtherComponents;
 		} otherComponents;
 
-		IjvxReport* reportUnit;
-		IjvxReportOnConfig* reportOnConfig = nullptr;
+		AYF::IjvxReport* reportUnit;
+		AYF::IjvxReportOnConfig* reportOnConfig = nullptr;
 		
 		//IjvxReportStateSwitch* reportOnStateSwitch = nullptr;
-		std::map<IjvxReportStateSwitch*, oneEntryReportStateSwitch> registeredStateSwitchHandlers;
+		std::map<AYF::IjvxReportStateSwitch*, oneEntryReportStateSwitch> registeredStateSwitchHandlers;
 
 		JVX_THREAD_ID threadId_registered;
 
@@ -156,7 +156,7 @@ protected:
 
 	std::map<AYF::IjvxObject*, std::string> staticModules;
 
-	std::map<IjvxExternalModuleFactory*, oneExternalModuleFactory> extModuleFactories;
+	std::map<AYF::IjvxExternalModuleFactory*, oneExternalModuleFactory> extModuleFactories;
 
 	AYF::IjvxHiddenInterface* hostRefPass = nullptr;
 
@@ -171,16 +171,16 @@ public:
 
 	jvxErrorType _remove_external_component(CjvxObject* meObj, AYF::IjvxObject* theObj);
 
-	jvxErrorType _add_external_factory(IjvxExternalModuleFactory* oneModFactory);
-	jvxErrorType _remove_external_factory(IjvxExternalModuleFactory* oneModFactory);
-	jvxErrorType _trigger_external_factory(IjvxExternalModuleFactory* oneModFactory, jvxBool isInvite);
+	jvxErrorType _add_external_factory(AYF::IjvxExternalModuleFactory* oneModFactory);
+	jvxErrorType _remove_external_factory(AYF::IjvxExternalModuleFactory* oneModFactory);
+	jvxErrorType _trigger_external_factory(AYF::IjvxExternalModuleFactory* oneModFactory, jvxBool isInvite);
 
-	jvxErrorType _add_external_report_state_switch(IjvxReportStateSwitch* theHdl, const char* tag);
-	jvxErrorType _remove_external_report_state_switch(IjvxReportStateSwitch* theHdl);
+	jvxErrorType _add_external_report_state_switch(AYF::IjvxReportStateSwitch* theHdl, const char* tag);
+	jvxErrorType _remove_external_report_state_switch(AYF::IjvxReportStateSwitch* theHdl);
 
-	jvxErrorType _set_external_report_target(CjvxObject* meObj, IjvxReport* theHdl);
+	jvxErrorType _set_external_report_target(CjvxObject* meObj, AYF::IjvxReport* theHdl);
 
-	jvxErrorType _set_external_report_on_config(CjvxObject* meObj, IjvxReportOnConfig* theHdl);
+	jvxErrorType _set_external_report_on_config(CjvxObject* meObj, AYF::IjvxReportOnConfig* theHdl);
 	
 	jvxErrorType _add_external_interface(CjvxObject* meObj, jvxHandle* theHdl, jvxInterfaceType theIFacetype);
 

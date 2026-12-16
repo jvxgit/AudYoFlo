@@ -34,7 +34,7 @@ reference_tool(const jvxComponentIdentification& tp,
 {
 	if (tp == JVX_COMPONENT_HOST)
 	{
-		if (theObject) *theObject = static_cast<IjvxHost*>(this);
+		if (theObject) *theObject = static_cast<AYF::IjvxHost*>(this);
 		return JVX_NO_ERROR;
 	}
 
@@ -48,7 +48,7 @@ return_reference_tool(const jvxComponentIdentification& tp, AYF::IjvxObject* the
 {
 	if (tp == JVX_COMPONENT_HOST)
 	{
-		if (theObject == static_cast<IjvxHost*>(this))
+		if (theObject == static_cast<AYF::IjvxHost*>(this))
 		{
 			return JVX_NO_ERROR;
 		}

@@ -108,8 +108,8 @@ CjvxConsoleHost_be_drivehost::initializeHost()
 			res = involvedComponents.theHost.hHost->return_hidden_interface(JVX_INTERFACE_PROPERTIES, theProps);
 		}
 
-		involvedComponents.theHost.hHost->set_external_report_target(static_cast<IjvxReport*>(this));
-		involvedComponents.theHost.hHost->set_external_report_on_config(static_cast<IjvxReportOnConfig*>(this));
+		involvedComponents.theHost.hHost->set_external_report_target(static_cast<AYF::IjvxReport*>(this));
+		involvedComponents.theHost.hHost->set_external_report_on_config(static_cast<AYF::IjvxReportOnConfig*>(this));
 
 		res = bootup_specific();
 		if (res != JVX_NO_ERROR)

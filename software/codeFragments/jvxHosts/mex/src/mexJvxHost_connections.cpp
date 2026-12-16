@@ -507,7 +507,7 @@ mexJvxHost::add_connection_rule(int nlhs, mxArray* plhs[], int nrhs, const mxArr
 
 			if (parametersOk)
 			{
-				IjvxDataConnections* theDataConnections = NULL;
+				AYF::IjvxDataConnections* theDataConnections = NULL;
 				involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_DATA_CONNECTIONS, reinterpret_cast<jvxHandle**>(&theDataConnections));
 				assert(theDataConnections);
 
@@ -683,7 +683,7 @@ mexJvxHost::check_ready_for_start(int nlhs, mxArray* plhs[], int nrhs, const mxA
 		if (theState == JVX_STATE_ACTIVE)
 		{
 
-			IjvxDataConnections* theDataConnections = NULL;
+			AYF::IjvxDataConnections* theDataConnections = NULL;
 			JVX_CONNECTION_FEEDBACK_TYPE_DEFINE(fdb);
 
 			jvxErrorType res = involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_DATA_CONNECTIONS, reinterpret_cast<jvxHandle**>(&theDataConnections));
@@ -771,9 +771,9 @@ mexJvxHost::return_result_chain_master(int nlhs, mxArray* plhs[], int nrhs, cons
 
 			if (parametersOk)
 			{
-				IjvxDataConnections* theDataConnections = NULL;
-				IjvxDataConnectionProcess* theRef = NULL;
-				IjvxConnectionMaster* theMas = NULL;
+				AYF::IjvxDataConnections* theDataConnections = NULL;
+				AYF::IjvxDataConnectionProcess* theRef = NULL;
+				AYF::IjvxConnectionMaster* theMas = NULL;
 				JVX_CONNECTION_FEEDBACK_TYPE_DEFINE(fdb);
 				jvxBool testOk = false;
 
@@ -923,9 +923,9 @@ mexJvxHost::test_chain_master(int nlhs, mxArray* plhs[], int nrhs, const mxArray
 				
 			if (parametersOk)
 			{
-				IjvxDataConnections* theDataConnections = NULL;
-				IjvxDataConnectionProcess* theRef = NULL;
-				IjvxConnectionMaster* theMas = NULL;
+				AYF::IjvxDataConnections* theDataConnections = NULL;
+				AYF::IjvxDataConnectionProcess* theRef = NULL;
+				AYF::IjvxConnectionMaster* theMas = NULL;
 				JVX_CONNECTION_FEEDBACK_TYPE_DEFINE(fdb);
 				jvxBool testOk = false;
 

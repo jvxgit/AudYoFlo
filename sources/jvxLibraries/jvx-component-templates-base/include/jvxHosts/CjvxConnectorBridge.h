@@ -4,16 +4,16 @@
 namespace AYF {
 
 template <typename T>
-class CjvxConnectorBridge : public IjvxConnectorBridge
+class CjvxConnectorBridge : public AYF::IjvxConnectorBridge
 {
 protected:
 	class oneBridgeElement
 	{
 	public:
-		IjvxOutputConnector* from_conn = nullptr;
-		IjvxInputConnector* to_conn = nullptr;
-		IjvxOutputConnectorSelect* from_select = nullptr;
-		IjvxInputConnectorSelect* to_select = nullptr;
+		AYF::IjvxOutputConnector* from_conn = nullptr;
+		AYF::IjvxInputConnector* to_conn = nullptr;
+		AYF::IjvxOutputConnectorSelect* from_select = nullptr;
+		AYF::IjvxInputConnectorSelect* to_select = nullptr;
 		jvxSize from_idTrigger = JVX_SIZE_UNSELECTED;
 		jvxSize to_idTrigger = JVX_SIZE_UNSELECTED;
 		oneBridgeElement()
@@ -55,8 +55,8 @@ protected:
 	oneBridgeDefinition _common_set_conn_bridge;
 
 public:
-	CjvxConnectorBridge(IjvxOutputConnectorSelect* from, 
-		IjvxInputConnectorSelect* to, T* parent, 
+	CjvxConnectorBridge(AYF::IjvxOutputConnectorSelect* from, 
+		AYF::IjvxInputConnectorSelect* to, T* parent, 
 		const std::string& nm, 
 		jvxBool dedThread, jvxBool 
 		boostThread, 
@@ -96,7 +96,7 @@ public:
 		_common_set_conn_bridge.uId_to = uid_to;
 	};
 
-	jvxBool check_exist(IjvxOutputConnectorSelect* from, IjvxInputConnectorSelect* to)
+	jvxBool check_exist(AYF::IjvxOutputConnectorSelect* from, AYF::IjvxInputConnectorSelect* to)
 	{
 		if ((from != NULL) && (from != NULL))
 		{
@@ -115,7 +115,7 @@ public:
 		return false;
 	}
 	
-	jvxErrorType init(IjvxConnectionMaster* master, IjvxDataConnectionCommon* ass_connection_common)
+	jvxErrorType init(AYF::IjvxConnectionMaster* master, AYF::IjvxDataConnectionCommon* ass_connection_common)
 	{
 		jvxErrorType res = JVX_NO_ERROR;
 		
@@ -123,14 +123,14 @@ public:
 		std::cout << "+++++++++++++++++++++++++++++ " << std::endl;
 		std::cout << "Bridge <" << _common_set_conn_bridge.name << ">" << std::endl;
 		std::cout << "++ connect from " << std::flush;
-		std::cout << JVX_DISPLAY_CONNECTOR(static_cast<IjvxCommonConnector*>(_common_set_conn_bridge.theLink.from)) << std::endl;
+		std::cout << JVX_DISPLAY_CONNECTOR(static_cast<AYF::IjvxCommonConnector*>(_common_set_conn_bridge.theLink.from)) << std::endl;
 #endif
 
 		// Default case: just use the connector as it is
 		_common_set_conn_bridge.theLink.from_conn = _common_set_conn_bridge.theLink.from_select->reference_ocon();
 
 		// The pointer may be overridden
-		res = _common_set_conn_bridge.theLink.from_select->select_connect_ocon(static_cast<IjvxConnectorBridge*>(this), master, ass_connection_common,
+		res = _common_set_conn_bridge.theLink.from_select->select_connect_ocon(static_cast<AYF::IjvxConnectorBridge*>(this), master, ass_connection_common,
 			&_common_set_conn_bridge.theLink.from_conn);
 		if(res != JVX_NO_ERROR)
 		{
@@ -139,14 +139,14 @@ public:
 
 #ifdef JVX_DATACONNECTIONS_VERBOSE
 		std::cout << "++ to " << std::flush;
-		std::cout << JVX_DISPLAY_CONNECTOR(static_cast<IjvxCommonConnector*>(_common_set_conn_bridge.theLink.to)) << std::endl;
+		std::cout << JVX_DISPLAY_CONNECTOR(static_cast<AYF::IjvxCommonConnector*>(_common_set_conn_bridge.theLink.to)) << std::endl;
 		std::cout << "+++++++++++++++++++++++++++++ " << std::endl;
 #endif	
 		// Default case: just use the connector as it is
 		_common_set_conn_bridge.theLink.to_conn = _common_set_conn_bridge.theLink.to_select->reference_icon();
 
 		// The pointer may be overridden
-		_common_set_conn_bridge.theLink.to_select->select_connect_icon(static_cast<IjvxConnectorBridge*>(this), master, ass_connection_common,
+		_common_set_conn_bridge.theLink.to_select->select_connect_icon(static_cast<AYF::IjvxConnectorBridge*>(this), master, ass_connection_common,
 			&_common_set_conn_bridge.theLink.to_conn);
 		if(res == JVX_NO_ERROR)
 		{
@@ -164,12 +164,12 @@ public:
 		std::cout << "+++++++++++++++++++++++++++++ " << std::endl;
 		std::cout << "Bridge <" << _common_set_conn_bridge.name << ">" << std::endl;
 		std::cout << "++ disconnect connection from " << std::flush;
-		std::cout << JVX_DISPLAY_CONNECTOR(static_cast<IjvxCommonConnector*>(_common_set_conn_bridge.theLink.from));
+		std::cout << JVX_DISPLAY_CONNECTOR(static_cast<AYF::IjvxCommonConnector*>(_common_set_conn_bridge.theLink.from));
 #endif
 		assert(_common_set_conn_bridge.refCnt_from == 0);
 		assert(_common_set_conn_bridge.refCnt_to == 0);
 
-		res = _common_set_conn_bridge.theLink.from_select->unselect_connect_ocon(static_cast<IjvxConnectorBridge*>(this),
+		res = _common_set_conn_bridge.theLink.from_select->unselect_connect_ocon(static_cast<AYF::IjvxConnectorBridge*>(this),
 			_common_set_conn_bridge.theLink.from_conn);
 		if(res != JVX_NO_ERROR)
 		{
@@ -181,11 +181,11 @@ public:
 
 #ifdef JVX_DATACONNECTIONS_VERBOSE
 		std::cout << "++ to " << std::flush;
-		std::cout << JVX_DISPLAY_CONNECTOR(static_cast<IjvxCommonConnector*>(_common_set_conn_bridge.theLink.to));
+		std::cout << JVX_DISPLAY_CONNECTOR(static_cast<AYF::IjvxCommonConnector*>(_common_set_conn_bridge.theLink.to));
 		std::cout << "+++++++++++++++++++++++++++++ " << std::endl;
 #endif
 		// WARNING: _common_set_conn_bridge.theLink.to_origin may be NULL if from connector select failed
-		res = _common_set_conn_bridge.theLink.to_select->unselect_connect_icon(static_cast<IjvxConnectorBridge*>(this),
+		res = _common_set_conn_bridge.theLink.to_select->unselect_connect_icon(static_cast<AYF::IjvxConnectorBridge*>(this),
 			_common_set_conn_bridge.theLink.to_conn);
 		if (res != JVX_NO_ERROR)
 		{
@@ -218,7 +218,7 @@ public:
 		return JVX_NO_ERROR;
 	};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION reference_connect_to(IjvxInputConnector** theToRef)override
+	virtual jvxErrorType JVX_CALLINGCONVENTION reference_connect_to(AYF::IjvxInputConnector** theToRef)override
 	{
 		if(_common_set_conn_bridge.theLink.to_conn)
 		{
@@ -231,7 +231,7 @@ public:
 		}
 		return JVX_ERROR_WRONG_STATE;
 	};
-	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_connect_to(IjvxInputConnector* theToRef)override
+	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_connect_to(AYF::IjvxInputConnector* theToRef)override
 	{
 		if(_common_set_conn_bridge.theLink.to_conn == theToRef)
 		{
@@ -242,7 +242,7 @@ public:
 		return JVX_ERROR_INVALID_ARGUMENT;
 	};
 		
-	virtual jvxErrorType JVX_CALLINGCONVENTION reference_connect_from(IjvxOutputConnector** theFromRef)override
+	virtual jvxErrorType JVX_CALLINGCONVENTION reference_connect_from(AYF::IjvxOutputConnector** theFromRef)override
 	{
 		if(_common_set_conn_bridge.theLink.from_conn)
 		{
@@ -256,7 +256,7 @@ public:
 		return JVX_ERROR_WRONG_STATE;
 	};
 	
-	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_connect_from(IjvxOutputConnector* theFromRef)override
+	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_connect_from(AYF::IjvxOutputConnector* theFromRef)override
 	{
 		if(_common_set_conn_bridge.theLink.from_conn == theFromRef)
 		{
@@ -272,7 +272,7 @@ public:
 	{
 		jvxConfigData* datTmp = NULL;
 		jvxConfigData* datSubTmp = NULL;
-		IjvxConnectorFactory* conFac = NULL;
+		AYF::IjvxConnectorFactory* conFac = NULL;
 		jvxComponentIdentification tpId = JVX_COMPONENT_UNKNOWN;
 		jvxApiString strMF, strCo;
 		jvxValue val;
@@ -387,13 +387,13 @@ public:
 		return JVX_NO_ERROR;
 	};
 
-	void icon_trig_id(IjvxInputConnector** icon, jvxSize* trigId)
+	void icon_trig_id(AYF::IjvxInputConnector** icon, jvxSize* trigId)
 	{
 		if (icon) *icon = _common_set_conn_bridge.theLink.to_conn;
 		if(trigId) *trigId = _common_set_conn_bridge.theLink.to_idTrigger;
 	}
 
-	void ocon_trig_id(IjvxOutputConnector** ocon, jvxSize* trigId)
+	void ocon_trig_id(AYF::IjvxOutputConnector** ocon, jvxSize* trigId)
 	{
 		if (ocon) *ocon = _common_set_conn_bridge.theLink.from_conn;
 		if (trigId) *trigId = _common_set_conn_bridge.theLink.from_idTrigger;

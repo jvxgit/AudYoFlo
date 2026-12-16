@@ -54,7 +54,7 @@ CjvxQtMixMatrix::~CjvxQtMixMatrix()
 }
 
 void
-CjvxQtMixMatrix::init(IjvxHost* theHostRef, jvxCBitField mode , jvxHandle* specPtr, AYF::IjvxQtSpecificWidget_report* bwd)
+CjvxQtMixMatrix::init(AYF::IjvxHost* theHostRef, jvxCBitField mode , jvxHandle* specPtr, AYF::IjvxQtSpecificWidget_report* bwd)
 {
 	this->setupUi(this);
 	theHost = theHostRef;
@@ -101,7 +101,7 @@ CjvxQtMixMatrix::terminate()
 }
 
 jvxErrorType
-CjvxQtMixMatrix::addPropertyReference(IjvxAccessProperties* propRefIn, const std::string& prefixArg, const std::string& identArg)
+CjvxQtMixMatrix::addPropertyReference(AYF::IjvxAccessProperties* propRefIn, const std::string& prefixArg, const std::string& identArg)
 {
 	std::string propDescr;
 	jvxData valD;
@@ -184,7 +184,7 @@ CjvxQtMixMatrix::deactivate()
 }
 
 jvxErrorType
-CjvxQtMixMatrix::removePropertyReference(IjvxAccessProperties* propRefIn)
+CjvxQtMixMatrix::removePropertyReference(AYF::IjvxAccessProperties* propRefIn)
 {
 	if (propRef)
 	{

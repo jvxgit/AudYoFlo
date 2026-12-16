@@ -11,7 +11,7 @@ uMainWindow::bootup_specific()
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxErrorType resL = JVX_NO_ERROR;
 
-	IjvxConfigurationLine* theConfigLines = NULL;
+	AYF::IjvxConfigurationLine* theConfigLines = NULL;
 
 	res = this->involvedComponents.theHost.hHost->request_hidden_interface(JVX_INTERFACE_CONFIGURATIONLINE, reinterpret_cast<jvxHandle**>(&theConfigLines));
 	if((res == JVX_NO_ERROR) && theConfigLines)
@@ -34,7 +34,7 @@ uMainWindow::bootup_specific()
 	/*
 	* Add the types to be handled by host 
 	*/
-	IjvxHostTypeHandler* theTypeHandler = NULL;
+	AYF::IjvxHostTypeHandler* theTypeHandler = NULL;
 	res = this->involvedComponents.theHost.hHost->request_hidden_interface(JVX_INTERFACE_HOSTTYPEHANDLER, reinterpret_cast<jvxHandle**>(&theTypeHandler));
 	if((res == JVX_NO_ERROR) && theTypeHandler)
 	{

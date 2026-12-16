@@ -1,6 +1,6 @@
 #include "jvx.h"
 
-jvxErrorType jvx_getReferencePropertiesObject(IjvxHost* theHost, jvx_propertyReferenceTriple* theTriple, const jvxComponentIdentification& tp)
+jvxErrorType jvx_getReferencePropertiesObject(AYF::IjvxHost* theHost, jvx_propertyReferenceTriple* theTriple, const jvxComponentIdentification& tp)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxErrorType resL = JVX_NO_ERROR;
@@ -16,26 +16,26 @@ jvxErrorType jvx_getReferencePropertiesObject(IjvxHost* theHost, jvx_propertyRef
 			switch(tp.tp)
 			{
 			case JVX_COMPONENT_HOST:
-				resL = ((IjvxHost*)theTriple->theHdl)->request_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle**>(&theTriple->theProps));
+				resL = ((AYF::IjvxHost*)theTriple->theHdl)->request_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle**>(&theTriple->theProps));
 				break;
 
 #include "codeFragments/components/Hjvx_caseStatement_technologies.h"
-				resL = ((IjvxTechnology*)theTriple->theHdl)->request_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle**>(&theTriple->theProps));
+				resL = ((AYF::IjvxTechnology*)theTriple->theHdl)->request_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle**>(&theTriple->theProps));
 				break;
 #include "codeFragments/components/Hjvx_caseStatement_devices.h"
-				resL = ((IjvxDevice*)theTriple->theHdl)->request_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle**>(&theTriple->theProps));
+				resL = ((AYF::IjvxDevice*)theTriple->theHdl)->request_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle**>(&theTriple->theProps));
 				break;
 #include "codeFragments/components/Hjvx_caseStatement_nodes.h"
-				resL = ((IjvxNode*)theTriple->theHdl)->request_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle**>(&theTriple->theProps));
+				resL = ((AYF::IjvxNode*)theTriple->theHdl)->request_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle**>(&theTriple->theProps));
 				break;
 			case JVX_COMPONENT_PROCESSING_PROCESS:
-				resL = ((IjvxDataConnectionProcess*)theTriple->theHdl)->request_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle**>(&theTriple->theProps));
+				resL = ((AYF::IjvxDataConnectionProcess*)theTriple->theHdl)->request_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle**>(&theTriple->theProps));
 				break;
 			case JVX_COMPONENT_PROCESSING_GROUP:
-				resL = ((IjvxDataConnectionGroup*)theTriple->theHdl)->request_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle**>(&theTriple->theProps));
+				resL = ((AYF::IjvxDataConnectionGroup*)theTriple->theHdl)->request_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle**>(&theTriple->theProps));
 				break;
 			case JVX_COMPONENT_SYSTEM_AUTOMATION:
-				resL = ((IjvxSimpleComponent*)theTriple->theHdl)->request_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle**>(&theTriple->theProps));
+				resL = ((AYF::IjvxSimpleComponent*)theTriple->theHdl)->request_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle**>(&theTriple->theProps));
 				break;
 			default:
 				resL = JVX_ERROR_ELEMENT_NOT_FOUND;
@@ -62,7 +62,7 @@ jvxErrorType jvx_getReferencePropertiesObject(IjvxHost* theHost, jvx_propertyRef
 	return(res);
 }
 
-jvxErrorType jvx_returnReferencePropertiesObject(IjvxHost* theHost, jvx_propertyReferenceTriple* theTriple, const jvxComponentIdentification& tp)
+jvxErrorType jvx_returnReferencePropertiesObject(AYF::IjvxHost* theHost, jvx_propertyReferenceTriple* theTriple, const jvxComponentIdentification& tp)
 {
 	jvxErrorType res = JVX_ERROR_INVALID_ARGUMENT;
 	if(theTriple->theObj)
@@ -74,29 +74,29 @@ jvxErrorType jvx_returnReferencePropertiesObject(IjvxHost* theHost, jvx_property
 				switch(tp.tp)
 				{
 				case JVX_COMPONENT_HOST:
-					((IjvxHost*)theTriple->theHdl)->return_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle*>(theTriple->theProps));
+					((AYF::IjvxHost*)theTriple->theHdl)->return_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle*>(theTriple->theProps));
 					res = JVX_NO_ERROR;
 					break;
 #include "codeFragments/components/Hjvx_caseStatement_technologies.h"
-					((IjvxTechnology*)theTriple->theHdl)->return_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle*>(theTriple->theProps));
+					((AYF::IjvxTechnology*)theTriple->theHdl)->return_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle*>(theTriple->theProps));
 					res = JVX_NO_ERROR;
 					break;
 #include "codeFragments/components/Hjvx_caseStatement_devices.h"
-					((IjvxDevice*)theTriple->theHdl)->return_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle*>(theTriple->theProps));
+					((AYF::IjvxDevice*)theTriple->theHdl)->return_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle*>(theTriple->theProps));
 					res = JVX_NO_ERROR;
 					break;
 #include "codeFragments/components/Hjvx_caseStatement_nodes.h"
-					((IjvxNode*)theTriple->theHdl)->return_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle*>(theTriple->theProps));
+					((AYF::IjvxNode*)theTriple->theHdl)->return_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle*>(theTriple->theProps));
 					res = JVX_NO_ERROR;
 					break;
 				case JVX_COMPONENT_PROCESSING_PROCESS:
-					res = ((IjvxDataConnectionProcess*)theTriple->theHdl)->return_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle*>(theTriple->theProps));
+					res = ((AYF::IjvxDataConnectionProcess*)theTriple->theHdl)->return_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle*>(theTriple->theProps));
 					break;
 				case JVX_COMPONENT_PROCESSING_GROUP:
-					res = ((IjvxDataConnectionGroup*)theTriple->theHdl)->return_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle*>(theTriple->theProps));
+					res = ((AYF::IjvxDataConnectionGroup*)theTriple->theHdl)->return_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle*>(theTriple->theProps));
 				break;				
 				case JVX_COMPONENT_SYSTEM_AUTOMATION:
-					res = ((IjvxSimpleComponent*)theTriple->theHdl)->return_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle*>(theTriple->theProps));
+					res = ((AYF::IjvxSimpleComponent*)theTriple->theHdl)->return_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle*>(theTriple->theProps));
 					break;
 
 				default:
@@ -114,7 +114,7 @@ jvxErrorType jvx_returnReferencePropertiesObject(IjvxHost* theHost, jvx_property
 }
 
 void
-jvx_findPropertyCategories_filter(std::vector<std::string>& propsCategory, IjvxAccessProperties* theProps, std::string filter)
+jvx_findPropertyCategories_filter(std::vector<std::string>& propsCategory, AYF::IjvxAccessProperties* theProps, std::string filter)
 {
 	jvxSize i, j;
 	jvxSize numP = 0;

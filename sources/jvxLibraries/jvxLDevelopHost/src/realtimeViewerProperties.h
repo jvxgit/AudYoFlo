@@ -27,7 +27,7 @@ class realtimeViewerProperties: public QWidget, public Ui::Form_realtimeViewerPr
 
 public:
 	
-	realtimeViewerProperties(QWidget* parent, AYF::CjvxRealtimeViewer* theRef, IjvxHost* theHostRef, std::string& descr, jvxSize sectionId, IjvxReport* report,
+	realtimeViewerProperties(QWidget* parent, AYF::CjvxRealtimeViewer* theRef, AYF::IjvxHost* theHostRef, std::string& descr, jvxSize sectionId, AYF::IjvxReport* report,
 		jvxComponentIdentification*);
 	~realtimeViewerProperties();
 

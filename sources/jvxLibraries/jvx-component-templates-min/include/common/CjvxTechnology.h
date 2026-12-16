@@ -15,7 +15,7 @@ protected:
 	class oneDeviceWrapper
 	{
 	public:
-		IjvxDevice* hdlDev = nullptr;
+		AYF::IjvxDevice* hdlDev = nullptr;
 		jvxSize refCnt = 0;
 		jvxBool actsAsProxy = false;
 		jvxSize nSubElements = 0;
@@ -49,11 +49,11 @@ public:
 
 	jvxErrorType _module_name_device(jvxSize idx, jvxApiString* fldStr);
 
-	jvxErrorType _request_device(jvxSize idx, IjvxDevice** hdl_onreturn, jvxCBitField requestFlags);
+	jvxErrorType _request_device(jvxSize idx, AYF::IjvxDevice** hdl_onreturn, jvxCBitField requestFlags);
 
-	jvxErrorType _return_device(IjvxDevice* dev);
+	jvxErrorType _return_device(AYF::IjvxDevice* dev);
 
-	jvxErrorType _ident_device(jvxSize* idx, IjvxDevice* dev);
+	jvxErrorType _ident_device(jvxSize* idx, AYF::IjvxDevice* dev);
 
 	jvxErrorType _deactivate_cbxt();
 
@@ -65,7 +65,7 @@ public:
 
 	// ============================================================================
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION on_device_caps_changed(IjvxDevice* dev) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION on_device_caps_changed(AYF::IjvxDevice* dev) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION config_device_set(jvxSize subslotid, const char* txt = nullptr) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION config_device_get(jvxSize subslotid, jvxApiString* astr) override;

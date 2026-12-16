@@ -8,7 +8,7 @@
 
 namespace AYF {
 
-class CjvxApplicationControllerTechnology: public IjvxTechnology, public CjvxTechnology
+class CjvxApplicationControllerTechnology: public AYF::IjvxTechnology, public CjvxTechnology
 	//, public CjvxProperties
 {
 protected:
@@ -29,16 +29,16 @@ public:
 
 	// ======================================================
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION request_device(jvxSize idx, IjvxDevice** dev, jvxCBitField requestReferenceProxy)override
+	virtual jvxErrorType JVX_CALLINGCONVENTION request_device(jvxSize idx, AYF::IjvxDevice** dev, jvxCBitField requestReferenceProxy)override
   {
     return(CjvxTechnology::_request_device(idx, dev, requestReferenceProxy));
   };
-	virtual jvxErrorType JVX_CALLINGCONVENTION return_device(IjvxDevice* dev)override
+	virtual jvxErrorType JVX_CALLINGCONVENTION return_device(AYF::IjvxDevice* dev)override
   {
     return(CjvxTechnology::_return_device(dev));
   };
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION ident_device(jvxSize* idx, IjvxDevice* dev)override
+	virtual jvxErrorType JVX_CALLINGCONVENTION ident_device(jvxSize* idx, AYF::IjvxDevice* dev)override
 	{
 		return(CjvxTechnology::_ident_device(idx, dev));
 	};

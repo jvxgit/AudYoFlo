@@ -34,24 +34,24 @@ public:
 		jvxBool detectLoop;
 		AYF::IjvxObject* object;
 		std::string descriptor;
-		IjvxConnectorFactory* myParent;
+		AYF::IjvxConnectorFactory* myParent;
 		jvxSize myRuntimeId;
-		IjvxDataConnectionCommon* theCommon;
-		IjvxConnectionMaster* theMaster;
-		IjvxConnectorBridge* conBridge;
+		AYF::IjvxDataConnectionCommon* theCommon;
+		AYF::IjvxConnectionMaster* theMaster;
+		AYF::IjvxConnectorBridge* conBridge;
 		jvxSize ctxtId;
 		CjvxCommonNio_report* cbRef;
 	} _common_set_comnio;
-	IjvxConnectionMaster* associatedMaster;
+	AYF::IjvxConnectionMaster* associatedMaster;
 
 public:
-	CjvxCommonNio(jvxSize ctxId, const char* descr, IjvxConnectorFactory* par, CjvxCommonNio_report* report, IjvxConnectionMaster* aM);
+	CjvxCommonNio(jvxSize ctxId, const char* descr, AYF::IjvxConnectorFactory* par, CjvxCommonNio_report* report, AYF::IjvxConnectionMaster* aM);
 	~CjvxCommonNio();
 	virtual jvxErrorType JVX_CALLINGCONVENTION _descriptor_connector(jvxApiString* str);
-	virtual jvxErrorType JVX_CALLINGCONVENTION _parent_factory(IjvxConnectorFactory** my_parent);
+	virtual jvxErrorType JVX_CALLINGCONVENTION _parent_factory(AYF::IjvxConnectorFactory** my_parent);
 };
 
-class CjvxInputConnectorNio : public IjvxInputConnector, public CjvxCommonNio
+class CjvxInputConnectorNio : public AYF::IjvxInputConnector, public CjvxCommonNio
 {
 	friend class CjvxOutputConnectorNio;
 
@@ -66,7 +66,7 @@ protected:
 
 public:
 
-	CjvxInputConnectorNio(jvxSize ctxId, const char* descr, IjvxConnectorFactory* par, CjvxCommonNio_report* report, IjvxConnectionMaster* aM);
+	CjvxInputConnectorNio(jvxSize ctxId, const char* descr, AYF::IjvxConnectorFactory* par, CjvxCommonNio_report* report, AYF::IjvxConnectionMaster* aM);
 	~CjvxInputConnectorNio();
 
 	// =======================================================================================================
@@ -74,13 +74,13 @@ public:
 	// =======================================================================================================
 	
 	virtual jvxErrorType JVX_CALLINGCONVENTION descriptor_connector(jvxApiString* str) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION parent_factory(IjvxConnectorFactory** my_parent) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION parent_factory(AYF::IjvxConnectorFactory** my_parent) override;
 	// =======================================================================================================
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION associated_common_icon(IjvxDataConnectionCommon** ref)override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION select_connect_icon(IjvxConnectorBridge* obj, IjvxConnectionMaster* master,
-		IjvxDataConnectionCommon* ass_connection_common)override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION unselect_connect_icon(IjvxConnectorBridge* bri)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION associated_common_icon(AYF::IjvxDataConnectionCommon** ref)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select_connect_icon(AYF::IjvxConnectorBridge* obj, AYF::IjvxConnectionMaster* master,
+		AYF::IjvxDataConnectionCommon* ass_connection_common)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION unselect_connect_icon(AYF::IjvxConnectorBridge* bri)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION connect_connect_icon(jvxLinkDataDescriptor* theData JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION disconnect_connect_icon(jvxLinkDataDescriptor* theData JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(var))override;
@@ -97,7 +97,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION transfer_forward_icon(jvxLinkDataTransferType tp, jvxHandle*, JVX_CONNECTION_FEEDBACK_TYPE(var))override;
 };
 
-class CjvxOutputConnectorNio : public IjvxOutputConnector, public CjvxCommonNio
+class CjvxOutputConnectorNio : public AYF::IjvxOutputConnector, public CjvxCommonNio
 {
 	friend class CjvxInputConnectorNio;
 protected:
@@ -109,7 +109,7 @@ protected:
 	} _common_set_ocon_nio;
 public:
 
-	CjvxOutputConnectorNio(jvxSize ctxId, const char* descr, IjvxConnectorFactory* par, CjvxCommonNio_report* report, IjvxConnectionMaster* aM);
+	CjvxOutputConnectorNio(jvxSize ctxId, const char* descr, AYF::IjvxConnectorFactory* par, CjvxCommonNio_report* report, AYF::IjvxConnectionMaster* aM);
 
 	// =======================================================================================================
 	jvxErrorType add_reference(CjvxInputConnectorNio*ref);
@@ -117,14 +117,14 @@ public:
 	// =======================================================================================================
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION descriptor_connector(jvxApiString* str)override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION parent_factory(IjvxConnectorFactory** my_parent)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION parent_factory(AYF::IjvxConnectorFactory** my_parent)override;
 	// =======================================================================================================
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION associated_common_ocon(IjvxDataConnectionCommon** ref)override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION select_connect_ocon(IjvxConnectorBridge* obj, IjvxConnectionMaster* master,
-		IjvxDataConnectionCommon* ass_connection_common)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION associated_common_ocon(AYF::IjvxDataConnectionCommon** ref)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select_connect_ocon(AYF::IjvxConnectorBridge* obj, AYF::IjvxConnectionMaster* master,
+		AYF::IjvxDataConnectionCommon* ass_connection_common)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION unselect_connect_ocon()override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION connect_connect_ocon(IjvxConnectionMaster* theMaster JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION connect_connect_ocon(AYF::IjvxConnectionMaster* theMaster JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION disconnect_connect_ocon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION test_connect_ocon(JVX_CONNECTION_FEEDBACK_TYPE(var))override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION prepare_connect_ocon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))override;

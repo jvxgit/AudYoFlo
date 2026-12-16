@@ -11,7 +11,7 @@ extern "C"
 
 #define JVX_INTEGRATE_CRC_REMOTE_CALL
 
-class CjvxRemoteCall: public IjvxRemoteCall, public AYF::IjvxConnection_report, public AYF::CjvxObject
+class CjvxRemoteCall: public AYF::IjvxRemoteCall, public AYF::IjvxConnection_report, public AYF::CjvxObject
 {
 	typedef enum
 	{
@@ -48,7 +48,7 @@ private:
 
 	AYF::IjvxConnection* myConnection;
 	jvxSize portId;
-	IjvxRemoteCall_callback* reportManager;
+	AYF::IjvxRemoteCall_callback* reportManager;
 	jvxSize globalCount;
 	jvxRCOperationMode myMode;
 	jvx_remote_call hdlRemoteCall;
@@ -141,7 +141,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION supportsOperationMode(jvxRCOperationMode mode, jvxBool* doesSupport)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxHiddenInterface* hostRef, AYF::IjvxConnection* theConnection,
-							      jvxRCOperationMode mode, jvxHandle* configStruct, IjvxRemoteCall_callback* backRef)override;
+							      jvxRCOperationMode mode, jvxHandle* configStruct, AYF::IjvxRemoteCall_callback* backRef)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION start(jvxHandle* connectionPrivate, jvxConnectionPrivateTypeEnum whatsthis, jvxSize idPort,
 							 jvxSize preAllocateBytes)override;

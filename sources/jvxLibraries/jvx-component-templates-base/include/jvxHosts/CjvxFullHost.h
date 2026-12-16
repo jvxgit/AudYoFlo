@@ -27,19 +27,19 @@
 		return(JVX_ERROR_THREADING_MISMATCH); \
 	}
 */
-// CjvxConnectionFHost = IjvxDataConnections, CjvxDataConnections, CjvxToolsInterfaceFactory
+// CjvxConnectionFHost = AYF::IjvxDataConnections, CjvxDataConnections, CjvxToolsInterfaceFactory
 // CjvxToolsInterfaceFactory = CjvxDefaultInterfaceFactory, AYF::IjvxToolsHost, AYF::IjvxUniqueId, CjvxUniqueId,
 //			AYF::IjvxProperties, CjvxProperties,
-//			CjvxHostInteraction, IjvxConfiguration, IjvxConfigurationExtender,
+//			CjvxHostInteraction, AYF::IjvxConfiguration, AYF::IjvxConfigurationExtender,
 //			CjvxFactoryHost_genpcg
 
 // ========================================================================================
 
 namespace AYF {
 
-class CjvxFullHost: public CjvxComConHostTpl< CjvxInterfaceHostTplConnections<IjvxHost, CjvxComponentHostTools>>,
-	public IjvxSequencer, public CjvxSequencer,
-	public IjvxPropertyAttach, public IjvxComponentHostExt
+class CjvxFullHost: public CjvxComConHostTpl< CjvxInterfaceHostTplConnections<AYF::IjvxHost, CjvxComponentHostTools>>,
+	public AYF::IjvxSequencer, public CjvxSequencer,
+	public AYF::IjvxPropertyAttach, public AYF::IjvxComponentHostExt
 {
 public:
 
@@ -47,7 +47,7 @@ public:
 	virtual JVX_CALLINGCONVENTION ~CjvxFullHost();
 
 	// ================================================================================================
-	// Interface IjvxCoreStateMachine
+	// Interface AYF::IjvxCoreStateMachine
 	// ================================================================================================
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxHiddenInterface* theOtherHost) override;
@@ -64,7 +64,7 @@ public:
 	// Interface AYF::IjvxHiddenInterface
 	// ====================================================================================
 /*
-* Implemented in <CjvxDefaultInterfaceFactory<IjvxHost> >
+* Implemented in <CjvxDefaultInterfaceFactory<AYF::IjvxHost> >
 * #include "codeFragments/simplify/jvxObjects_simplify.h"
 * #include "codeFragments/simplify/jvxMinHost_simplify.h"
 */
@@ -80,7 +80,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION detach_property_submodule(AYF::IjvxProperties* props) override;
 
 	// ====================================================================================
-	// Interface: IjvxComponentHostExt
+	// Interface: AYF::IjvxComponentHostExt
 	// ====================================================================================
 	jvxErrorType attach_external_component(AYF::IjvxObject* toBeAttached, jvxComponentType cpTpOrig, const char* moduleGroup, const char* registerToken, jvxBool regConnFactory, jvxBool noCfgSave, jvxSize desiredSlotId, jvxSize desiredSlotSubId) override;
 	jvxErrorType detach_external_component(AYF::IjvxObject* toBeDetached, const char* moduleGroup, jvxState statOnLeave) override;
@@ -113,8 +113,8 @@ protected:
 	// Overridden member function CjvxComponentHost
 	jvxErrorType prerun_stateswitch(jvxStateSwitch ss, jvxComponentIdentification tp) override;
 	jvxErrorType postrun_stateswitch(jvxStateSwitch ss, jvxComponentIdentification tp, jvxErrorType res) override;
-	jvxErrorType connection_factory_to_be_added(jvxComponentIdentification tp_activated, IjvxConnectorFactory* add_this, IjvxConnectionMasterFactory* and_this) override;
-	jvxErrorType connection_factory_to_be_removed(jvxComponentIdentification tp_activated, IjvxConnectorFactory* rem_this, IjvxConnectionMasterFactory* and_this) override;
+	jvxErrorType connection_factory_to_be_added(jvxComponentIdentification tp_activated, AYF::IjvxConnectorFactory* add_this, AYF::IjvxConnectionMasterFactory* and_this) override;
+	jvxErrorType connection_factory_to_be_removed(jvxComponentIdentification tp_activated, AYF::IjvxConnectorFactory* rem_this, AYF::IjvxConnectionMasterFactory* and_this) override;
 	jvxState myState() override;
 	void reportErrorDescription(const std::string& descr, jvxBool isWarning = false)override;
 	jvxSize myRegisteredHostId() override;
@@ -123,7 +123,7 @@ protected:
 	// allow global and infinite identifiation as UUIDs do
 	jvxSize myUniqueIdSelf;
 
-	jvxBool process_to_be_controlled_in_sequencer(IjvxDataConnectionProcess* theProc);
+	jvxBool process_to_be_controlled_in_sequencer(AYF::IjvxDataConnectionProcess* theProc);
 
 private:
 

@@ -42,7 +42,7 @@ CjvxAuNTasks::activate()
 	jvxApiString strDescror;
 	jvxBool multInst = false;
 	jvxComponentIdentification tpId;
-	IjvxDataConnections* theConnections = NULL;
+	AYF::IjvxDataConnections* theConnections = NULL;
 	jvxVariant var;
 	jvxApiString apiStr;
 	std::string txt;
@@ -50,7 +50,7 @@ CjvxAuNTasks::activate()
 	if (res == JVX_NO_ERROR)
 	{
 		sec_input = nullptr;
-		IjvxInputConnectorSelect* sec_input_sel = connector_input_name("async-secondary-n");
+		AYF::IjvxInputConnectorSelect* sec_input_sel = connector_input_name("async-secondary-n");
 		if (sec_input_sel)
 		{
 			sec_input = sec_input_sel->reference_icon();
@@ -58,7 +58,7 @@ CjvxAuNTasks::activate()
 		assert(sec_input);
 
 		pri_input = nullptr;
-		IjvxInputConnectorSelect* pri_input_sel = connector_input_name("default");
+		AYF::IjvxInputConnectorSelect* pri_input_sel = connector_input_name("default");
 		if (pri_input_sel)
 		{
 			pri_input = pri_input_sel->reference_icon();
@@ -227,7 +227,7 @@ CjvxAuNTasks::test_connect_icon_ntask(jvxLinkDataDescriptor* theData_in, jvxLink
 
 jvxErrorType
 CjvxAuNTasks::test_connect_ocon_ntask(jvxLinkDataDescriptor* theData_out, jvxSize idCtxt,
-	IjvxInputConnector* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
+	AYF::IjvxInputConnector* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<AYF::IjvxObject*>(this));

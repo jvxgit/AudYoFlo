@@ -215,7 +215,7 @@ CjvxAudioWindowsTechnology::activate_windows_audio_technology()
 
             // Whatever to be done for initialization
             oneDeviceWrapper elm;
-            elm.hdlDev = static_cast<IjvxDevice*>(newDevice);
+            elm.hdlDev = static_cast<AYF::IjvxDevice*>(newDevice);
             _common_tech_set.lstDevices.push_back(elm);
         }
 	}
@@ -284,7 +284,7 @@ CjvxAudioWindowsTechnology::activate_windows_audio_technology()
 
             // Whatever to be done for initialization
             oneDeviceWrapper elm;
-            elm.hdlDev = static_cast<IjvxDevice*>(newDevice);
+            elm.hdlDev = static_cast<AYF::IjvxDevice*>(newDevice);
             _common_tech_set.lstDevices.push_back(elm);
         }
     }

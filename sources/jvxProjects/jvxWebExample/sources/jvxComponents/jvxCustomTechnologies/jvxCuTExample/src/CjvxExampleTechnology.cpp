@@ -38,7 +38,7 @@ CjvxExampleTechnology::activate()
 			_common_set.theModuleName.c_str(), JVX_COMPONENT_ACCESS_SUB_COMPONENT, JVX_COMPONENT_CUSTOM_DEVICE, "", NULL);
 
 		oneDeviceWrapper elm;
-		elm.hdlDev = static_cast<IjvxDevice*>(newDevice);
+		elm.hdlDev = static_cast<AYF::IjvxDevice*>(newDevice);
 		_common_tech_set.lstDevices.push_back(elm);
 	}
 	return res;

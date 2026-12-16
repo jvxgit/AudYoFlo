@@ -14,7 +14,7 @@ namespace AYF {
 
 class CjvxAudioMasterDevice : public CjvxSimpleMasterDevice,
 	public AYF::IjvxProperties, public CjvxProperties,
-	public IjvxConfiguration,
+	public AYF::IjvxConfiguration,
 	public CjvxAudioMasterDevice_genpcg
 {
 protected:
@@ -89,7 +89,7 @@ public:
 	// =====================================================================
 
 	// =======================================================================
-	// Interface IjvxConfiguration
+	// Interface AYF::IjvxConfiguration
 	// =======================================================================
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan,
 		AYF::IjvxConfigProcessor* processor,

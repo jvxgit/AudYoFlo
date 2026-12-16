@@ -7,7 +7,7 @@
 #include "pcg_exports_technology.h"
 
 class CjvxAudioWindowsTechnology : public AYF::CjvxTemplateTechnology<CjvxAudioWindowsDevice>, 
-	public IjvxConfiguration, public genWindows_technology
+	public AYF::IjvxConfiguration, public genWindows_technology
 {
 private:
 	JVX_MUTEX_HANDLE safeAccessConnections;

@@ -20,7 +20,7 @@ public:
 	JVX_CALLINGCONVENTION CjvxNetworkMasterTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE);
 	virtual JVX_CALLINGCONVENTION ~CjvxNetworkMasterTechnology();
 	virtual jvxErrorType initializeUnderlyingConnection() override;
-	virtual IjvxDevice* allocateOneDevice(const char* fldTxt, jvxSize idx) override;
+	virtual AYF::IjvxDevice* allocateOneDevice(const char* fldTxt, jvxSize idx) override;
 };
 
 #ifdef JVX_PROJECT_NAMESPACE

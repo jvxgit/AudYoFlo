@@ -132,8 +132,8 @@ namespace CayfAutomationModules
 		{
 		};
 
-		jvxErrorType activate(IjvxReport* report,
-			IjvxHost* host,
+		jvxErrorType activate(AYF::IjvxReport* report,
+			AYF::IjvxHost* host,
 			ayfAutoConnect_callbacks* cb,
 			jvxSize purpId,
 			const ayfConnectConfigSrc2Snk& cfg,
@@ -163,7 +163,7 @@ namespace CayfAutomationModules
 		virtual void report_to_be_disconnected(jvxSize uidProcess, IayfEstablishedProcessesCommon* realizeChainPtr) {};
 
 		virtual void create_bridges(
-			IjvxDataConnectionRule* theDataConnectionDefRuleHdl, 
+			AYF::IjvxDataConnectionRule* theDataConnectionDefRuleHdl, 
 			jvxComponentIdentification tp_src,
 			jvxComponentIdentification tp_sink,
 			std::list<ayfConnectConfigCpEntryRuntime>& elm,
@@ -178,7 +178,7 @@ namespace CayfAutomationModules
 
 		void pre_run_chain_connect(
 			jvxComponentIdentification tp_reg,
-			IjvxDataConnections* con,
+			AYF::IjvxDataConnections* con,
 			IayfEstablishedProcessesCommon* sglElmPtr) override;
 
 		// Depending on the use-case, derive the sinks and sources

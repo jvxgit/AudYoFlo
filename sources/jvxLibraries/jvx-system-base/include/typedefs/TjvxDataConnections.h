@@ -218,11 +218,11 @@ class jvxChainConnectArguments
 {
 public:
 	jvxSize uIdConnection = JVX_SIZE_UNSELECTED;
-	IjvxConnectionMaster* theMaster = nullptr;
+	AYF::IjvxConnectionMaster* theMaster = nullptr;
 	// const jvxLinkDataDescriptor_con_params* init_params;
 	jvxChainConnectArguments(
 		/*const jvxLinkDataDescriptor_con_params* init_ps, */
-		jvxSize uIdConn = JVX_SIZE_UNSELECTED, IjvxConnectionMaster* mas = nullptr) :
+		jvxSize uIdConn = JVX_SIZE_UNSELECTED, AYF::IjvxConnectionMaster* mas = nullptr) :
 		// init_params(init_ps), 
 		uIdConnection(uIdConn), theMaster(mas){};
 };

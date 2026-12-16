@@ -14,12 +14,12 @@
 #include <map>
 
 // =====================================================================================================
-class CjvxConsoleHost_be_print: public IjvxEventLoop_backend_ctrl
+class CjvxConsoleHost_be_print: public AYF::IjvxEventLoop_backend_ctrl
 {
 
 protected:
 
-	IjvxEventLoopObject* evLop;
+	AYF::IjvxEventLoopObject* evLop;
 	jvxState theState;
 	std::string internaltextbuffer;
 	std::vector<std::string> internaltextbuffer_mem;
@@ -54,20 +54,20 @@ public:
 	CjvxConsoleHost_be_print();
 	~CjvxConsoleHost_be_print();
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION add_reference_event_loop(IjvxEventLoopObject* eventLoop) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION clear_reference_event_loop(IjvxEventLoopObject* eventLoop) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION add_reference_event_loop(AYF::IjvxEventLoopObject* eventLoop) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION clear_reference_event_loop(AYF::IjvxEventLoopObject* eventLoop) override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION set_pri_reference_frontend(IjvxEventLoop_frontend* theFrontend) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION clear_pri_reference_frontend(IjvxEventLoop_frontend* theFrontend) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION set_pri_reference_frontend(AYF::IjvxEventLoop_frontend* theFrontend) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION clear_pri_reference_frontend(AYF::IjvxEventLoop_frontend* theFrontend) override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION add_sec_reference_frontend(IjvxEventLoop_frontend* theFrontend) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION clear_sec_reference_frontend(IjvxEventLoop_frontend* theFrontend)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION add_sec_reference_frontend(AYF::IjvxEventLoop_frontend* theFrontend) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION clear_sec_reference_frontend(AYF::IjvxEventLoop_frontend* theFrontend)override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION set_pri_reference_backend(IjvxEventLoop_backend* thebackend) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION clear_pri_reference_backend(IjvxEventLoop_backend* thebackend) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION set_pri_reference_backend(AYF::IjvxEventLoop_backend* thebackend) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION clear_pri_reference_backend(AYF::IjvxEventLoop_backend* thebackend) override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION add_sec_reference_backend(IjvxEventLoop_backend* thebackend) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION clear_sec_reference_backend(IjvxEventLoop_backend* thebackend)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION add_sec_reference_backend(AYF::IjvxEventLoop_backend* thebackend) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION clear_sec_reference_backend(AYF::IjvxEventLoop_backend* thebackend)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION add_external_interface(jvxInterfaceType tp, jvxHandle* theIf) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION remove_external_interface(jvxInterfaceType tp, jvxHandle* theIf) override;
@@ -83,7 +83,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION process_event(
 		TjvxEventLoopElement* elm
 		/*
-		jvxSize message_id, IjvxEventLoop_frontend* origin, jvxHandle* priv_fe,
+		jvxSize message_id, AYF::IjvxEventLoop_frontend* origin, jvxHandle* priv_fe,
 		jvxHandle* param, jvxSize paramType,
 		jvxSize event_type, jvxOneEventClass event_class, 
 		jvxOneEventPriority event_priority, jvxCBool autoDeleteOnProcess,
@@ -94,13 +94,13 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_readout_be_commandline(AYF::IjvxCommandLine* comLine)override;
 
 	virtual void process_init(AYF::IjvxCommandLine* comLine);
-	virtual void process_help_command(IjvxEventLoop_frontend* origin);
+	virtual void process_help_command(AYF::IjvxEventLoop_frontend* origin);
 	virtual void process_full_command(
 		const std::string& command,
 		jvxSize message_id, jvxHandle* param,
 		jvxSize paramType, jvxOneEventClass event_class,
 		jvxOneEventPriority event_priority,
-		IjvxEventLoop_frontend* origin, 
+		AYF::IjvxEventLoop_frontend* origin, 
 		jvxHandle* privBlock, jvxCBitField* extFlags);
 	virtual jvxErrorType process_shutdown();
 

@@ -25,10 +25,10 @@
 
 namespace AYF {
 
-class CjvxDataConnectionsGroup: public IjvxDataConnectionGroup, public CjvxDataConnectionCommon,
+class CjvxDataConnectionsGroup: public AYF::IjvxDataConnectionGroup, public CjvxDataConnectionCommon,
 	public AYF::IjvxProperties, public CjvxProperties, 
-	public IjvxConfiguration,
-	public IjvxDataChainInterceptorReport,
+	public AYF::IjvxConfiguration,
+	public AYF::IjvxDataChainInterceptorReport,
 #ifdef JVX_BUFFERING_LOGFILE
 	public IjvxReportTimingLogfile, public HjvxDataLogger,
 #endif
@@ -126,21 +126,21 @@ public:
 #define JVX_DATACONNECTION_SUPPRESS_CONNECTOR_FACTORY_INVOLVED
 #include "codeFragments/simplify/jvxDataConnectionCommon_simplify.h"
 #undef JVX_DATACONNECTION_SUPPRESS_CONNECTOR_FACTORY_INVOLVED
-	virtual jvxErrorType connector_factory_is_involved(IjvxConnectorFactory* rem_this)override;
+	virtual jvxErrorType connector_factory_is_involved(AYF::IjvxConnectorFactory* rem_this)override;
 
 #include "codeFragments/simplify/jvxObjects_simplify.h"
 #include "codeFragments/simplify/jvxProperties_simplify.h"
 #include "codeFragments/simplify/jvxInterfaceReference_simplify.h"
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION create_bridge(IjvxOutputConnectorSelect* conn_from, 
-		IjvxInputConnectorSelect* conn_to, const char* nm, jvxSize* unique_id, jvxBool dedicatedThread, jvxBool boostThread,
+	virtual jvxErrorType JVX_CALLINGCONVENTION create_bridge(AYF::IjvxOutputConnectorSelect* conn_from, 
+		AYF::IjvxInputConnectorSelect* conn_to, const char* nm, jvxSize* unique_id, jvxBool dedicatedThread, jvxBool boostThread,
 		jvxSize oconIdTrigger, jvxSize iconIdTrigger)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION connect_chain(JVX_CONNECTION_FEEDBACK_TYPE(fdb))override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION disconnect_chain(JVX_CONNECTION_FEEDBACK_TYPE(fdb)) override;
 
 	virtual void get_configuration_local(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section)override;
 	virtual jvxErrorType create_bridge_check()override;
-	virtual IjvxConnectionMaster* get_master_ref()override;
+	virtual AYF::IjvxConnectionMaster* get_master_ref()override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION remove_bridge_local(jvxSize unique_id)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION remove_all_bridges_local() override;
@@ -175,7 +175,7 @@ public:
 	void about_release_intereptor(CjvxDataChainInterceptor* ptr) override;
 
 	/*
-	jvxErrorType trigger_thread_interceptors(IjvxConnectionMaster* master);
+	jvxErrorType trigger_thread_interceptors(AYF::IjvxConnectionMaster* master);
 	jvxErrorType get_thread_mode(jvxDataConnectionsThreadParameters* threadParameters);
 	*/
 

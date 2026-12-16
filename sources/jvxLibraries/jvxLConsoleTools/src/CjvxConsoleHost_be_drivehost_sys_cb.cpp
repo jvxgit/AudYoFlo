@@ -88,7 +88,7 @@ CjvxConsoleHost_be_drivehost::boot_initialize_specific(jvxApiString* errloc)
 	theProps = NULL;
 
 	involvedComponents.theHost.hFHost->add_external_interface(
-		reinterpret_cast<jvxHandle*>(static_cast<IjvxEventLoop*>(evLop)), JVX_INTERFACE_EVENTLOOP);
+		reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxEventLoop*>(evLop)), JVX_INTERFACE_EVENTLOOP);
 
 	// =================================================================================================================
 	
@@ -101,7 +101,7 @@ CjvxConsoleHost_be_drivehost::boot_initialize_specific(jvxApiString* errloc)
 	genConsoleHost::allocate_all();
 	genConsoleHost::register_all(static_cast<AYF::CjvxProperties*>(this));
 
-	IjvxPropertyAttach* thePropExp = nullptr;
+	AYF::IjvxPropertyAttach* thePropExp = nullptr;
 	resL = involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_PROPERTY_ATTACH, (jvxHandle**)&thePropExp);
 	if (thePropExp)
 	{
@@ -110,11 +110,11 @@ CjvxConsoleHost_be_drivehost::boot_initialize_specific(jvxApiString* errloc)
 		thePropExp = nullptr;
 	}
 
-	IjvxConfigurationAttach* theCfgAtt = nullptr;
+	AYF::IjvxConfigurationAttach* theCfgAtt = nullptr;
 	resL = involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_CONFIGURATION_ATTACH, (jvxHandle**)&theCfgAtt);
 	if (theCfgAtt)
 	{
-		theCfgAtt->attach_configuration_submodule("frontend_hooks", static_cast<IjvxConfiguration*>(this));
+		theCfgAtt->attach_configuration_submodule("frontend_hooks", static_cast<AYF::IjvxConfiguration*>(this));
 		involvedComponents.theHost.hFHost->return_hidden_interface(JVX_INTERFACE_CONFIGURATION_ATTACH, (jvxHandle*)theCfgAtt);
 		theCfgAtt = nullptr;
 	}
@@ -127,7 +127,7 @@ CjvxConsoleHost_be_drivehost::boot_initialize_specific(jvxApiString* errloc)
 #endif
 
 	// Attach backward references
-	theHostFeatures.if_report = static_cast<IjvxReport*>(this);
+	theHostFeatures.if_report = static_cast<AYF::IjvxReport*>(this);
 
 	theHostFeatures.fHost = involvedComponents.theHost.hFHost;
 	theHostFeatures.hHost = involvedHost.hHost;
@@ -314,7 +314,7 @@ CjvxConsoleHost_be_drivehost::boot_activate_specific(jvxApiString* errloc)
 	resL = involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_CONFIGURATION_EXTENDER, reinterpret_cast<jvxHandle**>(&config.hostRefConfigExtender));
 	if ((resL == JVX_NO_ERROR) && config.hostRefConfigExtender)
 	{
-		resL = config.hostRefConfigExtender->register_extension(static_cast<IjvxConfigurationExtender_report*>(this), JVX_COMMON_PROPERTIES_HOST_SECTION_NAME);
+		resL = config.hostRefConfigExtender->register_extension(static_cast<AYF::IjvxConfigurationExtender_report*>(this), JVX_COMMON_PROPERTIES_HOST_SECTION_NAME);
 	}
 
 	// Inform all frontends about that the main backend has been started
@@ -447,17 +447,17 @@ CjvxConsoleHost_be_drivehost::shutdown_terminate_specific(jvxApiString* errloc)
 
 	// ===============================================================================================
 
-	IjvxConfigurationAttach* theCfgAtt = nullptr;
+	AYF::IjvxConfigurationAttach* theCfgAtt = nullptr;
 	jvxErrorType resL = involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_CONFIGURATION_ATTACH, (jvxHandle**)&theCfgAtt);
 	if (theCfgAtt)
 	{
-		theCfgAtt->detach_configuration_submodule(static_cast<IjvxConfiguration*>(this));
+		theCfgAtt->detach_configuration_submodule(static_cast<AYF::IjvxConfiguration*>(this));
 		involvedComponents.theHost.hFHost->return_hidden_interface(JVX_INTERFACE_CONFIGURATION_ATTACH, (jvxHandle*)theCfgAtt);
 		theCfgAtt = nullptr;
 	}
 
 
-	IjvxPropertyAttach* thePropExp = nullptr;
+	AYF::IjvxPropertyAttach* thePropExp = nullptr;
 
 	resL = involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_PROPERTY_ATTACH, (jvxHandle**)&thePropExp);
 	if (thePropExp)
@@ -483,7 +483,7 @@ CjvxConsoleHost_be_drivehost::shutdown_terminate_specific(jvxApiString* errloc)
 	theHostFeatures.hHost = nullptr;
 
 	involvedComponents.theHost.hFHost->remove_external_interface(
-		reinterpret_cast<jvxHandle*>(static_cast<IjvxEventLoop*>(evLop)), JVX_INTERFACE_EVENTLOOP);
+		reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxEventLoop*>(evLop)), JVX_INTERFACE_EVENTLOOP);
 
 	return JVX_NO_ERROR;
 }
@@ -554,7 +554,7 @@ CjvxConsoleHost_be_drivehost::shutdown_deactivate_specific(jvxApiString* errloc)
 	// the components may request some blocking calls on deactivate!
 	//evLop->force_clear_end_event_loop();
 	evLop->backend_block(this);
-	evLop->event_clear(JVX_SIZE_UNSELECTED, NULL, static_cast<IjvxEventLoop_backend*>(this));
+	evLop->event_clear(JVX_SIZE_UNSELECTED, NULL, static_cast<AYF::IjvxEventLoop_backend*>(this));
 
 	strResponse = "Shutting down backend..";
 	strResponse += "\n";

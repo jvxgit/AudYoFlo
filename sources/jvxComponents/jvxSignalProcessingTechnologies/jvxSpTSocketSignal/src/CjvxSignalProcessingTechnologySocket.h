@@ -48,7 +48,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION request_hidden_interface(jvxInterfaceType tp, jvxHandle** hdl)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION return_hidden_interface(jvxInterfaceType tp, jvxHandle* hdl)override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION return_device(IjvxDevice* dev) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION return_device(AYF::IjvxDevice* dev) override;
 
 	jvxErrorType report_new_connection(IjvxSocketsConnection* connection);
 	virtual jvxErrorType JVX_CALLINGCONVENTION schedule_main_loop(jvxSize rescheduleId, jvxHandle* user_data) override;

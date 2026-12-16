@@ -89,7 +89,7 @@ struct jvxPropertyCallPrivate
 	}
 };
 
-class CjvxSaWrapperElementBase: public QObject, public IjvxAccessProperties_delayed_report
+class CjvxSaWrapperElementBase: public QObject, public AYF::IjvxAccessProperties_delayed_report
 {
 	Q_OBJECT
 public:
@@ -97,7 +97,7 @@ public:
 protected:
 
 	CjvxQtSaWidgetWrapper* backwardRef;
-	IjvxAccessProperties* propRef;
+	AYF::IjvxAccessProperties* propRef;
 	jvxBitField thePropAFeatures;
 	QWidget* uiRef;
 	std::string propertyGetSetTag;
@@ -137,7 +137,7 @@ protected:
 #endif
 
 public:
-	CjvxSaWrapperElementBase(QWidget* uiRefLoc, CjvxQtSaWidgetWrapper* backRefLoc, IjvxAccessProperties* propRefIn,
+	CjvxSaWrapperElementBase(QWidget* uiRefLoc, CjvxQtSaWidgetWrapper* backRefLoc, AYF::IjvxAccessProperties* propRefIn,
 		std::string propertyNameLoc, std::vector<std::string> paramLstLoc, const std::string& tag, const std::string& selector_lst, const std::string& uiObjectName,
 		const std::string& propPrefix, jvxBool verboseLoc, jvxSize uId, AYF::IjvxHiddenInterface* hostRef);
 

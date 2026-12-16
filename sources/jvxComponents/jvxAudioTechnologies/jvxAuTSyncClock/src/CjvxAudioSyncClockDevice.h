@@ -6,7 +6,7 @@
 
 class CjvxAudioSyncClockTechnology;
 
-class CjvxAudioSyncClockDevice : public AYF::CjvxAudioDevice, public IjvxConfigurationDone,
+class CjvxAudioSyncClockDevice : public AYF::CjvxAudioDevice, public AYF::IjvxConfigurationDone,
 #ifndef JVX_SYNCED_CLOCK_WINDOWS
 	public AYF::IjvxThreads_report,
 #endif

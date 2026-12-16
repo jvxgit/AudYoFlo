@@ -47,9 +47,9 @@ extern "C"
  *
  */
 class JVX_ASYNCIO_CLASSNAME:
-	public AYF::CjvxBareNtask, public IjvxManipulate,
-	public IjvxConnectionMaster, public AYF::CjvxConnectionMaster,
-	public IjvxConnectionMasterFactory, public AYF::CjvxConnectionMasterFactory,
+	public AYF::CjvxBareNtask, public AYF::IjvxManipulate,
+	public AYF::IjvxConnectionMaster, public AYF::CjvxConnectionMaster,
+	public AYF::IjvxConnectionMasterFactory, public AYF::CjvxConnectionMasterFactory,
 	public genSPAsyncio_node
 {
 private:	
@@ -60,11 +60,11 @@ private:
 		JVX_ASYNC_MODE_SECONDARY_MASTER
 	};
 
-	IjvxInputConnector* sec_input = nullptr;
-	IjvxOutputConnector* sec_output = nullptr;
+	AYF::IjvxInputConnector* sec_input = nullptr;
+	AYF::IjvxOutputConnector* sec_output = nullptr;
 
-	IjvxInputConnector* pri_input = nullptr;
-	IjvxOutputConnector* pri_output = nullptr;
+	AYF::IjvxInputConnector* pri_input = nullptr;
+	AYF::IjvxOutputConnector* pri_output = nullptr;
 
 	autoConfigurationMode auto_mode = autoConfigurationMode::JVX_ASYNC_MODE_PRIMARY_MASTER;
 
@@ -128,8 +128,8 @@ private:
 	jvxSize idTiming = JVX_SIZE_UNSELECTED;
 	jvxSize entries_timing[JVX_NUMBER_ENTRIES_TIMING] = { 0 };
 #endif
-	IjvxDataConnectionCommon* ctxtMain = nullptr;
-	IjvxDataConnectionCommon* ctxtSec = nullptr;
+	AYF::IjvxDataConnectionCommon* ctxtMain = nullptr;
+	AYF::IjvxDataConnectionCommon* ctxtSec = nullptr;
 public:
 
 	JVX_CALLINGCONVENTION JVX_ASYNCIO_CLASSNAME(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE);
@@ -163,7 +163,7 @@ public:
 	jvxErrorType test_connect_icon_ntask(jvxLinkDataDescriptor* theData_in, jvxLinkDataDescriptor* theData_out, jvxSize idCtxt,
 		AYF::CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 	jvxErrorType test_connect_ocon_ntask(jvxLinkDataDescriptor* theData_out,
-		jvxSize idCtxt, IjvxInputConnector* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
+		jvxSize idCtxt, AYF::IjvxInputConnector* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 
 	jvxErrorType transfer_backward_ocon_ntask(jvxLinkDataTransferType tp, jvxHandle* data, jvxLinkDataDescriptor* theData_out,
 			jvxLinkDataDescriptor* theData_in, jvxSize idCtxt, AYF::CjvxInputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))override;

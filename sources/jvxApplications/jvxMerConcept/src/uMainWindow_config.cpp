@@ -25,7 +25,7 @@ uMainWindow::configureFromFile(std::string fName)
 	std::string content;
 	jvxConfigData* datTmp1 = NULL, *datTmp2 = NULL;
 	jvxString* fldStr = NULL;
-	IjvxConfiguration* cfg = NULL;
+	AYF::IjvxConfiguration* cfg = NULL;
 	std::string secName;
 	std::vector<std::string> warnings;
 	jvxInt16 valI;
@@ -162,7 +162,7 @@ uMainWindow::configurationToFile(std::string& fName)
 	{
 		AYF::IjvxObject* obj = NULL;
 		AYF::IjvxConfigProcessor* cfgProc = NULL;
-		IjvxConfiguration* cfg = NULL;
+		AYF::IjvxConfiguration* cfg = NULL;
 		jvxConfigData* datTmp1 = NULL, * datTmp2 = NULL;
 		jvxString* fldStr = NULL;
 

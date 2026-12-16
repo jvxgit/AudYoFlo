@@ -10,7 +10,7 @@ namespace AYF {
 
 template <class T> class CjvxMixedDevicesAudioTechnology :
 	public CjvxTemplateTechnologyVD<T>, 
-	public IjvxConfiguration
+	public AYF::IjvxConfiguration
 {
 public:
 	JVX_CALLINGCONVENTION CjvxMixedDevicesAudioTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
@@ -74,7 +74,7 @@ public:
 
 	// void local_init(CjvxAudioPWireDevice* newDevice, jvxBool actAsProxy_init) override;
 
-	virtual jvxErrorType request_device(jvxSize idx, IjvxDevice** dev, jvxCBitField requestFlags)override
+	virtual jvxErrorType request_device(jvxSize idx, AYF::IjvxDevice** dev, jvxCBitField requestFlags)override
 	{
 		jvxSize numDevicesBefore = 0;
 		this->number_devices(&numDevicesBefore);
@@ -96,7 +96,7 @@ public:
 		return res;
 	};
 
-	virtual jvxErrorType return_device(IjvxDevice* dev)override
+	virtual jvxErrorType return_device(AYF::IjvxDevice* dev)override
 	{
 		jvxSize numDevicesBefore = 0;
 		this->number_devices(&numDevicesBefore);

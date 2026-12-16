@@ -7,7 +7,7 @@ CjvxBareDeviceNtask::CjvxBareDeviceNtask(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE
 	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_UNKNOWN);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDevice*>(this));
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxDevice*>(this));
 	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 	JVX_INITIALIZE_MUTEX(_common_set_master_ntask.mut_hookup);
@@ -31,7 +31,7 @@ CjvxBareDeviceNtask::activate()
 			CjvxMasterNtask* theNewMaster = new CjvxMasterNtask(
 				_common_set_master_ntask.fixedMaster[i].idCntxt,
 				_common_set_master_ntask.fixedMaster[i].nmMaster.c_str(),
-				static_cast<IjvxConnectionMasterFactory*>(this),
+				static_cast<AYF::IjvxConnectionMasterFactory*>(this),
 				static_cast<CjvxMasterNtask_report*>(this),
 				static_cast<CjvxObject*>(this));
 
@@ -40,7 +40,7 @@ CjvxBareDeviceNtask::activate()
 			masterElm.theMaster = theNewMaster;
 			//masterElm.uId = i;
 
-			_common_set_conn_master_factory.masters[static_cast<IjvxConnectionMaster*>(theNewMaster)] = masterElm;
+			_common_set_conn_master_factory.masters[static_cast<AYF::IjvxConnectionMaster*>(theNewMaster)] = masterElm;
 
 			_common_set_master_ntask.fixedMaster[i].theMaster = theNewMaster;
 		}
@@ -82,7 +82,7 @@ CjvxBareDeviceNtask::activate()
 			CjvxInputConnectorNtask* theNewIcon = new CjvxInputConnectorNtask(
 				_common_set_connector_ntask.fixedTasks[i].inputConnector.idCon,
 				_common_set_connector_ntask.fixedTasks[i].inputConnector.nmConnector.c_str(),
-				static_cast<IjvxConnectorFactory*>(this),
+				static_cast<AYF::IjvxConnectorFactory*>(this),
 				static_cast<IjvxInputOutputConnectorNtask*>(this),
 				_common_set_connector_ntask.fixedTasks[i].inputConnector.assocMaster,
 				static_cast<AYF::IjvxObject*>(this));
@@ -90,7 +90,7 @@ CjvxBareDeviceNtask::activate()
 			CjvxOutputConnectorNtask* theNewOcon = new CjvxOutputConnectorNtask(
 				_common_set_connector_ntask.fixedTasks[i].outputConnector.idCon,
 				_common_set_connector_ntask.fixedTasks[i].outputConnector.nmConnector.c_str(),
-				static_cast<IjvxConnectorFactory*>(this),
+				static_cast<AYF::IjvxConnectorFactory*>(this),
 				static_cast<IjvxInputOutputConnectorNtask*>(this),
 				_common_set_connector_ntask.fixedTasks[i].outputConnector.assocMaster,
 				static_cast<AYF::IjvxObject*>(this));

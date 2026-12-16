@@ -21,10 +21,10 @@ class myCentralWidget: public mainCentral_host_ww,
 	public AYF::IjvxQtSpecificWidget_report, public Ui::Form_myMainWidget
 {
 	jvxBool measureIrActive = false;
-	IjvxAccessProperties* thePropRef_measureIrNode = nullptr;
+	AYF::IjvxAccessProperties* thePropRef_measureIrNode = nullptr;
 
 	jvxBool channelAnnounceActive = false;
-	IjvxAccessProperties* thePropRef_channelAnnounceNode = nullptr;	
+	AYF::IjvxAccessProperties* thePropRef_channelAnnounceNode = nullptr;	
 
 	// ======================================================================
 
@@ -36,7 +36,7 @@ class myCentralWidget: public mainCentral_host_ww,
 
 	JVX_MAIN_CENTRAL_DECLARE_TREE_WIDGET(propertyTreeWidget);
 
-	IjvxConfigurationExtender* cfgExtender;
+	AYF::IjvxConfigurationExtender* cfgExtender;
 
 private:
 
@@ -52,7 +52,7 @@ public:
 			bool onlyContent, const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose purpose) override;
 
 	// =========================================================================
-	virtual void init_submodule(IjvxHost* theHost) override;
+	virtual void init_submodule(AYF::IjvxHost* theHost) override;
 
 	virtual void terminate_submodule() override;
 
@@ -63,9 +63,9 @@ public:
 
 	virtual void inform_update_window_periodic() override;
 
-	virtual void inform_active(const jvxComponentIdentification& tp, IjvxAccessProperties* propRef) override;
+	virtual void inform_active(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* propRef) override;
 
-	virtual void inform_inactive(const jvxComponentIdentification& tp, IjvxAccessProperties* propRef) override;
+	virtual void inform_inactive(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* propRef) override;
 
 	jvxErrorType report_command_request(const CjvxReportCommandRequest& req) override;
 

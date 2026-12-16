@@ -28,12 +28,12 @@ class CjvxAudioAndroidTechnology;
 
 class CjvxAudioAndroidTechnology :
 	public LOCAL_TEMPLATE_BASE_CLASS,
-	public IjvxConfiguration, public genAndroid_technology
+	public AYF::IjvxConfiguration, public genAndroid_technology
 {
 	friend class CjvxAudioAndroidDevice;
 
 protected:
-	std::map<IjvxDevice*, CjvxAudioAndroidDevice*> lstDevType;
+	std::map<AYF::IjvxDevice*, CjvxAudioAndroidDevice*> lstDevType;
 
 	// Device list built by enumerateAndroidDevices() during activate();
 	// consumed one entry per call to local_allocate_device()

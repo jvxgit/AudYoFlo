@@ -11,7 +11,7 @@ namespace AYF {
 	struct oneTechnology
 	{
 		jvxOneComponentModuleWrap common;
-		IjvxTechnology* theHandle_single; // In case multiple objects are not allowed, always return this, otherwise, always return a new instance
+		AYF::IjvxTechnology* theHandle_single; // In case multiple objects are not allowed, always return this, otherwise, always return a new instance
 		oneTechnology()
 		{
 			theHandle_single = NULL;
@@ -20,7 +20,7 @@ namespace AYF {
 
 	struct oneExternalTechnology
 	{
-		IjvxTechnology* theHandle_single; // In case multiple objects are not allowed, always return this, otherwise, always return a new instance
+		AYF::IjvxTechnology* theHandle_single; // In case multiple objects are not allowed, always return this, otherwise, always return a new instance
 		oneExternalTechnology()
 		{
 			theHandle_single = NULL;
@@ -29,9 +29,9 @@ namespace AYF {
 
 	struct oneSelectedDevice
 	{
-		IjvxDevice* dev;
-		IjvxConnectorFactory* cfac;
-		IjvxConnectionMasterFactory* mfac;
+		AYF::IjvxDevice* dev;
+		AYF::IjvxConnectorFactory* cfac;
+		AYF::IjvxConnectionMasterFactory* mfac;
 		jvxSize uid = JVX_SIZE_UNSELECTED;
 		oneSelectedDevice()
 		{
@@ -43,7 +43,7 @@ namespace AYF {
 
 	struct oneSelectedTechnology
 	{
-		IjvxTechnology* theHandle_shortcut_tech;
+		AYF::IjvxTechnology* theHandle_shortcut_tech;
 		jvxSize idSel;
 		std::string nmExternal;
 		jvxSize uid = JVX_SIZE_UNSELECTED;
@@ -124,12 +124,12 @@ protected:
 	struct
 	{
 		std::vector<oneTechnologyType> registeredTechnologyTypes;
-		std::vector<oneObjType<IjvxNode>> registeredNodeTypes;
-		std::vector<oneObjType<IjvxSimpleComponent>> registeredSimpleTypes;
+		std::vector<oneObjType<AYF::IjvxNode>> registeredNodeTypes;
+		std::vector<oneObjType<AYF::IjvxSimpleComponent>> registeredSimpleTypes;
 		
 		// Extra node list for dynamic objects
-		oneObjType<IjvxNode> storedDynNode;
-		std::map<IjvxNode*, dynOrigin> dynNodesMapping;
+		oneObjType<AYF::IjvxNode> storedDynNode;
+		std::map<AYF::IjvxNode*, dynOrigin> dynNodesMapping;
 	} _common_set_types;
 
 	std::map<std::string, oneDynExtModule> extModuleDefinitions;

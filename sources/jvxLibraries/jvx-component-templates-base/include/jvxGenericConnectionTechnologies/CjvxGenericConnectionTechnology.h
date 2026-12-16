@@ -10,7 +10,7 @@ namespace AYF {
 
 class CjvxGenericConnectionDevice;
 
-class CjvxGenericConnectionTechnology: public IjvxTechnology, public CjvxTechnology,
+class CjvxGenericConnectionTechnology: public AYF::IjvxTechnology, public CjvxTechnology,
 	public AYF::IjvxProperties, public CjvxProperties
 {
 protected:

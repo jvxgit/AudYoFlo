@@ -213,7 +213,7 @@ CjvxGenericWrapperDevice::prepare()
 			res = onInit.connectedDevice->prepare();
 		}
 
-		onInit.parentRef->on_device_caps_changed(static_cast<IjvxDevice*>(this));
+		onInit.parentRef->on_device_caps_changed(static_cast<AYF::IjvxDevice*>(this));
 	}
 	return(res);
 }
@@ -325,7 +325,7 @@ CjvxGenericWrapperDevice::postprocess()
 
 		unlock_state();
 
-		onInit.parentRef->on_device_caps_changed(static_cast<IjvxDevice*>(this));
+		onInit.parentRef->on_device_caps_changed(static_cast<AYF::IjvxDevice*>(this));
 #if 0
 		returnLinkDataSlaveRef();
 		_common_set_audio_device.referene_audio_node = NULL;
@@ -1587,8 +1587,8 @@ CjvxGenericWrapperDevice::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(
 jvxErrorType 
 CjvxGenericWrapperDevice::test_connect_icon_x(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	IjvxDataConnectionCommon* conCom = NULL;
-	IjvxDataConnections* conCon = NULL;
+	AYF::IjvxDataConnectionCommon* conCom = NULL;
+	AYF::IjvxDataConnections* conCon = NULL;
 	jvxApiString str;
 	jvxBool validUnDesc = false;
 	if (_common_set_ld_master.refProc)

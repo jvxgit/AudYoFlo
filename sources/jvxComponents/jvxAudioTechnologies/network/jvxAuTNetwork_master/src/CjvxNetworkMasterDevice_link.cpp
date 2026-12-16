@@ -486,7 +486,7 @@ CjvxNetworkMasterDevice::ic_callback_link_report_shutdown_complete(jvxSize ifidx
 	if (theEventLoop)
 	{
 		TjvxEventLoopElement tElm;
-		tElm.target_be = static_cast<IjvxEventLoop_backend*>(this);
+		tElm.target_be = static_cast<AYF::IjvxEventLoop_backend*>(this);
 		tElm.eventClass = JVX_EVENTLOOP_REQUEST_TRIGGER;
 		tElm.eventPriority = JVX_EVENTLOOP_PRIORITY_NORMAL;
 		tElm.eventType = JVX_EVENTLOOP_EVENT_SPECIFIC+1;

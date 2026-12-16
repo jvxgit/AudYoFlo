@@ -53,7 +53,7 @@ CjvxHrtfDispenser::activate()
 		genHrtfDispenser_node::register_callbacks(this, select_hrtf_slot,  select_sofa_file, this);
 
 		// Install property extender interface to this
-		genHrtfDispenser_node::extend_if.ex_interface.ptr = static_cast<IjvxPropertyExtender*>(this);
+		genHrtfDispenser_node::extend_if.ex_interface.ptr = static_cast<AYF::IjvxPropertyExtender*>(this);
 
 		jvxSize idxSlot = jvx_bitfieldSelection2Id(genHrtfDispenser_node::binaural_rendering_select.slot_definition);
 

@@ -6,7 +6,7 @@
 namespace AyfConnection
 {
 	template <class T>
-	class CayfAuNConnection : public T, public IjvxPropertyExtender, public IjvxPropertyExtenderChainControl
+	class CayfAuNConnection : public T, public AYF::IjvxPropertyExtender, public IjvxPropertyExtenderChainControl
 	{
 	protected:
 		AyfConnection::CayfConnection theConnection;
@@ -24,7 +24,7 @@ namespace AyfConnection
 			T(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 		{
 		  T::_common_set.theComponentType.unselected(JVX_COMPONENT_AUDIO_NODE);
-		  T::_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
+		  T::_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxNode*>(this));
 		  T::_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 		};
 

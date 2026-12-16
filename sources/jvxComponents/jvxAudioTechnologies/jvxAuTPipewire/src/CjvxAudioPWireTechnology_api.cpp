@@ -203,7 +203,7 @@ CjvxAudioPWireTechnology::activate_technology_api()
 
 		// Whatever to be done for initialization
 		oneDeviceWrapper elmDW;
-		elmDW.hdlDev = static_cast<IjvxDevice*>(newDevice);
+		elmDW.hdlDev = static_cast<AYF::IjvxDevice*>(newDevice);
 		elmDW.actsAsProxy = false;
 		_common_tech_set.lstDevices.push_back(elmDW);
 

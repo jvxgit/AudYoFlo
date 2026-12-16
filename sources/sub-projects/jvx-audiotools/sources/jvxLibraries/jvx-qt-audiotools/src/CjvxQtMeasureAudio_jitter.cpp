@@ -65,7 +65,7 @@ CjvxQtMeasureAudio_jitter::~CjvxQtMeasureAudio_jitter()
 }
 
 void
-CjvxQtMeasureAudio_jitter::init(IjvxHost* theHostRef, jvxCBitField mode, jvxHandle* specPtr, AYF::IjvxQtSpecificWidget_report* bwd )
+CjvxQtMeasureAudio_jitter::init(AYF::IjvxHost* theHostRef, jvxCBitField mode, jvxHandle* specPtr, AYF::IjvxQtSpecificWidget_report* bwd )
 {
 	jvxSize i;
 	this->setupUi(this);
@@ -193,7 +193,7 @@ CjvxQtMeasureAudio_jitter::terminate()
 }
 
 jvxErrorType
-CjvxQtMeasureAudio_jitter::addPropertyReference(IjvxAccessProperties* propRefIn, const std::string& prefixArg, const std::string& identArg)
+CjvxQtMeasureAudio_jitter::addPropertyReference(AYF::IjvxAccessProperties* propRefIn, const std::string& prefixArg, const std::string& identArg)
 {
 	if (propRef == NULL)
 	{
@@ -217,7 +217,7 @@ CjvxQtMeasureAudio_jitter::deactivate()
 }
 
 jvxErrorType
-CjvxQtMeasureAudio_jitter::removePropertyReference(IjvxAccessProperties* propRefIn)
+CjvxQtMeasureAudio_jitter::removePropertyReference(AYF::IjvxAccessProperties* propRefIn)
 {
 	if (propRef)
 	{

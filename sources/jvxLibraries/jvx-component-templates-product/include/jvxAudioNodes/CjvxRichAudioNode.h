@@ -13,7 +13,7 @@ class CjvxRichAudioNode : public AYF::CjvxAudioNode
 {
  protected:
 
-    IjvxStateMachine* sMachine = nullptr;
+    AYF::IjvxStateMachine* sMachine = nullptr;
 
 	JVX_CALLINGCONVENTION CjvxRichAudioNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE);
 

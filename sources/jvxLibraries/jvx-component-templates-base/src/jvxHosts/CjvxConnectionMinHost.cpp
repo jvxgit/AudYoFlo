@@ -12,13 +12,13 @@
 namespace AYF {
 
 CjvxConnectionMinHost::CjvxConnectionMinHost(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
-	CjvxDefaultInterfaceFactory<IjvxMinHost>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	CjvxDefaultInterfaceFactory<AYF::IjvxMinHost>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.tp = JVX_COMPONENT_MIN_HOST;
 	_common_set.theComponentType.slotid = 0;
 	_common_set.theComponentType.slotsubid = 0;
 
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxMinHost*>(this));
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxMinHost*>(this));
 	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 	this->_set_unique_descriptor("min host");
@@ -153,7 +153,7 @@ CjvxConnectionMinHost::request_hidden_interface(jvxInterfaceType tp, jvxHandle**
 	case JVX_INTERFACE_DATA_CONNECTIONS:
 		if (hdl)
 		{
-			*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxDataConnections*>(this));
+			*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxDataConnections*>(this));
 		}
 		break;
 
@@ -167,7 +167,7 @@ CjvxConnectionMinHost::request_hidden_interface(jvxInterfaceType tp, jvxHandle**
 	case JVX_INTERFACE_REPORT_SYSTEM:
 		if (hdl)
 		{
-			*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxReportSystem*>(this));
+			*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxReportSystem*>(this));
 		}
 		break;
 	default:
@@ -184,7 +184,7 @@ CjvxConnectionMinHost::return_hidden_interface(jvxInterfaceType tp, jvxHandle* h
 	switch (tp)
 	{
 	case JVX_INTERFACE_DATA_CONNECTIONS:
-		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxDataConnections*>(this)))
+		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxDataConnections*>(this)))
 		{
 			res = JVX_NO_ERROR;
 		}
@@ -204,7 +204,7 @@ CjvxConnectionMinHost::return_hidden_interface(jvxInterfaceType tp, jvxHandle* h
 		}
 		break;
 	case JVX_INTERFACE_REPORT_SYSTEM:
-		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxReportSystem*>(this)))
+		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxReportSystem*>(this)))
 		{
 			res = JVX_NO_ERROR;
 		}

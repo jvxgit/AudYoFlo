@@ -3,7 +3,7 @@
 namespace AYF {
 
 CjvxMasterNtask::CjvxMasterNtask(jvxSize ctxId, const char* descr,
-	IjvxConnectionMasterFactory* par,
+	AYF::IjvxConnectionMasterFactory* par,
 	CjvxMasterNtask_report* report, CjvxObject* objRef) : CjvxConnectionMaster()
 {
 	_init_master(objRef, descr, par);

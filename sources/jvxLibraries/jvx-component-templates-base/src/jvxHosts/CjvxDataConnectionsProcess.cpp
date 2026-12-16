@@ -34,7 +34,7 @@ CjvxDataConnectionsProcess::CjvxDataConnectionsProcess(
 	JVX_CONNECTION_FEEDBACK_TYPE_DEFINE_CLASS_INIT(_common_set_conn_proc.fdb);
 
 	_common_set_conn_proc.associated_master = NULL;
-	theDataConnectionGroup = static_cast<IjvxDataConnectionGroup*>(this);
+	theDataConnectionGroup = static_cast<AYF::IjvxDataConnectionGroup*>(this);
 
 	_common_set_conn_proc.test_on_connect = true;
 	_common_set_conn_proc.marked_essential_start = essential_for_start;
@@ -117,7 +117,7 @@ CjvxDataConnectionsProcess::test_chain(jvxBool storeProtocol JVX_CONNECTION_FEED
 	 * 
 	if (JVX_CHECK_SIZE_SELECTED(_common_set_conn_proc.id_depends_on) && _common_set_conn_proc.fwd_test_depends)
 	{
-		IjvxDataConnectionProcess* depConnProc = nullptr;
+		AYF::IjvxDataConnectionProcess* depConnProc = nullptr;
 		theParent->_reference_connection_process_uid(_common_set_conn_proc.id_depends_on, &depConnProc);
 		if (depConnProc)
 		{
@@ -177,11 +177,11 @@ CjvxDataConnectionsProcess::test_chain(jvxBool storeProtocol JVX_CONNECTION_FEED
 }
 
 jvxErrorType
-CjvxDataConnectionsProcess::connection_master_factory_is_involved(IjvxConnectionMasterFactory* and_this)
+CjvxDataConnectionsProcess::connection_master_factory_is_involved(AYF::IjvxConnectionMasterFactory* and_this)
 {
 	jvxErrorType res = JVX_ERROR_ELEMENT_NOT_FOUND;
 	jvxSize num = 0, i;
-	IjvxConnectionMaster* mas = NULL;
+	AYF::IjvxConnectionMaster* mas = NULL;
 	if (_common_set_conn_proc.associated_master == NULL)
 	{
 		return res;
@@ -211,7 +211,7 @@ CjvxDataConnectionsProcess::connection_master_factory_is_involved(IjvxConnection
 // ======================================================================================
 
 jvxErrorType
-CjvxDataConnectionsProcess::associated_master(IjvxConnectionMaster** theMasterPtr)
+CjvxDataConnectionsProcess::associated_master(AYF::IjvxConnectionMaster** theMasterPtr)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	if (!theMasterPtr)
@@ -222,7 +222,7 @@ CjvxDataConnectionsProcess::associated_master(IjvxConnectionMaster** theMasterPt
 }
 
 jvxErrorType
-CjvxDataConnectionsProcess::associate_master(IjvxConnectionMaster* theMaster, AYF::IjvxObject* theOwner)
+CjvxDataConnectionsProcess::associate_master(AYF::IjvxConnectionMaster* theMaster, AYF::IjvxObject* theOwner)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	if (!theMaster)
@@ -237,9 +237,9 @@ CjvxDataConnectionsProcess::associate_master(IjvxConnectionMaster* theMaster, AY
 		std::cout << "+++++++++++++++++++++++++++++ " << std::endl;
 		std::cout << "DataConnectionProcess <" << _common_set_conn_comm.name << ">" << std::endl;
 		std::cout << "++ associating master " << std::flush;
-		std::cout << JVX_DISPLAY_MASTER(static_cast<IjvxConnectionMaster*>(_common_set_conn_comm.associated_master)) << std::endl;
+		std::cout << JVX_DISPLAY_MASTER(static_cast<AYF::IjvxConnectionMaster*>(_common_set_conn_comm.associated_master)) << std::endl;
 #endif
-		res = _common_set_conn_proc.associated_master->select_master(static_cast<IjvxDataConnectionProcess*>(this));
+		res = _common_set_conn_proc.associated_master->select_master(static_cast<AYF::IjvxDataConnectionProcess*>(this));
 		assert(res == JVX_NO_ERROR);
 
 #ifdef JVX_DATACONNECTIONS_VERBOSE
@@ -252,7 +252,7 @@ CjvxDataConnectionsProcess::associate_master(IjvxConnectionMaster* theMaster, AY
 }
 
 jvxErrorType
-CjvxDataConnectionsProcess::create_bridge(IjvxOutputConnectorSelect* conn_from, IjvxInputConnectorSelect* conn_to, const char* nm, 
+CjvxDataConnectionsProcess::create_bridge(AYF::IjvxOutputConnectorSelect* conn_from, AYF::IjvxInputConnectorSelect* conn_to, const char* nm, 
 	jvxSize* unique_id, jvxBool dedicatedThread, jvxBool boostThread, jvxSize oconIdTrigger, jvxSize iconIdTrigger)
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -309,7 +309,7 @@ CjvxDataConnectionsProcess::create_bridge(IjvxOutputConnectorSelect* conn_from, 
 
 			oneInterceptor myInterceptor;
 			JVX_DSP_SAFE_ALLOCATE_OBJECT(myInterceptor.ptr, CjvxDataChainInterceptor(NULL, static_cast<AYF::IjvxObject*>(this),
-				 _common_set_conn_comm.name, bname, theInterceptors.size(), static_cast<IjvxDataChainInterceptorReport*>(this)));
+				 _common_set_conn_comm.name, bname, theInterceptors.size(), static_cast<AYF::IjvxDataChainInterceptorReport*>(this)));
 
 			// ====================================================================================
 			newElm_orig.ptr = NULL;
@@ -326,7 +326,7 @@ CjvxDataConnectionsProcess::create_bridge(IjvxOutputConnectorSelect* conn_from, 
 			newElm_from.refCnt = 0;
 			myInterceptor.fromConnected = true;
 
-			resf = newElm_from.ptr->init(get_master_ref(), theDataConnectionGroup/*static_cast<IjvxDataConnectionCommon*>(this)*/);
+			resf = newElm_from.ptr->init(get_master_ref(), theDataConnectionGroup/*static_cast<AYF::IjvxDataConnectionCommon*>(this)*/);
 			if (resf != JVX_NO_ERROR)
 			{
 				noErr = false;
@@ -340,7 +340,7 @@ CjvxDataConnectionsProcess::create_bridge(IjvxOutputConnectorSelect* conn_from, 
 			newElm_to.refCnt = 0;
 			myInterceptor.toConnected = true;
 
-			rest = newElm_to.ptr->init(get_master_ref(), theDataConnectionGroup/*static_cast<IjvxDataConnectionCommon*>(this)*/);
+			rest = newElm_to.ptr->init(get_master_ref(), theDataConnectionGroup/*static_cast<AYF::IjvxDataConnectionCommon*>(this)*/);
 			if (rest != JVX_NO_ERROR)
 			{
 				noErr = false;
@@ -371,12 +371,12 @@ CjvxDataConnectionsProcess::create_bridge(IjvxOutputConnectorSelect* conn_from, 
 		}
 		else
 		{
-			IjvxConnectionMaster* master = NULL;
+			AYF::IjvxConnectionMaster* master = NULL;
 			newElm_orig.ptr = NULL;
 			JVX_DSP_SAFE_ALLOCATE_OBJECT(newElm_orig.ptr, CjvxConnectorBridge<CjvxDataConnectionCommon>(conn_from, conn_to, this, bname,
 				dedicatedThread, boostThread, false, oconIdTrigger, iconIdTrigger));
 			newElm_orig.refCnt = 0;
-			res = newElm_orig.ptr->init(get_master_ref(), theDataConnectionGroup/*static_cast<IjvxDataConnectionCommon*>(this)*/);
+			res = newElm_orig.ptr->init(get_master_ref(), theDataConnectionGroup/*static_cast<AYF::IjvxDataConnectionCommon*>(this)*/);
 			if (res != JVX_NO_ERROR)
 			{
 				newElm_orig.ptr->terminate();
@@ -421,7 +421,7 @@ CjvxDataConnectionsProcess::connect_chain(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 		std::cout << "+++++++++++++++++++++++++++++ " << std::endl;
 		std::cout << "DataConnectionProcess <" << _common_set_conn_comm.name << ">" << std::endl;
 		std::cout << "++ connecting master " << std::flush;
-		std::cout << JVX_DISPLAY_MASTER(static_cast<IjvxConnectionMaster*>(_common_set_conn_comm.associated_master)) << std::endl;
+		std::cout << JVX_DISPLAY_MASTER(static_cast<AYF::IjvxConnectionMaster*>(_common_set_conn_comm.associated_master)) << std::endl;
 #endif		
 		res = _common_set_conn_proc.associated_master->set_connection_context(this);
 		assert(res == JVX_NO_ERROR);
@@ -445,7 +445,7 @@ CjvxDataConnectionsProcess::connect_chain(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 
 			if (JVX_CHECK_SIZE_SELECTED(connRuleId))
 			{
-				IjvxDataConnectionRule* rule = nullptr;
+				AYF::IjvxDataConnectionRule* rule = nullptr;
 				if (theParent)
 				{
 					theParent->_reference_connection_rule_uid(connRuleId, &rule);
@@ -558,7 +558,7 @@ CjvxDataConnectionsProcess::disconnect_chain(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 		std::cout << "+++++++++++++++++++++++++++++ " << std::endl;
 		std::cout << "DataConnectionProcess <" << _common_set_conn_comm.name << ">" << std::endl;
 		std::cout << "++ disconnecting master " << std::flush;
-		std::cout << JVX_DISPLAY_MASTER(static_cast<IjvxConnectionMaster*>(_common_set_conn_comm.associated_master)) << std::endl;
+		std::cout << JVX_DISPLAY_MASTER(static_cast<AYF::IjvxConnectionMaster*>(_common_set_conn_comm.associated_master)) << std::endl;
 #endif
 		
 		// ======================================================================================
@@ -610,7 +610,7 @@ CjvxDataConnectionsProcess::disconnect_chain(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 
 			if (JVX_CHECK_SIZE_SELECTED(connRuleId))
 			{
-				IjvxDataConnectionRule* rule = nullptr;
+				AYF::IjvxDataConnectionRule* rule = nullptr;
 				if (theParent)
 				{
 					theParent->_reference_connection_rule_uid(connRuleId, &rule);
@@ -656,7 +656,7 @@ jvxErrorType
 CjvxDataConnectionsProcess::match_master(jvxBool* doesMatchRet, jvxComponentIdentification tpMatch, const char* wildcardMatch)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxConnectionMasterFactory* masterFactory = NULL;
+	AYF::IjvxConnectionMasterFactory* masterFactory = NULL;
 	AYF::IjvxObject* theObject = NULL;
 	jvxComponentIdentification locCpId;
 	jvxBool matchesLocal = false;
@@ -725,7 +725,7 @@ CjvxDataConnectionsProcess::prepare_chain(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 		std::cout << "+++++++++++++++++++++++++++++ " << std::endl;
 		std::cout << "DataConnectionProcess <" << _common_set_conn_comm.name << ">" << std::endl;
 		std::cout << "++ preparing master " << std::flush;
-		std::cout << JVX_DISPLAY_MASTER(static_cast<IjvxConnectionMaster*>(_common_set_conn_comm.associated_master)) << std::endl;
+		std::cout << JVX_DISPLAY_MASTER(static_cast<AYF::IjvxConnectionMaster*>(_common_set_conn_comm.associated_master)) << std::endl;
 #endif			
 		// Reset the status to a state before the actual test
 		res = _common_set_conn_proc.associated_master->transfer_chain_forward_master(JVX_LINKDATA_TRANSFER_RESET_STATUS, nullptr JVX_CONNECTION_FEEDBACK_CALL_A_NULL);
@@ -763,7 +763,7 @@ CjvxDataConnectionsProcess::postprocess_chain(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 		std::cout << "+++++++++++++++++++++++++++++ " << std::endl;
 		std::cout << "DataConnectionProcess <" << _common_set_conn_comm.name << ">" << std::endl;
 		std::cout << "++ postprocess master " << std::flush;
-		std::cout << JVX_DISPLAY_MASTER(static_cast<IjvxConnectionMaster*>(_common_set_conn_comm.associated_master)) << std::endl;
+		std::cout << JVX_DISPLAY_MASTER(static_cast<AYF::IjvxConnectionMaster*>(_common_set_conn_comm.associated_master)) << std::endl;
 #endif			
 		res = _common_set_conn_proc.associated_master->postprocess_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 		if (res == JVX_NO_ERROR)
@@ -797,7 +797,7 @@ CjvxDataConnectionsProcess::start_chain(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 		std::cout << "+++++++++++++++++++++++++++++ " << std::endl;
 		std::cout << "DataConnectionProcess <" << _common_set_conn_comm.name << ">" << std::endl;
 		std::cout << "++ starting master " << std::flush;
-		std::cout << JVX_DISPLAY_MASTER(static_cast<IjvxConnectionMaster*>(_common_set_conn_comm.associated_master)) << std::endl;
+		std::cout << JVX_DISPLAY_MASTER(static_cast<AYF::IjvxConnectionMaster*>(_common_set_conn_comm.associated_master)) << std::endl;
 #endif			
 		res = _common_set_conn_proc.associated_master->start_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 		if (res == JVX_NO_ERROR)
@@ -831,7 +831,7 @@ CjvxDataConnectionsProcess::stop_chain(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 		std::cout << "+++++++++++++++++++++++++++++ " << std::endl;
 		std::cout << "DataConnectionProcess <" << _common_set_conn_comm.name << ">" << std::endl;
 		std::cout << "++ stopping master " << std::flush;
-		std::cout << JVX_DISPLAY_MASTER(static_cast<IjvxConnectionMaster*>(_common_set_conn_comm.associated_master)) << std::endl;
+		std::cout << JVX_DISPLAY_MASTER(static_cast<AYF::IjvxConnectionMaster*>(_common_set_conn_comm.associated_master)) << std::endl;
 #endif			
 		res = _common_set_conn_proc.associated_master->stop_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 		if (res == JVX_NO_ERROR)
@@ -864,7 +864,7 @@ CjvxDataConnectionsProcess::transfer_forward_chain(jvxLinkDataTransferType tp, j
 		std::cout << "+++++++++++++++++++++++++++++ " << std::endl;
 		std::cout << "DataConnectionProcess <" << _common_set_conn_comm.name << ">" << std::endl;
 		std::cout << "++ specific master " << std::flush;
-		std::cout << JVX_DISPLAY_MASTER(static_cast<IjvxConnectionMaster*>(_common_set_conn_comm.associated_master)) << std::endl;
+		std::cout << JVX_DISPLAY_MASTER(static_cast<AYF::IjvxConnectionMaster*>(_common_set_conn_comm.associated_master)) << std::endl;
 #endif
 		res = _common_set_conn_proc.associated_master->transfer_chain_forward_master(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 
@@ -888,7 +888,7 @@ CjvxDataConnectionsProcess::transfer_backward_chain(jvxLinkDataTransferType tp, 
 		std::cout << "+++++++++++++++++++++++++++++ " << std::endl;
 		std::cout << "DataConnectionProcess <" << _common_set_conn_comm.name << ">" << std::endl;
 		std::cout << "++ specific master " << std::flush;
-		std::cout << JVX_DISPLAY_MASTER(static_cast<IjvxConnectionMaster*>(_common_set_conn_comm.associated_master)) << std::endl;
+		std::cout << JVX_DISPLAY_MASTER(static_cast<AYF::IjvxConnectionMaster*>(_common_set_conn_comm.associated_master)) << std::endl;
 #endif
 		res = _common_set_conn_proc.associated_master->transfer_chain_backward_master(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 
@@ -912,7 +912,7 @@ CjvxDataConnectionsProcess::apply_update(jvxConnectionEventType evTp JVX_CONNECT
 		std::cout << "+++++++++++++++++++++++++++++ " << std::endl;
 		std::cout << "DataConnectionProcess <" << _common_set_conn_comm.name << ">" << std::endl;
 		std::cout << "++ apply changes master " << std::flush;
-		std::cout << JVX_DISPLAY_MASTER(static_cast<IjvxConnectionMaster*>(_common_set_conn_comm.associated_master)) << std::endl;
+		std::cout << JVX_DISPLAY_MASTER(static_cast<AYF::IjvxConnectionMaster*>(_common_set_conn_comm.associated_master)) << std::endl;
 #endif
 		switch (evTp)
 		{
@@ -955,7 +955,7 @@ CjvxDataConnectionsProcess::deassociate_master()
 		std::cout << "+++++++++++++++++++++++++++++ " << std::endl;
 		std::cout << "DataConnectionProcess <" << _common_set_conn_comm.name << "<" << std::endl;
 		std::cout << "++ deassociating master " << std::flush;
-		std::cout << JVX_DISPLAY_MASTER(static_cast<IjvxConnectionMaster*>(_common_set_conn_comm.associated_master)) << std::endl;
+		std::cout << JVX_DISPLAY_MASTER(static_cast<AYF::IjvxConnectionMaster*>(_common_set_conn_comm.associated_master)) << std::endl;
 #endif
 		res = _common_set_conn_proc.associated_master->unselect_master();
 		assert(res == JVX_NO_ERROR);
@@ -976,7 +976,7 @@ CjvxDataConnectionsProcess::get_configuration_local(jvxCallManagerConfiguration*
 	AYF::IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section)
 {
 	jvxConfigData* datTmp = NULL;
-	IjvxConnectionMasterFactory* masFac = NULL;
+	AYF::IjvxConnectionMasterFactory* masFac = NULL;
 	jvxComponentIdentification tpId = JVX_COMPONENT_UNKNOWN;
 	jvxApiString strMF, strMa;
 	jvxValue val;
@@ -1034,7 +1034,7 @@ CjvxDataConnectionsProcess::create_bridge_check()
 	return JVX_NO_ERROR;
 }
 
-IjvxConnectionMaster*
+AYF::IjvxConnectionMaster*
 CjvxDataConnectionsProcess::get_master_ref()
 {
 	return _common_set_conn_proc.associated_master;
@@ -1081,7 +1081,7 @@ CjvxDataConnectionsProcess::request_hidden_interface(jvxInterfaceType tp, jvxHan
 	case JVX_INTERFACE_CONFIGURATION:
 		if (ret)
 		{
-			*ret = static_cast<IjvxConfiguration*>(this);
+			*ret = static_cast<AYF::IjvxConfiguration*>(this);
 		}
 		return JVX_NO_ERROR;
 		break;
@@ -1099,7 +1099,7 @@ CjvxDataConnectionsProcess::return_hidden_interface(jvxInterfaceType tp, jvxHand
 		return JVX_NO_ERROR;
 		break;
 	case JVX_INTERFACE_CONFIGURATION:
-		assert(ret == static_cast<IjvxConfiguration*>(this));
+		assert(ret == static_cast<AYF::IjvxConfiguration*>(this));
 		return JVX_NO_ERROR;
 		break;
 	}
@@ -1455,9 +1455,9 @@ CjvxDataConnectionsProcess::getFirstErrorReason(IjvxCallProt* fdbElement, jvxErr
 #endif
 
 jvxErrorType
-CjvxDataConnectionsProcess::iterator_chain(IjvxConnectionIterator** it)
+CjvxDataConnectionsProcess::iterator_chain(AYF::IjvxConnectionIterator** it)
 {
-	IjvxConnectionMaster* mas = nullptr;
+	AYF::IjvxConnectionMaster* mas = nullptr;
 	this->associated_master(&mas);
 	if (mas)
 	{

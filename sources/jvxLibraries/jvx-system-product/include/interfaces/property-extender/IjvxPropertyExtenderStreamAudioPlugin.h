@@ -46,7 +46,7 @@ public:
 		jvxInt32 id, jvxInt32 subid, jvxSize offset, jvxSize num) = 0;
 };
 
-JVX_INTERFACE IjvxPropertyExtenderStreamAudioPlugin: public IjvxPropertyExtender
+JVX_INTERFACE IjvxPropertyExtenderStreamAudioPlugin: public AYF::IjvxPropertyExtender
 {
 	
 public:

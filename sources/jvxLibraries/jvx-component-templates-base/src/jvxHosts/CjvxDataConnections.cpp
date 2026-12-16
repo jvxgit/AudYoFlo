@@ -17,7 +17,7 @@ CjvxDataConnections::~CjvxDataConnections()
 }
 
 void 
-CjvxDataConnections::_set_system_refs(AYF::IjvxHiddenInterface* theHostRef, IjvxReport* theReportArg)
+CjvxDataConnections::_set_system_refs(AYF::IjvxHiddenInterface* theHostRef, AYF::IjvxReport* theReportArg)
 {
 	_common_set_data_connection.theHost = theHostRef;
 	_common_set_data_connection.theReport = theReportArg;
@@ -109,13 +109,13 @@ CjvxDataConnections::_remove_all_connection()
 }
 
 jvxErrorType
-CjvxDataConnections::_uid_for_reference(IjvxDataConnectionProcess* ref, jvxSize* uid)
+CjvxDataConnections::_uid_for_reference(AYF::IjvxDataConnectionProcess* ref, jvxSize* uid)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	std::map<jvxSize, oneEntrySomething<CjvxDataConnectionsProcess> >::iterator elm = _common_set_data_connection.connections_process.begin();
 	for (; elm != _common_set_data_connection.connections_process.end(); elm++)
 	{
-		if (static_cast<IjvxDataConnectionProcess*>(elm->second.ptr) == ref)
+		if (static_cast<AYF::IjvxDataConnectionProcess*>(elm->second.ptr) == ref)
 		{
 			if (uid)
 				*uid = elm->second.uId;
@@ -136,7 +136,7 @@ CjvxDataConnections::_number_connections_process(jvxSize* num)
 }
 
 jvxErrorType
-CjvxDataConnections::_reference_connection_process(jvxSize idx, IjvxDataConnectionProcess** theProc)
+CjvxDataConnections::_reference_connection_process(jvxSize idx, AYF::IjvxDataConnectionProcess** theProc)
 {
 	std::map<jvxSize, oneEntrySomething<CjvxDataConnectionsProcess> >::iterator elm = _common_set_data_connection.connections_process.begin();
 	std::advance(elm, idx);
@@ -144,7 +144,7 @@ CjvxDataConnections::_reference_connection_process(jvxSize idx, IjvxDataConnecti
 	{
 		if (theProc)
 		{
-			*theProc = static_cast<IjvxDataConnectionProcess*>(elm->second.ptr);
+			*theProc = static_cast<AYF::IjvxDataConnectionProcess*>(elm->second.ptr);
 			elm->second.refCnt++;
 		}
 		return JVX_NO_ERROR;
@@ -153,14 +153,14 @@ CjvxDataConnections::_reference_connection_process(jvxSize idx, IjvxDataConnecti
 }
 
 jvxErrorType
-CjvxDataConnections::_reference_connection_process_uid(jvxSize uid, IjvxDataConnectionProcess** theProc)
+CjvxDataConnections::_reference_connection_process_uid(jvxSize uid, AYF::IjvxDataConnectionProcess** theProc)
 {
 	std::map<jvxSize, oneEntrySomething<CjvxDataConnectionsProcess> >::iterator elm = _common_set_data_connection.connections_process.find(uid);
 	if (elm != _common_set_data_connection.connections_process.end())
 	{
 		if (theProc)
 		{
-			*theProc = static_cast<IjvxDataConnectionProcess*>(elm->second.ptr);
+			*theProc = static_cast<AYF::IjvxDataConnectionProcess*>(elm->second.ptr);
 			elm->second.refCnt++;
 		}
 		return JVX_NO_ERROR;
@@ -169,12 +169,12 @@ CjvxDataConnections::_reference_connection_process_uid(jvxSize uid, IjvxDataConn
 }
 
 jvxErrorType
-CjvxDataConnections::_return_reference_connection_process(IjvxDataConnectionProcess* theProc)
+CjvxDataConnections::_return_reference_connection_process(AYF::IjvxDataConnectionProcess* theProc)
 {
 	std::map<jvxSize, oneEntrySomething<CjvxDataConnectionsProcess> >::iterator elm = _common_set_data_connection.connections_process.begin();
 	for (; elm != _common_set_data_connection.connections_process.end(); elm++)
 	{
-		if (static_cast<IjvxDataConnectionProcess*>(elm->second.ptr) == theProc)
+		if (static_cast<AYF::IjvxDataConnectionProcess*>(elm->second.ptr) == theProc)
 		{
 			break;
 		}
@@ -319,12 +319,12 @@ CjvxDataConnections::_remove_connection_process(jvxSize unique_id)
 // ========================================================================================
 
 jvxErrorType
-CjvxDataConnections::_uid_for_reference(IjvxDataConnectionCommon* ref, jvxSize* uid, jvxBool* isProcess)
+CjvxDataConnections::_uid_for_reference(AYF::IjvxDataConnectionCommon* ref, jvxSize* uid, jvxBool* isProcess)
 {
 	auto elmG = _common_set_data_connection.connections_group.begin();
 	for (; elmG != _common_set_data_connection.connections_group.end(); elmG++)
 	{
-		if (static_cast<IjvxDataConnectionCommon*>(elmG->second.ptr) == ref)
+		if (static_cast<AYF::IjvxDataConnectionCommon*>(elmG->second.ptr) == ref)
 		{
 			if (isProcess)
 				*isProcess = false;
@@ -336,7 +336,7 @@ CjvxDataConnections::_uid_for_reference(IjvxDataConnectionCommon* ref, jvxSize* 
 	auto elmP = _common_set_data_connection.connections_process.begin();
 	for (; elmP != _common_set_data_connection.connections_process.end(); elmP++)
 	{
-		if (static_cast<IjvxDataConnectionCommon*>(elmP->second.ptr) == ref)
+		if (static_cast<AYF::IjvxDataConnectionCommon*>(elmP->second.ptr) == ref)
 		{
 			if (isProcess)
 				*isProcess = true;
@@ -349,13 +349,13 @@ CjvxDataConnections::_uid_for_reference(IjvxDataConnectionCommon* ref, jvxSize* 
 }
 
 jvxErrorType
-CjvxDataConnections::_uid_for_reference(IjvxDataConnectionGroup* ref, jvxSize* uid)
+CjvxDataConnections::_uid_for_reference(AYF::IjvxDataConnectionGroup* ref, jvxSize* uid)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	auto elm = _common_set_data_connection.connections_group.begin();
 	for (; elm != _common_set_data_connection.connections_group.end(); elm++)
 	{
-		if (static_cast<IjvxDataConnectionGroup*>(elm->second.ptr) == ref)
+		if (static_cast<AYF::IjvxDataConnectionGroup*>(elm->second.ptr) == ref)
 		{
 			if (uid)
 				*uid = elm->second.uId;
@@ -376,7 +376,7 @@ CjvxDataConnections::_number_connections_group(jvxSize* num)
 }
 
 jvxErrorType
-CjvxDataConnections::_reference_connection_group(jvxSize idx, IjvxDataConnectionGroup** theProc)
+CjvxDataConnections::_reference_connection_group(jvxSize idx, AYF::IjvxDataConnectionGroup** theProc)
 {
 	auto elm = _common_set_data_connection.connections_group.begin();
 	std::advance(elm, idx);
@@ -384,7 +384,7 @@ CjvxDataConnections::_reference_connection_group(jvxSize idx, IjvxDataConnection
 	{
 		if (theProc)
 		{
-			*theProc = static_cast<IjvxDataConnectionGroup*>(elm->second.ptr);
+			*theProc = static_cast<AYF::IjvxDataConnectionGroup*>(elm->second.ptr);
 			elm->second.refCnt++;
 		}
 		return JVX_NO_ERROR;
@@ -393,14 +393,14 @@ CjvxDataConnections::_reference_connection_group(jvxSize idx, IjvxDataConnection
 }
 
 jvxErrorType
-CjvxDataConnections::_reference_connection_group_uid(jvxSize uid, IjvxDataConnectionGroup** theProc)
+CjvxDataConnections::_reference_connection_group_uid(jvxSize uid, AYF::IjvxDataConnectionGroup** theProc)
 {
 	auto elm = _common_set_data_connection.connections_group.find(uid);
 	if (elm != _common_set_data_connection.connections_group.end())
 	{
 		if (theProc)
 		{
-			*theProc = static_cast<IjvxDataConnectionGroup*>(elm->second.ptr);
+			*theProc = static_cast<AYF::IjvxDataConnectionGroup*>(elm->second.ptr);
 			elm->second.refCnt++;
 		}
 		return JVX_NO_ERROR;
@@ -409,12 +409,12 @@ CjvxDataConnections::_reference_connection_group_uid(jvxSize uid, IjvxDataConnec
 }
 
 jvxErrorType
-CjvxDataConnections::_return_reference_connection_group(IjvxDataConnectionGroup* theProc)
+CjvxDataConnections::_return_reference_connection_group(AYF::IjvxDataConnectionGroup* theProc)
 {
 	auto elm = _common_set_data_connection.connections_group.begin();
 	for (; elm != _common_set_data_connection.connections_group.end(); elm++)
 	{
-		if (static_cast<IjvxDataConnectionGroup*>(elm->second.ptr) == theProc)
+		if (static_cast<AYF::IjvxDataConnectionGroup*>(elm->second.ptr) == theProc)
 		{
 			break;
 		}
@@ -541,11 +541,11 @@ CjvxDataConnections::_remove_connection_group(jvxSize unique_id)
 // ========================================================================================
 
 jvxErrorType
-CjvxDataConnections::_register_connection_factory(IjvxConnectorFactory* theFac)
+CjvxDataConnections::_register_connection_factory(AYF::IjvxConnectorFactory* theFac)
 {
 	jvxBool alreadyRegistered = false;
-	oneEntrySomething<IjvxConnectorFactory>  newElm;
-	std::map<IjvxConnectorFactory*, oneEntrySomething<IjvxConnectorFactory> >::iterator elm = _common_set_data_connection.connection_factories.begin();
+	oneEntrySomething<AYF::IjvxConnectorFactory>  newElm;
+	std::map<AYF::IjvxConnectorFactory*, oneEntrySomething<AYF::IjvxConnectorFactory> >::iterator elm = _common_set_data_connection.connection_factories.begin();
 	for (; elm != _common_set_data_connection.connection_factories.end(); elm++)
 	{
 		if (elm->second.ptr == theFac)
@@ -568,12 +568,12 @@ CjvxDataConnections::_register_connection_factory(IjvxConnectorFactory* theFac)
 }
 
 jvxErrorType
-CjvxDataConnections::_unregister_connection_factory(IjvxConnectorFactory* theFac)
+CjvxDataConnections::_unregister_connection_factory(AYF::IjvxConnectorFactory* theFac)
 {
 	jvxErrorType res = remove_connections_involved_factories(theFac, NULL);
 	if (res == JVX_NO_ERROR)
 	{
-		std::map<IjvxConnectorFactory*, oneEntrySomething<IjvxConnectorFactory> >::iterator elm = _common_set_data_connection.connection_factories.find(theFac);
+		std::map<AYF::IjvxConnectorFactory*, oneEntrySomething<AYF::IjvxConnectorFactory> >::iterator elm = _common_set_data_connection.connection_factories.find(theFac);
 		if (elm == _common_set_data_connection.connection_factories.end())
 			return JVX_ERROR_ELEMENT_NOT_FOUND;
 
@@ -593,9 +593,9 @@ CjvxDataConnections::_number_connection_factories(jvxSize* num)
 }
 
 jvxErrorType
-CjvxDataConnections::_reference_connection_factory(jvxSize idx, IjvxConnectorFactory** theFac, jvxSize* unique_id)
+CjvxDataConnections::_reference_connection_factory(jvxSize idx, AYF::IjvxConnectorFactory** theFac, jvxSize* unique_id)
 {
-	std::map<IjvxConnectorFactory*, oneEntrySomething<IjvxConnectorFactory> >::iterator elm = _common_set_data_connection.connection_factories.begin();
+	std::map<AYF::IjvxConnectorFactory*, oneEntrySomething<AYF::IjvxConnectorFactory> >::iterator elm = _common_set_data_connection.connection_factories.begin();
 	std::advance(elm, idx);
 	if (elm != _common_set_data_connection.connection_factories.end())
 	{
@@ -615,9 +615,9 @@ CjvxDataConnections::_reference_connection_factory(jvxSize idx, IjvxConnectorFac
 }
 
 jvxErrorType
-CjvxDataConnections::_reference_connection_factory_uid(jvxSize unique_id, IjvxConnectorFactory** theFac)
+CjvxDataConnections::_reference_connection_factory_uid(jvxSize unique_id, AYF::IjvxConnectorFactory** theFac)
 {
-	std::map<IjvxConnectorFactory*, oneEntrySomething<IjvxConnectorFactory> >::iterator elm = _common_set_data_connection.connection_factories.begin();
+	std::map<AYF::IjvxConnectorFactory*, oneEntrySomething<AYF::IjvxConnectorFactory> >::iterator elm = _common_set_data_connection.connection_factories.begin();
 	for (; elm != _common_set_data_connection.connection_factories.end(); elm++)
 	{
 		if (elm->second.uId == unique_id)
@@ -635,9 +635,9 @@ CjvxDataConnections::_reference_connection_factory_uid(jvxSize unique_id, IjvxCo
 }
 
 jvxErrorType
-CjvxDataConnections::_return_reference_connection_factory(IjvxConnectorFactory* theFac)
+CjvxDataConnections::_return_reference_connection_factory(AYF::IjvxConnectorFactory* theFac)
 {
-	std::map<IjvxConnectorFactory*, oneEntrySomething<IjvxConnectorFactory> >::iterator elm = _common_set_data_connection.connection_factories.begin();
+	std::map<AYF::IjvxConnectorFactory*, oneEntrySomething<AYF::IjvxConnectorFactory> >::iterator elm = _common_set_data_connection.connection_factories.begin();
 	for (; elm != _common_set_data_connection.connection_factories.end(); elm++)
 	{
 		if (elm->second.ptr == theFac)
@@ -657,11 +657,11 @@ CjvxDataConnections::_return_reference_connection_factory(IjvxConnectorFactory* 
 // ========================================================================================
 
 jvxErrorType
-CjvxDataConnections::_register_connection_master_factory(IjvxConnectionMasterFactory* theFac)
+CjvxDataConnections::_register_connection_master_factory(AYF::IjvxConnectionMasterFactory* theFac)
 {
 	jvxBool alreadyRegistered = false;
-	oneEntrySomething<IjvxConnectionMasterFactory>  newElm;
-	std::map<IjvxConnectionMasterFactory*, oneEntrySomething<IjvxConnectionMasterFactory> >::iterator elm = _common_set_data_connection.connection_master_factories.begin();
+	oneEntrySomething<AYF::IjvxConnectionMasterFactory>  newElm;
+	std::map<AYF::IjvxConnectionMasterFactory*, oneEntrySomething<AYF::IjvxConnectionMasterFactory> >::iterator elm = _common_set_data_connection.connection_master_factories.begin();
 	for (; elm != _common_set_data_connection.connection_master_factories.end(); elm++)
 	{
 		if (elm->second.ptr == theFac)
@@ -684,12 +684,12 @@ CjvxDataConnections::_register_connection_master_factory(IjvxConnectionMasterFac
 }
 
 jvxErrorType
-CjvxDataConnections::_unregister_connection_master_factory(IjvxConnectionMasterFactory* theFac)
+CjvxDataConnections::_unregister_connection_master_factory(AYF::IjvxConnectionMasterFactory* theFac)
 {
 	jvxErrorType res = remove_connections_involved_factories(NULL, theFac);
 	if (res == JVX_NO_ERROR)
 	{
-		std::map<IjvxConnectionMasterFactory*, oneEntrySomething<IjvxConnectionMasterFactory> >::iterator elm = _common_set_data_connection.connection_master_factories.find(theFac);
+		std::map<AYF::IjvxConnectionMasterFactory*, oneEntrySomething<AYF::IjvxConnectionMasterFactory> >::iterator elm = _common_set_data_connection.connection_master_factories.find(theFac);
 		if (elm == _common_set_data_connection.connection_master_factories.end())
 			return JVX_ERROR_ELEMENT_NOT_FOUND;
 
@@ -709,9 +709,9 @@ CjvxDataConnections::_number_connection_master_factories(jvxSize* num)
 }
 
 jvxErrorType
-CjvxDataConnections::_reference_connection_master_factory(jvxSize idx, IjvxConnectionMasterFactory** theFac, jvxSize* unique_id)
+CjvxDataConnections::_reference_connection_master_factory(jvxSize idx, AYF::IjvxConnectionMasterFactory** theFac, jvxSize* unique_id)
 {
-	std::map<IjvxConnectionMasterFactory*, oneEntrySomething<IjvxConnectionMasterFactory> >::iterator elm = _common_set_data_connection.connection_master_factories.begin();
+	std::map<AYF::IjvxConnectionMasterFactory*, oneEntrySomething<AYF::IjvxConnectionMasterFactory> >::iterator elm = _common_set_data_connection.connection_master_factories.begin();
 	std::advance(elm, idx);
 	if (elm != _common_set_data_connection.connection_master_factories.end())
 	{
@@ -731,9 +731,9 @@ CjvxDataConnections::_reference_connection_master_factory(jvxSize idx, IjvxConne
 }
 
 jvxErrorType
-CjvxDataConnections::_reference_connection_master_factory_uid(jvxSize unique_id, IjvxConnectionMasterFactory** theFac)
+CjvxDataConnections::_reference_connection_master_factory_uid(jvxSize unique_id, AYF::IjvxConnectionMasterFactory** theFac)
 {
-	std::map<IjvxConnectionMasterFactory*, oneEntrySomething<IjvxConnectionMasterFactory> >::iterator elm =
+	std::map<AYF::IjvxConnectionMasterFactory*, oneEntrySomething<AYF::IjvxConnectionMasterFactory> >::iterator elm =
 		_common_set_data_connection.connection_master_factories.begin();
 	for (; elm != _common_set_data_connection.connection_master_factories.end(); elm++)
 	{
@@ -752,9 +752,9 @@ CjvxDataConnections::_reference_connection_master_factory_uid(jvxSize unique_id,
 }
 
 jvxErrorType
-CjvxDataConnections::_return_reference_connection_master_factory(IjvxConnectionMasterFactory* theFac)
+CjvxDataConnections::_return_reference_connection_master_factory(AYF::IjvxConnectionMasterFactory* theFac)
 {
-	std::map<IjvxConnectionMasterFactory*, oneEntrySomething<IjvxConnectionMasterFactory> >::iterator elm = _common_set_data_connection.connection_master_factories.begin();
+	std::map<AYF::IjvxConnectionMasterFactory*, oneEntrySomething<AYF::IjvxConnectionMasterFactory> >::iterator elm = _common_set_data_connection.connection_master_factories.begin();
 	for (; elm != _common_set_data_connection.connection_master_factories.end(); elm++)
 	{
 		if (elm->second.ptr == theFac)
@@ -784,7 +784,7 @@ CjvxDataConnections::_number_connection_rules(jvxSize* num)
 }
 
 jvxErrorType
-CjvxDataConnections::_reference_connection_rule(jvxSize idx, IjvxDataConnectionRule** rule_on_return)
+CjvxDataConnections::_reference_connection_rule(jvxSize idx, AYF::IjvxDataConnectionRule** rule_on_return)
 {
 	std::map<jvxSize, oneEntrySomething<CjvxDataConnectionRule> >::iterator elm = _common_set_data_connection.connection_rules.begin();
 	std::advance(elm, idx);
@@ -792,7 +792,7 @@ CjvxDataConnections::_reference_connection_rule(jvxSize idx, IjvxDataConnectionR
 	{
 		if (rule_on_return)
 		{
-			*rule_on_return = static_cast<IjvxDataConnectionRule*>(elm->second.ptr);
+			*rule_on_return = static_cast<AYF::IjvxDataConnectionRule*>(elm->second.ptr);
 			elm->second.refCnt++;
 		}
 		return JVX_NO_ERROR;
@@ -801,14 +801,14 @@ CjvxDataConnections::_reference_connection_rule(jvxSize idx, IjvxDataConnectionR
 }
 
 jvxErrorType
-CjvxDataConnections::_reference_connection_rule_uid(jvxSize uId, IjvxDataConnectionRule** rule_on_return)
+CjvxDataConnections::_reference_connection_rule_uid(jvxSize uId, AYF::IjvxDataConnectionRule** rule_on_return)
 {
 	std::map<jvxSize, oneEntrySomething<CjvxDataConnectionRule> >::iterator elm = _common_set_data_connection.connection_rules.find(uId);
 	if (elm != _common_set_data_connection.connection_rules.end())
 	{
 		if (rule_on_return)
 		{
-			*rule_on_return = static_cast<IjvxDataConnectionRule*>(elm->second.ptr);
+			*rule_on_return = static_cast<AYF::IjvxDataConnectionRule*>(elm->second.ptr);
 			elm->second.refCnt++;
 		}
 		return JVX_NO_ERROR;
@@ -817,13 +817,13 @@ CjvxDataConnections::_reference_connection_rule_uid(jvxSize uId, IjvxDataConnect
 }
 
 jvxErrorType
-CjvxDataConnections::_uid_for_reference(IjvxDataConnectionRule* ref, jvxSize* uid)
+CjvxDataConnections::_uid_for_reference(AYF::IjvxDataConnectionRule* ref, jvxSize* uid)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	std::map<jvxSize, oneEntrySomething<CjvxDataConnectionRule> >::iterator elm = _common_set_data_connection.connection_rules.begin();
 	for (; elm != _common_set_data_connection.connection_rules.end(); elm++)
 	{
-		if (static_cast<IjvxDataConnectionRule*>(elm->second.ptr) == ref)
+		if (static_cast<AYF::IjvxDataConnectionRule*>(elm->second.ptr) == ref)
 		{
 			if (uid)
 				*uid = elm->second.uId;
@@ -834,12 +834,12 @@ CjvxDataConnections::_uid_for_reference(IjvxDataConnectionRule* ref, jvxSize* ui
 }
 
 jvxErrorType
-CjvxDataConnections::_return_reference_connection_rule(IjvxDataConnectionRule* rule_to_return)
+CjvxDataConnections::_return_reference_connection_rule(AYF::IjvxDataConnectionRule* rule_to_return)
 {
 	std::map<jvxSize, oneEntrySomething<CjvxDataConnectionRule> >::iterator elm = _common_set_data_connection.connection_rules.begin();
 	for (; elm != _common_set_data_connection.connection_rules.end(); elm++)
 	{
-		if (static_cast<IjvxDataConnectionRule*>(elm->second.ptr) == rule_to_return)
+		if (static_cast<AYF::IjvxDataConnectionRule*>(elm->second.ptr) == rule_to_return)
 		{
 			break;
 		}
@@ -940,7 +940,7 @@ CjvxDataConnections::_add_process_test(jvxSize uIdProcess, jvxSize* numTested, j
 		this->_number_connections_process(&num);
 		for (i = 0; i < num; i++)
 		{
-			IjvxDataConnectionProcess* ptr = nullptr;
+			AYF::IjvxDataConnectionProcess* ptr = nullptr;
 			this->_reference_connection_process(i, &ptr);
 			if (ptr)
 			{
@@ -1029,7 +1029,7 @@ CjvxDataConnections::_trigger_process_test_all(jvxSize* numTested)
 		if (JVX_CHECK_SIZE_SELECTED(uIdProcess))
 		{
 			pending_test_requests.inCall = true;
-			IjvxDataConnectionProcess* theRef = nullptr;
+			AYF::IjvxDataConnectionProcess* theRef = nullptr;
 			_reference_connection_process_uid(uIdProcess, &theRef);
 			if (theRef)
 			{
@@ -1078,7 +1078,7 @@ CjvxDataConnections::_trigger_process_test_all(jvxSize* numTested)
 
 // =============================================================================================
 jvxErrorType
-CjvxDataConnections::_try_auto_connect(IjvxDataConnections* allConnections, IjvxHost* theHost)
+CjvxDataConnections::_try_auto_connect(AYF::IjvxDataConnections* allConnections, AYF::IjvxHost* theHost)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxBool connection_established = true;
@@ -1234,8 +1234,8 @@ CjvxDataConnections::get_configuration_dataproc_rules(jvxCallManagerConfiguratio
 
 jvxErrorType
 CjvxDataConnections::remove_connections_involved_factories(
-	IjvxConnectorFactory* rem_this, 
-	IjvxConnectionMasterFactory* and_this)
+	AYF::IjvxConnectorFactory* rem_this, 
+	AYF::IjvxConnectionMasterFactory* and_this)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSize numP, numG, i;
@@ -1245,7 +1245,7 @@ CjvxDataConnections::remove_connections_involved_factories(
 	res = _number_connections_group(&numG);
 	for (i = 0; i < numG; i++)
 	{
-		IjvxDataConnectionGroup* theGroup = NULL;
+		AYF::IjvxDataConnectionGroup* theGroup = NULL;
 		_reference_connection_group(i, &theGroup);
 		if (
 			(rem_this && (theGroup->connector_factory_is_involved(rem_this) == JVX_NO_ERROR)))
@@ -1280,7 +1280,7 @@ CjvxDataConnections::remove_connections_involved_factories(
 		for (i = 0; i < numP; i++)
 		{
 			
-			IjvxDataConnectionProcess* theProc = NULL;
+			AYF::IjvxDataConnectionProcess* theProc = NULL;
 			_reference_connection_process(i, &theProc);
 			if (
 				(rem_this && (theProc->connector_factory_is_involved(rem_this) == JVX_NO_ERROR)) ||
@@ -1351,7 +1351,7 @@ jvxErrorType
 CjvxDataConnections::_ready_for_start(jvxSize uId, jvxApiString* reason_if_not)
 {
 	jvxErrorType res = JVX_ERROR_ELEMENT_NOT_FOUND;
-	IjvxDataConnectionProcess* theProcess = nullptr;
+	AYF::IjvxDataConnectionProcess* theProcess = nullptr;
 	this->_reference_connection_process_uid(uId, &theProcess);
 	if (theProcess)
 	{
@@ -1381,7 +1381,7 @@ CjvxDataConnections::_ready_for_start(jvxApiString* reason_if_not)
 	jvxSize i;
 	jvxErrorType res = JVX_NO_ERROR;
 
-	IjvxDataConnectionProcess* theProcess = nullptr;
+	AYF::IjvxDataConnectionProcess* theProcess = nullptr;
 	jvxApiString descr;
 	jvxBool essential = false;
 	jvxBool foundError = false;
@@ -1484,7 +1484,7 @@ CjvxDataConnections::_ready_for_start(jvxApiString* reason_if_not)
 		this->_number_connection_rules(&numR);
 		for (i = 0; i < numR; i++)
 		{
-			IjvxDataConnectionRule* rule = nullptr;
+			AYF::IjvxDataConnectionRule* rule = nullptr;
 			this->_reference_connection_rule(i, &rule);
 			if (rule)
 			{
@@ -1501,7 +1501,7 @@ CjvxDataConnections::_ready_for_start(jvxApiString* reason_if_not)
 }
 
 jvxErrorType
-CjvxDataConnections::_set_ready_handler(IjvxDataConnections_checkready* ptr)
+CjvxDataConnections::_set_ready_handler(AYF::IjvxDataConnections_checkready* ptr)
 {
 	checkReadyRef = ptr;
 	return JVX_NO_ERROR;

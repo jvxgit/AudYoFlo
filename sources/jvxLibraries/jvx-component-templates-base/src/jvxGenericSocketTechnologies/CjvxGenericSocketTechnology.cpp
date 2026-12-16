@@ -92,7 +92,7 @@ CjvxGenericSocketTechnology::request_hidden_interface(jvxInterfaceType tp, jvxHa
 	switch (tp)
 	{
 	case JVX_INTERFACE_CONFIGURATION:
-		*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxConfiguration*>(this));
+		*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfiguration*>(this));
 		break;
 
 	default:
@@ -109,7 +109,7 @@ CjvxGenericSocketTechnology::return_hidden_interface(jvxInterfaceType tp, jvxHan
 	switch (tp)
 	{
 	case JVX_INTERFACE_CONFIGURATION:
-		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxConfiguration*>(this)))
+		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfiguration*>(this)))
 		{
 			res = JVX_NO_ERROR;
 		}

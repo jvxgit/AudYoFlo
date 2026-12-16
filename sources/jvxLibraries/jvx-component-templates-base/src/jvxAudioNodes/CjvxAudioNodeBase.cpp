@@ -6,7 +6,7 @@ CjvxAudioNodeBase::CjvxAudioNodeBase(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
 {
 	_common_set.theComponentType.unselected( JVX_COMPONENT_AUDIO_NODE);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxNode*>(this));
 	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 	_common_set_node_params_1io.acceptOnlyExactMatchLinkDataInput = false;
@@ -59,7 +59,7 @@ CjvxAudioNodeBase::activate()
 
 		// This call can not be executed here since we hae not defined the DataProcessor interface at this point.
 		// It is typically called in CjvxAudioNode
-		// JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(static_cast<IjvxDataProcessor*>(this), static_cast<AYF::IjvxObject*>(this), "default", NULL);
+		// JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(static_cast<AYF::IjvxDataProcessor*>(this), static_cast<AYF::IjvxObject*>(this), "default", NULL);
 	}
 	return(res);
 };
@@ -91,7 +91,7 @@ CjvxAudioNodeBase::reportPreferredParameters(jvxPropertyCategoryType cat, jvxSiz
 	jvxBool requiresCorrection = false;
 	jvxBool transferAll = false;
 
-	IjvxDataConnectionProcess* theProc = NULL;
+	AYF::IjvxDataConnectionProcess* theProc = NULL;
 	jvxSize uId = JVX_SIZE_UNSELECTED;
 	jvxErrorType res = JVX_ERROR_NOT_READY;
 

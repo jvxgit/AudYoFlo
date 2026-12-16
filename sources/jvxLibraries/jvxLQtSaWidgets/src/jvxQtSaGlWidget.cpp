@@ -182,7 +182,7 @@ CjvxMyGlWidget::getWidgetReferences(QWidget** myWidgetRef)
 }
 
 void 
-CjvxMyGlWidget::setConnectLinks(IjvxAccessProperties* propRefIn, ayfGlPropertyConnectCongig* cfgArg, jvx::externalBufferSubType myOperationMode)
+CjvxMyGlWidget::setConnectLinks(AYF::IjvxAccessProperties* propRefIn, ayfGlPropertyConnectCongig* cfgArg, jvx::externalBufferSubType myOperationMode)
 {
 	propRef = propRefIn;
 	if(cfgArg)

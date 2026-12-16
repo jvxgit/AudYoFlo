@@ -130,7 +130,7 @@ uMainWindow_specific::bootup_negotiate_specific()
 	_common_set_min.theState = JVX_STATE_ACTIVE;
 
 	// ============================================================================================
-	IjvxPropertyAttach* thePropExp = nullptr;
+	AYF::IjvxPropertyAttach* thePropExp = nullptr;
 	resL = parentRef->involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_PROPERTY_ATTACH, (jvxHandle**)&thePropExp);
 	if (thePropExp)
 	{
@@ -139,11 +139,11 @@ uMainWindow_specific::bootup_negotiate_specific()
 		thePropExp = nullptr;
 	}
 
-	IjvxConfigurationAttach* theCfgAtt = nullptr;
+	AYF::IjvxConfigurationAttach* theCfgAtt = nullptr;
 	resL = parentRef->involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_CONFIGURATION_ATTACH, (jvxHandle**)&theCfgAtt);
 	if (theCfgAtt)
 	{
-		theCfgAtt->attach_configuration_submodule("frontend_hooks", static_cast<IjvxConfiguration*>(this));
+		theCfgAtt->attach_configuration_submodule("frontend_hooks", static_cast<AYF::IjvxConfiguration*>(this));
 		parentRef->involvedComponents.theHost.hFHost->return_hidden_interface(JVX_INTERFACE_CONFIGURATION_ATTACH, (jvxHandle*)theCfgAtt);
 		theCfgAtt = nullptr;
 	}
@@ -160,9 +160,9 @@ uMainWindow_specific::bootup_negotiate_specific()
 	// Verify here
 	
 	//parentRef->theHostFeatures.nameDefaultAlgorithm = NULL;
-	//parentRef->theHostFeatures.if_autoconnect = static_cast<IjvxAutoDataConnect*>(this);
+	//parentRef->theHostFeatures.if_autoconnect = static_cast<AYF::IjvxAutoDataConnect*>(this);
 
-	parentRef->theHostFeatures.if_report = static_cast<IjvxReport*>(parentRef);
+	parentRef->theHostFeatures.if_report = static_cast<AYF::IjvxReport*>(parentRef);
 	
 	parentRef->theHostFeatures.fHost = parentRef->involvedComponents.theHost.hFHost;
 	parentRef->theHostFeatures.hHost = parentRef->involvedHost.hHost;
@@ -351,17 +351,17 @@ uMainWindow_specific::shutdown_specific()
 
 	parentRef->shutdown_terminate_base();
 
-	IjvxConfigurationAttach* theCfgAtt = nullptr;
+	AYF::IjvxConfigurationAttach* theCfgAtt = nullptr;
 	jvxErrorType resL = parentRef->involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_CONFIGURATION_ATTACH, (jvxHandle**)&theCfgAtt);
 	if (theCfgAtt)
 	{
-		theCfgAtt->detach_configuration_submodule(static_cast<IjvxConfiguration*>(this));
+		theCfgAtt->detach_configuration_submodule(static_cast<AYF::IjvxConfiguration*>(this));
 		parentRef->involvedComponents.theHost.hFHost->return_hidden_interface(JVX_INTERFACE_CONFIGURATION_ATTACH, (jvxHandle*)theCfgAtt);
 		theCfgAtt = nullptr;
 	}
 
 
-	IjvxPropertyAttach* thePropExp = nullptr;
+	AYF::IjvxPropertyAttach* thePropExp = nullptr;
 
 	resL = parentRef->involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_PROPERTY_ATTACH, (jvxHandle**)&thePropExp);
 	if (thePropExp)
@@ -487,7 +487,7 @@ uMainWindow_specific::updateWindow_specific(jvxCBitField prio)
 void
 uMainWindow_specific::addDefaultSequence(bool	onlyIfNoSequence, jvxOneSequencerStepDefinition* defaultSteps_run, jvxSize numSteps_run, jvxOneSequencerStepDefinition* defaultSteps_leave, jvxSize numSteps_leave)
 {
-	IjvxSequencer* sequencer = NULL;
+	AYF::IjvxSequencer* sequencer = NULL;
 	jvxErrorType res = JVX_NO_ERROR, resL = JVX_NO_ERROR;
 	jvxSize numSeq = 0;
 	jvxSize numStepsRun = 0;
@@ -608,7 +608,7 @@ uMainWindow_specific::addDefaultSequence(bool	onlyIfNoSequence, jvxOneSequencerS
 void
 uMainWindow_specific::removeAllSequencer()
 {
-	IjvxSequencer* sequencer = NULL;
+	AYF::IjvxSequencer* sequencer = NULL;
 	jvxErrorType res = JVX_NO_ERROR;
 
 	// If so, go ahead
@@ -623,17 +623,17 @@ uMainWindow_specific::removeAllSequencer()
 */
 
 void
-uMainWindow_specific::display_data_connections(IjvxDataConnections* connections)
+uMainWindow_specific::display_data_connections(AYF::IjvxDataConnections* connections)
 {
 	jvxSize num = 0, num_in, num_out;
 	jvxSize i, j;
 	jvxApiString txtD;
-	IjvxConnectorFactory* theFac = NULL;
-	IjvxInputConnector* theInCon = NULL;
+	AYF::IjvxConnectorFactory* theFac = NULL;
+	AYF::IjvxInputConnector* theInCon = NULL;
 	AYF::IjvxObject* theObj = NULL;
 	jvxComponentIdentification tp;
-	IjvxInputConnectorSelect* inCon = NULL;
-	IjvxOutputConnectorSelect* outCon = NULL;
+	AYF::IjvxInputConnectorSelect* inCon = NULL;
+	AYF::IjvxOutputConnectorSelect* outCon = NULL;
 
 	std::cout << "Running auto connect" << std::endl;
 	connections->number_connection_factories(&num);

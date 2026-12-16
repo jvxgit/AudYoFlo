@@ -9,7 +9,7 @@
 
 namespace AYF {
 
-class CjvxApplicationControllerNode : public IjvxNode, public CjvxObject
+class CjvxApplicationControllerNode : public AYF::IjvxNode, public CjvxObject
 {
 protected:
 

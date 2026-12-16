@@ -54,9 +54,9 @@ CjvxConnectorFactory::~CjvxConnectorFactory()
 	}
 
 	jvxErrorType
-		CjvxConnectorFactory::_reference_input_connector(jvxSize idx, IjvxInputConnectorSelect** ref)
+		CjvxConnectorFactory::_reference_input_connector(jvxSize idx, AYF::IjvxInputConnectorSelect** ref)
 	{
-		std::map<IjvxInputConnectorSelect*, oneInputConnectorElement>::iterator elm = _common_set_conn_factory.input_connectors.begin();
+		std::map<AYF::IjvxInputConnectorSelect*, oneInputConnectorElement>::iterator elm = _common_set_conn_factory.input_connectors.begin();
 		std::advance(elm, idx);
 		if (elm != _common_set_conn_factory.input_connectors.end())
 		{
@@ -71,9 +71,9 @@ CjvxConnectorFactory::~CjvxConnectorFactory()
 	}
 
 	jvxErrorType
-		CjvxConnectorFactory::_return_reference_input_connector(IjvxInputConnectorSelect* ref)
+		CjvxConnectorFactory::_return_reference_input_connector(AYF::IjvxInputConnectorSelect* ref)
 	{
-		std::map<IjvxInputConnectorSelect*, oneInputConnectorElement>::iterator elm = _common_set_conn_factory.input_connectors.find(ref);
+		std::map<AYF::IjvxInputConnectorSelect*, oneInputConnectorElement>::iterator elm = _common_set_conn_factory.input_connectors.find(ref);
 		if (elm != _common_set_conn_factory.input_connectors.end())
 		{
 			assert(elm->second.refCnt > 0);
@@ -84,9 +84,9 @@ CjvxConnectorFactory::~CjvxConnectorFactory()
 	}
 
 	jvxErrorType
-		CjvxConnectorFactory::_reference_output_connector(jvxSize idx, IjvxOutputConnectorSelect** ref )
+		CjvxConnectorFactory::_reference_output_connector(jvxSize idx, AYF::IjvxOutputConnectorSelect** ref )
 	{
-		std::map<IjvxOutputConnectorSelect*, oneOutputConnectorElement>::iterator elm = _common_set_conn_factory.output_connectors.begin();
+		std::map<AYF::IjvxOutputConnectorSelect*, oneOutputConnectorElement>::iterator elm = _common_set_conn_factory.output_connectors.begin();
 		std::advance(elm, idx);
 		if (elm != _common_set_conn_factory.output_connectors.end())
 		{
@@ -101,9 +101,9 @@ CjvxConnectorFactory::~CjvxConnectorFactory()
 	}
 
 	jvxErrorType
-		CjvxConnectorFactory::_return_reference_output_connector(IjvxOutputConnectorSelect* ref)
+		CjvxConnectorFactory::_return_reference_output_connector(AYF::IjvxOutputConnectorSelect* ref)
 	{
-		std::map<IjvxOutputConnectorSelect*, oneOutputConnectorElement>::iterator elm = _common_set_conn_factory.output_connectors.find(ref);
+		std::map<AYF::IjvxOutputConnectorSelect*, oneOutputConnectorElement>::iterator elm = _common_set_conn_factory.output_connectors.find(ref);
 		if (elm != _common_set_conn_factory.output_connectors.end())
 		{
 			assert(elm->second.refCnt > 0);
@@ -113,11 +113,11 @@ CjvxConnectorFactory::~CjvxConnectorFactory()
 		return JVX_ERROR_ELEMENT_NOT_FOUND;
 	}
 
-	IjvxInputConnectorSelect* 
+	AYF::IjvxInputConnectorSelect* 
 		CjvxConnectorFactory::connector_input_name(const std::string& token)
 	{
 		jvxApiString aStr;
-		std::map<IjvxInputConnectorSelect*, oneInputConnectorElement>::iterator elm_in = _common_set_conn_factory.input_connectors.begin();
+		std::map<AYF::IjvxInputConnectorSelect*, oneInputConnectorElement>::iterator elm_in = _common_set_conn_factory.input_connectors.begin();
 		for (; elm_in != _common_set_conn_factory.input_connectors.end(); elm_in++)
 		{
 			elm_in->second.theConnector->descriptor_connector(&aStr);
@@ -129,11 +129,11 @@ CjvxConnectorFactory::~CjvxConnectorFactory()
 		return NULL;
 	}
 
-	IjvxOutputConnectorSelect* 
+	AYF::IjvxOutputConnectorSelect* 
 		CjvxConnectorFactory::connector_output_name(const std::string& token)
 	{
 		jvxApiString aStr;
-		std::map<IjvxOutputConnectorSelect*, oneOutputConnectorElement>::iterator elm_out = _common_set_conn_factory.output_connectors.begin();
+		std::map<AYF::IjvxOutputConnectorSelect*, oneOutputConnectorElement>::iterator elm_out = _common_set_conn_factory.output_connectors.begin();
 		for (; elm_out != _common_set_conn_factory.output_connectors.end(); elm_out++)
 		{
 			elm_out->second.theConnector->descriptor_connector(&aStr);

@@ -262,7 +262,7 @@ CayfTinyMexComponentHost::init_component(int nlhs, mxArray* plhs[], int nrhs, co
 			init_tech_component();
 			if (theObjectMain)
 			{
-				theTech = castFromObject<IjvxTechnology>(theObjectMain);
+				theTech = castFromObject<AYF::IjvxTechnology>(theObjectMain);
 				if (theTech)
 				{
 					jvxErrorType res = theTech->initialize(this);

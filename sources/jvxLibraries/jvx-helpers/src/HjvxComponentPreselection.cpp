@@ -2,7 +2,7 @@
 #include "jvx-helpers.h"
 
 // ===================================================================
- void jvx_getReferenceComponentType(const jvxComponentIdentification& tp, AYF::IjvxObject*& theObj, bool addressesStandardComponent, IjvxHost* hostRef)
+ void jvx_getReferenceComponentType(const jvxComponentIdentification& tp, AYF::IjvxObject*& theObj, bool addressesStandardComponent, AYF::IjvxHost* hostRef)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	theObj = NULL;
@@ -33,7 +33,7 @@
 	}
 }
 
-void jvx_returnReferenceComponentType(const jvxComponentIdentification& tp, AYF::IjvxObject* theObj, bool addressesStandardComponent, IjvxHost* hostRef)
+void jvx_returnReferenceComponentType(const jvxComponentIdentification& tp, AYF::IjvxObject* theObj, bool addressesStandardComponent, AYF::IjvxHost* hostRef)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	AYF::IjvxToolsHost* theToolsHost = NULL;
@@ -64,11 +64,11 @@ void jvx_returnReferenceComponentType(const jvxComponentIdentification& tp, AYF:
 }
 
 /*
-void jvx_requestConnectorFactory(IjvxDataProcessor* procRef, IjvxConnectorFactory** slvRefPtr, jvxComponentIdentification* tpRet)
+void jvx_requestConnectorFactory(AYF::IjvxDataProcessor* procRef, AYF::IjvxConnectorFactory** slvRefPtr, jvxComponentIdentification* tpRet)
 {
 	AYF::IjvxObject* myObj = NULL;
-	IjvxNode* myNode = NULL;
-	IjvxNode* myDev = NULL;
+	AYF::IjvxNode* myNode = NULL;
+	AYF::IjvxNode* myDev = NULL;
 	jvxComponentIdentification tp = JVX_COMPONENT_UNKNOWN;
 	procRef->reference_object(&myObj);
 	if (myObj)
@@ -99,11 +99,11 @@ void jvx_requestConnectorFactory(IjvxDataProcessor* procRef, IjvxConnectorFactor
 	}
 };
 
-void jvx_returnConnectorFactory(IjvxDataProcessor* procRef, IjvxConnectorFactory* slvRef)
+void jvx_returnConnectorFactory(AYF::IjvxDataProcessor* procRef, AYF::IjvxConnectorFactory* slvRef)
 {
 	AYF::IjvxObject* myObj = NULL;
-	IjvxNode* myNode = NULL;
-	IjvxNode* myDev = NULL;
+	AYF::IjvxNode* myNode = NULL;
+	AYF::IjvxNode* myDev = NULL;
 	jvxComponentIdentification tp = JVX_COMPONENT_UNKNOWN;
 	procRef->reference_object(&myObj);
 	if (myObj)

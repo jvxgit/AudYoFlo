@@ -120,8 +120,8 @@ uMainWindow::initSystem(QApplication* hdlApp, char* clStr[], int clNum)
 	}
 #endif
 
-	res = this->boot_configure(&errMess, static_cast<AYF::IjvxCommandLine*>(&commLine), static_cast<IjvxReport*>(this), 
-		static_cast<IjvxReportOnConfig*>(this), static_cast<IjvxReportStateSwitch*>(this), NULL);
+	res = this->boot_configure(&errMess, static_cast<AYF::IjvxCommandLine*>(&commLine), static_cast<AYF::IjvxReport*>(this), 
+		static_cast<AYF::IjvxReportOnConfig*>(this), static_cast<AYF::IjvxReportStateSwitch*>(this), NULL);
 	if (res != JVX_NO_ERROR)
 	{
 		this->fatalStop("Fatal Error", errMess.c_str());
@@ -284,7 +284,7 @@ uMainWindow::setup_dock_widgets()
 
 	if (subWidgets.main.theWidget)
 	{
-		subWidgets.main.theWidget->init_extend_specific_widgets(static_cast<IjvxMainWindowControl*>(&theControl), static_cast<IjvxQtSpecificWidget_report*>(this));
+		subWidgets.main.theWidget->init_extend_specific_widgets(static_cast<AYF::IjvxMainWindowControl*>(&theControl), static_cast<IjvxQtSpecificWidget_report*>(this));
 	}
 
 	// 2 start
@@ -349,8 +349,8 @@ uMainWindow::finalize_dock_widgets()
 {
 	// Pass host reference to sequencer ui
 	subWidgets.sequencer.theWidget->activate();
-	subWidgets.realtimeViewer.props.theWidget->setHostRef(involvedHost.hHost, static_cast<IjvxReport*>(this));
-	subWidgets.realtimeViewer.plots.theWidget->setHostRef(involvedHost.hHost, static_cast<IjvxReport*>(this));
+	subWidgets.realtimeViewer.props.theWidget->setHostRef(involvedHost.hHost, static_cast<AYF::IjvxReport*>(this));
+	subWidgets.realtimeViewer.plots.theWidget->setHostRef(involvedHost.hHost, static_cast<AYF::IjvxReport*>(this));
 	subWidgets.connections.theWidget->activate();
 
 	theControl.activate();
@@ -361,5 +361,5 @@ uMainWindow::postbootup_dock_widgets()
 {
 	// Update sequencer/editor
 	subWidgets.sequencer.theWidget->update_window_rebuild();
-	subWidgets.sequencer.theWidget->set_control_ref(static_cast<IjvxMainWindowControl*>(&theControl), static_cast<IjvxQtSequencerWidget_report*>(this));
+	subWidgets.sequencer.theWidget->set_control_ref(static_cast<AYF::IjvxMainWindowControl*>(&theControl), static_cast<IjvxQtSequencerWidget_report*>(this));
 }

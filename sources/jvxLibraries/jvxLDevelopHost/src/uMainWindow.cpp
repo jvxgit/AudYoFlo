@@ -90,7 +90,7 @@ uMainWindow::report_simple_text_message(const char* txt, jvxReportPriority prio)
 // =========================================================================
 
 jvxErrorType 
-uMainWindow::interface_sub_report(IjvxSubReport** subReport)
+uMainWindow::interface_sub_report(AYF::IjvxSubReport** subReport)
 {
 	return JVX_ERROR_UNSUPPORTED;
 }
@@ -259,9 +259,9 @@ uMainWindow::report_command_request_inThread(jvxCBitField request,
 	if (
 		(jvx_cbitTest(request, JVX_REPORT_REQUEST_TEST_CHAIN_MASTER_SHIFT)))
 	{
-		IjvxDataConnections* theDataConnections = NULL;
-		IjvxDataConnectionProcess* theRef = NULL;
-		IjvxConnectionMaster* theMas = NULL;
+		AYF::IjvxDataConnections* theDataConnections = NULL;
+		AYF::IjvxDataConnectionProcess* theRef = NULL;
+		AYF::IjvxConnectionMaster* theMas = NULL;
 		JVX_CONNECTION_FEEDBACK_TYPE_DEFINE(fdb);
 		jvxBool testOk = false;
 
@@ -313,11 +313,11 @@ uMainWindow::report_internals_have_changed(const jvxComponentIdentification& tpF
 	// Check config lines..
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxErrorType resL = JVX_NO_ERROR;
-	IjvxPropertyPool* thePropPool = NULL;
+	AYF::IjvxPropertyPool* thePropPool = NULL;
 	jvxBool fullUpdateRequired = false;
 /*
 	// Follow deployment of properties as specified in the configuration lines
-	IjvxConfigurationLine* theConfigLine = NULL;
+	AYF::IjvxConfigurationLine* theConfigLine = NULL;
 
 
 	// Config parameters to config line

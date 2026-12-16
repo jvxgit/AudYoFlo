@@ -12,7 +12,7 @@ static CjvxConsoleHost_be_drivehost* main_be = NULL;
 
 extern "C"
 {
-	jvxErrorType jvx_manage_frontends(IjvxEventLoop_frontend_ctrl** theFrontend, jvxSize cnt, jvxCBool is_init)
+	jvxErrorType jvx_manage_frontends(AYF::IjvxEventLoop_frontend_ctrl** theFrontend, jvxSize cnt, jvxCBool is_init)
 	{
 		if (cnt == 0)
 		{
@@ -20,7 +20,7 @@ extern "C"
 			{
 				assert(theConsole_fe == NULL);
 				JVX_DSP_SAFE_ALLOCATE_OBJECT(theConsole_fe, CjvxConsoleHost_fe_console);
-				*theFrontend = static_cast<IjvxEventLoop_frontend_ctrl*>(theConsole_fe);
+				*theFrontend = static_cast<AYF::IjvxEventLoop_frontend_ctrl*>(theConsole_fe);
 			}
 			else
 			{
@@ -38,7 +38,7 @@ extern "C"
 			{
 				assert( theWeb_fe == NULL);
 				JVX_DSP_SAFE_ALLOCATE_OBJECT(theWeb_fe, CjvxWebControl_fe);
-				*theFrontend = static_cast<IjvxEventLoop_frontend_ctrl*>(theWeb_fe);
+				*theFrontend = static_cast<AYF::IjvxEventLoop_frontend_ctrl*>(theWeb_fe);
 			}
 			else
 			{
@@ -52,7 +52,7 @@ extern "C"
 		return JVX_ERROR_WRONG_STATE;
 	}
 
-	jvxErrorType jvx_manage_backends(IjvxEventLoop_backend_ctrl** theBackend, jvxSize cnt, jvxCBool is_init)
+	jvxErrorType jvx_manage_backends(AYF::IjvxEventLoop_backend_ctrl** theBackend, jvxSize cnt, jvxCBool is_init)
 	{
 		if (cnt == 0)
 		{
@@ -61,7 +61,7 @@ extern "C"
 				assert(main_be == NULL);
 				CjvxConsoleHost_be_drivehost* thePrinter = NULL;
 				JVX_DSP_SAFE_ALLOCATE_OBJECT(main_be, CjvxConsoleHost_be_drivehost);
-				*theBackend = static_cast<IjvxEventLoop_backend_ctrl*>(main_be);
+				*theBackend = static_cast<AYF::IjvxEventLoop_backend_ctrl*>(main_be);
 			}
 			else
 			{

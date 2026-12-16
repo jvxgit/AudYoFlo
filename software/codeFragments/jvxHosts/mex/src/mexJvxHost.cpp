@@ -29,7 +29,7 @@ extern "C"
 {
 #define FUNC_CORE_PROT_DECLARE jvx_preconfigure_host
 #define FUNC_CORE_PROT_DECLARE_LOCAL jvx_preconfigure_host_local
-#define FUNC_CORE_PROT_ARGS IjvxFactoryHost* fhost, jvxBool onBoot
+#define FUNC_CORE_PROT_ARGS AYF::IjvxFactoryHost* fhost, jvxBool onBoot
 #define FUNC_CORE_PROT_RETURNVAL jvxErrorType
 
 #if defined(JVX_SYS_WINDOWS_MSVC_64BIT)
@@ -647,8 +647,8 @@ mexJvxHost::initialize(int nlhs, mxArray* plhs[], int nrhs, const mxArray* prhs[
 			commLine.assign_args((const char**)NULL, 0, "--unknown--");
 		}
 
-		res = boot_configure(&errMess, static_cast<AYF::IjvxCommandLine*>(&commLine), static_cast<IjvxReport*>(this), NULL, 
-			static_cast<IjvxReportStateSwitch*>(this), NULL);
+		res = boot_configure(&errMess, static_cast<AYF::IjvxCommandLine*>(&commLine), static_cast<AYF::IjvxReport*>(this), NULL, 
+			static_cast<AYF::IjvxReportStateSwitch*>(this), NULL);
 		if (res != JVX_NO_ERROR)
 		{
 			if (nlhs > 0)
@@ -818,7 +818,7 @@ mexJvxHost::initialize(int nlhs, mxArray* plhs[], int nrhs, const mxArray* prhs[
 				res = this->involvedComponents.theHost.hFHost->return_hidden_interface(JVX_INTERFACE_PROPERTIES, theProps);
 			}
 
-			this->involvedComponents.theHost.hFHost->set_external_report_target(static_cast<IjvxReport*>(this));
+			this->involvedComponents.theHost.hFHost->set_external_report_target(static_cast<AYF::IjvxReport*>(this));
 
 			this->involvedComponents.theHost.hFHost->add_external_interface(reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxPrintf*>(this)), JVX_INTERFACE_PRINTF);
 
@@ -2780,7 +2780,7 @@ mexJvxHost::report_internals_have_changed(const jvxComponentIdentification& this
 	jvxErrorType res = JVX_NO_ERROR;
 
 	// Follow deployment of properties as specified in the configuration lines
-	IjvxConfigurationLine* theConfigLine = NULL;
+	AYF::IjvxConfigurationLine* theConfigLine = NULL;
 
 	if(involvedComponents.theHost.hFHost)
 	{
@@ -2841,7 +2841,7 @@ mexJvxHost::request_command(const CjvxReportCommandRequest& request)
 }
 
 jvxErrorType 
-mexJvxHost::interface_sub_report(IjvxSubReport** subReport) 
+mexJvxHost::interface_sub_report(AYF::IjvxSubReport** subReport) 
 {
 	return JVX_ERROR_UNSUPPORTED;
 }
@@ -3168,7 +3168,7 @@ mexJvxHost::inform_config_read_stop(jvxErrorType resRead, const char* nmFile, jv
 }
 
 void 
-mexJvxHost::get_configuration_specific_ext(jvxCallManagerConfiguration* callConf, IjvxConfigurationExtender* ext)
+mexJvxHost::get_configuration_specific_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigurationExtender* ext)
 {
 }
 
@@ -3194,7 +3194,7 @@ mexJvxHost::put_configuration_specific(jvxCallManagerConfiguration* callConf, AY
 }
 
 void
-mexJvxHost::put_configuration_specific_ext(jvxCallManagerConfiguration* callConf, IjvxConfigurationExtender* ext)
+mexJvxHost::put_configuration_specific_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigurationExtender* ext)
 {
 }
 

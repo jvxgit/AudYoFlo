@@ -80,7 +80,7 @@ class CjvxNetworkSlaveTechnology;
 class CjvxNetworkSlaveDevice: public AYF::CjvxAudioDevice, 
 	public HjvxDataLogger, public HjvxDataLogger_Otf,
 	public IjvxDataLogger_Otf_report, 
-	public IjvxEventLoop_backend,
+	public AYF::IjvxEventLoop_backend,
 	public CjvxComponentTempConfig,
 	public genNetworkSlave_device
 {
@@ -262,7 +262,7 @@ private:
 		jvxSize idxWrite_timing;
 	} dataLogging;
 
-	IjvxEventLoop* theEventLoop;
+	AYF::IjvxEventLoop* theEventLoop;
 	jvxBool forceDown;
 	jvxBool connectionEstablished;
 public:

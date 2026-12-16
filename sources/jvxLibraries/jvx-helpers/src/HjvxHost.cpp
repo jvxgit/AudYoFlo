@@ -1,6 +1,6 @@
 #include "jvx-helpers.h"
 
-void activate_default_components_host(const jvxModuleOnStart* lst_ModulesOnStart[JVX_COMPONENT_ALL_LIMIT], IjvxHost* hHost, jvxBool systemComponent, jvxBool verboseOutput)
+void activate_default_components_host(const jvxModuleOnStart* lst_ModulesOnStart[JVX_COMPONENT_ALL_LIMIT], AYF::IjvxHost* hHost, jvxBool systemComponent, jvxBool verboseOutput)
 {
 	jvxState stat = JVX_STATE_NONE;
 	jvxSize num = 0;
@@ -311,7 +311,7 @@ void activate_default_components_host(const jvxModuleOnStart* lst_ModulesOnStart
 	} // for (i = 1; i < JVX_COMPONENT_LIMIT; i++)
 }
 
-void deactivate_default_components_host(const jvxModuleOnStart* lst_ModulesOnStart[JVX_COMPONENT_ALL_LIMIT], IjvxHost* hHost, jvxBool systemComponent)
+void deactivate_default_components_host(const jvxModuleOnStart* lst_ModulesOnStart[JVX_COMPONENT_ALL_LIMIT], AYF::IjvxHost* hHost, jvxBool systemComponent)
 {
 	jvxSize i,j;
 	jvxErrorType res = JVX_NO_ERROR;

@@ -10,7 +10,7 @@ namespace AYF {
 
 template <class H, class A>
 class CjvxInterfaceHostTpl : public CjvxInterfaceFactory<H>, 
-	public IjvxConfiguration, public IjvxConfigurationExtender, public A
+	public AYF::IjvxConfiguration, public AYF::IjvxConfigurationExtender, public A
 {
 public:
 	JVX_CALLINGCONVENTION CjvxInterfaceHostTpl(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
@@ -56,13 +56,13 @@ public:
 			case JVX_INTERFACE_CONFIGURATION:
 				if (hdl)
 				{
-					*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxConfiguration*>(this));
+					*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfiguration*>(this));
 				}
 				break;
 			case JVX_INTERFACE_CONFIGURATION_EXTENDER:
 				if (hdl)
 				{
-					*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxConfigurationExtender*>(this));
+					*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfigurationExtender*>(this));
 				}
 				break;
 			default:
@@ -116,7 +116,7 @@ public:
 				break;
 
 			case JVX_INTERFACE_CONFIGURATION:
-				if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxConfiguration*>(this)))
+				if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfiguration*>(this)))
 				{
 					res = JVX_NO_ERROR;
 				}
@@ -127,7 +127,7 @@ public:
 				break;
 
 			case JVX_INTERFACE_CONFIGURATION_EXTENDER:
-				if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxConfigurationExtender*>(this)))
+				if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfigurationExtender*>(this)))
 				{
 					res = JVX_NO_ERROR;
 				}
@@ -150,7 +150,7 @@ namespace AYF {
 
 template <class H, class A>
 class CjvxInterfaceHostTplConnections : public CjvxInterfaceHostTpl<H, A>,
-	public IjvxDataConnections, public CjvxDataConnections
+	public AYF::IjvxDataConnections, public CjvxDataConnections
 {
 public:
 	JVX_CALLINGCONVENTION CjvxInterfaceHostTplConnections(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
@@ -172,7 +172,7 @@ public:
 			case JVX_INTERFACE_DATA_CONNECTIONS:
 				if (hdl)
 				{
-					*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxDataConnections*>(this));
+					*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxDataConnections*>(this));
 				}
 				break;
 			
@@ -191,7 +191,7 @@ public:
 			switch (tp)
 			{
 			case JVX_INTERFACE_DATA_CONNECTIONS:
-				if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxDataConnections*>(this)))
+				if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxDataConnections*>(this)))
 				{
 					res = JVX_NO_ERROR;
 				}

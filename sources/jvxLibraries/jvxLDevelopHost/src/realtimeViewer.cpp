@@ -67,7 +67,7 @@ CrealtimeViewer::init()
 // ============================================================================================
 
 void
-CrealtimeViewer::setHostRef(IjvxHost* theHostRef, IjvxReport* report)
+CrealtimeViewer::setHostRef(AYF::IjvxHost* theHostRef, AYF::IjvxReport* report)
 {
 	references.theHostRef = theHostRef;
 	references.report = report;
@@ -508,7 +508,7 @@ CrealtimeViewer::newText_name()
 }
 
 jvxErrorType
-CrealtimeViewer::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost)
+CrealtimeViewer::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, AYF::IjvxHost* theHost)
 {
 	std::string postfix = "";
 	switch (this->configurationType)
@@ -529,7 +529,7 @@ CrealtimeViewer::get_configuration(jvxCallManagerConfiguration* callConf, AYF::I
 };
 
 jvxErrorType
-CrealtimeViewer::put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost, const char* fName, int lineno, std::vector<std::string>& warnings)
+CrealtimeViewer::put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, AYF::IjvxHost* theHost, const char* fName, int lineno, std::vector<std::string>& warnings)
 {
 	std::string postfix = "";
 	switch (this->configurationType)

@@ -138,10 +138,10 @@ public:
 
 class HjvxMicroConnection :	
 	public AYF::IjvxObject, protected AYF::CjvxObject,
-	public IjvxConnectorFactory, protected AYF::CjvxConnectorFactory,
-	public IjvxInputConnector, protected IjvxOutputConnector, protected AYF::CjvxInputOutputConnector,
-	public IjvxConnectionMaster, protected AYF::CjvxConnectionMaster,
-	public IjvxConnectionMasterFactory, protected AYF::CjvxConnectionMasterFactory
+	public AYF::IjvxConnectorFactory, protected AYF::CjvxConnectorFactory,
+	public AYF::IjvxInputConnector, protected AYF::IjvxOutputConnector, protected AYF::CjvxInputOutputConnector,
+	public AYF::IjvxConnectionMaster, protected AYF::CjvxConnectionMaster,
+	public AYF::IjvxConnectionMasterFactory, protected AYF::CjvxConnectionMasterFactory
 {
 public:
 
@@ -168,9 +168,9 @@ private:
 	struct oneInvolvedObject
 	{
 		AYF::IjvxHiddenInterface* theTarget = nullptr;
-		IjvxInputConnectorSelect* iconr = nullptr;
-		IjvxOutputConnectorSelect* oconr = nullptr;
-		IjvxConnectorFactory* theConFac = nullptr;
+		AYF::IjvxInputConnectorSelect* iconr = nullptr;
+		AYF::IjvxOutputConnectorSelect* oconr = nullptr;
+		AYF::IjvxConnectorFactory* theConFac = nullptr;
 
 		jvxSize uId_bridge_node_node = JVX_SIZE_UNSELECTED;
 		oneInvolvedObject()
@@ -182,12 +182,12 @@ private:
 			uId_bridge_node_node = JVX_SIZE_UNSELECTED;
 		};
 	};
-	IjvxDataConnections* theConnections = nullptr;
+	AYF::IjvxDataConnections* theConnections = nullptr;
 	std::vector<oneInvolvedObject> involvedObjects;
 
-	IjvxOutputConnectorSelect* mocon = nullptr;
-	IjvxInputConnectorSelect* micon = nullptr;
-	IjvxConnectionMaster* master = nullptr;
+	AYF::IjvxOutputConnectorSelect* mocon = nullptr;
+	AYF::IjvxInputConnectorSelect* micon = nullptr;
+	AYF::IjvxConnectionMaster* master = nullptr;
 
 	HjvxMicroConnection_hooks_simple* refHandleSimple = nullptr;
 	HjvxMicroConnection_hooks_fwd* refHandleFwd = nullptr;

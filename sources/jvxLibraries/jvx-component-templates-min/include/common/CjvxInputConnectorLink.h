@@ -22,7 +22,7 @@ public:
 	void _start_connect_common(jvxSize uId) override;
 	jvxErrorType _stop_connect_forward(JVX_CONNECTION_FEEDBACK_TYPE(fdb))override;
 	void _stop_connect_common(jvxSize* uId)override;
-	jvxErrorType _check_common_icon(IjvxDataConnectionCommon*, IjvxConnectionMaster*)override;
+	jvxErrorType _check_common_icon(AYF::IjvxDataConnectionCommon*, AYF::IjvxConnectionMaster*)override;
 	jvxErrorType _test_connect_forward(JVX_CONNECTION_FEEDBACK_TYPE(fdb))override;
 	jvxErrorType _transfer_forward_forward(jvxLinkDataTransferType, jvxHandle* JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))override;
 	jvxErrorType _process_start_forward(void) override;

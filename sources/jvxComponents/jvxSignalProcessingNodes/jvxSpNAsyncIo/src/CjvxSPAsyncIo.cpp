@@ -102,8 +102,8 @@ JVX_ASYNCIO_CLASSNAME::activate()
 			_report_text_message("Failed to activate timing logfile writer!", JVX_REPORT_PRIORITY_WARNING);
 		}
 #endif
-		std::map<IjvxOutputConnectorSelect*, oneOutputConnectorElement>::iterator elm = _common_set_conn_factory.output_connectors.begin();
-		std::map<IjvxInputConnectorSelect*, oneInputConnectorElement>::iterator elm_in = _common_set_conn_factory.input_connectors.begin();
+		std::map<AYF::IjvxOutputConnectorSelect*, oneOutputConnectorElement>::iterator elm = _common_set_conn_factory.output_connectors.begin();
+		std::map<AYF::IjvxInputConnectorSelect*, oneInputConnectorElement>::iterator elm_in = _common_set_conn_factory.input_connectors.begin();
 
 		for (;elm != _common_set_conn_factory.output_connectors.end(); elm++)
 		{
@@ -246,11 +246,11 @@ JVX_ASYNCIO_CLASSNAME::request_hidden_interface(jvxInterfaceType tp, jvxHandle**
 	{
 
 	case JVX_INTERFACE_MANIPULATE:
-		*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxManipulate*>(this));
+		*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxManipulate*>(this));
 		break;
 
 	case JVX_INTERFACE_CONNECTOR_MASTER_FACTORY:
-		*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxConnectionMasterFactory*>(this));
+		*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConnectionMasterFactory*>(this));
 		break;
 
 	default:
@@ -278,7 +278,7 @@ JVX_ASYNCIO_CLASSNAME::return_hidden_interface(jvxInterfaceType tp, jvxHandle* h
 		}
 		break;
 	case JVX_INTERFACE_CONNECTOR_MASTER_FACTORY:
-		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxConnectionMasterFactory*>(this)))
+		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConnectionMasterFactory*>(this)))
 		{
 			res = JVX_NO_ERROR;
 		}
@@ -391,7 +391,7 @@ JVX_ASYNCIO_CLASSNAME::connect_connect_ntask(
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxApiString astr;
 
-	IjvxDataConnectionCommon* ctxt = nullptr;
+	AYF::IjvxDataConnectionCommon* ctxt = nullptr;
 	theData_in->con_link.master->connection_context(&ctxt);
 	switch (idTask)
 	{
@@ -585,7 +585,7 @@ JVX_ASYNCIO_CLASSNAME::test_connect_icon_ntask(jvxLinkDataDescriptor* theData_in
 
 jvxErrorType 
 JVX_ASYNCIO_CLASSNAME::test_connect_ocon_ntask(jvxLinkDataDescriptor* theData_out,
-	jvxSize idCtxt, IjvxInputConnector* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) 
+	jvxSize idCtxt, AYF::IjvxInputConnector* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) 
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxBool param_overwritten = false;
@@ -730,7 +730,7 @@ JVX_ASYNCIO_CLASSNAME::transfer_backward_ocon_ntask(jvxLinkDataTransferType tp, 
 	jvxLinkDataDescriptor* theData_in, jvxSize idCtxt, AYF::CjvxInputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxDataConnectionCommon* dataConn = NULL;
+	AYF::IjvxDataConnectionCommon* dataConn = NULL;
 	jvxSize processId = JVX_SIZE_UNSELECTED;
 
 	JVX_TRY_LOCK_MUTEX_RESULT_TYPE resM = JVX_TRY_LOCK_MUTEX_NO_SUCCESS;
@@ -945,13 +945,13 @@ JVX_ASYNCIO_CLASSNAME::connect_chain_master(const jvxChainConnectArguments& args
 	// Check if the primary connection has been established, otherwise do not connect!
 	if (jvx_bitTest(connections, 0))
 	{
-		res = _activate_master(JVX_CONNECTION_MASTER_OUTPUT_CONNECTOR, static_cast<IjvxConnectionMaster*>(this));
+		res = _activate_master(JVX_CONNECTION_MASTER_OUTPUT_CONNECTOR, static_cast<AYF::IjvxConnectionMaster*>(this));
 		assert(res == JVX_NO_ERROR);
 
 		res = _connect_chain_master(args JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 		if (res != JVX_NO_ERROR)
 		{
-			jvxErrorType resL = _deactivate_master(JVX_CONNECTION_MASTER_OUTPUT_CONNECTOR, static_cast<IjvxConnectionMaster*>(this));
+			jvxErrorType resL = _deactivate_master(JVX_CONNECTION_MASTER_OUTPUT_CONNECTOR, static_cast<AYF::IjvxConnectionMaster*>(this));
 			assert(resL == JVX_NO_ERROR);
 		}
 	}

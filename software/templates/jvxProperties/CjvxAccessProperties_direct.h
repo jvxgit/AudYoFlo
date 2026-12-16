@@ -3,7 +3,7 @@
 
 #include "interfaces/properties_hosts/IjvxAccessProperties.h"
 
-class CjvxAccessProperties_direct: public IjvxAccessProperties
+class CjvxAccessProperties_direct: public AYF::IjvxAccessProperties
 {
 private:
 	jvx_propertyReferenceTriple* theTripleRef;
@@ -530,7 +530,7 @@ public:
 	
 	// The following functions are only useful for feature JVX_PROPERTY_ACCESS_NONBLOCKING
 	virtual jvxErrorType property_start_delayed_group(jvxCallManagerProperties& callGate,
-		IjvxAccessProperties_delayed_report* theRef, jvxHandle* priv,
+		AYF::IjvxAccessProperties_delayed_report* theRef, jvxHandle* priv,
 		const jvx::propertySpecifics::IjvxConnectionType& spec = jvx::propertySpecifics::CjvxConnectionTypeDefault())override
 	{
 		jvxErrorType res = JVX_ERROR_ELEMENT_NOT_FOUND;

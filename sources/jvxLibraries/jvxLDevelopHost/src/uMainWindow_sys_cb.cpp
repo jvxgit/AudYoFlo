@@ -15,7 +15,7 @@ extern "C"
 {
 #define FUNC_CORE_PROT_DECLARE jvx_preconfigure_host
 #define FUNC_CORE_PROT_DECLARE_LOCAL jvx_preconfigure_host_local
-#define FUNC_CORE_PROT_ARGS IjvxFactoryHost* fhost, jvxBool onBoot
+#define FUNC_CORE_PROT_ARGS AYF::IjvxFactoryHost* fhost, jvxBool onBoot
 #define FUNC_CORE_PROT_RETURNVAL jvxErrorType
 
 #if defined(JVX_SYS_WINDOWS_MSVC_64BIT)
@@ -62,7 +62,7 @@ uMainWindow::boot_initialize_specific(jvxApiString* errloc)
 	
 	theEventLoop.initialize(involvedComponents.theHost.hFHost, JVX_SIZE_UNSELECTED, JVX_SIZE_UNSELECTED, JVX_SIZE_UNSELECTED, 1000);
 	theEventLoop.start();
-	involvedComponents.theHost.hFHost->add_external_interface(reinterpret_cast<jvxHandle*>(static_cast<IjvxEventLoop*>(&theEventLoop)), JVX_INTERFACE_EVENTLOOP);
+	involvedComponents.theHost.hFHost->add_external_interface(reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxEventLoop*>(&theEventLoop)), JVX_INTERFACE_EVENTLOOP);
 
 	// setup_dock_widgets();
 
@@ -183,7 +183,7 @@ uMainWindow::boot_initialize_specific(jvxApiString* errloc)
 		subWidgets.messages.theWidgetD->hide();
 	}
 
-	IjvxPropertyPool* thePool = NULL;
+	AYF::IjvxPropertyPool* thePool = NULL;
 	menuProperty_Pool->clear();
 	res = this->involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_PROPERTY_POOL, 
 		reinterpret_cast<jvxHandle**>(&thePool));
@@ -304,7 +304,7 @@ uMainWindow::shutdown_terminate_specific(jvxApiString* errloc)
 	subWidgets.main.theWidget = NULL;
 
 	involvedComponents.theHost.hFHost->remove_external_interface(
-		reinterpret_cast<jvxHandle*>(static_cast<IjvxEventLoop*>(&theEventLoop)), JVX_INTERFACE_EVENTLOOP);
+		reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxEventLoop*>(&theEventLoop)), JVX_INTERFACE_EVENTLOOP);
 
 	theEventLoop.stop();
 	theEventLoop.terminate();

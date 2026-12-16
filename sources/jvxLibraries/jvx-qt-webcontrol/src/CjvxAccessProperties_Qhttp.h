@@ -70,13 +70,13 @@ static jvxBool operator == (const oneRequestEntry& one, const jvxOneAssociatedRe
 typedef struct
 {
 	processMode currentMode;
-	IjvxAccessProperties_delayed_report* response;
+	AYF::IjvxAccessProperties_delayed_report* response;
 	jvxHandle* priv;
 	jvxSize myUniqueId_inGroup;
 	std::map<jvxSize, oneRequestEntry> requests;
 } oneAssociatedGroup;
 
-class CjvxAccessProperties_Qhttp : public QObject, public IjvxAccessProperties, public IjvxHttpApi_httpreport
+class CjvxAccessProperties_Qhttp : public QObject, public AYF::IjvxAccessProperties, public AYF::IjvxHttpApi_httpreport
 {
 private:
 	typedef struct
@@ -91,7 +91,7 @@ private:
 	jvxSize myUniqueId_groups;
 	std::map<jvxSize, oneAssociatedGroup> thegroups;
 	
-	IjvxHttpApi* httpRefPtr;
+	AYF::IjvxHttpApi* httpRefPtr;
 	jvxComponentIdentification tpRef;
 	std::string descrorRef;
 	std::string moduleRef;
@@ -99,7 +99,7 @@ private:
 	std::string descrionRef;
 
 	std::map<std::string, jvxOnePropertyConnected> allPropsCached;
-	IjvxFactoryHost* hFHost = nullptr;
+	AYF::IjvxFactoryHost* hFHost = nullptr;
 
 #ifdef JVX_OBJECTS_WITH_TEXTLOG
 	CjvxLogEmbedding embLog;
@@ -147,10 +147,10 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION description_object(jvxApiString* astr) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION descriptor_object(jvxApiString* astr, jvxApiString* tagstr) override;
 
-	virtual jvxErrorType initialize(IjvxHttpApi* httpRef, jvxComponentIdentification tp, 
+	virtual jvxErrorType initialize(AYF::IjvxHttpApi* httpRef, jvxComponentIdentification tp, 
 		const char* description, const char* descriptor, const char* tag,
-		IjvxFactoryHost* hFHost);
-	virtual jvxErrorType terminate(IjvxHttpApi** httpRef = NULL, jvxComponentIdentification* tp = NULL);
+		AYF::IjvxFactoryHost* hFHost);
+	virtual jvxErrorType terminate(AYF::IjvxHttpApi** httpRef = NULL, jvxComponentIdentification* tp = NULL);
 	virtual jvxErrorType state(jvxState* theStat);
 
 	virtual jvxErrorType reference_status(jvxBool* hasValidObjectRef, jvxBool* hasValidPropertyRef) override;
@@ -212,7 +212,7 @@ public:
 	// ====================================================================================================================
 
 	virtual jvxErrorType property_start_delayed_group(jvxCallManagerProperties& callGate,
-		IjvxAccessProperties_delayed_report* theRef, jvxHandle* priv,
+		AYF::IjvxAccessProperties_delayed_report* theRef, jvxHandle* priv,
 		const jvx::propertySpecifics::IjvxConnectionType& spec = jvx::propertySpecifics::CjvxConnectionTypeDefault()) override;
 
 	virtual jvxErrorType property_stop_delayed_group(jvxCallManagerProperties& callGate, jvxHandle** priv,
@@ -249,7 +249,7 @@ public:
 	virtual jvxErrorType set_property_ext_ref__id(jvxExternalBuffer* fld, jvxBool* isValid, jvxSize propId, jvxPropertyCategoryType category, jvxSize* processId = NULL)override;
 	virtual jvxErrorType get_property_extended_info__id(jvxHandle* fld, jvxSize requestId, jvxSize propId, jvxPropertyCategoryType category, jvxSize* processId = NULL)override;
 
-	virtual jvxErrorType property_start_delayed_group(IjvxAccessProperties_delayed_report* theRef, jvxHandle* priv, jvxSize* processId = NULL)override;
+	virtual jvxErrorType property_start_delayed_group(AYF::IjvxAccessProperties_delayed_report* theRef, jvxHandle* priv, jvxSize* processId = NULL)override;
 	virtual jvxErrorType property_stop_delayed_group( jvxSize* processId = NULL)override;
 	virtual jvxErrorType get_revision(jvxSize* rev = NULL)override;
 	virtual jvxErrorType block_check_pending(jvxBool* isPending)override;

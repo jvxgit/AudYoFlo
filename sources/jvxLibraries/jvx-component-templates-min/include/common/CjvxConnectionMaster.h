@@ -8,13 +8,13 @@ namespace AYF {
 class CjvxObject;
 class CjvxConnectionMaster;
 
-class CjvxConnectionMasterIterator : public IjvxConnectionIterator
+class CjvxConnectionMasterIterator : public AYF::IjvxConnectionIterator
 {
 protected:
 	CjvxConnectionMaster* parentMaster = nullptr;
 public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION number_next(jvxSize* num) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION reference_next_handle(jvxSize idx, IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION reference_next_handle(jvxSize idx, AYF::IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon) override;
 	// virtual jvxErrorType JVX_CALLINGCONVENTION reference_next_ocon_name(jvxSize idx, jvxApiString* next) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION reference_component(AYF::IjvxObject** objRef, jvxApiString* lContext) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_component(AYF::IjvxObject* objRef) override;
@@ -28,18 +28,18 @@ class CjvxConnectionMaster
 
 protected:
 
-	IjvxDataConnectionCommon* theContext;
+	AYF::IjvxDataConnectionCommon* theContext;
 	struct
 	{
 		jvxState state;
 		jvxBool isConnected;
 		CjvxObject* object;
 		std::string name;
-		IjvxDataConnectionProcess* refProc;
-		IjvxConnectionMasterFactory* myParent;
+		AYF::IjvxDataConnectionProcess* refProc;
+		AYF::IjvxConnectionMasterFactory* myParent;
 
-		IjvxOutputConnector* oconn;
-		IjvxConnectionMaster* mas;
+		AYF::IjvxOutputConnector* oconn;
+		AYF::IjvxConnectionMaster* mas;
 
 		jvxSize postpone_attempts_max;
 		jvxCBitField supported_delivery_type;
@@ -63,7 +63,7 @@ protected:
 	// INIT
 	// ============================================================================
 
-	jvxErrorType _init_master(CjvxObject* object, std::string name, IjvxConnectionMasterFactory* myParent);
+	jvxErrorType _init_master(CjvxObject* object, std::string name, AYF::IjvxConnectionMasterFactory* myParent);
 
 	// ============================================================================
 	// TERMINATE
@@ -87,7 +87,7 @@ protected:
 	// SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT SELECT
 	// ============================================================================
 
-	jvxErrorType _select_master(IjvxDataConnectionProcess* ref);
+	jvxErrorType _select_master(AYF::IjvxDataConnectionProcess* ref);
 
 	// ============================================================================
 	// UNSELECT
@@ -104,19 +104,19 @@ protected:
 	// ============================================================================
 	// PROCESS REFERENCE
 	// ============================================================================
-	jvxErrorType _associated_process(IjvxDataConnectionProcess** ref);
+	jvxErrorType _associated_process(AYF::IjvxDataConnectionProcess** ref);
 
 	// ============================================================================
 	// ACTIVATE
 	// ============================================================================
 
-	jvxErrorType _activate_master(IjvxOutputConnector* conn_out, IjvxConnectionMaster* mas);
+	jvxErrorType _activate_master(AYF::IjvxOutputConnector* conn_out, AYF::IjvxConnectionMaster* mas);
 
 	// ============================================================================
 	// DEACTIVATE
 	// ============================================================================
 
-	jvxErrorType _deactivate_master(IjvxOutputConnector* conn_out, IjvxConnectionMaster* mas);
+	jvxErrorType _deactivate_master(AYF::IjvxOutputConnector* conn_out, AYF::IjvxConnectionMaster* mas);
 
 	// ============================================================================
 	// CONNECT
@@ -166,7 +166,7 @@ protected:
 	// ============================================================================
 	// ============================================================================
 
-	jvxErrorType _parent_master_factory(IjvxConnectionMasterFactory** my_parent);
+	jvxErrorType _parent_master_factory(AYF::IjvxConnectionMasterFactory** my_parent);
 	// ===========================================================================
 
 	jvxErrorType _inform_changed_master(jvxMasterChangedEventType tp JVX_CONNECTION_FEEDBACK_TYPE_A(fdb));
@@ -185,12 +185,12 @@ protected:
 
 	// =====================================================================================
 	
-	virtual jvxErrorType JVX_CALLINGCONVENTION _iterator_chain(IjvxConnectionIterator** it);
+	virtual jvxErrorType JVX_CALLINGCONVENTION _iterator_chain(AYF::IjvxConnectionIterator** it);
 	
 	// =====================================================================================
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION _set_connection_context(IjvxDataConnectionCommon* ctxt);
-	virtual jvxErrorType JVX_CALLINGCONVENTION _connection_context(IjvxDataConnectionCommon** ctxt);
+	virtual jvxErrorType JVX_CALLINGCONVENTION _set_connection_context(AYF::IjvxDataConnectionCommon* ctxt);
+	virtual jvxErrorType JVX_CALLINGCONVENTION _connection_context(AYF::IjvxDataConnectionCommon** ctxt);
 
 	// =====================================================================================
 

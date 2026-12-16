@@ -6,7 +6,7 @@ CjvxAudioNode_mexCall::CjvxAudioNode_mexCall(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DEC
 	AYF::CjvxAudioNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_AUDIO_NODE);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxNode*>(this));
 	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	_common_spec_proc_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	_theExtCallObjectName = "jvxAuNmexCall";
@@ -91,7 +91,7 @@ CjvxAudioNode_mexCall::deactivate()
 JVX_MEXCALL_PREPARE(CjvxAudioNode_mexCall, AYF::CjvxAudioNode)
 /*
 jvxErrorType
-CjvxAudioNode_mexCall::prepare(IjvxDataProcessor** theEndpoint, jvxSize numEndpoints)
+CjvxAudioNode_mexCall::prepare(AYF::IjvxDataProcessor** theEndpoint, jvxSize numEndpoints)
 {
 	jvxErrorType res = CjvxAudioNode::prepare(theEndpoint, numEndpoints);
 	if(res == JVX_NO_ERROR)

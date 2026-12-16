@@ -30,7 +30,7 @@ CayfGlobalHostClass::~CayfGlobalHostClass()
 
 
 jvxErrorType 
-CayfGlobalHostClass::register_module_host(const char* nm, jvxApiString& nmAsRegistered, AYF::IjvxObject* regMe, IjvxMinHost** hostOnReturn, AYF::IjvxConfigProcessor** cfgOnReturn)
+CayfGlobalHostClass::register_module_host(const char* nm, jvxApiString& nmAsRegistered, AYF::IjvxObject* regMe, AYF::IjvxMinHost** hostOnReturn, AYF::IjvxConfigProcessor** cfgOnReturn)
 {
 #ifdef VERBOSE_OUTPUT
 	std::cout << "Trying to register module <" << nm << ">." << std::endl;
@@ -90,7 +90,7 @@ CayfGlobalHostClass::register_module_host(const char* nm, jvxApiString& nmAsRegi
 		}
 	
 		jvxErrorType resC;
-		globalHostRef = castFromObject<IjvxMinHost>(globalHostObj);
+		globalHostRef = castFromObject<AYF::IjvxMinHost>(globalHostObj);
 
 		resC = globalHostRef->initialize(nullptr);
 		assert(resC == JVX_NO_ERROR);
@@ -351,9 +351,9 @@ CayfGlobalHostClass::requestReferencePropertiesObject(jvx_propertyReferenceTripl
 	if (cpOfInterest)
 	{
 		theTriple.theObj = cpOfInterest;
-		IjvxNode* node = castFromObject<IjvxNode>(theTriple.theObj);
-		IjvxDevice* dev = castFromObject<IjvxDevice>(theTriple.theObj);
-		IjvxTechnology* tech = castFromObject<IjvxTechnology>(theTriple.theObj);
+		AYF::IjvxNode* node = castFromObject<AYF::IjvxNode>(theTriple.theObj);
+		AYF::IjvxDevice* dev = castFromObject<AYF::IjvxDevice>(theTriple.theObj);
+		AYF::IjvxTechnology* tech = castFromObject<AYF::IjvxTechnology>(theTriple.theObj);
 		if (node)
 		{
 			node->request_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle**>(&theTriple.theProps));
@@ -380,9 +380,9 @@ CayfGlobalHostClass::returnReferencePropertiesObject(jvx_propertyReferenceTriple
 	if (cpOfInterest)
 	{
 		theTriple.theObj = cpOfInterest;
-		IjvxNode* node = castFromObject<IjvxNode>(theTriple.theObj);
-		IjvxDevice* dev = castFromObject<IjvxDevice>(theTriple.theObj);
-		IjvxTechnology* tech = castFromObject<IjvxTechnology>(theTriple.theObj);
+		AYF::IjvxNode* node = castFromObject<AYF::IjvxNode>(theTriple.theObj);
+		AYF::IjvxDevice* dev = castFromObject<AYF::IjvxDevice>(theTriple.theObj);
+		AYF::IjvxTechnology* tech = castFromObject<AYF::IjvxTechnology>(theTriple.theObj);
 		if (theTriple.theProps)
 		{
 			if (node)
@@ -733,7 +733,7 @@ CayfGlobalHostClass::configOneObject(const std::string& nm, AYF::IjvxObject* the
 	confProcHdl->createEmptySection(&retPtr, nm.c_str());
 	if (retPtr)
 	{
-		IjvxConfiguration* cfgLocal = reqInterfaceObj<IjvxConfiguration>(theObj);
+		AYF::IjvxConfiguration* cfgLocal = reqInterfaceObj<AYF::IjvxConfiguration>(theObj);
 		if (cfgLocal)
 		{
 			jvxCallManagerConfiguration callMan;
@@ -748,7 +748,7 @@ CayfGlobalHostClass::configOneObject(const std::string& nm, AYF::IjvxObject* the
 					("Component <" + nm + "> returned error <" + jvxErrorType_descr(resC) +
 						"> on obtaining configuration.").c_str());
 			}
-			retInterfaceObj<IjvxConfiguration>(theObj, cfgLocal);
+			retInterfaceObj<AYF::IjvxConfiguration>(theObj, cfgLocal);
 		}
 		else
 		{

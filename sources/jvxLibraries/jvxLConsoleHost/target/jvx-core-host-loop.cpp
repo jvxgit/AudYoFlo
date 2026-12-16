@@ -39,7 +39,7 @@ extern "C"
 
 #define FUNC_CORE_PROT_DECLARE jvx_manage_frontends
 #define FUNC_CORE_PROT_DECLARE_LOCAL jvx_manage_frontends_local
-#define FUNC_CORE_PROT_ARGS IjvxEventLoop_frontend_ctrl** theFrontend, jvxSize cnt, jvxCBool is_init
+#define FUNC_CORE_PROT_ARGS AYF::IjvxEventLoop_frontend_ctrl** theFrontend, jvxSize cnt, jvxCBool is_init
 #define FUNC_CORE_PROT_RETURNVAL jvxErrorType
 
 #if defined(JVX_SYS_WINDOWS_MSVC_64BIT)
@@ -57,7 +57,7 @@ extern "C"
 			{
 				assert(theConsole_fe == NULL);
 				JVX_DSP_SAFE_ALLOCATE_OBJECT(theConsole_fe, CjvxConsoleHost_fe_console);
-				*theFrontend = static_cast<IjvxEventLoop_frontend_ctrl*>(theConsole_fe);
+				*theFrontend = static_cast<AYF::IjvxEventLoop_frontend_ctrl*>(theConsole_fe);
 			}
 			else
 			{
@@ -81,7 +81,7 @@ extern "C"
 
 #define FUNC_CORE_PROT_DECLARE jvx_manage_backends
 #define FUNC_CORE_PROT_DECLARE_LOCAL jvx_manage_backends_local
-#define FUNC_CORE_PROT_ARGS IjvxEventLoop_backend_ctrl** theBackend, jvxSize cnt, jvxCBool is_init
+#define FUNC_CORE_PROT_ARGS AYF::IjvxEventLoop_backend_ctrl** theBackend, jvxSize cnt, jvxCBool is_init
   #define FUNC_CORE_PROT_RETURNVAL jvxErrorType
 
 #if defined(JVX_SYS_WINDOWS_MSVC_64BIT)
@@ -100,7 +100,7 @@ extern "C"
 				assert(main_be == NULL);
 				CjvxConsoleHost_be_print* thePrinter = NULL;
 				JVX_DSP_SAFE_ALLOCATE_OBJECT(main_be, CjvxConsoleHost_be_print);
-				*theBackend = static_cast<IjvxEventLoop_backend_ctrl*>(main_be);
+				*theBackend = static_cast<AYF::IjvxEventLoop_backend_ctrl*>(main_be);
 			}
 			else
 			{
@@ -179,7 +179,7 @@ extern "C"
 
 struct oneFrontendStruct
 {
-	IjvxEventLoop_frontend_ctrl* ref = nullptr;
+	AYF::IjvxEventLoop_frontend_ctrl* ref = nullptr;
 	jvxSize cnt = JVX_SIZE_UNSELECTED;
 	jvxBool returnsFromStart = false;
 	jvxBool fromCb = true;
@@ -187,13 +187,13 @@ struct oneFrontendStruct
 
 struct oneBackendStruct
 {
-	IjvxEventLoop_backend_ctrl* ref = nullptr;
+	AYF::IjvxEventLoop_backend_ctrl* ref = nullptr;
 	jvxSize cnt = JVX_SIZE_UNSELECTED;
 } ;
 
 
-IjvxEventLoop_frontend_ctrl* primaryFrontend = nullptr;
-IjvxEventLoop_backend_ctrl* primaryBackend = nullptr;
+AYF::IjvxEventLoop_frontend_ctrl* primaryFrontend = nullptr;
+AYF::IjvxEventLoop_backend_ctrl* primaryBackend = nullptr;
 
 jvxErrorType
 jvx_core_host_loop_stop()
@@ -207,7 +207,7 @@ jvx_core_host_loop_stop()
 }
 
 jvxErrorType
-jvx_core_host_loop_trigger_invite(IjvxExternalModuleFactory* trig_this, jvxBool blockedRun)
+jvx_core_host_loop_trigger_invite(AYF::IjvxExternalModuleFactory* trig_this, jvxBool blockedRun)
 {
 	if (primaryFrontend)
 	{
@@ -218,7 +218,7 @@ jvx_core_host_loop_trigger_invite(IjvxExternalModuleFactory* trig_this, jvxBool 
 }
 
 jvxErrorType
-jvx_core_host_loop_trigger_uninvite(IjvxExternalModuleFactory* trig_this, jvxBool blockedRun)
+jvx_core_host_loop_trigger_uninvite(AYF::IjvxExternalModuleFactory* trig_this, jvxBool blockedRun)
 {
 	if (primaryFrontend)
 	{
@@ -230,7 +230,7 @@ jvx_core_host_loop_trigger_uninvite(IjvxExternalModuleFactory* trig_this, jvxBoo
 
 // ===================================================================================
 void
-jvx_core_host_loop(int argc, char* argv[], IjvxEventLoop_frontend_ctrl** fldAddFes, jvxSize numAddFes)
+jvx_core_host_loop(int argc, char* argv[], AYF::IjvxEventLoop_frontend_ctrl** fldAddFes, jvxSize numAddFes)
 {
 	jvxSize i, j;
 	jvxErrorType res = JVX_NO_ERROR, resL;
@@ -240,7 +240,7 @@ jvx_core_host_loop(int argc, char* argv[], IjvxEventLoop_frontend_ctrl** fldAddF
 	jvx_init_before_start();
 
 	AYF::IjvxObject* evLoop_obj = NULL;
-	IjvxEventLoopObject* eLoop_hdl = NULL;
+	AYF::IjvxEventLoopObject* eLoop_hdl = NULL;
 	AYF::IjvxHiddenInterface* hostRef = NULL;
 	jvxSize numNoReturnStart = 0;
 	jvxBool wantsRestart = false;

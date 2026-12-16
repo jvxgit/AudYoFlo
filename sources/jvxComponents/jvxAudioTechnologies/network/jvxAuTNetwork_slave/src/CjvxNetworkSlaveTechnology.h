@@ -21,7 +21,7 @@ public:
 	JVX_CALLINGCONVENTION CjvxNetworkSlaveTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE);
 	virtual JVX_CALLINGCONVENTION ~CjvxNetworkSlaveTechnology();
 	virtual jvxErrorType initializeUnderlyingConnection() override;
-	virtual IjvxDevice* allocateOneDevice(const char* fldTxt, jvxSize idx) override;
+	virtual AYF::IjvxDevice* allocateOneDevice(const char* fldTxt, jvxSize idx) override;
 };
 
 #ifdef JVX_PROJECT_NAMESPACE

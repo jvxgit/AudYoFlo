@@ -193,7 +193,7 @@ CjvxNetworkSlaveDevice::activate()
 		update_exposed_properties_no_lock();
 
 		// Reload configuration if available. Must be very last step since actions may be triggered 
-		put_configuration_tc(static_cast<IjvxConfiguration*>(this),
+		put_configuration_tc(static_cast<AYF::IjvxConfiguration*>(this),
 			(_common_set_min.theDescription + genNetworkSlave_device::integrateiplink.properties_running.connectionType.value).c_str());
 	}
 	return(res);
@@ -264,7 +264,7 @@ CjvxNetworkSlaveDevice::deactivate()
 		}
 
 		// Store current configuration 
-		get_configuration_tc(static_cast<IjvxConfiguration*>(this),
+		get_configuration_tc(static_cast<AYF::IjvxConfiguration*>(this),
 			(_common_set_min.theDescription + genNetworkSlave_device::integrateiplink.properties_running.connectionType.value).c_str());
 
 		genNetworkSlave_device::unregister__timinglogtofile__properties_logtofile(static_cast<AYF::CjvxProperties*>(this));
@@ -285,7 +285,7 @@ CjvxNetworkSlaveDevice::deactivate()
 		genNetworkSlave_device::unregister__integrateiplink__local_audio_config(static_cast<AYF::CjvxProperties*>(this));
 		genNetworkSlave_device::deallocate__integrateiplink__local_audio_config();
 
-		theEventLoop->event_clear(JVX_SIZE_UNSELECTED, NULL, static_cast<IjvxEventLoop_backend*>(this));
+		theEventLoop->event_clear(JVX_SIZE_UNSELECTED, NULL, static_cast<AYF::IjvxEventLoop_backend*>(this));
 		_common_set_min.theHostRef->return_hidden_interface(JVX_INTERFACE_EVENTLOOP, reinterpret_cast<jvxHandle*>(theEventLoop));
 		theEventLoop = NULL;
 
@@ -1266,7 +1266,7 @@ CjvxNetworkSlaveDevice::procedeStateMachine(jvxProtocolHeader* hdr, jvxHandle* p
 				if (theEventLoop)
 				{
 					TjvxEventLoopElement tElm;
-					tElm.target_be = static_cast<IjvxEventLoop_backend*>(this);
+					tElm.target_be = static_cast<AYF::IjvxEventLoop_backend*>(this);
 					//tElm.eventClass = JVX_EVENTLOOP_REQUEST_CALL_BLOCKING;
 					tElm.eventClass = JVX_EVENTLOOP_REQUEST_TRIGGER;
 					tElm.eventPriority = JVX_EVENTLOOP_PRIORITY_NORMAL;

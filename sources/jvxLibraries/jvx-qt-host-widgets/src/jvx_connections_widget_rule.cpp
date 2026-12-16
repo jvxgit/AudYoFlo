@@ -39,7 +39,7 @@ jvx_connections_widget::remove_connection_rule()
 {
 	jvxSize num = 0;
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxDataConnectionRule* myRule = NULL;
+	AYF::IjvxDataConnectionRule* myRule = NULL;
 	jvxSize uId = JVX_SIZE_UNSELECTED;
 	jvxBitField btfd;
 	if (JVX_CHECK_SIZE_SELECTED(id_select_rule.id_rule))
@@ -396,7 +396,7 @@ jvx_connections_widget::rdz_copy()
 	jvxBitField btfd;
 	jvxSize j;
 	jvxSize num = 0;
-	IjvxDataConnectionRule* myRule = NULL;
+	AYF::IjvxDataConnectionRule* myRule = NULL;
 	jvxApiString str1, str2;
 	jvxComponentIdentification cpTp;
 	jvxErrorType res = JVX_NO_ERROR;

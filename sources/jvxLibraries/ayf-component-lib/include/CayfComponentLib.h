@@ -23,15 +23,15 @@
 class myLocalHost;
 class CayfComponentLibContainer;
 
-class CjvySimpleConnectorFactory : public IjvxConnectorFactory, public AYF::CjvxConnectorFactory
+class CjvySimpleConnectorFactory : public AYF::IjvxConnectorFactory, public AYF::CjvxConnectorFactory
 {
 private:
 	AYF::IjvxObject* objRef = nullptr;
 public:
 	CjvySimpleConnectorFactory(AYF::IjvxObject* objArg) : objRef(objArg) {};
 
-	void activate(IjvxInputConnectorSelect* icon, IjvxOutputConnectorSelect* ocon,
-		IjvxConnectionMaster* master, const std::string& dbgHint)
+	void activate(AYF::IjvxInputConnectorSelect* icon, AYF::IjvxOutputConnectorSelect* ocon,
+		AYF::IjvxConnectionMaster* master, const std::string& dbgHint)
 	{
 		oneInputConnectorElement newElmIn;
 		newElmIn.theConnector = icon;
@@ -71,14 +71,14 @@ public:
 	};
 };
 
-class CjvxSimpleConnectionMasterFactory: public IjvxConnectionMasterFactory, public AYF::CjvxConnectionMasterFactory
+class CjvxSimpleConnectionMasterFactory: public AYF::IjvxConnectionMasterFactory, public AYF::CjvxConnectionMasterFactory
 {
 private:
 	AYF::IjvxObject * objRef = nullptr;
 public:
 	CjvxSimpleConnectionMasterFactory(AYF::IjvxObject* objArg) : objRef(objArg) {};
 
-	void activate(const std::string& name, IjvxConnectionMaster* mas)
+	void activate(const std::string& name, AYF::IjvxConnectionMaster* mas)
 	{
 		oneMasterElement newElm;
 		newElm.descror = "default";
@@ -115,15 +115,15 @@ public:
 };
 
 class CayfComponentLib :
-	public IjvxNode,
+	public AYF::IjvxNode,
 	public AYF::CjvxObject,
 
 	// Input connector, output connector
-	public IjvxInputConnector, public IjvxOutputConnector, 
+	public AYF::IjvxInputConnector, public AYF::IjvxOutputConnector, 
 	public AYF::CjvxInputOutputConnector,
 
 	// master
-	public IjvxConnectionMaster, public AYF::CjvxConnectionMaster,
+	public AYF::IjvxConnectionMaster, public AYF::CjvxConnectionMaster,
 
 	public AYF::IjvxProperties, public AYF::CjvxProperties,
 
@@ -176,14 +176,14 @@ protected:
 	class oneNodeSequence
 	{
 	public:
-		IjvxNode* nodePtr = nullptr;
+		AYF::IjvxNode* nodePtr = nullptr;
 		jvxState nodeStat = JVX_STATE_NONE;
 		jvxState statOnInit = JVX_STATE_NONE;
 		jvxBool nodeReady = false;
 		jvxSize nodeBridgeId = JVX_SIZE_UNSELECTED;		
-		IjvxConnectorFactory* iFac = nullptr;
-		IjvxInputConnectorSelect* icon = nullptr;
-		IjvxOutputConnectorSelect* ocon = nullptr;
+		AYF::IjvxConnectorFactory* iFac = nullptr;
+		AYF::IjvxInputConnectorSelect* icon = nullptr;
+		AYF::IjvxOutputConnectorSelect* ocon = nullptr;
 		jvxBool isEntryNode = false;
 		jvxBool attachToHost = true;
 		void reset()
@@ -202,7 +202,7 @@ protected:
 
 protected:
 
-	// IjvxNode* mainNode = nullptr;
+	// AYF::IjvxNode* mainNode = nullptr;
 	std::list<oneNodeSequence> mainNodes;
 
 	ayfHostBindingReferences* binding = nullptr;
@@ -221,7 +221,7 @@ private:
 	};
 
 
-	IjvxMinHost* minHostRef = nullptr; 
+	AYF::IjvxMinHost* minHostRef = nullptr; 
 	AYF::IjvxHiddenInterface* hostRef = nullptr;
 
 	jvxSize uId_process = JVX_SIZE_UNSELECTED;
@@ -259,7 +259,7 @@ private:
 	{
 		jvxComponentIdentification tp = JVX_COMPONENT_CONFIG_PROCESSOR;
 		refComp<AYF::IjvxConfigProcessor> retCfgProc;
-		IjvxHost* hostRef = nullptr;
+		AYF::IjvxHost* hostRef = nullptr;
 	} embHost;
 
 public:
@@ -276,7 +276,7 @@ public:
 	static jvxErrorType unpopulateBindingRefs();
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxHiddenInterface* hostRef) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxMinHost* hostRef, AYF::IjvxConfigProcessor* confProc, const std::string& realRegName);
+	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxMinHost* hostRef, AYF::IjvxConfigProcessor* confProc, const std::string& realRegName);
 	
 	virtual jvxErrorType JVX_CALLINGCONVENTION terminate()override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION terminate(ayfHostBindingReferencesMinHost*& bindOnReturn);
@@ -296,11 +296,11 @@ public:
 		jvxSize numInChans, jvxSize numOutChans, 
 		jvxSize bSize, jvxSize sRate, 
 		jvxDataFormat format, jvxDataFormatGroup formGroup,
-		std::function<jvxErrorType(IjvxDataConnectionProcess* pExt)> cbBeforeStart = nullptr,
+		std::function<jvxErrorType(AYF::IjvxDataConnectionProcess* pExt)> cbBeforeStart = nullptr,
 		jvxCBool deployAndStart = c_true);
 
-	jvxErrorType triggerStart(std::function<jvxErrorType(IjvxDataConnectionProcess* pExt)> cbBeforeStart);
-	jvxErrorType triggerStop(std::function<void(IjvxDataConnectionProcess* pExt)> cbStopped);
+	jvxErrorType triggerStart(std::function<jvxErrorType(AYF::IjvxDataConnectionProcess* pExt)> cbBeforeStart);
+	jvxErrorType triggerStop(std::function<void(AYF::IjvxDataConnectionProcess* pExt)> cbStopped);
 
 	jvxErrorType readBackProcessingParameters(
 			int& numInChans,int& numOutChans,
@@ -315,7 +315,7 @@ public:
 		jvxData** inInterleaved, jvxSize numSamplesIn, jvxSize numChannelsIn,
 		jvxData** outInterleaved, jvxSize numSamplesOut, jvxSize numChannelsOut);
 
-	virtual jvxErrorType stopProcessor(std::function<void(IjvxDataConnectionProcess* pExt)> cbStopped);
+	virtual jvxErrorType stopProcessor(std::function<void(AYF::IjvxDataConnectionProcess* pExt)> cbStopped);
 	
 	jvxErrorType is_ready(jvxApiString& reason_if_not_astr);
 
@@ -325,8 +325,8 @@ public:
 	jvxErrorType add_text_message_token(const std::string& txtIn);
 	jvxErrorType new_text_message_status(int value, char* fldRespond, jvxSize szRespond, int* newStatOnReturn);
 
-	jvxErrorType post_allocate_one_main_node(IjvxNode* mainNode, jvxState& statNodeInit);
-	jvxErrorType pre_deallocate_one_main_node(IjvxNode* mainNode, jvxState& statNodeInit);
+	jvxErrorType post_allocate_one_main_node(AYF::IjvxNode* mainNode, jvxState& statNodeInit);
+	jvxErrorType pre_deallocate_one_main_node(AYF::IjvxNode* mainNode, jvxState& statNodeInit);
 
 #define JVX_INPUT_OUTPUT_CONNECTOR_MASTER
 #define JVX_CONNECTION_MASTER_SKIP_TEST_CONNECT_ICON
@@ -377,11 +377,11 @@ public:
 			break;
 
 		case JVX_INTERFACE_CONNECTOR_FACTORY:
-			*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxConnectorFactory*>(optConFactory));
+			*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConnectorFactory*>(optConFactory));
 			break;
 
 		case JVX_INTERFACE_CONNECTOR_MASTER_FACTORY:
-			*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxConnectionMasterFactory*>(optMasFactory));
+			*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConnectionMasterFactory*>(optMasFactory));
 			break;
 
 		default:
@@ -408,7 +408,7 @@ public:
 			break;
 
 		case JVX_INTERFACE_CONNECTOR_FACTORY:
-			if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxConnectorFactory*>(optConFactory)))
+			if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConnectorFactory*>(optConFactory)))
 			{
 				res = JVX_NO_ERROR;
 			}
@@ -418,7 +418,7 @@ public:
 			}
 			break;
 		case JVX_INTERFACE_CONNECTOR_MASTER_FACTORY:
-			if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxConnectionMasterFactory*>(optMasFactory)))
+			if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConnectionMasterFactory*>(optMasFactory)))
 			{
 				res = JVX_NO_ERROR;
 			}
@@ -473,11 +473,11 @@ public:
 	virtual jvxErrorType allocate_nodes(ayfConnectArgAllocateDeallocate& arg /*AYF::IjvxObject*& mainObj, std::list< AYF::IjvxObject*>& subsequentComponents, void_pvoid_callback ptr_callback_multipurpose = NULL, void* prv_callback_multipurpose = NULL */) = 0;
 	virtual jvxErrorType deallocate_nodes(ayfConnectArgAllocateDeallocate& arg /*AYF::IjvxObject*& mainObj, std::list< AYF::IjvxObject*>& subsequentComponents, void_pvoid_callback ptr_callback_multipurpose = NULL, void* prv_callback_multipurpose = NULL */) = 0;
 
-	virtual jvxErrorType on_node_state_switch(AYF::IjvxHiddenInterface* hostRef, IjvxNode* node, jvxStateSwitch sw);
-	virtual jvxErrorType before_node_state_switch(AYF::IjvxHiddenInterface* hostRef, IjvxNode* node, jvxStateSwitch sw);
+	virtual jvxErrorType on_node_state_switch(AYF::IjvxHiddenInterface* hostRef, AYF::IjvxNode* node, jvxStateSwitch sw);
+	virtual jvxErrorType before_node_state_switch(AYF::IjvxHiddenInterface* hostRef, AYF::IjvxNode* node, jvxStateSwitch sw);
 	// virtual jvxErrorType on_entry_node_started() { return JVX_NO_ERROR; };
 
-	jvxErrorType passConfigSection(IjvxSimpleNode* node, const std::string& moduleName);
+	jvxErrorType passConfigSection(AYF::IjvxSimpleNode* node, const std::string& moduleName);
 
 };
 

@@ -13,7 +13,7 @@ private:
 protected:
 	struct oneMasterElement
 	{
-		IjvxConnectionMaster* theMaster;
+		AYF::IjvxConnectionMaster* theMaster;
 		std::string descror;
 		jvxSize refCnt;
 	public:
@@ -26,7 +26,7 @@ protected:
 	
 	struct
 	{
-		std::map<IjvxConnectionMaster*, oneMasterElement> masters;
+		std::map<AYF::IjvxConnectionMaster*, oneMasterElement> masters;
 		jvxState theStatus;
 	} _common_set_conn_master_factory;
 
@@ -40,17 +40,17 @@ protected:
 
 	jvxErrorType _number_connector_masters(jvxSize* num_masters);
 
-	jvxErrorType _reference_connector_master(jvxSize idx, IjvxConnectionMaster** ref);
+	jvxErrorType _reference_connector_master(jvxSize idx, AYF::IjvxConnectionMaster** ref);
 
-	jvxErrorType _return_reference_connector_master(IjvxConnectionMaster* ref);
+	jvxErrorType _return_reference_connector_master(AYF::IjvxConnectionMaster* ref);
 };
 
 #define JVX_ACTIVATE_DEFAULT_ONE_CONNECTOR_MASTER(obj, name) \
 	{ \
-		AYF::CjvxConnectionMaster::_init_master(obj, name, static_cast<IjvxConnectionMasterFactory*>(this)); \
+		AYF::CjvxConnectionMaster::_init_master(obj, name, static_cast<AYF::IjvxConnectionMasterFactory*>(this)); \
 		oneMasterElement newElm; \
 		newElm.descror = "default"; \
-		newElm.theMaster = static_cast<IjvxConnectionMaster*>(this); \
+		newElm.theMaster = static_cast<AYF::IjvxConnectionMaster*>(this); \
 		_common_set_conn_master_factory.masters[newElm.theMaster] = newElm; \
 		AYF::CjvxConnectionMasterFactory::_activate_master_factory(static_cast<AYF::IjvxObject*>(this)); \
 	}

@@ -9,7 +9,7 @@ CjvxGenericWrapperTechnology::CjvxGenericWrapperTechnology(JVX_CONSTRUCTOR_ARGUM
 
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_AUDIO_TECHNOLOGY);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxTechnology*>(this));
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxTechnology*>(this));
 	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	//_common_spec_proc_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
@@ -219,7 +219,7 @@ CjvxGenericWrapperTechnology::activate()
 	std::string descror = "UNKNOWN";
 	std::string name = "UNKNOWN";
 	jvxApiString strL;
-	IjvxDevice* theDevice = NULL;
+	AYF::IjvxDevice* theDevice = NULL;
 
 	if(res == JVX_NO_ERROR)
 	{
@@ -351,7 +351,7 @@ CjvxGenericWrapperTechnology::activate()
 				
 				// Whatever to be done for initialization
 				oneDeviceWrapper elm;
-				elm.hdlDev= static_cast<IjvxDevice*>(newDevice);
+				elm.hdlDev= static_cast<AYF::IjvxDevice*>(newDevice);
 				elm.actsAsProxy = caps.proxy;
 
 				_common_tech_set.lstDevices.push_back(elm);
@@ -374,7 +374,7 @@ CjvxGenericWrapperTechnology::activate()
 
 			// Whatever to be done for initialization
 			oneDeviceWrapper elm;
-			elm.hdlDev= static_cast<IjvxDevice*>(newDevice);
+			elm.hdlDev= static_cast<AYF::IjvxDevice*>(newDevice);
 
 			_common_tech_set.lstDevices.push_back(elm);
 		}
@@ -398,7 +398,7 @@ CjvxGenericWrapperTechnology::deactivate()
 			
 			CjvxGenericWrapperDevice* theDev = dynamic_cast<CjvxGenericWrapperDevice*>(elm->hdlDev);
 
-			IjvxDevice* dev = nullptr;
+			AYF::IjvxDevice* dev = nullptr;
 			theDev->deviceReference(&dev);
 			if (dev)
 			{
@@ -853,7 +853,7 @@ CjvxGenericWrapperTechnology::put_configuration(jvxCallManagerConfiguration* cal
 
 		if (runtime.theSelectedTech)
 		{
-			IjvxConfiguration* cfg = reqInterfaceObj<IjvxConfiguration>(runtime.theSelectedTech);
+			AYF::IjvxConfiguration* cfg = reqInterfaceObj<AYF::IjvxConfiguration>(runtime.theSelectedTech);
 			if (cfg)
 			{
 				jvxConfigData* datSection = nullptr;
@@ -862,7 +862,7 @@ CjvxGenericWrapperTechnology::put_configuration(jvxCallManagerConfiguration* cal
 				{
 					resL = cfg->put_configuration(callConf, processor, datSection, filename, lineno);
 				}
-				retInterfaceObj<IjvxConfiguration>(runtime.theSelectedTech, cfg);
+				retInterfaceObj<AYF::IjvxConfiguration>(runtime.theSelectedTech, cfg);
 			}
 	   }
         // Read in the properties in state ACTIVE
@@ -1273,7 +1273,7 @@ CjvxGenericWrapperTechnology::get_configuration(jvxCallManagerConfiguration* cal
 
 	if (runtime.theSelectedTech)
 	{
-		IjvxConfiguration* cfg = reqInterfaceObj<IjvxConfiguration>(runtime.theSelectedTech);
+		AYF::IjvxConfiguration* cfg = reqInterfaceObj<AYF::IjvxConfiguration>(runtime.theSelectedTech);
 		if (cfg)
 		{
 			jvxConfigData* datSection = nullptr;
@@ -1287,7 +1287,7 @@ CjvxGenericWrapperTechnology::get_configuration(jvxCallManagerConfiguration* cal
 				}
 			}
 			
-			retInterfaceObj<IjvxConfiguration>(runtime.theSelectedTech, cfg);
+			retInterfaceObj<AYF::IjvxConfiguration>(runtime.theSelectedTech, cfg);
 		}
 	}
 
@@ -1884,7 +1884,7 @@ CjvxGenericWrapperTechnology::request_hidden_interface(jvxInterfaceType tp, jvxH
 		break;
 
 	case JVX_INTERFACE_CONFIGURATION:
-		*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxConfiguration*>(this));
+		*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfiguration*>(this));
 		break;
 
 	case JVX_INTERFACE_EXTERNAL_AUDIO_CHANNELS:
@@ -1917,7 +1917,7 @@ CjvxGenericWrapperTechnology::return_hidden_interface(jvxInterfaceType tp, jvxHa
 
 
 	case JVX_INTERFACE_CONFIGURATION:
-		if(hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxConfiguration*>(this)))
+		if(hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfiguration*>(this)))
 		{
 			res = JVX_NO_ERROR;
 		}
@@ -2291,7 +2291,7 @@ CjvxGenericWrapperTechnology::processIssuedStringCommand(std::string command)
 }
 
 jvxErrorType 
-CjvxGenericWrapperTechnology::request_device(jvxSize idx, IjvxDevice** dev, jvxCBitField requestFlags)
+CjvxGenericWrapperTechnology::request_device(jvxSize idx, AYF::IjvxDevice** dev, jvxCBitField requestFlags)
 {
 	jvxErrorType res = JVX_MY_BASE_CLASS_T::request_device(idx, dev, requestFlags);
 	return res;
@@ -2300,7 +2300,7 @@ CjvxGenericWrapperTechnology::request_device(jvxSize idx, IjvxDevice** dev, jvxC
 CjvxGenericWrapperDevice* 
 CjvxGenericWrapperTechnology::local_allocate_device(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE, jvxSize idx, jvxBool actAsProxy_init, jvxHandle* fwd_arg)
 {
-	IjvxDevice* theDevice = nullptr;
+	AYF::IjvxDevice* theDevice = nullptr;
 	runtime.theSelectedTech->request_device(idx, &theDevice);
 
 	jvxApiString strL;
@@ -2337,7 +2337,7 @@ CjvxGenericWrapperTechnology::local_deallocate_device(CjvxGenericWrapperDevice**
 	if (elmDev)
 	{
 		CjvxGenericWrapperDevice* locDevice = *elmDev;
-		IjvxDevice* refDev = nullptr;
+		AYF::IjvxDevice* refDev = nullptr;
 		assert(locDevice);
 		locDevice->deviceReference(&refDev);
 		assert(refDev);

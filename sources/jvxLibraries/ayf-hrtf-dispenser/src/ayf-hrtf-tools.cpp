@@ -5,10 +5,10 @@ CayfConnectToHrtfDispenser::try_obtain_reference_hrtfdispenser(AYF::IjvxToolsHos
 {
 	if (propExtProvide == nullptr)
 	{
-		ptrNode = reqRefTool<IjvxNode>(tHost, tpNode, 0, nullptr, JVX_STATE_ACTIVE);
+		ptrNode = reqRefTool<AYF::IjvxNode>(tHost, tpNode, 0, nullptr, JVX_STATE_ACTIVE);
 		if (ptrNode.objPtr)
 		{
-			IjvxPropertyExtender* propExt = nullptr;
+			AYF::IjvxPropertyExtender* propExt = nullptr;
 			jvxApiString astr;
 			ptrNode.objPtr->descriptor(nullptr, &astr); // <- get the subtype component descriptor
 			if (astr.std_str() == "custom_node/hrtf_dispenser_node")
@@ -16,7 +16,7 @@ CayfConnectToHrtfDispenser::try_obtain_reference_hrtfdispenser(AYF::IjvxToolsHos
 				AYF::IjvxProperties* props = reqInterfaceObj<AYF::IjvxProperties>(ptrNode.objPtr);
 				if (props)
 				{
-					jvx::propertyRawPointerType::CjvxRawPointerTypeExternalPointer<IjvxPropertyExtender> rPtr(&propExt);
+					jvx::propertyRawPointerType::CjvxRawPointerTypeExternalPointer<AYF::IjvxPropertyExtender> rPtr(&propExt);
 					jvxErrorType resL = props->get_property(lval<jvxCallManagerProperties>(jvxCallManagerProperties()),
 						rPtr, jPAD("/ext/ex_interface"), jPD(true));
 					if (propExt)
@@ -33,7 +33,7 @@ CayfConnectToHrtfDispenser::try_obtain_reference_hrtfdispenser(AYF::IjvxToolsHos
 					props = nullptr;
 				}
 			}
-			retRefTool<IjvxNode>(tHost, ptrNode, tpNode.tp);
+			retRefTool<AYF::IjvxNode>(tHost, ptrNode, tpNode.tp);
 		}
 	}
 }

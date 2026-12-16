@@ -21,7 +21,7 @@ public:
 
 	myCentralWidget(QWidget* parent): mainCentral_hostfactory_ww_http(parent){};
 	~myCentralWidget(){};
-	virtual void init_submodule(IjvxFactoryHost* theHost) override;
+	virtual void init_submodule(AYF::IjvxFactoryHost* theHost) override;
 	virtual void process_websocket_binary(jvxSize userData, jvxByte* payload, jvxPropertyTransferPriority prio) override;
 	virtual jvxErrorType report_nonblocking_delayed_update_complete(jvxSize uniqueId, jvxHandle* privatePtr)override;
 	virtual jvxErrorType report_nonblocking_delayed_update_terminated(jvxSize uniqueId, jvxHandle* privatePtr)override;

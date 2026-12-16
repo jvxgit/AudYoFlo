@@ -131,7 +131,7 @@ CjvxGenericWrapperTechnology_hostRelocator::report_os_specific(jvxSize commandId
 }
 
 jvxErrorType
-CjvxGenericWrapperTechnology_hostRelocator::interface_sub_report(IjvxSubReport** subReport)
+CjvxGenericWrapperTechnology_hostRelocator::interface_sub_report(AYF::IjvxSubReport** subReport)
 {
 	return JVX_ERROR_UNSUPPORTED;
 }
@@ -147,7 +147,7 @@ CjvxGenericWrapperTechnology_hostRelocator::request_hidden_interface(jvxInterfac
 		case JVX_INTERFACE_REPORT:
 			if (data)
 			{
-				*data = static_cast<IjvxReport*>(this);
+				*data = static_cast<AYF::IjvxReport*>(this);
 			}
 			res = JVX_NO_ERROR;
 			break;
@@ -168,7 +168,7 @@ CjvxGenericWrapperTechnology_hostRelocator::return_hidden_interface(jvxInterface
 		switch (tp)
 		{
 		case JVX_INTERFACE_REPORT:
-			assert(data == static_cast<IjvxReport*>(this));
+			assert(data == static_cast<AYF::IjvxReport*>(this));
 			res = JVX_NO_ERROR;
 			break;
 		default:

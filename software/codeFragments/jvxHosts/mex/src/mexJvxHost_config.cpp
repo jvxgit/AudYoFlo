@@ -4,13 +4,13 @@
 #include "realtimeViewer_helpers.h"
 
 jvxErrorType 
-mexJvxHost::configurationFromFile(std::string fName, IjvxHost* theHost,AYF::IjvxToolsHost* theTools, IjvxReport* theReport)
+mexJvxHost::configurationFromFile(std::string fName, AYF::IjvxHost* theHost,AYF::IjvxToolsHost* theTools, AYF::IjvxReport* theReport)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	std::string content;
 	jvxConfigData* datTmp1 = NULL, *datTmp2 = NULL;
 	jvxApiString fldStr;
-	IjvxConfiguration* cfg = NULL;
+	AYF::IjvxConfiguration* cfg = NULL;
 	std::string secName;
 	std::vector<std::string> warnings;
 	AYF::IjvxObject* cryptObj = NULL;
@@ -155,7 +155,7 @@ mexJvxHost::configurationFromFile(std::string fName, IjvxHost* theHost,AYF::Ijvx
 }
 
 jvxErrorType 
-mexJvxHost::configurationToFile(std::string& fName, IjvxHost* theHost, AYF::IjvxToolsHost* theTools, IjvxReport* theReport)
+mexJvxHost::configurationToFile(std::string& fName, AYF::IjvxHost* theHost, AYF::IjvxToolsHost* theTools, AYF::IjvxReport* theReport)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	std::string content;
@@ -166,7 +166,7 @@ mexJvxHost::configurationToFile(std::string& fName, IjvxHost* theHost, AYF::Ijvx
 	{
 		AYF::IjvxObject* obj = NULL;
 		AYF::IjvxConfigProcessor* cfgProc = NULL;
-		IjvxConfiguration* cfg = NULL;
+		AYF::IjvxConfiguration* cfg = NULL;
 		jvxConfigData* datTmp1 = NULL, * datTmp2 = NULL;
 		jvxApiString fldStr;
 
@@ -257,7 +257,7 @@ mexJvxHost::set_config_entry(int nlhs, mxArray* plhs[], int nrhs, const mxArray*
 	std::string entryname;
 	jvxBool isDouble = false;
 	jvxSize paramId = 0;
-	IjvxConfigurationExtender* cfgExt = NULL;
+	AYF::IjvxConfigurationExtender* cfgExt = NULL;
 
 	if(involvedComponents.theHost.hFHost)
 	{
@@ -502,7 +502,7 @@ mexJvxHost::get_config_entry(int nlhs, mxArray* plhs[], int nrhs, const mxArray*
 	jvxSize cnt = 0;
 	jvxSize maxSize = 0;
 	jvxSize paramId = 0;
-	IjvxConfigurationExtender* cfgExt = NULL;
+	AYF::IjvxConfigurationExtender* cfgExt = NULL;
 	if(involvedComponents.theHost.hFHost)
 	{
 		if(nrhs == 2)
@@ -749,7 +749,7 @@ mexJvxHost::export_config_struct(int nlhs, mxArray* plhs[], int nrhs, const mxAr
 				involvedHost.hHost->state_selected_component(tpAll[tpC], &theState);
 				if (theState > JVX_STATE_INIT)
 				{
-					IjvxConfiguration* iface = NULL;
+					AYF::IjvxConfiguration* iface = NULL;
 					involvedHost.hHost->request_hidden_interface_selected_component(tpAll[tpC], JVX_INTERFACE_CONFIGURATION, reinterpret_cast<jvxHandle**>(&iface));
 					if (iface)
 					{
@@ -929,7 +929,7 @@ mexJvxHost::export_config_string(int nlhs, mxArray* plhs[], int nrhs, const mxAr
 				involvedHost.hHost->state_selected_component(tpAll[tpC], &theState);
 				if (theState > JVX_STATE_INIT)
 				{
-					IjvxConfiguration* iface = NULL;
+					AYF::IjvxConfiguration* iface = NULL;
 					involvedHost.hHost->request_hidden_interface_selected_component(tpAll[tpC], JVX_INTERFACE_CONFIGURATION, reinterpret_cast<jvxHandle**>(&iface));
 					if (iface)
 					{

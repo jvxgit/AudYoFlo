@@ -1,7 +1,7 @@
 #include "jvxLibHost.h"
 
 // =============================================================================
-// Interface IjvxReportStateSwitch
+// Interface AYF::IjvxReportStateSwitch
 // =============================================================================
 
 /**

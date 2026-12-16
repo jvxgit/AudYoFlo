@@ -8,7 +8,7 @@ CjvxApplicationControllerNode::CjvxApplicationControllerNode(JVX_CONSTRUCTOR_ARG
 	CjvxTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_APPLICATION_CONTROLLER_NODE);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxNode*>(this));
 	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	_common_set.theComponentSubTypeDescriptor = "application_controller_node/app_ctrl_node";
 }
@@ -31,7 +31,7 @@ CjvxApplicationControllerTechnology::activate()
 
 		// Whatever to be done for initialization
 		oneDeviceWrapper elm;
-		elm.hdlDev = static_cast<IjvxDevice*>(newDevice);
+		elm.hdlDev = static_cast<AYF::IjvxDevice*>(newDevice);
 
 		_common_tech_set.lstDevices.push_back(elm);
 #endif

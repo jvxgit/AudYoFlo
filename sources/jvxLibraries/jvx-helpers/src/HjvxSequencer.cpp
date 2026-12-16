@@ -5,7 +5,7 @@ CjvxSequencerTask::CjvxSequencerTask()
 }
 
 void
-CjvxSequencerTask::reset(const char* taskname, IjvxSequencerTask_report* repArg, jvxHandle* privArg)
+CjvxSequencerTask::reset(const char* taskname, AYF::IjvxSequencerTask_report* repArg, jvxHandle* privArg)
 {
 	description.clear();
 	if (taskname)

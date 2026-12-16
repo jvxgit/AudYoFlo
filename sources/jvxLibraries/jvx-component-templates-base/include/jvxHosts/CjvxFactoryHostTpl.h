@@ -36,7 +36,7 @@ protected:
 	typedef struct
 	{
 		std::string selector;
-		IjvxConfigurationExtender_report* ref;
+		AYF::IjvxConfigurationExtender_report* ref;
 	} oneExternalConfigHook;
 
 	std::vector<oneExternalConfigEntry> externalConfigEntries;
@@ -59,7 +59,7 @@ public:
 	};
 
 	// ===================================================================================================
-	// Interface <IjvxStateMachine>
+	// Interface <AYF::IjvxStateMachine>
 	// ===================================================================================================
 	jvxErrorType initialize(AYF::IjvxHiddenInterface* theOtherHost) override
 	{
@@ -306,14 +306,14 @@ public:
 
 
 	// ===================================================================================================
-	// Interface <IjvxConfiguration>
+	// Interface <AYF::IjvxConfiguration>
 	// ===================================================================================================
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf,
 		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename = "", jvxInt32 lineno = -1)override
 	{
 		jvxConfigData* datTmp = NULL, * datTmpLoc = NULL, * datTmpOut = NULL;
 		jvxApiValueList datLst;
-		IjvxConfiguration* config_local = NULL;
+		AYF::IjvxConfiguration* config_local = NULL;
 		jvxErrorType res = JVX_NO_ERROR;
 		jvxSize targetStateIdx = 0;
 		jvxApiString fldStr;
@@ -429,7 +429,7 @@ public:
 		jvxSize i, j, k, h;
 		jvxConfigData* datTmp = NULL;
 		jvxConfigData* datTmp_add = NULL;
-		IjvxConfiguration* config_local = NULL;
+		AYF::IjvxConfiguration* config_local = NULL;
 		jvxApiString fldStr;
 		jvxBool errorDetected = false;
 		std::string entry;
@@ -511,7 +511,7 @@ public:
 
 
 	// ===================================================================================================
-	// Interface <IjvxConfigurationExtender>
+	// Interface <AYF::IjvxConfigurationExtender>
 	// ===================================================================================================
 	virtual jvxErrorType JVX_CALLINGCONVENTION clear_configuration_entries()override
 	{
@@ -698,7 +698,7 @@ public:
 		return(res);
 	};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION register_extension(IjvxConfigurationExtender_report* bwd, const char* sectionName)override
+	virtual jvxErrorType JVX_CALLINGCONVENTION register_extension(AYF::IjvxConfigurationExtender_report* bwd, const char* sectionName)override
 	{
 		std::string entryStr = sectionName;
 		auto elm = jvx_findItemSelectorInList<oneExternalConfigHook, std::string>(externalConfigHooks, entryStr);

@@ -58,7 +58,7 @@ namespace AYF {
 	{
 	public:
 		virtual ~IjvxQtSpecificWidget_f_base() {};
-		virtual void init(IjvxFactoryHost* theHost, jvxCBitField mode = 0, jvxHandle* specPtr = NULL, IjvxQtSpecificWidget_report* bwd = NULL) = 0;
+		virtual void init(AYF::IjvxFactoryHost* theHost, jvxCBitField mode = 0, jvxHandle* specPtr = NULL, IjvxQtSpecificWidget_report* bwd = NULL) = 0;
 	};
 	// ====================================================================================================
 	// ====================================================================================================
@@ -69,7 +69,7 @@ namespace AYF {
 	{
 	public:
 		virtual ~IjvxQtSpecificWidget_h_base() {};
-		virtual void init(IjvxHost* theHost, jvxCBitField mode = 0, jvxHandle* specPtr = NULL, IjvxQtSpecificWidget_report* bwd = NULL) = 0;
+		virtual void init(AYF::IjvxHost* theHost, jvxCBitField mode = 0, jvxHandle* specPtr = NULL, IjvxQtSpecificWidget_report* bwd = NULL) = 0;
 	};
 	// ====================================================================================================
 	// ====================================================================================================
@@ -84,8 +84,8 @@ namespace AYF {
 		virtual ~IjvxQtSpecificHWidget() {};
 
 		//virtual void setPropertyReference(jvx_propertyReferenceTriple* theNodeTriple, std::string prefixArg = "") = 0;
-		virtual jvxErrorType addPropertyReference(IjvxAccessProperties* propRef, const std::string& prefixArg = "", const std::string& identifierArg = "") = 0;
-		virtual jvxErrorType removePropertyReference(IjvxAccessProperties* propRef = NULL) = 0;
+		virtual jvxErrorType addPropertyReference(AYF::IjvxAccessProperties* propRef, const std::string& prefixArg = "", const std::string& identifierArg = "") = 0;
+		virtual jvxErrorType removePropertyReference(AYF::IjvxAccessProperties* propRef = NULL) = 0;
 
 		virtual jvxErrorType request_sub_interface(jvxQtInterfaceType, jvxHandle**) = 0;
 		virtual jvxErrorType return_sub_interface(jvxQtInterfaceType, jvxHandle*) = 0;
@@ -109,8 +109,8 @@ namespace AYF {
 
 		virtual ~AYF::IjvxQtSpecificHWidget_config() {};
 
-		virtual jvxErrorType request_configuration_ext_report(IjvxConfigurationExtender_report** theConfigExtenderReport) = 0;
-		virtual jvxErrorType return_configuration_ext_report(IjvxConfigurationExtender_report* theConfigExtenderReport) = 0;
+		virtual jvxErrorType request_configuration_ext_report(AYF::IjvxConfigurationExtender_report** theConfigExtenderReport) = 0;
+		virtual jvxErrorType return_configuration_ext_report(AYF::IjvxConfigurationExtender_report* theConfigExtenderReport) = 0;
 
 	};
 	*/
@@ -132,8 +132,8 @@ namespace AYF {
 	{
 	public:
 		virtual ~IjvxQtSpecificHWidget_config_si() {};
-		virtual jvxErrorType registerConfigExtensions(IjvxConfigurationExtender* cfgExt) = 0;
-		virtual jvxErrorType unregisterConfigExtensions(IjvxConfigurationExtender* cfgExt) = 0;
+		virtual jvxErrorType registerConfigExtensions(AYF::IjvxConfigurationExtender* cfgExt) = 0;
+		virtual jvxErrorType unregisterConfigExtensions(AYF::IjvxConfigurationExtender* cfgExt) = 0;
 	};
 	// ====================================================================================================
 	// ====================================================================================================
@@ -143,7 +143,7 @@ namespace AYF {
 	JVX_INTERFACE IjvxQtSpecificWidget_mainWindow : public IjvxQtSpecificHWidget
 	{
 	public:
-		virtual void init_extend_specific_widgets(IjvxMainWindowControl * ctrl, IjvxQtSpecificWidget_report * rep_spec_widgets) = 0;
+		virtual void init_extend_specific_widgets(AYF::IjvxMainWindowControl * ctrl, IjvxQtSpecificWidget_report * rep_spec_widgets) = 0;
 		virtual void terminate_extend_specific_widgets() = 0;
 	};
 	// ====================================================================================================

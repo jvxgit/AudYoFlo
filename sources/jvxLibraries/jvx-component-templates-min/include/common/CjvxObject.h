@@ -64,7 +64,7 @@ protected:
 		// The following references are typically set in the objects activate function, CjvxObject.cpp, CjvxObject::_activate()
 		AYF::IjvxToolsHost* theToolsHost = nullptr;	
 		AYF::IjvxUniqueId* theUniqueId = nullptr;
-		IjvxReport* theReport = nullptr;
+		AYF::IjvxReport* theReport = nullptr;
 
 		AYF::IjvxObject* thisisme = nullptr;
 		AYF::IjvxObject* templ = nullptr;
@@ -97,7 +97,7 @@ protected:
 	struct
 	{
 		jvxSize theNumberEndpoints;
-		IjvxDataProcessor** theEndpoints;
+		AYF::IjvxDataProcessor** theEndpoints;
 	} _common_set_processing;
 	*/
 
@@ -158,7 +158,7 @@ public:
 	// ===========================================================================
 
 	// State handling functions
-	//inline jvxErrorType _initialize(IjvxHost* hostRef = NULL)
+	//inline jvxErrorType _initialize(AYF::IjvxHost* hostRef = NULL)
 	
 
 	jvxErrorType _select(AYF::IjvxObject* dependsOn = NULL) override;
@@ -231,9 +231,9 @@ public:
 
 	 jvxErrorType _request_unique_object_id(jvxSize* uId);
 
-     IjvxReport* _request_report();
+     AYF::IjvxReport* _request_report();
 
-     void _release_report(IjvxReport* theReport);
+     void _release_report(AYF::IjvxReport* theReport);
 
 	 jvxErrorType _increment_reference();
 	 jvxErrorType _current_reference(jvxSize* cnt);

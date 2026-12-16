@@ -22,14 +22,14 @@ CjvxInputOutputConnectorCore::_descriptor_connector(jvxApiString* str)
 }
 
 jvxErrorType
-CjvxInputOutputConnectorCore::_set_parent_factory(IjvxConnectorFactory* my_parent)
+CjvxInputOutputConnectorCore::_set_parent_factory(AYF::IjvxConnectorFactory* my_parent)
 {
 	_common_set_io_common.myParent = my_parent;
 	return JVX_NO_ERROR;
 }
 
 jvxErrorType
-CjvxInputOutputConnectorCore::_parent_factory(IjvxConnectorFactory** my_parent)
+CjvxInputOutputConnectorCore::_parent_factory(AYF::IjvxConnectorFactory** my_parent)
 {
 	if (my_parent)
 		*my_parent = _common_set_io_common.myParent;
@@ -39,8 +39,8 @@ CjvxInputOutputConnectorCore::_parent_factory(IjvxConnectorFactory** my_parent)
 jvxErrorType
 CjvxInputOutputConnectorCore::activate(
 	AYF::IjvxObject* theObjRef,
-	IjvxConnectorFactory* myPar, 
-	IjvxConnectionMaster* master, 
+	AYF::IjvxConnectorFactory* myPar, 
+	AYF::IjvxConnectionMaster* master, 
 	const std::string& descror)
 {
 	_common_set_io_common.object = theObjRef;

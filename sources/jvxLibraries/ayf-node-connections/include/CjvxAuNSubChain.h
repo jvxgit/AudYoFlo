@@ -36,7 +36,7 @@ public:
 				genAuNSubChainIf::allocate_all();
 				genAuNSubChainIf::register_all(this);
 
-				genAuNSubChainIf::ext_chain_control.ex_interface.ptr = static_cast<IjvxPropertyExtender*>(this);
+				genAuNSubChainIf::ext_chain_control.ex_interface.ptr = static_cast<AYF::IjvxPropertyExtender*>(this);
 			}
 			return res;
 		};

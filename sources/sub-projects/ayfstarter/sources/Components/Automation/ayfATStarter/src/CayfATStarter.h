@@ -13,7 +13,7 @@
 class CayfATStarter : public CjvxAutomationReportConnect,
 	public CayfAutomationModules::ayfAutoConnect_callbacks,
 	public AYF::IjvxProperties, public AYF::CjvxProperties, 
-	public IjvxConfiguration,
+	public AYF::IjvxConfiguration,
 	public genATStarter
 {
 protected:
@@ -60,11 +60,11 @@ public:
 	// =======================================================================
 	jvxErrorType report_connection_factory_to_be_added(
 		jvxComponentIdentification tp_activated,
-		IjvxConnectorFactory* toadd) override;
+		AYF::IjvxConnectorFactory* toadd) override;
 
 	jvxErrorType report_connection_factory_removed(
 		jvxComponentIdentification tp_activated,
-		IjvxConnectorFactory* toremove) override;
+		AYF::IjvxConnectorFactory* toremove) override;
 
 	//! We define this member function to catch the moment when all configuration has been done! Then, we will try to re-connect
 	jvxErrorType request_command(const CjvxReportCommandRequest& request) override;

@@ -58,7 +58,7 @@ CjvxAuNBinauralRender::select(AYF::IjvxObject* owner)
 			set_extend_ifx_reference, update_source_direction, update_active_slot,
 			reinterpret_cast<jvxHandle*>(this), NULL);
 
-		genBinauralRender_node::global.if_ext.interf_position_direct.ptr = static_cast<IjvxPropertyExtender*>(this);
+		genBinauralRender_node::global.if_ext.interf_position_direct.ptr = static_cast<AYF::IjvxPropertyExtender*>(this);
 	}
 	return res;
 }

@@ -20,7 +20,7 @@ public:
 		jvxHandle* theData = 0) = 0;
 };
 
-class CjvxMainWindowControl : public QObject, public IjvxMainWindowControl
+class CjvxMainWindowControl : public QObject, public AYF::IjvxMainWindowControl
 {
 	Q_OBJECT
 
@@ -57,7 +57,7 @@ public:
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION register_functional_callback(
 		jvxMainWindowController_register_functional_ids id_operation,
-		IjvxMainWindowController_report* bwd,
+		AYF::IjvxMainWindowController_report* bwd,
 		jvxHandle* privData,
 		const char* contentData,
 		jvxSize* id, jvxBool is_parameter,

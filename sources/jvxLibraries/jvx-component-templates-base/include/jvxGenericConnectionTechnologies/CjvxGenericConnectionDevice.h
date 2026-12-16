@@ -31,11 +31,11 @@ namespace AYF {
 
 class CjvxTechnology;
 
-class CjvxGenericConnectionDevice : public IjvxDevice, public CjvxDevice,
+class CjvxGenericConnectionDevice : public AYF::IjvxDevice, public CjvxDevice,
 	public CjvxObject, public AYF::IjvxProperties,
-	public CjvxProperties, public IjvxSequencerControl,
+	public CjvxProperties, public AYF::IjvxSequencerControl,
 	public CjvxSequencerControl, public AYF::IjvxConnection_report,
-	public IjvxConfiguration,
+	public AYF::IjvxConfiguration,
 	public CjvxGenericConnectionDevice_pcg
 {
 

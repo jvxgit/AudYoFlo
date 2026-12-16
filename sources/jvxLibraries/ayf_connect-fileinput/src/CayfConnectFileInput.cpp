@@ -62,10 +62,10 @@ CayfConnectFileInput::deallocate_nodes(ayfConnectArgAllocateDeallocate& arg)
 }
 
 jvxErrorType
-CayfConnectFileInput::on_node_state_switch(AYF::IjvxHiddenInterface* hostRef, IjvxNode* node, jvxStateSwitch sw)
+CayfConnectFileInput::on_node_state_switch(AYF::IjvxHiddenInterface* hostRef, AYF::IjvxNode* node, jvxStateSwitch sw)
 {
 	AYF::IjvxProperties* props = nullptr;
-	IjvxManipulate* manIf = nullptr;
+	AYF::IjvxManipulate* manIf = nullptr;
 	jvxApiString astr;
 	jvxVariant val;
 	jPAD ident;
@@ -83,7 +83,7 @@ CayfConnectFileInput::on_node_state_switch(AYF::IjvxHiddenInterface* hostRef, Ij
 	{
 		// Add the sub components
 		props = reqInterfaceObj<AYF::IjvxProperties>(node);
-		manIf = reqInterfaceObj<IjvxManipulate>(node);
+		manIf = reqInterfaceObj<AYF::IjvxManipulate>(node);
 
 		// This is the MixChain input component - in this lib, there is only one option!
 		if (manIf)

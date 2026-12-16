@@ -30,7 +30,7 @@ CjvxBareNodeNio::activate()
 				CjvxInputConnectorNio* theNewIcon = new CjvxInputConnectorNio(
 					_common_set_node_nio.fixedTasks[i].inputConnectors[jji].idCon,
 					_common_set_node_nio.fixedTasks[i].inputConnectors[jji].nmConnector.c_str(),
-					static_cast<IjvxConnectorFactory*>(this),
+					static_cast<AYF::IjvxConnectorFactory*>(this),
 					static_cast<CjvxCommonNio_report*>(this),
 					_common_set_node_nio.fixedTasks[i].inputConnectors[jji].assocMaster);
 				icons.push_back(theNewIcon);
@@ -41,7 +41,7 @@ CjvxBareNodeNio::activate()
 				CjvxOutputConnectorNio* theNewOcon = new CjvxOutputConnectorNio(
 					_common_set_node_nio.fixedTasks[i].outputConnectors[jjo].idCon,
 					_common_set_node_nio.fixedTasks[i].outputConnectors[jjo].nmConnector.c_str(),
-					static_cast<IjvxConnectorFactory*>(this),
+					static_cast<AYF::IjvxConnectorFactory*>(this),
 					static_cast<CjvxCommonNio_report*>(this),
 					_common_set_node_nio.fixedTasks[i].outputConnectors[jjo].assocMaster);
 				ocons.push_back(theNewOcon);

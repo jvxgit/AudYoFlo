@@ -74,7 +74,7 @@ CjvxConsoleHost_be_print::~CjvxConsoleHost_be_print()
 }
 
 jvxErrorType 
-CjvxConsoleHost_be_print::add_reference_event_loop(IjvxEventLoopObject* eventLoop)
+CjvxConsoleHost_be_print::add_reference_event_loop(AYF::IjvxEventLoopObject* eventLoop)
 {
 	if (theState == JVX_STATE_INIT)
 	{
@@ -89,7 +89,7 @@ CjvxConsoleHost_be_print::add_reference_event_loop(IjvxEventLoopObject* eventLoo
 }
 
 jvxErrorType
-CjvxConsoleHost_be_print::clear_reference_event_loop(IjvxEventLoopObject* eventLoop)
+CjvxConsoleHost_be_print::clear_reference_event_loop(AYF::IjvxEventLoopObject* eventLoop)
 {
 	if (theState == JVX_STATE_INIT)
 	{
@@ -104,7 +104,7 @@ CjvxConsoleHost_be_print::clear_reference_event_loop(IjvxEventLoopObject* eventL
 }
 
 jvxErrorType
-CjvxConsoleHost_be_print::set_pri_reference_frontend(IjvxEventLoop_frontend* theFrontend)
+CjvxConsoleHost_be_print::set_pri_reference_frontend(AYF::IjvxEventLoop_frontend* theFrontend)
 {
 	if (theFrontend)
 	{
@@ -121,7 +121,7 @@ CjvxConsoleHost_be_print::set_pri_reference_frontend(IjvxEventLoop_frontend* the
 }
 
 jvxErrorType
-CjvxConsoleHost_be_print::clear_pri_reference_frontend(IjvxEventLoop_frontend* theFrontend)
+CjvxConsoleHost_be_print::clear_pri_reference_frontend(AYF::IjvxEventLoop_frontend* theFrontend)
 {
 	if (linkedPriFrontend.fe == theFrontend)
 	{
@@ -137,7 +137,7 @@ CjvxConsoleHost_be_print::clear_pri_reference_frontend(IjvxEventLoop_frontend* t
 }
 
 jvxErrorType
-CjvxConsoleHost_be_print::add_sec_reference_frontend(IjvxEventLoop_frontend* theFrontend) 
+CjvxConsoleHost_be_print::add_sec_reference_frontend(AYF::IjvxEventLoop_frontend* theFrontend) 
 {
 	std::list<jvxOneFrontendAndState>::iterator elm = std::find(linkedSecFrontends.begin(), linkedSecFrontends.end(), theFrontend);
 	if (elm != linkedSecFrontends.end())
@@ -157,7 +157,7 @@ CjvxConsoleHost_be_print::add_sec_reference_frontend(IjvxEventLoop_frontend* the
 }
 
 jvxErrorType
-CjvxConsoleHost_be_print::clear_sec_reference_frontend(IjvxEventLoop_frontend* theFrontend)
+CjvxConsoleHost_be_print::clear_sec_reference_frontend(AYF::IjvxEventLoop_frontend* theFrontend)
 {
 	std::list<jvxOneFrontendAndState>::iterator elm = std::find(linkedSecFrontends.begin(), linkedSecFrontends.end(), theFrontend);
 	if (elm == linkedSecFrontends.end())
@@ -171,7 +171,7 @@ CjvxConsoleHost_be_print::clear_sec_reference_frontend(IjvxEventLoop_frontend* t
 
 
 jvxErrorType
-CjvxConsoleHost_be_print::set_pri_reference_backend(IjvxEventLoop_backend* thebackend)
+CjvxConsoleHost_be_print::set_pri_reference_backend(AYF::IjvxEventLoop_backend* thebackend)
 {
 	if (thebackend)
 	{
@@ -188,7 +188,7 @@ CjvxConsoleHost_be_print::set_pri_reference_backend(IjvxEventLoop_backend* theba
 }
 
 jvxErrorType
-CjvxConsoleHost_be_print::clear_pri_reference_backend(IjvxEventLoop_backend* thebackend)
+CjvxConsoleHost_be_print::clear_pri_reference_backend(AYF::IjvxEventLoop_backend* thebackend)
 {
 	if (linkedPriBackend.be == thebackend)
 	{
@@ -204,7 +204,7 @@ CjvxConsoleHost_be_print::clear_pri_reference_backend(IjvxEventLoop_backend* the
 }
 
 jvxErrorType
-CjvxConsoleHost_be_print::add_sec_reference_backend(IjvxEventLoop_backend* thebackend)
+CjvxConsoleHost_be_print::add_sec_reference_backend(AYF::IjvxEventLoop_backend* thebackend)
 {
 	std::list<jvxOneBackendAndState>::iterator elm = std::find(linkedSecBackends.begin(), linkedSecBackends.end(), thebackend);
 	if (elm != linkedSecBackends.end())
@@ -219,7 +219,7 @@ CjvxConsoleHost_be_print::add_sec_reference_backend(IjvxEventLoop_backend* theba
 }
 
 jvxErrorType
-CjvxConsoleHost_be_print::clear_sec_reference_backend(IjvxEventLoop_backend* thebackend)
+CjvxConsoleHost_be_print::clear_sec_reference_backend(AYF::IjvxEventLoop_backend* thebackend)
 {
 	std::list<jvxOneBackendAndState>::iterator elm = std::find(linkedSecBackends.begin(), linkedSecBackends.end(), thebackend);
 	if (elm == linkedSecBackends.end())
@@ -375,14 +375,14 @@ CjvxConsoleHost_be_print::backend_status(jvxCBitField* curr_status)
 jvxErrorType
 CjvxConsoleHost_be_print::process_event(TjvxEventLoopElement* theQueueElement)
 	/*
-	jvxSize message_id, IjvxEventLoop_frontend* origin, jvxHandle* priv_fe,
+	jvxSize message_id, AYF::IjvxEventLoop_frontend* origin, jvxHandle* priv_fe,
 	jvxHandle* param, jvxSize paramType,
 	jvxSize event_type, jvxOneEventClass event_class, 
 	jvxOneEventPriority event_priority, jvxCBool deleteOnProcess,
 	jvxHandle* privBlock, jvxBool* reschedule*/
 {
 	jvxSize message_id = theQueueElement->message_id;
-	IjvxEventLoop_frontend* origin = theQueueElement->origin_fe;
+	AYF::IjvxEventLoop_frontend* origin = theQueueElement->origin_fe;
 	jvxHandle* priv_fe = theQueueElement->priv_fe;
 	jvxHandle* param = theQueueElement->param;
 	jvxSize paramType = theQueueElement->paramType;
@@ -764,7 +764,7 @@ CjvxConsoleHost_be_print::process_shutdown()
 }
 
 void 
-CjvxConsoleHost_be_print::process_help_command(IjvxEventLoop_frontend* origin)
+CjvxConsoleHost_be_print::process_help_command(AYF::IjvxEventLoop_frontend* origin)
 {
 	std::cout << std::endl;
 	std::cout << "Usage: " << std::endl;
@@ -784,7 +784,7 @@ CjvxConsoleHost_be_print::process_full_command(const std::string& command,
 	jvxSize message_id, jvxHandle* param,
 	jvxSize paramType, jvxOneEventClass event_class,
 	jvxOneEventPriority event_priority,
-	IjvxEventLoop_frontend* origin,
+	AYF::IjvxEventLoop_frontend* origin,
 	jvxHandle* privBlock, jvxCBitField* extFlags)
 {
 	std::cout << " -> ACCEPTING: <" << command << ">" << std::flush;

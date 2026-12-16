@@ -23,13 +23,13 @@ CjvxDataConnectionsGroup_external::set_object_ref(AYF::IjvxObject* objRefPass)
 }
 
 jvxErrorType 
-CjvxDataConnectionsGroup_external::add_outside_input_connector(IjvxInputConnector* icon)
+CjvxDataConnectionsGroup_external::add_outside_input_connector(AYF::IjvxInputConnector* icon)
 {
 	auto elm = input_connectors.begin();
 	elm = input_connectors.find(icon);
 	if (elm == input_connectors.end())
 	{
-		oneIOConnector<IjvxInputConnector> elmI;
+		oneIOConnector<AYF::IjvxInputConnector> elmI;
 		elmI.iocon = icon;
 		input_connectors[icon] = elmI;
 		return JVX_NO_ERROR;
@@ -38,13 +38,13 @@ CjvxDataConnectionsGroup_external::add_outside_input_connector(IjvxInputConnecto
 }
 
 jvxErrorType 
-CjvxDataConnectionsGroup_external::add_outside_output_connector(IjvxOutputConnector* ocon)
+CjvxDataConnectionsGroup_external::add_outside_output_connector(AYF::IjvxOutputConnector* ocon)
 {
 	auto elm = output_connectors.begin();
 	elm = output_connectors.find(ocon);
 	if (elm == output_connectors.end())
 	{
-		oneIOConnector<IjvxOutputConnector> elmO;
+		oneIOConnector<AYF::IjvxOutputConnector> elmO;
 		elmO.iocon = ocon;
 		output_connectors[ocon] = elmO;
 		return JVX_NO_ERROR;
@@ -53,7 +53,7 @@ CjvxDataConnectionsGroup_external::add_outside_output_connector(IjvxOutputConnec
 }
 
 jvxErrorType 
-CjvxDataConnectionsGroup_external::rem_outside_input_connector(IjvxInputConnector* icon)
+CjvxDataConnectionsGroup_external::rem_outside_input_connector(AYF::IjvxInputConnector* icon)
 {
 	auto elm = input_connectors.begin();
 	elm = input_connectors.find(icon);
@@ -67,7 +67,7 @@ CjvxDataConnectionsGroup_external::rem_outside_input_connector(IjvxInputConnecto
 }
 
 jvxErrorType 
-CjvxDataConnectionsGroup_external::rem_outside_output_connector(IjvxOutputConnector* ocon)
+CjvxDataConnectionsGroup_external::rem_outside_output_connector(AYF::IjvxOutputConnector* ocon)
 {
 	auto elm = output_connectors.begin();
 	elm = output_connectors.find(ocon);
@@ -109,7 +109,7 @@ CjvxDataConnectionsGroup_external::number_input_connectors(jvxSize* num_in_conne
 }
 
 jvxErrorType 
-CjvxDataConnectionsGroup_external::reference_input_connector(jvxSize idx, IjvxInputConnectorSelect** ref)
+CjvxDataConnectionsGroup_external::reference_input_connector(jvxSize idx, AYF::IjvxInputConnectorSelect** ref)
 {
 	if (idx < input_connectors.size())
 	{
@@ -126,7 +126,7 @@ CjvxDataConnectionsGroup_external::reference_input_connector(jvxSize idx, IjvxIn
 }
 
 jvxErrorType 
-CjvxDataConnectionsGroup_external::return_reference_input_connector(IjvxInputConnectorSelect* ref)
+CjvxDataConnectionsGroup_external::return_reference_input_connector(AYF::IjvxInputConnectorSelect* ref)
 {
 	auto elm = input_connectors.begin();
 	elm = input_connectors.find(ref);
@@ -148,7 +148,7 @@ jvxErrorType CjvxDataConnectionsGroup_external::number_output_connectors(jvxSize
 }
 
 jvxErrorType 
-CjvxDataConnectionsGroup_external::reference_output_connector(jvxSize idx, IjvxOutputConnectorSelect** ref)
+CjvxDataConnectionsGroup_external::reference_output_connector(jvxSize idx, AYF::IjvxOutputConnectorSelect** ref)
 {
 	if (idx < output_connectors.size())
 	{
@@ -165,7 +165,7 @@ CjvxDataConnectionsGroup_external::reference_output_connector(jvxSize idx, IjvxO
 }
 
 jvxErrorType 
-CjvxDataConnectionsGroup_external::return_reference_output_connector(IjvxOutputConnectorSelect* ref)
+CjvxDataConnectionsGroup_external::return_reference_output_connector(AYF::IjvxOutputConnectorSelect* ref)
 {
 	auto elm = output_connectors.begin();
 	elm = output_connectors.find(ref);

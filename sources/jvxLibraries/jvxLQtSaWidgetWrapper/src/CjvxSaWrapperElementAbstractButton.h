@@ -20,7 +20,7 @@ private:
 
 public:
 	CjvxSaWrapperElementAbstractButton(QAbstractButton* uiRefLoc, CjvxQtSaWidgetWrapper* backRefLoc,
-		IjvxAccessProperties* propRefIn, std::string propertyName,
+		AYF::IjvxAccessProperties* propRefIn, std::string propertyName,
 		std::vector<std::string> paramLst, const std::string& tag_cp, const std::string& tag_key, const std::string& objectName,
 		const std::string& prefix, jvxBool verboseLoc, jvxSize uId,
 		AYF::IjvxHiddenInterface* hostRef);

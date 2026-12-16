@@ -148,7 +148,7 @@ CjvxSpNSynchronize_sec::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHa
 				{
 					if (referencePtr->_common_set_icon.theData_in->con_link.master)
 					{
-						IjvxConnectionMasterFactory* masFac = nullptr;
+						AYF::IjvxConnectionMasterFactory* masFac = nullptr;
 						referencePtr->_common_set_icon.theData_in->con_link.master->parent_master_factory(&masFac);
 						if (masFac)
 						{
@@ -191,7 +191,7 @@ CjvxSpNSynchronize_sec::transfer_forward_icon(jvxLinkDataTransferType tp, jvxHan
 			{
 				if (referencePtr->_common_set_ocon.theData_out.con_link.master)
 				{
-					IjvxConnectionMasterFactory* masFac = nullptr;
+					AYF::IjvxConnectionMasterFactory* masFac = nullptr;
 					referencePtr->_common_set_icon.theData_in->con_link.master->parent_master_factory(&masFac);
 					if (masFac)
 					{

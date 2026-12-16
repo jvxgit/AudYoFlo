@@ -4,7 +4,7 @@
 class CjvxComponentTempConfig
 	{
 	protected:
-		IjvxHost* theRealHost;
+		AYF::IjvxHost* theRealHost;
 		AYF::IjvxObject* theConfigProc_obj;
 		AYF::IjvxConfigProcessor* theConfigProc;
 		AYF::IjvxHiddenInterface* theHostRef;
@@ -14,9 +14,9 @@ class CjvxComponentTempConfig
 
 		jvxErrorType init_tc(AYF::IjvxHiddenInterface* theHost);
 
-		jvxErrorType put_configuration_tc(IjvxConfiguration* cfgComp, const char* description_comp);
+		jvxErrorType put_configuration_tc(AYF::IjvxConfiguration* cfgComp, const char* description_comp);
 
-		jvxErrorType get_configuration_tc(IjvxConfiguration* cfgComp, const char* description_comp);
+		jvxErrorType get_configuration_tc(AYF::IjvxConfiguration* cfgComp, const char* description_comp);
 
 		jvxErrorType terminate_tc();
 	};

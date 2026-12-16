@@ -8,7 +8,7 @@
 namespace AYF {
 
 class CjvxGenericSocketTechnology : public CjvxGenericConnectionTechnology, 
-	public IjvxConfiguration,
+	public AYF::IjvxConfiguration,
 	public CjvxGenericSocketTechnology_pcg
 {
 protected:

@@ -999,7 +999,7 @@ CjvxProperties::set_property(
 			case JVX_DATAFORMAT_PROPERTY_EXTENDER_INTERFACE:
 
 				// Pass pointer to field
-				*((IjvxPropertyExtender**)selection->references.fld) = reinterpret_cast<IjvxPropertyExtender*>(fld);
+				*((AYF::IjvxPropertyExtender**)selection->references.fld) = reinterpret_cast<AYF::IjvxPropertyExtender*>(fld);
 				break;
 			default:
 				maxSpace = (selection->propDescriptor->num - tune.offsetStart);
@@ -1073,7 +1073,7 @@ CjvxProperties::set_property(
 			case JVX_DATAFORMAT_PROPERTY_EXTENDER_INTERFACE:
 
 				// Reset pointer to field
-				*((IjvxPropertyExtender**)selection->references.fld) = nullptr;
+				*((AYF::IjvxPropertyExtender**)selection->references.fld) = nullptr;
 				break;
 			default:
 				res = JVX_ERROR_NOT_READY;

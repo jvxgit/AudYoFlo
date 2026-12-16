@@ -9,9 +9,9 @@
 
 namespace AYF {
 
-class CjvxSignalProcessingTechnology: public IjvxTechnology, public CjvxTechnology, 
+class CjvxSignalProcessingTechnology: public AYF::IjvxTechnology, public CjvxTechnology, 
 	public AYF::IjvxProperties, public CjvxProperties, 
-	public IjvxSequencerControl, public CjvxSequencerControl
+	public AYF::IjvxSequencerControl, public CjvxSequencerControl
 {
 public:
 
@@ -58,17 +58,17 @@ public:
 		return(JVX_ERROR_UNSUPPORTED);
 	};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION request_device(jvxSize idx, IjvxDevice** dev, jvxCBitField requestFlags)override
+	virtual jvxErrorType JVX_CALLINGCONVENTION request_device(jvxSize idx, AYF::IjvxDevice** dev, jvxCBitField requestFlags)override
 	{
 		return(CjvxTechnology::_request_device(idx, dev, requestFlags));
 	};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION return_device(IjvxDevice* dev)override
+	virtual jvxErrorType JVX_CALLINGCONVENTION return_device(AYF::IjvxDevice* dev)override
 	{
 		return(CjvxTechnology::_return_device(dev));
 	};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION ident_device(jvxSize* idx, IjvxDevice* dev)override
+	virtual jvxErrorType JVX_CALLINGCONVENTION ident_device(jvxSize* idx, AYF::IjvxDevice* dev)override
 	{
 		return(CjvxTechnology::_ident_device(idx, dev));
 	};

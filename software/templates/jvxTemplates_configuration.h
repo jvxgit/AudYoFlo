@@ -34,12 +34,12 @@ template<typename T1, typename T2> static void put_configuration_technology(jvxC
 	jvxComponentType tp2,
 	std::string cType1,
 	std::string cType2,
-	IjvxReport* report,
-	IjvxReportOnConfig* reportOnConfig,
-	IjvxHost* this_pointer)
+	AYF::IjvxReport* report,
+	AYF::IjvxReportOnConfig* reportOnConfig,
+	AYF::IjvxHost* this_pointer)
 {
 	jvxSize i,h;
-	IjvxConfiguration* config_local = NULL;
+	AYF::IjvxConfiguration* config_local = NULL;
 	jvxSize valS;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSize targetStateIdx = 0;
@@ -611,7 +611,7 @@ template<typename T> static void get_configuration_technology(
 	jvxConfigData* datTmp_intro = nullptr;
 	jvxConfigData* datTmp_introd = nullptr;
 
-	IjvxConfiguration* config_local = NULL;
+	AYF::IjvxConfiguration* config_local = NULL;
 	jvxBool errorDetected = false;
 	std::string entry;
 	jvxErrorType res = JVX_NO_ERROR;
@@ -913,13 +913,13 @@ template<typename T1, typename T2> static void put_configuration_component_node(
 	std::string tokenss1,
 	jvxComponentIdentification tp1,
 	std::string cType1,
-	IjvxReport* report,
-	IjvxReportOnConfig* reportOnConfig,
-	IjvxHost* this_pointer,
+	AYF::IjvxReport* report,
+	AYF::IjvxReportOnConfig* reportOnConfig,
+	AYF::IjvxHost* this_pointer,
 	jvxCBitField whatToDo = JVX_PUT_CONFIGURATION_COMPONENT_ALL)
 {
 	jvxSize i;
-	IjvxConfiguration* config_local = NULL;
+	AYF::IjvxConfiguration* config_local = NULL;
 	jvxSize valS;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSize targetStateIdx = 0;
@@ -1228,7 +1228,7 @@ template<typename T> static void get_configuration_component_node(
 {
 	jvxConfigData* datTmp_add = NULL;
 	jvxConfigData* datTmp_intro = nullptr;
-	IjvxConfiguration* config_local = NULL;
+	AYF::IjvxConfiguration* config_local = NULL;
 	jvxBool errorDetected = false;
 	std::string entry;
 	jvxErrorType res = JVX_NO_ERROR;

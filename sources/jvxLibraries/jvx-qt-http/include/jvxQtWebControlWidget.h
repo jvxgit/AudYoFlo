@@ -3,7 +3,7 @@
 
 #include "IjvxQtSpecificWidget.h"
 
-JVX_INTERFACE IjvxHttpApi;
+namespace AYF { JVX_INTERFACE IjvxHttpApi; }
 
 JVX_INTERFACE IjvxQtWebControlWidget_report
 {
@@ -17,11 +17,11 @@ JVX_INTERFACE IjvxQtWebControlWidget: public AYF::IjvxQtSpecificWidget_f_base
 public:
 	virtual ~IjvxQtWebControlWidget() {};
 
-	virtual jvxErrorType request_http_api(IjvxHttpApi** theHttpRef) = 0;
-	virtual jvxErrorType return_http_api(IjvxHttpApi* theHttpRef) = 0;
+	virtual jvxErrorType request_http_api(AYF::IjvxHttpApi** theHttpRef) = 0;
+	virtual jvxErrorType return_http_api(AYF::IjvxHttpApi* theHttpRef) = 0;
 
-	virtual jvxErrorType request_configuration_ext_report(IjvxConfigurationExtender_report** theConfigExtenderReport) = 0;
-	virtual jvxErrorType return_configuration_ext_report(IjvxConfigurationExtender_report* theConfigExtenderReport) = 0;
+	virtual jvxErrorType request_configuration_ext_report(AYF::IjvxConfigurationExtender_report** theConfigExtenderReport) = 0;
+	virtual jvxErrorType return_configuration_ext_report(AYF::IjvxConfigurationExtender_report* theConfigExtenderReport) = 0;
 
 	virtual jvxErrorType set_report(IjvxQtWebControlWidget_report* ptr) = 0;
 

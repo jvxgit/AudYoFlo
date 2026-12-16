@@ -18,7 +18,7 @@
 
 volatile jvxBool doSendCalls = false;
 
-class remoteCallEndpoint: public IjvxRemoteCall_callback
+class remoteCallEndpoint: public AYF::IjvxRemoteCall_callback
 {
 public:
 	~remoteCallEndpoint() {};
@@ -90,7 +90,7 @@ int main(int argc, char* argv[])
 	jvx_connect_spec_pcap cfgPcap;
 
 	AYF::IjvxObject* myRemoteCallo = NULL;
-	IjvxRemoteCall* myRemoteCall = NULL;
+	AYF::IjvxRemoteCall* myRemoteCall = NULL;
 
 	AYF::IjvxObject* mySocketo = NULL;
 	AYF::IjvxConnection* mySocket = NULL;

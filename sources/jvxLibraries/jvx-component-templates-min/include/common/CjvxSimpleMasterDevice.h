@@ -13,11 +13,11 @@
 namespace AYF {
 
 class CjvxSimpleMasterDevice :
-	public IjvxDevice, public CjvxDevice, public CjvxObject,
-	public IjvxConnectorFactory, public CjvxConnectorFactory,
-	public IjvxInputConnector, public IjvxOutputConnector, public CjvxInputOutputConnector,
-	public IjvxConnectionMaster, public CjvxConnectionMaster,
-	public IjvxConnectionMasterFactory, public CjvxConnectionMasterFactory
+	public AYF::IjvxDevice, public CjvxDevice, public CjvxObject,
+	public AYF::IjvxConnectorFactory, public CjvxConnectorFactory,
+	public AYF::IjvxInputConnector, public AYF::IjvxOutputConnector, public CjvxInputOutputConnector,
+	public AYF::IjvxConnectionMaster, public CjvxConnectionMaster,
+	public AYF::IjvxConnectionMasterFactory, public CjvxConnectionMasterFactory
 {
 private:
 

@@ -26,7 +26,7 @@ private:
 	class oneEntryProp
 	{
 	public:
-		IjvxAccessProperties* propRef;
+		AYF::IjvxAccessProperties* propRef;
 		std::string ident;
 		std::string prefix;
 		jvxComponentIdentification cpId;
@@ -40,12 +40,12 @@ private:
 		};
 	};
 
-	std::map< IjvxAccessProperties*, oneEntryProp> mapAllPropsStore;
+	std::map< AYF::IjvxAccessProperties*, oneEntryProp> mapAllPropsStore;
 	std::map< std::string, oneEntryProp> mapAllPropsShow;
 
 	std::map<jvxSize, oneProcess> mapAllProcesses;
 
-	IjvxAccessProperties* propRefSelect;
+	AYF::IjvxAccessProperties* propRefSelect;
 	//std::string token1Copy;
 	//std::string token2Copy;
 
@@ -62,7 +62,7 @@ private:
 
 	std::string token_search;
 
-	IjvxHost* theHostRef = nullptr;
+	AYF::IjvxHost* theHostRef = nullptr;
 	jvxSize selProcess = JVX_SIZE_DONTCARE;
 
 public:
@@ -72,7 +72,7 @@ public:
 	
 	// ==========================================================
 
-	virtual void init(IjvxHost* theHost, jvxCBitField mode = 0, jvxHandle* specPtr = NULL, AYF::IjvxQtSpecificWidget_report* bwd = NULL) override;
+	virtual void init(AYF::IjvxHost* theHost, jvxCBitField mode = 0, jvxHandle* specPtr = NULL, AYF::IjvxQtSpecificWidget_report* bwd = NULL) override;
 	virtual void getMyQWidget(QWidget** retWidget, jvxSize id = 0) override;
 	virtual void terminate()override;
 	virtual void activate() override;
@@ -87,8 +87,8 @@ public:
 
 	// ==========================================================
 
-	virtual jvxErrorType addPropertyReference(IjvxAccessProperties* propRef, const std::string& prefixArg, const std::string& identArg) override;
-	virtual jvxErrorType removePropertyReference(IjvxAccessProperties* propRef) override;
+	virtual jvxErrorType addPropertyReference(AYF::IjvxAccessProperties* propRef, const std::string& prefixArg, const std::string& identArg) override;
+	virtual jvxErrorType removePropertyReference(AYF::IjvxAccessProperties* propRef) override;
 
 	// ==========================================================
 
@@ -114,7 +114,7 @@ private:
 	void update_window_core(jvxCBitField prio);
 	void update_connectors_view();
 
-	void fillProcessRecursively(oneProcess& theProc, IjvxConnectionIterator* it);
+	void fillProcessRecursively(oneProcess& theProc, AYF::IjvxConnectionIterator* it);
 public slots:
 	void changed_selection_propref(int sel);
 	void changed_selection_process(int selProp);

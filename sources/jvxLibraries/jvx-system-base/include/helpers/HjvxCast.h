@@ -32,11 +32,11 @@ jvxInterfaceType getInterfaceType()
 		JVX_INTERFACE_COMMAND_LINE,
 		JVX_INTERFACE_BOOT_STEPS
 		*/
-	if (std::is_same<T, IjvxReport>::value)
+	if (std::is_same<T, AYF::IjvxReport>::value)
 	{
 		tp = JVX_INTERFACE_REPORT;
 	}
-	else if (std::is_same<T, IjvxReportSystem>::value)
+	else if (std::is_same<T, AYF::IjvxReportSystem>::value)
 	{
 		tp = JVX_INTERFACE_REPORT_SYSTEM;
 	}
@@ -44,15 +44,15 @@ jvxInterfaceType getInterfaceType()
 	{
 		tp = JVX_INTERFACE_TOOLS_HOST;
 	}
-	else if (std::is_same<T, IjvxConnectorFactory>::value)
+	else if (std::is_same<T, AYF::IjvxConnectorFactory>::value)
 	{
 		tp = JVX_INTERFACE_CONNECTOR_FACTORY;
 	}
-	else if (std::is_same<T, IjvxConnectionMasterFactory>::value)
+	else if (std::is_same<T, AYF::IjvxConnectionMasterFactory>::value)
 	{
 		tp = JVX_INTERFACE_CONNECTOR_MASTER_FACTORY;
 	}
-	else if (std::is_same<T, IjvxConfiguration>::value)
+	else if (std::is_same<T, AYF::IjvxConfiguration>::value)
 	{
 		tp = JVX_INTERFACE_CONFIGURATION;
 	}
@@ -60,19 +60,19 @@ jvxInterfaceType getInterfaceType()
 	{
 		tp = JVX_INTERFACE_PROPERTIES;
 	}
-	else if (std::is_same<T, IjvxSequencerControl>::value)
+	else if (std::is_same<T, AYF::IjvxSequencerControl>::value)
 	{
 		tp = JVX_INTERFACE_SEQUENCERCONTROL;
 	}
-	else if (std::is_same<T, IjvxSequencer>::value)
+	else if (std::is_same<T, AYF::IjvxSequencer>::value)
 	{
 		tp = JVX_INTERFACE_SEQUENCER;
 	}
-	else if (std::is_same<T, IjvxConfigurationLine>::value)
+	else if (std::is_same<T, AYF::IjvxConfigurationLine>::value)
 	{
 		tp = JVX_INTERFACE_CONFIGURATIONLINE;
 	}
-	else if (std::is_same<T, IjvxPropertyPool>::value)
+	else if (std::is_same<T, AYF::IjvxPropertyPool>::value)
 	{
 		tp = JVX_INTERFACE_PROPERTY_POOL;
 	}
@@ -80,16 +80,16 @@ jvxInterfaceType getInterfaceType()
 	{
 		tp = JVX_INTERFACE_SCHEDULE;
 	}
-	else if (std::is_same<T, IjvxHost>::value)
+	else if (std::is_same<T, AYF::IjvxHost>::value)
 	{
 		tp = JVX_INTERFACE_HOST;
 	}
-	else if (std::is_same<T, IjvxHostTypeHandler>::value)
+	else if (std::is_same<T, AYF::IjvxHostTypeHandler>::value)
 	{
 		tp = JVX_INTERFACE_HOSTTYPEHANDLER;
 	}
 #ifndef JVX_SKIP_EVENT_LOOP
-	else if (std::is_same<T, IjvxEventLoop>::value)
+	else if (std::is_same<T, AYF::IjvxEventLoop>::value)
 	{
 		tp = JVX_INTERFACE_EVENTLOOP;
 	}
@@ -98,7 +98,7 @@ jvxInterfaceType getInterfaceType()
 	{
 		tp = JVX_INTERFACE_PACKAGE;
 	}
-	else if (std::is_same<T, IjvxComponentHostExt>::value)
+	else if (std::is_same<T, AYF::IjvxComponentHostExt>::value)
 	{
 		tp = JVX_INTERFACE_COMPONENT_HOST_EXT;
 	}
@@ -123,7 +123,7 @@ jvxInterfaceType getInterfaceType()
 		tp = JVX_INTERFACE_DATAPROCESSOR_CONNECTOR;
 	}
 	*/
-	else if (std::is_same<T, IjvxRemoteCall_async>::value)
+	else if (std::is_same<T, AYF::IjvxRemoteCall_async>::value)
 	{
 		tp = JVX_INTERFACE_REMOTE_CALL_ASYNC;
 	}
@@ -131,15 +131,15 @@ jvxInterfaceType getInterfaceType()
 	{
 		tp = JVX_INTERFACE_PRINTF;
 	}
-	else if (std::is_same<T, IjvxConfigurationExtender>::value)
+	else if (std::is_same<T, AYF::IjvxConfigurationExtender>::value)
 	{
 		tp = JVX_INTERFACE_CONFIGURATION_EXTENDER;
 	}
-	else if (std::is_same<T, IjvxConfigurationDone>::value)
+	else if (std::is_same<T, AYF::IjvxConfigurationDone>::value)
 	{
 		tp = JVX_INTERFACE_CONFIGURATION_DONE;
 	}
-	else if (std::is_same<T, IjvxDataConnections>::value)
+	else if (std::is_same<T, AYF::IjvxDataConnections>::value)
 	{
 		tp = JVX_INTERFACE_DATA_CONNECTIONS;
 	}
@@ -147,11 +147,11 @@ jvxInterfaceType getInterfaceType()
 	{
 		tp = JVX_INTERFACE_AUTO_DATA_CONNECT;
 	}
-	else if (std::is_same<T, IjvxHttpApi>::value)
+	else if (std::is_same<T, AYF::IjvxHttpApi>::value)
 	{
 		tp = JVX_INTERFACE_HTTP_API;
 	}
-	else if (std::is_same<T, IjvxManipulate>::value)
+	else if (std::is_same<T, AYF::IjvxManipulate>::value)
 	{
 		tp = JVX_INTERFACE_MANIPULATE;
 	}
@@ -159,11 +159,11 @@ jvxInterfaceType getInterfaceType()
 	{
 		tp = JVX_INTERFACE_COMMAND_LINE;
 	}
-	else if (std::is_same<T, IjvxBootSteps>::value)
+	else if (std::is_same<T, AYF::IjvxBootSteps>::value)
 	{
 		tp = JVX_INTERFACE_BOOT_STEPS;
 	}
-	else if (std::is_same<T, IjvxCommandInterpreter>::value)
+	else if (std::is_same<T, AYF::IjvxCommandInterpreter>::value)
 	{
 		tp = JVX_INTERFACE_COMMAND_INTERPRETER;
 	}
@@ -447,12 +447,12 @@ T* castPropRawPointer(const jvx::propertyRawPointerType::IjvxRawPointerType* ptr
 		atp = jvx::propertyRawPointerType::apiType::JVX_RAW_POINTER_API_TYPE_DLL;
 	}
 
-	else if (std::is_same < T, const jvx::propertyRawPointerType::CjvxRawPointerTypeExternalPointer<IjvxPropertyExtender> >::value)
+	else if (std::is_same < T, const jvx::propertyRawPointerType::CjvxRawPointerTypeExternalPointer<AYF::IjvxPropertyExtender> >::value)
 	{
 		etp = jvx::propertyRawPointerType::elementType::JVX_FIELD_RAW_POINTER_EXTENSION_INTERFACE_POINTER;
 		atp = jvx::propertyRawPointerType::apiType::JVX_RAW_POINTER_API_TYPE_LOCAL;
 	}
-	else if (std::is_same < T, const jvx::propertyRawPointerType::CjvxRawPointerTypeExternal<IjvxPropertyExtender> >::value)
+	else if (std::is_same < T, const jvx::propertyRawPointerType::CjvxRawPointerTypeExternal<AYF::IjvxPropertyExtender> >::value)
 	{
 		etp = jvx::propertyRawPointerType::elementType::JVX_FIELD_RAW_POINTER_EXTENSION_INTERFACE;
 		atp = jvx::propertyRawPointerType::apiType::JVX_RAW_POINTER_API_TYPE_DLL;

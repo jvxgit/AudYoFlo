@@ -16,7 +16,7 @@ namespace CayfAutomationModules
 		CayfAutomationModuleReportConnection* report = nullptr;
 	public:
 		static void try_connect(
-			IjvxDataConnections* con,
+			AYF::IjvxDataConnections* con,
 			jvxComponentIdentification tp_reg,
 			ayfConnectConfigCpEntrySyncIoRuntime& supportNodeRuntime,
 			std::list<ayfOneConnectedProcess>& connectedProcesses,

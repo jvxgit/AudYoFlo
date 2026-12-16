@@ -115,7 +115,7 @@ CjvxGenericWrapperDevice_hostRelocator::x_select_master()
 		res = runtime.refDevice->onInit.connectedDevice->request_hidden_interface(JVX_INTERFACE_CONNECTOR_MASTER_FACTORY, reinterpret_cast<jvxHandle**>(&theMasterFac_dev));
 		assert(res == JVX_NO_ERROR); 
 		
-		theConnFac_me = static_cast<IjvxConnectorFactory*>(this);
+		theConnFac_me = static_cast<AYF::IjvxConnectorFactory*>(this);
 
 		assert(theConnFac_dev);
 		assert(theMasterFac_dev);
@@ -782,7 +782,7 @@ CjvxGenericWrapperDevice_hostRelocator::request_hidden_interface(jvxInterfaceTyp
 		res = runtime.refDevice->_common_set_min.theHostRef->request_hidden_interface(tp, reinterpret_cast<jvxHandle**>(&runtime.refReport));
 		if((res == JVX_NO_ERROR) && runtime.refReport)
 		{
-			*rethdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxReport*>(this));
+			*rethdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxReport*>(this));
             runtime.cntRefReport++;
 			return(JVX_NO_ERROR);
 		}
@@ -799,7 +799,7 @@ CjvxGenericWrapperDevice_hostRelocator::return_hidden_interface(jvxInterfaceType
 	{
 		if(runtime.refReport)
 		{
-			if(hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxReport*>(this)))
+			if(hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxReport*>(this)))
 			{
                 runtime.cntRefReport--;
                 if(runtime.cntRefReport == 0)
@@ -950,7 +950,7 @@ CjvxGenericWrapperDevice_hostRelocator::report_os_specific(jvxSize commandId, vo
 }
 
 jvxErrorType
-CjvxGenericWrapperDevice_hostRelocator::interface_sub_report(IjvxSubReport** subReport)
+CjvxGenericWrapperDevice_hostRelocator::interface_sub_report(AYF::IjvxSubReport** subReport)
 {
 	return JVX_ERROR_UNSUPPORTED;
 }
@@ -1011,13 +1011,13 @@ CjvxGenericWrapperDevice_hostRelocator::number_next(jvxSize* num)
 }
 
 jvxErrorType
-CjvxGenericWrapperDevice_hostRelocator::reference_next_handle(jvxSize idx, IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon)
+CjvxGenericWrapperDevice_hostRelocator::reference_next_handle(jvxSize idx, AYF::IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon)
 {
 	return runtime.refDevice->reference_next_handle_x(idx, next, nmOcon, nmIcon);
 }
 
 jvxErrorType
-CjvxGenericWrapperDevice_hostRelocator::iterator_chain_x(IjvxConnectionIterator** it)
+CjvxGenericWrapperDevice_hostRelocator::iterator_chain_x(AYF::IjvxConnectionIterator** it)
 {
 	if (runtime.refDevice->onInit.connectedDevice)
 	{
@@ -1033,7 +1033,7 @@ CjvxGenericWrapperDevice_hostRelocator::number_next_x(jvxSize* num)
 }
 
 jvxErrorType 
-CjvxGenericWrapperDevice_hostRelocator::reference_next_handle_x(jvxSize idx, IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon)
+CjvxGenericWrapperDevice_hostRelocator::reference_next_handle_x(jvxSize idx, AYF::IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon)
 {
 	_common_set_ocon.ocon->descriptor_connector(nmOcon);
 	return _reference_next_handle(idx, next, nmOcon, nmIcon);

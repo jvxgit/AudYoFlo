@@ -35,7 +35,7 @@ mexJvxHost::initialize_specific()
 	/*
 	* Add the configuration lines here
 	*/
-	IjvxConfigurationLine* theConfigLines = NULL;
+	AYF::IjvxConfigurationLine* theConfigLines = NULL;
 	
 	res = involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_CONFIGURATIONLINE, reinterpret_cast<jvxHandle**>(&theConfigLines));
 	if((res == JVX_NO_ERROR) && theConfigLines)
@@ -69,7 +69,7 @@ mexJvxHost::initialize_specific()
 	/*
 	* Add the types to be handled by host
 	*/
-	IjvxHostTypeHandler* theTypeHandler = NULL;
+	AYF::IjvxHostTypeHandler* theTypeHandler = NULL;
 	res = involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_HOSTTYPEHANDLER, reinterpret_cast<jvxHandle**>(&theTypeHandler));
 	if((res == JVX_NO_ERROR) && theTypeHandler)
 	{
@@ -159,7 +159,7 @@ mexJvxHost::terminate_specific()
 		/*
 	* Add the types to be handled by host
 	*/
-	IjvxHostTypeHandler* theTypeHandler = NULL;
+	AYF::IjvxHostTypeHandler* theTypeHandler = NULL;
 	res = involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_HOSTTYPEHANDLER, reinterpret_cast<jvxHandle**>(&theTypeHandler));
 	if((res == JVX_NO_ERROR) && theTypeHandler)
 	{

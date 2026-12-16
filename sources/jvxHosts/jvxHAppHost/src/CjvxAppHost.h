@@ -6,9 +6,9 @@
 #include "common/CjvxPropertyPool.h"
 
 class CjvxAppHost :
-	public IjvxConfigurationDone, public IjvxConfigurationLine,
-	public IjvxConfigurationAttach,
-	public IjvxPropertyPool, public AYF::CjvxPropertyPool,
+	public AYF::IjvxConfigurationDone, public AYF::IjvxConfigurationLine,
+	public AYF::IjvxConfigurationAttach,
+	public AYF::IjvxPropertyPool, public AYF::CjvxPropertyPool,
 	public AYF::CjvxFullHost, public AYF::CjvxConfigurationLine
 {
 protected:
@@ -26,7 +26,7 @@ protected:
 	typedef struct
 	{
 		std::string selector;
-		IjvxConfigurationExtender_report* ref;
+		AYF::IjvxConfigurationExtender_report* ref;
 	} oneExternalConfigHook;
 
 	std::vector<oneExternalConfigEntry> externalConfigEntries;
@@ -36,7 +36,7 @@ protected:
 	{
 		public:
 		std::string prefix;
-		IjvxConfiguration* cfgRef = nullptr;
+		AYF::IjvxConfiguration* cfgRef = nullptr;
 	};
 
 	std::list<CjvxConfigurationSubModule> registeredConfigSubmodules;
@@ -45,14 +45,14 @@ public:
 	CjvxAppHost(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE);
 
 	// ====================================================================================
-	// Interface IjvxStateMachine
+	// Interface AYF::IjvxStateMachine
 	// ====================================================================================
 	virtual jvxErrorType JVX_CALLINGCONVENTION activate() override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION deactivate() override;
 
     // ====================================================================================
-	// Interface IjvxConfiguration
+	// Interface AYF::IjvxConfiguration
 	// ====================================================================================
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan,
@@ -64,7 +64,7 @@ public:
 		jvxHandle* sectionWhereToAddAllSubsections) override;
 	
 	// ====================================================================================
-	// Interface IjvxConfigurationDone
+	// Interface AYF::IjvxConfigurationDone
 	// ====================================================================================
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION done_configuration() override;
@@ -80,7 +80,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION object_hidden_interface(AYF::IjvxObject** objRef) override;
 
 	// ====================================================================================
-	// Interface: IjvxConfigurationLine
+	// Interface: AYF::IjvxConfigurationLine
 	// ====================================================================================
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION number_lines(jvxSize* num_lines)  override;
@@ -128,12 +128,12 @@ public:
     
 	// ===========================================================================================
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION attach_configuration_submodule(const char* prefix, IjvxConfiguration* props) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION detach_configuration_submodule(IjvxConfiguration* props) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION attach_configuration_submodule(const char* prefix, AYF::IjvxConfiguration* props) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION detach_configuration_submodule(AYF::IjvxConfiguration* props) override;
 
 	// ===========================================================================================
 
-	// Interface IjvxHost
+	// Interface AYF::IjvxHost
 
     virtual jvxErrorType JVX_CALLINGCONVENTION activate_selected_component(const jvxComponentIdentification&) override;
 
@@ -143,7 +143,7 @@ public:
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration_entry(const char* entryname, jvxHandle* fld, jvxConfigSectionTypes* tp, jvxSize id) override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION register_extension(IjvxConfigurationExtender_report* bwd, const char* sectionName) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION register_extension(AYF::IjvxConfigurationExtender_report* bwd, const char* sectionName) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION unregister_extension(const char* sectionName) override;
 

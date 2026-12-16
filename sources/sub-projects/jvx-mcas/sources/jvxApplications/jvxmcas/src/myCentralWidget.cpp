@@ -47,7 +47,7 @@ namespace JVX_PROJECT_NAMESPACE {
 		delete this->clippingReleaseTimer;
 	};
 
-	void myCentralWidget::init_submodule(IjvxHost* theHost)
+	void myCentralWidget::init_submodule(AYF::IjvxHost* theHost)
 	{
 		this->setupUi(this);
 		mainCentral_host_ww::init_submodule(theHost);
@@ -322,7 +322,7 @@ namespace JVX_PROJECT_NAMESPACE {
 		std::string txt, txt2;
 		jvxApiString fldStr;
 		mainCentral_host_ww::inform_bootup_complete(wantsToAdjustSize);
-		IjvxReport* theReport = NULL;
+		AYF::IjvxReport* theReport = NULL;
 		jvxSize idxPlanB = JVX_SIZE_UNSELECTED;
 		jvxCBitField prio;
 
@@ -607,7 +607,7 @@ namespace JVX_PROJECT_NAMESPACE {
 
 
 	void 
-		myCentralWidget::inform_active(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)
+		myCentralWidget::inform_active(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)
 	{
 		mainCentral_host_ww::inform_active(tp, theProps);
 		switch (tp.tp)
@@ -628,7 +628,7 @@ namespace JVX_PROJECT_NAMESPACE {
 
 
 	void 
-myCentralWidget::inform_inactive(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)
+myCentralWidget::inform_inactive(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)
 	{
 		switch (tp.tp)
 		{

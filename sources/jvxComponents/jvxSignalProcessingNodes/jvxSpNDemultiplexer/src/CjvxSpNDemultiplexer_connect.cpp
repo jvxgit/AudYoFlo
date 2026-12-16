@@ -327,7 +327,7 @@ CjvxSpNDemultiplexer::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHand
 // =====================================================================================
 
 jvxErrorType
-CjvxSpNDemultiplexer::icon_reference_next_handle(jvxSize idx, IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon)
+CjvxSpNDemultiplexer::icon_reference_next_handle(jvxSize idx, AYF::IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon)
 {
 	// The next element in the chain is the one connected to the output connector "default"
 	return _reference_next_handle(idx, next, nmOcon, nmIcon);

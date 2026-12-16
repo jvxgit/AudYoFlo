@@ -234,7 +234,7 @@ CayfATStarter::handle_report_ss(
 {
 	AYF::IjvxObject* theObj = nullptr;
 	AYF::IjvxProperties* props = nullptr;
-	IjvxManipulate* manIf = nullptr;
+	AYF::IjvxManipulate* manIf = nullptr;
 	jvxVariant val;
 	jvxErrorType resL = JVX_NO_ERROR;
 	jvxApiString astr;
@@ -793,7 +793,7 @@ CayfATStarter::allow_master_connect(
 jvxErrorType
 CayfATStarter::report_connection_factory_to_be_added(
 	jvxComponentIdentification tp_activated,
-	IjvxConnectorFactory* add)
+	AYF::IjvxConnectorFactory* add)
 {
 	return CjvxAutomationReportConnect::report_connection_factory_to_be_added(
 		tp_activated, add);
@@ -802,7 +802,7 @@ CayfATStarter::report_connection_factory_to_be_added(
 jvxErrorType
 CayfATStarter::report_connection_factory_removed(
 	jvxComponentIdentification tp_deactivated,
-	IjvxConnectorFactory* toremove)
+	AYF::IjvxConnectorFactory* toremove)
 {
 	return CjvxAutomationReportConnect::report_connection_factory_removed(
 		tp_deactivated, toremove);
@@ -851,7 +851,7 @@ CayfATStarter::request_hidden_interface(jvxInterfaceType tp, jvxHandle** hdl)
 
 	case JVX_INTERFACE_CONFIGURATION:
 
-		*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxConfiguration*>(this));
+		*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfiguration*>(this));
 		break;
 
 	default:
@@ -878,7 +878,7 @@ CayfATStarter::return_hidden_interface(jvxInterfaceType tp, jvxHandle* hdl)
 		}
 		break;
 	case JVX_INTERFACE_CONFIGURATION:
-		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxConfiguration*>(this)))
+		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfiguration*>(this)))
 		{
 			res = JVX_NO_ERROR;
 		}

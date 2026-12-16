@@ -212,8 +212,8 @@ CjvxFullHost::attach_external_component(AYF::IjvxObject* toBeAttached, jvxCompon
 	toBeAttached->request_specialization(&refSpec, &tp, nullptr);
 
 	toBeAttached->module_reference(&modStr, nullptr);
-	IjvxNode* node = castFromObject<IjvxNode>(toBeAttached);
-	IjvxNode* tech = castFromObject<IjvxTechnology>(toBeAttached);
+	AYF::IjvxNode* node = castFromObject<AYF::IjvxNode>(toBeAttached);
+	AYF::IjvxNode* tech = castFromObject<AYF::IjvxTechnology>(toBeAttached);
 	if (tech)
 	{
 		auto elmIt_tech = jvx_findItemSelectorInList_one<oneTechnologyType, jvxComponentType>(_common_set_types.registeredTechnologyTypes, tp.tp, 0);
@@ -228,10 +228,10 @@ CjvxFullHost::attach_external_component(AYF::IjvxObject* toBeAttached, jvxCompon
 		tp.slotsubid = 0;
 		tp.slotid = desiredSlotId;
 		res = JVX_ERROR_ELEMENT_NOT_FOUND;
-		auto elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
+		auto elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
 		if (elmIt_ep != _common_set_types.registeredNodeTypes.end())
 		{
-			oneExternalObj<IjvxNode> newElm;
+			oneExternalObj<AYF::IjvxNode> newElm;
 			newElm.theHandle_single = node;
 			newElm.moduleName = modStr.std_str();			
 			res = JVX_ERROR_DUPLICATE_ENTRY;
@@ -335,7 +335,7 @@ CjvxFullHost::attach_external_component(AYF::IjvxObject* toBeAttached, jvxCompon
 					// If we do not have enough slots, expand!
 					for (h = elmIt_ep->instances.theHandle_shortcut.size(); h <= tp.slotid; h++)
 					{
-						oneSelectedObj<IjvxNode> oneElm;
+						oneSelectedObj<AYF::IjvxNode> oneElm;
 						oneElm.obj = NULL;
 						oneElm.cfac = NULL;
 						oneElm.mfac = NULL;
@@ -482,8 +482,8 @@ CjvxFullHost::detach_external_component(AYF::IjvxObject* toBeDetached, const cha
 	jvxApiString modStr;
 	toBeDetached->request_specialization(&refSpec, &tp, nullptr);
 	toBeDetached->module_reference(&modStr, nullptr);
-	IjvxNode* node = castFromObject<IjvxNode>(toBeDetached);
-	IjvxNode* tech = castFromObject<IjvxTechnology>(toBeDetached);
+	AYF::IjvxNode* node = castFromObject<AYF::IjvxNode>(toBeDetached);
+	AYF::IjvxNode* tech = castFromObject<AYF::IjvxTechnology>(toBeDetached);
 	if (tech)
 	{
 		auto elmIt_tech = jvx_findItemSelectorInList_one<oneTechnologyType, jvxComponentType>(_common_set_types.registeredTechnologyTypes, tp.tp, 0);
@@ -495,7 +495,7 @@ CjvxFullHost::detach_external_component(AYF::IjvxObject* toBeDetached, const cha
 	if (node)
 	{
 		res = JVX_ERROR_ELEMENT_NOT_FOUND;
-		auto elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
+		auto elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
 		if (elmIt_ep != _common_set_types.registeredNodeTypes.end())
 		{
 			res = JVX_ERROR_ELEMENT_NOT_FOUND;
@@ -564,7 +564,7 @@ CjvxFullHost::detach_external_component(AYF::IjvxObject* toBeDetached, const cha
 									elmIt_ep->instances.theHandle_shortcut[tp.slotid].uid = JVX_SIZE_UNSELECTED;
 									elmIt_ep->instances.theHandle_shortcut[tp.slotid].obj = nullptr;
 
-									shrinkGridList<IjvxNode>(elmIt_ep->instances.theHandle_shortcut);
+									shrinkGridList<AYF::IjvxNode>(elmIt_ep->instances.theHandle_shortcut);
 								} // if (stat == JVX_STATE_ACTIVE)
 								else
 								{

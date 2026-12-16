@@ -179,7 +179,7 @@ jvxErrorType bwd_callback(jvxIosBwdReportEvent commandId, void* priv_data, void 
                 forComponentType:(jvxComponentType) tp
 {
     jvxIosCppHost* theHostRefIf = (jvxIosCppHost*)hostRef;
-    IjvxHost* theHostRef = theHostRefIf->get_host_ref();
+    AYF::IjvxHost* theHostRef = theHostRefIf->get_host_ref();
     if(theHostRef)
     {
         if(tp == JVX_COMPONENT_HOST)
@@ -202,7 +202,7 @@ jvxErrorType bwd_callback(jvxIosBwdReportEvent commandId, void* priv_data, void 
     jvxSize i;
     jvxSize num = 0;
     jvxIosCppHost* theHostRefIf = (jvxIosCppHost*)hostRef;
-    IjvxHost* theHostRef = theHostRefIf->get_host_ref();
+    AYF::IjvxHost* theHostRef = theHostRefIf->get_host_ref();
     jvxString* str = NULL;
     if(theHostRef)
     {
@@ -239,7 +239,7 @@ jvxErrorType bwd_callback(jvxIosBwdReportEvent commandId, void* priv_data, void 
                   withSelectionId:(jvxSize)idxSelect;
 {
     jvxIosCppHost* theHostRefIf = (jvxIosCppHost*)hostRef;
-    IjvxHost* theHostRef = theHostRefIf->get_host_ref();
+    AYF::IjvxHost* theHostRef = theHostRefIf->get_host_ref();
     if(theHostRef)
     {
         return(theHostRef->select_component(tp, idxSelect));
@@ -250,7 +250,7 @@ jvxErrorType bwd_callback(jvxIosBwdReportEvent commandId, void* priv_data, void 
 - (jvxErrorType) activate_component:(jvxComponentType) tp
 {
     jvxIosCppHost* theHostRefIf = (jvxIosCppHost*)hostRef;
-    IjvxHost* theHostRef = theHostRefIf->get_host_ref();
+    AYF::IjvxHost* theHostRef = theHostRefIf->get_host_ref();
     if(theHostRef)
     {
         return(theHostRef->activate_component(tp));
@@ -261,7 +261,7 @@ jvxErrorType bwd_callback(jvxIosBwdReportEvent commandId, void* priv_data, void 
 - (jvxErrorType) deactivate_component:(jvxComponentType) tp
 {
     jvxIosCppHost* theHostRefIf = (jvxIosCppHost*)hostRef;
-    IjvxHost* theHostRef = theHostRefIf->get_host_ref();
+    AYF::IjvxHost* theHostRef = theHostRefIf->get_host_ref();
     if(theHostRef)
     {
         return(theHostRef->deactivate_component(tp));
@@ -272,7 +272,7 @@ jvxErrorType bwd_callback(jvxIosBwdReportEvent commandId, void* priv_data, void 
 - (jvxErrorType) unselect_component:(jvxComponentType)tp;
 {
     jvxIosCppHost* theHostRefIf = (jvxIosCppHost*)hostRef;
-    IjvxHost* theHostRef = theHostRefIf->get_host_ref();
+    AYF::IjvxHost* theHostRef = theHostRefIf->get_host_ref();
     if(theHostRef)
     {
         return(theHostRef->unselect_component(tp));
@@ -286,7 +286,7 @@ jvxErrorType bwd_callback(jvxIosBwdReportEvent commandId, void* priv_data, void 
 {
     jvxErrorType res = JVX_NO_ERROR;
     jvxIosCppHost* theHostRefIf = (jvxIosCppHost*)hostRef;
-    IjvxHost* theHostRef = theHostRefIf->get_host_ref();
+    AYF::IjvxHost* theHostRef = theHostRefIf->get_host_ref();
     jvxString* str = NULL;
     *reason = NULL;
     

@@ -34,7 +34,7 @@ static bool IgnoreConfiguration( std::string config )
 
 CjvxAudioAlsaTechnology::CjvxAudioAlsaTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): AYF::CjvxAudioTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxTechnology*>(this));
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxTechnology*>(this));
 	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 }
 

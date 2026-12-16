@@ -44,9 +44,9 @@ CjvxConnectionMasterFactory::~CjvxConnectionMasterFactory()
 	}
 
 	jvxErrorType
-		CjvxConnectionMasterFactory::_reference_connector_master(jvxSize idx, IjvxConnectionMaster** ref)
+		CjvxConnectionMasterFactory::_reference_connector_master(jvxSize idx, AYF::IjvxConnectionMaster** ref)
 	{
-		std::map<IjvxConnectionMaster*, oneMasterElement>::iterator elm = _common_set_conn_master_factory.masters.begin();
+		std::map<AYF::IjvxConnectionMaster*, oneMasterElement>::iterator elm = _common_set_conn_master_factory.masters.begin();
 		std::advance(elm, idx);
 		if (elm != _common_set_conn_master_factory.masters.end())
 		{
@@ -61,9 +61,9 @@ CjvxConnectionMasterFactory::~CjvxConnectionMasterFactory()
 	}
 
 	jvxErrorType
-		CjvxConnectionMasterFactory::_return_reference_connector_master(IjvxConnectionMaster* ref)
+		CjvxConnectionMasterFactory::_return_reference_connector_master(AYF::IjvxConnectionMaster* ref)
 	{
-		std::map<IjvxConnectionMaster*, oneMasterElement>::iterator elm = _common_set_conn_master_factory.masters.find(ref);
+		std::map<AYF::IjvxConnectionMaster*, oneMasterElement>::iterator elm = _common_set_conn_master_factory.masters.find(ref);
 		if (elm != _common_set_conn_master_factory.masters.end())
 		{
 			assert(elm->second.refCnt > 0);

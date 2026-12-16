@@ -71,7 +71,7 @@ public:
 		jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize propId, 
 		jvxPropertyCategoryType category, jvxSize offsetStart, jvxBool contentOnly)override;
 
-    // Interface IjvxConfiguration
+    // Interface AYF::IjvxConfiguration
 
   	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf, 
 		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe, 

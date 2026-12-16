@@ -97,8 +97,8 @@ private:
 	jvxBitField featureClass_tech;
 	jvxBitField featureClass_dev;
 
-	IjvxAccessProperties* currentPropsDev;
-	IjvxAccessProperties* currentPropsTech;
+	AYF::IjvxAccessProperties* currentPropsDev;
+	AYF::IjvxAccessProperties* currentPropsTech;
 
 	QTimer* timerViewUpdate;
 	jvxBool preAllowedTimer = false;
@@ -138,11 +138,11 @@ public:
 	void inform_internals_have_changed(const jvxComponentIdentification& tp, AYF::IjvxObject* theObj, jvxPropertyCategoryType cat, jvxSize propId, bool onlyContent, 
 		const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose purpose);
 	
-	void inform_component_select(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps);
-	void inform_component_unselect(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps);
+	void inform_component_select(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps);
+	void inform_component_unselect(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps);
 
-	void inform_component_active(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps);
-	void inform_component_inactive(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps);
+	void inform_component_active(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps);
+	void inform_component_inactive(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps);
 
 	void updateWindow();
 

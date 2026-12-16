@@ -28,7 +28,7 @@ mainCentral_host::mainCentral_host(QWidget* parent): QWidget(parent)
 
 // #################################################################
 void
-mainCentral_host::init_submodule(IjvxHost* theHost)
+mainCentral_host::init_submodule(AYF::IjvxHost* theHost)
 {
 	jvxSize i,j;
 	theHostRef = theHost;
@@ -56,7 +56,7 @@ mainCentral_host::get_reference_feature(jvxHandle** priv)
 }
 
 void 
-mainCentral_host::init_extend_specific_widgets(IjvxMainWindowControl* ctrl, AYF::IjvxQtSpecificWidget_report* rep_spec_widgets)
+mainCentral_host::init_extend_specific_widgets(AYF::IjvxMainWindowControl* ctrl, AYF::IjvxQtSpecificWidget_report* rep_spec_widgets)
 {
 	mwCtrlRef = ctrl;
 }
@@ -83,7 +83,7 @@ mainCentral_host::return_widget(QWidget** refWidget)
 }
 
 void
-mainCentral_host::inform_select(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)
+mainCentral_host::inform_select(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)
 {
 }
 
@@ -91,7 +91,7 @@ mainCentral_host::inform_select(const jvxComponentIdentification& tp, IjvxAccess
  * Callback right after a component has been activated.
  *///=======================================================================
 void
-mainCentral_host::inform_active(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)
+mainCentral_host::inform_active(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)
 {
 	jvxSize id_ref = transform_type_location_to_flat_slot(tp);
 	// std::cout << "Component activated: " << jvxComponentIdentification_txt(tp) << std::endl;
@@ -103,7 +103,7 @@ mainCentral_host::inform_active(const jvxComponentIdentification& tp, IjvxAccess
  * Callback right after a component has been deactivated.
  *///=======================================================================
 void
-mainCentral_host::inform_inactive(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)
+mainCentral_host::inform_inactive(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)
 {
 	jvxSize id_ref = transform_type_location_to_flat_slot(tp);
 	thePropReferenes[id_ref][tp.tp] = NULL;
@@ -111,7 +111,7 @@ mainCentral_host::inform_inactive(const jvxComponentIdentification& tp, IjvxAcce
 }
 
 void
-mainCentral_host::inform_unselect(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)
+mainCentral_host::inform_unselect(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)
 {
 }
 

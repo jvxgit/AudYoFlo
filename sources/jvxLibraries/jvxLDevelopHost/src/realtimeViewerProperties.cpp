@@ -27,8 +27,8 @@ setMargins(QLayout* layout)
 /**
  * Set the margins for shown properties.
  *///===========================================================
-realtimeViewerProperties::realtimeViewerProperties(QWidget* parent, AYF::CjvxRealtimeViewer* theRef, IjvxHost* hostRef, std::string& descr, 
-	jvxSize sectionId, IjvxReport* report, jvxComponentIdentification*tpAllI): QWidget(parent),
+realtimeViewerProperties::realtimeViewerProperties(QWidget* parent, AYF::CjvxRealtimeViewer* theRef, AYF::IjvxHost* hostRef, std::string& descr, 
+	jvxSize sectionId, AYF::IjvxReport* report, jvxComponentIdentification*tpAllI): QWidget(parent),
 	realtimeViewer_base("realtimeViewerOneProperty", hostRef, theRef, report), tpAll(tpAllI)
 {
 	//this->selectionUser.tp = jvxComponentIdentification( JVX_COMPONENT_UNKNOWN, 0, 0); // All happening in slot 0,0

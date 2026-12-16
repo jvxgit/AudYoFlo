@@ -6,7 +6,7 @@ CjvxAudioMasterDevice::CjvxAudioMasterDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DEC
 	CjvxSimpleMasterDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_AUDIO_DEVICE);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDevice*>(this));
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxDevice*>(this));
 	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	_common_set.theInterfaceFactory = static_cast<AYF::IjvxInterfaceFactory*>(this);
 
@@ -451,7 +451,7 @@ void
 CjvxAudioMasterDevice::activate_connectors_master()
 {
 	JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<AYF::IjvxObject*>(this), "default",
-		static_cast<IjvxConnectionMaster*>(this), _common_set.theModuleName.c_str());
+		static_cast<AYF::IjvxConnectionMaster*>(this), _common_set.theModuleName.c_str());
 	JVX_ACTIVATE_DEFAULT_ONE_CONNECTOR_MASTER(static_cast<CjvxObject*>(this), "default");
 }
 
@@ -459,7 +459,7 @@ void
 CjvxAudioMasterDevice::deactivate_connectors_master()
 {
 	JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<AYF::IjvxObject*>(this), "default",
-		static_cast<IjvxConnectionMaster*>(this), _common_set.theModuleName.c_str());
+		static_cast<AYF::IjvxConnectionMaster*>(this), _common_set.theModuleName.c_str());
 	JVX_ACTIVATE_DEFAULT_ONE_CONNECTOR_MASTER(static_cast<CjvxObject*>(this), "default");
 }
 

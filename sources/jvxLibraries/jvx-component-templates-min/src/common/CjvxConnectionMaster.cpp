@@ -49,7 +49,7 @@ CjvxConnectionMaster::~CjvxConnectionMaster()
 	// ============================================================================
 
 	jvxErrorType 
-		CjvxConnectionMaster::_init_master(CjvxObject* object, std::string name, IjvxConnectionMasterFactory* myParent)
+		CjvxConnectionMaster::_init_master(CjvxObject* object, std::string name, AYF::IjvxConnectionMasterFactory* myParent)
 	{
 		if (_common_set_ld_master.object == NULL)
 		{
@@ -113,7 +113,7 @@ CjvxConnectionMaster::~CjvxConnectionMaster()
 	// ============================================================================
 
 	jvxErrorType
-		CjvxConnectionMaster::_select_master(IjvxDataConnectionProcess* ref)
+		CjvxConnectionMaster::_select_master(AYF::IjvxDataConnectionProcess* ref)
 	{
 		if(_common_set_ld_master.refProc == NULL)
 		{
@@ -160,7 +160,7 @@ CjvxConnectionMaster::~CjvxConnectionMaster()
 	// PROCESS REFERENCE
 	// ============================================================================
 	jvxErrorType
-		CjvxConnectionMaster::_associated_process(IjvxDataConnectionProcess** ref)
+		CjvxConnectionMaster::_associated_process(AYF::IjvxDataConnectionProcess** ref)
 	{
 		if (ref)
 		{
@@ -173,7 +173,7 @@ CjvxConnectionMaster::~CjvxConnectionMaster()
 	// ============================================================================
 
 	jvxErrorType
-		CjvxConnectionMaster::_activate_master(IjvxOutputConnector* conn_out, IjvxConnectionMaster* mas)
+		CjvxConnectionMaster::_activate_master(AYF::IjvxOutputConnector* conn_out, AYF::IjvxConnectionMaster* mas)
 	{
 		if(_common_set_ld_master.state == JVX_STATE_SELECTED)
 		{
@@ -191,7 +191,7 @@ CjvxConnectionMaster::~CjvxConnectionMaster()
 	// ============================================================================
 
 	jvxErrorType
-		CjvxConnectionMaster::_deactivate_master(IjvxOutputConnector* conn_out, IjvxConnectionMaster* mas)
+		CjvxConnectionMaster::_deactivate_master(AYF::IjvxOutputConnector* conn_out, AYF::IjvxConnectionMaster* mas)
 	{
 		if (_common_set_ld_master.state == JVX_STATE_ACTIVE)
 		{
@@ -491,7 +491,7 @@ CjvxConnectionMaster::~CjvxConnectionMaster()
 	};
 	*/
 	jvxErrorType
-		CjvxConnectionMaster::_parent_master_factory(IjvxConnectionMasterFactory** my_parent)
+		CjvxConnectionMaster::_parent_master_factory(AYF::IjvxConnectionMasterFactory** my_parent)
 	{
 		if(my_parent)
 			*my_parent = _common_set_ld_master.myParent;
@@ -678,7 +678,7 @@ CjvxConnectionMaster::~CjvxConnectionMaster()
 	};
 
 	jvxErrorType
-		CjvxConnectionMaster::_set_connection_context(IjvxDataConnectionCommon* ctxt)
+		CjvxConnectionMaster::_set_connection_context(AYF::IjvxDataConnectionCommon* ctxt)
 	{
 		if (ctxt)
 		{
@@ -698,7 +698,7 @@ CjvxConnectionMaster::~CjvxConnectionMaster()
 	};
 
 	jvxErrorType
-		CjvxConnectionMaster::_connection_context(IjvxDataConnectionCommon** ctxt)
+		CjvxConnectionMaster::_connection_context(AYF::IjvxDataConnectionCommon** ctxt)
 	{
 		if (ctxt)
 			*ctxt = theContext;
@@ -706,7 +706,7 @@ CjvxConnectionMaster::~CjvxConnectionMaster()
 	};
 
 	jvxErrorType
-		CjvxConnectionMaster::_iterator_chain(IjvxConnectionIterator** it)
+		CjvxConnectionMaster::_iterator_chain(AYF::IjvxConnectionIterator** it)
 	{
 		if (it)
 		{
@@ -764,7 +764,7 @@ CjvxConnectionMaster::~CjvxConnectionMaster()
 	}
 	
 	jvxErrorType
-		CjvxConnectionMasterIterator::reference_next_handle(jvxSize idx, IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon)
+		CjvxConnectionMasterIterator::reference_next_handle(jvxSize idx, AYF::IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon)
 	{
 		if (idx == 0)
 		{
@@ -775,13 +775,13 @@ CjvxConnectionMaster::~CjvxConnectionMaster()
 				{
 					if (parentMaster->_common_set_ld_master.oconn)
 					{
-						IjvxInputConnector* icon = nullptr;
+						AYF::IjvxInputConnector* icon = nullptr;
 						parentMaster->_common_set_ld_master.oconn->descriptor_connector(nmOcon);
 						parentMaster->_common_set_ld_master.oconn->connected_icon(&icon);
 						if (icon)
 						{
 							icon->descriptor_connector(nmIcon);
-							*next = static_cast<IjvxConnectionIterator*>(icon);
+							*next = static_cast<AYF::IjvxConnectionIterator*>(icon);
 						}
 					}
 				}

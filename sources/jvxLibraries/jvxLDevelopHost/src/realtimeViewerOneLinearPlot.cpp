@@ -8,7 +8,7 @@
 /**
  * Constructor: Set section and group id and also the realtime update callbacks.
  *///==================================================================================================
-realtimeViewerOneLinearPlot::realtimeViewerOneLinearPlot(realtimeViewerPlots* parent, IjvxHost* hostRef, AYF::CjvxRealtimeViewer* rtvRef, IjvxReport* report, 
+realtimeViewerOneLinearPlot::realtimeViewerOneLinearPlot(realtimeViewerPlots* parent, AYF::IjvxHost* hostRef, AYF::CjvxRealtimeViewer* rtvRef, AYF::IjvxReport* report, 
 	jvxSize sectionId, jvxSize groupId, jvxComponentIdentification* tpAllI):
 	QWidget(parent), realtimeViewer_base("realtimeViewerOneProperty", hostRef, rtvRef, report), tpAll(tpAllI)
 {

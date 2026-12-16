@@ -5,7 +5,7 @@
 
 //#define JVX_AUTOMATION_VERBOSE
 
-class CjvxAutomationReport: public IjvxReportSystem
+class CjvxAutomationReport: public AYF::IjvxReportSystem
 {
 public:
 	class oneHandledComponent
@@ -37,8 +37,8 @@ public:
 	std::list<jvxComponentType> tp_rep_activate_filter;
 
 protected:
-	IjvxReportSystem* refSystemReport = nullptr;
-	IjvxHost* refHostRef = nullptr;
+	AYF::IjvxReportSystem* refSystemReport = nullptr;
+	AYF::IjvxHost* refHostRef = nullptr;
 
 	// HK, 31.01.2022: string as the key is not good: names occur multiple times!!
 	// Ket us see if we can stick to the pointer approach!
@@ -51,7 +51,7 @@ public:
 	CjvxAutomationReport();
 	~CjvxAutomationReport();
 
-	void set_system_references(IjvxReportSystem* reportArg, IjvxHost* refHostRefArg);
+	void set_system_references(AYF::IjvxReportSystem* reportArg, AYF::IjvxHost* refHostRefArg);
 
 	// Interface to accepts messages from host system
 	virtual jvxErrorType JVX_CALLINGCONVENTION request_command(const CjvxReportCommandRequest& request) override;

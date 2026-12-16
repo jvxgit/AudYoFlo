@@ -43,7 +43,7 @@ public:
 	
 	jvxErrorType create_process_group_from_description(
 		jvxBool isProcess, 
-		IjvxDataConnections* allConnections, 
+		AYF::IjvxDataConnections* allConnections, 
 		jvxSize ruleId,
 		jvxBool preventStoreConfig,
 		jvxBool interceptors, 

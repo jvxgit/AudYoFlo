@@ -21,7 +21,7 @@ jvxBool checkComponentType(jvxComponentType tp, jvxBool skipAssert = false)
 	JVX_COMPONENT_CASE_TECHNOLOGY
 #endif
 
-		if (std::is_same<T, IjvxTechnology>::value)
+		if (std::is_same<T, AYF::IjvxTechnology>::value)
 		{
 			result = true;
 		}
@@ -37,7 +37,7 @@ jvxBool checkComponentType(jvxComponentType tp, jvxBool skipAssert = false)
 #ifdef JVX_COMPONENT_CASE_DEVICE
 	JVX_COMPONENT_CASE_DEVICE
 #endif
-		if (std::is_same<T, IjvxDevice>::value)
+		if (std::is_same<T, AYF::IjvxDevice>::value)
 		{
 			result = true;
 		}
@@ -55,14 +55,14 @@ jvxBool checkComponentType(jvxComponentType tp, jvxBool skipAssert = false)
 	JVX_COMPONENT_CASE_NODE
 #endif
 
-		if (std::is_same<T, IjvxNode>::value)
+		if (std::is_same<T, AYF::IjvxNode>::value)
 		{
 			result = true;
 		}
 		break;
 	
 	case JVX_COMPONENT_MIN_HOST:
-		if (std::is_same<T, IjvxMinHost>::value)
+		if (std::is_same<T, AYF::IjvxMinHost>::value)
 		{
 			result = true;
 		}
@@ -70,20 +70,20 @@ jvxBool checkComponentType(jvxComponentType tp, jvxBool skipAssert = false)
 
 	case JVX_COMPONENT_FACTORY_HOST:
 
-		if (std::is_same<T, IjvxFactoryHost>::value)
+		if (std::is_same<T, AYF::IjvxFactoryHost>::value)
 		{
 			result = true;
 		}
 		break;
 	case JVX_COMPONENT_HOST:
-		if (std::is_same<T, IjvxHost>::value)
+		if (std::is_same<T, AYF::IjvxHost>::value)
 		{
 			result = true;
 		}
 		break;
 
 	case JVX_COMPONENT_EVENTLOOP:
-		if (std::is_same<T, IjvxEventLoop>::value)
+		if (std::is_same<T, AYF::IjvxEventLoop>::value)
 		{
 			result = true;
 		}
@@ -167,7 +167,7 @@ jvxBool checkComponentType(jvxComponentType tp, jvxBool skipAssert = false)
 		}
 		break;
 	case JVX_COMPONENT_REMOTE_CALL:
-		if (std::is_same<T, IjvxRemoteCall>::value)
+		if (std::is_same<T, AYF::IjvxRemoteCall>::value)
 		{
 			result = true;
 		}
@@ -196,7 +196,7 @@ jvxBool checkComponentType(jvxComponentType tp, jvxBool skipAssert = false)
 		JVX_COMPONENT_CAST_PRODUCT
 #endif
 	case JVX_COMPONENT_SYSTEM_AUTOMATION:
-		if (std::is_same<T, IjvxSimpleComponent>::value)
+		if (std::is_same<T, AYF::IjvxSimpleComponent>::value)
 		{
 			result = true;
 		}
@@ -327,7 +327,7 @@ jvxErrorType retInstTool(S* tHost, jvxComponentType tp, refComp<T>& inst, jvxSiz
 }
 
 template <class T>
-T* castPropIfExtender(IjvxPropertyExtender* pExt)
+T* castPropIfExtender(AYF::IjvxPropertyExtender* pExt)
 {
 	T* ptrRet = nullptr;
 	if (0)

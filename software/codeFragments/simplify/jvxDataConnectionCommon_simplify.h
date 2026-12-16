@@ -29,17 +29,17 @@ virtual jvxErrorType JVX_CALLINGCONVENTION number_bridges(jvxSize* num) override
 }
 
 #ifndef JVX_DATACONNECTION_SUPPRESS_CONNECTOR_FACTORY_INVOLVED
-virtual jvxErrorType connector_factory_is_involved(IjvxConnectorFactory* rem_this)override
+virtual jvxErrorType connector_factory_is_involved(AYF::IjvxConnectorFactory* rem_this)override
 {
 	return _connector_factory_is_involved(rem_this);
 }
 #endif
 
-virtual jvxErrorType JVX_CALLINGCONVENTION reference_bridge(jvxSize idx, IjvxConnectorBridge** theBridge) override
+virtual jvxErrorType JVX_CALLINGCONVENTION reference_bridge(jvxSize idx, AYF::IjvxConnectorBridge** theBridge) override
 {
 	return _reference_bridge(idx, theBridge);
 }
-virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_bridge(IjvxConnectorBridge* theBridge) override
+virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_bridge(AYF::IjvxConnectorBridge* theBridge) override
 {
 	return _return_reference_bridge(theBridge);
 }
@@ -62,11 +62,11 @@ virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(AYF::IjvxConfigProc
 	return _get_configuration(theWriter, add_to_this_section, flagtag);
 }
 */
-virtual jvxErrorType JVX_CALLINGCONVENTION set_connection_context(IjvxDataConnections* context) override
+virtual jvxErrorType JVX_CALLINGCONVENTION set_connection_context(AYF::IjvxDataConnections* context) override
 {
 	return _set_connection_context(context);
 }
-virtual jvxErrorType JVX_CALLINGCONVENTION connection_context(IjvxDataConnections** context) override
+virtual jvxErrorType JVX_CALLINGCONVENTION connection_context(AYF::IjvxDataConnections** context) override
 {
 	return _connection_context(context);
 }
@@ -86,12 +86,12 @@ virtual jvxErrorType JVX_CALLINGCONVENTION status(jvxState* stat) override
 	return _status(stat);
 }
 
-virtual jvxErrorType JVX_CALLINGCONVENTION add_dependency(IjvxDataConnectionCommon* depedent) override
+virtual jvxErrorType JVX_CALLINGCONVENTION add_dependency(AYF::IjvxDataConnectionCommon* depedent) override
 {
 	return _add_dependency( depedent);
 }
 
-virtual jvxErrorType JVX_CALLINGCONVENTION remove_dependency(IjvxDataConnectionCommon* depedent) override
+virtual jvxErrorType JVX_CALLINGCONVENTION remove_dependency(AYF::IjvxDataConnectionCommon* depedent) override
 {
 	return _remove_dependency(depedent);
 }

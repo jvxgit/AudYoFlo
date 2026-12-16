@@ -26,7 +26,7 @@ CjvxWebServerHost::right_before_start()
 }
 
 jvxErrorType
-CjvxWebServerHost::start_webserver(AYF::IjvxWebServer* server, IjvxHost* hostRef,
+CjvxWebServerHost::start_webserver(AYF::IjvxWebServer* server, AYF::IjvxHost* hostRef,
 	IjvxWebServerHost_hooks* theHooksPass)
 {
 	jvxSize i;
@@ -1849,7 +1849,7 @@ CjvxWebServerHost::postPropertyStreams()
 				if (obtainDescriptionProp)
 				{
 					jvx::propertyAddress::CjvxPropertyAddressDescriptor ident(this->theWebserver.openConnectionsWs[i].theStreams[j].prop_descr.c_str());
-					// IjvxHost* theHost, jvxPropertyDescriptor& theStr, jvxComponentIdentification tp, const char* descriptor)
+					// AYF::IjvxHost* theHost, jvxPropertyDescriptor& theStr, jvxComponentIdentification tp, const char* descriptor)
 					resL = jvx_getPropertyDescription(hostHdl,
 						this->theWebserver.openConnectionsWs[i].theStreams[j].descriptorPropertyHandle,
 						this->theWebserver.openConnectionsWs[i].theStreams[j].selector[0],
@@ -2243,7 +2243,7 @@ CjvxWebServerHost::response_sequencer__state(jvxHandle* server, jvxHandle* conn)
 	jvxState stat = JVX_STATE_NONE;
 	std::string token;
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxSequencer* theSeq = NULL;
+	AYF::IjvxSequencer* theSeq = NULL;
 	jvxSequencerStatus stats = JVX_SEQUENCER_STATUS_NONE;
 	jvxSize idxSeq = 0;
 	jvxSequencerQueueType qTp;

@@ -20,11 +20,11 @@ class QDockWidget_ext;
 class mainCentral_local;
 
 class uMainWindow : public QMainWindow, public Ui::MainWindow,
-	public IjvxReport, public IjvxReportOnConfig,
+	public AYF::IjvxReport, public AYF::IjvxReportOnConfig,
 	public IjvxQtSequencerWidget_report,
 	public AYF::IjvxQtSpecificWidget_report,
 	public IjvxMainWindowControl_connect,
-	public IjvxMainWindowController_report,
+	public AYF::IjvxMainWindowController_report,
 	public jvx_menu_host_bridge_components_report,
 	public JVX_APPHOST_PRODUCT_CLASSNAME
 {
@@ -169,7 +169,7 @@ public:
 		jvxHandle* caseSpecificData, 
 		jvxSize szSpecificData)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION request_command(const CjvxReportCommandRequest& request) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION interface_sub_report(IjvxSubReport** subReport) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION interface_sub_report(AYF::IjvxSubReport** subReport) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_take_over_property(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
                                                                              jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent,
@@ -186,7 +186,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION pre_hook_stateswitch(jvxStateSwitch ss, const jvxComponentIdentification& tp) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION post_hook_stateswitch(jvxStateSwitch ss, const jvxComponentIdentification& tp, jvxErrorType suc) override;
 	// ===========================================================
-	// IjvxMainWindowControl
+	// AYF::IjvxMainWindowControl
 	// ===========================================================
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION forward_trigger_operation(
@@ -259,10 +259,10 @@ public:
 	void report_text_output(const char* txt, jvxReportPriority prio, jvxHandle* context)override;
 	void inform_config_read_start(const char* nmfile, jvxHandle* context)override;
 	void inform_config_read_stop(jvxErrorType resRead, const char* nmfile, jvxHandle* context)override;
-	void get_configuration_specific_ext(jvxCallManagerConfiguration* callConf, IjvxConfigurationExtender* ext)override;
+	void get_configuration_specific_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigurationExtender* ext)override;
 	void get_configuration_specific(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* cfg, jvxConfigData* data)override;
 	void put_configuration_specific(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* cfg, jvxConfigData* data, const char* fName)override;
-	void put_configuration_specific_ext(jvxCallManagerConfiguration* callConf, IjvxConfigurationExtender* ext)override;
+	void put_configuration_specific_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigurationExtender* ext)override;
 	virtual void report_config_file_read_successful(jvxCallManagerConfiguration* callConf, const char* fName)override;
 
 private:

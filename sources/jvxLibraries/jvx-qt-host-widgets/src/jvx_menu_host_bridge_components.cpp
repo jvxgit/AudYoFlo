@@ -13,7 +13,7 @@ JVX_QT_WIDGET_TERMINATE_DEFINE(IjvxQtMenuComponentsBridge, jvxQtMenuComponentsBr
 
 void
 jvx_menu_host_bridge_components::createMenues(configureHost_features* host_features_arg,
-	IjvxHost* hHost_arg,
+	AYF::IjvxHost* hHost_arg,
 	AYF::IjvxToolsHost* hTools_arg,
 	QMenu* menuConfiguration_arg,
 	jvxComponentIdentification* tpAll_arg,
@@ -306,7 +306,7 @@ jvx_menu_host_bridge_components::menuUpdate_oneComponentType(
 	jvxCallManagerProperties callGate;
 	AYF::IjvxObject* theObject = NULL;
 	AYF::IjvxProperties* theProps = NULL;
-	IjvxSequencerControl* theSeqC = NULL;
+	AYF::IjvxSequencerControl* theSeqC = NULL;
 	std::string entry;
 	jvxSize numSlots = 0;
 	jvxSize numSubSlots = 0;
@@ -680,7 +680,7 @@ jvx_menu_host_bridge_components::menuUpdate_oneComponentType(
 
 		if (lstDeviceCaps)
 		{
-			IjvxTechnology* tPtr = castFromObject<IjvxTechnology>(theObject);
+			AYF::IjvxTechnology* tPtr = castFromObject<AYF::IjvxTechnology>(theObject);
 			if (tPtr)
 			{
 				jvxSize numD = 0;
@@ -1088,7 +1088,7 @@ jvx_menu_host_bridge_components::action_int_selection_slot()
 					varsPD = senderO->property("private");
 					if (varsCB.isValid() && varsPD.isValid())
 					{
-						IjvxMainWindowController_report* cbPtr = reinterpret_cast<IjvxMainWindowController_report*>(varsCB.value<void*>());
+						AYF::IjvxMainWindowController_report* cbPtr = reinterpret_cast<AYF::IjvxMainWindowController_report*>(varsCB.value<void*>());
 						jvxHandle* prPtr = varsPD.value<void*>();
 						jvxValue var;
 						if (prPtr)

@@ -625,7 +625,7 @@ CjvxSequencer::_mark_sequence_process(jvxSize idxsequence, jvxBool runit)
 
 // Run a process which is composed of a list of sequences
 jvxErrorType
-CjvxSequencer::_run_process(IjvxSequencer_report* report, jvxHandle* privateData,
+CjvxSequencer::_run_process(AYF::IjvxSequencer_report* report, jvxHandle* privateData,
 	jvxCBitField eventMask, jvxInt64 timestamp_us, jvxSize gran_report_state_wait)
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -2449,7 +2449,7 @@ CjvxSequencer::findNextSequenceStack()
 {
 	if (_common_set_sequencer.operationStack.size() > 1)
 	{
-		IjvxSequencerTask* task = _common_set_sequencer.inOperation->sequencer_task;
+		AYF::IjvxSequencerTask* task = _common_set_sequencer.inOperation->sequencer_task;
 
 		_common_set_sequencer.inOperation = NULL;
 		_common_set_sequencer.operationStack.pop_back();
@@ -2477,7 +2477,7 @@ CjvxSequencer::findNextSequenceStack()
 // ==============================================================================
 
 jvxErrorType
-CjvxSequencer::_add_sequencer_task(IjvxSequencerTask* theTask, jvxSize* uIdTask)
+CjvxSequencer::_add_sequencer_task(AYF::IjvxSequencerTask* theTask, jvxSize* uIdTask)
 {
 	if (uIdTask)
 	{

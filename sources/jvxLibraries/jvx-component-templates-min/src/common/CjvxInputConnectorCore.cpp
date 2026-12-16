@@ -18,7 +18,7 @@ CjvxInputConnectorCore::CjvxInputConnectorCore()
 }
 
 jvxErrorType 
-CjvxInputConnectorCore::activate(CjvxInputOutputConnectorCore* commRef, IjvxInputConnector* icon)
+CjvxInputConnectorCore::activate(CjvxInputOutputConnectorCore* commRef, AYF::IjvxInputConnector* icon)
 {
 	_common_set_io_common_ptr = commRef;
 	_common_set_icon.icon = icon;
@@ -35,7 +35,7 @@ CjvxInputConnectorCore::deactivate()
 // ===============================================================
 
 jvxErrorType
-CjvxInputConnectorCore::_associated_connection_icon(IjvxDataConnectionCommon** ref)
+CjvxInputConnectorCore::_associated_connection_icon(AYF::IjvxDataConnectionCommon** ref)
 {
 	if (ref)
 	{
@@ -77,9 +77,9 @@ CjvxInputConnectorCore::_supports_connector_class_icon(
 }
 
 jvxErrorType
-CjvxInputConnectorCore::_select_connect_icon(IjvxConnectorBridge* bri, IjvxConnectionMaster* master,
-	IjvxDataConnectionCommon* ass_connection_common,
-	IjvxInputConnector** replace_connector)
+CjvxInputConnectorCore::_select_connect_icon(AYF::IjvxConnectorBridge* bri, AYF::IjvxConnectionMaster* master,
+	AYF::IjvxDataConnectionCommon* ass_connection_common,
+	AYF::IjvxInputConnector** replace_connector)
 {
 	// To and from conector must be associated in the same process/group
 	if (_common_set_icon.theCommon_to != NULL)
@@ -106,7 +106,7 @@ CjvxInputConnectorCore::_select_connect_icon(IjvxConnectorBridge* bri, IjvxConne
 }
 
 jvxErrorType
-CjvxInputConnectorCore::_unselect_connect_icon(IjvxConnectorBridge* bri, IjvxInputConnector* replace_connector)
+CjvxInputConnectorCore::_unselect_connect_icon(AYF::IjvxConnectorBridge* bri, AYF::IjvxInputConnector* replace_connector)
 {
 	if (_common_set_icon.conn_in == bri)
 	{
@@ -428,7 +428,7 @@ CjvxInputConnectorCore::_process_buffers_icon(jvxSize mt_mask, jvxSize idx_stage
 // =============================================================================
 
 jvxErrorType
-CjvxInputConnectorCore::_connected_ocon(IjvxOutputConnector** ocon)
+CjvxInputConnectorCore::_connected_ocon(AYF::IjvxOutputConnector** ocon)
 {
 	if (ocon)
 	{
@@ -485,14 +485,14 @@ CjvxInputConnectorCore::deallocate_pipeline_and_buffers_postprocess_to_zerocopy(
 	return jvx_deallocate_pipeline_and_buffers_postprocess_to_zerocopy(_common_set_icon.theData_in);
 }
 
-IjvxInputConnectorMulti* 
+AYF::IjvxInputConnectorMulti* 
 CjvxInputConnectorCore::_request_references_icon()
 {
 	return this;
 }
 
 jvxErrorType 
-CjvxInputConnectorCore::_return_references_icon(IjvxInputConnectorMulti* ptr)
+CjvxInputConnectorCore::_return_references_icon(AYF::IjvxInputConnectorMulti* ptr)
 {
 	return JVX_NO_ERROR;
 }
@@ -502,12 +502,12 @@ jvxSize
 CjvxInputConnectorCore::number_connected_icon(jvxConnectorSelectType sel, jvxHandle* ctxt)
 {
 	jvxSize nn = 1;
-	IjvxInputConnector* iconPtr = _common_set_icon.icon;
+	AYF::IjvxInputConnector* iconPtr = _common_set_icon.icon;
 	switch (sel)
 	{
 	case jvxConnectorSelectType::JVX_CONNECTOR_SELECT_CONNECTED:
 	{
-		IjvxDataConnectionCommon* refDataConn = nullptr;
+		AYF::IjvxDataConnectionCommon* refDataConn = nullptr;
 		iconPtr->associated_connection_icon(&refDataConn);
 		if (!refDataConn)
 		{
@@ -522,17 +522,17 @@ CjvxInputConnectorCore::number_connected_icon(jvxConnectorSelectType sel, jvxHan
 	return nn;
 }
 
-IjvxInputConnector* 
+AYF::IjvxInputConnector* 
 CjvxInputConnectorCore::reference_connected_icon(jvxSize idx, jvxConnectorSelectType sel, jvxHandle* ctxt)
 {
-	IjvxInputConnector* retPtr = _common_set_icon.icon;
+	AYF::IjvxInputConnector* retPtr = _common_set_icon.icon;
 	if (idx == 0)
 	{
 		switch (sel)
 		{
 		case jvxConnectorSelectType::JVX_CONNECTOR_SELECT_CONNECTED:
 		{
-			IjvxDataConnectionCommon* refDataConn = nullptr;
+			AYF::IjvxDataConnectionCommon* refDataConn = nullptr;
 			retPtr->associated_connection_icon(&refDataConn);
 			if (!refDataConn)
 			{
@@ -549,9 +549,9 @@ CjvxInputConnectorCore::reference_connected_icon(jvxSize idx, jvxConnectorSelect
 }
 
 jvxErrorType 
-CjvxInputConnectorCore::return_connected_icon(IjvxInputConnector* icon, jvxConnectorSelectType sel, jvxHandle* ctxt)
+CjvxInputConnectorCore::return_connected_icon(AYF::IjvxInputConnector* icon, jvxConnectorSelectType sel, jvxHandle* ctxt)
 {
-	if (icon == static_cast<IjvxInputConnector*>(_common_set_icon.icon))
+	if (icon == static_cast<AYF::IjvxInputConnector*>(_common_set_icon.icon))
 		return JVX_NO_ERROR;
 	return JVX_ERROR_ELEMENT_NOT_FOUND;
 }

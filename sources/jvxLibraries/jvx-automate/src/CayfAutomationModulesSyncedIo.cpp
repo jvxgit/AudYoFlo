@@ -4,8 +4,8 @@
 namespace CayfAutomationModules
 {
 #if 0
-	jvxErrorType CayfAutomationModulesSyncedIo::activate(IjvxReport* report,
-		IjvxHost* host,
+	jvxErrorType CayfAutomationModulesSyncedIo::activate(AYF::IjvxReport* report,
+		AYF::IjvxHost* host,
 		ayfAutoConnect_callbacks* cb,
 		jvxSize purpId,
 		const ayfConnectConfigSyncIo& cfgArg,
@@ -273,10 +273,10 @@ namespace CayfAutomationModules
 
 		jvxErrorType res = JVX_NO_ERROR;
 		jvxSize theDataConnectionDefRule_id = JVX_SIZE_UNSELECTED;
-		IjvxDataConnections* con = nullptr;
+		AYF::IjvxDataConnections* con = nullptr;
 
 		jvxErrorType resC = JVX_NO_ERROR;
-		con = reqInterface<IjvxDataConnections>(refHostRefPtr);
+		con = reqInterface<AYF::IjvxDataConnections>(refHostRefPtr);
 		if (con)
 		{
 			// Get the creation rule!
@@ -316,7 +316,7 @@ namespace CayfAutomationModules
 					log << "Created rule for chain <" << chainName << ">." << std::endl;
 					JVX_STOP_LOCK_LOG_REF(objLogRefPtr);
 
-					IjvxDataConnectionRule* theDataConnectionDefRuleHdl = NULL;
+					AYF::IjvxDataConnectionRule* theDataConnectionDefRuleHdl = NULL;
 
 					res = con->reference_connection_rule_uid(theDataConnectionDefRule_id, &theDataConnectionDefRuleHdl);
 					if ((res == JVX_NO_ERROR) && (theDataConnectionDefRuleHdl))
@@ -456,7 +456,7 @@ namespace CayfAutomationModules
 
 	void 
 		CayfAutomationModulesSyncedIo::pre_run_chain_connect(jvxComponentIdentification tp_reg,
-			IjvxDataConnections* con, IayfEstablishedProcessesCommon* realizeChain)
+			AYF::IjvxDataConnections* con, IayfEstablishedProcessesCommon* realizeChain)
 	{
 	}
 

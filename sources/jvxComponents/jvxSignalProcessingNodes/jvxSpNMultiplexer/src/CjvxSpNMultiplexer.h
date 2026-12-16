@@ -100,7 +100,7 @@ public:
 	// Chain iterator: there is one "next" element for each connected output connector
 	// ===================================================================================
 	jvxErrorType number_next(jvxSize* num) override;
-	jvxErrorType reference_next_handle(jvxSize idx, IjvxConnectionIterator** next, jvxApiString* nmOcon = nullptr, jvxApiString* nmIcon = nullptr) override;
+	jvxErrorType reference_next_handle(jvxSize idx, AYF::IjvxConnectionIterator** next, jvxApiString* nmOcon = nullptr, jvxApiString* nmIcon = nullptr) override;
 
 	// ===================================================================================
 	// Callbacks output connectors
@@ -133,7 +133,7 @@ public:
 	JVX_PROPERTIES_FORWARD_C_CALLBACK_DECLARE(set_config);
 
 	//! Entry for the output connectors: check if a connector can currently be involved in a connection
-	jvxErrorType check_output_connector_available(CjvxSpNMultiplexerOutputConnector* oconn, IjvxDataConnectionCommon* ass_connection_common);
+	jvxErrorType check_output_connector_available(CjvxSpNMultiplexerOutputConnector* oconn, AYF::IjvxDataConnectionCommon* ass_connection_common);
 
 protected:
 

@@ -12,12 +12,12 @@ class CjvxAudioSyncClockTechnology;
 
 class CjvxAudioSyncClockTechnology :
 	public LOCAL_TEMPLATE_BASE_CLASS,
-	public IjvxConfiguration, public genSyncClock_technology
+	public AYF::IjvxConfiguration, public genSyncClock_technology
 {
 	friend class CjvxAudioSyncClockDevice;
 
 protected:
-	std::map<IjvxDevice*, CjvxAudioSyncClockDevice*> lstDevType;
+	std::map<AYF::IjvxDevice*, CjvxAudioSyncClockDevice*> lstDevType;
 
 public:
 

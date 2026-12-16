@@ -29,10 +29,10 @@ struct jvxOneMasterDefine
 	}
 };
 
-class CjvxBareDeviceNtask: public IjvxDevice, public CjvxDevice, public CjvxObject,
-	public IjvxSequencerControl, public CjvxSequencerControl,
-	public IjvxConnectorFactory, public CjvxConnectorFactory,
-	public IjvxConnectionMasterFactory, public CjvxConnectionMasterFactory,
+class CjvxBareDeviceNtask: public AYF::IjvxDevice, public CjvxDevice, public CjvxObject,
+	public AYF::IjvxSequencerControl, public CjvxSequencerControl,
+	public AYF::IjvxConnectorFactory, public CjvxConnectorFactory,
+	public AYF::IjvxConnectionMasterFactory, public CjvxConnectionMasterFactory,
 	public CjvxMasterNtask_report, public IjvxInputOutputConnectorNtask
 {
 protected:

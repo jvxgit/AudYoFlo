@@ -52,7 +52,7 @@ public:
 	jvxSize timeout_circ_data_msec;
 	
 	std::string token;
-	IjvxAccessProperties* props;
+	AYF::IjvxAccessProperties* props;
 
 	jvxSize bSize;
 	jvxSize nChans;
@@ -98,7 +98,7 @@ public:
 
 	jvxErrorType startCircBuffer(
 		const std::string& token_prop, 
-		IjvxAccessProperties* accProps,
+		AYF::IjvxAccessProperties* accProps,
 		jvxSize bSize);
 	jvxErrorType stopCircBuffer();
 

@@ -27,7 +27,7 @@ CjvxSpNSynchronize_sec::activate()
 	// Activate the input connector
 	AYF::CjvxSingleInputConnector::activate(
 		static_cast<AYF::IjvxObject*>(referencePtr),
-		static_cast<IjvxConnectorFactory*>(referencePtr),
+		static_cast<AYF::IjvxConnectorFactory*>(referencePtr),
 		"sec-audio-in", 
 		static_cast<AYF::CjvxSingleConnector_report<AYF::CjvxSingleInputConnector>*>(this), 
 		0);
@@ -35,17 +35,17 @@ CjvxSpNSynchronize_sec::activate()
 	// Activate the output connector
 	AYF::CjvxSingleOutputConnector::activate(
 		static_cast<AYF::IjvxObject*>(referencePtr), 
-		static_cast<IjvxConnectorFactory*>(referencePtr),
+		static_cast<AYF::IjvxConnectorFactory*>(referencePtr),
 		"sec-audio-out", 
 		static_cast<AYF::CjvxSingleConnector_report<AYF::CjvxSingleOutputConnector>*>(this), 
 		0);
 	
 	// Activate the master function
 	AYF::CjvxConnectionMaster::_init_master(static_cast<AYF::CjvxObject*>(referencePtr), 
-		"sec-audio-master", static_cast<IjvxConnectionMasterFactory*>(this)); 
+		"sec-audio-master", static_cast<AYF::IjvxConnectionMasterFactory*>(this)); 
 	oneMasterElement newElm; 
 	newElm.descror = "sec-audio-master";
-	newElm.theMaster = static_cast<IjvxConnectionMaster*>(this); 
+	newElm.theMaster = static_cast<AYF::IjvxConnectionMaster*>(this); 
 	_common_set_conn_master_factory.masters[newElm.theMaster] = newElm; 
 	AYF::CjvxConnectionMasterFactory::_activate_master_factory(referencePtr); 
 
@@ -78,13 +78,13 @@ CjvxSpNSynchronize_sec::connect_chain_master(const jvxChainConnectArguments& arg
 	const jvxLinkDataDescriptor_con_params* init_params JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	res = _activate_master(this, static_cast<IjvxConnectionMaster*>(this));
+	res = _activate_master(this, static_cast<AYF::IjvxConnectionMaster*>(this));
 	assert(res == JVX_NO_ERROR);
 
 	res = _connect_chain_master(args JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	if (res != JVX_NO_ERROR)
 	{
-		jvxErrorType resL = _deactivate_master(this, static_cast<IjvxConnectionMaster*>(this));
+		jvxErrorType resL = _deactivate_master(this, static_cast<AYF::IjvxConnectionMaster*>(this));
 		assert(resL == JVX_NO_ERROR);
 	}
 	else
@@ -99,7 +99,7 @@ CjvxSpNSynchronize_sec::disconnect_chain_master(const jvxChainConnectArguments& 
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	res = _disconnect_chain_master(args JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
-	res = _deactivate_master(this, static_cast<IjvxConnectionMaster*>(this));
+	res = _deactivate_master(this, static_cast<AYF::IjvxConnectionMaster*>(this));
 	outputConnectorConnected = false;
 	return res;
 }

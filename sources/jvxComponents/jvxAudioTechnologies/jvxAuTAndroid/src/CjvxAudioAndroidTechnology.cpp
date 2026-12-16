@@ -97,7 +97,7 @@ CjvxAudioAndroidTechnology::activate()
 
 			// Whatever to be done for initialization
 			oneDeviceWrapper elmAdd;
-			elmAdd.hdlDev = static_cast<IjvxDevice*>(newDev);
+			elmAdd.hdlDev = static_cast<AYF::IjvxDevice*>(newDev);
 			_common_tech_set.lstDevices.push_back(elmAdd);
 		}		
 	}

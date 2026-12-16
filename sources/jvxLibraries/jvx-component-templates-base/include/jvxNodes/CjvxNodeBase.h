@@ -7,9 +7,9 @@
 
 namespace AYF {
 
-class CjvxNodeBase : public IjvxNode, public CjvxObject,
+class CjvxNodeBase : public AYF::IjvxNode, public CjvxObject,
 	public AYF::IjvxProperties, public CjvxProperties,
-	public IjvxConfiguration, public IjvxManipulate
+	public AYF::IjvxConfiguration, public AYF::IjvxManipulate
 {
 protected:
 
@@ -44,7 +44,7 @@ public:
 	// ============================================================================================
 
 	// ===================================================================================================
-	// Interface IjvxConfiguration
+	// Interface AYF::IjvxConfiguration
 	// ===================================================================================================
 	jvxErrorType put_configuration(
 		jvxCallManagerConfiguration* callMan,

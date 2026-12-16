@@ -141,23 +141,23 @@ private:
 
 public:
 	CjvxDataChainInterceptorGroup(
-		IjvxConnectorFactory* myParentRef, AYF::IjvxObject* objPar,
+		AYF::IjvxConnectorFactory* myParentRef, AYF::IjvxObject* objPar,
 		const std::string& name_connection,
 		const std::string& name_bridge,
 		jvxSize cnt_interceptor,
-		IjvxDataChainInterceptorReport* repRef, jvxBool dedicatedThread, 
+		AYF::IjvxDataChainInterceptorReport* repRef, jvxBool dedicatedThread, 
 		jvxBool boostThread, CjvxDataConnectionsGroup* parentRef);
 	~CjvxDataChainInterceptorGroup();
 
 	// Forward test parameters
-	void set_output_connector(IjvxInputConnector* icon);
+	void set_output_connector(AYF::IjvxInputConnector* icon);
 
-	virtual IjvxInputConnector* reference_icon() override
+	virtual AYF::IjvxInputConnector* reference_icon() override
 	{
 		return this;
 	}
 
-	virtual IjvxOutputConnector* reference_ocon() override
+	virtual AYF::IjvxOutputConnector* reference_ocon() override
 	{
 		return this;
 	}
@@ -203,7 +203,7 @@ public:
 	// ===========================================================================
 	jvxErrorType prepare_thread_processing();
 	jvxErrorType run_thread_triggered();
-	jvxErrorType try_run_processing(IjvxConnectionMaster* master_ref)override;
+	jvxErrorType try_run_processing(AYF::IjvxConnectionMaster* master_ref)override;
 	jvxErrorType run_processing_core();
 	void prepare_chain_buffer(jvxSize proc_id, jvxHandle* chain_hdl);
 

@@ -300,7 +300,7 @@ CjvxSpNMultiplexer::number_next(jvxSize* num)
 }
 
 jvxErrorType
-CjvxSpNMultiplexer::reference_next_handle(jvxSize idx, IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon)
+CjvxSpNMultiplexer::reference_next_handle(jvxSize idx, AYF::IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon)
 {
 	jvxSize cnt = 0;
 	for (auto& elm : outputConnectors)

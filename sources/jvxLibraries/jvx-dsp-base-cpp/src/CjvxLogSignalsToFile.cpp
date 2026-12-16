@@ -556,7 +556,7 @@ CjvxLogSignalsToFile::reportText(std::string txt)
 	jvxErrorType res;
 	if(theHost)
 	{
-		IjvxReport* theReport = NULL;
+		AYF::IjvxReport* theReport = NULL;
 		res = theHost->request_hidden_interface(JVX_INTERFACE_REPORT, reinterpret_cast<jvxHandle**>(&theReport));
 		if((res == JVX_NO_ERROR) && theReport)
 		{

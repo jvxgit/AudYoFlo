@@ -35,7 +35,7 @@
 		break; \
 	case JVX_COMPONENT_AUDIO_DECODER: \
 	case JVX_COMPONENT_AUDIO_ENCODER: \
-		if (std::is_same<T, IjvxSimpleNode>::value) \
+		if (std::is_same<T, AYF::IjvxSimpleNode>::value) \
 		{ \
 			result = true; \
 		} \

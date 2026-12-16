@@ -23,12 +23,12 @@ protected:
 		jvxInitObject_tp funcInit = nullptr;
 		jvxTerminateObject_tp funcTerm = nullptr;
 		AYF::IjvxObject* objNode = nullptr; 
-		IjvxNode* theNode = nullptr;
+		AYF::IjvxNode* theNode = nullptr;
 		jvxSize uIdComp = JVX_SIZE_UNSELECTED;
 	};
 
 	jvxSize refCountHost = 0;
-	IjvxDataConnections* intfCons = nullptr;
+	AYF::IjvxDataConnections* intfCons = nullptr;
 
 	// List of components to be chained
 	std::list<AyfConnection::CayfConnectionComponent> lstChainedComponents;

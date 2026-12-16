@@ -1,17 +1,17 @@
 #include "jvxLibHost.h"
 
 jvxErrorType
-jvxLibHost::process_access(jvxSize uId, jvxSize* catId, jvxApiString* astr, IjvxConnectionIterator** itRet)
+jvxLibHost::process_access(jvxSize uId, jvxSize* catId, jvxApiString* astr, AYF::IjvxConnectionIterator** itRet)
 {
 	jvxErrorType res = JVX_ERROR_INVALID_SETTING;
-	IjvxDataConnectionProcess* proc = nullptr;
-	IjvxConnectionIterator* it = nullptr;
+	AYF::IjvxDataConnectionProcess* proc = nullptr;
+	AYF::IjvxConnectionIterator* it = nullptr;
 	if (synchronize_thread_enter())
 	{
-		IjvxDataConnections* datConnPtr = nullptr;
+		AYF::IjvxDataConnections* datConnPtr = nullptr;
 		if (involvedHost.hHost)
 		{
-			datConnPtr = reqInterface<IjvxDataConnections>(involvedHost.hHost);
+			datConnPtr = reqInterface<AYF::IjvxDataConnections>(involvedHost.hHost);
 			if (datConnPtr)
 			{
 				res = datConnPtr->reference_connection_process_uid(uId, &proc);
@@ -23,7 +23,7 @@ jvxLibHost::process_access(jvxSize uId, jvxSize* catId, jvxApiString* astr, Ijvx
 					datConnPtr->return_reference_connection_process(proc);
 				}
 				proc = nullptr;
-				retInterface<IjvxDataConnections>(involvedHost.hHost, datConnPtr);
+				retInterface<AYF::IjvxDataConnections>(involvedHost.hHost, datConnPtr);
 			}
 		}
 		synchronize_thread_leave();
@@ -32,7 +32,7 @@ jvxLibHost::process_access(jvxSize uId, jvxSize* catId, jvxApiString* astr, Ijvx
 }
 
 jvxErrorType
-jvxLibHost::process_decode_iterator(IjvxConnectionIterator* it, 
+jvxLibHost::process_decode_iterator(AYF::IjvxConnectionIterator* it, 
 	jvxComponentIdentification* retCp, jvxSize* numBranch, jvxApiString* modName, jvxApiString* description, jvxApiString* lContext)
 {
 	jvx_reference_iterator_multi(it, retCp, modName, description, lContext);
@@ -44,14 +44,14 @@ jvxLibHost::process_decode_iterator(IjvxConnectionIterator* it,
 }
 
 jvxErrorType
-jvxLibHost::process_next_iterator_handle(IjvxConnectionIterator* it, IjvxConnectionIterator** next, jvxSize id, jvxApiString* nmOcon, jvxApiString* nmIcon)
+jvxLibHost::process_next_iterator_handle(AYF::IjvxConnectionIterator* it, AYF::IjvxConnectionIterator** next, jvxSize id, jvxApiString* nmOcon, jvxApiString* nmIcon)
 {
 	return it->reference_next_handle(id, next, nmOcon, nmIcon);
 }
 
 /*
 jvxErrorType
-jvxLibHost::process_next_iterator_ocon_name(IjvxConnectionIterator* it, jvxApiString* nmOcon, jvxSize id)
+jvxLibHost::process_next_iterator_ocon_name(AYF::IjvxConnectionIterator* it, jvxApiString* nmOcon, jvxSize id)
 {
 	return it->reference_next_ocon_name(id, nmOcon);
 }
@@ -61,18 +61,18 @@ jvxErrorType
 jvxLibHost::process_system_ready(jvxApiString* astr)
 {
 	jvxErrorType res = JVX_ERROR_INVALID_SETTING;
-	IjvxDataConnectionProcess* proc = nullptr;
-	IjvxConnectionIterator* it = nullptr;
+	AYF::IjvxDataConnectionProcess* proc = nullptr;
+	AYF::IjvxConnectionIterator* it = nullptr;
 	if (synchronize_thread_enter())
 	{
-		IjvxDataConnections* datConnPtr = nullptr;
+		AYF::IjvxDataConnections* datConnPtr = nullptr;
 		if (involvedHost.hHost)
 		{
-			datConnPtr = reqInterface<IjvxDataConnections>(involvedHost.hHost);
+			datConnPtr = reqInterface<AYF::IjvxDataConnections>(involvedHost.hHost);
 			if (datConnPtr)
 			{
 				res = datConnPtr->ready_for_start(astr);
-				retInterface<IjvxDataConnections>(involvedHost.hHost, datConnPtr);
+				retInterface<AYF::IjvxDataConnections>(involvedHost.hHost, datConnPtr);
 			}
 		}
 		synchronize_thread_leave();

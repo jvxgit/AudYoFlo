@@ -38,7 +38,7 @@ public:
 	virtual ~IjvxQtSequencerWidget() {};
 
 	virtual void update_window_rebuild() = 0;
-	virtual void set_control_ref(IjvxMainWindowControl* cntrl, IjvxQtSequencerWidget_report* seqrep) = 0;
+	virtual void set_control_ref(AYF::IjvxMainWindowControl* cntrl, IjvxQtSequencerWidget_report* seqrep) = 0;
 	virtual void unset_control_ref() = 0;
 
 	virtual void status_process(jvxSequencerStatus* seqStat, jvxSize* stackDepth) = 0;
@@ -78,7 +78,7 @@ public:
 	virtual ~IjvxQtMenuComponentsBridge() {};
 
 	virtual void createMenues(configureHost_features* host_features_arg,
-		IjvxHost* hHost_arg,
+		AYF::IjvxHost* hHost_arg,
 		AYF::IjvxToolsHost* hTools_arg,
 		QMenu* menuConfiguration_arg,
 		jvxComponentIdentification* tpAll_arg,

@@ -20,13 +20,13 @@ namespace JVX_PROJECT_NAMESPACE {
 #define JVX_NUMBER_INT32_RAWRAM 1024
 
 class myCentralWidget: public mainCentral_hostfactory_ww_http, public Ui::Form_myMainWidget,
-	public IjvxConfigurationExtender_report, IjvxMainWindowController_report
+	public AYF::IjvxConfigurationExtender_report, AYF::IjvxMainWindowController_report
 {
 private:
 
 	Q_OBJECT
 
-	IjvxAccessProperties* propRef_customdvice;
+	AYF::IjvxAccessProperties* propRef_customdvice;
 	
 	//jvxSize localProcid_ascan;
 	jvxSize localProcid_al;
@@ -34,7 +34,7 @@ private:
 	jvxBool uiReady;
 	jvxBool webSocketsReady;
 
-	IjvxConfigurationExtender* cfgExtender;
+	AYF::IjvxConfigurationExtender* cfgExtender;
 
 	QTimer* theAliveTimer;
 
@@ -75,12 +75,12 @@ public:
 	myCentralWidget(QWidget* parent);
 	~myCentralWidget();
 
-	virtual void init_submodule(IjvxFactoryHost* theHost) override;
+	virtual void init_submodule(AYF::IjvxFactoryHost* theHost) override;
 	virtual void terminate_submodule() override;
 
-	virtual void inform_active(const jvxComponentIdentification& tp, IjvxAccessProperties* propRef) override;
+	virtual void inform_active(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* propRef) override;
 
-	virtual void inform_inactive(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps) override;
+	virtual void inform_inactive(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps) override;
 
 	virtual void inform_sequencer_about_to_start() override;
 

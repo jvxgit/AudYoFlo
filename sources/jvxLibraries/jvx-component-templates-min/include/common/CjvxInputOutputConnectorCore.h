@@ -14,8 +14,8 @@ public:
 		AYF::IjvxObject* object = nullptr;
 		std::string descriptor;
 
-		IjvxConnectorFactory* myParent = nullptr;
-		IjvxConnectionMaster* theMaster = nullptr;
+		AYF::IjvxConnectorFactory* myParent = nullptr;
+		AYF::IjvxConnectionMaster* theMaster = nullptr;
 		jvxSize myRuntimeId = JVX_SIZE_UNSELECTED;
 
 	};
@@ -25,13 +25,13 @@ public:
 	CjvxInputOutputConnectorCore();
 
 	jvxErrorType _descriptor_connector(jvxApiString* str);
-	jvxErrorType _set_parent_factory(IjvxConnectorFactory* my_parent);
+	jvxErrorType _set_parent_factory(AYF::IjvxConnectorFactory* my_parent);
 
-	jvxErrorType _parent_factory(IjvxConnectorFactory** my_parent);
+	jvxErrorType _parent_factory(AYF::IjvxConnectorFactory** my_parent);
 
 	jvxErrorType activate(AYF::IjvxObject* theObjRef,
-		IjvxConnectorFactory* myPar,
-		IjvxConnectionMaster* master,
+		AYF::IjvxConnectorFactory* myPar,
+		AYF::IjvxConnectionMaster* master,
 		const std::string& descror);
 	jvxErrorType deactivate();
 };

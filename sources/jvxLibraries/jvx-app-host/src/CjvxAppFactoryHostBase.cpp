@@ -224,7 +224,7 @@ JVX_APP_FACTORY_HOST_CLASSNAME::shutdownHostFactory(jvxApiString* errorMessage, 
 
 jvxErrorType
 JVX_APP_FACTORY_HOST_CLASSNAME::boot_configure(jvxApiString* errorMessage, AYF::IjvxCommandLine* commLine, 
-	IjvxReport* report_ptr, IjvxReportOnConfig* report_on_config_ptr, IjvxReportStateSwitch* report_on_state_switch_ptr, jvxHandle* context)
+	AYF::IjvxReport* report_ptr, AYF::IjvxReportOnConfig* report_on_config_ptr, AYF::IjvxReportStateSwitch* report_on_state_switch_ptr, jvxHandle* context)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxErrorType resL = JVX_NO_ERROR;

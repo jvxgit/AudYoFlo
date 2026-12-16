@@ -8,7 +8,7 @@ public:
 
 };
 
-JVX_INTERFACE IjvxDirectMixerControlClient: public IjvxPropertyExtender
+JVX_INTERFACE IjvxDirectMixerControlClient: public AYF::IjvxPropertyExtender
 {
 public:
 	virtual ~IjvxDirectMixerControlClient() {};

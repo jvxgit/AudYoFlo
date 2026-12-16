@@ -4,7 +4,7 @@
 #include "mainCentral_hostfactory_ww.h"
 
 class mainCentral_hostfactory_ww_http : public mainCentral_hostfactory_ww, 
-	public IjvxAccessProperties_delayed_report, 
+	public AYF::IjvxAccessProperties_delayed_report, 
 	public jvxWebSocket_properties_report
 {
 
@@ -36,7 +36,7 @@ protected:
 	void clear_slots_http(jvxComponentIdentification tp);
 
 	jvxErrorType trigger_transfer_simple_property(
-		IjvxAccessProperties* propRef, jvxSize uniqueId_app, 
+		AYF::IjvxAccessProperties* propRef, jvxSize uniqueId_app, 
 		jvxBool do_set,
 		jvxHandle* fld_ptr, jvxSize fld_sz,
 		jvxDataFormat fld_form, jvxBool fld_content_only,
@@ -45,14 +45,14 @@ protected:
 
 	jvxErrorType complete_transfer_simple_property(
 			jvxSize uniqueId_http,
-			IjvxAccessProperties* propRef, jvxSize appUid, jvxBool do_set,
+			AYF::IjvxAccessProperties* propRef, jvxSize appUid, jvxBool do_set,
 			jvxHandle* fld_ptr, jvxSize fld_sz,
 			jvxDataFormat fld_form, jvxBool fld_content_only,
 			const char* fld_descror, 
 		jvxBool binList = false, jvxContext* ctxt = NULL);
 
-	jvxErrorType trigger_transfer_property_list(IjvxAccessProperties* propRef, jvxSize appUid, const char* wildcard = "/*");
-	jvxErrorType complete_transfer_property_list(jvxSize uniqueId_http, IjvxAccessProperties* propRef, const char* wildcard = "/*");
+	jvxErrorType trigger_transfer_property_list(AYF::IjvxAccessProperties* propRef, jvxSize appUid, const char* wildcard = "/*");
+	jvxErrorType complete_transfer_property_list(jvxSize uniqueId_http, AYF::IjvxAccessProperties* propRef, const char* wildcard = "/*");
 
 public:
 

@@ -14,7 +14,7 @@
 { \
 	AYF::jvxOneConnectorTask theTask; \
 	AYF::jvxOneConnectorDefine theConnector; \
-	theConnector.assocMaster = static_cast<IjvxConnectionMaster*>(master); \
+	theConnector.assocMaster = static_cast<AYF::IjvxConnectionMaster*>(master); \
 	/* Add the secondary plugs which are linked to the master functionality. */ \
 	theConnector.idCon = id; \
 	theConnector.nmConnector = nm; \
@@ -104,7 +104,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION test_connect_icon_ntask(jvxLinkDataDescriptor* theData_in, jvxLinkDataDescriptor* theData_out,
 		jvxSize idCtxt, CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION test_connect_ocon_ntask(jvxLinkDataDescriptor* theData_out,
-		jvxSize idCtxt, IjvxInputConnector* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
+		jvxSize idCtxt, AYF::IjvxInputConnector* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION prepare_connect_icon_ntask(jvxLinkDataDescriptor* theData_in, jvxLinkDataDescriptor* theData_out,
 		jvxSize idCtxt, CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION postprocess_connect_icon_ntask(jvxLinkDataDescriptor* theData_in, jvxLinkDataDescriptor* theData_out,
@@ -121,7 +121,7 @@ public:
 		jvxSize idCtxt, CjvxOutputConnectorNtask* refto, jvxSize mt_mask, jvxSize idx_stage)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION process_buffers_ocon_ntask(jvxSize idCtxt, jvxSize mt_mask, jvxSize idx_stage) override;
 
-	jvxErrorType inform_chain_test(IjvxInputConnector* icon);
+	jvxErrorType inform_chain_test(AYF::IjvxInputConnector* icon);
 
 	virtual jvxErrorType prepare_connect_icon_ntask_core(jvxLinkDataDescriptor* theData_in, jvxLinkDataDescriptor* theData_out, jvxSize idCtxt,
 		CjvxOutputConnectorNtask* refto, jvxBool& zeroCopyBuffering_rt, buffer_cfg& cfg_buffer, jvxSize id_task JVX_CONNECTION_FEEDBACK_TYPE_A(fdb));

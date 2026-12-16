@@ -10,7 +10,7 @@
 
 typedef ayfInitParamStruct CayfComponentLibContainer_audioParams;
 
-class CayfComponentLibContainer: public IjvxExternalModuleFactory
+class CayfComponentLibContainer: public AYF::IjvxExternalModuleFactory
 {
 	friend class CayfComponentLib;
 
@@ -52,8 +52,8 @@ public:
 		void_pvoid_callback ptr_callback_on_start = NULL, void* prv_callback_on_start = NULL);
 	jvxErrorType stopBinding();
 
-	jvxErrorType startBindingInner(IjvxHost* hostRef = nullptr);
-	jvxErrorType stopBindingInner(IjvxHost* hostRef = nullptr);
+	jvxErrorType startBindingInner(AYF::IjvxHost* hostRef = nullptr);
+	jvxErrorType stopBindingInner(AYF::IjvxHost* hostRef = nullptr);
 
 	jvxErrorType triggerStart();
 	jvxErrorType triggerStop();

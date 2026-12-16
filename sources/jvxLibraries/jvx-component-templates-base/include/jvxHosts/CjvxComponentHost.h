@@ -9,7 +9,7 @@ namespace AYF {
 class CjvxComponentHost: public CjvxHostTypeHandler
 {
 protected:
-	IjvxDataConnections* datConns = nullptr;
+	AYF::IjvxDataConnections* datConns = nullptr;
 	AYF::IjvxUniqueId* uIdInst = nullptr;
 	AYF::IjvxHiddenInterface* hIfRef = nullptr;
 	AYF::IjvxObject* myObjectRef_ = nullptr;
@@ -83,8 +83,8 @@ public:
 	jvxErrorType _return_object_selected_component(const jvxComponentIdentification& tp, AYF::IjvxObject* theObj);
 
 	// Virtual abstract functions to embed part of the code
-	virtual jvxErrorType connection_factory_to_be_added(jvxComponentIdentification tp_activated, IjvxConnectorFactory* add_this, IjvxConnectionMasterFactory* and_this) = 0;
-	virtual jvxErrorType connection_factory_to_be_removed(jvxComponentIdentification tp_activated, IjvxConnectorFactory* rem_this, IjvxConnectionMasterFactory* and_this) = 0;
+	virtual jvxErrorType connection_factory_to_be_added(jvxComponentIdentification tp_activated, AYF::IjvxConnectorFactory* add_this, AYF::IjvxConnectionMasterFactory* and_this) = 0;
+	virtual jvxErrorType connection_factory_to_be_removed(jvxComponentIdentification tp_activated, AYF::IjvxConnectorFactory* rem_this, AYF::IjvxConnectionMasterFactory* and_this) = 0;
 	virtual jvxErrorType prerun_stateswitch(jvxStateSwitch ss, jvxComponentIdentification tp) = 0;
 	virtual jvxErrorType postrun_stateswitch(jvxStateSwitch ss, jvxComponentIdentification tp, jvxErrorType res) = 0;
 	virtual jvxState myState() = 0;
@@ -112,14 +112,14 @@ public:
 		jvxComponentIdentification& tp);
 
 	static jvxErrorType static_local_select(AYF::IjvxHiddenInterface* theHinterface,
-		IjvxCoreStateMachine* theObjectSm,
+		AYF::IjvxCoreStateMachine* theObjectSm,
 		AYF::IjvxObject* theObject,
 		const jvxComponentIdentification& tpId,
 		AYF::IjvxObject* theOwner);
 
 	static jvxErrorType static_local_unselect(AYF::IjvxHiddenInterface* theHinterface,
 		AYF::IjvxObject* theObject, const jvxComponentIdentification& tpIdOld,
-		IjvxCoreStateMachine* theObjectSm, jvxComponentType tpRemapped = JVX_COMPONENT_UNKNOWN);
+		AYF::IjvxCoreStateMachine* theObjectSm, jvxComponentType tpRemapped = JVX_COMPONENT_UNKNOWN);
 };
 
 

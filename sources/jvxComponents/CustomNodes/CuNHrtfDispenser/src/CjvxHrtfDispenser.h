@@ -6,7 +6,7 @@
 #include "pcg_exports_node.h"
 
 class CjvxHrtfDispenser : public AYF::CjvxNodeBase, public genHrtfDispenser_node,
-	public IjvxPropertyExtender
+	public AYF::IjvxPropertyExtender
 {
 public:
 	JVX_CALLINGCONVENTION CjvxHrtfDispenser(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE);

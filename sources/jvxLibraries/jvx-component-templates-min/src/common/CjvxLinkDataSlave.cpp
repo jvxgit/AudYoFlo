@@ -15,7 +15,7 @@ private:
 protected:
 	struct
 	{
-		IjvxDataProcessor* data_processor;
+		AYF::IjvxDataProcessor* data_processor;
 		AYF::IjvxObject* object;
 		IjvxLinkDataSlave* meSlave;
 		jvxStatusLinkDataSlave myState;
@@ -33,7 +33,7 @@ protected:
 	{
 	};
 	
-	jvxErrorType lds_activate(IjvxDataProcessor* theDataProc, AYF::IjvxObject* theObjRef, IjvxLinkDataSlave* meSlave)
+	jvxErrorType lds_activate(AYF::IjvxDataProcessor* theDataProc, AYF::IjvxObject* theObjRef, IjvxLinkDataSlave* meSlave)
 	{
 		jvxErrorType res = JVX_NO_ERROR;
 		_common_set_ldslave.data_processor = theDataProc;

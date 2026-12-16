@@ -13,30 +13,30 @@
 
 #ifdef JVX_INTERFACE_SUPPORT_SEQUENCER_CONTROL
 		case JVX_INTERFACE_SEQUENCERCONTROL:
-			*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxSequencerControl*>(this));
+			*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxSequencerControl*>(this));
 			break;
 #endif
 
 #ifdef JVX_INTERFACE_SUPPORT_CONFIGURATION
 		case JVX_INTERFACE_CONFIGURATION:
-			*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxConfiguration*>(this));
+			*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfiguration*>(this));
 			break;
 #endif
 
 #ifdef JVX_INTERFACE_SUPPORT_CONFIGURATION_DONE
 		case JVX_INTERFACE_CONFIGURATION_DONE:
-			*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxConfigurationDone*>(this));
+			*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfigurationDone*>(this));
 			break;
 #endif
 
 #ifdef JVX_INTERFACE_SUPPORT_CONNECTOR_FACTORY
 		case JVX_INTERFACE_CONNECTOR_FACTORY:
-			*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxConnectorFactory*>(this));
+			*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConnectorFactory*>(this));
 			break;
 #endif
 #ifdef JVX_INTERFACE_SUPPORT_CONNECTOR_MASTER_FACTORY
 		case JVX_INTERFACE_CONNECTOR_MASTER_FACTORY:
-			*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxConnectionMasterFactory*>(this));
+			*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConnectionMasterFactory*>(this));
 			break;
 #endif
 
@@ -48,7 +48,7 @@
 
 #ifdef JVX_INTERFACE_SUPPORT_MANIPULATE
 		case JVX_INTERFACE_MANIPULATE:
-			*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxManipulate*>(this));
+			*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxManipulate*>(this));
 			break;
 #endif
 
@@ -83,7 +83,7 @@
 
 #ifdef JVX_INTERFACE_SUPPORT_SEQUENCER_CONTROL
 		case JVX_INTERFACE_SEQUENCERCONTROL:
-			if(hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxSequencerControl*>(this)))
+			if(hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxSequencerControl*>(this)))
 			{
 				res = JVX_NO_ERROR;
 			}
@@ -97,7 +97,7 @@
 
 #ifdef JVX_INTERFACE_SUPPORT_CONFIGURATION
 		case JVX_INTERFACE_CONFIGURATION:
-			if(hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxConfiguration*>(this)))
+			if(hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfiguration*>(this)))
 			{
 				res = JVX_NO_ERROR;
 			}
@@ -110,7 +110,7 @@
 
 #ifdef JVX_INTERFACE_SUPPORT_CONFIGURATION_DONE
 		case JVX_INTERFACE_CONFIGURATION_DONE:
-			if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxConfigurationDone*>(this)))
+			if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfigurationDone*>(this)))
 			{
 				res = JVX_NO_ERROR;
 			}
@@ -123,7 +123,7 @@
 
 #ifdef JVX_INTERFACE_SUPPORT_CONNECTOR_FACTORY
 		case JVX_INTERFACE_CONNECTOR_FACTORY:
-			if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxConnectorFactory*>(this)))
+			if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConnectorFactory*>(this)))
 			{
 				res = JVX_NO_ERROR;
 			}
@@ -135,7 +135,7 @@
 #endif
 #ifdef JVX_INTERFACE_SUPPORT_CONNECTOR_MASTER_FACTORY
 		case JVX_INTERFACE_CONNECTOR_MASTER_FACTORY:
-			if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxConnectionMasterFactory*>(this)))
+			if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConnectionMasterFactory*>(this)))
 			{
 				res = JVX_NO_ERROR;
 			}
@@ -161,7 +161,7 @@
 
 #ifdef JVX_INTERFACE_SUPPORT_MANIPULATE
 		case JVX_INTERFACE_MANIPULATE:
-			if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxManipulate*>(this)))
+			if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxManipulate*>(this)))
 			{
 				res = JVX_NO_ERROR;
 			}

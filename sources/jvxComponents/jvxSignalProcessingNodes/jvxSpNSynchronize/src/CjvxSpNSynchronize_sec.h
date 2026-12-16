@@ -28,8 +28,8 @@ class CjvxSpNSynchronize_sec:
 	public AYF::CjvxSingleInputConnector, public AYF::CjvxSingleOutputConnector,
 	public AYF::CjvxSingleConnector_report<AYF::CjvxSingleInputConnector>,
 	public AYF::CjvxSingleConnector_report<AYF::CjvxSingleOutputConnector>,
-	public IjvxConnectionMaster, public AYF::CjvxConnectionMaster,
-	public IjvxConnectionMasterFactory, public AYF::CjvxConnectionMasterFactory
+	public AYF::IjvxConnectionMaster, public AYF::CjvxConnectionMaster,
+	public AYF::IjvxConnectionMasterFactory, public AYF::CjvxConnectionMasterFactory
 {
 	friend class CjvxSpNSynchronize;
 protected:

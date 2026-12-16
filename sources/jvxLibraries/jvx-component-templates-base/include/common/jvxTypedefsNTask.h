@@ -7,7 +7,7 @@ struct jvxOneConnectorDefine
 	{
 		jvxSize idCon;
 		std::string nmConnector;
-		IjvxConnectionMaster* assocMaster;
+		AYF::IjvxConnectionMaster* assocMaster;
 
 		jvxOneConnectorDefine()
 		{

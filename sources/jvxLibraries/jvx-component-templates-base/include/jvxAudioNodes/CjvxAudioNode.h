@@ -9,7 +9,7 @@
 namespace AYF {
 
 class CjvxAudioNode:
-	public IjvxDataProcessor, public CjvxDataProcessor,
+	public AYF::IjvxDataProcessor, public CjvxDataProcessor,
 	public CjvxAudioNodeBase
 {
 protected:
@@ -28,7 +28,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION postprocess()override;
 
 	// ===================================================================================================
-	// Interface IjvxDataProcessor
+	// Interface AYF::IjvxDataProcessor
 	// ===================================================================================================
 #ifdef ACCEPT_ONLY_ACCEPT_MATCH_DATA_STRUCT_INPUT
 #pragma error ACCEPT_ONLY_ACCEPT_MATCH_DATA_STRUCT_INPUT

@@ -7,7 +7,7 @@ namespace AYF {
 CjvxNodeBase1io::CjvxNodeBase1io(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) : 
 	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
 {
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxNode*>(this));
 	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 	_common_set.theInterfaceFactory = static_cast<AYF::IjvxInterfaceFactory*>(this);
@@ -51,7 +51,7 @@ CjvxNodeBase1io::reportRequestTestChainMaster()
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSize processId = JVX_SIZE_UNSELECTED;
-	IjvxDataConnectionCommon* dataConn = NULL;
+	AYF::IjvxDataConnectionCommon* dataConn = NULL;
 
 	// Inform the secondary chain to be updated
 	this->associated_connection_icon(&dataConn);
@@ -290,7 +290,7 @@ CjvxNodeBase1io::inform_chain_test(jvxBool oldMethod)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSize processId = JVX_SIZE_UNSELECTED;
-	IjvxDataConnectionCommon* dataConn = NULL;
+	AYF::IjvxDataConnectionCommon* dataConn = NULL;
 
 	// Inform the secondary chain to be updated
 	associated_connection_icon(&dataConn);
@@ -568,13 +568,13 @@ CjvxNodeBase1io::activate_connectors()
 #define JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS((1), (2), (3), (4), (5)) \
 	{ 
 		oneOutputConnectorElement newElmOut; 
-		newElmOut.theConnector = static_cast<IjvxOutputConnectorSelect*>(this); 		
+		newElmOut.theConnector = static_cast<AYF::IjvxOutputConnectorSelect*>(this); 		
 		_common_set_conn_factory.input_connectors[newElmIn.theConnector] = newElmIn; 
 		_common_set_conn_factory.output_connectors[newElmOut.theConnector] = newElmOut; 
 		CjvxInputOutputConnector::lds_activate((1), (2), 
-			static_cast<IjvxConnectorFactory*>(this), (4), 
-			(3), static_cast<IjvxInputConnector*>(this), 
-			static_cast<IjvxOutputConnector*>(this)); 
+			static_cast<AYF::IjvxConnectorFactory*>(this), (4), 
+			(3), static_cast<AYF::IjvxInputConnector*>(this), 
+			static_cast<AYF::IjvxOutputConnector*>(this)); 
 		CjvxConnectorFactory::_activate_factory((2)); 
 	}
 #endif

@@ -21,14 +21,14 @@ class myCentralWidget: public mainCentral_host_ww, public AYF::IjvxQtSpecificWid
 private:
 
 	AYF::IjvxQtSpecificHWidget* myWidgetAudioSpectrum;
-	IjvxAccessProperties* thePropRef_analyze = nullptr;
+	AYF::IjvxAccessProperties* thePropRef_analyze = nullptr;
 	std::string tag_analyze;
 
-	std::map<jvxComponentIdentification, IjvxAccessProperties*> thePropRefs_algo;
-	std::map<jvxComponentIdentification, IjvxAccessProperties*> thePropRefs_vid;
+	std::map<jvxComponentIdentification, AYF::IjvxAccessProperties*> thePropRefs_algo;
+	std::map<jvxComponentIdentification, AYF::IjvxAccessProperties*> thePropRefs_vid;
 
 	IjvxQtOpenGlVideoWidget* myWidgetVideoSignal;
-	IjvxAccessProperties* thePropRef_vid = nullptr;
+	AYF::IjvxAccessProperties* thePropRef_vid = nullptr;
 	// std::string tag_analyze;
 
 
@@ -41,11 +41,11 @@ public:
 	myCentralWidget(QWidget* parent): mainCentral_host_ww(parent){};
 	~myCentralWidget(){};
 
-	virtual void init_submodule(IjvxHost* theHost)override; 
+	virtual void init_submodule(AYF::IjvxHost* theHost)override; 
 	virtual void terminate_submodule()override;
 
-	virtual void inform_active(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)override;
-	virtual void inform_inactive(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)override;
+	virtual void inform_active(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)override;
+	virtual void inform_inactive(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)override;
 
 	virtual void inform_sequencer_about_to_start()override;
 	virtual void inform_sequencer_stopped()override;

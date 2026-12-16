@@ -39,7 +39,7 @@ public:
 		std::string descr_legend;
 		std::string descr_xaxis_data;
 		std::string descr_xaxis_title;
-		IjvxAccessProperties* theProps;
+		AYF::IjvxAccessProperties* theProps;
 	} configurePropertyInterface;
 
 	Q_OBJECT

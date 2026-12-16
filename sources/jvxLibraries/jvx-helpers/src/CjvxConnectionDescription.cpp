@@ -15,7 +15,7 @@ CjvxConnectionDescription::CjvxConnectionDescription()
 jvxErrorType 
 CjvxConnectionDescription::create_process_group_from_description(
 	jvxBool isProcess, 
-	IjvxDataConnections* allConnections, 
+	AYF::IjvxDataConnections* allConnections, 
 	jvxSize ruleId,
 	jvxBool preventStoreConfig,
 	jvxBool interceptors, 
@@ -32,9 +32,9 @@ CjvxConnectionDescription::create_process_group_from_description(
 	// =================================================================
 	jvxSize numMaFac = 0;
 	jvxSize i;
-	IjvxConnectionMasterFactory* theMasFac = NULL;
-	IjvxConnectionMaster* mas = NULL;
-	IjvxDataConnectionProcess* refP = NULL;
+	AYF::IjvxConnectionMasterFactory* theMasFac = NULL;
+	AYF::IjvxConnectionMaster* mas = NULL;
+	AYF::IjvxDataConnectionProcess* refP = NULL;
 
 	std::string txt;
 
@@ -163,9 +163,9 @@ CjvxConnectionDescription::create_process_group_from_description(
 		jvxSize out_ocon_id = JVX_SIZE_UNSELECTED;
 
 		jvxSize numConFac = 0;
-		IjvxConnectorFactory* theConFac = NULL;
-		IjvxOutputConnectorSelect* ocons = NULL;
-		IjvxInputConnectorSelect* icons = NULL;
+		AYF::IjvxConnectorFactory* theConFac = NULL;
+		AYF::IjvxOutputConnectorSelect* ocons = NULL;
+		AYF::IjvxInputConnectorSelect* icons = NULL;
 		jvxSize numOc = 0;
 		jvxSize numIc = 0;
 
@@ -206,7 +206,7 @@ CjvxConnectionDescription::create_process_group_from_description(
 				ocons->descriptor_connector(&ttmp);
 				if (ttmp.std_str() == elm->from.connector_name)
 				{
-					IjvxOutputConnector* ocon = ocons->reference_ocon();
+					AYF::IjvxOutputConnector* ocon = ocons->reference_ocon();
 					if (ocon && (ocon->available_to_connect_ocon() == JVX_NO_ERROR))
 					{
 						out_ocon_id = i;
@@ -302,7 +302,7 @@ CjvxConnectionDescription::create_process_group_from_description(
 				icons->descriptor_connector(&ttmp);
 				if (ttmp.std_str() == elm->to.connector_name)
 				{
-					IjvxInputConnector* icon = icons->reference_icon();
+					AYF::IjvxInputConnector* icon = icons->reference_icon();
 					if (icon && (icon->available_to_connect_icon() == JVX_NO_ERROR))
 					{
 						in_icon_id = i;
@@ -361,7 +361,7 @@ CjvxConnectionDescription::create_process_group_from_description(
 	if (isProcess)
 	{
 		jvxSize cnt = 0;
-		IjvxDataConnectionProcess* theProcess = NULL;
+		AYF::IjvxDataConnectionProcess* theProcess = NULL;
 		jvxErrorType resL = JVX_NO_ERROR;
 		while (1)
 		{
@@ -443,7 +443,7 @@ CjvxConnectionDescription::create_process_group_from_description(
 	}
 	else
 	{
-		IjvxDataConnectionGroup* theGroup = NULL;
+		AYF::IjvxDataConnectionGroup* theGroup = NULL;
 
 		// Here, we have all information prepared, go and connect the description
 		jvxErrorType resL = allConnections->create_connection_group(process_name.c_str(), &uId, process_description.c_str(), verbose_mode);

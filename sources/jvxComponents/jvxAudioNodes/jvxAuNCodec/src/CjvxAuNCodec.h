@@ -37,8 +37,8 @@ private:
 
 	typedef struct
 	{
-		IjvxDataProcessor* theEncDp;
-		IjvxDataProcessor* theDecDp;
+		AYF::IjvxDataProcessor* theEncDp;
+		AYF::IjvxDataProcessor* theDecDp;
 	} myActiveMods;
 
 	struct oneConnectionLane

@@ -42,7 +42,7 @@ jvxMeasureControl::getMyQWidget(QWidget** retWidget, jvxSize id)
 // =====================================================================
 
 void
-jvxMeasureControl::init(IjvxHost* theHost, jvxCBitField mode,
+jvxMeasureControl::init(AYF::IjvxHost* theHost, jvxCBitField mode,
 	jvxHandle* specPtr, AYF::IjvxQtSpecificWidget_report* bwd)
 {
 	jvxSize i;
@@ -234,7 +234,7 @@ jvxMeasureControl::return_sub_interface(jvxQtInterfaceType ifTp, jvxHandle* hdl)
 // =====================================================================
 
 jvxErrorType
-jvxMeasureControl::addPropertyReference(IjvxAccessProperties* propRefArg, const std::string& prefixArg, const std::string& identArg)
+jvxMeasureControl::addPropertyReference(AYF::IjvxAccessProperties* propRefArg, const std::string& prefixArg, const std::string& identArg)
 {
 	if (identArg == "jvxAuNMeasure")
 	{
@@ -280,7 +280,7 @@ jvxMeasureControl::addPropertyReference(IjvxAccessProperties* propRefArg, const 
 }
 
 jvxErrorType
-jvxMeasureControl::removePropertyReference(IjvxAccessProperties* propRefIn)
+jvxMeasureControl::removePropertyReference(AYF::IjvxAccessProperties* propRefIn)
 {
 	if (propRefMeasure == propRefIn)
 	{
@@ -362,7 +362,7 @@ jvxMeasureControl::setWidgetWrapperReportReference(IjvxQtSaWidgetWrapper_report*
 }
 
 jvxErrorType
-jvxMeasureControl::registerConfigExtensions(IjvxConfigurationExtender* cfgExt)
+jvxMeasureControl::registerConfigExtensions(AYF::IjvxConfigurationExtender* cfgExt)
 {
 	auto elm = allSubWidgets.begin();
 	for (; elm != allSubWidgets.end(); elm++)
@@ -377,13 +377,13 @@ jvxMeasureControl::registerConfigExtensions(IjvxConfigurationExtender* cfgExt)
 		}
 	}
 
-	cfgExt->register_extension(static_cast<IjvxConfigurationExtender_report*>(this), "WHISTLE2_MAIN");
+	cfgExt->register_extension(static_cast<AYF::IjvxConfigurationExtender_report*>(this), "WHISTLE2_MAIN");
 
 	return JVX_NO_ERROR;
 }
 
 jvxErrorType
-jvxMeasureControl::unregisterConfigExtensions(IjvxConfigurationExtender* cfgExt)
+jvxMeasureControl::unregisterConfigExtensions(AYF::IjvxConfigurationExtender* cfgExt)
 {
 	auto elm = allSubWidgets.begin();
 	for (; elm != allSubWidgets.end(); elm++)

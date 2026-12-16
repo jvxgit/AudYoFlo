@@ -19,14 +19,14 @@ Format YUY2 422: https://en.wikipedia.org/wiki/YUV
 
 namespace AYF {
 
-class CjvxVideoDevice: public IjvxDevice, public CjvxDevice, public CjvxObject, 
+class CjvxVideoDevice: public AYF::IjvxDevice, public CjvxDevice, public CjvxObject, 
 	public AYF::IjvxProperties, public CjvxProperties,
-	public IjvxSequencerControl, public CjvxSequencerControl,
-	public IjvxConfiguration,
-	public IjvxConnectorFactory, public CjvxConnectorFactory,
-	public IjvxInputConnector, public IjvxOutputConnector, public CjvxInputOutputConnector,
-	public IjvxConnectionMaster, public CjvxConnectionMaster,
-	public IjvxConnectionMasterFactory, public CjvxConnectionMasterFactory,
+	public AYF::IjvxSequencerControl, public CjvxSequencerControl,
+	public AYF::IjvxConfiguration,
+	public AYF::IjvxConnectorFactory, public CjvxConnectorFactory,
+	public AYF::IjvxInputConnector, public AYF::IjvxOutputConnector, public CjvxInputOutputConnector,
+	public AYF::IjvxConnectionMaster, public CjvxConnectionMaster,
+	public AYF::IjvxConnectionMasterFactory, public CjvxConnectionMasterFactory,
 	public CjvxVideoDevice_genpcg
 {
 protected:
@@ -81,7 +81,7 @@ public:
 		const jvx::propertyAddress::IjvxPropertyAddress& ident,
 		const jvx::propertyDetail::CjvxTranferDetail& detail)override;
 
-	// Interface IjvxConfiguration
+	// Interface AYF::IjvxConfiguration
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf,
 		AYF::IjvxConfigProcessor* processor,

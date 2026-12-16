@@ -24,8 +24,8 @@ protected:
 	CjvxNegotiate_input neg_secondary_input;
 	CjvxNegotiate_output neg_secondary_output;
 
-	IjvxInputConnector* sec_input;
-	IjvxInputConnector* pri_input;
+	AYF::IjvxInputConnector* sec_input;
+	AYF::IjvxInputConnector* pri_input;
 
 	buffer_cfg cfg_sec_buffer;
 	jvxBool sec_zeroCopyBuffering_rt;
@@ -60,7 +60,7 @@ public:
 		CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 
 	virtual jvxErrorType test_connect_ocon_ntask(jvxLinkDataDescriptor* theData_out, jvxSize idCtxt,
-		IjvxInputConnector* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
+		AYF::IjvxInputConnector* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION prepare_connect_icon_ntask(jvxLinkDataDescriptor* theData_in, jvxLinkDataDescriptor* theData_out, jvxSize idCtxt,
 		CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;

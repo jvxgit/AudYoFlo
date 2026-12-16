@@ -8,7 +8,7 @@ JVX_PROCESSINGNODE_CLASSNAME::JVX_PROCESSINGNODE_CLASSNAME(JVX_CONSTRUCTOR_ARGUM
 	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_SIGNAL_PROCESSING_NODE);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxNode*>(this));
 	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	_common_spec_proc_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 

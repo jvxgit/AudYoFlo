@@ -211,10 +211,10 @@ public:
 	jvxErrorType _get_section_visible(jvxSize sectionId, jvxBool* isVisible);
 
 	jvxErrorType _get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, 
-		IjvxHost* theHost, getConfigurationPrivateData theCallback, std::string postfixMainSection);
+		AYF::IjvxHost* theHost, getConfigurationPrivateData theCallback, std::string postfixMainSection);
 
 	jvxErrorType _put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, 
-		IjvxHost* theHost, const char* fName, int lineno, std::vector<std::string>& warnings, putConfigurationPrivateData putConfig, std::string postfixMainSection);
+		AYF::IjvxHost* theHost, const char* fName, int lineno, std::vector<std::string>& warnings, putConfigurationPrivateData putConfig, std::string postfixMainSection);
 	
 };
 

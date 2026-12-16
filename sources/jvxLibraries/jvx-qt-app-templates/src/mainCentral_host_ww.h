@@ -16,7 +16,7 @@ public:
 
 	mainCentral_host_ww(QWidget* parent);
 
-	void init_submodule(IjvxHost* theHost)override;
+	void init_submodule(AYF::IjvxHost* theHost)override;
 	virtual jvxErrorType reportPropertySet(const char* tag, const char* descror, jvxSize groupid, jvxErrorType res) override;
 	virtual jvxErrorType reportAllPropertiesAssociateComplete(const char* tag) override;
 	virtual jvxErrorType reportPropertyGet(const char *, const char *, jvxHandle *, jvxSize, jvxSize, jvxDataFormat, jvxErrorType res) override;

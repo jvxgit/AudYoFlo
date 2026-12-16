@@ -11,7 +11,7 @@ ayfHrtfDispenser::~ayfHrtfDispenser()
 }
 
 // ==============================================================================
-// IjvxPropertyExtender
+// AYF::IjvxPropertyExtender
 // ==============================================================================
 
 jvxErrorType ayfHrtfDispenser::supports_prop_extender_type(jvxPropertyExtenderType tp)

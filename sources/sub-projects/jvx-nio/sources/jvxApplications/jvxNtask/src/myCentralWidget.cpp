@@ -16,7 +16,7 @@ myCentralWidget::myCentralWidget(QWidget* parent) : mainCentral_host_ww(parent)
 
 
 void
-myCentralWidget::init_submodule(IjvxHost* theHost)
+myCentralWidget::init_submodule(AYF::IjvxHost* theHost)
 {
 	this->setupUi(this);
 	mainCentral_host_ww::init_submodule(theHost);
@@ -34,7 +34,7 @@ myCentralWidget::terminate_submodule()
 }
 
 void
-myCentralWidget::inform_active(const jvxComponentIdentification& tp, IjvxAccessProperties* propRef)
+myCentralWidget::inform_active(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* propRef)
 {
 	mainCentral_host_ww::inform_active(tp, propRef);
 	JVX_MAIN_CENTRAL_TREE_WIDGET_ACTIVE(propRef, propertyTreeWidget);
@@ -42,7 +42,7 @@ myCentralWidget::inform_active(const jvxComponentIdentification& tp, IjvxAccessP
 
 
 void 
-myCentralWidget::inform_inactive(const jvxComponentIdentification& tp, IjvxAccessProperties* propRef)
+myCentralWidget::inform_inactive(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* propRef)
 {
 	JVX_MAIN_CENTRAL_TREE_WIDGET_INACTIVE(propRef, propertyTreeWidget);
 	// Must follow, not precede!

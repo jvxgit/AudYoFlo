@@ -84,7 +84,7 @@ public:
 	
 	~mainWindow_UiExtension_common() {};
 
-	virtual void init_extend_specific_widgets(IjvxMainWindowControl* ctrl, AYF::IjvxQtSpecificWidget_report* rep_spec_widgets) = 0;
+	virtual void init_extend_specific_widgets(AYF::IjvxMainWindowControl* ctrl, AYF::IjvxQtSpecificWidget_report* rep_spec_widgets) = 0;
 
 	virtual void terminate_extend_specific_widgets() = 0;
 
@@ -96,13 +96,13 @@ public:
 
 	virtual void inform_about_to_shutdown() = 0;
 
-	virtual void inform_select(const jvxComponentIdentification& tp, IjvxAccessProperties* propRef) = 0;
+	virtual void inform_select(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* propRef) = 0;
 
-	virtual void inform_active(const jvxComponentIdentification& tp, IjvxAccessProperties* propRef) = 0;
+	virtual void inform_active(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* propRef) = 0;
 
-	virtual void inform_inactive(const jvxComponentIdentification& tp, IjvxAccessProperties* propRef) = 0;
+	virtual void inform_inactive(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* propRef) = 0;
 
-	virtual void inform_unselect(const jvxComponentIdentification& tp, IjvxAccessProperties* propRef) = 0;
+	virtual void inform_unselect(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* propRef) = 0;
 
 	virtual void inform_sequencer_about_to_start() = 0;
 
@@ -159,7 +159,7 @@ public:
 	mainWindow_UiExtension_hostfactory() {};
 	virtual ~mainWindow_UiExtension_hostfactory() {};
 
-	virtual void init_submodule(IjvxFactoryHost* theHost) = 0;
+	virtual void init_submodule(AYF::IjvxFactoryHost* theHost) = 0;
 
 };
 
@@ -171,7 +171,7 @@ JVX_INTERFACE mainWindow_UiExtension_host: public mainWindow_UiExtension_common
 public:
 	mainWindow_UiExtension_host(){};
 	virtual ~mainWindow_UiExtension_host(){};
-	virtual void init_submodule(IjvxHost* theHost) = 0;
+	virtual void init_submodule(AYF::IjvxHost* theHost) = 0;
 	virtual void get_reference_feature(jvxHandle** priv) = 0;
 };
 

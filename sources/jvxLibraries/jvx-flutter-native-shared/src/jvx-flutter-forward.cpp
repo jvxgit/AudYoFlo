@@ -17,7 +17,7 @@ extern "C"
 		return JVX_ERROR_INVALID_SETTING;
 	}
 
-	jvxErrorType jvx_default_connection_rules_add(IjvxDataConnections* theDataConnectionDefRule)
+	jvxErrorType jvx_default_connection_rules_add(AYF::IjvxDataConnections* theDataConnectionDefRule)
 	{
 		if (func_pointer_reference)
 		{
@@ -53,7 +53,7 @@ extern "C"
 		return JVX_ERROR_INVALID_SETTING;
 	}
 
-	jvxErrorType jvx_default_sequence_add(IjvxSequencer* theSeq)
+	jvxErrorType jvx_default_sequence_add(AYF::IjvxSequencer* theSeq)
 	{
 		if (func_pointer_reference)
 		{

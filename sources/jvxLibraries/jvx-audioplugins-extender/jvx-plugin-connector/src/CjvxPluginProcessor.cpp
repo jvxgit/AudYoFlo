@@ -15,7 +15,7 @@
  *  The following must be static instances since multiple objects share the access
  */
 static AYF::IjvxObject* objHost = nullptr; // jvxHMin_init
-static IjvxFactoryHost* facHost = nullptr;
+static AYF::IjvxFactoryHost* facHost = nullptr;
 static std::vector<oneAddedStaticComponent> addedStaticObjects;
 
 /*******************************************************************/
@@ -641,7 +641,7 @@ CjvxPluginProcessor::getConfiguration(std::string& txtOut)
 		{
 			for (const oneComponentDescriptor& cp: registeredComponents)
 			{
-				IjvxConfiguration* locCfg = reqInterface<IjvxConfiguration>(cp.theNode);
+				AYF::IjvxConfiguration* locCfg = reqInterface<AYF::IjvxConfiguration>(cp.theNode);
 				if (locCfg)
 				{
 					jvxConfigData* locSec = nullptr;
@@ -689,7 +689,7 @@ CjvxPluginProcessor::putConfiguration(const std::string& txtOut)
 			{
 				for (const oneComponentDescriptor& cp : registeredComponents)
 				{
-					IjvxConfiguration* locCfg = reqInterface<IjvxConfiguration>(cp.theNode);
+					AYF::IjvxConfiguration* locCfg = reqInterface<AYF::IjvxConfiguration>(cp.theNode);
 					if (locCfg)
 					{
 						jvxConfigData* locSec = nullptr;

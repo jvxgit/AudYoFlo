@@ -76,7 +76,7 @@ CjvxNetworkTechnology::activate()
 	if(res == JVX_NO_ERROR)
 	{
 		init_tc(_common_set_min.theHostRef);
-		put_configuration_tc(static_cast<IjvxConfiguration*>(this), _common_set_min.theDescription.c_str());
+		put_configuration_tc(static_cast<AYF::IjvxConfiguration*>(this), _common_set_min.theDescription.c_str());
 
 		if(jvx_bitTest(genNetworkMaster_technology::integrateiplink.properties_sockets.socketTypeSelection.value.selection(), cnt))
 		{
@@ -124,7 +124,7 @@ jvxErrorType
 	jvxErrorType res = _pre_check_deactivate();
 	if(res == JVX_NO_ERROR)
 	{
-		get_configuration_tc(static_cast<IjvxConfiguration*>(this), _common_set_min.theDescription.c_str());
+		get_configuration_tc(static_cast<AYF::IjvxConfiguration*>(this), _common_set_min.theDescription.c_str());
 
 		terminate_tc();
 

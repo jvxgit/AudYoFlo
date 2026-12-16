@@ -70,8 +70,8 @@ class myCentralWidget: public mainCentral_host_ww, public Ui::Form_myMainWidget
 {
 private:
 	CjvxMyGlWidget *openGLWidget;
-	IjvxAccessProperties* thePropRef_aun;
-	IjvxAccessProperties* thePropRef_vin;
+	AYF::IjvxAccessProperties* thePropRef_aun;
+	AYF::IjvxAccessProperties* thePropRef_vin;
 
 	ayfGlPropertyConnectCongig glCfg;
 
@@ -94,11 +94,11 @@ public:
 	};
 	~myCentralWidget(){};
 
-	virtual void init_submodule(IjvxHost* theHost)override;
+	virtual void init_submodule(AYF::IjvxHost* theHost)override;
 
-	virtual void inform_active(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps) override;
+	virtual void inform_active(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps) override;
 
-	virtual void inform_inactive(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)override;
+	virtual void inform_inactive(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)override;
 
 	virtual void inform_sequencer_about_to_start()override;
 

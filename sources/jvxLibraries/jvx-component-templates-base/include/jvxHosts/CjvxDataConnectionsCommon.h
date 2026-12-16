@@ -18,8 +18,8 @@ protected:
 
 	struct oneChainTriggerIdElement
 	{
-		std::list<IjvxTriggerInputConnector*> itcons;
-		std::list<IjvxTriggerOutputConnector*> otcons;
+		std::list<AYF::IjvxTriggerInputConnector*> itcons;
+		std::list<AYF::IjvxTriggerOutputConnector*> otcons;
 	};
 
 	struct oneInterceptor
@@ -55,14 +55,14 @@ protected:
 	jvxSize connRuleId = JVX_SIZE_UNSELECTED;
 
 	CjvxDataConnections* theParent = nullptr;
-	IjvxDataConnections* theContext;
+	AYF::IjvxDataConnections* theContext;
 
 	std::string theTag;
 	jvxComponentIdentification theCpTp = JVX_COMPONENT_UNKNOWN;
 
-	IjvxDataConnectionGroup* theDataConnectionGroup;
+	AYF::IjvxDataConnectionGroup* theDataConnectionGroup;
 	std::list<oneInterceptor> theInterceptors;
-	std::list <IjvxDataConnectionCommon*> dependencies;
+	std::list <AYF::IjvxDataConnectionCommon*> dependencies;
 
 	std::map<jvxSize, oneChainTriggerIdElement> mapIdTriggerConnect;
 
@@ -86,24 +86,24 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION _set_misc_connection_parameters(jvxSize connRuleIdArg, jvxBool preventStoredInConfigArg, jvxBool allowControlSequencerArg);
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION _number_bridges(jvxSize* num);
-	virtual jvxErrorType JVX_CALLINGCONVENTION _reference_bridge(jvxSize idx, IjvxConnectorBridge** theBridge);
-	virtual jvxErrorType JVX_CALLINGCONVENTION _return_reference_bridge(IjvxConnectorBridge* theBridge);
+	virtual jvxErrorType JVX_CALLINGCONVENTION _reference_bridge(jvxSize idx, AYF::IjvxConnectorBridge** theBridge);
+	virtual jvxErrorType JVX_CALLINGCONVENTION _return_reference_bridge(AYF::IjvxConnectorBridge* theBridge);
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION _connector_factory_is_involved(IjvxConnectorFactory* rem_this);
+	virtual jvxErrorType JVX_CALLINGCONVENTION _connector_factory_is_involved(AYF::IjvxConnectorFactory* rem_this);
 	virtual jvxErrorType JVX_CALLINGCONVENTION _remove_connection();
 	virtual jvxErrorType JVX_CALLINGCONVENTION _get_configuration(jvxCallManagerConfiguration* callConf,
 		AYF::IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section);
-	virtual jvxErrorType JVX_CALLINGCONVENTION _set_connection_context(IjvxDataConnections* context);
+	virtual jvxErrorType JVX_CALLINGCONVENTION _set_connection_context(AYF::IjvxDataConnections* context);
 	virtual jvxErrorType JVX_CALLINGCONVENTION _set_connection_association(const char* tag, jvxComponentIdentification cpTp);
 	virtual jvxErrorType JVX_CALLINGCONVENTION _connection_association(jvxApiString* tagOnRet, jvxComponentIdentification* cpTp);
-	virtual jvxErrorType JVX_CALLINGCONVENTION _connection_context(IjvxDataConnections** context);
+	virtual jvxErrorType JVX_CALLINGCONVENTION _connection_context(AYF::IjvxDataConnections** context);
 	virtual jvxErrorType JVX_CALLINGCONVENTION _status(jvxState* stat);
 	virtual jvxErrorType JVX_CALLINGCONVENTION _remove_bridge_local(jvxSize unique_id);
 	virtual jvxErrorType JVX_CALLINGCONVENTION _remove_all_bridges_local();
 	//virtual jvxErrorType JVX_CALLINGCONVENTION _set_reference_report(IjvxDataConnection_report* hdlArg);
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION _add_dependency(IjvxDataConnectionCommon* depedent);
-	virtual jvxErrorType JVX_CALLINGCONVENTION _remove_dependency(IjvxDataConnectionCommon* depedent);
+	virtual jvxErrorType JVX_CALLINGCONVENTION _add_dependency(AYF::IjvxDataConnectionCommon* depedent);
+	virtual jvxErrorType JVX_CALLINGCONVENTION _remove_dependency(AYF::IjvxDataConnectionCommon* depedent);
 
 #ifdef AYF_CONNECTION_PROTOCOL_DETAILS
 	virtual void set_name_unique_descriptor(IjvxCallProt* fdb) = 0;
@@ -111,11 +111,11 @@ public:
 
 	virtual void get_configuration_local(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section) = 0;
 	virtual jvxErrorType create_bridge_check() = 0;
-	virtual IjvxConnectionMaster* get_master_ref() = 0;
+	virtual AYF::IjvxConnectionMaster* get_master_ref() = 0;
 	virtual jvxErrorType remove_bridge_local(jvxSize unique_id) = 0;
 	virtual jvxErrorType remove_all_bridges_local() = 0;
 
-	void remove_interceptor_if(IjvxInputConnector* icon, IjvxOutputConnector* ocon);
+	void remove_interceptor_if(AYF::IjvxInputConnector* icon, AYF::IjvxOutputConnector* ocon);
 	virtual void about_release_intereptor(CjvxDataChainInterceptor* ptr);
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION _link_triggers_connection();

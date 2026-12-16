@@ -1255,7 +1255,7 @@ CjvxProperties::_set_property(
 
 				assert(0); // must use the "install" callback
 				// Pass pointer to field
-				*((IjvxPropertyExtender**)selection->references.fld) = reinterpret_cast<IjvxPropertyExtender*>(fld);
+				*((AYF::IjvxPropertyExtender**)selection->references.fld) = reinterpret_cast<AYF::IjvxPropertyExtender*>(fld);
 				break;
 			default:
 				maxSpace = (selection->propDescriptor->num - tune.offsetStart);
@@ -1330,7 +1330,7 @@ CjvxProperties::_set_property(
 
 				assert(0); // must use the "install" callback
 				// Reset pointer to field
-				*((IjvxPropertyExtender**)selection->references.fld) = nullptr;
+				*((AYF::IjvxPropertyExtender**)selection->references.fld) = nullptr;
 				break;
 			default:
 				res = JVX_ERROR_NOT_READY;
@@ -1895,11 +1895,11 @@ CjvxProperties::_get_property(
 						castPropRawPointer< const jvx::propertyRawPointerType::CjvxRawPointerTypeExternalPointer<AYF::IjvxLocalTextLog> >(
 							selection->rawpointer, selection->propDescriptor->format);
 
-					const jvx::propertyRawPointerType::CjvxRawPointerTypeExternalPointer<IjvxPropertyExtender>* ptrRawExtFrom =
-						castPropRawPointer< const jvx::propertyRawPointerType::CjvxRawPointerTypeExternalPointer<IjvxPropertyExtender> >(
+					const jvx::propertyRawPointerType::CjvxRawPointerTypeExternalPointer<AYF::IjvxPropertyExtender>* ptrRawExtFrom =
+						castPropRawPointer< const jvx::propertyRawPointerType::CjvxRawPointerTypeExternalPointer<AYF::IjvxPropertyExtender> >(
 							selection->rawpointer, selection->propDescriptor->format);
-					const jvx::propertyRawPointerType::CjvxRawPointerTypeExternalPointer<IjvxPropertyExtender>* ptrRawExtTo =
-						castPropRawPointer< const jvx::propertyRawPointerType::CjvxRawPointerTypeExternalPointer<IjvxPropertyExtender> >(
+					const jvx::propertyRawPointerType::CjvxRawPointerTypeExternalPointer<AYF::IjvxPropertyExtender>* ptrRawExtTo =
+						castPropRawPointer< const jvx::propertyRawPointerType::CjvxRawPointerTypeExternalPointer<AYF::IjvxPropertyExtender> >(
 							rawPtr, selection->propDescriptor->format);
 
 					switch (selection->propDescriptor->decTp)
@@ -2151,7 +2151,7 @@ CjvxProperties::_install_property_reference(
 					(selection->rawpointer->etype() == jvx::propertyRawPointerType::elementType::JVX_FIELD_RAW_POINTER_EXTENSION_INTERFACE_POINTER) &&
 					(ptrRaw->etype() == jvx::propertyRawPointerType::elementType::JVX_FIELD_RAW_POINTER_EXTENSION_INTERFACE))
 				{
-					res = _install_match_external<IjvxPropertyExtender>(selection, *ptrRaw);
+					res = _install_match_external<AYF::IjvxPropertyExtender>(selection, *ptrRaw);
 				}
 
 				if (
@@ -2319,14 +2319,14 @@ CjvxProperties::_uninstall_property_reference(
 					(selection->rawpointer->etype() == jvx::propertyRawPointerType::elementType::JVX_FIELD_RAW_POINTER_EXTENSION_INTERFACE_POINTER) &&
 					(ptrRaw->etype() == jvx::propertyRawPointerType::elementType::JVX_FIELD_RAW_POINTER_EXTENSION_INTERFACE))
 				{
-					res = _uninstall_match_external<IjvxPropertyExtender>(selection, *ptrRaw);
+					res = _uninstall_match_external<AYF::IjvxPropertyExtender>(selection, *ptrRaw);
 				}
 
 				else if (
 					(selection->rawpointer->etype() == jvx::propertyRawPointerType::elementType::JVX_FIELD_RAW_POINTER_TEXT_LOG_POINTER) &&
 					(ptrRaw->etype() == jvx::propertyRawPointerType::elementType::JVX_FIELD_RAW_POINTER_TEXT_LOG))
 				{
-					res = _uninstall_match_external<IjvxPropertyExtender>(selection, *ptrRaw);
+					res = _uninstall_match_external<AYF::IjvxPropertyExtender>(selection, *ptrRaw);
 				}
 				else if (
 					(selection->rawpointer->etype() == jvx::propertyRawPointerType::elementType::JVX_FIELD_RAW_POINTER_CALLBACK_POINTER) &&

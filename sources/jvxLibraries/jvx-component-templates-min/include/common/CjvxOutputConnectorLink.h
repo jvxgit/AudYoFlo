@@ -14,7 +14,7 @@ class CjvxOutputConnectorLink :
 public:
 	CjvxOutputConnectorLink();
 
-	jvxErrorType _check_common_ocon(IjvxDataConnectionCommon*, IjvxConnectionMaster*)override;
+	jvxErrorType _check_common_ocon(AYF::IjvxDataConnectionCommon*, AYF::IjvxConnectionMaster*)override;
 	jvxErrorType _transfer_backward_backward(jvxLinkDataTransferType, jvxHandle* JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))override;
 };
 

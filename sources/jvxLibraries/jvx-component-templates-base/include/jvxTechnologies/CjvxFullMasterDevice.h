@@ -10,7 +10,7 @@ namespace AYF {
 
 class CjvxFullMasterDevice : public CjvxSimpleMasterDevice, 
 	public AYF::IjvxProperties, public CjvxProperties,
-	public IjvxConfiguration,
+	public AYF::IjvxConfiguration,
 	public CjvxFullMasterDevice_genpcg
 {
 protected:
@@ -47,7 +47,7 @@ public:
 #include "codeFragments/simplify/jvxStateMachineFull_simplify.h"
 #undef JVX_STATEMACHINE_FULL_SKIP_ACTIVATE_DEACTIVATE
 
-	// Link IjvxConfiguration and CjvxProperties
+	// Link AYF::IjvxConfiguration and CjvxProperties
 #include "codeFragments/simplify/jvxProperties_simplify.h"
 
 	// Configuration is simple - it need not be connected

@@ -330,7 +330,7 @@ namespace AyfConnection
 				// If we have a booting host, we need to wait until system has been bootet since 
 				// components may be deactivated during boot process
 				jvxBool allowConnect = true;
-				IjvxHost* theHost = reqInterface<IjvxHost>(CayfAuNConnection<S>::_common_set_min.theHostRef);
+				AYF::IjvxHost* theHost = reqInterface<AYF::IjvxHost>(CayfAuNConnection<S>::_common_set_min.theHostRef);
 				if (theHost)
 				{
 					theHost->status_system_ready(&allowConnect);

@@ -28,7 +28,7 @@ enum class jvxWavFileType
 
 // class CjvxGenericWrapperDevice;
 
-class CjvxGenericWrapperTechnology: public JVX_MY_BASE_CLASS_T, public IjvxConfiguration, 
+class CjvxGenericWrapperTechnology: public JVX_MY_BASE_CLASS_T, public AYF::IjvxConfiguration, 
 	public IjvxExternalAudioChannels, public genGenericWrapper_technology
 {
 	friend CjvxGenericWrapperTechnology_hostRelocator;
@@ -53,7 +53,7 @@ private:
 		std::vector<oneTechnologyElement> theTechnologies;	
 		std::string entrySelect = "";
 		std::string entrySelectDefault = "";
-		IjvxTechnology* theSelectedTech = nullptr;
+		AYF::IjvxTechnology* theSelectedTech = nullptr;
 		AYF::IjvxProperties* theSelectedTechProps = nullptr;
 	} ;
 
@@ -133,7 +133,7 @@ public:
 
 	jvxErrorType return_hidden_interface(jvxInterfaceType tp, jvxHandle* hdl)override;
 
-	jvxErrorType request_device(jvxSize idx, IjvxDevice** dev, jvxCBitField requestFlags)override;
+	jvxErrorType request_device(jvxSize idx, AYF::IjvxDevice** dev, jvxCBitField requestFlags)override;
 
 	CjvxGenericWrapperDevice* local_allocate_device(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE, jvxSize idx, jvxBool actAsProxy_init, jvxHandle* fwd_arg) override;
 	jvxErrorType local_deallocate_device(CjvxGenericWrapperDevice** elmDev, jvxHandle* fwd_arg)override;

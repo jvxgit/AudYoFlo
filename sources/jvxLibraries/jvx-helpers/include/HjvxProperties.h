@@ -19,7 +19,7 @@ class jvx_componentIdPropsCombo
 {
 public:
 	jvx_propertyReferenceTriple* refTriple;
-	IjvxAccessProperties* accProps;
+	AYF::IjvxAccessProperties* accProps;
 public:
 	jvx_componentIdPropsCombo()
 	{
@@ -49,7 +49,7 @@ bool jvx_findPropertyDescriptorId(jvxSize id, jvxDataFormat* form, jvxInt32* num
 bool jvx_findPropertyNameId(jvxSize id, std::string& name);
 
 jvxErrorType jvx_componentIdentification_properties_direct_add(
-	IjvxHost* hHost,
+	AYF::IjvxHost* hHost,
 	std::map<jvxComponentIdentification, jvx_componentIdPropsCombo>& theRegisteredComponentReferenceTriples,
 	jvxComponentIdentification tp, jvx_componentIdPropsCombo* newRefElm);
 
@@ -58,7 +58,7 @@ jvxErrorType jvx_componentIdentification_properties_find(
 	jvxComponentIdentification tp, jvx_componentIdPropsCombo& newRefElm);
 
 jvxErrorType jvx_componentIdentification_properties_erase(
-	IjvxHost* hHost,
+	AYF::IjvxHost* hHost,
 	std::map<jvxComponentIdentification, jvx_componentIdPropsCombo>& theRegisteredComponentReferenceTriples,
 	jvxComponentIdentification tp);
 
@@ -122,7 +122,7 @@ jvxErrorType jvx_getPropertyDescription(
 	jvxCallManagerProperties& callGate);
 
 jvxErrorType jvx_getPropertyDescription(
-	IjvxHost* theHost, 
+	AYF::IjvxHost* theHost, 
 	jvx::propertyDescriptor::IjvxPropertyDescriptor& theStr, 
 	jvxComponentIdentification tp, 
 	jvx::propertyAddress::IjvxPropertyAddress& ident,
@@ -150,7 +150,7 @@ jvxErrorType jvx_props_property(AYF::IjvxProperties* theProps,
 	const char* descriptor,
 	jvxCallManagerProperties& callGate);
 
- jvxErrorType jvx_get_property(IjvxHost* theHost, jvxHandle* fld, 
+ jvxErrorType jvx_get_property(AYF::IjvxHost* theHost, jvxHandle* fld, 
 	jvxSize offsetStart,
 	jvxSize numElements,
 	jvxDataFormat format,
@@ -221,7 +221,7 @@ namespace jvx {
 				jvxBool& contentOnly, jvxPropertyDecoderHintType decTp, std::string loadTarget, std::string loadTargetPP,
 				jvxCBitField fineTuningParams = 0, jvxSize llsel = 0);
 
-			jvxErrorType fromString(IjvxAccessProperties* propRef,
+			jvxErrorType fromString(AYF::IjvxAccessProperties* propRef,
 				jvxCallManagerProperties& callGate,
 				const jvx::propertyDescriptor::CjvxPropertyDescriptorCore& theDescr,
 				std::string loadTarget, std::string loadTargetPP,
@@ -243,7 +243,7 @@ namespace jvx {
 
 
 			/* Function used to convert an array into a string */
-			jvxErrorType toString(IjvxAccessProperties* propRef, jvxCallManagerProperties& callGate,
+			jvxErrorType toString(AYF::IjvxAccessProperties* propRef, jvxCallManagerProperties& callGate,
 				const jvxPropertyDescriptor& theDescr, std::string& retVal,
 				std::string& retValPostProcess,
 				jvxSize numDigits, jvxBool binList = false, jvxSize offStart = 0, 

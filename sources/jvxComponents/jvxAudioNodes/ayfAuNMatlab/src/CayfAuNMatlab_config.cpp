@@ -15,7 +15,7 @@ CayfAuNMatlab::put_configuration(jvxCallManagerConfiguration* callConf,
 	jvxBool err = false;
 	std::vector<std::string> warns;
 	jvxCBitField prio;
-	IjvxReport* theReport = NULL;
+	AYF::IjvxReport* theReport = NULL;
 	jvxErrorType res = JVX_LOCAL_BASE_CLASS::put_configuration(callConf,
 		processor,
 		sectionToContainAllSubsectionsForMe,

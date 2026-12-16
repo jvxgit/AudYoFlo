@@ -45,7 +45,7 @@ CjvxGenericWrapperDevice::put_configuration(jvxCallManagerConfiguration* callCon
 	// Provide some of the config parameters for the base class
 	jvxErrorType res = JVX_MY_BASE_CLASS_D::put_configuration(callConf, processor, sectionToContainAllSubsectionsForMe, filename , lineno);
 	jvxErrorType resL = JVX_NO_ERROR;
-	IjvxConfiguration* theConfigHandle = NULL;
+	AYF::IjvxConfiguration* theConfigHandle = NULL;
 	jvxHandle* datSection = NULL;
 	std::vector<std::string> warn;
 
@@ -158,7 +158,7 @@ CjvxGenericWrapperDevice::get_configuration(jvxCallManagerConfiguration* callCon
 	std::vector<std::string> warning;
 	jvxErrorType resL = JVX_NO_ERROR;
 	jvxHandle* datSection = NULL;
-	IjvxConfiguration* theConfigHandle = NULL;
+	AYF::IjvxConfiguration* theConfigHandle = NULL;
 	jvxErrorType res = JVX_MY_BASE_CLASS_D::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
 	if(this->_common_set_min.theState >= JVX_STATE_ACTIVE)
 	{

@@ -9,22 +9,22 @@
 		return this->_remove_external_component(static_cast<AYF::CjvxObject*>(this), theObj);
 	};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION set_external_report_target(IjvxReport* hdl) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION set_external_report_target(AYF::IjvxReport* hdl) override
 	{
 		return this->_set_external_report_target(static_cast<AYF::CjvxObject*>(this), hdl);
 	};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION set_external_report_on_config(IjvxReportOnConfig* callbackStruct) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION set_external_report_on_config(AYF::IjvxReportOnConfig* callbackStruct) override
 	{
 		return this->_set_external_report_on_config(static_cast<AYF::CjvxObject*>(this), callbackStruct);
 	};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION add_external_report_state_switch(IjvxReportStateSwitch* callbackStruct, const char* tag) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION add_external_report_state_switch(AYF::IjvxReportStateSwitch* callbackStruct, const char* tag) override
 	{
 		return this->_add_external_report_state_switch(callbackStruct, tag);
 	};
 	
-	virtual jvxErrorType JVX_CALLINGCONVENTION remove_external_report_state_switch(IjvxReportStateSwitch* callbackStruct) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION remove_external_report_state_switch(AYF::IjvxReportStateSwitch* callbackStruct) override
 	{
 		return this->_remove_external_report_state_switch(callbackStruct);
 	};
@@ -74,17 +74,17 @@
 		return this->_request_id_main_thread(thread_id);
 	}
 
-	jvxErrorType add_external_factory(IjvxExternalModuleFactory* oneModFactory)override
+	jvxErrorType add_external_factory(AYF::IjvxExternalModuleFactory* oneModFactory)override
 	{
 		return this->_add_external_factory(oneModFactory);
 	}
 	
-	jvxErrorType remove_external_factory(IjvxExternalModuleFactory* oneModFactory)override
+	jvxErrorType remove_external_factory(AYF::IjvxExternalModuleFactory* oneModFactory)override
 	{
 		return this->_remove_external_factory(oneModFactory);
 	}
 
-	jvxErrorType trigger_external_factory(IjvxExternalModuleFactory* oneModFactory, jvxBool isInvite) override
+	jvxErrorType trigger_external_factory(AYF::IjvxExternalModuleFactory* oneModFactory, jvxBool isInvite) override
 	{
 		return this->_trigger_external_factory(oneModFactory, isInvite);
 	}

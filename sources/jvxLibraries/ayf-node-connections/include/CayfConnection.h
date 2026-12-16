@@ -20,7 +20,7 @@ namespace AyfConnection
 	public:		
 		jvxComponentIdentification cpTp = JVX_COMPONENT_UNKNOWN;
 		AYF::IjvxObject* theObj = nullptr;
-		IjvxSimpleNode* theNode = nullptr;
+		AYF::IjvxSimpleNode* theNode = nullptr;
 		jvxBool activatedInSystem = false;
 		std::string modName = "not-set";
 		std::string inputConnectorName = "default";
@@ -241,7 +241,7 @@ namespace AyfConnection
 			AYF::IjvxReferenceSelector* decider = nullptr, const std::string& inConnName = "default", const std::string& outConnName = "default");
 		jvxErrorType unregister_nodes(const std::string& modName);
 
-		// Interface "IjvxCoreStateMachine"
+		// Interface "AYF::IjvxCoreStateMachine"
 		jvxErrorType initialize(AYF::IjvxHiddenInterface* hostRef);
 		jvxErrorType select(AYF::IjvxObject* owner) ;
 		jvxErrorType activate() ;

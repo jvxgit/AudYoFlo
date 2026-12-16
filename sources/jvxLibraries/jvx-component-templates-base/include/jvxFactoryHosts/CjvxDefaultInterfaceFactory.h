@@ -7,7 +7,7 @@
 #include "jvxHosts/CjvxUniqueId.h"
 
 
-// T = IjvxFactoryHost or IjvxHost
+// T = AYF::IjvxFactoryHost or AYF::IjvxHost
 namespace AYF {
 
 template <class T>

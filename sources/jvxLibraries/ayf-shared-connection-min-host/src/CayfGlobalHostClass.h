@@ -33,7 +33,7 @@ public:
 	std::map<AYF::IjvxObject*, oneEntryHostList> registeredModules;
 
 	AYF::IjvxObject* globalHostObj = nullptr;
-	IjvxMinHost* globalHostRef = nullptr;
+	AYF::IjvxMinHost* globalHostRef = nullptr;
 
 	AYF::IjvxObject* confProcObj = nullptr;
 	AYF::IjvxConfigProcessor* confProcHdl = nullptr;
@@ -48,7 +48,7 @@ public:
 	CayfGlobalHostClass(); 
 	~CayfGlobalHostClass();
 
-	jvxErrorType register_module_host(const char* nm, jvxApiString& nmAsRegistered, AYF::IjvxObject* regMe, IjvxMinHost** hostOnReturn, AYF::IjvxConfigProcessor** cfgOnReturn);
+	jvxErrorType register_module_host(const char* nm, jvxApiString& nmAsRegistered, AYF::IjvxObject* regMe, AYF::IjvxMinHost** hostOnReturn, AYF::IjvxConfigProcessor** cfgOnReturn);
 	jvxErrorType unregister_module_host(AYF::IjvxObject* regMe);
 
 	jvxErrorType load_config_content(AYF::IjvxObject* priObj, jvxConfigData** datOnReturn, const char* fName);

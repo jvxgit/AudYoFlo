@@ -40,7 +40,7 @@ JVX_THREAD_ENTRY_FUNCTION(runHost, param)
 }
 
 jvxErrorType 
-CayfFullHostClass::register_factory_host(const char* nm, jvxApiString& nmAsRegistered, IjvxExternalModuleFactory* regMe, int argc, const char* argv[])
+CayfFullHostClass::register_factory_host(const char* nm, jvxApiString& nmAsRegistered, AYF::IjvxExternalModuleFactory* regMe, int argc, const char* argv[])
 {
 	jvxBool triggerNew = false;
 	oneRegisteredFactory newElm;
@@ -122,7 +122,7 @@ CayfFullHostClass::register_factory_host(const char* nm, jvxApiString& nmAsRegis
 }
 
 jvxErrorType 
-CayfFullHostClass::unregister_factory_host(IjvxExternalModuleFactory* regMe)
+CayfFullHostClass::unregister_factory_host(AYF::IjvxExternalModuleFactory* regMe)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxBool triggerRemove = false;
@@ -198,18 +198,18 @@ CayfFullHostClass::mainThreadLoop()
 		}
 	}
 
-	IjvxEventLoop_frontend_ctrl* addFe = static_cast<IjvxEventLoop_frontend_ctrl*>(this);
+	AYF::IjvxEventLoop_frontend_ctrl* addFe = static_cast<AYF::IjvxEventLoop_frontend_ctrl*>(this);
 	jvx_core_host_loop(argc, (char**)argv, &addFe, 1);
 	return JVX_THREAD_EXIT_NORMAL;
 }
 
 jvxErrorType 
-CayfFullHostClass::load_config_content(IjvxExternalModuleFactory* priIf, jvxConfigData** datOnReturn, const char* fName)
+CayfFullHostClass::load_config_content(AYF::IjvxExternalModuleFactory* priIf, jvxConfigData** datOnReturn, const char* fName)
 {
 	jvxErrorType res = JVX_ERROR_ELEMENT_NOT_FOUND;
 	if (hHost)
 	{
-		auto inst = reqInterface<IjvxComponentHostExt>(hHost);
+		auto inst = reqInterface<AYF::IjvxComponentHostExt>(hHost);
 		if (inst)
 		{
 			std::string modName;
@@ -247,11 +247,11 @@ CayfFullHostClass::load_config_content(IjvxExternalModuleFactory* priIf, jvxConf
 }
 
 jvxErrorType 
-CayfFullHostClass::release_config_content(IjvxExternalModuleFactory* priIf, jvxConfigData* datOnReturn)
+CayfFullHostClass::release_config_content(AYF::IjvxExternalModuleFactory* priIf, jvxConfigData* datOnReturn)
 {
 	if (hHost)
 	{
-		auto inst = reqInterface<IjvxComponentHostExt>(hHost);
+		auto inst = reqInterface<AYF::IjvxComponentHostExt>(hHost);
 		if (inst)
 		{
 			std::string modName;
@@ -397,7 +397,7 @@ CayfFullHostClass::forward_text_command(const char* command, AYF::IjvxObject* pr
 
 		// Transfer command to the primary backend
 
-		elm.origin_fe = static_cast<IjvxEventLoop_frontend*>(this);
+		elm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(this);
 		elm.priv_fe = NULL;
 		elm.target_be = priBeHandle;
 		elm.priv_be = NULL;
