@@ -5,9 +5,9 @@ class jvxOneFrontendAndState
 {
 public:
 
-	IjvxEventLoop_frontend* fe = nullptr;
+	AYF::IjvxEventLoop_frontend* fe = nullptr;
 	jvxState st = JVX_STATE_NONE;
-	IjvxReportSystemForward* fwd = nullptr;
+	AYF::IjvxReportSystemForward* fwd = nullptr;
 
 	jvxOneFrontendAndState()
 	{
@@ -16,7 +16,7 @@ public:
 		fwd = nullptr;
 	};
 
-	bool operator == (IjvxEventLoop_frontend* compareThat)
+	bool operator == (AYF::IjvxEventLoop_frontend* compareThat)
 	{
 		if (fe == compareThat)
 		{
@@ -34,7 +34,7 @@ class jvxOneBackendAndState
 {
 public:
 
-	IjvxEventLoop_backend* be;
+	AYF::IjvxEventLoop_backend* be;
 	jvxState st;
 
 	jvxOneBackendAndState()
@@ -43,7 +43,7 @@ public:
 		st = JVX_STATE_NONE;
 	};
 
-	bool operator == ( IjvxEventLoop_backend* compareThat)
+	bool operator == ( AYF::IjvxEventLoop_backend* compareThat)
 	{
 		if (be == compareThat)
 		{
@@ -57,7 +57,7 @@ class jvxOnePriBackendAndState
 {
 public:
 
-	IjvxEventLoop_backend_ctrl* be;
+	AYF::IjvxEventLoop_backend_ctrl* be;
 	jvxState st;
 
 	jvxOnePriBackendAndState()
@@ -66,7 +66,7 @@ public:
 		st = JVX_STATE_NONE;
 	};
 
-	bool operator == (IjvxEventLoop_backend_ctrl* compareThat)
+	bool operator == (AYF::IjvxEventLoop_backend_ctrl* compareThat)
 	{
 		if (be == compareThat)
 		{

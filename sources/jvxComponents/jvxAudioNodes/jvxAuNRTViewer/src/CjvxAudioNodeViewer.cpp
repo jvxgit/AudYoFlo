@@ -7,12 +7,12 @@ static int resampleTable[] =
 };
 
 CjvxAudioNodeViewer::CjvxAudioNodeViewer(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxAudioNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxAudioNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_AUDIO_NODE);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
-	_common_spec_proc_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxNode*>(this));
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
+	_common_spec_proc_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	external.circbuffer_input = NULL;
 	external.circbuffer_output = NULL;
 	runtime.input.resamplingFactor_id = 0;
@@ -25,14 +25,14 @@ CjvxAudioNodeViewer::~CjvxAudioNodeViewer()
 jvxErrorType
 CjvxAudioNodeViewer::activate()
 {
-	jvxErrorType res = CjvxAudioNode::activate();
+	jvxErrorType res = AYF::CjvxAudioNode::activate();
 	if(res == JVX_NO_ERROR)
 	{
 		genViewer_node::init__properties_active_higher();
 		genViewer_node::allocate__properties_active_higher();
-		genViewer_node::register__properties_active_higher(static_cast<CjvxProperties*>(this));
+		genViewer_node::register__properties_active_higher(static_cast<AYF::CjvxProperties*>(this));
 
-		genViewer_node::register_callbacks(static_cast<CjvxProperties*>(this), set_buffer_post, set_buffer_pre, 
+		genViewer_node::register_callbacks(static_cast<AYF::CjvxProperties*>(this), set_buffer_post, set_buffer_pre, 
 			reinterpret_cast<jvxHandle*>(this), nullptr);
 	}
 	return(res);
@@ -41,12 +41,12 @@ CjvxAudioNodeViewer::activate()
 jvxErrorType
 CjvxAudioNodeViewer::deactivate()
 {
-	jvxErrorType res = CjvxAudioNode::deactivate();
+	jvxErrorType res = AYF::CjvxAudioNode::deactivate();
 	if(res == JVX_NO_ERROR)
 	{
-		genViewer_node::unregister_callbacks(static_cast<CjvxProperties*>(this), nullptr);
+		genViewer_node::unregister_callbacks(static_cast<AYF::CjvxProperties*>(this), nullptr);
 
-		genViewer_node::unregister__properties_active_higher(static_cast<CjvxProperties*>(this));
+		genViewer_node::unregister__properties_active_higher(static_cast<AYF::CjvxProperties*>(this));
 		genViewer_node::deallocate__properties_active_higher();
 	}
 	return(res);
@@ -56,7 +56,7 @@ jvxErrorType
 CjvxAudioNodeViewer::prepare_sender_to_receiver(jvxLinkDataDescriptor* theData JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxSize i;
-	jvxErrorType res = CjvxAudioNode::prepare_sender_to_receiver(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	jvxErrorType res = AYF::CjvxAudioNode::prepare_sender_to_receiver(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 
 	if(res == JVX_NO_ERROR)
 	{
@@ -109,7 +109,7 @@ jvxErrorType
 CjvxAudioNodeViewer::prepare_complete_receiver_to_sender(jvxLinkDataDescriptor* theData JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxSize i;
-	jvxErrorType res = CjvxAudioNode::prepare_complete_receiver_to_sender(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	jvxErrorType res = AYF::CjvxAudioNode::prepare_complete_receiver_to_sender(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 
 	if(res == JVX_NO_ERROR)
 	{

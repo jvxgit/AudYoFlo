@@ -7,6 +7,8 @@
 #include "compatibility/CjvxDataProcessor.h"
 #include "jvxNodes/Cjvx_logfile_core.h"
 
+namespace AYF {
+
 class CjvxBareNode1io_logfile: public CjvxBareNode1ioRearrange
 {
 protected:
@@ -33,13 +35,13 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION deactivate()override;
 	
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 			jvxHandle* sectionToContainAllSubsectionsForMe, 
 			const char* filename,
 			jvxInt32 lineno)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION set_property(
@@ -56,4 +58,6 @@ public:
 	jvxErrorType log_postprocess_all_channels();
 };
 
+
+} // namespace AYF
 #endif

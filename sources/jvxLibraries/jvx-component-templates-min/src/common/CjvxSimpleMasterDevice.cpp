@@ -1,5 +1,7 @@
 #include "common/CjvxSimpleMasterDevice.h"
 
+namespace AYF {
+
 CjvxSimpleMasterDevice::CjvxSimpleMasterDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 }
@@ -168,3 +170,5 @@ CjvxSimpleMasterDevice::filterOptionsDataStream(
 	return JVX_ERROR_ID_OUT_OF_BOUNDS;
 }
 */
+
+} // namespace AYF

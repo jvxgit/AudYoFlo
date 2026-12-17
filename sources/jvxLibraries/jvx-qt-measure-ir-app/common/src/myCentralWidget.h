@@ -18,25 +18,25 @@ namespace JVX_PROJECT_NAMESPACE {
 #define JVX_CHECK_CONNECTIONS
 
 class myCentralWidget: public mainCentral_host_ww, 
-	public IjvxQtSpecificWidget_report, public Ui::Form_myMainWidget
+	public AYF::IjvxQtSpecificWidget_report, public Ui::Form_myMainWidget
 {
 	jvxBool measureIrActive = false;
-	IjvxAccessProperties* thePropRef_measureIrNode = nullptr;
+	AYF::IjvxAccessProperties* thePropRef_measureIrNode = nullptr;
 
 	jvxBool channelAnnounceActive = false;
-	IjvxAccessProperties* thePropRef_channelAnnounceNode = nullptr;	
+	AYF::IjvxAccessProperties* thePropRef_channelAnnounceNode = nullptr;	
 
 	// ======================================================================
 
-	IjvxQtSpecificHWidget* widget_measure_ctrl = nullptr;
-	IjvxQtSpecificHWidget_wwrapper_si* widget_measure_ctrl_wwrapper = nullptr;
-	IjvxQtSpecificHWidget_config_si* widget_measure_ctrl_config = nullptr;
+	AYF::IjvxQtSpecificHWidget* widget_measure_ctrl = nullptr;
+	AYF::IjvxQtSpecificHWidget_wwrapper_si* widget_measure_ctrl_wwrapper = nullptr;
+	AYF::IjvxQtSpecificHWidget_config_si* widget_measure_ctrl_config = nullptr;
 
 	QWidget* widget_measure_ctrl_qt = nullptr;
 
 	JVX_MAIN_CENTRAL_DECLARE_TREE_WIDGET(propertyTreeWidget);
 
-	IjvxConfigurationExtender* cfgExtender;
+	AYF::IjvxConfigurationExtender* cfgExtender;
 
 private:
 
@@ -48,11 +48,11 @@ public:
 	myCentralWidget(QWidget* parent);
 	~myCentralWidget(){};
 
-	void inform_internals_have_changed(const jvxComponentIdentification& tp, IjvxObject* theObj, jvxPropertyCategoryType cat, jvxSize propId,
+	void inform_internals_have_changed(const jvxComponentIdentification& tp, AYF::IjvxObject* theObj, jvxPropertyCategoryType cat, jvxSize propId,
 			bool onlyContent, const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose purpose) override;
 
 	// =========================================================================
-	virtual void init_submodule(IjvxHost* theHost) override;
+	virtual void init_submodule(AYF::IjvxHost* theHost) override;
 
 	virtual void terminate_submodule() override;
 
@@ -63,9 +63,9 @@ public:
 
 	virtual void inform_update_window_periodic() override;
 
-	virtual void inform_active(const jvxComponentIdentification& tp, IjvxAccessProperties* propRef) override;
+	virtual void inform_active(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* propRef) override;
 
-	virtual void inform_inactive(const jvxComponentIdentification& tp, IjvxAccessProperties* propRef) override;
+	virtual void inform_inactive(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* propRef) override;
 
 	jvxErrorType report_command_request(const CjvxReportCommandRequest& req) override;
 

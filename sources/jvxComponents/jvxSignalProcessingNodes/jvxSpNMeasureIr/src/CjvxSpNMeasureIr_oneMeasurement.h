@@ -188,15 +188,15 @@ public:
 	void write_data(
 		const std::string& token, 
 		const std::string& tag,
-		IjvxRtAudioFileWriter* fWriter, 
-		IjvxConfigProcessor* proc, 
+		AYF::IjvxRtAudioFileWriter* fWriter,
+		AYF::IjvxConfigProcessor* proc, 
 		IjvxSpNMeasureIr_oneMeasurement_report* rep);
 
 	static jvxErrorType read_measurement(
 		oneMeasurementResult* oneResult,
 		const std::string& fNameNew, 
-		IjvxRtAudioFileReader* theReader,
-		IjvxConfigProcessor* confHdl, 
+		AYF::IjvxRtAudioFileReader* theReader,
+		AYF::IjvxConfigProcessor* confHdl, 
 		jvxSize internal_bsize);
 
 	void deallocate_one_measurement();
@@ -219,18 +219,18 @@ private:
 		const std::string& pathStore,
 		const std::string& cf_token_prefix,
 		jvxData* fldBufferTestSignal, 
-		jvxSize lRecording, IjvxConfigProcessor* proc, 
+		jvxSize lRecording, AYF::IjvxConfigProcessor* proc, 
 		jvxConfigData* datSubSec,
 		jvxSize rate, 
-		IjvxRtAudioFileWriter* fWriter);
+		AYF::IjvxRtAudioFileWriter* fWriter);
 
 	static jvxErrorType readOneFile_allocate(
 		const std::string& tokenPrefix,
 		const std::string& pathExpr, 
 		jvxSize* lBuf, jvxData** buf, jvxSize* rate,
-		IjvxConfigProcessor* confHdl,
+		AYF::IjvxConfigProcessor* confHdl,
 		jvxConfigData* datSubSec,
-		IjvxRtAudioFileReader* theReader,
+		AYF::IjvxRtAudioFileReader* theReader,
 		jvxSize internal_bsize);
 };
 

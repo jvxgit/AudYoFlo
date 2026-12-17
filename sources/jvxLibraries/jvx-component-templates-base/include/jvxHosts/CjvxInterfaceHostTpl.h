@@ -6,9 +6,11 @@
 
 // Template "H" represents the host type, template "A" represents the hostinteraction specialization
 // Constraint: T must be derived from CjvxHostInteraction!!
+namespace AYF {
+
 template <class H, class A>
 class CjvxInterfaceHostTpl : public CjvxInterfaceFactory<H>, 
-	public IjvxConfiguration, public IjvxConfigurationExtender, public A
+	public AYF::IjvxConfiguration, public AYF::IjvxConfigurationExtender, public A
 {
 public:
 	JVX_CALLINGCONVENTION CjvxInterfaceHostTpl(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
@@ -22,7 +24,7 @@ public:
 	};
 
 	// ===================================================================================================
-	// Interface <IjvxHiddenInterface>
+	// Interface <AYF::IjvxHiddenInterface>
 	// ===================================================================================================
 	virtual jvxErrorType JVX_CALLINGCONVENTION request_hidden_interface(jvxInterfaceType tp, jvxHandle** hdl)override
 	{
@@ -36,31 +38,31 @@ public:
 			case JVX_INTERFACE_PROPERTIES:
 				if (hdl)
 				{
-					*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxProperties*>(this));
+					*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxProperties*>(this));
 				}
 				break;
 			case JVX_INTERFACE_TOOLS_HOST:
 				if (hdl)
 				{
-					*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxToolsHost*>(this));
+					*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxToolsHost*>(this));
 				}
 				break;
 			case JVX_INTERFACE_UNIQUE_ID:
 				if (hdl)
 				{
-					*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxUniqueId*>(this));
+					*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxUniqueId*>(this));
 				}
 				break;
 			case JVX_INTERFACE_CONFIGURATION:
 				if (hdl)
 				{
-					*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxConfiguration*>(this));
+					*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfiguration*>(this));
 				}
 				break;
 			case JVX_INTERFACE_CONFIGURATION_EXTENDER:
 				if (hdl)
 				{
-					*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxConfigurationExtender*>(this));
+					*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfigurationExtender*>(this));
 				}
 				break;
 			default:
@@ -81,7 +83,7 @@ public:
 			switch (tp)
 			{
 			case JVX_INTERFACE_PROPERTIES:
-				if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxProperties*>(this)))
+				if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxProperties*>(this)))
 				{
 					res = JVX_NO_ERROR;
 				}
@@ -92,7 +94,7 @@ public:
 				break;
 
 			case JVX_INTERFACE_TOOLS_HOST:
-				if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxToolsHost*>(this)))
+				if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxToolsHost*>(this)))
 				{
 					res = JVX_NO_ERROR;
 				}
@@ -103,7 +105,7 @@ public:
 				break;
 
 			case JVX_INTERFACE_UNIQUE_ID:
-				if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxUniqueId*>(this)))
+				if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxUniqueId*>(this)))
 				{
 					res = JVX_NO_ERROR;
 				}
@@ -114,7 +116,7 @@ public:
 				break;
 
 			case JVX_INTERFACE_CONFIGURATION:
-				if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxConfiguration*>(this)))
+				if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfiguration*>(this)))
 				{
 					res = JVX_NO_ERROR;
 				}
@@ -125,7 +127,7 @@ public:
 				break;
 
 			case JVX_INTERFACE_CONFIGURATION_EXTENDER:
-				if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxConfigurationExtender*>(this)))
+				if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfigurationExtender*>(this)))
 				{
 					res = JVX_NO_ERROR;
 				}
@@ -142,11 +144,13 @@ public:
 	};
 };
 
+} // namespace AYF
 #include "jvxHosts/CjvxDataConnections.h"
+namespace AYF {
 
 template <class H, class A>
 class CjvxInterfaceHostTplConnections : public CjvxInterfaceHostTpl<H, A>,
-	public IjvxDataConnections, public CjvxDataConnections
+	public AYF::IjvxDataConnections, public CjvxDataConnections
 {
 public:
 	JVX_CALLINGCONVENTION CjvxInterfaceHostTplConnections(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
@@ -168,7 +172,7 @@ public:
 			case JVX_INTERFACE_DATA_CONNECTIONS:
 				if (hdl)
 				{
-					*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxDataConnections*>(this));
+					*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxDataConnections*>(this));
 				}
 				break;
 			
@@ -187,7 +191,7 @@ public:
 			switch (tp)
 			{
 			case JVX_INTERFACE_DATA_CONNECTIONS:
-				if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxDataConnections*>(this)))
+				if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxDataConnections*>(this)))
 				{
 					res = JVX_NO_ERROR;
 				}
@@ -206,4 +210,6 @@ public:
 	};
 #include "codeFragments/simplify/jvxDataConnections_simplify.h"
 };
+
+} // namespace AYF
 #endif

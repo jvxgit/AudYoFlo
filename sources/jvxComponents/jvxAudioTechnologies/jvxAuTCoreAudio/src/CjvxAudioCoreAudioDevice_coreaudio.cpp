@@ -1372,11 +1372,11 @@ CjvxAudioCoreAudioDevice::evaluateProperties()
 	UInt32 inChans = 0;
 	UInt32 outChans = 0;
 
-    CjvxAudioDevice::properties_active.inputchannelselection.value.entries.clear();
-    CjvxAudioDevice::properties_active.inputchannelselection.value.selection() = 0;
+    AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.entries.clear();
+    AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.selection() = 0;
 
-    CjvxAudioDevice::properties_active.outputchannelselection.value.entries.clear();
-    CjvxAudioDevice::properties_active.outputchannelselection.value.selection() = 0;
+    AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.entries.clear();
+    AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.selection() = 0;
 
     int idChannels = 0;
 
@@ -1405,14 +1405,14 @@ CjvxAudioCoreAudioDevice::evaluateProperties()
 
             if(nm.empty())
             {
-                CjvxAudioDevice::properties_active.inputchannelselection.value.entries.push_back(
+                AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.entries.push_back(
                         ("In #" + jvx_int2String(idChannels) + ":" + _common_set_min.theDescription).c_str());
             }
             else
             {
-                CjvxAudioDevice::properties_active.inputchannelselection.value.entries.push_back(nm.c_str());
+                AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.entries.push_back(nm.c_str());
             }
-            CjvxAudioDevice::properties_active.inputchannelselection.value.selection() |= ((jvxUInt64) 1 << idChannels);
+            AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.selection() |= ((jvxUInt64) 1 << idChannels);
             idChannels++;
         }
 	}
@@ -1444,15 +1444,15 @@ CjvxAudioCoreAudioDevice::evaluateProperties()
             
             if(nm.empty())
             {
-                CjvxAudioDevice::properties_active.outputchannelselection.value.entries.push_back(
+                AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.entries.push_back(
                 ("Out #" + jvx_int2String(idChannels) + ":" + _common_set_min.theDescription).c_str());
             }
             else
             {
-                CjvxAudioDevice::properties_active.outputchannelselection.value.entries.push_back(nm.c_str());
+                AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.entries.push_back(nm.c_str());
 
             }
-            CjvxAudioDevice::properties_active.outputchannelselection.value.selection() |= ((jvxUInt64) 1 << idChannels);
+            AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.selection() |= ((jvxUInt64) 1 << idChannels);
             idChannels++;
 		}
 	}
@@ -1679,9 +1679,9 @@ CjvxAudioCoreAudioDevice::prepareCoreAudio()
         
         cnt = 0;
         runtime.references.chan_map_input.clear();
-        for(i = 0; i < CjvxAudioDevice::properties_active.inputchannelselection.value.entries.size(); i++)
+        for(i = 0; i < AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.entries.size(); i++)
         {
-	  if(jvx_bitTest(CjvxAudioDevice::properties_active.inputchannelselection.value.selection(), i))
+	  if(jvx_bitTest(AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.selection(), i))
             {
                 runtime.references.chan_map_input.push_back(cnt);
                 cnt++;
@@ -1695,9 +1695,9 @@ CjvxAudioCoreAudioDevice::prepareCoreAudio()
         
         cnt = 0;
         runtime.references.chan_map_output.clear();
-        for(i = 0; i < CjvxAudioDevice::properties_active.outputchannelselection.value.entries.size(); i++)
+        for(i = 0; i < AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.entries.size(); i++)
         {
-	  if(jvx_bitTest(CjvxAudioDevice::properties_active.outputchannelselection.value.selection(), i))
+	  if(jvx_bitTest(AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.selection(), i))
             {
                 runtime.references.chan_map_output.push_back(cnt);
                 cnt++;

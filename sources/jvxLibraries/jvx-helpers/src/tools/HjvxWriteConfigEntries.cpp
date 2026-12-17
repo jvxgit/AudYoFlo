@@ -5,7 +5,7 @@
  *********************************************************************************/
 
 jvxErrorType
-HjvxConfigProcessor_writeEntry_assignmentBitField(IjvxConfigProcessor* theReader, jvxConfigData* theSection, 
+HjvxConfigProcessor_writeEntry_assignmentBitField(AYF::IjvxConfigProcessor* theReader, jvxConfigData* theSection, 
 	const std::string& nmToken, jvxBitField* entry,
 	jvxAccessRightFlags_rwcd* acc_flags, jvxConfigModeFlags* cfg_flags,
 	jvxCBitField whattodo )
@@ -70,7 +70,7 @@ HjvxConfigProcessor_writeEntry_assignmentBitField(IjvxConfigProcessor* theReader
  * Write string / string list entries to config file
  *********************************************************************************/
 jvxErrorType
-HjvxConfigProcessor_writeEntry_assignmentStringList(IjvxConfigProcessor* theReader, jvxConfigData* theSection, const std::string& nmToken, 
+HjvxConfigProcessor_writeEntry_assignmentStringList(AYF::IjvxConfigProcessor* theReader, jvxConfigData* theSection, const std::string& nmToken, 
 	std::vector<std::string>* entries,
 	jvxAccessRightFlags_rwcd* acc_flags, jvxConfigModeFlags* cfg_flags,
 	jvxCBitField whattodo)
@@ -116,7 +116,7 @@ HjvxConfigProcessor_writeEntry_assignmentStringList(IjvxConfigProcessor* theRead
 }
 
 jvxErrorType
-HjvxConfigProcessor_writeEntry_assignmentSelectionList(IjvxConfigProcessor* theReader, jvxConfigData* theSection, const std::string& nmToken, 
+HjvxConfigProcessor_writeEntry_assignmentSelectionList(AYF::IjvxConfigProcessor* theReader, jvxConfigData* theSection, const std::string& nmToken, 
 	jvxSelectionList_cpp* entries, bool onlySelectionToFile ,
 	jvxAccessRightFlags_rwcd* acc_flags, jvxConfigModeFlags* cfg_flags,
 	jvxCBitField whattodo)
@@ -179,7 +179,7 @@ HjvxConfigProcessor_writeEntry_assignmentSelectionList(IjvxConfigProcessor* theR
 }
 
 jvxErrorType
-HjvxConfigProcessor_writeEntry_assignmentString(IjvxConfigProcessor* theReader, jvxConfigData* theSection, const std::string& nmToken, std::string* entry,
+HjvxConfigProcessor_writeEntry_assignmentString(AYF::IjvxConfigProcessor* theReader, jvxConfigData* theSection, const std::string& nmToken, std::string* entry,
 	jvxAccessRightFlags_rwcd* acc_flags, jvxConfigModeFlags* cfg_flags,
 	jvxCBitField whattodo)
 {
@@ -216,7 +216,7 @@ HjvxConfigProcessor_writeEntry_assignmentString(IjvxConfigProcessor* theReader, 
 }
 
 jvxErrorType
-HjvxConfigProcessor_writeEntry_assignmentValueInRange(IjvxConfigProcessor* theReader, jvxConfigData* theSection, const std::string& nmToken, jvxValueInRange* entries, bool onlySelectionToFile,
+HjvxConfigProcessor_writeEntry_assignmentValueInRange(AYF::IjvxConfigProcessor* theReader, jvxConfigData* theSection, const std::string& nmToken, jvxValueInRange* entries, bool onlySelectionToFile,
 	jvxAccessRightFlags_rwcd* acc_flags, jvxConfigModeFlags* cfg_flags,
 	jvxCBitField whattodo)
 {

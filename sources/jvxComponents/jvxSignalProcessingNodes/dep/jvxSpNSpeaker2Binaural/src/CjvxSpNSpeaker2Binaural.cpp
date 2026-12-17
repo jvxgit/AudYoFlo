@@ -14,15 +14,15 @@ CjvxSpNSpeaker2Binaural::~CjvxSpNSpeaker2Binaural()
 
 // ===================================================================
 jvxErrorType
-CjvxSpNSpeaker2Binaural::select(IjvxObject* owner)
+CjvxSpNSpeaker2Binaural::select(AYF::IjvxObject* owner)
 {
 	jvxErrorType res = CjvxBareNode1io_zerocopy::select(owner);
 	if (res == JVX_NO_ERROR)
 	{
 		genSpeakerEqualizer_node::init_all();
 		genSpeakerEqualizer_node::allocate_all();
-		genSpeakerEqualizer_node::register_all(static_cast<CjvxProperties*>(this));
-		genSpeakerEqualizer_node::register_callbacks(static_cast<CjvxProperties*>(this),
+		genSpeakerEqualizer_node::register_all(static_cast<AYF::CjvxProperties*>(this));
+		genSpeakerEqualizer_node::register_callbacks(static_cast<AYF::CjvxProperties*>(this),
 			set_channel_posthook,
 			select_eq_file_posthook,
 			set_parameter_channel_posthook,
@@ -38,7 +38,7 @@ CjvxSpNSpeaker2Binaural::unselect()
 	jvxErrorType res = CjvxBareNode1io_zerocopy::unselect();
 	if (res == JVX_NO_ERROR)
 	{
-		genSpeakerEqualizer_node::unregister_all(static_cast<CjvxProperties*>(this));
+		genSpeakerEqualizer_node::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genSpeakerEqualizer_node::deallocate_all();
 	}
 	return res;
@@ -158,8 +158,8 @@ CjvxSpNSpeaker2Binaural::read_eq_settings(const std::string& token,
 	const std::string& txt, const std::string& fName)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxConfigProcessor* confProc = NULL;
-	IjvxObject* cfgObj = NULL;
+	AYF::IjvxConfigProcessor* confProc = NULL;
+	AYF::IjvxObject* cfgObj = NULL;
 
 	if ((std::string)token == "speaker_eq")
 	{
@@ -330,7 +330,7 @@ CjvxSpNSpeaker2Binaural::process_buffers_icon(jvxSize mt_mask, jvxSize idx_stage
 
 jvxErrorType 
 CjvxSpNSpeaker2Binaural::put_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename,
 	jvxInt32 lineno)
@@ -368,7 +368,7 @@ CjvxSpNSpeaker2Binaural::put_configuration(jvxCallManagerConfiguration* callMan,
 
 jvxErrorType 
 CjvxSpNSpeaker2Binaural::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxErrorType res = CjvxBareNode1io_zerocopy::get_configuration(
@@ -453,7 +453,7 @@ JVX_PROPERTIES_FORWARD_C_CALLBACK_EXECUTE_FULL(CjvxSpNSpeaker2Binaural, set_chan
 		jvx_bitZSet(prio, JVX_REPORT_REQUEST_UPDATE_PROPERTY_VIEWER_SHIFT);
 
 		idSelectChannel = newSelect;
-		CjvxObject::_report_command_request(prio);
+		AYF::CjvxObject::_report_command_request(prio);
 	}
 	
 	return JVX_NO_ERROR;
@@ -546,8 +546,8 @@ CjvxSpNSpeaker2Binaural::try_read_eq_file(const std::string& fName)
 	jvxErrorType resL = jvx_readContentFromFile(fName, content);
 	if (resL == JVX_NO_ERROR)
 	{
-		IjvxObject* cfgObj = NULL;
-		IjvxConfigProcessor* confProc = NULL;
+		AYF::IjvxObject* cfgObj = NULL;
+		AYF::IjvxConfigProcessor* confProc = NULL;
 
 		_common_set.theToolsHost->reference_tool(JVX_COMPONENT_CONFIG_PROCESSOR, &cfgObj, 0, NULL);
 		if (cfgObj)

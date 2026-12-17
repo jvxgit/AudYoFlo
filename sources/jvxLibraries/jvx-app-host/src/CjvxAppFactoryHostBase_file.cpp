@@ -6,14 +6,14 @@ JVX_APP_FACTORY_HOST_CLASSNAME::configureFromFile(jvxCallManagerConfiguration* c
 	const std::string& fName, std::list<std::string>& filepaths, jvxHandle* context)
 {
 	jvxConfigSectionTypes myCfgTp = JVX_CONFIG_SECTION_TYPE_UNKNOWN;
-	IjvxConfigurationExtender* cfgExt = NULL;
+	AYF::IjvxConfigurationExtender* cfgExt = NULL;
 	jvxValue readVal;
 	jvxSize i;
 	jvxErrorType res = JVX_NO_ERROR;
 	//std::string content;
 	jvxConfigData* datTmp1 = NULL, *datTmp2 = NULL;
 	jvxApiString  fldStr;
-	IjvxConfiguration* cfg = NULL;
+	AYF::IjvxConfiguration* cfg = NULL;
 	
 	
 	jvxComponentIdentification tpCfg(JVX_COMPONENT_CONFIG_PROCESSOR, JVX_SIZE_UNSELECTED, JVX_SIZE_UNSELECTED);
@@ -30,8 +30,8 @@ JVX_APP_FACTORY_HOST_CLASSNAME::configureFromFile(jvxCallManagerConfiguration* c
 	jvxInt16 valI;
 	
 	// Obtain encryption for text file
-	IjvxObject* theCryptObj = NULL;
-	IjvxCrypt* theCryptInst = NULL;
+	AYF::IjvxObject* theCryptObj = NULL;
+	AYF::IjvxCrypt* theCryptInst = NULL;
 	jvxErrorType resL = JVX_NO_ERROR;
 
 	if (involvedComponents.theTools.hTools)
@@ -62,8 +62,8 @@ JVX_APP_FACTORY_HOST_CLASSNAME::configureFromFile(jvxCallManagerConfiguration* c
 
 	if (res == JVX_NO_ERROR)
 	{
-		IjvxObject* obj = NULL;
-		IjvxConfigProcessor* cfgProc = NULL;
+		AYF::IjvxObject* obj = NULL;
+		AYF::IjvxConfigProcessor* cfgProc = NULL;
 
 		this->involvedComponents.theTools.hTools->reference_tool(tpCfg, &obj, 0, NULL);
 		if (obj)
@@ -270,7 +270,7 @@ JVX_APP_FACTORY_HOST_CLASSNAME::configureFromFile(jvxCallManagerConfiguration* c
 jvxErrorType
 JVX_APP_FACTORY_HOST_CLASSNAME::configureComplete()
 {
-	IjvxConfigurationDone* cfg = nullptr;
+	AYF::IjvxConfigurationDone* cfg = nullptr;
 	jvxErrorType res = this->involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_CONFIGURATION_DONE, (jvxHandle**)&cfg);
 	if ((res == JVX_NO_ERROR) && cfg)
 	{
@@ -290,13 +290,13 @@ JVX_APP_FACTORY_HOST_CLASSNAME::configureToFile(jvxCallManagerConfiguration* cal
 
 	std::cout << __FUNCTION__ << " Trying to save to configuration file  <" << fName << ">." << std::endl;
 
-	IjvxObject* obj = NULL;
-	IjvxConfigProcessor* cfgProc = NULL;
-	IjvxConfiguration* cfg = NULL;
+	AYF::IjvxObject* obj = NULL;
+	AYF::IjvxConfigProcessor* cfgProc = NULL;
+	AYF::IjvxConfiguration* cfg = NULL;
 	jvxConfigData* datTmp1 = NULL, * datTmp2 = NULL;
 	jvxApiString  fldStr;
 	jvxValue val((jvxInt16)0);
-	IjvxConfigurationExtender* cfgExt = NULL;
+	AYF::IjvxConfigurationExtender* cfgExt = NULL;
 
 	res = involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_CONFIGURATION_EXTENDER, (jvxHandle**)&cfgExt);
 	if ((res == JVX_NO_ERROR) && cfgExt)

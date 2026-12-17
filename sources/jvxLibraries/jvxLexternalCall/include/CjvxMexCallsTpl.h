@@ -10,7 +10,7 @@ public:
 	{
 	};
 
-	jvxErrorType select(IjvxObject* theOwner) override
+	jvxErrorType select(AYF::IjvxObject* theOwner) override
 	{
 		jvxErrorType res = JVX_NO_ERROR;
 		res = T::select(theOwner);
@@ -20,7 +20,7 @@ public:
 			initExternalCall();
 
 			// Run mex call base classes function to init matlab call handles
-			res = CjvxMexCalls::select(this->_common_set_min.theHostRef, static_cast<CjvxProperties*>(this), "",
+			res = CjvxMexCalls::select(this->_common_set_min.theHostRef, static_cast<AYF::CjvxProperties*>(this), "",
 				_theExtCallObjectName.c_str());
 		}
 		return(res);
@@ -138,7 +138,7 @@ public:
 	};
 
 	jvxErrorType put_configuration(jvxCallManagerConfiguration* callConf,
-			IjvxConfigProcessor* processor,
+			AYF::IjvxConfigProcessor* processor,
 			jvxHandle* sectionToContainAllSubsectionsForMe,
 			const char* filename,
 			jvxInt32 lineno)
@@ -155,7 +155,7 @@ public:
 		return res;
 	};
 
-	jvxErrorType get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+	jvxErrorType get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections)
 	{
 		jvxErrorType res = T::get_configuration(callConf, processor,

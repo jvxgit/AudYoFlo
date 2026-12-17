@@ -18,8 +18,8 @@ jvx_connections_widget::ui_redraw_process_list()
 	jvxSize uIdDep = JVX_SIZE_UNSELECTED;
 	jvxBool testOk = true;
 	jvxBool essential = false;
-	IjvxDataConnectionProcess* theProcess = NULL;
-	IjvxDataConnectionGroup* theGroup = NULL;
+	AYF::IjvxDataConnectionProcess* theProcess = NULL;
+	AYF::IjvxDataConnectionGroup* theGroup = NULL;
 	QTreeWidgetItem* it_select = NULL;
 	jvxBool preventConfig = false;
 	jvxSize ruleId;
@@ -182,7 +182,7 @@ jvx_connections_widget::ui_redraw_process_list()
 }
 
 void 
-jvx_connections_widget::ui_get_reference_process(IjvxDataConnectionProcess** theProcess_select, IjvxDataConnectionGroup** theGroup_select, jvxSize* select_id_proc)
+jvx_connections_widget::ui_get_reference_process(AYF::IjvxDataConnectionProcess** theProcess_select, AYF::IjvxDataConnectionGroup** theGroup_select, jvxSize* select_id_proc)
 {
 	jvxSize numP = 0;
 	jvxSize numG = 0;
@@ -276,8 +276,8 @@ jvx_connections_widget::ui_refine_process_list(jvxSize select_id_proc)
 			uId = (jvxSize)var.toInt();
 			jvxConnectionWidgetProcessGroupType pTp = (jvxConnectionWidgetProcessGroupType)pvar.toInt();
 
-			IjvxDataConnectionProcess* theProc = NULL;
-			IjvxDataConnectionGroup* theGrp = NULL;
+			AYF::IjvxDataConnectionProcess* theProc = NULL;
+			AYF::IjvxDataConnectionGroup* theGrp = NULL;
 			jvxState stat = JVX_STATE_NONE;
 
 			if (pTp == JVX_CONNECTION_WIDGET_IS_A_PROCESS)
@@ -355,7 +355,7 @@ jvx_connections_widget::ui_refine_process_list(jvxSize select_id_proc)
 }
 
 void
-jvx_connections_widget::ui_redraw_factories(IjvxDataConnectionProcess* theProcess_select, IjvxDataConnectionGroup* theGroup_select)
+jvx_connections_widget::ui_redraw_factories(AYF::IjvxDataConnectionProcess* theProcess_select, AYF::IjvxDataConnectionGroup* theGroup_select)
 {
 	jvxSize i,j;
 	jvxSize numMF = 0;
@@ -374,8 +374,8 @@ jvx_connections_widget::ui_redraw_factories(IjvxDataConnectionProcess* theProces
 	theDataConnections->number_connection_master_factories(&numMF);
 	for (i = 0; i < numMF; i++)
 	{
-		IjvxObject* obj = nullptr;
-		IjvxConnectionMasterFactory* theFac = NULL;
+		AYF::IjvxObject* obj = nullptr;
+		AYF::IjvxConnectionMasterFactory* theFac = NULL;
 		theDataConnections->reference_connection_master_factory(i, &theFac, &uId);
 		jvx_request_interfaceToObject(theFac, &obj, &tpId, &strMF, &strMFd);
 
@@ -389,7 +389,7 @@ jvx_connections_widget::ui_redraw_factories(IjvxDataConnectionProcess* theProces
 		// ================================================================================
 		// Trying to use "Nickname" instead of descriptor
 		// ================================================================================
-		IjvxProperties* props = reqInterfaceObj<IjvxProperties>(obj);
+		AYF::IjvxProperties* props = reqInterfaceObj<AYF::IjvxProperties>(obj);
 		if (props)
 		{
 			jvxApiString astr;
@@ -407,7 +407,7 @@ jvx_connections_widget::ui_redraw_factories(IjvxDataConnectionProcess* theProces
 					newItem->setText(1, txt.c_str());
 				}
 			}
-			retInterfaceObj<IjvxProperties>(obj, props);
+			retInterfaceObj<AYF::IjvxProperties>(obj, props);
 		}
 
 		txt = strMFd.std_str();
@@ -422,9 +422,9 @@ jvx_connections_widget::ui_redraw_factories(IjvxDataConnectionProcess* theProces
 		theFac->number_connector_masters(&numCM);
 		for (j = 0; j < numCM; j++)
 		{
-			IjvxConnectionMaster* master = NULL;
+			AYF::IjvxConnectionMaster* master = NULL;
 			jvxApiString masdescr;
-			IjvxDataConnectionProcess* theProcess_loc = NULL;
+			AYF::IjvxDataConnectionProcess* theProcess_loc = NULL;
 			theFac->reference_connector_master(j, &master);
 			master->descriptor_master(&masdescr);
 			QTreeWidgetItem* newSubItem = new QTreeWidgetItem(newItem);
@@ -468,8 +468,8 @@ jvx_connections_widget::ui_redraw_factories(IjvxDataConnectionProcess* theProces
 	theDataConnections->number_connection_factories(&numCF);
 	for (i = 0; i < numCF; i++)
 	{
-		IjvxObject* obj = nullptr;
-		IjvxConnectorFactory* theFac = NULL;
+		AYF::IjvxObject* obj = nullptr;
+		AYF::IjvxConnectorFactory* theFac = NULL;
 		theDataConnections->reference_connection_factory(i, &theFac, &uId);
 		jvx_request_interfaceToObject(theFac, &obj, &tpId, &strMF, &strMFd);
 
@@ -484,7 +484,7 @@ jvx_connections_widget::ui_redraw_factories(IjvxDataConnectionProcess* theProces
 		// ================================================================================
 		// Trying to use "Nickname" instead of descriptor
 		// ================================================================================
-		IjvxProperties* props = reqInterfaceObj<IjvxProperties>(obj);
+		AYF::IjvxProperties* props = reqInterfaceObj<AYF::IjvxProperties>(obj);
 		if (props)
 		{
 			jvxApiString astr;
@@ -502,7 +502,7 @@ jvx_connections_widget::ui_redraw_factories(IjvxDataConnectionProcess* theProces
 					newItem->setText(1, txt.c_str());
 				}
 			}
-			retInterfaceObj<IjvxProperties>(obj, props);
+			retInterfaceObj<AYF::IjvxProperties>(obj, props);
 		}
 
 		// Add the description as tooltip
@@ -519,10 +519,10 @@ jvx_connections_widget::ui_redraw_factories(IjvxDataConnectionProcess* theProces
 		theFac->number_input_connectors(&numIC);
 		for (j = 0; j < numIC; j++)
 		{
-			IjvxInputConnectorSelect* icS = NULL;
-			IjvxInputConnector* ic = NULL;
-			IjvxOutputConnector* oc = NULL;
-			IjvxDataConnectionCommon* assComm = NULL;
+			AYF::IjvxInputConnectorSelect* icS = NULL;
+			AYF::IjvxInputConnector* ic = NULL;
+			AYF::IjvxOutputConnector* oc = NULL;
+			AYF::IjvxDataConnectionCommon* assComm = NULL;
 			jvxApiString masdescr;
 			jvxBool isAvail = false;
 			theFac->reference_input_connector(j, &icS);
@@ -562,7 +562,7 @@ jvx_connections_widget::ui_redraw_factories(IjvxDataConnectionProcess* theProces
 			}
 			else
 			{
-				if (static_cast<IjvxDataConnectionCommon*>(theProcess_select) == assComm)
+				if (static_cast<AYF::IjvxDataConnectionCommon*>(theProcess_select) == assComm)
 				{
 					newSubItem->setBackground(0, QBrush(Qt::gray));
 				}
@@ -579,10 +579,10 @@ jvx_connections_widget::ui_redraw_factories(IjvxDataConnectionProcess* theProces
 		theFac->number_output_connectors(&numOC);
 		for (j = 0; j < numOC; j++)
 		{
-			IjvxOutputConnectorSelect* ocS = NULL;
-			IjvxOutputConnector* oc = NULL;
-			IjvxInputConnector* ic = NULL;
-			IjvxDataConnectionCommon* assComm = NULL;
+			AYF::IjvxOutputConnectorSelect* ocS = NULL;
+			AYF::IjvxOutputConnector* oc = NULL;
+			AYF::IjvxInputConnector* ic = NULL;
+			AYF::IjvxDataConnectionCommon* assComm = NULL;
 			jvxApiString masdescr;
 			jvxBool isAvail = false;
 			theFac->reference_output_connector(j, &ocS);
@@ -620,7 +620,7 @@ jvx_connections_widget::ui_redraw_factories(IjvxDataConnectionProcess* theProces
 			}
 			else
 			{
-				if (static_cast<IjvxDataConnectionCommon*>(theProcess_select) == assComm)
+				if (static_cast<AYF::IjvxDataConnectionCommon*>(theProcess_select) == assComm)
 				{
 					newSubItem->setBackground(0, QBrush(Qt::gray));
 				}
@@ -642,12 +642,12 @@ jvx_connections_widget::ui_redraw_factories(IjvxDataConnectionProcess* theProces
 }
 
 void
-jvx_connections_widget::ui_redraw_dropzone(IjvxDataConnectionProcess* theProcess_select, IjvxDataConnectionGroup* theGroup_select)
+jvx_connections_widget::ui_redraw_dropzone(AYF::IjvxDataConnectionProcess* theProcess_select, AYF::IjvxDataConnectionGroup* theGroup_select)
 {
 	jvxSize i;
 	jvxState stat = JVX_STATE_NONE;
-	IjvxConnectionMaster* theMaster = NULL;
-	IjvxConnectionMasterFactory* masFac = NULL;
+	AYF::IjvxConnectionMaster* theMaster = NULL;
+	AYF::IjvxConnectionMasterFactory* masFac = NULL;
 	jvxComponentIdentification tpId;
 	jvxApiString strMF;
 	jvxApiString mas_descr;
@@ -657,7 +657,7 @@ jvx_connections_widget::ui_redraw_dropzone(IjvxDataConnectionProcess* theProcess
 	std::string txtout;
 	jvxSize numB = 0;
 	jvxSize cnt = 0;
-	IjvxConnectorBridge* bridg = NULL;
+	AYF::IjvxConnectorBridge* bridg = NULL;
 	jvxBool ic_act = false;
 
 	std::list<std::string> inConnectors;
@@ -688,7 +688,7 @@ jvx_connections_widget::ui_redraw_dropzone(IjvxDataConnectionProcess* theProcess
 	pushButton_addconnector->setEnabled(false);
 	pushButton_setmaster->setEnabled(false);
 
-	IjvxDataConnectionGroup* vPointer = NULL;
+	AYF::IjvxDataConnectionGroup* vPointer = NULL;
 
 	if (theProcess_select || theGroup_select)
 	{
@@ -768,7 +768,7 @@ jvx_connections_widget::ui_redraw_dropzone(IjvxDataConnectionProcess* theProcess
 
 			if (theProcess_select)
 			{
-				vPointer = static_cast<IjvxDataConnectionGroup*>(theProcess_select);
+				vPointer = static_cast<AYF::IjvxDataConnectionGroup*>(theProcess_select);
 				theProcess_select->associated_master(&theMaster);
 				if (theMaster)
 				{
@@ -799,9 +799,9 @@ jvx_connections_widget::ui_redraw_dropzone(IjvxDataConnectionProcess* theProcess
 					jvxBool ded_thread = false;
 					jvxBool boost_thread = false;
 					jvxBool interceptor = false;
-					IjvxOutputConnector* conFrom = NULL;
-					IjvxInputConnector* conTo = NULL;
-					IjvxConnectorFactory* my_parent = NULL;
+					AYF::IjvxOutputConnector* conFrom = NULL;
+					AYF::IjvxInputConnector* conTo = NULL;
+					AYF::IjvxConnectorFactory* my_parent = NULL;
 					bridg->descriptor_bridge(&strMF);
 					bridg->properties_bridge(&ded_thread, &boost_thread, &interceptor);
 					std::string nmb = strMF.std_str();
@@ -899,8 +899,8 @@ jvx_connections_widget::ui_redraw_dropzone(IjvxDataConnectionProcess* theProcess
 		std::list<lst_elm_master>::iterator elmM = lst_masters.begin();
 		for (; elmM != lst_masters.end(); elmM++)
 		{
-			IjvxConnectionMasterFactory* theMasFac = NULL;
-			IjvxConnectionMaster* theMas = NULL;
+			AYF::IjvxConnectionMasterFactory* theMasFac = NULL;
+			AYF::IjvxConnectionMaster* theMas = NULL;
 
 			QListWidgetItem* newItem = new QListWidgetItem(listWidget_dz_master);
 			newItem->setData(JVX_USER_ROLE_LISTWIDGET_ID_MASTER_ID, QVariant(JVX_SIZE_INT(cnt)));
@@ -943,9 +943,9 @@ jvx_connections_widget::ui_redraw_dropzone(IjvxDataConnectionProcess* theProcess
 	std::list<lst_elm_bidges>::iterator elmB = lst_bridges.begin();
 	for (; elmB != lst_bridges.end(); elmB++)
 	{
-		IjvxConnectorFactory* theFac = NULL;
-		IjvxOutputConnectorSelect* ocon = NULL;
-		IjvxInputConnectorSelect* icon = NULL;
+		AYF::IjvxConnectorFactory* theFac = NULL;
+		AYF::IjvxOutputConnectorSelect* ocon = NULL;
+		AYF::IjvxInputConnectorSelect* icon = NULL;
 		std::string bn = elmB->bridge_name;
 		std::string ext;
 
@@ -1039,8 +1039,8 @@ jvx_connections_widget::ui_redraw_dropzone(IjvxDataConnectionProcess* theProcess
 	std::list<lst_elm_icons>::iterator elmIC = lst_inputs.begin();
 	for (; elmIC != lst_inputs.end(); elmIC++)
 	{
-		IjvxConnectorFactory* theFac = NULL;
-		IjvxInputConnectorSelect* icon = NULL;
+		AYF::IjvxConnectorFactory* theFac = NULL;
+		AYF::IjvxInputConnectorSelect* icon = NULL;
 
 		QListWidgetItem* newItem = new QListWidgetItem(listWidget_dz_icon);
 		newItem->setData(JVX_USER_ROLE_LISTWIDGET_ID_ICON_ID, QVariant(JVX_SIZE_INT(cnt)));
@@ -1064,8 +1064,8 @@ jvx_connections_widget::ui_redraw_dropzone(IjvxDataConnectionProcess* theProcess
 	std::list<lst_elm_ocons>::iterator elmOC = lst_outputs.begin();
 	for (; elmOC != lst_outputs.end(); elmOC++)
 	{
-		IjvxConnectorFactory* theFac = NULL;
-		IjvxOutputConnectorSelect* ocon = NULL;
+		AYF::IjvxConnectorFactory* theFac = NULL;
+		AYF::IjvxOutputConnectorSelect* ocon = NULL;
 
 		QListWidgetItem* newItem = new QListWidgetItem(listWidget_dz_outcon);
 		newItem->setData(JVX_USER_ROLE_LISTWIDGET_ID_OCON_ID, QVariant(JVX_SIZE_INT(cnt)));
@@ -1099,11 +1099,11 @@ jvx_connections_widget::ui_redraw_dropzone(IjvxDataConnectionProcess* theProcess
 }
 
 void
-jvx_connections_widget::ui_highlight_dropzone(IjvxDataConnectionProcess* theProcess_select, IjvxDataConnectionGroup* theGroup_select)
+jvx_connections_widget::ui_highlight_dropzone(AYF::IjvxDataConnectionProcess* theProcess_select, AYF::IjvxDataConnectionGroup* theGroup_select)
 {
 	jvxSize numb = 0;
 	jvxSize i;
-	IjvxDataConnectionCommon* comm_proc = NULL;
+	AYF::IjvxDataConnectionCommon* comm_proc = NULL;
 	if (JVX_CHECK_SIZE_SELECTED(id_select_bridge))
 	{
 		if (theProcess_select)
@@ -1120,9 +1120,9 @@ jvx_connections_widget::ui_highlight_dropzone(IjvxDataConnectionProcess* theProc
 			comm_proc->number_bridges(&numb);
 			if (id_select_bridge < numb)
 			{
-				IjvxConnectorBridge* theB = NULL;
-				IjvxOutputConnector* ocon = NULL;
-				IjvxInputConnector* icon = NULL;
+				AYF::IjvxConnectorBridge* theB = NULL;
+				AYF::IjvxOutputConnector* ocon = NULL;
+				AYF::IjvxInputConnector* icon = NULL;
 				jvxBool ded = false;
 				jvxBool boost = false;
 				jvxBool interceptor = false;
@@ -1202,7 +1202,7 @@ jvx_connections_widget::ui_highlight_dropzone(IjvxDataConnectionProcess* theProc
 }
 
 void
-jvx_connections_widget::ui_refine_dropzone(IjvxDataConnectionProcess* theProcess_select, IjvxDataConnectionGroup* theGroup_select)
+jvx_connections_widget::ui_refine_dropzone(AYF::IjvxDataConnectionProcess* theProcess_select, AYF::IjvxDataConnectionGroup* theGroup_select)
 {
 	jvxSize cnt;
 
@@ -1381,7 +1381,7 @@ jvx_connections_widget::ui_refine_dropzone(IjvxDataConnectionProcess* theProcess
 }
 
 void
-jvx_connections_widget::ui_update_work_buttons(IjvxDataConnectionProcess* theProcess_select, IjvxDataConnectionGroup* theGroup_select)
+jvx_connections_widget::ui_update_work_buttons(AYF::IjvxDataConnectionProcess* theProcess_select, AYF::IjvxDataConnectionGroup* theGroup_select)
 {
 	jvxState stat = JVX_STATE_NONE;
 	pushButton_addconnector->setEnabled(true);
@@ -1443,8 +1443,8 @@ jvx_connections_widget::ui_update_work_buttons(IjvxDataConnectionProcess* thePro
 		{
 			if (JVX_CHECK_SIZE_SELECTED(id_selected_master.id_select_mas))
 			{
-				IjvxConnectionMasterFactory* theMasFac = NULL;
-				IjvxConnectionMaster* theMas = NULL;
+				AYF::IjvxConnectionMasterFactory* theMasFac = NULL;
+				AYF::IjvxConnectionMaster* theMas = NULL;
 				theDataConnections->reference_connection_master_factory_uid(id_selected_master.uid_select_masfac, &theMasFac);
 				if (theMasFac)
 				{
@@ -1510,8 +1510,8 @@ jvx_connections_widget::ui_update_work_buttons(IjvxDataConnectionProcess* thePro
 	{
 		if (JVX_CHECK_SIZE_SELECTED(id_selected_connector.id_select_icon))
 		{
-			IjvxConnectorFactory* theConFac = NULL;
-			IjvxInputConnectorSelect* theIcons = NULL;
+			AYF::IjvxConnectorFactory* theConFac = NULL;
+			AYF::IjvxInputConnectorSelect* theIcons = NULL;
 			theDataConnections->reference_connection_factory_uid(id_selected_connector.uid_select_confac, &theConFac);
 			if (theConFac)
 			{
@@ -1519,7 +1519,7 @@ jvx_connections_widget::ui_update_work_buttons(IjvxDataConnectionProcess* thePro
 				if (theIcons)
 				{
 					jvxBool isAvail = false;
-					IjvxInputConnector* iconc = theIcons->reference_icon();
+					AYF::IjvxInputConnector* iconc = theIcons->reference_icon();
 					if (iconc && (iconc->available_to_connect_icon() == JVX_NO_ERROR))
 					{
 
@@ -1543,8 +1543,8 @@ jvx_connections_widget::ui_update_work_buttons(IjvxDataConnectionProcess* thePro
 		}
 		else if (JVX_CHECK_SIZE_SELECTED(id_selected_connector.id_select_ocon))
 		{
-			IjvxConnectorFactory* theConFac = NULL;
-			IjvxOutputConnectorSelect* theOcons = NULL;
+			AYF::IjvxConnectorFactory* theConFac = NULL;
+			AYF::IjvxOutputConnectorSelect* theOcons = NULL;
 			theDataConnections->reference_connection_factory_uid(id_selected_connector.uid_select_confac, &theConFac);
 			if (theConFac)
 			{
@@ -1552,7 +1552,7 @@ jvx_connections_widget::ui_update_work_buttons(IjvxDataConnectionProcess* thePro
 				if (theOcons)
 				{
 					jvxBool isAvail = false;
-					IjvxOutputConnector* oconc = theOcons->reference_ocon();
+					AYF::IjvxOutputConnector* oconc = theOcons->reference_ocon();
 					if (oconc && (oconc->available_to_connect_ocon() == JVX_NO_ERROR))
 					{
 
@@ -1591,8 +1591,8 @@ jvx_connections_widget::update_window_core(jvxBitField oper, const char* propLst
 	jvxErrorType resL = JVX_NO_ERROR;
 	std::string tooltip = "--";
 
-	IjvxDataConnectionProcess* theProcess_select = NULL;
-	IjvxDataConnectionGroup* theGroup_select = NULL;
+	AYF::IjvxDataConnectionProcess* theProcess_select = NULL;
+	AYF::IjvxDataConnectionGroup* theGroup_select = NULL;
 	jvxSize select_id_proc_grp = 0;
 
 	// ===================================================================
@@ -1673,7 +1673,7 @@ jvx_connections_widget::ui_redraw_connection_rules()
 {
 	jvxSize num = 0;
 	jvxSize i;
-	IjvxDataConnectionRule* myRule = NULL;
+	AYF::IjvxDataConnectionRule* myRule = NULL;
 	jvxApiString str;
 	jvxBool isDefault = false;
 	theDataConnections->number_connection_rules(&num);
@@ -1717,7 +1717,7 @@ jvx_connections_widget::ui_show_connection_rule()
 	if (JVX_CHECK_SIZE_SELECTED(id_select_rule.id_rule))
 	{
 		jvxSize num = 0;
-		IjvxDataConnectionRule* myRule = NULL;
+		AYF::IjvxDataConnectionRule* myRule = NULL;
 		jvxApiString str1, str2;
 		jvxComponentIdentification cpTp;
 		jvxErrorType res = JVX_NO_ERROR;
@@ -1912,9 +1912,9 @@ jvx_connections_widget::ui_show_connection_rule()
 }
 
 std::string 
-jvx_connections_widget::connectorToExpression(IjvxCommonConnector* con)
+jvx_connections_widget::connectorToExpression(AYF::IjvxCommonConnector* con)
 {
-	IjvxConnectorFactory* my_parent = NULL;
+	AYF::IjvxConnectorFactory* my_parent = NULL;
 	jvxComponentIdentification tpId;
 	jvxApiString str;
 	jvxApiString descr;
@@ -1927,7 +1927,7 @@ jvx_connections_widget::connectorToExpression(IjvxCommonConnector* con)
 }
 
 std::string
-jvx_connections_widget::connectionParamsToExpression_ocon(IjvxOutputConnector* ocon)
+jvx_connections_widget::connectionParamsToExpression_ocon(AYF::IjvxOutputConnector* ocon)
 {
 	jvxConnectionParams params;
 	std::string txt = "n/a";
@@ -1945,7 +1945,7 @@ jvx_connections_widget::connectionParamsToExpression_ocon(IjvxOutputConnector* o
 }
 
 std::string
-jvx_connections_widget::connectionParamsToExpression_icon(IjvxInputConnector* icon)
+jvx_connections_widget::connectionParamsToExpression_icon(AYF::IjvxInputConnector* icon)
 {
 	jvxConnectionParams params;
 	std::string txt = "n/a";

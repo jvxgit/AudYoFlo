@@ -50,6 +50,8 @@
 
 // ================================================================================================
 
+namespace AYF {
+
 void
 CjvxAuN2AudioMixer::new_setup_to_properties(jvxBool inputSide, jvxBool outputSide)
 {
@@ -717,3 +719,5 @@ CjvxAuN2AudioMixer::realize_preset_profile(jvxSize cnt)
 {
 	// Do nothing here, to be used in base class
 }
+
+} // namespace AYF

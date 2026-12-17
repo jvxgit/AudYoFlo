@@ -6,7 +6,7 @@ namespace CayfAutomationModules
 	// ==================================================================================================
 	// Check if this part must be connected!!
 	void CayfAutomationModulesSyncedIoPrimaryMixIn::try_connect(
-		IjvxDataConnections* con,
+		AYF::IjvxDataConnections* con,
 		jvxComponentIdentification tp_reg,
 		ayfConnectConfigCpEntrySyncIoRuntime& supportNodeRuntime,
 		std::list<ayfOneConnectedProcess>& connectedProcesses,
@@ -43,7 +43,7 @@ namespace CayfAutomationModules
 				log << "Created rule for chain <" << chainName << ">." << std::endl;
 				JVX_STOP_LOCK_LOG_REF(modCommon.objLogRefPtr, JVX_CREATE_CODE_LOCATION_TAG);
 
-				IjvxDataConnectionRule* theDataConnectionDefRuleHdl = NULL;
+				AYF::IjvxDataConnectionRule* theDataConnectionDefRuleHdl = NULL;
 				res = con->reference_connection_rule_uid(theDataConnectionDefRule_id, &theDataConnectionDefRuleHdl);
 				if ((res == JVX_NO_ERROR) && (theDataConnectionDefRuleHdl))
 				{

@@ -28,7 +28,7 @@ exit_fail:
 }
 
 jvxErrorType sync_report_internals_have_changed(
-	const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+	const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 	jvxPropertyCategoryType cat, jvxSize propId, bool onlyContent, jvxSize offset_start, jvxSize numElements,
 	const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose callpurpose, jvxLibHost* backref)
 {

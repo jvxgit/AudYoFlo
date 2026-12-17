@@ -6,9 +6,9 @@ namespace JVX_PROJECT_NAMESPACE {
 
 	void
 #ifdef JVX_COMPILE_REMOTE_CONTROL
-		myCentralWidget::init_submodule(IjvxFactoryHost* theHost)
+		myCentralWidget::init_submodule(AYF::IjvxFactoryHost* theHost)
 #else
-		myCentralWidget::init_submodule(IjvxHost* theHost)
+		myCentralWidget::init_submodule(AYF::IjvxHost* theHost)
 #endif
 {
 	JVX_MAINCENTRAL_CLASSNAME::init_submodule(theHost);
@@ -18,7 +18,7 @@ namespace JVX_PROJECT_NAMESPACE {
 // ===================================================================================
 
 void 
-myCentralWidget::inform_active(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)
+myCentralWidget::inform_active(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)
 {
 	JVX_MAINCENTRAL_CLASSNAME::inform_active(tp, theProps);
 	switch (tp.tp)
@@ -34,7 +34,7 @@ myCentralWidget::inform_active(const jvxComponentIdentification& tp, IjvxAccessP
 }
 
 void 
-myCentralWidget::inform_inactive(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)
+myCentralWidget::inform_inactive(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)
 {
 	switch (tp.tp)
 	{

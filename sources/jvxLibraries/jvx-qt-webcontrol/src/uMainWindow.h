@@ -63,13 +63,13 @@ protected:
 
 	std::map< jvxComponentIdentification, onePartnerComponent> registeredPartners;
 	mainWindow_UiExtension_hostfactory* theMainWidget;
-	IjvxHttpApi* httpRef;
+	AYF::IjvxHttpApi* httpRef;
 	jvxState myState;
 	jvxSequencerStatus seqStat;
 	jvxSize heartbeatState;
 	jvxInt16 auto_connect;
 	jvxInt16 auto_observe;
-	IjvxFactoryHost* hFHost = nullptr;
+	AYF::IjvxFactoryHost* hFHost = nullptr;
 public:
 
 	jvxSyncRemoteHttp() 
@@ -81,8 +81,8 @@ public:
 		hFHost = nullptr;
 	};
 
-	jvxErrorType initialize(mainWindow_UiExtension_hostfactory* theMainWidget, IjvxHttpApi* httpRef,
-		IjvxFactoryHost* hFHostRef);
+	jvxErrorType initialize(mainWindow_UiExtension_hostfactory* theMainWidget, AYF::IjvxHttpApi* httpRef,
+		AYF::IjvxFactoryHost* hFHostRef);
 	jvxErrorType terminate();
 
 	jvxErrorType sync_remote(CjvxJsonElementList& lst, 
@@ -108,14 +108,14 @@ typedef enum
 } jvxStateWebSockSetup;
 
 class uMainWindow: public QMainWindow, public Ui::MainWindow, 
-	public IjvxReport, 
+	public AYF::IjvxReport, 
 	public IjvxQtWebControlWidget_report, 
-	public IjvxQtSpecificWidget_report, 
-	public IjvxMainWindowController_report,
+	public AYF::IjvxQtSpecificWidget_report,
+	public AYF::IjvxMainWindowController_report,
 	public IjvxMainWindowControl_connect,
-	public IjvxHttpApi_httpreport,
+	public AYF::IjvxHttpApi_httpreport,
 	public jvxSyncRemoteHttp,
-	public IjvxHttpApi_wsreport,
+	public AYF::IjvxHttpApi_wsreport,
 	public jvxWebSocket_properties_install,
 	//public jvxHttp_sequencer_startstop,
 	public HjvxPropertyStreamUdpSocket_report,
@@ -143,11 +143,11 @@ private:
 		} main;
 	} subWidgets;
 
-	IjvxQtWidgetFrameDialog* myHttpWidget_frame;
+	AYF::IjvxQtWidgetFrameDialog* myHttpWidget_frame;
 	IjvxQtWebControlWidget* myHttpWidget_class;
 	QWidget* myHttpWidget_wid;
 	QDialog* myHttpWidget_dialog;
-	IjvxConfigurationExtender_report* myHttpWidget_cfg;
+	AYF::IjvxConfigurationExtender_report* myHttpWidget_cfg;
 	jvxSize myHttpWidget_trig_id;
 	jvxSize myHttpWidget_autoc_id;
 	jvxSize myHttpWidget_autoo_id;
@@ -158,10 +158,10 @@ private:
 	configureQtFactoryHost_features theHostFeatures;
 	//jvxBool ws_started;
 	jvxBool viewer_started;
-	IjvxHttpApi* httpRef;
+	AYF::IjvxHttpApi* httpRef;
 
 	QTimer* runTimer;
-	CjvxCommandLine commLine;
+	AYF::CjvxCommandLine commLine;
 
 	CjvxMainWindowControl theControl;
 
@@ -225,12 +225,12 @@ public:
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_simple_text_message(const char* txt, jvxReportPriority prio)override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_internals_have_changed(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_internals_have_changed(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 		jvxPropertyCategoryType cat, jvxSize propId, bool onlyContent, jvxSize off, jvxSize num,
 		const jvxComponentIdentification& tpTo,
 		jvxPropertyCallPurpose callpurpose = JVX_PROPERTY_CALL_PURPOSE_NONE_SPECIFIC) override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_take_over_property(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_take_over_property(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 									     jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart,
 									     jvxBool onlyContent,
 									     jvxPropertyCategoryType cat, jvxSize propId, const jvxComponentIdentification& tpTo,
@@ -245,13 +245,13 @@ public:
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_os_specific(jvxSize commandId, void* context)override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION interface_sub_report(IjvxSubReport** subReport) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION interface_sub_report(AYF::IjvxSubReport** subReport) override;
 	// =============================================================================
 
 	virtual jvxErrorType report_error()override;
 
 	// =============================================================================
-	// IjvxMainWindowControl
+	// AYF::IjvxMainWindowControl
 	virtual jvxErrorType JVX_CALLINGCONVENTION forward_trigger_operation(
 		jvxMainWindowController_trigger_operation_ids id_operation,
 		jvxHandle* theData = 0) override;
@@ -288,10 +288,10 @@ public:
 	virtual void inform_config_read_start(const char* nmfile, jvxHandle* context) override;
 	virtual void inform_config_read_stop(jvxErrorType resRead, const char* nmfile, jvxHandle* context) override;
 
-	virtual void get_configuration_specific_ext(jvxCallManagerConfiguration* callConf, IjvxConfigurationExtender* ext) override;
-	virtual void get_configuration_specific(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* cfg, jvxConfigData* data) override;
-	virtual void put_configuration_specific(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* cfg, jvxConfigData* data, const char* fName) override;
-	virtual void put_configuration_specific_ext(jvxCallManagerConfiguration* callConf, IjvxConfigurationExtender* ext) override;
+	virtual void get_configuration_specific_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigurationExtender* ext) override;
+	virtual void get_configuration_specific(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* cfg, jvxConfigData* data) override;
+	virtual void put_configuration_specific(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* cfg, jvxConfigData* data, const char* fName) override;
+	virtual void put_configuration_specific_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigurationExtender* ext) override;
 
 	virtual void report_config_file_read_successful(jvxCallManagerConfiguration* callConf, const char* fName) override;
 

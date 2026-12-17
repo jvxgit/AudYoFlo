@@ -7,7 +7,7 @@ CjvxAuNBinauralRender::get_property(
 	const jvx::propertyAddress::IjvxPropertyAddress& ident,
 	const jvx::propertyDetail::CjvxTranferDetail& trans)
 {
-	return CjvxBareNode1ioRearrange::get_property(callGate,
+	return AYF::CjvxBareNode1ioRearrange::get_property(callGate,
 		rawPtr, ident, trans);
 }
 
@@ -21,16 +21,16 @@ JVX_PROPERTIES_FORWARD_C_CALLBACK_EXECUTE_FULL(CjvxAuNBinauralRender, update_sou
 
 JVX_PROPERTIES_FORWARD_C_CALLBACK_EXECUTE_FULL(CjvxAuNBinauralRender, set_extend_ifx_reference)
 {
-	const jvx::propertyRawPointerType::CjvxRawPointerTypeExternalPointer<IjvxPropertyExtender>* ptrRawToInstall =
-		castPropRawPointer< const jvx::propertyRawPointerType::CjvxRawPointerTypeExternalPointer<IjvxPropertyExtender> >(
+	const jvx::propertyRawPointerType::CjvxRawPointerTypeExternalPointer<AYF::IjvxPropertyExtender>* ptrRawToInstall =
+		castPropRawPointer< const jvx::propertyRawPointerType::CjvxRawPointerTypeExternalPointer<AYF::IjvxPropertyExtender> >(
 			genBinauralRender_node::global.if_ext.interf_hrtf_data.rawPtrRegister,
 			JVX_DATAFORMAT_INTERFACE);
 	if (ptrRawToInstall)
 	{
-		IjvxPropertyExtender** instSpace = ptrRawToInstall->typedPointer();
+		AYF::IjvxPropertyExtender** instSpace = ptrRawToInstall->typedPointer();
 		if (instSpace)
 		{
-			IjvxPropertyExtender* ptr = *instSpace;
+			AYF::IjvxPropertyExtender* ptr = *instSpace;
 			if (ptr)
 			{
 				ptr->prop_extender_specialization(reinterpret_cast<jvxHandle**>(&theHrtfDispenser), jvxPropertyExtenderType::JVX_PROPERTY_EXTENDER_HRTF_DISPENSER);

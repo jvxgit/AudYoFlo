@@ -13,8 +13,8 @@ JVX_QT_WIDGET_TERMINATE_DEFINE(IjvxQtMenuComponentsBridge, jvxQtMenuComponentsBr
 
 void
 jvx_menu_host_bridge_components::createMenues(configureHost_features* host_features_arg,
-	IjvxHost* hHost_arg,
-	IjvxToolsHost* hTools_arg,
+	AYF::IjvxHost* hHost_arg,
+	AYF::IjvxToolsHost* hTools_arg,
 	QMenu* menuConfiguration_arg,
 	jvxComponentIdentification* tpAll_arg,
 	jvxBool* skipStateSelected_arg,
@@ -304,9 +304,9 @@ jvx_menu_host_bridge_components::menuUpdate_oneComponentType(
 	jvxSize idItalicL = JVX_SIZE_UNSELECTED;
 	jvxSize idItalicH = JVX_SIZE_UNSELECTED;
 	jvxCallManagerProperties callGate;
-	IjvxObject* theObject = NULL;
-	IjvxProperties* theProps = NULL;
-	IjvxSequencerControl* theSeqC = NULL;
+	AYF::IjvxObject* theObject = NULL;
+	AYF::IjvxProperties* theProps = NULL;
+	AYF::IjvxSequencerControl* theSeqC = NULL;
 	std::string entry;
 	jvxSize numSlots = 0;
 	jvxSize numSubSlots = 0;
@@ -680,7 +680,7 @@ jvx_menu_host_bridge_components::menuUpdate_oneComponentType(
 
 		if (lstDeviceCaps)
 		{
-			IjvxTechnology* tPtr = castFromObject<IjvxTechnology>(theObject);
+			AYF::IjvxTechnology* tPtr = castFromObject<AYF::IjvxTechnology>(theObject);
 			if (tPtr)
 			{
 				jvxSize numD = 0;
@@ -836,9 +836,9 @@ jvx_menu_host_bridge_components::action_int_selection_slot()
 	jvxState stat0 = JVX_STATE_NONE;
 	jvxSize num = 0;
 	jvxApiString fldStr;
-	IjvxProperties* theProps = NULL;
+	AYF::IjvxProperties* theProps = NULL;
 	std::string description;
-	IjvxObject* theObject = NULL;
+	AYF::IjvxObject* theObject = NULL;
 	jvx_newvalue_dialog* getNewValue = NULL;
 	showInformation* showInfo = NULL;
 	jvxPropertyContext ctxt = JVX_PROPERTY_CONTEXT_UNKNOWN;
@@ -860,7 +860,7 @@ jvx_menu_host_bridge_components::action_int_selection_slot()
 	int id_ssid = 0;
 	jvxComponentType childTp = JVX_COMPONENT_UNKNOWN;
 
-	(static_cast<IjvxObject*>(hHost_ref))->state(&stat0);
+	(static_cast<AYF::IjvxObject*>(hHost_ref))->state(&stat0);
 	stat = stat0;
 
 	if (stat == JVX_STATE_ACTIVE)
@@ -1088,7 +1088,7 @@ jvx_menu_host_bridge_components::action_int_selection_slot()
 					varsPD = senderO->property("private");
 					if (varsCB.isValid() && varsPD.isValid())
 					{
-						IjvxMainWindowController_report* cbPtr = reinterpret_cast<IjvxMainWindowController_report*>(varsCB.value<void*>());
+						AYF::IjvxMainWindowController_report* cbPtr = reinterpret_cast<AYF::IjvxMainWindowController_report*>(varsCB.value<void*>());
 						jvxHandle* prPtr = varsPD.value<void*>();
 						jvxValue var;
 						if (prPtr)

@@ -1,5 +1,7 @@
 #include "jvxHosts/CjvxMinHost.h"
 
+namespace AYF {
+
 CjvxMinHost::CjvxMinHost()
 {
 	_common_set_min_host.unique_object_id = 1;
@@ -15,3 +17,5 @@ CjvxMinHost::_request_unique_host_id(jvxSize* uId)
 	}
 	return JVX_NO_ERROR;
 }
+
+} // namespace AYF

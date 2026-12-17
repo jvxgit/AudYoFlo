@@ -6,14 +6,14 @@
 #include <QTimer>
 
 class mainCentral_host_ww_log_web: public mainCentral_host_ww_log,
-	public CjvxWebServerHost, public IjvxWebServerHost_hooks
+	public AYF::CjvxWebServerHost, public AYF::IjvxWebServerHost_hooks
 {
 
 private:
 	struct
 	{
-		IjvxWebServer* hdl;
-		IjvxObject* obj;
+		AYF::IjvxWebServer* hdl;
+		AYF::IjvxObject* obj;
 		jvxErrorType res_mthread;
 		QTimer* myTimer;
 		jvxInt16 closeProcedureState;
@@ -25,7 +25,7 @@ public:
 
 	mainCentral_host_ww_log_web(QWidget* parent);
 	
-	void init_submodule(IjvxHost* theHost)override;
+	void init_submodule(AYF::IjvxHost* theHost)override;
 
 	// ==========================================================
 

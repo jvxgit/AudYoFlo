@@ -7,7 +7,7 @@ CjvxConsoleHost_be_drivehost::try_reopen_config()
 	jvxApiString errMess;
 	std::string message;
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxSequencer* sequencer = NULL;
+	AYF::IjvxSequencer* sequencer = NULL;
 
 	// Do an application specific shutdown
 	//
@@ -125,7 +125,7 @@ void
 CjvxConsoleHost_be_drivehost::openConfigFile_core(const char* fName, jvxBool allowOverlayOnly_config)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxSequencer* sequencer = NULL;
+	AYF::IjvxSequencer* sequencer = NULL;
 	jvxState theStat = JVX_STATE_NONE;
 	jvxBool requestHandled = false;
 	if (allowOverlayOnly_config)
@@ -262,7 +262,7 @@ CjvxConsoleHost_be_drivehost::configureFromFile(std::string fName, jvxFlagTag fl
 	std::string content;
 	jvxConfigData* datTmp1 = NULL, *datTmp2 = NULL;
 	jvxApiString fldStr;
-	IjvxConfiguration* cfg = NULL;
+	AYF::IjvxConfiguration* cfg = NULL;
 	std::string secName;
 	std::vector<std::string> warnings;
 	jvxInt16 valI;
@@ -272,10 +272,10 @@ CjvxConsoleHost_be_drivehost::configureFromFile(std::string fName, jvxFlagTag fl
 	jvxComponentIdentification tpConf(JVX_COMPONENT_CONFIG_PROCESSOR, JVX_SIZE_UNSELECTED, JVX_SIZE_UNSELECTED);
 
 	// Obtain encryption for text file
-	IjvxObject* theCryptObj = NULL;
-	IjvxCrypt* theCryptInst = NULL;
+	AYF::IjvxObject* theCryptObj = NULL;
+	AYF::IjvxCrypt* theCryptInst = NULL;
 
-	IjvxConfigurationExtender* cfgExt = NULL;
+	AYF::IjvxConfigurationExtender* cfgExt = NULL;
 	if (involvedComponents.theTools.hTools)
 	{
 		res = involvedComponents.theTools.hTools->reference_tool(tpCrypt, &theCryptObj, 0, NULL);
@@ -300,8 +300,8 @@ CjvxConsoleHost_be_drivehost::configureFromFile(std::string fName, jvxFlagTag fl
 
 	if (res == JVX_NO_ERROR)
 	{
-		IjvxObject* obj = NULL;
-		IjvxConfigProcessor* cfgProc = NULL;
+		AYF::IjvxObject* obj = NULL;
+		AYF::IjvxConfigProcessor* cfgProc = NULL;
 
 		this->involvedComponents.theTools.hTools->reference_tool(tpConf, &obj, 0, NULL);
 		if (obj)
@@ -578,10 +578,10 @@ CjvxConsoleHost_be_drivehost::configurationToFile(std::string& fName, jvxFlagTag
 	jvxComponentIdentification tpConf(JVX_COMPONENT_CONFIG_PROCESSOR, JVX_SIZE_UNSELECTED, JVX_SIZE_UNSELECTED);
 	if (res == JVX_NO_ERROR)
 	{
-		IjvxObject* obj = NULL;
-		IjvxConfigProcessor* cfgProc = NULL;
-		IjvxConfiguration* cfg = NULL;
-		IjvxConfigurationExtender* cfgExt = NULL;
+		AYF::IjvxObject* obj = NULL;
+		AYF::IjvxConfigProcessor* cfgProc = NULL;
+		AYF::IjvxConfiguration* cfg = NULL;
+		AYF::IjvxConfigurationExtender* cfgExt = NULL;
 		jvxConfigData* datTmp1 = NULL, *datTmp2 = NULL;
 		jvxApiString fldStr;
 		jvxValue val;
@@ -707,8 +707,8 @@ CjvxConsoleHost_be_drivehost::configurationToFile(std::string& fName, jvxFlagTag
 	if (res == JVX_NO_ERROR)
 	{
 		// Obtain encryption for text file
-		IjvxObject* theCryptObj = NULL;
-		IjvxCrypt* theCryptInst = NULL;
+		AYF::IjvxObject* theCryptObj = NULL;
+		AYF::IjvxCrypt* theCryptInst = NULL;
 		if (involvedComponents.theTools.hTools)
 		{
 			res = involvedComponents.theTools.hTools->reference_tool(tpCrypt, &theCryptObj, 0, NULL);
@@ -744,22 +744,22 @@ CjvxConsoleHost_be_drivehost::configurationToFile(std::string& fName, jvxFlagTag
 #endif
 
 void
-CjvxConsoleHost_be_drivehost::get_configuration_specific_ext(jvxCallManagerConfiguration* callConf, IjvxConfigurationExtender* ext)
+CjvxConsoleHost_be_drivehost::get_configuration_specific_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigurationExtender* ext)
 {
 }
 
 void
-CjvxConsoleHost_be_drivehost::get_configuration_specific(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* cfg, jvxConfigData* data)
+CjvxConsoleHost_be_drivehost::get_configuration_specific(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* cfg, jvxConfigData* data)
 {
 }
 
 void
-CjvxConsoleHost_be_drivehost::put_configuration_specific(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* cfg, jvxConfigData* data, const char* fName)
+CjvxConsoleHost_be_drivehost::put_configuration_specific(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* cfg, jvxConfigData* data, const char* fName)
 {
 
 }
 
 void
-CjvxConsoleHost_be_drivehost::put_configuration_specific_ext(jvxCallManagerConfiguration* callConf, IjvxConfigurationExtender* ext)
+CjvxConsoleHost_be_drivehost::put_configuration_specific_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigurationExtender* ext)
 {
 }

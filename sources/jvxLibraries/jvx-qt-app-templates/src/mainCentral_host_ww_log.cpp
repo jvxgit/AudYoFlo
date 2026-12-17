@@ -8,7 +8,7 @@ mainCentral_host_ww_log::mainCentral_host_ww_log(QWidget* parent): mainCentral_h
 
 // #################################################################
 void
-mainCentral_host_ww_log::init_submodule(IjvxHost* theHost)
+mainCentral_host_ww_log::init_submodule(AYF::IjvxHost* theHost)
 {
 	mainCentral_host_ww::init_submodule(theHost);
 
@@ -20,7 +20,7 @@ mainCentral_host_ww_log::init_submodule(IjvxHost* theHost)
  * Callback right after a component has been activated.
  *///=======================================================================
 void
-mainCentral_host_ww_log::inform_active(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)
+mainCentral_host_ww_log::inform_active(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)
 {
 	mainCentral_host_ww::inform_active(tp, theProps);
 	theLogFileRef->inform_active_subwidget(tp, theProps);
@@ -30,7 +30,7 @@ mainCentral_host_ww_log::inform_active(const jvxComponentIdentification& tp, Ijv
  * Callback right after a component has been deactivated.
  *///=======================================================================
 void
-mainCentral_host_ww_log::inform_inactive(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)
+mainCentral_host_ww_log::inform_inactive(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)
 {
 	theLogFileRef->inform_inactive_subwidget(tp, NULL);
 	mainCentral_host_ww::inform_inactive(tp, theProps);

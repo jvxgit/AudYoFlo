@@ -8,7 +8,7 @@ extern "C"
 	jvxErrorType ayf_embedding_proxy_init(const char* nm, jvxSize* idRegistered, ayfHostBindingReferences* retReferences, const char* fNameIni, const char* fNameIniDirect);
 	jvxErrorType ayf_embedding_proxy_terminate(jvxSize idRegistered, ayfHostBindingReferences* bindings);
 
-	jvxErrorType ayf_embedding_proxy_host_set(IjvxHost* hostRefOnInit);
+	jvxErrorType ayf_embedding_proxy_host_set(AYF::IjvxHost* hostRefOnInit);
 	jvxErrorType ayf_embedding_proxy_host_reset();
 };
 
@@ -16,7 +16,7 @@ extern "C"
 
 typedef jvxErrorType (*ayf_embedding_proxy_init)(const char* nm, jvxSize* idRegistered, ayfHostBindingReferences** retReferences, const char* fNameIni, const char* fNameIniDirect);
 typedef jvxErrorType (*ayf_embedding_proxy_terminate)(jvxSize idRegistered, ayfHostBindingReferences* bindings);
-typedef jvxErrorType (*ayf_embedding_proxy_host_set)(IjvxHost* hostRefOnInit);
+typedef jvxErrorType (*ayf_embedding_proxy_host_set)(AYF::IjvxHost* hostRefOnInit);
 typedef jvxErrorType (*ayf_embedding_proxy_host_reset)();
 
 struct ayfEmbeddingProxyReferences

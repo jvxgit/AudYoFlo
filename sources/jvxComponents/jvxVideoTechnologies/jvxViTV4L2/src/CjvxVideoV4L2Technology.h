@@ -6,7 +6,7 @@
 #include "jvxTechnologies/CjvxTemplateTechnology.h"
 #include "CjvxVideoV4L2Device.h"
 
-class CjvxVideoV4L2Technology: public CjvxTemplateTechnology<CjvxVideoV4L2Device>
+class CjvxVideoV4L2Technology: public AYF::CjvxTemplateTechnology<CjvxVideoV4L2Device>
 {
 	jvxSize numDevices;
 

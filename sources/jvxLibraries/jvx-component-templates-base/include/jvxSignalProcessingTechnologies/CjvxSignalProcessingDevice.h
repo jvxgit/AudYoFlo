@@ -8,8 +8,10 @@
 
 #include "pcg_CjvxSignalProcessingDevice_pcg.h"
 
-class CjvxSignalProcessingDevice: public IjvxDevice, public CjvxObject, public IjvxProperties, 
-	public CjvxProperties, public IjvxSequencerControl, public CjvxSequencerControl, 
+namespace AYF {
+
+class CjvxSignalProcessingDevice: public AYF::IjvxDevice, public CjvxObject, public AYF::IjvxProperties, 
+	public CjvxProperties, public AYF::IjvxSequencerControl, public CjvxSequencerControl, 
 	public CjvxSignalProcessingDevice_genpcg
 {
 
@@ -65,4 +67,6 @@ public:
 
 };
 
+
+} // namespace AYF
 #endif

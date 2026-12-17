@@ -1,5 +1,7 @@
 #include "CjvxNodeBaseNio.h"
 
+namespace AYF {
+
 jvxErrorType
 CjvxNodeBaseNio::activate()
 {
@@ -11,7 +13,7 @@ CjvxNodeBaseNio::activate()
 		CjvxNode_genpcg::init_all();
 		CjvxNode_genpcg::allocate_all();
 		CjvxNode_genpcg::register_all(static_cast<CjvxProperties*>(this));
-		//JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<IjvxObject*>(this), "default", NULL);
+		//JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<AYF::IjvxObject*>(this), "default", NULL);
 	}
 	return(res);
 };
@@ -40,7 +42,7 @@ CjvxNodeBaseNio::reportPreferredParameters(jvxPropertyCategoryType cat, jvxSize 
 	jvxBool requiresCorrection = false;
 	jvxBool transferAll = false;
 
-	IjvxDataConnectionProcess* theProc = NULL;
+	AYF::IjvxDataConnectionProcess* theProc = NULL;
 	jvxSize uId = JVX_SIZE_UNSELECTED;
 	jvxErrorType res = JVX_ERROR_NOT_READY;
 
@@ -287,7 +289,7 @@ CjvxNodeBaseNio::is_ready(jvxBool* suc, jvxApiString* reasonIfNot)
 
 
 jvxErrorType
-CjvxNodeBaseNio::put_configuration(IjvxConfigProcessor* processor,
+CjvxNodeBaseNio::put_configuration(AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, jvxFlagTag flagtag,
 	const char* filename,
 	jvxInt32 lineno)
@@ -306,7 +308,7 @@ CjvxNodeBaseNio::put_configuration(IjvxConfigProcessor* processor,
 	return JVX_NO_ERROR;
 }
 jvxErrorType
-CjvxNodeBaseNio::get_configuration(IjvxConfigProcessor* processor,
+CjvxNodeBaseNio::get_configuration(AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections, jvxFlagTag flagtag)
 {
 	CjvxNode_genpcg::get_configuration_all(processor, sectionWhereToAddAllSubsections, flagtag);
@@ -644,3 +646,5 @@ CjvxNodeBaseNio::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHandle* d
 };
 
 #endif
+
+} // namespace AYF

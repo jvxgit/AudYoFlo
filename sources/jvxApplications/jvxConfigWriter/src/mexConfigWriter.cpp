@@ -123,7 +123,7 @@ mexConfigWriter::produceFile(std::string fName, const mxArray* inputStruct, mxAr
 }
 
 jvxErrorType
-mexConfigWriter::decideType(const mxArray* inputStruct, IjvxConfigProcessor* processor, jvxConfigData*& theSectionProduce, std::string name)
+mexConfigWriter::decideType(const mxArray* inputStruct, AYF::IjvxConfigProcessor* processor, jvxConfigData*& theSectionProduce, std::string name)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	if (mxIsStruct(inputStruct))
@@ -153,7 +153,7 @@ mexConfigWriter::decideType(const mxArray* inputStruct, IjvxConfigProcessor* pro
 }
 
 jvxErrorType 
-mexConfigWriter::writeStruct(const mxArray* inputStruct, IjvxConfigProcessor* processor, jvxConfigData* theSectionAddTo)
+mexConfigWriter::writeStruct(const mxArray* inputStruct, AYF::IjvxConfigProcessor* processor, jvxConfigData* theSectionAddTo)
 {
 	jvxErrorType res;
 	int i;
@@ -189,7 +189,7 @@ mexConfigWriter::writeStruct(const mxArray* inputStruct, IjvxConfigProcessor* pr
 	
 
 jvxErrorType 
-mexConfigWriter::writeNumeric(const mxArray* inputStruct, IjvxConfigProcessor* processor, jvxConfigData*& theSectionWriteTo, std::string name)
+mexConfigWriter::writeNumeric(const mxArray* inputStruct, AYF::IjvxConfigProcessor* processor, jvxConfigData*& theSectionWriteTo, std::string name)
 {
 	int i,j;
 	jvxInt8* fldI8 = NULL;
@@ -398,7 +398,7 @@ mexConfigWriter::writeNumeric(const mxArray* inputStruct, IjvxConfigProcessor* p
 }
 
 jvxErrorType 
-mexConfigWriter::writeCharacter(const mxArray* inputStruct, IjvxConfigProcessor* processor, jvxConfigData*& theSectionWriteTo, std::string name)
+mexConfigWriter::writeCharacter(const mxArray* inputStruct, AYF::IjvxConfigProcessor* processor, jvxConfigData*& theSectionWriteTo, std::string name)
 {
 	std::string entry = createCStringMex(inputStruct);
 	processor->createAssignmentString(&theSectionWriteTo, name.c_str(), entry.c_str());
@@ -407,7 +407,7 @@ mexConfigWriter::writeCharacter(const mxArray* inputStruct, IjvxConfigProcessor*
 
 
 jvxErrorType 
-mexConfigWriter::writeCell(const mxArray* inputStruct, IjvxConfigProcessor* processor, jvxConfigData*& theSectionWriteTo, std::string name)
+mexConfigWriter::writeCell(const mxArray* inputStruct, AYF::IjvxConfigProcessor* processor, jvxConfigData*& theSectionWriteTo, std::string name)
 {
 	int i;
 	mwSize numCells = mxGetNumberOfElements(inputStruct);

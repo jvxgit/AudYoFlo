@@ -2,12 +2,12 @@
 #include "CjvxAuNMixMatrix.h"
 
 CjvxAuNMixMatrix::CjvxAuNMixMatrix(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxAudioNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxAudioNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_AUDIO_NODE);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);	
-	_common_spec_proc_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxNode*>(this));
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);	
+	_common_spec_proc_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	theMixerCore = NULL;
 }
 
@@ -18,17 +18,17 @@ CjvxAuNMixMatrix::~CjvxAuNMixMatrix()
 jvxErrorType 
 CjvxAuNMixMatrix::activate()
 {
-	jvxErrorType res = CjvxAudioNode::activate();
+	jvxErrorType res = AYF::CjvxAudioNode::activate();
 	if(res == JVX_NO_ERROR)
 	{
 		jvx_factory_allocate_jvxMixMatrix(&theMixerCore);
 		assert(theMixerCore);
 
-		theMixerCore->activate(static_cast<CjvxProperties*>(this), "CjvxAuNMixMatrix");
+		theMixerCore->activate(static_cast<AYF::CjvxProperties*>(this), "CjvxAuNMixMatrix");
 
 		genMixMatrix_node::init_all();
 		genMixMatrix_node::allocate_all();
-		genMixMatrix_node::register_all(static_cast<CjvxProperties*>(this));
+		genMixMatrix_node::register_all(static_cast<AYF::CjvxProperties*>(this));
 	}
 	return(res);
 };
@@ -36,10 +36,10 @@ CjvxAuNMixMatrix::activate()
 jvxErrorType 
 CjvxAuNMixMatrix::deactivate()
 {
-	jvxErrorType res = CjvxAudioNode::deactivate();
+	jvxErrorType res = AYF::CjvxAudioNode::deactivate();
 	if(res == JVX_NO_ERROR)
 	{
-		genMixMatrix_node::unregister_all(static_cast<CjvxProperties*>(this));
+		genMixMatrix_node::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genMixMatrix_node::deallocate_all();
 
 		theMixerCore->deactivate();
@@ -67,7 +67,7 @@ CjvxAuNMixMatrix::process_st(jvxLinkDataDescriptor* theData, jvxSize idx_sender_
 jvxErrorType 
 CjvxAuNMixMatrix::start()
 {
-	jvxErrorType res = CjvxAudioNode::start();
+	jvxErrorType res = AYF::CjvxAudioNode::start();
 	if (res == JVX_NO_ERROR)
 	{
 		res = theMixerCore->start();
@@ -78,7 +78,7 @@ CjvxAuNMixMatrix::start()
 jvxErrorType 
 CjvxAuNMixMatrix::stop()
 {
-	jvxErrorType res = CjvxAudioNode::stop();
+	jvxErrorType res = AYF::CjvxAudioNode::stop();
 	if (res == JVX_NO_ERROR)
 	{
 		res = theMixerCore->stop();
@@ -93,7 +93,7 @@ CjvxAuNMixMatrix::set_property(jvxCallManagerProperties& callGate,
 	const jvx::propertyDetail::CjvxTranferDetail& trans)
 {
 	jvxBool updateUi = false;
-	jvxErrorType res = CjvxAudioNode::set_property(callGate, 
+	jvxErrorType res = AYF::CjvxAudioNode::set_property(callGate, 
 		rawPtr, ident, trans);
 	if (res == JVX_NO_ERROR)
 	{
@@ -125,12 +125,12 @@ CjvxAuNMixMatrix::set_property(jvxCallManagerProperties& callGate,
 }
 
 jvxErrorType 
-CjvxAuNMixMatrix::put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxAuNMixMatrix::put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename,
 	jvxInt32 lineno)
 {
-	jvxErrorType res = CjvxAudioNode::put_configuration(callConf, processor, sectionToContainAllSubsectionsForMe, 
+	jvxErrorType res = AYF::CjvxAudioNode::put_configuration(callConf, processor, sectionToContainAllSubsectionsForMe, 
 		filename,  lineno);
 	if (res == JVX_NO_ERROR)
 	{
@@ -144,10 +144,10 @@ CjvxAuNMixMatrix::put_configuration(jvxCallManagerConfiguration* callConf, IjvxC
 }
 
 jvxErrorType 
-CjvxAuNMixMatrix::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxAuNMixMatrix::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
-	jvxErrorType res = CjvxAudioNode::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
+	jvxErrorType res = AYF::CjvxAudioNode::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
 	if (res == JVX_NO_ERROR)
 	{
 		if (_common_set_min.theState >= JVX_STATE_ACTIVE)
@@ -163,7 +163,7 @@ CjvxAuNMixMatrix::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(var))
 {
 	jvxErrorType res = JVX_NO_ERROR;
 
-	CjvxAudioNode::test_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(var));
+	AYF::CjvxAudioNode::test_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(var));
 	if (res == JVX_NO_ERROR)
 	{
 		update_interfaces();
@@ -179,7 +179,7 @@ CjvxAuNMixMatrix::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHandle* 
 {
 	jvxSize i;
 
-	jvxErrorType res = CjvxAudioNode::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	jvxErrorType res = AYF::CjvxAudioNode::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		update_interfaces();

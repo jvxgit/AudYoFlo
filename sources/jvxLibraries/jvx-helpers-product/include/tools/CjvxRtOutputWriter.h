@@ -12,8 +12,8 @@ class CjvxRtOutputWriter
 protected:
 	std::string fNamePrefix;
 	JVX_MUTEX_HANDLE lock;
-	IjvxRtAudioFileWriter* writer;
-	IjvxObject* writer_obj;
+	AYF::IjvxRtAudioFileWriter* writer;
+	AYF::IjvxObject* writer_obj;
 	jvxSize buffersize;
 	jvxSize samplerate;
 	jvxSize num_channels;
@@ -25,13 +25,13 @@ protected:
 
 	jvxCBitField state_outfile;
 
-	IjvxToolsHost* tHost;
-	IjvxHiddenInterface* hHost;
+	AYF::IjvxToolsHost* tHost;
+	AYF::IjvxHiddenInterface* hHost;
 
 public:
 	CjvxRtOutputWriter();
 
-	jvxErrorType initialize(IjvxToolsHost* tHost, IjvxHiddenInterface* hHost);
+	jvxErrorType initialize(AYF::IjvxToolsHost* tHost, AYF::IjvxHiddenInterface* hHost);
 	jvxErrorType terminate();
 
 	jvxErrorType set_fname_prefix(const std::string& fnamep);

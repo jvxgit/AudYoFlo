@@ -3,7 +3,7 @@
 #include "pcg_exports_node.h"
 #include "jvxAudioFftEqualizer/CjvxAudioFftEqualizer.h"
 
-class CjvxSpNSpeakerEqualizer : public CjvxBareNode1io, public CjvxAudioFftEqualizer, public genSpeakerEqualizer_node
+class CjvxSpNSpeakerEqualizer : public AYF::CjvxBareNode1io, public CjvxAudioFftEqualizer, public genSpeakerEqualizer_node
 {
 
 private:
@@ -14,7 +14,7 @@ public:
 	JVX_CALLINGCONVENTION CjvxSpNSpeakerEqualizer(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE);
 	~CjvxSpNSpeakerEqualizer();
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* owner)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* owner)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION unselect()override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION activate()override;
@@ -44,13 +44,13 @@ public:
 	// ========================================================================
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename,
 		jvxInt32 lineno)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	void update_properties();

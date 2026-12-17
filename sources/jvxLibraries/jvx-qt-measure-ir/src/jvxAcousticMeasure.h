@@ -16,8 +16,8 @@ class jvxAcousticMeasure:
 	public QWidget, 
 	public Ui::acousticMeasure,
 	public IjvxQtAcousticMeasurement,
-	public IjvxQtSpecificHWidget_config_si,
-	public IjvxConfigurationExtender_report
+	public AYF::IjvxQtSpecificHWidget_config_si,
+	public AYF::IjvxConfigurationExtender_report
 {
 public:
 	class oneRegisteredProcessor
@@ -212,7 +212,7 @@ private:
 
 	Q_OBJECT
 
-	IjvxAccessProperties* propRef;
+	AYF::IjvxAccessProperties* propRef;
 	jvxPlotMouseMode mouseMode;
 	jvxTimeStampData tStamp;
 
@@ -232,7 +232,7 @@ private:
 	std::map< jvxMeasurementDataProcessorTask, 
 		std::list<oneRegisteredProcessor > > registeredProcessors;
 
-	IjvxHost* theHostRef = nullptr;
+	AYF::IjvxHost* theHostRef = nullptr;
 
 	std::string nmRegConfig;
 
@@ -270,13 +270,13 @@ public:
 
 	// =====================================================================
 	
-	virtual jvxErrorType addPropertyReference(IjvxAccessProperties* propRef, const std::string&  prefixArg = "", const std::string& identArg = "") override;
+	virtual jvxErrorType addPropertyReference(AYF::IjvxAccessProperties* propRef, const std::string&  prefixArg = "", const std::string& identArg = "") override;
 
-	virtual jvxErrorType removePropertyReference(IjvxAccessProperties* propRef) override;
+	virtual jvxErrorType removePropertyReference(AYF::IjvxAccessProperties* propRef) override;
 
 	// =====================================================================
 
-	virtual void init(IjvxHost* theHost, jvxCBitField mode = 0, jvxHandle* specPtr = NULL, IjvxQtSpecificWidget_report* bwd = NULL) override;
+	virtual void init(AYF::IjvxHost* theHost, jvxCBitField mode = 0, jvxHandle* specPtr = NULL, AYF::IjvxQtSpecificWidget_report* bwd = NULL) override;
 
 	// =====================================================================
 
@@ -290,20 +290,20 @@ public:
 	
 	// =====================================================================
 
-	virtual jvxErrorType registerConfigExtensions(IjvxConfigurationExtender* cfgExt) override;
-	virtual jvxErrorType unregisterConfigExtensions(IjvxConfigurationExtender* cfgExt) override;
+	virtual jvxErrorType registerConfigExtensions(AYF::IjvxConfigurationExtender* cfgExt) override;
+	virtual jvxErrorType unregisterConfigExtensions(AYF::IjvxConfigurationExtender* cfgExt) override;
 	/*
-	virtual jvxErrorType request_configuration_ext_report(IjvxConfigurationExtender_report** theConfigExtenderReport) override;
-	virtual jvxErrorType return_configuration_ext_report(IjvxConfigurationExtender_report* theConfigExtenderReport)override;
+	virtual jvxErrorType request_configuration_ext_report(AYF::IjvxConfigurationExtender_report** theConfigExtenderReport) override;
+	virtual jvxErrorType return_configuration_ext_report(AYF::IjvxConfigurationExtender_report* theConfigExtenderReport)override;
 	*/
 
 	// =====================================================================
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration_ext(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration_ext(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename, jvxInt32 lineno) override;
 
@@ -376,12 +376,12 @@ public:
 		const char* sec_name,
 		jvxConfigData** secDat,
 		set_markers& oneSet,
-		IjvxConfigProcessor* processor);
+		AYF::IjvxConfigProcessor* processor);
 
 	void read_single_marker(
 		jvxConfigData* secDatArg,
 		set_markers& oneSet,
-		IjvxConfigProcessor* processor);
+		AYF::IjvxConfigProcessor* processor);
 
 	void trigger_proc_equalizer(IjvxQtAcousticMeasurement_process* proc, jvxSize tagId);
 	void trigger_proc_pass2ir(IjvxQtAcousticMeasurement_process* proc, jvxSize tagId);

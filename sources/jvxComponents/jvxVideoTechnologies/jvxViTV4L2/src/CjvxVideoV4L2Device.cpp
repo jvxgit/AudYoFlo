@@ -10,10 +10,10 @@
 
 
 CjvxVideoV4L2Device::CjvxVideoV4L2Device(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
-	CjvxVideoDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxVideoDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDevice*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxDevice*>(this));
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	_common_set_properties.reportIfNoChange = true;
 }
 
@@ -33,21 +33,21 @@ CjvxVideoV4L2Device::init(CjvxVideoV4L2Technology* parentTech, const char* devic
 	{
 		jvx_bitZSet<jvxCBitField16>(_common_set_device.caps.flags, (int)jvxDeviceCapabilityFlagsShift::JVX_DEVICE_CAPABILITY_FLAGS_DEFAULT_DEVICE_SHIFT);
 	}
-	_common_set_device.report = static_cast<IjvxDevice_report*>(parentTech);
+	_common_set_device.report = static_cast<AYF::IjvxDevice_report*>(parentTech);
 
 	return JVX_NO_ERROR;
 }
 
 jvxErrorType
-CjvxVideoV4L2Device::select(IjvxObject* owner)
+CjvxVideoV4L2Device::select(AYF::IjvxObject* owner)
 {
-	jvxErrorType res = CjvxVideoDevice::select(owner);
+	jvxErrorType res = AYF::CjvxVideoDevice::select(owner);
 	if (res == JVX_NO_ERROR)
 	{
 		_common_set_device.caps.selectable = false;
 		if (_common_set_device.report)
 		{
-			_common_set_device.report->on_device_caps_changed(static_cast<IjvxDevice*>(this));
+			_common_set_device.report->on_device_caps_changed(static_cast<AYF::IjvxDevice*>(this));
 		}
 	}
 	return res;
@@ -56,13 +56,13 @@ CjvxVideoV4L2Device::select(IjvxObject* owner)
 jvxErrorType
 CjvxVideoV4L2Device::unselect()
 {
-	jvxErrorType res = CjvxVideoDevice::unselect();
+	jvxErrorType res = AYF::CjvxVideoDevice::unselect();
 	if (res == JVX_NO_ERROR)
 	{
 		_common_set_device.caps.selectable = true;
 		if (_common_set_device.report)
 		{
-			_common_set_device.report->on_device_caps_changed(static_cast<IjvxDevice*>(this));
+			_common_set_device.report->on_device_caps_changed(static_cast<AYF::IjvxDevice*>(this));
 		}
 	}
 	return res;
@@ -72,7 +72,7 @@ jvxErrorType
 CjvxVideoV4L2Device::activate()
 {
 	jvxSize i;
-	jvxErrorType res = CjvxVideoDevice::activate();
+	jvxErrorType res = AYF::CjvxVideoDevice::activate();
 	if(res == JVX_NO_ERROR)
 	{
 		this->dev_fd = open(this->device.c_str(), O_RDWR);
@@ -90,8 +90,8 @@ CjvxVideoV4L2Device::activate()
 			genV4L2_device::configuration_mf.mode_selection.value.entries.push_back(lstModes[i].descriptor);
 		}
 
-		genV4L2_device::register_all(static_cast<CjvxProperties*>(this));
-		genV4L2_device::register_callbacks(static_cast<CjvxProperties*>(this), on_mode_selected, this);
+		genV4L2_device::register_all(static_cast<AYF::CjvxProperties*>(this));
+		genV4L2_device::register_callbacks(static_cast<AYF::CjvxProperties*>(this), on_mode_selected, this);
 
 		this->_lock_properties_local();
 
@@ -140,12 +140,12 @@ CjvxVideoV4L2Device::activate()
 jvxErrorType
 CjvxVideoV4L2Device::deactivate()
 {
-	jvxErrorType res = CjvxVideoDevice::deactivate();
+	jvxErrorType res = AYF::CjvxVideoDevice::deactivate();
 	if (res == JVX_NO_ERROR)
 	{
-		genV4L2_device::unregister_callbacks(static_cast<CjvxProperties*>(this));
+		genV4L2_device::unregister_callbacks(static_cast<AYF::CjvxProperties*>(this));
 
-		genV4L2_device::unregister_all(static_cast<CjvxProperties*>(this));
+		genV4L2_device::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genV4L2_device::deallocate_all();
 
 		// The properties in the base class from here on are only for reading, not for editiing
@@ -178,10 +178,10 @@ CjvxVideoV4L2Device::prepare()
 {
 	jvxSize i;
 	jvxErrorType resL = JVX_NO_ERROR;
-	jvxErrorType res = CjvxVideoDevice::prepare();
+	jvxErrorType res = AYF::CjvxVideoDevice::prepare();
 	if (res == JVX_NO_ERROR)
 	{
-		CjvxProperties::_update_properties_on_start();
+		AYF::CjvxProperties::_update_properties_on_start();
 	}
 	return(res);
 }
@@ -254,11 +254,11 @@ CjvxVideoV4L2Device::prepare_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 jvxErrorType
 CjvxVideoV4L2Device::postprocess()
 {
-	jvxErrorType res = CjvxVideoDevice::postprocess();
+	jvxErrorType res = AYF::CjvxVideoDevice::postprocess();
 
 	if (res == JVX_NO_ERROR)
 	{
-		CjvxProperties::_update_properties_on_stop();
+		AYF::CjvxProperties::_update_properties_on_stop();
 	}
 	return res;
 }
@@ -286,10 +286,10 @@ CjvxVideoV4L2Device::start_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR, resL = JVX_NO_ERROR;
 	*_common_set_ocon.theData_out.con_pipeline.idx_stage_ptr = 0;
-	res = CjvxConnectionMaster::_start_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	res = AYF::CjvxConnectionMaster::_start_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res != JVX_NO_ERROR)
 	{
-		resL = CjvxConnectionMaster::_stop_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+		resL = AYF::CjvxConnectionMaster::_stop_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 		assert(resL == JVX_NO_ERROR);
 		goto leave_error;
 	}
@@ -320,7 +320,7 @@ CjvxVideoV4L2Device::stop_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 	// Wait for frame reader thread to stop
 	this->read_frame_thread.join();
 
-	res = CjvxConnectionMaster::_stop_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	res = AYF::CjvxConnectionMaster::_stop_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res != JVX_NO_ERROR)
 	{
 		std::cout << "Stopping chain failed." << std::endl;
@@ -338,7 +338,7 @@ CjvxVideoV4L2Device::set_property(jvxCallManagerProperties& callGate,
 {
 	jvxBool report_update = false;
 
-	jvxErrorType res = CjvxVideoDevice::set_property(callGate, rawPtr, ident, trans);
+	jvxErrorType res = AYF::CjvxVideoDevice::set_property(callGate, rawPtr, ident, trans);
 	JVX_PROPERTY_CHECK_RESULT(res, callGate)
 	{
 		JVX_TRANSLATE_PROP_ADDRESS_IDX_CAT(ident, propId, category);
@@ -358,7 +358,7 @@ CjvxVideoV4L2Device::set_property(jvxCallManagerProperties& callGate,
 			}
 
 			this->updateDependentVariables_nolock();
-			CjvxVideoDevice::updateDependentVariables_nolock(propId, category, true, callGate.call_purpose);
+			AYF::CjvxVideoDevice::updateDependentVariables_nolock(propId, category, true, callGate.call_purpose);
 
 			CjvxReportCommandRequest req(jvxReportCommandRequest::JVX_REPORT_COMMAND_REQUEST_UPDATE_ALL_PROPERTIES, _common_set.theComponentType);
 			_request_command(req);
@@ -369,7 +369,7 @@ CjvxVideoV4L2Device::set_property(jvxCallManagerProperties& callGate,
 
 jvxErrorType
 CjvxVideoV4L2Device::put_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename, jvxInt32 lineno)
 {
@@ -378,7 +378,7 @@ CjvxVideoV4L2Device::put_configuration(jvxCallManagerConfiguration* callConf,
 	std::vector<std::string> warnings;
 
 	// Read all parameters for base class
-	CjvxVideoDevice::put_configuration(callConf, processor, sectionToContainAllSubsectionsForMe, filename, lineno );
+	AYF::CjvxVideoDevice::put_configuration(callConf, processor, sectionToContainAllSubsectionsForMe, filename, lineno );
 
 	if(this->_common_set_min.theState == JVX_STATE_ACTIVE)
 	{
@@ -401,10 +401,10 @@ CjvxVideoV4L2Device::put_configuration(jvxCallManagerConfiguration* callConf,
 
 jvxErrorType
 CjvxVideoV4L2Device::get_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	// Write all parameters from base class
-	CjvxVideoDevice::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
+	AYF::CjvxVideoDevice::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
 
 	// Write all parameters from this class
 	genV4L2_device::get_configuration_all(callConf, processor, sectionWhereToAddAllSubsections);
@@ -460,7 +460,7 @@ CjvxVideoV4L2Device::test_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 
 	if (res == JVX_NO_ERROR)
 	{
-		res = CjvxVideoDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+		res = AYF::CjvxVideoDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	}
 
 	if (res == JVX_NO_ERROR)

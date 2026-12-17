@@ -5,7 +5,7 @@ namespace JVX_PROJECT_NAMESPACE {
 #endif
 
 void
-myCentralWidget::init_submodule(IjvxFactoryHost* theHost)
+myCentralWidget::init_submodule(AYF::IjvxFactoryHost* theHost)
 {
 	this->setupUi(this);
 	mainCentral_hostfactory_ww_http::init_submodule(theHost);

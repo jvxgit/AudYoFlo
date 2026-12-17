@@ -5,10 +5,10 @@
 
 #ifdef AYF_INVOLVE_CHANNEL_REARRANGE
 #include "jvxNodes/CjvxBareNode1ioRearrange.h"
-#define AYF_AUDIO_NODE_BASE_CLASS CjvxBareNode1ioRearrange
+#define AYF_AUDIO_NODE_BASE_CLASS AYF::CjvxBareNode1ioRearrange
 #else
 #include "jvxNodes/CjvxBareNode1io.h"
-#define AYF_AUDIO_NODE_BASE_CLASS CjvxBareNode1io
+#define AYF_AUDIO_NODE_BASE_CLASS AYF::CjvxBareNode1io
 #endif
 
 extern "C"

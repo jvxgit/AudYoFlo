@@ -1,16 +1,18 @@
 #include "jvxNodes/CjvxNodeBase.h"
 
+namespace AYF {
+
 CjvxNodeBase::CjvxNodeBase(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) : 
 	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
 {
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
-	_common_set.theInterfaceFactory = static_cast<IjvxInterfaceFactory*>(this);
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxNode*>(this));
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
+	_common_set.theInterfaceFactory = static_cast<AYF::IjvxInterfaceFactory*>(this);
 }; 
 
 jvxErrorType
 CjvxNodeBase::put_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename,
 	jvxInt32 lineno)
@@ -23,7 +25,7 @@ CjvxNodeBase::put_configuration(jvxCallManagerConfiguration* callConf,
 	return JVX_NO_ERROR;
 }
 jvxErrorType
-CjvxNodeBase::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxNodeBase::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	/*
@@ -113,3 +115,5 @@ CjvxNodeBase::get_manipulate_value(jvxSize id, jvxVariant* varray)
 	}
 	return res;
 }
+
+} // namespace AYF

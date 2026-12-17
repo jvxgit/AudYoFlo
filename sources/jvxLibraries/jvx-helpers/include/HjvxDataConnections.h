@@ -5,14 +5,14 @@
 
 typedef struct
 {
-	IjvxConnectorFactory* theConnFac;
+	AYF::IjvxConnectorFactory* theConnFac;
 	jvxSize theConnFac_id;
 } oneSlaveConnection;
 
 typedef struct
 {
-	IjvxInputConnector* inputC;
-	IjvxOutputConnector* outputC;
+	AYF::IjvxInputConnector* inputC;
+	AYF::IjvxOutputConnector* outputC;
 	std::string bridge_name;
 	jvxSize theBId;
 	jvxSize uId_to;
@@ -23,18 +23,18 @@ typedef struct
 {
 	std::string process_name;
 
-	IjvxConnectionMasterFactory* theMasterFac;
+	AYF::IjvxConnectionMasterFactory* theMasterFac;
 	jvxSize theMasterFac_id;
 
-	IjvxConnectionMaster* theConnMaster;
+	AYF::IjvxConnectionMaster* theConnMaster;
 
-	IjvxConnectorFactory* theConnFac;
+	AYF::IjvxConnectorFactory* theConnFac;
 	jvxSize theConnFac_id;
 
 	std::map<jvxSize, oneSlaveConnection> lstSlaveConnectors;
 	std::map<jvxSize, oneBridgeContainer> lstBridgeContainers;
 
-	IjvxDataConnectionProcess* theProc;
+	AYF::IjvxDataConnectionProcess* theProc;
 	jvxSize theProc_id;
 	jvxBool interceptors;
 	jvxBool essentialForStart;
@@ -83,27 +83,27 @@ public:
 // ====================================================================================
 // ====================================================================================
 
-jvxErrorType jvx_rule_from_dropzone(IjvxDataConnections* theDatConnections, jvxConnectionRuleDropzone* dropzone);
+jvxErrorType jvx_rule_from_dropzone(AYF::IjvxDataConnections* theDatConnections, jvxConnectionRuleDropzone* dropzone);
 
 // ====================================================================================
 
 jvxErrorType jvx_put_configuration_dataproc(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* theReader, jvxConfigData* sectionToLookFor, const char* fName,
-	int lineno, IjvxDataConnections* theDatConnections, std::vector<std::string>& warnMess);
+	AYF::IjvxConfigProcessor* theReader, jvxConfigData* sectionToLookFor, const char* fName,
+	int lineno, AYF::IjvxDataConnections* theDatConnections, std::vector<std::string>& warnMess);
 
 jvxErrorType jvx_put_configuration_dataproc_rules(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* theReader, jvxConfigData* sectionToLookFor, const char* fName,
-	int lineno, IjvxDataConnections* theDatConnections, std::vector<std::string>& warnMess);
+	AYF::IjvxConfigProcessor* theReader, jvxConfigData* sectionToLookFor, const char* fName,
+	int lineno, AYF::IjvxDataConnections* theDatConnections, std::vector<std::string>& warnMess);
 
 jvxErrorType jvx_put_configuration_dataproc_processes_groups(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* theReader, jvxConfigData* theSection,
-	const char* fName, int lineno, IjvxDataConnections* theDatConnections, std::vector<std::string>& warnMess,
+	AYF::IjvxConfigProcessor* theReader, jvxConfigData* theSection,
+	const char* fName, int lineno, AYF::IjvxDataConnections* theDatConnections, std::vector<std::string>& warnMess,
 	jvxBool isProcess);
 
 
 // ====================================================================================
 
-jvxErrorType jvx_match_slots(IjvxHost* theHost, jvxComponentIdentification& tpThis, const jvxComponentIdentification& tpToThis);
+jvxErrorType jvx_match_slots(AYF::IjvxHost* theHost, jvxComponentIdentification& tpThis, const jvxComponentIdentification& tpToThis);
 
 jvxErrorType jvx_find_best_match_bsize_srate(
 	jvxSize targetBsize, jvxSize targetSrate,

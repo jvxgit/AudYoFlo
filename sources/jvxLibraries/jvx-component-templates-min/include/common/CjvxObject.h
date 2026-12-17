@@ -17,6 +17,8 @@
 #define jvxrtst std::cout
 #endif
 
+namespace AYF {
+
 class CjvxObjectCore : public CjvxObjectMin
 {
 public:
@@ -60,12 +62,12 @@ protected:
 		std::string theErrordescr;
 
 		// The following references are typically set in the objects activate function, CjvxObject.cpp, CjvxObject::_activate()
-		IjvxToolsHost* theToolsHost = nullptr;	
-		IjvxUniqueId* theUniqueId = nullptr;
-		IjvxReport* theReport = nullptr;
+		AYF::IjvxToolsHost* theToolsHost = nullptr;	
+		AYF::IjvxUniqueId* theUniqueId = nullptr;
+		AYF::IjvxReport* theReport = nullptr;
 
-		IjvxObject* thisisme = nullptr;
-		IjvxObject* templ = nullptr;
+		AYF::IjvxObject* thisisme = nullptr;
+		AYF::IjvxObject* templ = nullptr;
 
 		std::vector<std::string> theInformation;
 		struct
@@ -85,7 +87,7 @@ protected:
 		std::string reasonnotready;
 		jvxBool iamalive = false;
 		
-		IjvxInterfaceFactory* theInterfaceFactory = nullptr;
+		AYF::IjvxInterfaceFactory* theInterfaceFactory = nullptr;
 	};
 	
 	commonSetType _common_set;
@@ -95,7 +97,7 @@ protected:
 	struct
 	{
 		jvxSize theNumberEndpoints;
-		IjvxDataProcessor** theEndpoints;
+		AYF::IjvxDataProcessor** theEndpoints;
 	} _common_set_processing;
 	*/
 
@@ -107,7 +109,7 @@ public:
 	~CjvxObject();
 
 	// =========================================================================
-	// Map interface IjvxObject
+	// Map interface AYF::IjvxObject
 	// =========================================================================
 
 	jvxErrorType _descriptor(jvxApiString* str, jvxApiString* subComponentDescriptor);
@@ -124,13 +126,13 @@ public:
 	 jvxErrorType _requestComponentSpecialization(jvxHandle** obj, jvxComponentIdentification* compTp, jvxBool* multipleObjects, jvxApiString* subComponentDescriptor);
 
 	 // =========================================================================
-	  // Interface IjvxHiddenInterface
+	  // Interface AYF::IjvxHiddenInterface
 	 // =========================================================================
 	 jvxErrorType _request_hidden_interface(jvxInterfaceType tp, jvxHandle** hdl);
 	 jvxErrorType _return_hidden_interface(jvxInterfaceType tp, jvxHandle* hdl);
 
 	 // =========================================================================
-	// Interface IjvxSystemStatus
+	// Interface AYF::IjvxSystemStatus
 	// =========================================================================
 	 jvxErrorType _system_ready();
 	 jvxErrorType _system_about_to_shutdown();
@@ -150,16 +152,16 @@ public:
 
 	// =========================================================================
 
-	jvxErrorType _interface_factory(IjvxInterfaceFactory** ref);
+	jvxErrorType _interface_factory(AYF::IjvxInterfaceFactory** ref);
 
 
 	// ===========================================================================
 
 	// State handling functions
-	//inline jvxErrorType _initialize(IjvxHost* hostRef = NULL)
+	//inline jvxErrorType _initialize(AYF::IjvxHost* hostRef = NULL)
 	
 
-	jvxErrorType _select(IjvxObject* dependsOn = NULL) override;
+	jvxErrorType _select(AYF::IjvxObject* dependsOn = NULL) override;
 
 	// ===========================================================================
 
@@ -229,9 +231,9 @@ public:
 
 	 jvxErrorType _request_unique_object_id(jvxSize* uId);
 
-     IjvxReport* _request_report();
+     AYF::IjvxReport* _request_report();
 
-     void _release_report(IjvxReport* theReport);
+     void _release_report(AYF::IjvxReport* theReport);
 
 	 jvxErrorType _increment_reference();
 	 jvxErrorType _current_reference(jvxSize* cnt);
@@ -241,12 +243,14 @@ public:
 };
 
 #define  JVX_OBJECT_ASSIGN_BASIC_REFERENCES \
-	_common_set.thisisme = static_cast<IjvxObject*>(this); \
-	_common_set.theInterfaceFactory = static_cast<IjvxInterfaceFactory*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this); \
+	_common_set.theInterfaceFactory = static_cast<AYF::IjvxInterfaceFactory*>(this);
 
 #define JVX_DECLARE_OBJECT_REFERENCES(COMP_TP, COMP_IF) \
 	_common_set.theComponentType.unselected(COMP_TP); \
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<COMP_IF*>(this)); \
 	JVX_OBJECT_ASSIGN_BASIC_REFERENCES
 
+
+} // namespace AYF
 #endif

@@ -21,7 +21,7 @@ typedef struct
 
 template<typename T1, typename T2> static void put_configuration_technology(jvxCallManagerConfiguration* callConf,
 	T1& theStruct, T2& theList,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* datTmp, 
 	const char* filename, jvxInt32 lineno,
 	std::string tokena,
@@ -34,12 +34,12 @@ template<typename T1, typename T2> static void put_configuration_technology(jvxC
 	jvxComponentType tp2,
 	std::string cType1,
 	std::string cType2,
-	IjvxReport* report,
-	IjvxReportOnConfig* reportOnConfig,
-	IjvxHost* this_pointer)
+	AYF::IjvxReport* report,
+	AYF::IjvxReportOnConfig* reportOnConfig,
+	AYF::IjvxHost* this_pointer)
 {
 	jvxSize i,h;
-	IjvxConfiguration* config_local = NULL;
+	AYF::IjvxConfiguration* config_local = NULL;
 	jvxSize valS;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSize targetStateIdx = 0;
@@ -597,7 +597,7 @@ template<typename T1, typename T2> static void put_configuration_technology(jvxC
 template<typename T> static void get_configuration_technology(
 	jvxCallManagerConfiguration* callConf,
 	T& theStruct,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* datTmp, 
 	std::string tokena,
 	std::string tokenb,
@@ -611,7 +611,7 @@ template<typename T> static void get_configuration_technology(
 	jvxConfigData* datTmp_intro = nullptr;
 	jvxConfigData* datTmp_introd = nullptr;
 
-	IjvxConfiguration* config_local = NULL;
+	AYF::IjvxConfiguration* config_local = NULL;
 	jvxBool errorDetected = false;
 	std::string entry;
 	jvxErrorType res = JVX_NO_ERROR;
@@ -637,7 +637,7 @@ template<typename T> static void get_configuration_technology(
 
 			config_local = NULL;
 			datTmp_add = NULL;
-			IjvxObject* theOwner = NULL;
+			AYF::IjvxObject* theOwner = NULL;
 			theStruct.selTech[slotid].theHandle_shortcut_tech->owner(&theOwner);
 			if (theOwner == nullptr)
 			{
@@ -763,7 +763,7 @@ template<typename T> static void get_configuration_technology(
 
 			if (theStruct.selTech[slotid].theHandle_shortcut_dev[h].dev)
 			{
-				IjvxObject* theOwner = NULL;
+				AYF::IjvxObject* theOwner = NULL;
 				processor->createComment(&datTmp_introd, "==========================================================");
 				theStruct.selTech[slotid].theHandle_shortcut_dev[h].dev->owner(&theOwner);
 				if (theOwner == NULL)
@@ -905,7 +905,7 @@ typedef struct
 template<typename T1, typename T2> static void put_configuration_component_node(
 	jvxCallManagerConfiguration* callConf, 
 	T1& theStruct, T2& theList,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* datTmp, 
 	const char* filename, jvxInt32 lineno,
 	std::string tokena,
@@ -913,13 +913,13 @@ template<typename T1, typename T2> static void put_configuration_component_node(
 	std::string tokenss1,
 	jvxComponentIdentification tp1,
 	std::string cType1,
-	IjvxReport* report,
-	IjvxReportOnConfig* reportOnConfig,
-	IjvxHost* this_pointer,
+	AYF::IjvxReport* report,
+	AYF::IjvxReportOnConfig* reportOnConfig,
+	AYF::IjvxHost* this_pointer,
 	jvxCBitField whatToDo = JVX_PUT_CONFIGURATION_COMPONENT_ALL)
 {
 	jvxSize i;
-	IjvxConfiguration* config_local = NULL;
+	AYF::IjvxConfiguration* config_local = NULL;
 	jvxSize valS;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSize targetStateIdx = 0;
@@ -1219,7 +1219,7 @@ template<typename T1, typename T2> static void put_configuration_component_node(
 template<typename T> static void get_configuration_component_node(
 	jvxCallManagerConfiguration* callConf,
 	T& theStruct,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* datTmp, 
 	std::string tokena,
 	std::string token1,
@@ -1228,7 +1228,7 @@ template<typename T> static void get_configuration_component_node(
 {
 	jvxConfigData* datTmp_add = NULL;
 	jvxConfigData* datTmp_intro = nullptr;
-	IjvxConfiguration* config_local = NULL;
+	AYF::IjvxConfiguration* config_local = NULL;
 	jvxBool errorDetected = false;
 	std::string entry;
 	jvxErrorType res = JVX_NO_ERROR;
@@ -1245,7 +1245,7 @@ template<typename T> static void get_configuration_component_node(
 			datTmp_add = NULL;
 
 			config_local = NULL;
-			IjvxObject* theOwner = NULL;
+			AYF::IjvxObject* theOwner = NULL;
 			
 			processor->createComment(&datTmp_intro, "==========================================================");
 			

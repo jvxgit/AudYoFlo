@@ -6,14 +6,14 @@
 // #include "CjvxSignalProcessingDeviceDeploy.h"
 #include "IjvxSignalProcessingDeploy.h"
 
-class CjvxAuNMeasureIr2Dev: public CjvxAuNTasks, public IjvxSignalProcessingDeploy_interact
+class CjvxAuNMeasureIr2Dev: public AYF::CjvxAuNTasks, public IjvxSignalProcessingDeploy_interact
 {
 private:
 	// CjvxSignalProcessingDeviceDeploy* theDeployer;
-	IjvxObject* theObjDeployHdl;
+	AYF::IjvxObject* theObjDeployHdl;
 	jvxComponentIdentification theObjDeployId;
-	IjvxDevice* theObjDeployDev;
-	IjvxProperties* theObjDeployProps;
+	AYF::IjvxDevice* theObjDeployDev;
+	AYF::IjvxProperties* theObjDeployProps;
 	IjvxSignalProcessingDeploy* theObjDeployIf;
 	jvxLinkDataDescriptor_con_params params_receive;
 	jvxLinkDataDescriptor_con_params params_to_emit;
@@ -30,7 +30,7 @@ public:
 
 	virtual jvxErrorType test_connect_icon_ntask(jvxLinkDataDescriptor* theData_in,
 		jvxLinkDataDescriptor* theData_out, jvxSize idCtxt,
-		CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
+		AYF::CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION system_ready() override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION system_about_to_shutdown() override;

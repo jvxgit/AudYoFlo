@@ -1,6 +1,6 @@
 #include "showInformation.h"
 
-showInformation::showInformation(IjvxObject* theObj)
+showInformation::showInformation(AYF::IjvxObject* theObj)
 {
 	runtime.theObj = theObj;
 }

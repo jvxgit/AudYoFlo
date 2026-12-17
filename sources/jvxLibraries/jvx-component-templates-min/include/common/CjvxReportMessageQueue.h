@@ -4,6 +4,8 @@
 #include "jvx.h"
 #include <list>
 
+namespace AYF {
+
 typedef jvxErrorType (*CjvxMessageQueue_process_object)(jvxHandle* theField, jvxSize theFieldSz, jvxCBitField elementType, jvxHandle* theContext);
 
 typedef jvxErrorType (*CjvxMessageQueue_remove_object)(jvxHandle* theField, jvxSize theFieldSz, jvxCBitField elementType, jvxHandle* theContext);
@@ -51,4 +53,6 @@ public:
 	jvxErrorType add_element_queue(jvxCBitField elementType, jvxHandle* mess_content_remove_me_after_post, jvxSize sz_mess, CjvxMessageQueue_remove_object remove_cb, jvxHandle* ctxt);
 };
 
+
+} // namespace AYF
 #endif

@@ -62,7 +62,7 @@ jvxErrorType
 CjvxSocket::ic_sccallback_report_startup_complete(jvxSize ifidx)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxConnection_report* theReport = NULL;
+	AYF::IjvxConnection_report* theReport = NULL;
 	switch (config.whatToAddress)
 	{
 	case JVX_SOCKET_ADDRESS_SERVER:
@@ -88,7 +88,7 @@ jvxErrorType
 CjvxSocket::ic_sccallback_report_shutdow_complete(jvxSize ifidx)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxConnection_report* theReport = NULL;
+	AYF::IjvxConnection_report* theReport = NULL;
 	switch (config.whatToAddress)
 	{
 	case JVX_SOCKET_ADDRESS_SERVER:
@@ -114,7 +114,7 @@ jvxErrorType
 CjvxSocket::ic_sccallback_report_error(jvxInt32 errCode, const char* errDescription, jvxSize ifidx)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxConnection_report* theReport = NULL;
+	AYF::IjvxConnection_report* theReport = NULL;
 	switch (config.whatToAddress)
 	{
 	case JVX_SOCKET_ADDRESS_SERVER:
@@ -146,7 +146,7 @@ jvxErrorType
 CjvxSocket::ic_sccallback_report_data_and_read(jvxSize channelId, char* ptr, jvxSize sz, jvxSize offset, jvxSize idIf, jvxHandle* additionalInfo, jvxConnectionPrivateTypeEnum whatsthis)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxConnection_report* theReport = NULL;
+	AYF::IjvxConnection_report* theReport = NULL;
 	switch (config.whatToAddress)
 	{
 	case JVX_SOCKET_ADDRESS_SERVER:
@@ -178,7 +178,7 @@ jvxErrorType
 CjvxSocket::ic_sccallback_provide_data_and_length(jvxSize channelId, char** ptr, jvxSize* sz, jvxSize* offset, jvxSize idIf, jvxHandle* additionalInfo, jvxConnectionPrivateTypeEnum whatsthis)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxConnection_report* theReport = NULL;
+	AYF::IjvxConnection_report* theReport = NULL;
 	switch (config.whatToAddress)
 	{
 	case JVX_SOCKET_ADDRESS_SERVER:

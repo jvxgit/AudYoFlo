@@ -4,8 +4,8 @@
 extern "C"
 {
 	extern jvxErrorType jvx_access_link_objects(jvxInitObject_tp* funcInit, jvxTerminateObject_tp* funcTerm, jvxApiString* adescr, jvxComponentType tp, jvxSize id);
-	extern jvxErrorType jvx_default_connection_rules_add(IjvxDataConnections* theDataConnectionDefRule);
-	extern jvxErrorType jvx_default_sequence_add(IjvxSequencer* theSeq);
+	extern jvxErrorType jvx_default_connection_rules_add(AYF::IjvxDataConnections* theDataConnectionDefRule);
+	extern jvxErrorType jvx_default_sequence_add(AYF::IjvxSequencer* theSeq);
 	extern jvxErrorType jvx_configure_factoryhost_features(configureFactoryHost_features* features);
 	extern jvxErrorType jvx_invalidate_factoryhost_features(configureFactoryHost_features* features);
 }

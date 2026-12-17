@@ -3,7 +3,7 @@
 
 #include "jvx.h"
 
-class CjvxTxt2Speech_mix: public IjvxText2Speech_report
+class CjvxTxt2Speech_mix: public AYF::IjvxText2Speech_report
 {
 	typedef struct
 	{
@@ -20,7 +20,7 @@ private:
 	jvxSize channelIdx;
 	JVX_MUTEX_HANDLE safeAccess;
 	
-	IjvxText2Speech* coreHdl;
+	AYF::IjvxText2Speech* coreHdl;
 	jvxText2SpeechFormat formT2s;
 	jvxSize bsize;
 	
@@ -32,7 +32,7 @@ public:
 	jvxErrorType initialize();
 	
 	// ============================================
-	jvxErrorType prepare(IjvxText2Speech* coreHdl, std::string txtPrefix, jvxSize srate, jvxSize buffersize, jvxSize num_channels, jvxSize out_chan_offset);
+	jvxErrorType prepare(AYF::IjvxText2Speech* coreHdl, std::string txtPrefix, jvxSize srate, jvxSize buffersize, jvxSize num_channels, jvxSize out_chan_offset);
 	
 	jvxErrorType trigger_start();
 

@@ -11,8 +11,8 @@ namespace JVX_PROJECT_NAMESPACE {
 #endif
 
 class CjvxNetworkTechnology: 
-	public CjvxAudioTechnology, 
-	public IjvxConfiguration, 
+	public AYF::CjvxAudioTechnology, 
+	public AYF::IjvxConfiguration, 
 	public CjvxComponentTempConfig,
 	public genNetworkMaster_technology
 {
@@ -29,7 +29,7 @@ public:
 
 	virtual JVX_CALLINGCONVENTION ~CjvxNetworkTechnology();
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* theOwner)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* theOwner)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION activate()override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION deactivate()override;
@@ -51,18 +51,18 @@ public:
 		const jvx::propertyDetail::CjvxTranferDetail& trans)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename = "", jvxInt32 lineno = -1) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	void informDeviceSelected();
 	void informDeviceUnselected();
 
 	virtual jvxErrorType initializeUnderlyingConnection() = 0;
-	virtual IjvxDevice* allocateOneDevice(const char* fldTxt, jvxSize idx) = 0;
+	virtual AYF::IjvxDevice* allocateOneDevice(const char* fldTxt, jvxSize idx) = 0;
 };
 
 #ifdef JVX_PROJECT_NAMESPACE

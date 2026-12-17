@@ -9,7 +9,7 @@
 
 namespace _myJvxTools {
 
-class CjvxLogRemoteHandler : public IjvxLogRemoteHandler, public CjvxObject
+class CjvxLogRemoteHandler : public AYF::IjvxLogRemoteHandler, public AYF::CjvxObject
 {
 public:
 
@@ -28,7 +28,7 @@ public:
 	// =====================================================================================
 	// Interface API
 	// =====================================================================================
-	virtual jvxErrorType initialize(IjvxHiddenInterface* hostRef) override;
+	virtual jvxErrorType initialize(AYF::IjvxHiddenInterface* hostRef) override;
 	virtual jvxErrorType terminate() override;
 	virtual void configure(const char* logTagModule, jvxLogLevel lev) override;
 	virtual std::ostream* log_str() override;

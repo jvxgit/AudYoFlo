@@ -18,9 +18,6 @@
 #include "CjvxLogSignalsToFile.h"
 #endif
 
-#ifdef JVX_PROJECT_NAMESPACE
-namespace JVX_PROJECT_NAMESPACE {
-#endif
 
 #ifdef JVX_ALL_AUDIO_TO_LOGFILE
 #define JVX_PROCESSINGNODE_CLASSNAME CjvxSignalProcessingNode_logfile
@@ -30,14 +27,16 @@ namespace JVX_PROJECT_NAMESPACE {
 #define JVX_PROCESSINGNODE_CLASSNAME_GEN CjvxSignalProcessingNode_genpcg
 #endif
 
+namespace AYF {
+
 class JVX_PROCESSINGNODE_CLASSNAME: 
-	public IjvxNode, public CjvxObject, 
-	public IjvxProperties, public CjvxProperties,
-	public IjvxSequencerControl, public CjvxSequencerControl,
-	public IjvxDataProcessor, public CjvxDataProcessor,
-	public IjvxConnectorFactory, public CjvxConnectorFactory,
-	public IjvxInputConnector, public IjvxOutputConnector, public CjvxInputOutputConnector,
-	public IjvxConfiguration,
+	public AYF::IjvxNode, public CjvxObject, 
+	public AYF::IjvxProperties, public CjvxProperties,
+	public AYF::IjvxSequencerControl, public CjvxSequencerControl,
+	public AYF::IjvxDataProcessor, public CjvxDataProcessor,
+	public AYF::IjvxConnectorFactory, public CjvxConnectorFactory,
+	public AYF::IjvxInputConnector, public AYF::IjvxOutputConnector, public CjvxInputOutputConnector,
+	public AYF::IjvxConfiguration,
 	public JVX_PROCESSINGNODE_CLASSNAME_GEN
 {
 protected:
@@ -79,7 +78,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION postprocess() override;
 
 	// ===================================================================================================
-	// Interface IjvxDataProcessor
+	// Interface AYF::IjvxDataProcessor
 	// ===================================================================================================
 #ifdef ACCEPT_ONLY_ACCEPT_MATCH_DATA_STRUCT_INPUT
 #pragma error ACCEPT_ONLY_ACCEPT_MATCH_DATA_STRUCT_INPUT
@@ -89,7 +88,7 @@ public:
 #pragma error ACCEPT_ONLY_ACCEPT_MATCH_DATA_STRUCT_INPUT
 #endif
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION reference_object(IjvxObject** refObject) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION reference_object(AYF::IjvxObject** refObject) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION prepare_sender_to_receiver(jvxLinkDataDescriptor* theData JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 
@@ -112,19 +111,19 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION before_postprocess_receiver_to_sender(jvxLinkDataDescriptor* theData JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))override;
 
 	// ===================================================================================================
-	// Interface IjvxConfiguration
+	// Interface AYF::IjvxConfiguration
 	// ===================================================================================================
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(
 		jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename,
 		jvxInt32 lineno) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(
 		jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections) override;
 
 
@@ -188,8 +187,7 @@ virtual jvxErrorType JVX_CALLINGCONVENTION set_property(jvxHandle* fld,
 
 };
 
-#ifdef JVX_PROJECT_NAMESPACE
-}
-#endif
 
+
+} // namespace AYF
 #endif

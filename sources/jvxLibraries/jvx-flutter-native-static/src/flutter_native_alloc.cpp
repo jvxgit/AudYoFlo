@@ -533,7 +533,7 @@ void ffi_host_allocate_ss_list(
 extern "C"
 {
 
-	void jvx_command_line_specify(IjvxCommandLine* cmdLine)
+	void jvx_command_line_specify(AYF::IjvxCommandLine* cmdLine)
 	{
 		if (cmdLine)
 		{
@@ -543,7 +543,7 @@ extern "C"
 		}
 	}
 
-	void jvx_command_line_read(IjvxCommandLine* cmdLine)
+	void jvx_command_line_read(AYF::IjvxCommandLine* cmdLine)
 	{
 		jvxApiString entry;
 		if (cmdLine->content_entry_option("--natconfm", 0, &entry, JVX_DATAFORMAT_STRING) == JVX_NO_ERROR)

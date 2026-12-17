@@ -17,13 +17,13 @@
 class jvxMeasureControl: 
 	public QWidget, 
 	public Ui::measureControl,
-	public IjvxQtSpecificHWidget,
-	public IjvxQtSpecificHWidget_wwrapper_si,
-	public IjvxQtSpecificHWidget_config_si,
+	public AYF::IjvxQtSpecificHWidget,
+	public AYF::IjvxQtSpecificHWidget_wwrapper_si,
+	public AYF::IjvxQtSpecificHWidget_config_si,
 	public IjvxQtSaWidgetWrapper_report,
-	public IjvxQtSpecificWidget_report,
-	public IjvxConfigurationExtender_report
-	//public IjvxConfigurationExtender_report
+	public AYF::IjvxQtSpecificWidget_report,
+	public AYF::IjvxConfigurationExtender_report
+	//public AYF::IjvxConfigurationExtender_report
 {
 public:
 private:
@@ -34,7 +34,7 @@ private:
 		std::list<QWidget*> qwidgets;
 		std::string showName;
 		std::string cfgName;
-		// IjvxConfigurationExtender_report* rep;
+		// AYF::IjvxConfigurationExtender_report* rep;
 
 		oneEvaluation()
 		{
@@ -44,15 +44,15 @@ private:
 	};
 
 	CjvxQtSaWidgetWrapper myWidgetWrapper;
-	IjvxHost* theHostRef = nullptr;
+	AYF::IjvxHost* theHostRef = nullptr;
 
-	IjvxAccessProperties* propRefMeasure = nullptr;
+	AYF::IjvxAccessProperties* propRefMeasure = nullptr;
 	IjvxQtSaWidgetWrapper_report* fwdReports = nullptr;
 
 	std::list<oneEvaluation> allSubWidgets;
 	IjvxQtAcousticMeasurement* widget_ac_measure;
 
-	IjvxAccessProperties* thePropRefAnnounce = nullptr;
+	AYF::IjvxAccessProperties* thePropRefAnnounce = nullptr;
 
 	jvx::propertyAddress::CjvxPropertyAddressDescriptor ident;
 	jvx::propertyDetail::CjvxTranferDetail trans;
@@ -90,13 +90,13 @@ public:
 
 	// =====================================================================
 	
-	virtual jvxErrorType addPropertyReference(IjvxAccessProperties* propRef, const std::string&  prefixArg = "", const std::string& identArg = "") override;
+	virtual jvxErrorType addPropertyReference(AYF::IjvxAccessProperties* propRef, const std::string&  prefixArg = "", const std::string& identArg = "") override;
 
-	virtual jvxErrorType removePropertyReference(IjvxAccessProperties* propRef) override;
+	virtual jvxErrorType removePropertyReference(AYF::IjvxAccessProperties* propRef) override;
 
 	// =====================================================================
 
-	virtual void init(IjvxHost* theHost, jvxCBitField mode = 0, jvxHandle* specPtr = NULL, IjvxQtSpecificWidget_report* bwd = NULL) override;
+	virtual void init(AYF::IjvxHost* theHost, jvxCBitField mode = 0, jvxHandle* specPtr = NULL, AYF::IjvxQtSpecificWidget_report* bwd = NULL) override;
 
 	// =====================================================================
 
@@ -105,18 +105,18 @@ public:
 		jvxDataFormat format, jvxErrorType res_in_call) override;
 	virtual jvxErrorType reportAllPropertiesAssociateComplete(const char* tag) override;
 	virtual jvxErrorType reportPropertySpecific(jvxSaWidgetWrapperspecificReport, jvxHandle* props)override;
-	// virtual jvxErrorType request_configuration_ext_report(IjvxConfigurationExtender_report** theConfigExtenderReport) override;
-	// virtual jvxErrorType return_configuration_ext_report(IjvxConfigurationExtender_report* theConfigExtenderReport)override;
+	// virtual jvxErrorType request_configuration_ext_report(AYF::IjvxConfigurationExtender_report** theConfigExtenderReport) override;
+	// virtual jvxErrorType return_configuration_ext_report(AYF::IjvxConfigurationExtender_report* theConfigExtenderReport)override;
 
 	// =====================================================================
 
-	// ================ IjvxQtSpecificHWidget_wwrapper_si ==================
+	// ================ AYF::IjvxQtSpecificHWidget_wwrapper_si ==================
 	virtual jvxErrorType setWidgetWrapperReportReference(IjvxQtSaWidgetWrapper_report* fwd = nullptr) override;
 
 	// =====================================================================
-	// ================ IjvxQtSpecificHWidget_config_si ======================
-	virtual jvxErrorType registerConfigExtensions(IjvxConfigurationExtender* cfgExt) override;
-	virtual jvxErrorType unregisterConfigExtensions(IjvxConfigurationExtender* cfgExt) override;
+	// ================ AYF::IjvxQtSpecificHWidget_config_si ======================
+	virtual jvxErrorType registerConfigExtensions(AYF::IjvxConfigurationExtender* cfgExt) override;
+	virtual jvxErrorType unregisterConfigExtensions(AYF::IjvxConfigurationExtender* cfgExt) override;
 
 	// =====================================================================
 
@@ -124,10 +124,10 @@ public:
 	virtual void report_widget_specific(jvxSize id, jvxHandle* spec) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration_ext(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration_ext(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename, jvxInt32 lineno) override;
 

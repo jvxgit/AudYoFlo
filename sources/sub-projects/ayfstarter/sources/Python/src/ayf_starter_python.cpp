@@ -17,7 +17,7 @@ extern "C"
     jvxErrorType cb_ayf_multipurpose(ayfVoidPvoidDefinition purp, jvxHandle* priv, jvxHandle* purpSpecific)
     {
         ayfLocalDataContext* localCtxt = (ayfLocalDataContext*)priv;
-        IjvxDataConnectionProcess* proc = (IjvxDataConnectionProcess*)purpSpecific;
+        AYF::IjvxDataConnectionProcess* proc = (AYF::IjvxDataConnectionProcess*)purpSpecific;
         JVX_THREAD_ID localThreadId = JVX_GET_CURRENT_THREAD_ID();
 
         switch (purp)

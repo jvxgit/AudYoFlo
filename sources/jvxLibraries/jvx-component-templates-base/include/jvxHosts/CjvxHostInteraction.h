@@ -4,6 +4,8 @@
 #include "common/CjvxObject.h"
 #include <map>
 
+namespace AYF {
+
 template <class T> class oneObj
 {
 public:
@@ -43,8 +45,8 @@ public:
 	jvxComponentType tpRemap = JVX_COMPONENT_UNKNOWN;
 	jvxBool noCfgSave = false;
 	std::string nmExternal;
-	IjvxConnectorFactory* cfac = nullptr;
-	IjvxConnectionMasterFactory* mfac = nullptr;
+	AYF::IjvxConnectorFactory* cfac = nullptr;
+	AYF::IjvxConnectionMasterFactory* mfac = nullptr;
 	oneSelectedObj()
 	{
 		obj = NULL;
@@ -97,14 +99,14 @@ protected:
 	class oneExternalModuleFactory
 	{
 	public:
-		IjvxExternalModuleFactory* theFac;
+		AYF::IjvxExternalModuleFactory* theFac;
 		// What else??
 	};
 
 	class oneEntryReportStateSwitch
 	{
 	public:
-		IjvxReportStateSwitch* ptrReport = nullptr;
+		AYF::IjvxReportStateSwitch* ptrReport = nullptr;
 		std::string tag;
 	};
 
@@ -117,11 +119,11 @@ protected:
 			std::vector<jvxOneComponentModule> availableOtherComponents;
 		} otherComponents;
 
-		IjvxReport* reportUnit;
-		IjvxReportOnConfig* reportOnConfig = nullptr;
+		AYF::IjvxReport* reportUnit;
+		AYF::IjvxReportOnConfig* reportOnConfig = nullptr;
 		
 		//IjvxReportStateSwitch* reportOnStateSwitch = nullptr;
-		std::map<IjvxReportStateSwitch*, oneEntryReportStateSwitch> registeredStateSwitchHandlers;
+		std::map<AYF::IjvxReportStateSwitch*, oneEntryReportStateSwitch> registeredStateSwitchHandlers;
 
 		JVX_THREAD_ID threadId_registered;
 
@@ -152,11 +154,11 @@ protected:
 		jvxBool use_only_static_objects = false;
 	} config;
 
-	std::map<IjvxObject*, std::string> staticModules;
+	std::map<AYF::IjvxObject*, std::string> staticModules;
 
-	std::map<IjvxExternalModuleFactory*, oneExternalModuleFactory> extModuleFactories;
+	std::map<AYF::IjvxExternalModuleFactory*, oneExternalModuleFactory> extModuleFactories;
 
-	IjvxHiddenInterface* hostRefPass = nullptr;
+	AYF::IjvxHiddenInterface* hostRefPass = nullptr;
 
 public:
 
@@ -164,21 +166,21 @@ public:
 	~CjvxHostInteraction();
 
 	jvxErrorType _add_external_component(CjvxObject* meObj,
-		IjvxObject* theObj, IjvxGlobalInstance* theGlob, const char* locationDescription, jvxBool allowMultipleInstance,
+		AYF::IjvxObject* theObj, AYF::IjvxGlobalInstance* theGlob, const char* locationDescription, jvxBool allowMultipleInstance,
 		jvxInitObject_tp funcInit, jvxTerminateObject_tp funcTerm);
 
-	jvxErrorType _remove_external_component(CjvxObject* meObj, IjvxObject* theObj);
+	jvxErrorType _remove_external_component(CjvxObject* meObj, AYF::IjvxObject* theObj);
 
-	jvxErrorType _add_external_factory(IjvxExternalModuleFactory* oneModFactory);
-	jvxErrorType _remove_external_factory(IjvxExternalModuleFactory* oneModFactory);
-	jvxErrorType _trigger_external_factory(IjvxExternalModuleFactory* oneModFactory, jvxBool isInvite);
+	jvxErrorType _add_external_factory(AYF::IjvxExternalModuleFactory* oneModFactory);
+	jvxErrorType _remove_external_factory(AYF::IjvxExternalModuleFactory* oneModFactory);
+	jvxErrorType _trigger_external_factory(AYF::IjvxExternalModuleFactory* oneModFactory, jvxBool isInvite);
 
-	jvxErrorType _add_external_report_state_switch(IjvxReportStateSwitch* theHdl, const char* tag);
-	jvxErrorType _remove_external_report_state_switch(IjvxReportStateSwitch* theHdl);
+	jvxErrorType _add_external_report_state_switch(AYF::IjvxReportStateSwitch* theHdl, const char* tag);
+	jvxErrorType _remove_external_report_state_switch(AYF::IjvxReportStateSwitch* theHdl);
 
-	jvxErrorType _set_external_report_target(CjvxObject* meObj, IjvxReport* theHdl);
+	jvxErrorType _set_external_report_target(CjvxObject* meObj, AYF::IjvxReport* theHdl);
 
-	jvxErrorType _set_external_report_on_config(CjvxObject* meObj, IjvxReportOnConfig* theHdl);
+	jvxErrorType _set_external_report_on_config(CjvxObject* meObj, AYF::IjvxReportOnConfig* theHdl);
 	
 	jvxErrorType _add_external_interface(CjvxObject* meObj, jvxHandle* theHdl, jvxInterfaceType theIFacetype);
 
@@ -221,17 +223,17 @@ protected:
 	// Try to forward call to add component. If return value if JVX_ERROR_ELEMENT_NOT_FOUND,
 	// procede locally -> availableOtherComponents
 	virtual jvxErrorType fwd_add_external_component(CjvxObject* meObj,
-		IjvxObject* theObj, IjvxGlobalInstance* theGlob, const char* locationDescription, jvxBool allowMultipleInstance,
+		AYF::IjvxObject* theObj, AYF::IjvxGlobalInstance* theGlob, const char* locationDescription, jvxBool allowMultipleInstance,
 		jvxInitObject_tp funcInit, jvxTerminateObject_tp funcTerm, jvxComponentType tp);
 
-	virtual void fwd_remove_external_component(CjvxObject* meObj, IjvxObject* theObj);
+	virtual void fwd_remove_external_component(CjvxObject* meObj, AYF::IjvxObject* theObj);
 
 	// Try to forward call to load component. If return value if JVX_ERROR_ELEMENT_NOT_FOUND,
 	// procede locally -> availableOtherComponents
 	virtual jvxErrorType fwd_load_all_components(jvxComponentType tp, 
 		jvxHandle* specCompAdd, jvxBool allowMultipleObjectsAdd,
-		IjvxObject* newObjAdd,IjvxGlobalInstance* newGlobInstAdd,
-		IjvxPackage* thePack, jvxSize thePackIdx,
+		AYF::IjvxObject* newObjAdd,AYF::IjvxGlobalInstance* newGlobInstAdd,
+		AYF::IjvxPackage* thePack, jvxSize thePackIdx,
 		const std::string& fileName, 
 		jvxInitObject_tp funcInitAdd, jvxTerminateObject_tp funcTermAdd,
 		JVX_HMODULE dllHandle, jvxBitField dllProps, jvxSize& numAdded);
@@ -241,4 +243,6 @@ protected:
 	virtual void fwd_unload_all_components();
 };
 
+
+} // namespace AYF
 #endif

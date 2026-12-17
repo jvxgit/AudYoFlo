@@ -200,7 +200,7 @@ typedef enum
 	JVX_INTERFACE_CONFIGURATION,
 	JVX_INTERFACE_TOOLS_HOST,
 
-	// Report interface is more than IjvxReport as it holds the old report functions
+	// Report interface is more than AYF::IjvxReport as it holds the old report functions
 	JVX_INTERFACE_REPORT,
 
 	// ReportSystem interface is the "new" interface for system report messages
@@ -569,13 +569,13 @@ typedef void(*jvxLoadModuleFilterCallback)(jvxBool* doNotLoad, const char* modul
 	const char* descriptor, jvxBitField featureClass, \
 	const char* module_name, jvxComponentAccessType acTp, \
 	jvxComponentType tpComp, const char* descrComp, \
-	IjvxObject* templ
+	AYF::IjvxObject* templ
 
 #define JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL description, multipleObjects, descriptor, featureClass, module_name, acTp, tpComp, descrComp, templ
 
 #define JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL_EMPTY "local", false, "local", 0, "local", JVX_COMPONENT_ACCESS_SUB_COMPONENT, JVX_COMPONENT_UNKNOWN, "local", NULL
 
-#define JVX_OBJECT_ASSIGN_INTERFACE_FACTORY(ptr) _common_set.theInterfaceFactory = static_cast<IjvxInterfaceFactory*>(ptr)
+#define JVX_OBJECT_ASSIGN_INTERFACE_FACTORY(ptr) _common_set.theInterfaceFactory = static_cast<AYF::IjvxInterfaceFactory*>(ptr)
 
 #if (defined JVX_OS_LINUX) || (defined JVX_OS_ANDROID) || (defined JVX_OS_MACOSX) || (defined JVX_OS_IOS) || (defined JVX_OS_EMSCRIPTEN) || (defined JVX_OS_BM_ADSP)
 #define JVX_SOURCE_CODE_ORIGIN ((std::string)__FUNCTION__ +":" +__FILE__ +":" +Quotes(__LINE__)).c_str()

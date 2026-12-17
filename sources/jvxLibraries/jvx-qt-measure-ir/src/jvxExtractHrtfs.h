@@ -55,7 +55,7 @@ public:
 	jvxExtractHrtfs(QWidget* parent);
 	~jvxExtractHrtfs();
 
-	void init(IjvxQtAcousticMeasurement* refMeasure, IjvxHost* hostRef) override;
+	void init(IjvxQtAcousticMeasurement* refMeasure, AYF::IjvxHost* hostRef) override;
 	void terminate() override;
 	jvxErrorType process_data(jvxMeasurementDataProcessorTask task, jvxHandle* fld, jvxSize tagId) override;
 	QWidget* my_widget() override;

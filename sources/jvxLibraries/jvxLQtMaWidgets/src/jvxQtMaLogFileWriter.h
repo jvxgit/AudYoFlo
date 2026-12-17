@@ -13,7 +13,7 @@ protected:
 	typedef struct
 	{
 		jvxComponentIdentification tp;
-		IjvxAccessProperties* theProps;
+		AYF::IjvxAccessProperties* theProps;
 		std::string accessString;
 	} onePossibleEntryLogFile;
 
@@ -34,8 +34,8 @@ public:
 	void update_window_subwidget_periodic();
 	void setWidgetWrapperReferences(CjvxQtSaWidgetWrapper* wPtr, IjvxQtSaWidgetWrapper_report* wPtrr);
 	void setWidgetReferences(QComboBox* theCb, jvxQtSaLogFileWriter* theFW);
-	void inform_active_subwidget(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps);
-	void inform_inactive_subwidget(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps);
+	void inform_active_subwidget(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps);
+	void inform_inactive_subwidget(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps);
 
 public slots:
 

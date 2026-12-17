@@ -4,7 +4,7 @@
 #define JVX_CJVXSIGNALPROCESSINGDEVICESOCKET_ALPHA_RATE 0.995
 
 CjvxSignalProcessingDeviceSocket::CjvxSignalProcessingDeviceSocket(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-	CjvxFullMasterDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxFullMasterDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	JVX_INITIALIZE_MUTEX(safeAccess_convertbufs);
 };
@@ -47,18 +47,18 @@ jvxErrorType
 CjvxSignalProcessingDeviceSocket::activate()
 {
 	jvxSize i;
-	jvxErrorType res = CjvxFullMasterDevice::activate();
+	jvxErrorType res = AYF::CjvxFullMasterDevice::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		CjvxSignalProcessingDeviceSocket_genpcg::init_all();
 		CjvxSignalProcessingDeviceSocket_genpcg::allocate_all();
-		CjvxSignalProcessingDeviceSocket_genpcg::register_all(static_cast<CjvxProperties*>(this));
+		CjvxSignalProcessingDeviceSocket_genpcg::register_all(static_cast<AYF::CjvxProperties*>(this));
 		
 		CjvxSignalProcessingDeviceSocket_genpcg::associate__sync__derived(
-			static_cast<CjvxProperties*>(this),
+			static_cast<AYF::CjvxProperties*>(this),
 			&runtime_sync.jitter_buffer_size, 1);
 		
-		/* associate__sync__monitor(CjvxProperties* theProps, 
+		/* associate__sync__monitor(AYF::CjvxProperties* theProps, 
 			jvxSize* ptrExt_number_overflows, jvxSize num_number_overflows, 
 			jvxSize* ptrExt_number_underflows, jvxSize num_number_underflows, 
 			jvxSize* ptrExt_number_aborts, jvxSize num_number_aborts, 
@@ -67,7 +67,7 @@ CjvxSignalProcessingDeviceSocket::activate()
 			jvxData* ptrExt_fillheight_max, jvxSize num_fillheight_max)
 			*/
 		CjvxSignalProcessingDeviceSocket_genpcg::associate__sync__monitor(
-			static_cast<CjvxProperties*>(this),
+			static_cast<AYF::CjvxProperties*>(this),
 			&runtime_sync.number_overflows, 1,
 			&runtime_sync.number_underflows, 1,
 			&runtime_sync.number_aborts, 1,
@@ -76,7 +76,7 @@ CjvxSignalProcessingDeviceSocket::activate()
 			&runtime_sync.fillheight_max, 1);
 
 		CjvxSignalProcessingDeviceSocket_genpcg::associate__sync__parameter(
-			static_cast<CjvxProperties*>(this),
+			static_cast<AYF::CjvxProperties*>(this),
 			&config_sync.number_buffers, 1,
 			&config_sync.log_timing, 1);
 
@@ -84,21 +84,21 @@ CjvxSignalProcessingDeviceSocket::activate()
 		//	get_interface_ptr, reinterpret_cast<jvxHandle*>(this),
 		//	NULL);
 
-		CjvxFullMasterDevice::CjvxFullMasterDevice_genpcg::proc_params.bsize.value =
+		AYF::CjvxFullMasterDevice::CjvxFullMasterDevice_genpcg::proc_params.bsize.value =
 			theSMachine.params.bsize;
-		CjvxFullMasterDevice::CjvxFullMasterDevice_genpcg::proc_params.srate.value =
+		AYF::CjvxFullMasterDevice::CjvxFullMasterDevice_genpcg::proc_params.srate.value =
 			theSMachine.params.srate;
-		CjvxFullMasterDevice::CjvxFullMasterDevice_genpcg::proc_params.num_out_channels.value =
+		AYF::CjvxFullMasterDevice::CjvxFullMasterDevice_genpcg::proc_params.num_out_channels.value =
 			theSMachine.params.numChannelsSend;
-		CjvxFullMasterDevice::CjvxFullMasterDevice_genpcg::proc_params.num_in_channels.value =
+		AYF::CjvxFullMasterDevice::CjvxFullMasterDevice_genpcg::proc_params.num_in_channels.value =
 			theSMachine.params.numChannelsReceive;
-		CjvxFullMasterDevice::CjvxFullMasterDevice_genpcg::proc_params.format.value = 
+		AYF::CjvxFullMasterDevice::CjvxFullMasterDevice_genpcg::proc_params.format.value = 
 			theSMachine.params.format;
-		CjvxFullMasterDevice::CjvxFullMasterDevice_genpcg::proc_params.subformat.value =
+		AYF::CjvxFullMasterDevice::CjvxFullMasterDevice_genpcg::proc_params.subformat.value =
 			theSMachine.params.formGroup;
-		CjvxFullMasterDevice::CjvxFullMasterDevice_genpcg::proc_params.seg_x.value = 
+		AYF::CjvxFullMasterDevice::CjvxFullMasterDevice_genpcg::proc_params.seg_x.value = 
 			theSMachine.params.bsize;
-		CjvxFullMasterDevice::CjvxFullMasterDevice_genpcg::proc_params.seg_y.value =
+		AYF::CjvxFullMasterDevice::CjvxFullMasterDevice_genpcg::proc_params.seg_y.value =
 			1;
 
 		JVX_LOCK_MUTEX(safeAccess_convertbufs);
@@ -122,7 +122,7 @@ jvxErrorType
 CjvxSignalProcessingDeviceSocket::deactivate()
 {
 	jvxSize i;
-	jvxErrorType res = CjvxFullMasterDevice::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxFullMasterDevice::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
 		JVX_LOCK_MUTEX(safeAccess_convertbufs);
@@ -136,16 +136,16 @@ CjvxSignalProcessingDeviceSocket::deactivate()
 		JVX_UNLOCK_MUTEX(safeAccess_convertbufs);
 
 		CjvxSignalProcessingDeviceSocket_genpcg::deassociate__sync__parameter(
-			static_cast<CjvxProperties*>(this));
+			static_cast<AYF::CjvxProperties*>(this));
 		CjvxSignalProcessingDeviceSocket_genpcg::deassociate__sync__monitor(
-			static_cast<CjvxProperties*>(this));
+			static_cast<AYF::CjvxProperties*>(this));
 		CjvxSignalProcessingDeviceSocket_genpcg::deassociate__sync__derived(
-			static_cast<CjvxProperties*>(this));
+			static_cast<AYF::CjvxProperties*>(this));
 
-		CjvxSignalProcessingDeviceSocket_genpcg::unregister_all(static_cast<CjvxProperties*>(this));
+		CjvxSignalProcessingDeviceSocket_genpcg::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		CjvxSignalProcessingDeviceSocket_genpcg::deallocate_all();
 
-		res = CjvxFullMasterDevice::deactivate();
+		res = AYF::CjvxFullMasterDevice::deactivate();
 	}
 	return res;
 }
@@ -189,7 +189,7 @@ CjvxSignalProcessingDeviceSocket::prepare()
 jvxErrorType
 CjvxSignalProcessingDeviceSocket::postprocess()
 {
-	jvxErrorType res = CjvxFullMasterDevice::_postprocess_lock();
+	jvxErrorType res = AYF::CjvxFullMasterDevice::_postprocess_lock();
 	if (res == JVX_NO_ERROR)
 	{
 		syncio.stopSync();
@@ -214,7 +214,7 @@ CjvxSignalProcessingDeviceSocket::test_chain_master(JVX_CONNECTION_FEEDBACK_TYPE
 	outputParams.segmentation.x = outputParams.buffersize;
 
 	outputParams.rate =
-		CjvxFullMasterDevice::CjvxFullMasterDevice_genpcg::proc_params.srate.value; // Should be of the same rate
+		AYF::CjvxFullMasterDevice::CjvxFullMasterDevice_genpcg::proc_params.srate.value; // Should be of the same rate
 
 	inputParams.buffersize = JVX_SIZE_UNSELECTED; // Any buffersize
 	inputParams.number_channels = 0; // Any number of channels
@@ -223,7 +223,7 @@ CjvxSignalProcessingDeviceSocket::test_chain_master(JVX_CONNECTION_FEEDBACK_TYPE
 	inputParams.segmentation.x = inputParams.buffersize;
 	inputParams.rate = outputParams.rate;
 
-	res = CjvxFullMasterDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	res = AYF::CjvxFullMasterDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	return res;
 }
 
@@ -231,7 +231,7 @@ jvxErrorType
 CjvxSignalProcessingDeviceSocket::prepare_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	res = CjvxFullMasterDevice::prepare_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	res = AYF::CjvxFullMasterDevice::prepare_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	return res;
 }
 
@@ -239,7 +239,7 @@ jvxErrorType
 CjvxSignalProcessingDeviceSocket::start_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	res = CjvxFullMasterDevice::start_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	res = AYF::CjvxFullMasterDevice::start_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	return res;
 }
 
@@ -247,7 +247,7 @@ jvxErrorType
 CjvxSignalProcessingDeviceSocket::stop_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	res = CjvxFullMasterDevice::stop_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	res = AYF::CjvxFullMasterDevice::stop_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	return res;
 }
 
@@ -330,7 +330,7 @@ CjvxSignalProcessingDeviceSocket::transfer_backward_ocon(jvxLinkDataTransferType
 		return JVX_NO_ERROR;
 		break;
 	}
-	return CjvxFullMasterDevice::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	return AYF::CjvxFullMasterDevice::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 }
 
 jvxErrorType

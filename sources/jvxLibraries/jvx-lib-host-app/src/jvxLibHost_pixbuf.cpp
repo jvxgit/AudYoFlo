@@ -57,15 +57,15 @@ jvxLibHost::pixbuffer_local_create_cb(
 	tdg->szBuf /= jvxDataFormatGroup_getsize_div(JVX_DATAFORMAT_GROUP_VIDEO_RGBA32);
 
 	jvxLibHost* hostRef = reinterpret_cast<jvxLibHost*>(priv_data);
-	IjvxToolsHost* tools = reqInterface<IjvxToolsHost>(hostRef->involvedHost.hHost);
+	AYF::IjvxToolsHost* tools = reqInterface<AYF::IjvxToolsHost>(hostRef->involvedHost.hHost);
 
 	if (tools)
 	{
-		 tdg->ref = reqInstTool<IjvxThreads, IjvxToolsHost>(tools, JVX_COMPONENT_THREADS);
+		 tdg->ref = reqInstTool<AYF::IjvxThreads, AYF::IjvxToolsHost>(tools, JVX_COMPONENT_THREADS);
 
 	}
 
-	retInterface<IjvxToolsHost>(hostRef->involvedHost.hHost, tools);
+	retInterface<AYF::IjvxToolsHost>(hostRef->involvedHost.hHost, tools);
 
 	tdg->addressArg = arg;
 	tdg->ctxtArg = ctxt;
@@ -90,7 +90,7 @@ jvxLibHost::pixbuffer_local_create_cb(
 	
 		if (jvxComponentIdentification_decode(tdg->cpId, id) == JVX_NO_ERROR)
 		{
-			IjvxObject* theObj = nullptr;
+			AYF::IjvxObject* theObj = nullptr;
 			jPAD ident;
 			jvxCallManagerProperties callGate;
 
@@ -98,7 +98,7 @@ jvxLibHost::pixbuffer_local_create_cb(
 			hostRef->involvedHost.hHost->request_object_selected_component(tdg->cpId, &theObj);
 			if (theObj)
 			{
-				IjvxProperties* props = reqInterfaceObj<IjvxProperties>(theObj);
+				AYF::IjvxProperties* props = reqInterfaceObj<AYF::IjvxProperties>(theObj);
 				if (props)
 				{
 					jvxInt32 val = 0;
@@ -217,7 +217,7 @@ jvxLibHost::pixbuffer_local_create_cb(
 					jvxErrorType res = props->install_property_reference(callGate, ptrRaw, ident);
 					JVX_ASSERT_PROPERTY_ACCESS_RETURN(res, propStr);
 
-					retInterfaceObj<IjvxProperties>(theObj, props);
+					retInterfaceObj<AYF::IjvxProperties>(theObj, props);
 				} // if (props)
 				else
 				{
@@ -278,21 +278,21 @@ jvxLibHost::pixbuffer_local_destroy_cb(int64_t texture_id, void* priv_data)
 	tdg->ref.cpPtr->terminate();
 
 	jvxLibHost* hostRef = reinterpret_cast<jvxLibHost*>(priv_data);
-	IjvxToolsHost* tools = reqInterface<IjvxToolsHost>(hostRef->involvedHost.hHost);
+	AYF::IjvxToolsHost* tools = reqInterface<AYF::IjvxToolsHost>(hostRef->involvedHost.hHost);
 
 	if (tools)
 	{
-		retInstTool<IjvxThreads,IjvxToolsHost>(tools, JVX_COMPONENT_THREADS, tdg->ref);
+		retInstTool<AYF::IjvxThreads,AYF::IjvxToolsHost>(tools, JVX_COMPONENT_THREADS, tdg->ref);
 
 	}
-	retInterface<IjvxToolsHost>(hostRef->involvedHost.hHost, tools);
+	retInterface<AYF::IjvxToolsHost>(hostRef->involvedHost.hHost, tools);
 
 
-	IjvxObject* theObj = nullptr;
+	AYF::IjvxObject* theObj = nullptr;
 	hostRef->involvedHost.hHost->request_object_selected_component(tdg->cpId, &theObj);
 	if (theObj)
 	{
-		IjvxProperties* props = reqInterfaceObj<IjvxProperties>(theObj);
+		AYF::IjvxProperties* props = reqInterfaceObj<AYF::IjvxProperties>(theObj);
 		if (props)
 		{
 			jvxCallManagerProperties callGate;
@@ -301,7 +301,7 @@ jvxLibHost::pixbuffer_local_destroy_cb(int64_t texture_id, void* priv_data)
 			jvx::propertyRawPointerType::CjvxRawPointerTypeExternal<jvxExternalBuffer> ptrRaw(tdg->lockHandle->v.swb, &tdg->lockHandle->v.swbValid,
 				tdg->lockHandle->v.swb->formFld);
 			props->uninstall_property_reference(callGate, ptrRaw, ident);
-			retInterfaceObj<IjvxProperties>(theObj, props);
+			retInterfaceObj<AYF::IjvxProperties>(theObj, props);
 		}
 		if (tdg->lockHandle)
 		{

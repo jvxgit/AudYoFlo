@@ -1,11 +1,13 @@
 #include "common/CjvxDataChainInterceptor.h"
 
+namespace AYF {
+
 CjvxDataChainInterceptor::CjvxDataChainInterceptor(
-	IjvxConnectorFactory* myParentRef, IjvxObject* objPar, 
+	AYF::IjvxConnectorFactory* myParentRef, AYF::IjvxObject* objPar, 
 	const std::string& name_connection, 
 	const std::string& name_bridge,
 	jvxSize cnt_interceptor,
-	IjvxDataChainInterceptorReport* repRef, jvxBool dedicatedThreadArg, jvxBool boostThreadArg) :
+	AYF::IjvxDataChainInterceptorReport* repRef, jvxBool dedicatedThreadArg, jvxBool boostThreadArg) :
 	myParent(myParentRef), myReport(repRef), toolsHost(NULL),
 	conn_in(NULL), conn_out(NULL), 
 	theData_out(NULL),theData_in(NULL), 
@@ -50,7 +52,7 @@ CjvxDataChainInterceptor::supports_connector_class_ocon(
 }
 
 void
-CjvxDataChainInterceptor::set_tools_host(IjvxToolsHost* toolsHostPar)
+CjvxDataChainInterceptor::set_tools_host(AYF::IjvxToolsHost* toolsHostPar)
 {
 	toolsHost = toolsHostPar;
 }
@@ -118,7 +120,7 @@ CjvxDataChainInterceptor::descriptor_connector(jvxApiString* str)
 }
 
 jvxErrorType 
-CjvxDataChainInterceptor::parent_factory(IjvxConnectorFactory** my_parent) 
+CjvxDataChainInterceptor::parent_factory(AYF::IjvxConnectorFactory** my_parent) 
 {
 	if (my_parent)
 	{
@@ -130,7 +132,7 @@ CjvxDataChainInterceptor::parent_factory(IjvxConnectorFactory** my_parent)
 // =============================================================================================
 
 jvxErrorType 
-CjvxDataChainInterceptor::associated_connection_icon(IjvxDataConnectionCommon** ref)
+CjvxDataChainInterceptor::associated_connection_icon(AYF::IjvxDataConnectionCommon** ref)
 {
 	if (ref)
 	{
@@ -150,9 +152,9 @@ CjvxDataChainInterceptor::available_to_connect_icon()
 }
 
 jvxErrorType 
-CjvxDataChainInterceptor::select_connect_icon(IjvxConnectorBridge* obj, IjvxConnectionMaster* master,
-	IjvxDataConnectionCommon* ass_connection_common,
-	IjvxInputConnector** replace_connector)
+CjvxDataChainInterceptor::select_connect_icon(AYF::IjvxConnectorBridge* obj, AYF::IjvxConnectionMaster* master,
+	AYF::IjvxDataConnectionCommon* ass_connection_common,
+	AYF::IjvxInputConnector** replace_connector)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	
@@ -170,8 +172,8 @@ CjvxDataChainInterceptor::select_connect_icon(IjvxConnectorBridge* obj, IjvxConn
 }
 
 jvxErrorType 
-CjvxDataChainInterceptor::unselect_connect_icon(IjvxConnectorBridge* obj,
-	IjvxInputConnector* replace_connector)
+CjvxDataChainInterceptor::unselect_connect_icon(AYF::IjvxConnectorBridge* obj,
+	AYF::IjvxInputConnector* replace_connector)
 {
 	assert(conn_in == obj);
 	conn_in = NULL;
@@ -184,7 +186,7 @@ CjvxDataChainInterceptor::unselect_connect_icon(IjvxConnectorBridge* obj,
 // =====================================================================
 
 jvxErrorType
-CjvxDataChainInterceptor::associated_connection_ocon(IjvxDataConnectionCommon** ref)
+CjvxDataChainInterceptor::associated_connection_ocon(AYF::IjvxDataConnectionCommon** ref)
 {
 	if (ref)
 	{
@@ -204,9 +206,9 @@ CjvxDataChainInterceptor::available_to_connect_ocon()
 }
 
 jvxErrorType
-CjvxDataChainInterceptor::select_connect_ocon(IjvxConnectorBridge* obj, IjvxConnectionMaster* master,
-	IjvxDataConnectionCommon* ass_connection_common,
-	IjvxOutputConnector** replace_connector)
+CjvxDataChainInterceptor::select_connect_ocon(AYF::IjvxConnectorBridge* obj, AYF::IjvxConnectionMaster* master,
+	AYF::IjvxDataConnectionCommon* ass_connection_common,
+	AYF::IjvxOutputConnector** replace_connector)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 
@@ -225,8 +227,8 @@ CjvxDataChainInterceptor::select_connect_ocon(IjvxConnectorBridge* obj, IjvxConn
 
 jvxErrorType
 CjvxDataChainInterceptor::unselect_connect_ocon(
-	IjvxConnectorBridge* obj,
-	IjvxOutputConnector* replace_connector)
+	AYF::IjvxConnectorBridge* obj,
+	AYF::IjvxOutputConnector* replace_connector)
 {
 	// assert(conn_out == obj);
 	conn_out = NULL;
@@ -261,8 +263,8 @@ CjvxDataChainInterceptor::connect_connect_ocon(const jvxChainConnectArguments& a
 	JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxConnectorFactory* parFac = NULL;
-	IjvxObject* theObject = NULL;
+	AYF::IjvxConnectorFactory* parFac = NULL;
+	AYF::IjvxObject* theObject = NULL;
 	jvxApiString aStr;
 	jvxApiString cStr;
 	jvxErrorType resL = JVX_NO_ERROR;
@@ -588,7 +590,7 @@ CjvxDataChainInterceptor::transfer_forward_ocon(jvxLinkDataTransferType tp, jvxH
 // ====================================================================================================
 
 jvxErrorType 
-CjvxDataChainInterceptor::try_run_processing(IjvxConnectionMaster* master_ref)
+CjvxDataChainInterceptor::try_run_processing(AYF::IjvxConnectionMaster* master_ref)
 {
 	return JVX_ERROR_UNSUPPORTED;
 }
@@ -640,7 +642,7 @@ CjvxDataChainInterceptor::number_next(jvxSize* num)
 }
 
 jvxErrorType 
-CjvxDataChainInterceptor::reference_next_handle(jvxSize idx, IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon)
+CjvxDataChainInterceptor::reference_next_handle(jvxSize idx, AYF::IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon)
 {
 	if(idx == 0)
 	{
@@ -652,14 +654,14 @@ CjvxDataChainInterceptor::reference_next_handle(jvxSize idx, IjvxConnectionItera
 		assert(ocon);
 		ocon->descriptor_connector(nmOcon);
 
-		IjvxInputConnector* icon = nullptr;
+		AYF::IjvxInputConnector* icon = nullptr;
 		connected_icon(&icon);
 		if (icon)
 		{
 			icon->descriptor_connector(nmIcon);
 			if (next)
 			{
-				*next = static_cast<IjvxConnectionIterator*>(icon);
+				*next = static_cast<AYF::IjvxConnectionIterator*>(icon);
 			}			
 		}
 		return JVX_NO_ERROR;
@@ -681,7 +683,7 @@ CjvxDataChainInterceptor::reference_next_ocon_name(jvxSize idx)
 */
 
 jvxErrorType 
-CjvxDataChainInterceptor::connected_icon(IjvxInputConnector** icon)
+CjvxDataChainInterceptor::connected_icon(AYF::IjvxInputConnector** icon)
 {
 	if (icon)
 	{
@@ -698,7 +700,7 @@ CjvxDataChainInterceptor::connected_icon(IjvxInputConnector** icon)
 }
 
 jvxErrorType
-CjvxDataChainInterceptor::connected_ocon(IjvxOutputConnector** ocon)
+CjvxDataChainInterceptor::connected_ocon(AYF::IjvxOutputConnector** ocon)
 {
 	if (ocon)
 	{
@@ -715,7 +717,7 @@ CjvxDataChainInterceptor::connected_ocon(IjvxOutputConnector** ocon)
 }
 
 jvxErrorType 
-CjvxDataChainInterceptor::reference_component(IjvxObject** objRefRet,jvxApiString* lContext)
+CjvxDataChainInterceptor::reference_component(AYF::IjvxObject** objRefRet,jvxApiString* lContext)
 {
 	/*
 	if (cpTp)
@@ -749,31 +751,33 @@ CjvxDataChainInterceptor::reference_component(IjvxObject** objRefRet,jvxApiStrin
 }
 
 jvxErrorType
-CjvxDataChainInterceptor::return_reference_component(IjvxObject* objRefRet)
+CjvxDataChainInterceptor::return_reference_component(AYF::IjvxObject* objRefRet)
 {
 	return JVX_NO_ERROR;
 }
 
 jvxErrorType 
-CjvxDataChainInterceptor::request_trigger_itcon(IjvxTriggerInputConnector** itcon)
+CjvxDataChainInterceptor::request_trigger_itcon(AYF::IjvxTriggerInputConnector** itcon)
 {
 	return JVX_ERROR_UNSUPPORTED;
 }
 
 jvxErrorType 
-CjvxDataChainInterceptor::return_trigger_itcon(IjvxTriggerInputConnector* itcon) 
+CjvxDataChainInterceptor::return_trigger_itcon(AYF::IjvxTriggerInputConnector* itcon) 
 {
 	return JVX_ERROR_UNSUPPORTED;
 }
 
 jvxErrorType 
-CjvxDataChainInterceptor::request_trigger_otcon(IjvxTriggerOutputConnector** otcon)
+CjvxDataChainInterceptor::request_trigger_otcon(AYF::IjvxTriggerOutputConnector** otcon)
 {
 	return JVX_ERROR_UNSUPPORTED;
 }
 
 jvxErrorType 
-CjvxDataChainInterceptor::return_trigger_otcon(IjvxTriggerOutputConnector* otcon)
+CjvxDataChainInterceptor::return_trigger_otcon(AYF::IjvxTriggerOutputConnector* otcon)
 {
 	return JVX_ERROR_UNSUPPORTED;
 }
+
+} // namespace AYF

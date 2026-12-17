@@ -142,8 +142,8 @@ uMainWindow::initSystem(QApplication* hdlApp, char* clStr[], int clNum)
 	// Connect for different purposes
 	connect(this, SIGNAL(emit_postMessage(QString, QColor)), this, SLOT(postMessage_inThread(QString, QColor)), Qt::QueuedConnection);
 	connect(this, SIGNAL(emit_bootDelayed()), this, SLOT(bootDelayed()), Qt::QueuedConnection);
-	connect(this, SIGNAL(emit_report_internals_have_changed_inThread(jvxComponentType, IjvxObject*, jvxPropertyCategoryType, jvxInt16, bool, jvxComponentType, jvxPropertyCallPurpose)), this,
-		SLOT(report_internals_have_changed_inThread(jvxComponentType, IjvxObject*, jvxPropertyCategoryType, jvxInt16, bool, jvxComponentType, jvxPropertyCallPurpose)), Qt::QueuedConnection);
+	connect(this, SIGNAL(emit_report_internals_have_changed_inThread(jvxComponentType, AYF::IjvxObject*, jvxPropertyCategoryType, jvxInt16, bool, jvxComponentType, jvxPropertyCallPurpose)), this,
+		SLOT(report_internals_have_changed_inThread(jvxComponentType, AYF::IjvxObject*, jvxPropertyCategoryType, jvxInt16, bool, jvxComponentType, jvxPropertyCallPurpose)), Qt::QueuedConnection);
 	connect(this, SIGNAL(emit_report_command_request(short)), this, SLOT(report_command_request_inThread(short)), Qt::QueuedConnection);
 	connect(this, SIGNAL(emit_close_app()), this, SLOT(close_app()), Qt::QueuedConnection);
 	connect(this, SIGNAL(emit_updateStateSequencer(jvxUInt64, int, int, int)), this, SLOT(updateStateSequencer_inThread(jvxUInt64, int, int, int)), Qt::QueuedConnection);
@@ -186,8 +186,8 @@ uMainWindow::initSystem(QApplication* hdlApp, char* clStr[], int clNum)
 
 	if(res == JVX_NO_ERROR)
 	{
-		IjvxProperties* theProps = NULL;
-		IjvxObject* theObj = NULL;
+		AYF::IjvxProperties* theProps = NULL;
+		AYF::IjvxObject* theObj = NULL;
 		jvxData container[JVX_STANDALONE_HOST_NUMBER_INPUT_CHANNELS];
 		jvxBool isValid = false;
 		std::string txt;
@@ -267,7 +267,7 @@ uMainWindow::initializeHost()
 		jvxSize id = 0;
 		if(jvx_findPropertyDescriptor("jvx_component_path_str_list", &id, NULL, NULL, NULL))
 		{
-			IjvxProperties* theProps = NULL;
+			AYF::IjvxProperties* theProps = NULL;
 			jvxBool isValid = false;
 			res = this->involvedComponents.theHost.hHost->request_hidden_interface(JVX_INTERFACE_PROPERTIES, (jvxHandle**)&theProps);
 			if((res == JVX_NO_ERROR) && theProps)
@@ -277,7 +277,7 @@ uMainWindow::initializeHost()
 			}
 		}
 
-		this->involvedComponents.theHost.hHost->set_external_report_target(static_cast<IjvxReport*>(this));
+		this->involvedComponents.theHost.hHost->set_external_report_target(static_cast<AYF::IjvxReport*>(this));
 
 		res = this->bootup_specific();
 
@@ -293,8 +293,8 @@ uMainWindow::initializeHost()
 	}
 
 	// Pass host reference to sequencer ui
-	//this->subWidgets.sequences.theWidget->setHostRef(this->involvedComponents.theHost.hHost, static_cast<IjvxReport*>(this));
-	//this->subWidgets.realtimeViewer.theWidget->setHostRef(this->involvedComponents.theHost.hHost, static_cast<IjvxReport*>(this));
+	//this->subWidgets.sequences.theWidget->setHostRef(this->involvedComponents.theHost.hHost, static_cast<AYF::IjvxReport*>(this));
+	//this->subWidgets.realtimeViewer.theWidget->setHostRef(this->involvedComponents.theHost.hHost, static_cast<AYF::IjvxReport*>(this));
 
 	//this->subWidgets.sequences.theWidget->updateWindow_rebuild();
 

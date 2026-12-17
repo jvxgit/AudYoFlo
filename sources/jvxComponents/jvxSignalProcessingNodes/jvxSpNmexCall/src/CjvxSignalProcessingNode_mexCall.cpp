@@ -3,12 +3,12 @@
 //#include "mcg_exports_matlab.h"
 
 CjvxSignalProcessingNode_mexCall::CjvxSignalProcessingNode_mexCall(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
-	CjvxSignalProcessingNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxSignalProcessingNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_AUDIO_NODE);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
-	_common_spec_proc_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxNode*>(this));
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
+	_common_spec_proc_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 }
 
 CjvxSignalProcessingNode_mexCall::~CjvxSignalProcessingNode_mexCall()
@@ -16,13 +16,13 @@ CjvxSignalProcessingNode_mexCall::~CjvxSignalProcessingNode_mexCall()
 }
 
 jvxErrorType
-CjvxSignalProcessingNode_mexCall::select(IjvxObject* theOwner)
+CjvxSignalProcessingNode_mexCall::select(AYF::IjvxObject* theOwner)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	res = CjvxSignalProcessingNode::select(theOwner);
+	res = AYF::CjvxSignalProcessingNode::select(theOwner);
 	if(res == JVX_NO_ERROR)
 	{
-		res = CjvxMexCalls::select(_common_set_min.theHostRef, static_cast<CjvxProperties*>(this));
+		res = CjvxMexCalls::select(_common_set_min.theHostRef, static_cast<AYF::CjvxProperties*>(this));
 	}
 	return(res);
 }
@@ -31,7 +31,7 @@ jvxErrorType
 CjvxSignalProcessingNode_mexCall::unselect()
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	res = CjvxSignalProcessingNode::unselect();
+	res = AYF::CjvxSignalProcessingNode::unselect();
 	if(res == JVX_NO_ERROR)
 	{
 		res = CjvxMexCalls::unselect();
@@ -42,7 +42,7 @@ CjvxSignalProcessingNode_mexCall::unselect()
 jvxErrorType
 CjvxSignalProcessingNode_mexCall::activate()
 {
-	jvxErrorType res = CjvxSignalProcessingNode::activate();
+	jvxErrorType res = AYF::CjvxSignalProcessingNode::activate();
 	if(res == JVX_NO_ERROR)
 	{
 		res = CjvxMexCalls::activate();
@@ -53,7 +53,7 @@ CjvxSignalProcessingNode_mexCall::activate()
 jvxErrorType
 CjvxSignalProcessingNode_mexCall::deactivate()
 {
-	jvxErrorType res = CjvxSignalProcessingNode::deactivate();
+	jvxErrorType res = AYF::CjvxSignalProcessingNode::deactivate();
 	if(res == JVX_NO_ERROR)
 	{
 		res = CjvxMexCalls::deactivate();
@@ -65,7 +65,7 @@ CjvxSignalProcessingNode_mexCall::deactivate()
 jvxErrorType
 CjvxSignalProcessingNode_mexCall::prepare()
 {
-	jvxErrorType res = CjvxSignalProcessingNode::prepare();
+	jvxErrorType res = AYF::CjvxSignalProcessingNode::prepare();
 	if(res == JVX_NO_ERROR)
 	{
 		res = CjvxMexCalls::prepare();
@@ -76,7 +76,7 @@ CjvxSignalProcessingNode_mexCall::prepare()
 jvxErrorType
 CjvxSignalProcessingNode_mexCall::prepare_sender_to_receiver(jvxLinkDataDescriptor* theData JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
-	jvxErrorType res = CjvxSignalProcessingNode::prepare_sender_to_receiver(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	jvxErrorType res = AYF::CjvxSignalProcessingNode::prepare_sender_to_receiver(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	if(res == JVX_NO_ERROR)
 	{
 		res = CjvxMexCalls::prepare_sender_to_receiver(theData);
@@ -87,7 +87,7 @@ CjvxSignalProcessingNode_mexCall::prepare_sender_to_receiver(jvxLinkDataDescript
 jvxErrorType
 CjvxSignalProcessingNode_mexCall::prepare_complete_receiver_to_sender(jvxLinkDataDescriptor* theData JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
-	jvxErrorType res = CjvxSignalProcessingNode::prepare_complete_receiver_to_sender(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	jvxErrorType res = AYF::CjvxSignalProcessingNode::prepare_complete_receiver_to_sender(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	if(res == JVX_NO_ERROR)
 	{
 		assert(0);
@@ -99,7 +99,7 @@ CjvxSignalProcessingNode_mexCall::prepare_complete_receiver_to_sender(jvxLinkDat
 jvxErrorType
 CjvxSignalProcessingNode_mexCall::postprocess_sender_to_receiver(jvxLinkDataDescriptor* theData JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
-	jvxErrorType res = CjvxSignalProcessingNode::postprocess_sender_to_receiver(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	jvxErrorType res = AYF::CjvxSignalProcessingNode::postprocess_sender_to_receiver(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	if(res == JVX_NO_ERROR)
 	{
 		res = CjvxMexCalls::postprocess_sender_to_receiver(theData);
@@ -110,7 +110,7 @@ CjvxSignalProcessingNode_mexCall::postprocess_sender_to_receiver(jvxLinkDataDesc
 jvxErrorType
 CjvxSignalProcessingNode_mexCall::before_postprocess_receiver_to_sender(jvxLinkDataDescriptor* theData JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
-	jvxErrorType res = CjvxSignalProcessingNode::before_postprocess_receiver_to_sender(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	jvxErrorType res = AYF::CjvxSignalProcessingNode::before_postprocess_receiver_to_sender(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	if(res == JVX_NO_ERROR)
 	{
 		res = CjvxMexCalls::before_postprocess_receiver_to_sender(theData);
@@ -121,7 +121,7 @@ CjvxSignalProcessingNode_mexCall::before_postprocess_receiver_to_sender(jvxLinkD
 jvxErrorType
 CjvxSignalProcessingNode_mexCall::postprocess()
 {
-	jvxErrorType res = CjvxSignalProcessingNode::postprocess();
+	jvxErrorType res = AYF::CjvxSignalProcessingNode::postprocess();
 	if(res == JVX_NO_ERROR)
 	{
 		res = CjvxMexCalls::postprocess();
@@ -137,14 +137,14 @@ CjvxSignalProcessingNode_mexCall::process_st(jvxLinkDataDescriptor* theData, jvx
 };
 
 jvxErrorType
-CjvxSignalProcessingNode_mexCall::put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxSignalProcessingNode_mexCall::put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno)
 {
 	return(CjvxMexCalls::put_configuration(callConf, processor, this->_common_set_min.theState, sectionToContainAllSubsectionsForMe, filename, lineno));
 }
 
 jvxErrorType
-CjvxSignalProcessingNode_mexCall::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxSignalProcessingNode_mexCall::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	return(CjvxMexCalls::get_configuration(callConf, processor, sectionWhereToAddAllSubsections));

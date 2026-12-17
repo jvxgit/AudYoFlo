@@ -76,7 +76,7 @@ jvxDataFormat JVX_DATAFORMAT_FROM_POINTER(jvxCBool* ptr)
 
 #ifdef JVX_PROPERTY_ACCESS_CHECK_VERBOSE 
 
-bool jvx_check_property_access_ok(jvxErrorType res, jvxAccessProtocol accProt, const std::string& context, IjvxProperties* props, const std::string& loc, jvxBool acceptFail)
+bool jvx_check_property_access_ok(jvxErrorType res, jvxAccessProtocol accProt, const std::string& context, AYF::IjvxProperties* props, const std::string& loc, jvxBool acceptFail)
 {
 	bool result = (res == JVX_NO_ERROR);
 	// Invalid is also a valid return value!
@@ -92,7 +92,7 @@ bool jvx_check_property_access_ok(jvxErrorType res, jvxAccessProtocol accProt, c
 			std::string obj_descr;
 			if (props)
 			{
-				IjvxObject* obj = NULL;
+				AYF::IjvxObject* obj = NULL;
 				props->request_reference_object(&obj);
 
 				if (obj)
@@ -117,7 +117,7 @@ bool jvx_check_property_access_ok(jvxErrorType res, jvxAccessProtocol accProt, c
 	return(result);
 }
 
-bool jvx_check_property_access_ok(jvxErrorType res, jvxAccessProtocol accProt, const std::string& context, IjvxAccessProperties* ac_prop, const std::string& loc, jvxBool acceptFail)
+bool jvx_check_property_access_ok(jvxErrorType res, jvxAccessProtocol accProt, const std::string& context, AYF::IjvxAccessProperties* ac_prop, const std::string& loc, jvxBool acceptFail)
 {
 	bool result = (res == JVX_NO_ERROR);
 	// Invalid is also a valid return value!
@@ -129,7 +129,7 @@ bool jvx_check_property_access_ok(jvxErrorType res, jvxAccessProtocol accProt, c
 	{
 		if (!acceptFail)
 		{
-			IjvxObject* obj = NULL;
+			AYF::IjvxObject* obj = NULL;
 			std::string obj_descr;
 			if (ac_prop)
 			{
@@ -1055,7 +1055,7 @@ void jvx_check_value(jvxUInt64 val, jvxDataFormat form)
 }
 
 jvxErrorType
-jvx_add_default_sequence_sequencer(IjvxSequencer* theSequencer,
+jvx_add_default_sequence_sequencer(AYF::IjvxSequencer* theSequencer,
 	bool onlyIfNoSequence,
 	jvxOneSequencerStepDefinition* defaultSteps_run,
 	jvxSize numSteps_run,
@@ -1234,7 +1234,7 @@ jvx_add_default_sequence_sequencer(IjvxSequencer* theSequencer,
 	return res;
 }
 
-void jvx_select_next_avail_slot(IjvxHost* host, jvxComponentType tp, jvxComponentIdentification* tps)
+void jvx_select_next_avail_slot(AYF::IjvxHost* host, jvxComponentType tp, jvxComponentIdentification* tps)
 {
 	jvxComponentIdentification cpId(tp);
 	jvxSize numSlots = 0;
@@ -1289,12 +1289,12 @@ void jvx_select_next_avail_slot(IjvxHost* host, jvxComponentType tp, jvxComponen
 
 jvxErrorType
 jvx_activateComponentAsOwnerDevice(
-	IjvxHost* theHostHdl,
+	AYF::IjvxHost* theHostHdl,
 	jvxComponentType tpTech,
 	const std::string& cpTag,
-	IjvxObject*& theObjHdl,
+	AYF::IjvxObject*& theObjHdl,
 	jvxComponentIdentification& theObjId, 
-	IjvxObject* thisisme)
+	AYF::IjvxObject* thisisme)
 {
 	jvxErrorType res = JVX_ERROR_ELEMENT_NOT_FOUND;
 	jvxSize num = 0;
@@ -1330,7 +1330,7 @@ jvx_activateComponentAsOwnerDevice(
 
 jvxErrorType
 jvx_deactivateComponentAsOwnerDevice(
-	IjvxHost* theHostHdl,
+	AYF::IjvxHost* theHostHdl,
 	jvxComponentIdentification& theObjId)
 {
 	jvxErrorType res = theHostHdl->unselect_selected_component(theObjId);
@@ -4941,7 +4941,7 @@ namespace jvx {
 			return res;
 		}	
 
-		jvxBool translate_transfer_chain_get_properties(jvx::propertyCallCompactRefList* propCallCompact, IjvxProperties* prop_ptr)
+		jvxBool translate_transfer_chain_get_properties(jvx::propertyCallCompactRefList* propCallCompact, AYF::IjvxProperties* prop_ptr)
 		{
 			jvxBool atLeastOnePropertyIsOpen = false;
 
@@ -4965,7 +4965,7 @@ namespace jvx {
 			return atLeastOnePropertyIsOpen;
 		}
 
-		jvxErrorType set_property_sellst_entry_from_string(IjvxProperties* props, jvxCallManagerProperties callMan, const jPA& ident, const jPD& detail, const std::string& tokenRegExp, jvxSize cntSearch)
+		jvxErrorType set_property_sellst_entry_from_string(AYF::IjvxProperties* props, jvxCallManagerProperties callMan, const jPA& ident, const jPD& detail, const std::string& tokenRegExp, jvxSize cntSearch)
 		{
 			jvxSize i;
 			jvxSelectionList selLst;
@@ -5003,7 +5003,7 @@ namespace jvx {
 			return res;
 		}
 
-		jvxApiConnectorList create_factoryConnectorList(IjvxConnectorFactory* theFac, jvxBool addressInput, jvxConnectorSelectType sel)
+		jvxApiConnectorList create_factoryConnectorList(AYF::IjvxConnectorFactory* theFac, jvxBool addressInput, jvxConnectorSelectType sel)
 		{
 			jvxApiConnectorList lstRet;
 			jvxSize j, k;
@@ -5014,14 +5014,14 @@ namespace jvx {
 				theFac->number_input_connectors(&numIC);
 				for (j = 0; j < numIC; j++)
 				{
-					IjvxInputConnectorSelect* icS = NULL;
+					AYF::IjvxInputConnectorSelect* icS = NULL;
 					theFac->reference_input_connector(j, &icS);
 					assert(icS);
 					jvxApiString descricS;
 					icS->descriptor_connector(&descricS);
 					
 					jvxHandle* ctxLoc = nullptr;
-					IjvxInputConnectorMulti* icM = icS->request_references_icon(&ctxLoc);
+					AYF::IjvxInputConnectorMulti* icM = icS->request_references_icon(&ctxLoc);
 
 					jvxSize numC = 0;
 					if (icM)
@@ -5029,7 +5029,7 @@ namespace jvx {
 						numC = icM->number_connected_icon(sel);
 						for (k = 0; k < numC; k++)
 						{
-							IjvxInputConnector* ic = icM->reference_connected_icon(k, sel);						
+							AYF::IjvxInputConnector* ic = icM->reference_connected_icon(k, sel);						
 							jvxApiConnector theCon;							
 							theCon.isInput = true;
 							theCon.idxCon = j;
@@ -5062,14 +5062,14 @@ namespace jvx {
 				theFac->number_output_connectors(&numOC);
 				for (j = 0; j < numOC; j++)
 				{
-					IjvxOutputConnectorSelect* ocS = NULL;
+					AYF::IjvxOutputConnectorSelect* ocS = NULL;
 					theFac->reference_output_connector(j, &ocS);
 					assert(ocS);
 					jvxApiString descricS;
 					ocS->descriptor_connector(&descricS);
 
 					jvxHandle* ctxLoc = nullptr;
-					IjvxOutputConnectorMulti* ocM = ocS->request_references_ocon(&ctxLoc);
+					AYF::IjvxOutputConnectorMulti* ocM = ocS->request_references_ocon(&ctxLoc);
 
 					jvxSize numC = 0;
 					if (ocM)
@@ -5083,7 +5083,7 @@ namespace jvx {
 							theCon.idxSubCon = k;
 							theCon.params.reset();
 
-							IjvxOutputConnector* oc = ocM->reference_connected_ocon(k, sel);
+							AYF::IjvxOutputConnector* oc = ocM->reference_connected_ocon(k, sel);
 							if (oc)
 							{
 								oc->descriptor_connector(&theCon.descriptor);
@@ -5193,13 +5193,13 @@ void jvx_DeallocateOneRcParameter(jvxRCOneParameter* ptr)
 
 #ifndef JVX_CPLUSPLUS_NO_STD_FUNCTION
 void
-jvx_runAllActiveMainComponents(IjvxHost* hostRef, std::function<void(IjvxObject* theOwner, IjvxHiddenInterface* iface)> func)
+jvx_runAllActiveMainComponents(AYF::IjvxHost* hostRef, std::function<void(AYF::IjvxObject* theOwner, AYF::IjvxHiddenInterface* iface)> func)
 {
 	jvxSize i;
 	for (i = JVX_COMPONENT_UNKNOWN + 1; i < JVX_MAIN_COMPONENT_LIMIT; i++)
 	{
 		jvxSize j, k;
-		// IjvxNode* mComp = nullptr;
+		// AYF::IjvxNode* mComp = nullptr;
 		jvxBool runSlots = false;
 		jvxBool runSublots = false;
 		jvxComponentIdentification tpL;
@@ -5228,27 +5228,27 @@ jvx_runAllActiveMainComponents(IjvxHost* hostRef, std::function<void(IjvxObject*
 			hostRef->number_slots_component_system(tpL, &szSlots, nullptr, nullptr, nullptr);
 			for (j = 0; j < szSlots; j++)
 			{
-				IjvxObject* obj = nullptr;
-				IjvxHiddenInterface* iface = nullptr;
+				AYF::IjvxObject* obj = nullptr;
+				AYF::IjvxHiddenInterface* iface = nullptr;
 				jvxHandle* theHdl = nullptr;
-				IjvxConfigurationDone* conf = nullptr;
+				AYF::IjvxConfigurationDone* conf = nullptr;
 				tpL.slotid = j;
 				tpL.slotsubid = 0;
 				hostRef->request_object_selected_component(tpL, &obj);
 				if (obj)
 				{
-					IjvxObject* theOwner = nullptr;
-					IjvxNode* theNode = castFromObject<IjvxNode>(obj);
-					IjvxTechnology* theTechnology = castFromObject<IjvxTechnology>(obj);
+					AYF::IjvxObject* theOwner = nullptr;
+					AYF::IjvxNode* theNode = castFromObject<AYF::IjvxNode>(obj);
+					AYF::IjvxTechnology* theTechnology = castFromObject<AYF::IjvxTechnology>(obj);
 	
 					if (theNode)
 					{
-						iface = static_cast<IjvxHiddenInterface*>(theNode);
+						iface = static_cast<AYF::IjvxHiddenInterface*>(theNode);
 						theNode->owner(&theOwner);
 					}
 					if (theTechnology)
 					{
-						iface = static_cast<IjvxHiddenInterface*>(theTechnology);
+						iface = static_cast<AYF::IjvxHiddenInterface*>(theTechnology);
 						theTechnology->owner(&theOwner);
 					}
 
@@ -5257,13 +5257,13 @@ jvx_runAllActiveMainComponents(IjvxHost* hostRef, std::function<void(IjvxObject*
 					switch (tpL.tp)
 					{
 #include "codeFragments/components/Hjvx_caseStatement_technologies.h"
-						iface = static_cast<IjvxHiddenInterface*>((IjvxTechnology*)theHdl);
-						((IjvxTechnology*)theHdl)->owner(&theOwner);
+						iface = static_cast<AYF::IjvxHiddenInterface*>((AYF::IjvxTechnology*)theHdl);
+						((AYF::IjvxTechnology*)theHdl)->owner(&theOwner);
 
 						break;
 #include "codeFragments/components/Hjvx_caseStatement_nodes.h"
-						iface = static_cast<IjvxHiddenInterface*>((IjvxNode*)theHdl);
-						((IjvxNode*)theHdl)->owner(&theOwner);
+						iface = static_cast<AYF::IjvxHiddenInterface*>((AYF::IjvxNode*)theHdl);
+						((AYF::IjvxNode*)theHdl)->owner(&theOwner);
 						break;
 					}
 					*/
@@ -5285,13 +5285,13 @@ jvx_runAllActiveMainComponents(IjvxHost* hostRef, std::function<void(IjvxObject*
 						hostRef->request_object_selected_component(tpLL, &obj);
 						if (obj)
 						{
-							IjvxObject* theOwner = nullptr;
+							AYF::IjvxObject* theOwner = nullptr;
 							obj->request_specialization(&theHdl, nullptr, nullptr);
 							switch (tpLL.tp)
 							{
 #include "codeFragments/components/Hjvx_caseStatement_devices.h"
-								iface = static_cast<IjvxHiddenInterface*>((IjvxDevice*)theHdl);
-								((IjvxDevice*)theHdl)->owner(&theOwner);
+								iface = static_cast<AYF::IjvxHiddenInterface*>((AYF::IjvxDevice*)theHdl);
+								((AYF::IjvxDevice*)theHdl)->owner(&theOwner);
 								break;
 							}
 							func(theOwner, iface);
@@ -5306,10 +5306,10 @@ jvx_runAllActiveMainComponents(IjvxHost* hostRef, std::function<void(IjvxObject*
 
 jvxErrorType
 jvx_activateObjectInModule(
-	IjvxHost* hHostRef, 
+	AYF::IjvxHost* hHostRef, 
 	jvxComponentIdentification& tp, 
 	const std::string& refModuleName, 
-	IjvxObject* theOwner, 
+	AYF::IjvxObject* theOwner, 
 	jvxBool extend_if_necessary,
 	const std::string& attach_name,
 	jvxBool attachUId, 
@@ -5341,10 +5341,10 @@ jvx_activateObjectInModule(
 		{
 			if (!attach_name.empty() || attachUId)
 			{
-				IjvxObject* obj = nullptr;
-				IjvxManipulate* man = nullptr;
+				AYF::IjvxObject* obj = nullptr;
+				AYF::IjvxManipulate* man = nullptr;
 				hHostRef->request_object_selected_component(tp, &obj);
-				man = reqInterfaceObj<IjvxManipulate>(obj);
+				man = reqInterfaceObj<AYF::IjvxManipulate>(obj);
 				if (man)
 				{
 					jvxApiString astr;
@@ -5371,7 +5371,7 @@ jvx_activateObjectInModule(
 						resL = man->set_manipulate_value(JVX_MANIPULATE_FACTORY_NAME, &var);
 					}
 					*/
-					retInterfaceObj<IjvxManipulate>(obj, man);
+					retInterfaceObj<AYF::IjvxManipulate>(obj, man);
 				}
 			}
 
@@ -5390,7 +5390,7 @@ jvx_activateObjectInModule(
 }
 
 jvxErrorType
-jvx_deactivateObjectInModule(IjvxHost* hHostRef, jvxComponentIdentification& tp)
+jvx_deactivateObjectInModule(AYF::IjvxHost* hHostRef, jvxComponentIdentification& tp)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 
@@ -6607,9 +6607,9 @@ jvxSequencerQueueType_decode(jvxSequencerQueueType& tp, const std::string& txt)
 }
 
 void
-jvx_request_interfaceToObject(IjvxInterfaceReference* toadd, IjvxObject** theObj, jvxComponentIdentification* tp, jvxApiString* descror, jvxApiString* descrion)
+jvx_request_interfaceToObject(AYF::IjvxInterfaceReference* toadd, AYF::IjvxObject** theObj, jvxComponentIdentification* tp, jvxApiString* descror, jvxApiString* descrion)
 {
-	IjvxObject* locObj = NULL;
+	AYF::IjvxObject* locObj = NULL;
 
 	if (toadd)
 	{
@@ -6662,7 +6662,7 @@ jvx_request_interfaceToObject(IjvxInterfaceReference* toadd, IjvxObject** theObj
 }
 
 void
-jvx_return_interfaceToObject(IjvxInterfaceReference* toadd, IjvxObject* theObj)
+jvx_return_interfaceToObject(AYF::IjvxInterfaceReference* toadd, AYF::IjvxObject* theObj)
 {
 	if (toadd)
 	{
@@ -6671,16 +6671,16 @@ jvx_return_interfaceToObject(IjvxInterfaceReference* toadd, IjvxObject* theObj)
 }
 	
 void 
-jvx_commonConnectorToObjectDescription(IjvxCommonConnector* in_con, std::string& txt, const std::string& str)
+jvx_commonConnectorToObjectDescription(AYF::IjvxCommonConnector* in_con, std::string& txt, const std::string& str)
 {
-	IjvxObject* theObj = NULL;
+	AYF::IjvxObject* theObj = NULL;
 	jvxComponentIdentification tp;
 	jvxApiString name;
 
-	IjvxConnectorFactory* theParentFac = NULL;
+	AYF::IjvxConnectorFactory* theParentFac = NULL;
 	in_con->parent_factory(&theParentFac);
 	
-	jvx_request_interfaceToObject(static_cast<IjvxInterfaceReference*>(theParentFac), &theObj, &tp, &name, NULL);
+	jvx_request_interfaceToObject(static_cast<AYF::IjvxInterfaceReference*>(theParentFac), &theObj, &tp, &name, NULL);
 	if (theObj)
 	{
 		txt = "[ Object <" + name.std_str() + "> - <" + jvxComponentIdentification_txt(tp) + "> - connector <" + str + ">]";
@@ -6689,22 +6689,22 @@ jvx_commonConnectorToObjectDescription(IjvxCommonConnector* in_con, std::string&
 	{
 		txt = "[ No Object - connector <" + str + ">]";
 	}
-	jvx_return_interfaceToObject(static_cast<IjvxInterfaceReference*>(theParentFac), theObj);
+	jvx_return_interfaceToObject(static_cast<AYF::IjvxInterfaceReference*>(theParentFac), theObj);
 }
 	
 void 
-jvx_connectionmasterToObjectDescription(IjvxConnectionMaster* mas, std::string& txt, const std::string& str)
+jvx_connectionmasterToObjectDescription(AYF::IjvxConnectionMaster* mas, std::string& txt, const std::string& str)
 {
-	IjvxObject* theObj = NULL;
+	AYF::IjvxObject* theObj = NULL;
 	jvxComponentIdentification tp;
 	jvxApiString name;
 
-	IjvxConnectionMasterFactory* theParentFac = NULL;
+	AYF::IjvxConnectionMasterFactory* theParentFac = NULL;
 	mas->parent_master_factory(&theParentFac);
 
-	jvx_request_interfaceToObject(static_cast<IjvxInterfaceReference*>(theParentFac), &theObj, &tp, &name, NULL);
+	jvx_request_interfaceToObject(static_cast<AYF::IjvxInterfaceReference*>(theParentFac), &theObj, &tp, &name, NULL);
 	txt = "[ Object <" + name.std_str() + "> - <" + jvxComponentIdentification_txt(tp) + "> - master <" + str + ">]";
-	jvx_return_interfaceToObject(static_cast<IjvxInterfaceReference*>(theParentFac), theObj);
+	jvx_return_interfaceToObject(static_cast<AYF::IjvxInterfaceReference*>(theParentFac), theObj);
 }
 
 jvxErrorType jvx_parseHttpQueryIntoPieces(std::vector<std::string>& qList, std::string in)
@@ -6821,7 +6821,7 @@ std::string jvx_getCallProtStringNextErrorTree(IjvxCallProt* fdb, jvxBool& err)
 	return ret;
 }
 
-void jvx_getCallProtObject(IjvxCallProt* fdb, IjvxObject* object, const char* conn, const char* origin, const char* context, const char* comment)
+void jvx_getCallProtObject(IjvxCallProt* fdb, AYF::IjvxObject* object, const char* conn, const char* origin, const char* context, const char* comment)
 {
 	if (fdb)
 	{
@@ -6841,11 +6841,11 @@ void jvx_getCallProtObject(IjvxCallProt* fdb, IjvxObject* object, const char* co
 	}
 }
 
-void jvx_getCallProtConnector(IjvxCallProt* fdb, IjvxCommonConnector* conn, const char* origin)
+void jvx_getCallProtConnector(IjvxCallProt* fdb, AYF::IjvxCommonConnector* conn, const char* origin)
 {
-	IjvxObject* theObj = NULL;
+	AYF::IjvxObject* theObj = NULL;
 	jvxApiString descr;
-	IjvxConnectorFactory* par = NULL;
+	AYF::IjvxConnectorFactory* par = NULL;
 	if (conn)
 	{
 		conn->descriptor_connector(&descr);
@@ -6863,9 +6863,9 @@ void jvx_getCallProtNoLink(IjvxCallProt* fdb, const std::string& txt_orig, const
 	jvx_getCallProtObject(fdb, NULL, txt_orig.c_str(), origin, ctxt, comment);
 }
 
-void jvx_getCallProtFactoryMaster(IjvxCallProt* fdb, IjvxConnectionMasterFactory* fac, const char* origin)
+void jvx_getCallProtFactoryMaster(IjvxCallProt* fdb, AYF::IjvxConnectionMasterFactory* fac, const char* origin)
 {
-	IjvxObject* theObj = NULL;
+	AYF::IjvxObject* theObj = NULL;
 	jvx_request_interfaceToObject(fac, &theObj, NULL, NULL, NULL);
 	jvx_getCallProtObject(fdb, theObj, "", origin);
 }
@@ -7011,14 +7011,14 @@ jvxErrorType jvx_eventloop_delete_message(jvxHandle** ptr, jvxSize paramType, jv
 }
 
 void
-jvx_request_test_chain(jvxLinkDataDescriptor* data, CjvxObject* theObj, jvxCBitField reportFlags)
+jvx_request_test_chain(jvxLinkDataDescriptor* data, AYF::CjvxObject* theObj, jvxCBitField reportFlags)
 {
 	jvxSize idConn = 0;
 	if (data)
 	{
 		if (data->con_link.master)
 		{
-			IjvxDataConnectionProcess* refProc = NULL;
+			AYF::IjvxDataConnectionProcess* refProc = NULL;
 			data->con_link.master->associated_process(&refProc);
 			if (refProc)
 			{
@@ -7055,7 +7055,7 @@ jvxostream::setActive(jvxBool activeArg)
 }
 
 jvxErrorType 
-jvxostream::setReference(IjvxTextLog* theRef, char* theBufferP, jvxSize szBufP)
+jvxostream::setReference(AYF::IjvxTextLog* theRef, char* theBufferP, jvxSize szBufP)
 {
 	if (theStat != JVX_STATE_NONE)
 	{
@@ -7654,10 +7654,10 @@ void jvx_command_request_copy_dealloc(CjvxReportCommandRequest* in)
 	// JVX_DSP_SAFE_DELETE_OBJECT(in);
 }
 
-jvxErrorType jvx_reference_iterator_multi(IjvxConnectionIterator* iter, jvxComponentIdentification* cpTp, jvxApiString* modName, jvxApiString* description, jvxApiString* lContext)
+jvxErrorType jvx_reference_iterator_multi(AYF::IjvxConnectionIterator* iter, jvxComponentIdentification* cpTp, jvxApiString* modName, jvxApiString* description, jvxApiString* lContext)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxObject* theObj = nullptr;
+	AYF::IjvxObject* theObj = nullptr;
 	if (cpTp) *cpTp = JVX_COMPONENT_UNKNOWN;
 	res = iter->reference_component(&theObj, lContext);
 	if ((res == JVX_NO_ERROR) && theObj)

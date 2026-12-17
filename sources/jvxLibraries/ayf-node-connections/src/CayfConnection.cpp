@@ -63,8 +63,8 @@ namespace AyfConnection
 	jvxErrorType
 		CayfConnection::register_node(
 			const std::string& modName, 
-			IjvxObject* theObj, jvxBool activatedInSystem, 
-			IjvxConfigProcessor* confProc, jvxConfigData* secConfig, jvxSize uid,
+			AYF::IjvxObject* theObj, jvxBool activatedInSystem, 
+			AYF::IjvxConfigProcessor* confProc, jvxConfigData* secConfig, jvxSize uid,
 			const std::string& inConnName, const std::string& outConnName)
 	{
 		jvxErrorType res = JVX_ERROR_WRONG_STATE;
@@ -82,12 +82,12 @@ namespace AyfConnection
 				theObj->request_specialization(nullptr, &newNode.cpTp, nullptr);
 				theObj->state(&newNode.statOnInit);
 
-				// Can be IjvxSimpleNode OR IjvxNode
-				newNode.theNode = castFromObject<IjvxNode>(theObj);
+				// Can be AYF::IjvxSimpleNode OR AYF::IjvxNode
+				newNode.theNode = castFromObject<AYF::IjvxNode>(theObj);
 				if (!newNode.theNode)
 				{
 					// Try the simple node - required for audio encoder and decoder
-					newNode.theNode = castFromObject<IjvxSimpleNode>(theObj);
+					newNode.theNode = castFromObject<AYF::IjvxSimpleNode>(theObj);
 				}
 				newNode.activatedInSystem = activatedInSystem;
 				if (newNode.theNode)
@@ -105,7 +105,7 @@ namespace AyfConnection
 	}
 
 	jvxErrorType
-		CayfConnection::unregister_node(IjvxObject* theObj)
+		CayfConnection::unregister_node(AYF::IjvxObject* theObj)
 	{
 		jvxErrorType res = JVX_ERROR_WRONG_STATE;
 		if (_common_set_min.theState == JVX_STATE_INIT)
@@ -125,7 +125,7 @@ namespace AyfConnection
 	// =================================================================
 	jvxErrorType
 		CayfConnection::register_node(const std::string& modName, jvxComponentType tp,
-			jvxBool activateNode, jvxSize uid, IjvxReferenceSelector* decider,
+			jvxBool activateNode, jvxSize uid, AYF::IjvxReferenceSelector* decider,
 			const std::string& inConnName, const std::string& outConnName )
 	{
 		jvxErrorType res = JVX_ERROR_WRONG_STATE;
@@ -134,8 +134,8 @@ namespace AyfConnection
 			res = JVX_ERROR_NOT_READY;
 			if (_common_set_min.theHostRef)
 			{
-				IjvxHost* theHost = reqInterface<IjvxHost>(_common_set_min.theHostRef);
-				IjvxToolsHost* theToolsHost = reqInterface<IjvxToolsHost>(_common_set_min.theHostRef);
+				AYF::IjvxHost* theHost = reqInterface<AYF::IjvxHost>(_common_set_min.theHostRef);
+				AYF::IjvxToolsHost* theToolsHost = reqInterface<AYF::IjvxToolsHost>(_common_set_min.theHostRef);
 				if (theToolsHost && theHost)
 				{
 					res = JVX_ERROR_ELEMENT_NOT_FOUND;
@@ -146,12 +146,12 @@ namespace AyfConnection
 					if (activateNode)
 					{
 						jvx_activateObjectInModule(theHost, cpTp, modName, _common_set_min.theOwner, true);
-						refComp<IjvxNode> ptrStrNode = reqRefTool<IjvxNode>(theToolsHost, cpTp, 0, modName.c_str());
+						refComp<AYF::IjvxNode> ptrStrNode = reqRefTool<AYF::IjvxNode>(theToolsHost, cpTp, 0, modName.c_str());
 						if (ptrStrNode.objPtr)
 						{
 							res = register_node(modName, ptrStrNode.objPtr);
 						}
-						retInterface<IjvxToolsHost>(_common_set_min.theHostRef, theToolsHost);
+						retInterface<AYF::IjvxToolsHost>(_common_set_min.theHostRef, theToolsHost);
 					}
 					else
 					{*/
@@ -175,13 +175,13 @@ namespace AyfConnection
 					if (res == JVX_NO_ERROR)
 					{
 						res = JVX_ERROR_ELEMENT_NOT_FOUND;
-						refComp<IjvxNode> ptrStrNode = reqRefTool<IjvxNode>(theToolsHost, cpTp, 0, modName.c_str(), JVX_STATE_ACTIVE, decider);
+						refComp<AYF::IjvxNode> ptrStrNode = reqRefTool<AYF::IjvxNode>(theToolsHost, cpTp, 0, modName.c_str(), JVX_STATE_ACTIVE, decider);
 						if (ptrStrNode.objPtr)
 						{
 							res = register_node(modName, ptrStrNode.objPtr, activatedInSystem, nullptr, nullptr, uid);
 						}						
 					}
-					retInterface<IjvxToolsHost>(_common_set_min.theHostRef, theToolsHost);					
+					retInterface<AYF::IjvxToolsHost>(_common_set_min.theHostRef, theToolsHost);					
 				}
 			}
 		}
@@ -197,8 +197,8 @@ namespace AyfConnection
 			res = JVX_ERROR_NOT_READY;
 			if (_common_set_min.theHostRef)
 			{
-				IjvxHost* theHost = reqInterface<IjvxHost>(_common_set_min.theHostRef);
-				IjvxToolsHost* theToolsHost = reqInterface<IjvxToolsHost>(_common_set_min.theHostRef);
+				AYF::IjvxHost* theHost = reqInterface<AYF::IjvxHost>(_common_set_min.theHostRef);
+				AYF::IjvxToolsHost* theToolsHost = reqInterface<AYF::IjvxToolsHost>(_common_set_min.theHostRef);
 				if (theToolsHost)
 				{
 					res = JVX_ERROR_ELEMENT_NOT_FOUND;
@@ -210,14 +210,14 @@ namespace AyfConnection
 						{
 							if (elm.modName == modName)
 							{
-								IjvxObject* oPtr = elm.theNode;
+								AYF::IjvxObject* oPtr = elm.theNode;
 								jvxComponentIdentification cpTp = elm.cpTp;
 								jvxBool activatedInSystem = elm.activatedInSystem;
 								// This removes a node from the list and prevents loop continuation
 								unregister_node(oPtr);
-								refComp<IjvxNode> ptrStrNode;
+								refComp<AYF::IjvxNode> ptrStrNode;
 								ptrStrNode.objPtr = oPtr;
-								retRefTool<IjvxNode>(theToolsHost, ptrStrNode, cpTp.tp);
+								retRefTool<AYF::IjvxNode>(theToolsHost, ptrStrNode, cpTp.tp);
 								foundOne = true;
 								if (activatedInSystem)
 								{
@@ -232,7 +232,7 @@ namespace AyfConnection
 							contLoop = false;
 						}
 					}
-					retInterface<IjvxToolsHost>(_common_set_min.theHostRef, theToolsHost);
+					retInterface<AYF::IjvxToolsHost>(_common_set_min.theHostRef, theToolsHost);
 				}
 			}
 		}
@@ -243,7 +243,7 @@ namespace AyfConnection
 
 	jvxErrorType
 		CayfConnection::init_connect(const CayfConnectionConfig& cfgArg,
-			IayfConnectionStateSwitchNode* cbSs , jvxSize idConnDependsOn, jvxBool fwdTestChain,
+			AYF::IayfConnectionStateSwitchNode* cbSs , jvxSize idConnDependsOn, jvxBool fwdTestChain,
 			jvxBool allowSeqCtrlArg)
 	{
 		cfg = cfgArg;
@@ -617,9 +617,9 @@ namespace AyfConnection
 	// ========================================================================
 
 	jvxErrorType
-		CayfConnection::initialize(IjvxHiddenInterface* hostRef)
+		CayfConnection::initialize(AYF::IjvxHiddenInterface* hostRef)
 	{
-		return CjvxObjectMin::_initialize(hostRef);
+		return AYF::CjvxObjectMin::_initialize(hostRef);
 	}
 
 
@@ -627,16 +627,16 @@ namespace AyfConnection
 		CayfConnection::terminate()
 	{
 		assert(registeredNodes.empty());
-		return CjvxObjectMin::_terminate();
+		return AYF::CjvxObjectMin::_terminate();
 	}
 
 	// ========================================================================
 
 	jvxErrorType
-		CayfConnection::select(IjvxObject* owner)
+		CayfConnection::select(AYF::IjvxObject* owner)
 	{
 		jvxErrorType res = JVX_NO_ERROR;
-		res = CjvxObjectMin::_select(owner);
+		res = AYF::CjvxObjectMin::_select(owner);
 		if (res == JVX_NO_ERROR)
 		{
 			for (auto& elm : registeredNodes)
@@ -681,7 +681,7 @@ namespace AyfConnection
 	jvxErrorType
 		CayfConnection::unselect()
 	{
-		jvxErrorType res = CjvxObjectMin::_pre_check_unselect();
+		jvxErrorType res = AYF::CjvxObjectMin::_pre_check_unselect();
 		if (_common_set_min.theState == JVX_STATE_SELECTED)
 		{
 			for (auto elm : registeredNodes)
@@ -704,7 +704,7 @@ namespace AyfConnection
 				}
 			}
 			res = JVX_NO_ERROR;
-			CjvxObjectMin::_unselect();
+			AYF::CjvxObjectMin::_unselect();
 		}
 		return res;
 	}
@@ -714,7 +714,7 @@ namespace AyfConnection
 	jvxErrorType
 		CayfConnection::activate()
 	{
-		jvxErrorType res = CjvxObjectMin::_activate();
+		jvxErrorType res = AYF::CjvxObjectMin::_activate();
 		if (res == JVX_NO_ERROR)
 		{
 			for (auto elm : registeredNodes)
@@ -754,7 +754,7 @@ namespace AyfConnection
 	jvxErrorType
 		CayfConnection::deactivate()
 	{
-		jvxErrorType res = CjvxObjectMin::_pre_check_deactivate();
+		jvxErrorType res = AYF::CjvxObjectMin::_pre_check_deactivate();
 		if (res == JVX_NO_ERROR)
 		{
 			res = destroy_micro_connection();
@@ -776,7 +776,7 @@ namespace AyfConnection
 				}
 			}
 			
-			CjvxObjectMin::_deactivate();
+			AYF::CjvxObjectMin::_deactivate();
 		}
 		return res;
 	}
@@ -803,8 +803,8 @@ CayfConnection::create_micro_connection()
 		locMicroConnection->set_location_info(jvxComponentIdentification(JVX_SIZE_SLOT_OFF_SYSTEM,
 			JVX_SIZE_SLOT_OFF_SYSTEM, JVX_SIZE_UNSELECTED));
 
-		IjvxHiddenInterface** ptrIf = nullptr;
-		JVX_DSP_SAFE_ALLOCATE_FIELD_CPP_Z(ptrIf, IjvxHiddenInterface*, registeredNodes.size());
+		AYF::IjvxHiddenInterface** ptrIf = nullptr;
+		JVX_DSP_SAFE_ALLOCATE_FIELD_CPP_Z(ptrIf, AYF::IjvxHiddenInterface*, registeredNodes.size());
 
 		const char** ptrIcon = nullptr;
 		JVX_DSP_SAFE_ALLOCATE_FIELD_CPP_Z(ptrIcon, const char*, registeredNodes.size());
@@ -943,7 +943,7 @@ CayfConnection::numRegisteredObjects()
 	return registeredNodes.size();
 }
 
-IjvxObject* 
+AYF::IjvxObject* 
 CayfConnection::objectAtPosition(jvxSize idx)
 {
 	auto elm = registeredNodes.begin();
@@ -983,7 +983,7 @@ CayfConnection::test_run_complete(jvxErrorType lastResult)
 	}
 
 	jvxErrorType
-		CayfSimpleConnection::object_hidden_interface(IjvxObject** objRef)
+		CayfSimpleConnection::object_hidden_interface(AYF::IjvxObject** objRef)
 	{
 		return JVX_ERROR_UNSUPPORTED;
 	}

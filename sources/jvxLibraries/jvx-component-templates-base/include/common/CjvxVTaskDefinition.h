@@ -4,7 +4,9 @@
 #include "jvx.h"
 #include "common/jvxTypedefsVTask.h"
 
-class CjvxVTaskDefinition: public IjvxInputConnectorMulti
+namespace AYF {
+
+class CjvxVTaskDefinition: public AYF::IjvxInputConnectorMulti
 {
 public:
 	std::string name;
@@ -23,14 +25,16 @@ public:
 	std::list<oneConnectorVTask_con<CjvxOutputConnectorVtask> >  ocon;
 	IjvxInputOutputConnectorVtask* reportSelect;
 
-	std::map<IjvxDataConnectionCommon*, jvxOneConnectorTaskRuntime> activeRuntimeTasks;
+	std::map<AYF::IjvxDataConnectionCommon*, jvxOneConnectorTaskRuntime> activeRuntimeTasks;
 
 	CjvxVTaskDefinition();
 
 	virtual jvxSize number_connected_icon(jvxConnectorSelectType sel = jvxConnectorSelectType::JVX_CONNECTOR_SELECT_CONNECTABLE, jvxHandle* ctxt = nullptr) override;
-	virtual IjvxInputConnector* reference_connected_icon(jvxSize idx, jvxConnectorSelectType sel = jvxConnectorSelectType::JVX_CONNECTOR_SELECT_CONNECTABLE, jvxHandle* ctxt = nullptr) override;
-	virtual jvxErrorType return_connected_icon(IjvxInputConnector* icon, jvxConnectorSelectType sel = jvxConnectorSelectType::JVX_CONNECTOR_SELECT_CONNECTABLE, jvxHandle* ctxt = nullptr) override;
+	virtual AYF::IjvxInputConnector* reference_connected_icon(jvxSize idx, jvxConnectorSelectType sel = jvxConnectorSelectType::JVX_CONNECTOR_SELECT_CONNECTABLE, jvxHandle* ctxt = nullptr) override;
+	virtual jvxErrorType return_connected_icon(AYF::IjvxInputConnector* icon, jvxConnectorSelectType sel = jvxConnectorSelectType::JVX_CONNECTOR_SELECT_CONNECTABLE, jvxHandle* ctxt = nullptr) override;
 } ;
 
+
+} // namespace AYF
 #endif
 

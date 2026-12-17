@@ -12,7 +12,7 @@ mainCentral_host_ww_log_web::mainCentral_host_ww_log_web(QWidget* parent) : main
 }
 
 void
-mainCentral_host_ww_log_web::init_submodule(IjvxHost* theHost)
+mainCentral_host_ww_log_web::init_submodule(AYF::IjvxHost* theHost)
 {
 	jvxSize i, j;
 
@@ -44,7 +44,7 @@ mainCentral_host_ww_log_web::inform_bootup_complete(jvxBool* wantsToAdjust)
 	}
 
 	// Start web server
-	resL = start_webserver(theWebserver.hdl, theHostRef, static_cast<IjvxWebServerHost_hooks*>(this));
+	resL = start_webserver(theWebserver.hdl, theHostRef, static_cast<AYF::IjvxWebServerHost_hooks*>(this));
 	assert(resL == JVX_NO_ERROR);
 }
 

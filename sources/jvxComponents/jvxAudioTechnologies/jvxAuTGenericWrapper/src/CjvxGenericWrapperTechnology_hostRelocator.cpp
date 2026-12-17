@@ -13,7 +13,7 @@ CjvxGenericWrapperTechnology_hostRelocator::~CjvxGenericWrapperTechnology_hostRe
 }
 
 void 
-CjvxGenericWrapperTechnology_hostRelocator::init(CjvxGenericWrapperTechnology* ref, IjvxHiddenInterface* hostRef)
+CjvxGenericWrapperTechnology_hostRelocator::init(CjvxGenericWrapperTechnology* ref, AYF::IjvxHiddenInterface* hostRef)
 {
 	connectedTech = ref;
 	theHostRef = hostRef;
@@ -46,7 +46,7 @@ CjvxGenericWrapperTechnology_hostRelocator::report_simple_text_message(const cha
 }
 
 jvxErrorType
-CjvxGenericWrapperTechnology_hostRelocator::report_internals_have_changed(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+CjvxGenericWrapperTechnology_hostRelocator::report_internals_have_changed(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 	jvxPropertyCategoryType cat, jvxSize propId, bool onlyContent, jvxSize offs, jvxSize num, const jvxComponentIdentification& tpTo,
 	jvxPropertyCallPurpose callpurpose )
 {
@@ -61,7 +61,7 @@ CjvxGenericWrapperTechnology_hostRelocator::report_internals_have_changed(const 
 }
 
 jvxErrorType
-CjvxGenericWrapperTechnology_hostRelocator::report_take_over_property(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+CjvxGenericWrapperTechnology_hostRelocator::report_take_over_property(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 	jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent,
 	jvxPropertyCategoryType cat, jvxSize propId, const jvxComponentIdentification& tpTo, 
 	jvxPropertyCallPurpose callpurpose)
@@ -131,7 +131,7 @@ CjvxGenericWrapperTechnology_hostRelocator::report_os_specific(jvxSize commandId
 }
 
 jvxErrorType
-CjvxGenericWrapperTechnology_hostRelocator::interface_sub_report(IjvxSubReport** subReport)
+CjvxGenericWrapperTechnology_hostRelocator::interface_sub_report(AYF::IjvxSubReport** subReport)
 {
 	return JVX_ERROR_UNSUPPORTED;
 }
@@ -147,7 +147,7 @@ CjvxGenericWrapperTechnology_hostRelocator::request_hidden_interface(jvxInterfac
 		case JVX_INTERFACE_REPORT:
 			if (data)
 			{
-				*data = static_cast<IjvxReport*>(this);
+				*data = static_cast<AYF::IjvxReport*>(this);
 			}
 			res = JVX_NO_ERROR;
 			break;
@@ -168,7 +168,7 @@ CjvxGenericWrapperTechnology_hostRelocator::return_hidden_interface(jvxInterface
 		switch (tp)
 		{
 		case JVX_INTERFACE_REPORT:
-			assert(data == static_cast<IjvxReport*>(this));
+			assert(data == static_cast<AYF::IjvxReport*>(this));
 			res = JVX_NO_ERROR;
 			break;
 		default:
@@ -180,7 +180,7 @@ CjvxGenericWrapperTechnology_hostRelocator::return_hidden_interface(jvxInterface
 }
 
 jvxErrorType
-CjvxGenericWrapperTechnology_hostRelocator::object_hidden_interface(IjvxObject** objRef)
+CjvxGenericWrapperTechnology_hostRelocator::object_hidden_interface(AYF::IjvxObject** objRef)
 {
 	jvxErrorType res = JVX_ERROR_NOT_READY;
 	if (theHostRef)

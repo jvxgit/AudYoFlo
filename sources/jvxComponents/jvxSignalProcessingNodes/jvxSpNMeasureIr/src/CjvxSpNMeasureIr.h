@@ -5,7 +5,7 @@
 
 #define JVX_COMPOSE_MEASUREMENT(cnt) ("Measurement_" + jvx_size2String(cnt))
 
-class CjvxSpNMeasureIr : public CjvxBareNode1ioRearrange, public IjvxSpNMeasureIr_oneMeasurement_report, public genMeasureIr_node
+class CjvxSpNMeasureIr : public AYF::CjvxBareNode1ioRearrange, public IjvxSpNMeasureIr_oneMeasurement_report, public genMeasureIr_node
 {
 
 private:
@@ -32,8 +32,8 @@ private:
 		jvxSize sz = 0;
 		jvxBool use = false;
 
-		IjvxObject* theobj = nullptr;
-		IjvxLocalTextLog* thehdl = nullptr;
+		AYF::IjvxObject* theobj = nullptr;
+		AYF::IjvxLocalTextLog* thehdl = nullptr;
 
 		std::string separatorToken;
 	};
@@ -83,19 +83,19 @@ public:
 	// ========================================================================
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename,
 		jvxInt32 lineno)override;
 
-	void put_configuration_all_measurements(jvxConfigData* secRead, IjvxConfigProcessor* processor);
+	void put_configuration_all_measurements(jvxConfigData* secRead, AYF::IjvxConfigProcessor* processor);
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	void get_configuration_one_measurement(CjvxSpNMeasureIr_oneMeasurement* oneM, jvxSize cnt,
-		jvxConfigData* secWrite, IjvxConfigProcessor* processor);
+		jvxConfigData* secWrite, AYF::IjvxConfigProcessor* processor);
 
 	// ========================================================================
 	// Helpers

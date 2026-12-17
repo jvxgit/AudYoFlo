@@ -6,9 +6,11 @@
 #include "pcg_CjvxFullMasterDevice_pcg.h"
 #include "common/CjvxNegotiate.h"
 
+namespace AYF {
+
 class CjvxFullMasterDevice : public CjvxSimpleMasterDevice, 
-	public IjvxProperties, public CjvxProperties,
-	public IjvxConfiguration,
+	public AYF::IjvxProperties, public CjvxProperties,
+	public AYF::IjvxConfiguration,
 	public CjvxFullMasterDevice_genpcg
 {
 protected:
@@ -45,15 +47,15 @@ public:
 #include "codeFragments/simplify/jvxStateMachineFull_simplify.h"
 #undef JVX_STATEMACHINE_FULL_SKIP_ACTIVATE_DEACTIVATE
 
-	// Link IjvxConfiguration and CjvxProperties
+	// Link AYF::IjvxConfiguration and CjvxProperties
 #include "codeFragments/simplify/jvxProperties_simplify.h"
 
 	// Configuration is simple - it need not be connected
-	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor,
+	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename = "", jvxInt32 lineno = -1) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
 
 #define JVX_INTERFACE_SUPPORT_PROPERTIES
 #define JVX_INTERFACE_SUPPORT_CONFIGURATION
@@ -64,4 +66,6 @@ public:
 #undef JVX_INTERFACE_SUPPORT_CONFIGURATION
 };
 
+
+} // namespace AYF
 #endif

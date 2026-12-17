@@ -6,8 +6,10 @@
 #include "compatibility/IjvxDataProcessor.h"
 #include "compatibility/CjvxDataProcessor.h"
 
+namespace AYF {
+
 class CjvxCompNode1io:
-	public IjvxDataProcessor, public CjvxDataProcessor,
+	public AYF::IjvxDataProcessor, public CjvxDataProcessor,
 	public CjvxNodeBase1io
 {
 protected:
@@ -27,7 +29,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION postprocess()override;
 
 	// ===================================================================================================
-	// Interface IjvxDataProcessor
+	// Interface AYF::IjvxDataProcessor
 	// ===================================================================================================
 #ifdef ACCEPT_ONLY_ACCEPT_MATCH_DATA_STRUCT_INPUT
 #pragma error ACCEPT_ONLY_ACCEPT_MATCH_DATA_STRUCT_INPUT
@@ -37,7 +39,7 @@ public:
 #pragma error ACCEPT_ONLY_ACCEPT_MATCH_DATA_STRUCT_INPUT
 #endif
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION reference_object(IjvxObject** refObject)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION reference_object(AYF::IjvxObject** refObject)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION prepare_sender_to_receiver(jvxLinkDataDescriptor* theData JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))override;
 
@@ -92,4 +94,6 @@ public:
 
 };
 
+
+} // namespace AYF
 #endif

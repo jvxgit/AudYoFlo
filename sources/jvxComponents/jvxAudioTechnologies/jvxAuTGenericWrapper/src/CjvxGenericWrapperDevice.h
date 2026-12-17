@@ -20,7 +20,7 @@
 
 class CjvxGenericWrapperTechnology;
 
-#define JVX_MY_BASE_CLASS_D  CjvxAudioDevice
+#define JVX_MY_BASE_CLASS_D  AYF::CjvxAudioDevice
 #define JVX_ASYNC_BUFFER_DEBUG_CNT 1024
 
 // Skip first and last element in chain with generic wrapper devide
@@ -47,7 +47,7 @@ public:
 
 
 class CjvxGenericWrapperDevice: public JVX_MY_BASE_CLASS_D, 
-	public IjvxDataProcessor, 
+	public AYF::IjvxDataProcessor, 
 	public genGenericWrapper_device
 {
 
@@ -145,7 +145,7 @@ private:
 	
 	struct
 	{
-		IjvxDevice* connectedDevice;
+		AYF::IjvxDevice* connectedDevice;
 		CjvxGenericWrapperTechnology* parentRef;
 		CjvxGenericWrapperFiles* theFilesRef;
 		CjvxGenericWrapperExtReferences* theExtRef;
@@ -182,7 +182,7 @@ private:
 			std::vector<jvxSize> outputChannelMapper_hwrev;
 		} channelMappings;
 
-		IjvxProperties* theProps;
+		AYF::IjvxProperties* theProps;
 
 		struct
 		{
@@ -243,8 +243,8 @@ private:
 		{
 			struct
 			{
-				IjvxObject* object;
-				IjvxThreadController* hdl;
+				AYF::IjvxObject* object;
+				AYF::IjvxThreadController* hdl;
 			} coreHdl;
 
 			jvxBool asyncAudioThreadAssoc;
@@ -277,8 +277,8 @@ private:
 		clockMode clockDevice;
 		struct
 		{
-			IjvxObject* theObj;
-			IjvxResampler* theHdl;
+			AYF::IjvxObject* theObj;
+			AYF::IjvxResampler* theHdl;
 		} resampler_proto;
 
 		struct
@@ -378,10 +378,10 @@ private:
 		operationSequence seq_operation_out;
 
 		// ***************************************************
-		IjvxResampler** resamplersIn_hdl;
-		IjvxObject** resamplersIn_obj;
-		IjvxDataConverter** convertersIn_hdl;
-		IjvxObject** convertersIn_obj;
+		AYF::IjvxResampler** resamplersIn_hdl;
+		AYF::IjvxObject** resamplersIn_obj;
+		AYF::IjvxDataConverter** convertersIn_hdl;
+		AYF::IjvxObject** convertersIn_obj;
 		CIRCBUFFER** circularBuffersIn;
 		jvxByte*** ptrA_in_net;
 		jvxByte*** ptrA_in_raw;
@@ -393,10 +393,10 @@ private:
 		// ***************************************************
 
 		// ***************************************************
-		IjvxResampler** resamplersOut_hdl;
-		IjvxObject** resamplersOut_obj;
-		IjvxDataConverter** convertersOut_hdl;
-		IjvxObject** convertersOut_obj;
+		AYF::IjvxResampler** resamplersOut_hdl;
+		AYF::IjvxObject** resamplersOut_obj;
+		AYF::IjvxDataConverter** convertersOut_hdl;
+		AYF::IjvxObject** convertersOut_obj;
 		CIRCBUFFER** circularBuffersOut;
 		jvxByte*** ptrA_out_net;
 		jvxByte*** ptrA_out_raw;
@@ -487,7 +487,7 @@ public:
 	/* State machine member functions */
 	/* ========================================*/
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* theOwner) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* theOwner) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION set_location_info(const jvxComponentIdentification& tp) override;
 
@@ -548,13 +548,13 @@ public:
 		jvxCallManagerProperties& callGate,
 		jvx::propertyDescriptor::IjvxPropertyDescriptor* descr,
 		const jvx::propertyAddress::IjvxPropertyAddress& idProp,
-		std::function<jvxErrorType(IjvxProperties* theProps, const jvx::propertyAddress::IjvxPropertyAddress& ident)> func,
+		std::function<jvxErrorType(AYF::IjvxProperties* theProps, const jvx::propertyAddress::IjvxPropertyAddress& ident)> func,
 		std::function<void(jvx::propertyDescriptor::CjvxPropertyDescriptorFull* dnms,
 			jvx::propertyDescriptor::CjvxPropertyDescriptorMin* nmin)> funcSuccess);
 
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION request_takeover_property(jvxCallManagerProperties& callGate,
-		const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+		const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 		jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent, jvxPropertyCategoryType cat, jvxSize propId)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION stop_property_group(jvxCallManagerProperties& callGate) override;
@@ -588,11 +588,11 @@ public:
 
 	// ==> Default implementations
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION reference_object(IjvxObject** refObject)override
+	virtual jvxErrorType JVX_CALLINGCONVENTION reference_object(AYF::IjvxObject** refObject)override
 	{
 		if (refObject)
 		{
-			*refObject = static_cast<IjvxObject*>(this);
+			*refObject = static_cast<AYF::IjvxObject*>(this);
 		}
 		return JVX_NO_ERROR;
 	};
@@ -621,11 +621,11 @@ public:
 	/* ========================================*/
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe,
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename = "", jvxInt32 lineno = -1) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callConf, 
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)override;
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION feature_class(jvxBitField* ft)override;
 
@@ -633,9 +633,9 @@ public:
 	/* ========================================*/
 	/* ========================================*/
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION select_master(IjvxDataConnectionProcess* ref) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select_master(AYF::IjvxDataConnectionProcess* ref) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION unselect_master() override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION associated_process(IjvxDataConnectionProcess** ref) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION associated_process(AYF::IjvxDataConnectionProcess** ref) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION connect_chain_master(const jvxChainConnectArguments& args,
 		const jvxLinkDataDescriptor_con_params* i_params JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION disconnect_chain_master(const jvxChainConnectArguments& args 
@@ -677,15 +677,15 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHandle* data JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))override;
 
 	/* ========================================*/
-	virtual jvxErrorType JVX_CALLINGCONVENTION reference_component(IjvxObject** refPtrRet,jvxApiString* lContext) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_component(IjvxObject* refPtrRet) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION reference_component(AYF::IjvxObject** refPtrRet,jvxApiString* lContext) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_component(AYF::IjvxObject* refPtrRet) override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION iterator_chain(IjvxConnectionIterator** it) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION iterator_chain(AYF::IjvxConnectionIterator** it) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION number_next(jvxSize* num) override;	
-	virtual jvxErrorType JVX_CALLINGCONVENTION reference_next_handle(jvxSize idx, IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon) override;	
+	virtual jvxErrorType JVX_CALLINGCONVENTION reference_next_handle(jvxSize idx, AYF::IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon) override;	
 
 	jvxErrorType number_next_x(jvxSize* num);
-	jvxErrorType reference_next_handle_x(jvxSize idx, IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon);
+	jvxErrorType reference_next_handle_x(jvxSize idx, AYF::IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon);
 
 	jvxErrorType prepare_connect_icon_x(JVX_CONNECTION_FEEDBACK_TYPE(fdb));
 	jvxErrorType postprocess_connect_icon_x(JVX_CONNECTION_FEEDBACK_TYPE(fdb));
@@ -694,8 +694,8 @@ public:
 	jvxErrorType test_connect_icon_core(JVX_CONNECTION_FEEDBACK_TYPE(fdb));
 
 	//! Set the start values when alocating devices
-	jvxErrorType setDeviceReferences(IjvxDevice* theDevice, CjvxGenericWrapperTechnology* theParent, jvxDeviceCapabilities caps, const std::string& name);
-	jvxErrorType deviceReference(IjvxDevice** theDevice);
+	jvxErrorType setDeviceReferences(AYF::IjvxDevice* theDevice, CjvxGenericWrapperTechnology* theParent, jvxDeviceCapabilities caps, const std::string& name);
+	jvxErrorType deviceReference(AYF::IjvxDevice** theDevice);
 
 	//! Add input file
 	//jvxErrorType addInputFile_nolock(std::string name);
@@ -797,7 +797,7 @@ public:
 
 	static jvxErrorType static_process_async(jvxHandle* privateData_thread, jvxInt64 timestamp_us, jvxSize* delta_ms);
 
-    void printout_config(IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe, std::string prefix);
+    void printout_config(AYF::IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe, std::string prefix);
 
 	jvxErrorType buildPropertiesSubDevice_noLock();
 	jvxErrorType rebuildPropertiesSubDevice_noLock();
@@ -808,7 +808,7 @@ public:
 	void deallocateBufferA();
 	void deallocateBufferA_out();
 
-	void addPropertyChanged(CjvxProperties* props);
+	void addPropertyChanged(AYF::CjvxProperties* props);
 
 	JVX_PROPERTIES_FORWARD_C_CALLBACK_DECLARE(get_channel_gain);
 	JVX_PROPERTIES_FORWARD_C_CALLBACK_DECLARE(set_channel_gain);

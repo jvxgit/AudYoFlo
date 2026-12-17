@@ -11,7 +11,7 @@
 #include "CjvxMexCalls.h"
 #endif
 
-class CjvxAuNmyNewProject: public CjvxAudioNode, public genSimple_node
+class CjvxAuNmyNewProject: public AYF::CjvxAudioNode, public genSimple_node
 #ifdef JVX_EXTERNAL_CALL_ENABLED
     , public CjvxMexCalls
 #endif
@@ -33,7 +33,7 @@ public:
 
 #ifdef JVX_EXTERNAL_CALL_ENABLED
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* theOwner)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* theOwner)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION unselect()override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION prepare()override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION prepare_sender_to_receiver(jvxLinkDataDescriptor* theData JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))override;
@@ -42,10 +42,10 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION before_postprocess_receiver_to_sender(jvxLinkDataDescriptor* theData JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION postprocess()override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe,
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename = "",jvxInt32 lineno = -1)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)override;
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)override;
 
 #include "mcg_export_project_prototypes.h"
 #endif

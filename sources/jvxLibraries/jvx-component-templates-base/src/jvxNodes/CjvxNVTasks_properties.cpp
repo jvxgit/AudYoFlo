@@ -1,5 +1,7 @@
 #include "jvxNodes/CjvxNVTasks.h"
 
+namespace AYF {
+
 JVX_PROPERTIES_FORWARD_C_CALLBACK_EXECUTE_FULL(CjvxNVTasks, select_task)
 {
 	jvxBool trigger_update_ui = false;
@@ -56,3 +58,5 @@ CjvxNVTasks::show_properties_io_task(jvxBool* trigger_update_ui)
 		}
 	}
 }
+
+} // namespace AYF

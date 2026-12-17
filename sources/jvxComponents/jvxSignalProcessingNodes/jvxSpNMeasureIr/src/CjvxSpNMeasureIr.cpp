@@ -1,7 +1,7 @@
 #include "CjvxSpNMeasureIr.h"
 
 CjvxSpNMeasureIr::CjvxSpNMeasureIr(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-	CjvxBareNode1ioRearrange(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxBareNode1ioRearrange(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	selMeasures = JVX_SIZE_UNSELECTED;
 
@@ -23,15 +23,15 @@ CjvxSpNMeasureIr::~CjvxSpNMeasureIr()
 jvxErrorType
 CjvxSpNMeasureIr::activate()
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::activate();
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::activate();
 	jvxDspBaseErrorType resDsp = JVX_DSP_NO_ERROR;
 
 	if (res == JVX_NO_ERROR)
 	{
 		genMeasureIr_node::init_all();
 		genMeasureIr_node::allocate_all();
-		genMeasureIr_node::register_all(static_cast<CjvxProperties*>(this));
-		genMeasureIr_node::register_callbacks(static_cast<CjvxProperties*>(this),
+		genMeasureIr_node::register_all(static_cast<AYF::CjvxProperties*>(this));
+		genMeasureIr_node::register_callbacks(static_cast<AYF::CjvxProperties*>(this),
 			set_config_posthook,
 			trigger_start,
 			set_generator_posthook,
@@ -85,7 +85,7 @@ CjvxSpNMeasureIr::activate()
 			localTextLog.thehdl->attach_entry(("Starting local text log" + localTextLog.separatorToken).c_str());
 
 			jvxCallManagerProperties callGate;
-			install_property_reference(callGate, jvx::propertyRawPointerType::CjvxRawPointerTypeExternal<IjvxLocalTextLog>(localTextLog.thehdl),
+			install_property_reference(callGate, jvx::propertyRawPointerType::CjvxRawPointerTypeExternal<AYF::IjvxLocalTextLog>(localTextLog.thehdl),
 				jPAD("/local_text_log"));
 		}
 		else
@@ -99,14 +99,14 @@ CjvxSpNMeasureIr::activate()
 jvxErrorType
 CjvxSpNMeasureIr::deactivate()
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
 		if (localTextLog.use)
 		{
 			jvxCallManagerProperties callGate;
 			uninstall_property_reference(callGate, 
-				jvx::propertyRawPointerType::CjvxRawPointerTypeExternal<IjvxLocalTextLog>(localTextLog.thehdl),
+				jvx::propertyRawPointerType::CjvxRawPointerTypeExternal<AYF::IjvxLocalTextLog>(localTextLog.thehdl),
 				jPAD("/local_text_log"));
 
 			localTextLog.thehdl->stop();
@@ -118,7 +118,7 @@ CjvxSpNMeasureIr::deactivate()
 			localTextLog.thehdl = NULL;
 		}
 
-		genMeasureIr_node::unregister_all(static_cast<CjvxProperties*>(this));
+		genMeasureIr_node::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genMeasureIr_node::deallocate_all();
 
 		auto elm = measurements.begin();
@@ -131,7 +131,7 @@ CjvxSpNMeasureIr::deactivate()
 		clear_all_results();
 		
 
-		CjvxBareNode1ioRearrange::deactivate();
+		AYF::CjvxBareNode1ioRearrange::deactivate();
 	}
 	return res;
 }
@@ -148,7 +148,7 @@ CjvxSpNMeasureIr::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 		// genMeasureIr_node::config.number_input_channels_max.value = _common_set_icon.theData_in->con_params.number_channels;
 		neg_input._update_parameters_fixed(_common_set_icon.theData_in->con_params.number_channels);
 	}
-	res = CjvxBareNode1ioRearrange::test_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	res = AYF::CjvxBareNode1ioRearrange::test_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		node_output._common_set_node_params_a_1io.number_channels = (jvxInt32)_common_set_ocon.theData_out.con_params.number_channels;
@@ -192,7 +192,7 @@ CjvxSpNMeasureIr::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHandle* 
 		neg_output._update_parameters_fixed(node_output._common_set_node_params_a_1io.number_channels);
 		break;
 	}
-	res = CjvxBareNode1ioRearrange::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	res = AYF::CjvxBareNode1ioRearrange::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	return res;
 }
 
@@ -201,7 +201,7 @@ CjvxSpNMeasureIr::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHandle* 
 jvxErrorType
 CjvxSpNMeasureIr::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	jvxDspBaseErrorType resDsp = JVX_DSP_NO_ERROR;
 
 	if (res == JVX_NO_ERROR)
@@ -278,7 +278,7 @@ CjvxSpNMeasureIr::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 	jvxErrorType resL = JVX_NO_ERROR;
 	jvxDspBaseErrorType resDsp = JVX_DSP_NO_ERROR;
 
-	jvxErrorType res = CjvxBareNode1io::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxBareNode1io::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		std::string token = "";
@@ -399,16 +399,16 @@ CjvxSpNMeasureIr::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 			}
 		}
 
-		IjvxObject* theConfObj = NULL;
-		IjvxConfigProcessor* proc = NULL;
+		AYF::IjvxObject* theConfObj = NULL;
+		AYF::IjvxConfigProcessor* proc = NULL;
 		_common_set.theToolsHost->reference_tool(JVX_COMPONENT_CONFIG_PROCESSOR, &theConfObj, 0, NULL);
 		if (theConfObj)
 		{
 			theConfObj->request_specialization(reinterpret_cast<jvxHandle**>(&proc), NULL, NULL);
 		}
 
-		IjvxObject* theWriterObj = NULL;
-		IjvxRtAudioFileWriter* 	theWriterHdl = NULL;
+		AYF::IjvxObject* theWriterObj = NULL;
+		AYF::IjvxRtAudioFileWriter* 	theWriterHdl = NULL;
 		_common_set.theToolsHost->instance_tool(JVX_COMPONENT_RT_AUDIO_FILE_WRITER, &theWriterObj, 0, NULL);
 
 		if (theWriterObj)

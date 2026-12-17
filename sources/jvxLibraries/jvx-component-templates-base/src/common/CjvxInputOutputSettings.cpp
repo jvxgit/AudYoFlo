@@ -1,5 +1,7 @@
 #include "common/CjvxInputOutputSettings.h"
 
+namespace AYF {
+
 void
 CjvxInputOutputSettings::resetOneTest(jvxRateLocationMode fixedLocationModeArg)
 {
@@ -721,3 +723,5 @@ CjvxInputOutputSettings::copyOutputArgs(CjvxSimpleParameters& args)
 	args.buffersize = out.bSize;
 	args.data_flow = out.datFlow;
 }
+
+} // namespace AYF

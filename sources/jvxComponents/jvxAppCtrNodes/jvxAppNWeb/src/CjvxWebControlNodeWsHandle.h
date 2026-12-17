@@ -18,19 +18,19 @@ struct CjvxWebControlNodeWsEvent
 	CjvxWebControlNodeWsEvent(const std::string& argTxt, CjvxWebControlNodeWsEventType eventTypeArg);
 };
 
-class CjvxWebControlNodeWsHandle : public IjvxReportSystem
+class CjvxWebControlNodeWsHandle : public AYF::IjvxReportSystem
 {
 private:
-	IjvxWebServer* wsOut = nullptr;
+	AYF::IjvxWebServer* wsOut = nullptr;
 	jvxHandle* wsConn = nullptr;
 	JVX_MUTEX_HANDLE safeAccessCommands;
 
 public:
 	std::list<CjvxWebControlNodeWsEvent> commands;
 	jvxState stat = JVX_STATE_INIT;
-	IjvxSubReport* subReport = nullptr;
+	AYF::IjvxSubReport* subReport = nullptr;
 
-	CjvxWebControlNodeWsHandle(IjvxWebServer* serv, jvxHandle* connArg);
+	CjvxWebControlNodeWsHandle(AYF::IjvxWebServer* serv, jvxHandle* connArg);
 	~CjvxWebControlNodeWsHandle();
 	void lock();
 	void unlock();

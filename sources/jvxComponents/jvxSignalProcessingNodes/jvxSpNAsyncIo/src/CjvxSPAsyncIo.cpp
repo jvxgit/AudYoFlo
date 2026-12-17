@@ -4,7 +4,7 @@
 //#include "mcg_exports_matlab.h"
 
 JVX_ASYNCIO_CLASSNAME::JVX_ASYNCIO_CLASSNAME(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
-	CjvxBareNtask(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxBareNtask(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {	
 	// Add a secondary connector: the async connector
 	JVX_NBARETASK_ATTACH_TASK(JVX_DEFAULT_CON_VAR_OFF, "async-secondary", this);
@@ -73,37 +73,37 @@ JVX_ASYNCIO_CLASSNAME::activate()
 	//std::vector<std::string> warns;
 	jvxSize i;
 	jvxApiString str;
-	jvxErrorType res = CjvxBareNtask::activate();
+	jvxErrorType res = AYF::CjvxBareNtask::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		genSPAsyncio_node::init_all();
 		genSPAsyncio_node::allocate_all();
-		genSPAsyncio_node::register_all(static_cast<CjvxProperties*>(this));
+		genSPAsyncio_node::register_all(static_cast<AYF::CjvxProperties*>(this));
 		genSPAsyncio_node::register_callbacks(
-			static_cast<CjvxProperties*>(this),
+			static_cast<AYF::CjvxProperties*>(this),
 			set_control_flow_param,
 			static_cast<jvxHandle*>(this),
 			NULL);
 
 #ifdef JVX_NTASK_ENABLE_LOGFILE
-		resL = logWriter_main_signal.lfc_activate(static_cast<IjvxObject*>(this),
-			static_cast<CjvxProperties*>(this), _common_set_min.theHostRef, "main_log", 100, 500,
+		resL = logWriter_main_signal.lfc_activate(static_cast<AYF::IjvxObject*>(this),
+			static_cast<AYF::CjvxProperties*>(this), _common_set_min.theHostRef, "main_log", 100, 500,
 			"- Main Signal Logfile -", "log_main", "Activate - Main Signal Logfile", "Prefix - Main Signal Logfile");
 
 		if (resL != JVX_NO_ERROR)
 		{
 			_report_text_message("Failed to activate main logfile writer!", JVX_REPORT_PRIORITY_WARNING);
 		}
-		resL = logWriter_timing.lfc_activate(static_cast<IjvxObject*>(this), 
-			static_cast<CjvxProperties*>(this), _common_set_min.theHostRef, "timing_log", 100, 500,
+		resL = logWriter_timing.lfc_activate(static_cast<AYF::IjvxObject*>(this), 
+			static_cast<AYF::CjvxProperties*>(this), _common_set_min.theHostRef, "timing_log", 100, 500,
 			"- Timing Logfile -", "log_timing", "Activate - Timing Logfile", "Prefix - Timing Logfile");
 		if (resL != JVX_NO_ERROR)
 		{
 			_report_text_message("Failed to activate timing logfile writer!", JVX_REPORT_PRIORITY_WARNING);
 		}
 #endif
-		std::map<IjvxOutputConnectorSelect*, oneOutputConnectorElement>::iterator elm = _common_set_conn_factory.output_connectors.begin();
-		std::map<IjvxInputConnectorSelect*, oneInputConnectorElement>::iterator elm_in = _common_set_conn_factory.input_connectors.begin();
+		std::map<AYF::IjvxOutputConnectorSelect*, oneOutputConnectorElement>::iterator elm = _common_set_conn_factory.output_connectors.begin();
+		std::map<AYF::IjvxInputConnectorSelect*, oneInputConnectorElement>::iterator elm_in = _common_set_conn_factory.input_connectors.begin();
 
 		for (;elm != _common_set_conn_factory.output_connectors.end(); elm++)
 		{
@@ -135,7 +135,7 @@ JVX_ASYNCIO_CLASSNAME::activate()
 		assert(sec_output);
 		assert(pri_input);
 		assert(pri_output);
-		JVX_ACTIVATE_DEFAULT_ONE_CONNECTOR_MASTER(static_cast<CjvxObject*>(this), "async-secondary");
+		JVX_ACTIVATE_DEFAULT_ONE_CONNECTOR_MASTER(static_cast<AYF::CjvxObject*>(this), "async-secondary");
 	}
 	return res;
 }
@@ -146,7 +146,7 @@ JVX_ASYNCIO_CLASSNAME::deactivate()
 #ifdef JVX_NTASK_ENABLE_LOGFILE
 	jvxErrorType resL = JVX_NO_ERROR;
 #endif
-	jvxErrorType res = CjvxBareNtask::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxBareNtask::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
 		sec_input = NULL;
@@ -154,14 +154,14 @@ JVX_ASYNCIO_CLASSNAME::deactivate()
 		pri_input = NULL;
 		pri_output = NULL;
 
-		genSPAsyncio_node::unregister_all(static_cast<CjvxProperties*>(this));
+		genSPAsyncio_node::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genSPAsyncio_node::deallocate_all();
 
 #ifdef JVX_NTASK_ENABLE_LOGFILE
 		resL = logWriter_main_signal.lfc_deactivate();
 		resL = logWriter_timing.lfc_deactivate();
 #endif
-		res = CjvxBareNtask::deactivate();
+		res = AYF::CjvxBareNtask::deactivate();
 	}
 	return res;
 }
@@ -170,7 +170,7 @@ jvxErrorType
 JVX_ASYNCIO_CLASSNAME::prepare()
 {
 	jvxErrorType resL = JVX_NO_ERROR;
-	jvxErrorType res = CjvxBareNtask::prepare();
+	jvxErrorType res = AYF::CjvxBareNtask::prepare();
 	if (res == JVX_NO_ERROR)
 	{
 		inProcessing.tstamp_init = false;
@@ -218,7 +218,7 @@ JVX_ASYNCIO_CLASSNAME::postprocess()
 #ifdef JVX_NTASK_ENABLE_LOGFILE
 	jvxErrorType resL = JVX_NO_ERROR;
 #endif
-	jvxErrorType res = CjvxBareNtask::postprocess();
+	jvxErrorType res = AYF::CjvxBareNtask::postprocess();
 	if (res == JVX_NO_ERROR)
 	{
 #ifdef JVX_NTASK_ENABLE_LOGFILE
@@ -246,15 +246,15 @@ JVX_ASYNCIO_CLASSNAME::request_hidden_interface(jvxInterfaceType tp, jvxHandle**
 	{
 
 	case JVX_INTERFACE_MANIPULATE:
-		*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxManipulate*>(this));
+		*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxManipulate*>(this));
 		break;
 
 	case JVX_INTERFACE_CONNECTOR_MASTER_FACTORY:
-		*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxConnectionMasterFactory*>(this));
+		*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConnectionMasterFactory*>(this));
 		break;
 
 	default:
-		res = CjvxBareNtask::request_hidden_interface(tp, hdl);
+		res = AYF::CjvxBareNtask::request_hidden_interface(tp, hdl);
 		break;
 	}
 	return(res);
@@ -268,7 +268,7 @@ JVX_ASYNCIO_CLASSNAME::return_hidden_interface(jvxInterfaceType tp, jvxHandle* h
 	switch (tp)
 	{
 	case JVX_INTERFACE_MANIPULATE:
-		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxProperties*>(this)))
+		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxProperties*>(this)))
 		{
 			res = JVX_NO_ERROR;
 		}
@@ -278,7 +278,7 @@ JVX_ASYNCIO_CLASSNAME::return_hidden_interface(jvxInterfaceType tp, jvxHandle* h
 		}
 		break;
 	case JVX_INTERFACE_CONNECTOR_MASTER_FACTORY:
-		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxConnectionMasterFactory*>(this)))
+		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConnectionMasterFactory*>(this)))
 		{
 			res = JVX_NO_ERROR;
 		}
@@ -288,7 +288,7 @@ JVX_ASYNCIO_CLASSNAME::return_hidden_interface(jvxInterfaceType tp, jvxHandle* h
 		}
 		break;
 	default:
-		res = CjvxBareNtask::return_hidden_interface(tp, hdl);
+		res = AYF::CjvxBareNtask::return_hidden_interface(tp, hdl);
 		break;
 	}
 	return(res);
@@ -391,7 +391,7 @@ JVX_ASYNCIO_CLASSNAME::connect_connect_ntask(
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxApiString astr;
 
-	IjvxDataConnectionCommon* ctxt = nullptr;
+	AYF::IjvxDataConnectionCommon* ctxt = nullptr;
 	theData_in->con_link.master->connection_context(&ctxt);
 	switch (idTask)
 	{
@@ -460,14 +460,14 @@ JVX_ASYNCIO_CLASSNAME::test_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 
 jvxErrorType
 JVX_ASYNCIO_CLASSNAME::test_connect_icon_ntask(jvxLinkDataDescriptor* theData_in, jvxLinkDataDescriptor* theData_out, jvxSize idCtxt,
-	CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
+	AYF::CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxBool param_overwritten = false;
 	jvxBool test_chain_now = false;
 	jvxSize num_channels = JVX_SIZE_UNSELECTED;
-	jvxConstraintSetResult resU = JVX_NEGOTIATE_CONSTRAINT_NO_CHANGE;
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<IjvxObject*>(this),
+	AYF::jvxConstraintSetResult resU = AYF::JVX_NEGOTIATE_CONSTRAINT_NO_CHANGE;
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<AYF::IjvxObject*>(this),
 		this->getConnectorName(idCtxt).c_str(), "Entering input ntask connector in JVX_ASYNCIO_CLASSNAME.");
 
 	if (idCtxt == JVX_DEFAULT_CON_VAR_OFF)
@@ -489,7 +489,7 @@ JVX_ASYNCIO_CLASSNAME::test_connect_icon_ntask(jvxLinkDataDescriptor* theData_in
 				num_channels = theData_in->con_params.number_channels;
 			}
 			resU = neg_primary_output._update_parameters_fixed(num_channels);
-			if (resU == JVX_NEGOTIATE_CONSTRAINT_CHANGE)
+			if (resU == AYF::JVX_NEGOTIATE_CONSTRAINT_CHANGE)
 			{
 				test_chain_now = true;
 			}
@@ -513,7 +513,7 @@ JVX_ASYNCIO_CLASSNAME::test_connect_icon_ntask(jvxLinkDataDescriptor* theData_in
 	}
 	else
 	{
-		res = CjvxBareNtask::test_connect_icon_ntask(theData_in, theData_out, idCtxt, refto JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+		res = AYF::CjvxBareNtask::test_connect_icon_ntask(theData_in, theData_out, idCtxt, refto JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 		if (res == JVX_NO_ERROR)
 		{
 			jvxBool inform_chain = false;
@@ -521,7 +521,7 @@ JVX_ASYNCIO_CLASSNAME::test_connect_icon_ntask(jvxLinkDataDescriptor* theData_in
 			// If we derive the number of channels from primary chain, we need to copy value to properties AND set a constraint
 			// genSPAsyncio_node::secondary_async.node.numberinputchannels.value = JVX_SIZE_INT32(theData_out->con_params.number_channels);
 			resU = neg_secondary_input._update_parameters_fixed(CjvxNode_genpcg::node.numberoutputchannels.value);
-			if (resU == JVX_NEGOTIATE_CONSTRAINT_CHANGE)
+			if (resU == AYF::JVX_NEGOTIATE_CONSTRAINT_CHANGE)
 			{
 				inform_chain = true;
 			}
@@ -531,7 +531,7 @@ JVX_ASYNCIO_CLASSNAME::test_connect_icon_ntask(jvxLinkDataDescriptor* theData_in
 			{
 				// This forces the secondary chain to have identical number of output as the primary chain
 				resU = neg_secondary_output._update_parameters_fixed(CjvxNode_genpcg::node.numberinputchannels.value);
-				if (resU == JVX_NEGOTIATE_CONSTRAINT_CHANGE)
+				if (resU == AYF::JVX_NEGOTIATE_CONSTRAINT_CHANGE)
 				{
 					inform_chain = true;
 				}
@@ -566,7 +566,7 @@ JVX_ASYNCIO_CLASSNAME::test_connect_icon_ntask(jvxLinkDataDescriptor* theData_in
 					CjvxNode_genpcg::node.samplerate.value,
 					(jvxDataFormat)CjvxNode_genpcg::node.format.value,
 					(jvxDataFormatGroup)CjvxNode_genpcg::node.subformat.value);
-				if (resU == JVX_NEGOTIATE_CONSTRAINT_CHANGE)
+				if (resU == AYF::JVX_NEGOTIATE_CONSTRAINT_CHANGE)
 				{
 					inform_chain = true;
 
@@ -585,15 +585,15 @@ JVX_ASYNCIO_CLASSNAME::test_connect_icon_ntask(jvxLinkDataDescriptor* theData_in
 
 jvxErrorType 
 JVX_ASYNCIO_CLASSNAME::test_connect_ocon_ntask(jvxLinkDataDescriptor* theData_out,
-	jvxSize idCtxt, IjvxInputConnector* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) 
+	jvxSize idCtxt, AYF::IjvxInputConnector* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) 
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxBool param_overwritten = false;
 	jvxSize num_channels = JVX_SIZE_UNSELECTED;
-	jvxConstraintSetResult resU = JVX_NEGOTIATE_CONSTRAINT_NO_CHANGE;
+	AYF::jvxConstraintSetResult resU = AYF::JVX_NEGOTIATE_CONSTRAINT_NO_CHANGE;
 	jvxBool test_chain_now = false;
 	
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<IjvxObject*>(this),
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<AYF::IjvxObject*>(this),
 		this->getConnectorName(idCtxt).c_str(), "Entering output ntask connector in JVX_ASYNCIO_CLASSNAME.");
 
 	if (idCtxt == JVX_DEFAULT_CON_VAR_OFF)
@@ -662,7 +662,7 @@ JVX_ASYNCIO_CLASSNAME::test_connect_ocon_ntask(jvxLinkDataDescriptor* theData_ou
 						genSPAsyncio_node::secondary_async.node.samplerate.value,
 						(jvxDataFormat)genSPAsyncio_node::secondary_async.node.format.value,
 						(jvxDataFormatGroup)genSPAsyncio_node::secondary_async.node.subformat.value);
-					if (resU == JVX_NEGOTIATE_CONSTRAINT_CHANGE)
+					if (resU == AYF::JVX_NEGOTIATE_CONSTRAINT_CHANGE)
 					{
 						test_chain_now = true;
 					}
@@ -693,13 +693,13 @@ JVX_ASYNCIO_CLASSNAME::test_connect_ocon_ntask(jvxLinkDataDescriptor* theData_ou
 		*/
 
 		// This call will fill in theData_out parameters
-		res = CjvxBareNtask::test_connect_ocon_ntask(theData_out, idCtxt, refto JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+		res = AYF::CjvxBareNtask::test_connect_ocon_ntask(theData_out, idCtxt, refto JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 
 		if (!genSPAsyncio_node::control.flows.control_channels_pri_output.value)
 		{
 			// This forces the secondary chain to have identical number of input as the primary chain output channels
 			resU = neg_secondary_input._update_parameters_fixed(CjvxNode_genpcg::node.numberoutputchannels.value);
-			if (resU == JVX_NEGOTIATE_CONSTRAINT_CHANGE)
+			if (resU == AYF::JVX_NEGOTIATE_CONSTRAINT_CHANGE)
 			{
 				test_chain_now = true;
 			}
@@ -727,15 +727,15 @@ JVX_ASYNCIO_CLASSNAME::test_connect_ocon_ntask(jvxLinkDataDescriptor* theData_ou
 
 jvxErrorType
 JVX_ASYNCIO_CLASSNAME::transfer_backward_ocon_ntask(jvxLinkDataTransferType tp, jvxHandle* data, jvxLinkDataDescriptor* theData_out,
-	jvxLinkDataDescriptor* theData_in, jvxSize idCtxt, CjvxInputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
+	jvxLinkDataDescriptor* theData_in, jvxSize idCtxt, AYF::CjvxInputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxDataConnectionCommon* dataConn = NULL;
+	AYF::IjvxDataConnectionCommon* dataConn = NULL;
 	jvxSize processId = JVX_SIZE_UNSELECTED;
 
 	JVX_TRY_LOCK_MUTEX_RESULT_TYPE resM = JVX_TRY_LOCK_MUTEX_NO_SUCCESS;
 
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<IjvxObject*>(this),
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<AYF::IjvxObject*>(this),
 		getConnectorName(idCtxt).c_str(),
 		"Entering output connector for prameter negotiations.");
 
@@ -874,7 +874,7 @@ JVX_ASYNCIO_CLASSNAME::transfer_backward_ocon_ntask(jvxLinkDataTransferType tp, 
 	}
 	else
 	{
-		res = CjvxBareNtask::transfer_backward_ocon_ntask(tp, data, theData_out, theData_in, idCtxt, refto JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+		res = AYF::CjvxBareNtask::transfer_backward_ocon_ntask(tp, data, theData_out, theData_in, idCtxt, refto JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	}
 	return res;
 }
@@ -882,10 +882,10 @@ JVX_ASYNCIO_CLASSNAME::transfer_backward_ocon_ntask(jvxLinkDataTransferType tp, 
 
 jvxErrorType 
 JVX_ASYNCIO_CLASSNAME::transfer_forward_icon_ntask(jvxLinkDataTransferType tp, jvxHandle* data, jvxLinkDataDescriptor* theData_in,
-	jvxLinkDataDescriptor* theData_out, jvxSize idCtxt, CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
+	jvxLinkDataDescriptor* theData_out, jvxSize idCtxt, AYF::CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<IjvxObject*>(this),
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<AYF::IjvxObject*>(this),
 		getConnectorName(idCtxt).c_str(),
 		"Entering input connector for forward data transfer.");
 
@@ -929,7 +929,7 @@ JVX_ASYNCIO_CLASSNAME::transfer_forward_icon_ntask(jvxLinkDataTransferType tp, j
 			}
 		}
 	}
-	res = CjvxBareNtask::transfer_forward_icon_ntask(tp, data, theData_in,
+	res = AYF::CjvxBareNtask::transfer_forward_icon_ntask(tp, data, theData_in,
 		theData_out, idCtxt, refto JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	return res;
 }
@@ -945,13 +945,13 @@ JVX_ASYNCIO_CLASSNAME::connect_chain_master(const jvxChainConnectArguments& args
 	// Check if the primary connection has been established, otherwise do not connect!
 	if (jvx_bitTest(connections, 0))
 	{
-		res = _activate_master(JVX_CONNECTION_MASTER_OUTPUT_CONNECTOR, static_cast<IjvxConnectionMaster*>(this));
+		res = _activate_master(JVX_CONNECTION_MASTER_OUTPUT_CONNECTOR, static_cast<AYF::IjvxConnectionMaster*>(this));
 		assert(res == JVX_NO_ERROR);
 
 		res = _connect_chain_master(args JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 		if (res != JVX_NO_ERROR)
 		{
-			jvxErrorType resL = _deactivate_master(JVX_CONNECTION_MASTER_OUTPUT_CONNECTOR, static_cast<IjvxConnectionMaster*>(this));
+			jvxErrorType resL = _deactivate_master(JVX_CONNECTION_MASTER_OUTPUT_CONNECTOR, static_cast<AYF::IjvxConnectionMaster*>(this));
 			assert(resL == JVX_NO_ERROR);
 		}
 	}
@@ -1096,7 +1096,7 @@ JVX_ASYNCIO_CLASSNAME::postprocess_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb
 
 jvxErrorType
 JVX_ASYNCIO_CLASSNAME::prepare_connect_icon_ntask(jvxLinkDataDescriptor* theData_in, jvxLinkDataDescriptor* theData_out, jvxSize idCtxt,
-	CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
+	AYF::CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 
 #ifdef JVX_NTASK_ENABLE_LOGFILE
@@ -1110,7 +1110,7 @@ JVX_ASYNCIO_CLASSNAME::prepare_connect_icon_ntask(jvxLinkDataDescriptor* theData
 	}
 	else
 	{
-		res = CjvxBareNtask::prepare_connect_icon_ntask(theData_in, theData_out, idCtxt, refto JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+		res = AYF::CjvxBareNtask::prepare_connect_icon_ntask(theData_in, theData_out, idCtxt, refto JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 #ifdef JVX_NTASK_ENABLE_LOGFILE
 		if (res == JVX_NO_ERROR)
 		{
@@ -1129,7 +1129,7 @@ JVX_ASYNCIO_CLASSNAME::prepare_connect_icon_ntask(jvxLinkDataDescriptor* theData
 
 jvxErrorType
 JVX_ASYNCIO_CLASSNAME::start_connect_icon_ntask(jvxLinkDataDescriptor* theData_in, jvxLinkDataDescriptor* theData_out, jvxSize idCtxt,
-	CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
+	AYF::CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	if (idCtxt == JVX_DEFAULT_CON_VAR_OFF)
 	{
@@ -1137,14 +1137,14 @@ JVX_ASYNCIO_CLASSNAME::start_connect_icon_ntask(jvxLinkDataDescriptor* theData_i
 	}
 	else
 	{
-		return CjvxBareNtask::start_connect_icon_ntask(theData_in, theData_out, idCtxt, refto JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+		return AYF::CjvxBareNtask::start_connect_icon_ntask(theData_in, theData_out, idCtxt, refto JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	}
 	return JVX_ERROR_UNSUPPORTED;
 }
 
 jvxErrorType
 JVX_ASYNCIO_CLASSNAME::stop_connect_icon_ntask(jvxLinkDataDescriptor* theData_in, jvxLinkDataDescriptor* theData_out, jvxSize idCtxt,
-	CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
+	AYF::CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	if (idCtxt == JVX_DEFAULT_CON_VAR_OFF)
 	{
@@ -1152,14 +1152,14 @@ JVX_ASYNCIO_CLASSNAME::stop_connect_icon_ntask(jvxLinkDataDescriptor* theData_in
 	}
 	else
 	{
-		return CjvxBareNtask::stop_connect_icon_ntask(theData_in, theData_out, idCtxt, refto JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+		return AYF::CjvxBareNtask::stop_connect_icon_ntask(theData_in, theData_out, idCtxt, refto JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	}
 	return JVX_ERROR_UNSUPPORTED;
 }
 
 jvxErrorType
 JVX_ASYNCIO_CLASSNAME::postprocess_connect_icon_ntask(jvxLinkDataDescriptor* theData_in, jvxLinkDataDescriptor* theData_out, jvxSize idCtxt,
-	CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
+	AYF::CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 #ifdef JVX_NTASK_ENABLE_LOGFILE
 	jvxErrorType resL = JVX_NO_ERROR;
@@ -1175,14 +1175,14 @@ JVX_ASYNCIO_CLASSNAME::postprocess_connect_icon_ntask(jvxLinkDataDescriptor* the
 		resL = logWriter_main_signal.lfc_postprocess_all_channels();
 #endif
 
-		return CjvxBareNtask::postprocess_connect_icon_ntask(theData_in, theData_out, idCtxt, refto JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+		return AYF::CjvxBareNtask::postprocess_connect_icon_ntask(theData_in, theData_out, idCtxt, refto JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	}
 	return JVX_ERROR_UNSUPPORTED;
 }
 
 jvxErrorType
 JVX_ASYNCIO_CLASSNAME::process_buffers_icon_ntask(jvxLinkDataDescriptor* theData_in, jvxLinkDataDescriptor* theData_out, jvxSize idCtxt,
-	CjvxOutputConnectorNtask* refto, jvxSize mt_mask, jvxSize idx_stage)
+	AYF::CjvxOutputConnectorNtask* refto, jvxSize mt_mask, jvxSize idx_stage)
 {
 #ifdef JVX_NTASK_ENABLE_LOGFILE
 	jvxErrorType resL = JVX_NO_ERROR;
@@ -1327,13 +1327,13 @@ JVX_ASYNCIO_CLASSNAME::constraint_parameters_primary_chain(const jvxLinkDataDesc
 
 jvxErrorType
 JVX_ASYNCIO_CLASSNAME::put_configuration(jvxCallManagerConfiguration* callConf, 
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, 
 	const char* filename, jvxInt32 lineno)
 {
 	jvxSize i;
 	std::vector<std::string> warns;
-	jvxErrorType res = CjvxBareNtask::put_configuration(callConf, processor,
+	jvxErrorType res = AYF::CjvxBareNtask::put_configuration(callConf, processor,
 		sectionToContainAllSubsectionsForMe, 
 		filename,
 		lineno);
@@ -1366,10 +1366,10 @@ JVX_ASYNCIO_CLASSNAME::put_configuration(jvxCallManagerConfiguration* callConf,
 }
 
 jvxErrorType
-JVX_ASYNCIO_CLASSNAME::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+JVX_ASYNCIO_CLASSNAME::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
-	jvxErrorType res = CjvxBareNtask::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
+	jvxErrorType res = AYF::CjvxBareNtask::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
 	logWriter_main_signal.lfc_get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
 	logWriter_timing.lfc_get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
 	genSPAsyncio_node::get_configuration_all(callConf, processor, sectionWhereToAddAllSubsections);
@@ -1382,7 +1382,7 @@ JVX_ASYNCIO_CLASSNAME::set_property(jvxCallManagerProperties& callGate,
 	const jvx::propertyAddress::IjvxPropertyAddress& ident,
 	const jvx::propertyDetail::CjvxTranferDetail& trans)
 {
-	jvxErrorType res = CjvxBareNtask::set_property(
+	jvxErrorType res = AYF::CjvxBareNtask::set_property(
 		callGate, rawPtr,
 		ident, trans);
 

@@ -8,7 +8,7 @@
 	}
 
 	jvxErrorType
-		CjvxAuCPcm::request_encoder(IjvxAudioEncoder** encoder_on_return)
+		CjvxAuCPcm::request_encoder(AYF::IjvxAudioEncoder** encoder_on_return)
 	{
 		if (encoder_on_return)
 		{
@@ -29,7 +29,7 @@
 	}
 
 	jvxErrorType
-		CjvxAuCPcm::request_decoder(IjvxAudioDecoder** decoder_on_return)
+		CjvxAuCPcm::request_decoder(AYF::IjvxAudioDecoder** decoder_on_return)
 	{
 		if (decoder_on_return)
 		{

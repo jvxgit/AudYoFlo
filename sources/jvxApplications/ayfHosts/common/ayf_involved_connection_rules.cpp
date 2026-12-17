@@ -6,7 +6,7 @@
 
 extern "C"
 {
-	jvxErrorType jvx_default_connection_rules_add(IjvxDataConnections* theDataConnectionDefRule)
+	jvxErrorType jvx_default_connection_rules_add(AYF::IjvxDataConnections* theDataConnectionDefRule)
 	{
 		std::cout << __FUNCTION__ << ": Custom connection rules hook function, located in " << __FILE__ << std::endl;
 
@@ -23,7 +23,7 @@ extern "C"
 				&theDataConnectionDefRule_id, &params);
 			if (res == JVX_NO_ERROR)
 			{
-				IjvxDataConnectionRule* theDataConnectionDefRuleHdl = NULL;
+				AYF::IjvxDataConnectionRule* theDataConnectionDefRuleHdl = NULL;
 				jvxSize theDataConnectionDefRule_id_master = JVX_SIZE_UNSELECTED;
 				jvxSize theDataConnectionDefRule_id_slave = JVX_SIZE_UNSELECTED;
 				res = theDataConnectionDefRule->reference_connection_rule_uid(theDataConnectionDefRule_id, &theDataConnectionDefRuleHdl);

@@ -33,9 +33,9 @@ CayfAuNMatlab::CayfAuNMatlab(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	JVX_LOCAL_BASE_CLASS(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_AUDIO_NODE);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
-	// _common_spec_proc_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxNode*>(this));
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
+	// _common_spec_proc_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 #ifdef JVX_EXTERNAL_CALL_ENABLED
 
@@ -54,10 +54,10 @@ CayfAuNMatlab::~CayfAuNMatlab()
 }
 
 #ifdef JVX_EXTERNAL_CALL_ENABLED
-JVX_MEXCALL_SELECT_REGISTER(CayfAuNMatlab, CjvxBareNode1ioRearrange, _theExtCallObjectName)
-JVX_MEXCALL_UNSELECT_UNREGISTER(CayfAuNMatlab, CjvxBareNode1ioRearrange, _theExtCallObjectName)
-JVX_MEXCALL_PREPARE(CayfAuNMatlab, CjvxBareNode1ioRearrange)
-JVX_MEXCALL_POSTPROCESS(CayfAuNMatlab, CjvxBareNode1ioRearrange)
+JVX_MEXCALL_SELECT_REGISTER(CayfAuNMatlab, AYF::CjvxBareNode1ioRearrange, _theExtCallObjectName)
+JVX_MEXCALL_UNSELECT_UNREGISTER(CayfAuNMatlab, AYF::CjvxBareNode1ioRearrange, _theExtCallObjectName)
+JVX_MEXCALL_PREPARE(CayfAuNMatlab, AYF::CjvxBareNode1ioRearrange)
+JVX_MEXCALL_POSTPROCESS(CayfAuNMatlab, AYF::CjvxBareNode1ioRearrange)
 #endif
 
 jvxErrorType

@@ -4,7 +4,7 @@
 // =========================================================================================
 
 CjvxAudioWindowsTechnology::CjvxAudioWindowsTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxTemplateTechnology<CjvxAudioWindowsDevice>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxTemplateTechnology<CjvxAudioWindowsDevice>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	this->numberDevicesInit = 0;
 	this->deviceNamePrefix = "AudioDevice";
@@ -21,12 +21,12 @@ jvxErrorType
 CjvxAudioWindowsTechnology::activate()
 {
 	// "Jump" over the base class implementation 
-	jvxErrorType res = CjvxTemplateTechnology<CjvxAudioWindowsDevice>::activate();
+	jvxErrorType res = AYF::CjvxTemplateTechnology<CjvxAudioWindowsDevice>::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		genWindows_technology::init_all();
 		genWindows_technology::allocate_all();
-		genWindows_technology::register_all(static_cast<CjvxProperties*>(this));
+		genWindows_technology::register_all(static_cast<AYF::CjvxProperties*>(this));
 
 		activate_windows_audio_technology();
 
@@ -38,16 +38,16 @@ CjvxAudioWindowsTechnology::activate()
 jvxErrorType
 CjvxAudioWindowsTechnology::deactivate()
 {
-	jvxErrorType res = CjvxTemplateTechnology<CjvxAudioWindowsDevice>::deactivate();
+	jvxErrorType res = AYF::CjvxTemplateTechnology<CjvxAudioWindowsDevice>::deactivate();
 	deactivate_windows_audio_technology();
-	genWindows_technology::unregister_all(static_cast<CjvxProperties*>(this)); 
+	genWindows_technology::unregister_all(static_cast<AYF::CjvxProperties*>(this)); 
 	genWindows_technology::deallocate_all();	
 	return res;
 }
 
 jvxErrorType 
 CjvxAudioWindowsTechnology::put_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe,
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename, jvxInt32 lineno)
 {
 	std::vector<std::string> warnings;
@@ -71,7 +71,7 @@ CjvxAudioWindowsTechnology::put_configuration(jvxCallManagerConfiguration* callC
 
 jvxErrorType 
 CjvxAudioWindowsTechnology::get_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	genWindows_technology::get_configuration_all(callConf, processor, sectionWhereToAddAllSubsections);
 	return JVX_NO_ERROR;

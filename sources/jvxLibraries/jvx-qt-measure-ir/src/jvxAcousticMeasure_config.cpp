@@ -20,7 +20,7 @@ const char* tokens_sec_modes[jvxAcousticMeasure::JVX_PLOT_MODE_SEC_LIMIT]
 
 jvxErrorType 
 jvxAcousticMeasure::get_configuration_ext(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxErrorType res;
 	std::string nmSec;
@@ -168,7 +168,7 @@ jvxAcousticMeasure::write_single_marker(
 	const char* sec_name,
 	jvxConfigData** secDatArg, 
 	set_markers& oneSet,
-	IjvxConfigProcessor* processor)
+	AYF::IjvxConfigProcessor* processor)
 {
 	jvxErrorType res;
 	jvxConfigData* secDat = NULL;
@@ -225,7 +225,7 @@ jvxAcousticMeasure::write_single_marker(
 
 jvxErrorType 
 jvxAcousticMeasure::put_configuration_ext(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename, jvxInt32 lineno)
 {
@@ -460,7 +460,7 @@ void
 jvxAcousticMeasure::read_single_marker(
 	jvxConfigData* secDatArg,
 	set_markers& oneSet,
-	IjvxConfigProcessor* processor)
+	AYF::IjvxConfigProcessor* processor)
 {
 	jvxErrorType resL = JVX_NO_ERROR;
 

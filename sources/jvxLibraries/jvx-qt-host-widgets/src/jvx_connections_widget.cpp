@@ -70,7 +70,7 @@ jvx_connections_widget::minimumSizeHint() const
 }
 
 void
-jvx_connections_widget::init(IjvxHost* theHost, jvxCBitField mode, jvxHandle* specPtr, IjvxQtSpecificWidget_report* bwd)
+jvx_connections_widget::init(AYF::IjvxHost* theHost, jvxCBitField mode, jvxHandle* specPtr, AYF::IjvxQtSpecificWidget_report* bwd)
 {
 	jvxSize i;
 	theHostRef = theHost;
@@ -180,7 +180,7 @@ jvx_connections_widget::process_item_clicked(QTreeWidgetItem* it, int idx)
 	jvxSize numP = 0;
 	jvxSize uId = JVX_SIZE_UNSELECTED;
 	jvxSize eId = JVX_SIZE_UNSELECTED;
-	IjvxDataConnectionProcess* theProcess = NULL;
+	AYF::IjvxDataConnectionProcess* theProcess = NULL;
 	jvxState stat = JVX_STATE_NONE;
 	QVariant varuId = it->data(0, JVX_USER_ROLE_TREEWIDGET_PROCESS_UID);
 	QVariant vareId = it->data(0, JVX_USER_ROLE_TREEWIDGET_WIDGET_ID);
@@ -217,7 +217,7 @@ jvx_connections_widget::process_item_clicked(QTreeWidgetItem* it, int idx)
 void
 jvx_connections_widget::show_status_test_chain(jvxSize idSelect)
 {
-	IjvxDataConnectionProcess* theProcess = NULL;
+	AYF::IjvxDataConnectionProcess* theProcess = NULL;
 	jvxBool testOk = false;
 	jvxState stat = JVX_STATE_NONE;
 	std::string txtA;
@@ -285,8 +285,8 @@ jvx_connections_widget::show_status_test_chain(jvxSize idSelect)
 void
 jvx_connections_widget::process_disconnect()
 {
-	IjvxDataConnectionProcess* theProcess_rem = NULL;
-	IjvxDataConnectionGroup* theGroup_rem = NULL;
+	AYF::IjvxDataConnectionProcess* theProcess_rem = NULL;
+	AYF::IjvxDataConnectionGroup* theGroup_rem = NULL;
 	jvxSize select_id_proc_grp = JVX_SIZE_UNSELECTED;
 	jvxSize uId = JVX_SIZE_UNSELECTED;
 	jvxConnectionWidgetProcessGroupType pTp = id_select_process_group.proc_grp_tp;
@@ -316,8 +316,8 @@ void
 jvx_connections_widget::process_remove()
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxDataConnectionProcess* theProcess_rem = NULL;
-	IjvxDataConnectionGroup* theGroup_rem = NULL;
+	AYF::IjvxDataConnectionProcess* theProcess_rem = NULL;
+	AYF::IjvxDataConnectionGroup* theGroup_rem = NULL;
 	jvxSize select_id_proc_grp = JVX_SIZE_UNSELECTED;
 	jvxSize uId = JVX_SIZE_UNSELECTED;
 	jvxConnectionWidgetProcessGroupType pTp = id_select_process_group.proc_grp_tp;
@@ -659,7 +659,7 @@ jvx_connections_widget::dz_create_proc()
 			
 			if (id_select_process_group.proc_grp_tp == JVX_CONNECTION_WIDGET_IS_A_PROCESS)
 			{
-				IjvxDataConnectionProcess* theProc = NULL;
+				AYF::IjvxDataConnectionProcess* theProc = NULL;
 				theDataConnections->reference_connection_process_uid(uId, &theProc);	
 				if (theProc)
 				{
@@ -694,7 +694,7 @@ jvx_connections_widget::dz_create_proc()
 			}
 			else
 			{
-				IjvxDataConnectionGroup* theGroup = NULL;
+				AYF::IjvxDataConnectionGroup* theGroup = NULL;
 				theDataConnections->reference_connection_group_uid(uId, &theGroup);
 				if (theGroup)
 				{
@@ -750,7 +750,7 @@ jvx_connections_widget::dz_connect_proc()
 			theDataConnections->number_connections_process(&numP);
 			if (id_select_process_group.id_proc_grp < numP)
 			{
-				IjvxDataConnectionProcess* theProc = NULL;
+				AYF::IjvxDataConnectionProcess* theProc = NULL;
 				JVX_CONNECTION_FEEDBACK_TYPE_DEFINE(fdb)
 					theDataConnections->reference_connection_process(id_select_process_group.id_proc_grp, &theProc);
 				if (theProc)
@@ -775,7 +775,7 @@ jvx_connections_widget::dz_connect_proc()
 			theDataConnections->number_connections_group(&numG);
 			if (id_select_process_group.id_proc_grp < numG)
 			{
-				IjvxDataConnectionGroup* theGroup = NULL;
+				AYF::IjvxDataConnectionGroup* theGroup = NULL;
 				JVX_CONNECTION_FEEDBACK_TYPE_DEFINE(fdb)
 					theDataConnections->reference_connection_group(id_select_process_group.id_proc_grp, &theGroup);
 				if (theGroup)
@@ -822,8 +822,8 @@ jvx_connections_widget::add_master_dz()
 	jvxBitField btf;
 	if (JVX_CHECK_SIZE_SELECTED(id_selected_master.uid_select_masfac))
 	{
-		IjvxConnectionMasterFactory* theMasFac = NULL;
-		IjvxConnectionMaster* theMas = NULL;
+		AYF::IjvxConnectionMasterFactory* theMasFac = NULL;
+		AYF::IjvxConnectionMaster* theMas = NULL;
 		theDataConnections->reference_connection_master_factory_uid(id_selected_master.uid_select_masfac, &theMasFac);
 		if (theMasFac)
 		{
@@ -875,9 +875,9 @@ jvx_connections_widget::add_connector_dz()
 	if (JVX_CHECK_SIZE_SELECTED(id_selected_connector.uid_select_confac))
 	{
 
-		IjvxConnectorFactory* theConFac = NULL;
-		IjvxInputConnectorSelect* theIs = NULL;
-		IjvxOutputConnectorSelect* theOs = NULL;
+		AYF::IjvxConnectorFactory* theConFac = NULL;
+		AYF::IjvxInputConnectorSelect* theIs = NULL;
+		AYF::IjvxOutputConnectorSelect* theOs = NULL;
 		theDataConnections->reference_connection_factory_uid(id_selected_connector.uid_select_confac, &theConFac);
 		if (theConFac)
 		{
@@ -886,8 +886,8 @@ jvx_connections_widget::add_connector_dz()
 				theConFac->reference_input_connector(id_selected_connector.id_select_icon, &theIs);
 				if (theIs)
 				{
-					// IjvxDataConnectionCommon* ref = NULL;
-					IjvxInputConnector* theI = theIs->reference_icon();
+					// AYF::IjvxDataConnectionCommon* ref = NULL;
+					AYF::IjvxInputConnector* theI = theIs->reference_icon();
 					if (theI && (theI->available_to_connect_icon() == JVX_NO_ERROR))
 					{
 						jvxBool alreadythere = false;
@@ -923,7 +923,7 @@ jvx_connections_widget::add_connector_dz()
 				theConFac->reference_output_connector(id_selected_connector.id_select_ocon, &theOs);
 				if (theOs)
 				{
-					IjvxOutputConnector* theO = theOs->reference_ocon();
+					AYF::IjvxOutputConnector* theO = theOs->reference_ocon();
 					if (theO && (theO->available_to_connect_ocon() == JVX_NO_ERROR))
 					{
 						jvxBool alreadythere = false;
@@ -1058,7 +1058,7 @@ jvx_connections_widget::add_masters_dz()
 	theDataConnections->number_connection_master_factories(&numMaF);
 	for (i = 0; i < numMaF; i++)
 	{
-		IjvxConnectionMasterFactory* theMaFac = NULL;
+		AYF::IjvxConnectionMasterFactory* theMaFac = NULL;
 		uId = JVX_SIZE_UNSELECTED;
 		theDataConnections->reference_connection_master_factory(i, &theMaFac, &uId);
 		assert(theMaFac);
@@ -1067,7 +1067,7 @@ jvx_connections_widget::add_masters_dz()
 		theMaFac->number_connector_masters(&numMa);
 		for (j = 0; j < numMa; j++)
 		{
-			IjvxConnectionMaster* theMa = NULL;
+			AYF::IjvxConnectionMaster* theMa = NULL;
 			jvxBool isAvail = false;
 			theMaFac->reference_connector_master(j, &theMa);
 			assert(theMa);
@@ -1114,7 +1114,7 @@ jvx_connections_widget::add_connectors_dz()
 	theDataConnections->number_connection_factories(&numCoF);
 	for (i = 0; i < numCoF; i++)
 	{
-		IjvxConnectorFactory* theCoFac = NULL;
+		AYF::IjvxConnectorFactory* theCoFac = NULL;
 		uId = JVX_SIZE_UNSELECTED;
 		theDataConnections->reference_connection_factory(i, &theCoFac, &uId);
 		assert(theCoFac);
@@ -1125,10 +1125,10 @@ jvx_connections_widget::add_connectors_dz()
 		theCoFac->number_input_connectors(&numIc);
 		for (j = 0; j < numIc; j++)
 		{
-			IjvxInputConnectorSelect* theIcs = NULL;
+			AYF::IjvxInputConnectorSelect* theIcs = NULL;
 			theCoFac->reference_input_connector(j, &theIcs);
 			assert(theIcs);
-			IjvxInputConnector* theIcc = theIcs->reference_icon();
+			AYF::IjvxInputConnector* theIcc = theIcs->reference_icon();
 			if (theIcc && (theIcc->available_to_connect_icon() == JVX_NO_ERROR))
 			{
 				lst_elm_icons newElm;
@@ -1157,11 +1157,11 @@ jvx_connections_widget::add_connectors_dz()
 		theCoFac->number_output_connectors(&numOc);
 		for (j = 0; j < numOc; j++)
 		{
-			IjvxOutputConnectorSelect* theOcs = NULL;
-			IjvxDataConnectionCommon* com = NULL;
+			AYF::IjvxOutputConnectorSelect* theOcs = NULL;
+			AYF::IjvxDataConnectionCommon* com = NULL;
 			theCoFac->reference_output_connector(j, &theOcs);
 			assert(theOcs);
-			IjvxOutputConnector* theOcc = theOcs->reference_ocon();
+			AYF::IjvxOutputConnector* theOcc = theOcs->reference_ocon();
 			if (theOcc && (theOcc->available_to_connect_ocon() == JVX_NO_ERROR))
 			{
 				lst_elm_ocons newElm;
@@ -1280,7 +1280,7 @@ jvxErrorType
 jvx_connections_widget::check_connections_ready(jvxApiString* astr_ready)
 {
 	jvxSize numP = 0;
-	IjvxDataConnectionProcess* theProcess = NULL;
+	AYF::IjvxDataConnectionProcess* theProcess = NULL;
 	jvxApiString descr;
 	jvxErrorType res = JVX_NO_ERROR;
 	

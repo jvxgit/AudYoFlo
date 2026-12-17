@@ -195,7 +195,7 @@ textProcessor_core::produceOutput_c_prepare(onePropertyDefinition& elm)
 		switch (elm.decoderType)
 		{
 		case JVX_PROPERTY_DECODER_PROPERTY_EXTENDER_INTERFACE:
-			elm.tokenType = "IjvxPropertyExtender";
+			elm.tokenType = "AYF::IjvxPropertyExtender";
 			break;
 		}
 		elm.generateConfigFileEntry = false;
@@ -219,7 +219,7 @@ textProcessor_core::produceOutput_c_prepare(onePropertyDefinition& elm)
 		elm.generateConfigFileEntry = false;
 		break;
 	case JVX_PROPERTY_DECODER_LOCAL_TEXT_LOG:
-		elm.tokenType = "IjvxLocalTextLog";
+		elm.tokenType = "AYF::IjvxLocalTextLog";
 		elm.associateExternal = true;
 		elm.installable = true;
 		elm.generateConfigFileEntry = false;
@@ -1797,12 +1797,12 @@ textProcessor_core::produceOutput_c_associate(std::ostream& out, std::ostream& o
 				{
 					out_varAssoc << "// Entry <" << funcSectionName << "> for element <" << propertySectionName << ">." << std::endl;
 					out_varAssoc << "void" << std::endl;
-					out_varAssoc << assocClassName << "::associate__var__" << funcSectionName << "(CjvxProperties* theProps)" << std::endl;
+					out_varAssoc << assocClassName << "::associate__var__" << funcSectionName << "(AYF::CjvxProperties* theProps)" << std::endl;
 					out_varAssoc << "{" << std::endl;
 					out_varAssoc << "\ttheProps->_lock_properties_local();" << std::endl;
 
 					out_varAssoc_h << "// Include this file in the header file of class <" << assocClassName << "> to provide associate and deassociate property functions with local varables." << std::endl;
-					out_varAssoc_h << "void associate__var__" << funcSectionName << "(CjvxProperties * theProps);" << std::endl;
+					out_varAssoc_h << "void associate__var__" << funcSectionName << "(AYF::CjvxProperties * theProps);" << std::endl;
 					isFirstDirectAssociate = false;
 				}
 
@@ -1885,7 +1885,7 @@ textProcessor_core::produceOutput_c_associate(std::ostream& out, std::ostream& o
 				// Association function to provide data from extern
 				if (isFirstAssociate)
 				{
-					out << "\tinline void associate__" << funcSectionName << "(CjvxProperties* theProps, " << std::flush;
+					out << "\tinline void associate__" << funcSectionName << "(AYF::CjvxProperties* theProps, " << std::flush;
 					if (elm.associateNumberEntries)
 					{
 						out << elm.tokenTypeAss << "* ptrExt_" << elm.name << tagExt << ", jvxSize" << " num_" << elm.name  << std::flush;
@@ -1983,11 +1983,11 @@ textProcessor_core::produceOutput_c_deassociate(std::ostream& out, std::ostream&
 				{
 					out_varAssoc << "// Entry <" << funcSectionName << "> for element <" << propertySectionName << ">." << std::endl;
 					out_varAssoc << "void" << std::endl;
-					out_varAssoc << assocClassName << "::deassociate__var__" << funcSectionName << "(CjvxProperties* theProps)" << std::endl;
+					out_varAssoc << assocClassName << "::deassociate__var__" << funcSectionName << "(AYF::CjvxProperties* theProps)" << std::endl;
 					out_varAssoc << "{" << std::endl;
 					out_varAssoc << "\ttheProps->_lock_properties_local();" << std::endl;
 
-					out_varAssoc_h << "void deassociate__var__" << funcSectionName << "(CjvxProperties * theProps);" << std::endl;
+					out_varAssoc_h << "void deassociate__var__" << funcSectionName << "(AYF::CjvxProperties * theProps);" << std::endl;
 					isFirstDirectAssociate = false;
 				}
 
@@ -2038,7 +2038,7 @@ textProcessor_core::produceOutput_c_deassociate(std::ostream& out, std::ostream&
 			{
 				if (isFirstDeassociate)
 				{
-					out << "\tinline void deassociate__" << funcSectionName << "(CjvxProperties* theProps" << std::flush;
+					out << "\tinline void deassociate__" << funcSectionName << "(AYF::CjvxProperties* theProps" << std::flush;
 					isFirstDeassociate = false;
 				}
 
@@ -4042,17 +4042,17 @@ textProcessor_core::generateCode_oneElement_c(onePropertyElement theElm,
 
 		// Register properties
 		streamRegister << "\t// Comment: " << theElm.thePropertySection.comment << std::endl;
-		streamRegister << "\tinline void register__" << funcSectionName << "(CjvxProperties* theProps, const std::string reg_prefix = \"\", jvxBool force_unspecific = false, jvxBool v_register = false)" << std::endl;
+		streamRegister << "\tinline void register__" << funcSectionName << "(AYF::CjvxProperties* theProps, const std::string reg_prefix = \"\", jvxBool force_unspecific = false, jvxBool v_register = false)" << std::endl;
 		streamRegister << "\t{" << std::endl;
 		streamRegister << "\t\t// Register properties with property management system." << std::endl;
 		streamRegister << "\t\tjvxErrorType resL = JVX_NO_ERROR;" << std::endl;
-		streamRegister << "\t\tCjvxProperties::pointerReferences _r;" << std::endl;
-		streamRegister << "\t\tCjvxProperties::callbackReferences _c;" << std::endl ;		
+		streamRegister << "\t\tAYF::CjvxProperties::pointerReferences _r;" << std::endl;
+		streamRegister << "\t\tAYF::CjvxProperties::callbackReferences _c;" << std::endl ;		
 		streamRegister << "\t\ttheProps->_lock_properties_local();" << std::endl << std::endl;
 		lstRegisterFunctions.push_back("register__" + funcSectionName);
 
 		streamUnregister << "\t// Comment: " << theElm.thePropertySection.comment << std::endl;
-		streamUnregister << "\tinline void unregister__" << funcSectionName << "(CjvxProperties* theProps)" << std::endl;
+		streamUnregister << "\tinline void unregister__" << funcSectionName << "(AYF::CjvxProperties* theProps)" << std::endl;
 		streamUnregister << "\t{" << std::endl;
 		streamUnregister << "\t\t// Unregister properties with property management system." << std::endl;
 		streamUnregister << "\t\ttheProps->_lock_properties_local();" << std::endl;
@@ -4060,7 +4060,7 @@ textProcessor_core::generateCode_oneElement_c(onePropertyElement theElm,
 		
 		streamReadConfig << "\t// Comment: " << theElm.thePropertySection.comment << std::endl;
 		streamReadConfig << "\tinline void put_configuration__" << funcSectionName 
-			<< "(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* theReader, jvxHandle* ir, std::vector<std::string>* warnings_properties = nullptr, const std::string* replace_this = nullptr, const std::string* replace_by_this = nullptr" << std::flush;
+			<< "(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, std::vector<std::string>* warnings_properties = nullptr, const std::string* replace_this = nullptr, const std::string* replace_by_this = nullptr" << std::flush;
 		for(auto elm: locPropReturnSelLst)
 		{
 			streamReadConfig << ", std::vector<std::string>* " << elm << " = nullptr" << std::flush;
@@ -4077,7 +4077,7 @@ textProcessor_core::generateCode_oneElement_c(onePropertyElement theElm,
 
 		streamWriteConfig << "\t// Comment: " << theElm.thePropertySection.comment << std::endl;
 		streamWriteConfig << "\tinline void get_configuration__" << funcSectionName << "(jvxCallManagerConfiguration* callConf, "
-			<< "IjvxConfigProcessor* theReader, jvxHandle* ir, const std::string* replace_this = NULL, const std::string* replace_by_this = NULL)" << std::endl;
+			<< "AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, const std::string* replace_this = NULL, const std::string* replace_by_this = NULL)" << std::endl;
 		streamWriteConfig << "\t{" << std::endl;
 		streamWriteConfig << "\t\t// Get configuration to store the property values." << std::endl;
 		streamWriteConfig << "\t\tjvxCBitField whattodo = JVX_PROPERTY_FLAGTAG_OPERATE_DO_NOTHING;" << std::endl;
@@ -4531,7 +4531,7 @@ textProcessor_core::produceOutput_c_AudioPluginIds(
 	out << "#ifdef JVX_WITHPLUGIN_EXTENDER" << std::endl;
 
 	out << "\t// Function to register input and output properties"  << std::endl;
-	out << "\tinline jvxErrorType plugins_extender_register(IjvxPropertyExtenderStreamAudioPlugin* plugExt, IjvxAudioPluginReport* rep)" << std::endl;
+	out << "\tinline jvxErrorType plugins_extender_register(AYF::IjvxPropertyExtenderStreamAudioPlugin* plugExt, AYF::IjvxAudioPluginReport* rep)" << std::endl;
 	out << "\t{" << std::endl;
 	out << "\t\tjvxErrorType res = JVX_NO_ERROR;" << std::endl;
 	out << "\t\tassert(rep);" << std::endl;
@@ -4573,7 +4573,7 @@ textProcessor_core::produceOutput_c_AudioPluginIds(
 	out << std::endl;
 
 	out << "\t// Function to unregister input and output properties" << std::endl;
-	out << "\tinline jvxErrorType plugins_extender_unregister(IjvxPropertyExtenderStreamAudioPlugin* plugExt, IjvxAudioPluginReport* rep)" << std::endl;
+	out << "\tinline jvxErrorType plugins_extender_unregister(AYF::IjvxPropertyExtenderStreamAudioPlugin* plugExt, AYF::IjvxAudioPluginReport* rep)" << std::endl;
 	out << "\t{" << std::endl;
 	out << "\t\tjvxErrorType res = JVX_NO_ERROR;" << std::endl;
 	out << "\t\tassert(rep);" << std::endl;
@@ -4913,10 +4913,10 @@ textProcessor_core::generateCode_c(const std::string& outFilenameH, const std::s
 		osOutFileH << "\t//=================================================" << std::endl;
 		osOutFileH << "\t// Register callbacks" << std::endl;
 		osOutFileH << "\t//=================================================" << std::endl << std::endl;
-		osOutFileH << "\tinline void register_callbacks(CjvxProperties* theProps" << std::flush;		
+		osOutFileH << "\tinline void register_callbacks(AYF::CjvxProperties* theProps" << std::flush;		
 		for (i = 0; i < intermediateStruct.callbacks.size(); i++)
 		{
-			osOutFileH << ", \n\t\tproperty_callback cb_" << std::flush;
+			osOutFileH << ", \n\t\tAYF::property_callback cb_" << std::flush;
 			for (j = 0; j < intermediateStruct.callbacks[i].thePrefix.size(); j++)
 			{
 				osOutFileH << intermediateStruct.callbacks[i].thePrefix[j] << "_" << std::flush;
@@ -4954,7 +4954,7 @@ textProcessor_core::generateCode_c(const std::string& outFilenameH, const std::s
 		osOutFileH << "\t//=================================================" << std::endl;
 		osOutFileH << "\t// Unregister callbacks" << std::endl;
 		osOutFileH << "\t//=================================================" << std::endl << std::endl;
-		osOutFileH << "\tinline void unregister_callbacks(CjvxProperties* theProps, std::vector<std::string>* errMessages = nullptr)" << std::endl;
+		osOutFileH << "\tinline void unregister_callbacks(AYF::CjvxProperties* theProps, std::vector<std::string>* errMessages = nullptr)" << std::endl;
 		osOutFileH << "\t{" << std::endl;
 		osOutFileH << "\t\tjvxErrorType res = JVX_NO_ERROR;" << std::endl;
 		for(i = 0; i < intermediateStruct.callbacks.size(); i++)
@@ -5009,7 +5009,7 @@ textProcessor_core::generateCode_c(const std::string& outFilenameH, const std::s
 
 	// Register properties
 	osOutFileH << "\t// All functions called at once." << std::endl;
-	osOutFileH << "\tinline void register_all(CjvxProperties* theProps, const std::string reg_prefix = \"\", jvxBool force_unspecific = false, jvxBool v_register = false)" << std::endl;
+	osOutFileH << "\tinline void register_all(AYF::CjvxProperties* theProps, const std::string reg_prefix = \"\", jvxBool force_unspecific = false, jvxBool v_register = false)" << std::endl;
 	osOutFileH << "\t{" << std::endl;
 	for(i = 0; i < lstRegisterFunctions.size(); i++)
 	{
@@ -5019,7 +5019,7 @@ textProcessor_core::generateCode_c(const std::string& outFilenameH, const std::s
 
 	// Unregister
 	osOutFileH << "\t// All functions called at once." << std::endl;
-	osOutFileH << "\tinline void unregister_all(CjvxProperties* theProps)" << std::endl;
+	osOutFileH << "\tinline void unregister_all(AYF::CjvxProperties* theProps)" << std::endl;
 	osOutFileH << "\t{" << std::endl;
 	for(i = 0; i < lstRegisterFunctions.size(); i++)
 	{
@@ -5029,7 +5029,7 @@ textProcessor_core::generateCode_c(const std::string& outFilenameH, const std::s
 
 	// Put config
 	osOutFileH << "\t// All functions called at once." << std::endl;
-	osOutFileH << "\tinline void put_configuration_all(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* theReader, jvxHandle* ir, std::vector<std::string>* warnings_properties = nullptr" << std::flush;
+	osOutFileH << "\tinline void put_configuration_all(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, std::vector<std::string>* warnings_properties = nullptr" << std::flush;
 	/*
 	for(auto elmOuter: lstPutConfigFunctionArgs)
 	{
@@ -5067,7 +5067,7 @@ textProcessor_core::generateCode_c(const std::string& outFilenameH, const std::s
 
 	// Get config
 	osOutFileH << "\t// All functions called at once." << std::endl;
-	osOutFileH << "\tinline void get_configuration_all(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* theReader, jvxHandle* ir)" << std::endl;
+	osOutFileH << "\tinline void get_configuration_all(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* theReader, jvxHandle* ir)" << std::endl;
 	osOutFileH << "\t{" << std::endl;
 	for(i = 0; i < lstRegisterFunctions.size(); i++)
 	{

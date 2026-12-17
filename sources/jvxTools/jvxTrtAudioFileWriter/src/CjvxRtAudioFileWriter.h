@@ -5,14 +5,14 @@
 #include "common/CjvxObject.h"
 #include "jvxFileWriter.h"
 
-class CjvxRtAudioFileWriter :	public IjvxRtAudioFileWriter, public CjvxObject, private jvxFileWriter
+class CjvxRtAudioFileWriter :	public AYF::IjvxRtAudioFileWriter, public AYF::CjvxObject, private jvxFileWriter
 {
 protected:
 
 	struct 
 	{
-		IjvxObject* theObj = nullptr;
-		IjvxThreads* theHdl = nullptr;
+		AYF::IjvxObject* theObj = nullptr;
+		AYF::IjvxThreads* theHdl = nullptr;
 	} threads;
 	
 public:
@@ -39,7 +39,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION  postprocess()override;
 
 	//! API: Initialize the objects
-	virtual jvxErrorType JVX_CALLINGCONVENTION  initialize(IjvxHiddenInterface* theHost)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION  initialize(AYF::IjvxHiddenInterface* theHost)override;
 
 	//! API: Terminate the objects, opposite of initialize
 	virtual jvxErrorType JVX_CALLINGCONVENTION  terminate()override;

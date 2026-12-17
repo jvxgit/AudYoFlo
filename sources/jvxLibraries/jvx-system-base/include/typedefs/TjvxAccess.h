@@ -2,15 +2,15 @@
 #define __TJVXACCESS_H__
 
 // Entry functions in DLl objects
-typedef jvxErrorType JVX_CALLINGCONVENTION (*jvxInitObject_tp)(IjvxObject**, IjvxGlobalInstance**, IjvxObject* objTemplate);
-typedef jvxErrorType JVX_CALLINGCONVENTION (*jvxTerminateObject_tp)(IjvxObject*);
+typedef jvxErrorType JVX_CALLINGCONVENTION (*jvxInitObject_tp)(AYF::IjvxObject**, AYF::IjvxGlobalInstance**, AYF::IjvxObject* objTemplate);
+typedef jvxErrorType JVX_CALLINGCONVENTION (*jvxTerminateObject_tp)(AYF::IjvxObject*);
 typedef jvxErrorType JVX_CALLINGCONVENTION (*jvxDllProperties_tp)(jvxBitField*);
 
 #define JVX_OPEN_OBJECT_DLL "jvxInitObject"
 #define JVX_CLOSE_OBJECT_DLL "jvxTerminateObject"
 #define JVX_PROPERTIES_DLL "jvxDllProperties"
 
-JVX_INTERFACE IjvxPackage;
+namespace AYF { JVX_INTERFACE IjvxPackage; }
 
 struct jvxOneComponentModuleWrap
 {
@@ -19,8 +19,8 @@ struct jvxOneComponentModuleWrap
 
 	jvxComponentType tp;
 	jvxBool allowsMultiObjects;
-	IjvxObject* hObject;
-	IjvxGlobalInstance* hGlobInst;
+	AYF::IjvxObject* hObject;
+	AYF::IjvxGlobalInstance* hGlobInst;
 	jvxBitField dllProps;
 	//jvxBool block_state_change;
 
@@ -33,7 +33,7 @@ struct jvxOneComponentModuleWrap
 	{
 		JVX_HMODULE sharedObjectEntry;
 		std::string dllPath;
-		IjvxPackage* packPtr = nullptr;
+		AYF::IjvxPackage* packPtr = nullptr;
 		jvxSize packIdx = JVX_SIZE_UNSELECTED;
 		jvxInitObject_tp funcInit = nullptr;
 		jvxTerminateObject_tp funcTerm = nullptr;
@@ -59,10 +59,10 @@ struct jvxOneComponentModuleWrap
 struct jvxOneComponentModule
 {
 	jvxOneComponentModuleWrap common;
-	IjvxObject* theObj_single;
-	IjvxGlobalInstance* theGlob_single;
+	AYF::IjvxObject* theObj_single;
+	AYF::IjvxGlobalInstance* theGlob_single;
 	int refCount;
-	std::vector<IjvxObject*> leased;
+	std::vector<AYF::IjvxObject*> leased;
 	jvxOneComponentModule()
 	{
 		theObj_single = NULL;

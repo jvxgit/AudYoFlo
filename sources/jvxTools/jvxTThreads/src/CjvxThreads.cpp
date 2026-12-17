@@ -6,11 +6,11 @@
  * Constructor: Set all into uninitialized.
  *///===================================================
 CjvxThreads::CjvxThreads(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_THREADS);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxThreads*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxThreads*>(this));
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 	JVX_THREADS_FORWARD_C_CALLBACK_ASSIGN_D_IC(thread.cbs);
 
@@ -25,7 +25,7 @@ CjvxThreads::~CjvxThreads()
 
 	//! Initialize the module, set size of buffer and strategy
 jvxErrorType 
-CjvxThreads::initialize(IjvxThreads_report* bwdReport, const char* descriptor)
+CjvxThreads::initialize(AYF::IjvxThreads_report* bwdReport, const char* descriptor)
 {
 	rep = bwdReport;
 	if (descriptor)

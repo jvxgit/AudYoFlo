@@ -34,7 +34,7 @@ CjvxQtComponentWidget_socket_slave_dev::~CjvxQtComponentWidget_socket_slave_dev(
 }
 
 void
-CjvxQtComponentWidget_socket_slave_dev::init_submodule(IjvxHost* hostRef)
+CjvxQtComponentWidget_socket_slave_dev::init_submodule(AYF::IjvxHost* hostRef)
 {
 	theHostRef = hostRef;
 	theNetworkW = NULL;
@@ -59,7 +59,7 @@ CjvxQtComponentWidget_socket_slave_dev::updateWindow_periodic()
 }
 
 void
-CjvxQtComponentWidget_socket_slave_dev::start_show(IjvxAccessProperties* propRef, QFrame* placeHere, const char* propPrefix)
+CjvxQtComponentWidget_socket_slave_dev::start_show(AYF::IjvxAccessProperties* propRef, QFrame* placeHere, const char* propPrefix)
 {
 	theNetworkW = new jvxQtSaNetworkSlaveDevice(placeHere);
 

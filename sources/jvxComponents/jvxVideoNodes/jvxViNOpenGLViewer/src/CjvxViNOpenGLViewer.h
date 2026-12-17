@@ -14,7 +14,7 @@
 namespace JVX_PROJECT_NAMESPACE {
 #endif
 
-class CjvxViNOpenGLViewer: public CjvxVideoNodeTpl<CjvxBareNode1io>, 
+class CjvxViNOpenGLViewer: public AYF::CjvxVideoNodeTpl<AYF::CjvxBareNode1io>, 
 #ifdef JVX_USE_GLEW_GLUT
 	public jvxVideoRenderCore_nobc,
 #endif

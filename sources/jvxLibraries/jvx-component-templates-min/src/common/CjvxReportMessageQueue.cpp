@@ -1,5 +1,7 @@
 #include "common/CjvxReportMessageQueue.h"
 
+namespace AYF {
+
 CjvxReportMessageQueue::CjvxReportMessageQueue()
 	{
 		runtime.state = JVX_STATE_NONE;
@@ -152,3 +154,5 @@ CjvxReportMessageQueue::~CjvxReportMessageQueue()
 		JVX_UNLOCK_MUTEX(runtime.safeAccessQueue);
 		return res;
 	}
+
+} // namespace AYF

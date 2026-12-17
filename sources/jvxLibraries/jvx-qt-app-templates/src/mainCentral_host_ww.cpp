@@ -8,7 +8,7 @@ mainCentral_host_ww::mainCentral_host_ww(QWidget* parent): mainCentral_host(pare
 
 // #################################################################
 void
-mainCentral_host_ww::init_submodule(IjvxHost* theHost)
+mainCentral_host_ww::init_submodule(AYF::IjvxHost* theHost)
 {
 	mainCentral_host::init_submodule(theHost);
 	output_failed_setget = true;

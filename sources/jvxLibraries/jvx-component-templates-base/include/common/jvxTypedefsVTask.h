@@ -2,6 +2,8 @@
 #define __JVXTYPEDEFSVTASL_H__
 
 #include "common/CjvxNegotiate.h"
+namespace AYF {
+
 	class CjvxInputConnectorVtask;
 	class CjvxOutputConnectorVtask;
 	JVX_INTERFACE IjvxInputOutputConnectorVtask;
@@ -64,8 +66,8 @@
 		jvxBitField iconsSelected;
 		jvxBitField oconsSelected;
 
-		IjvxConnectionMaster* associatedMaster = nullptr;
-		IjvxDataConnectionCommon* associatedCommon = nullptr;
+		AYF::IjvxConnectionMaster* associatedMaster = nullptr;
+		AYF::IjvxDataConnectionCommon* associatedCommon = nullptr;
 
 		jvxOneConnectorTaskRuntime()
 		{
@@ -74,5 +76,7 @@
 		};
 	};	
 	
+
+} // namespace AYF
 #endif
 	

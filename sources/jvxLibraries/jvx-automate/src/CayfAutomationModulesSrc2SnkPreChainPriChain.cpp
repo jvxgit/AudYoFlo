@@ -12,13 +12,13 @@ namespace CayfAutomationModules
 
 	jvxErrorType
 	CayfAutomationModulesSrc2SnkPreChainPriChain::activate(
-			IjvxReport* report,
-			IjvxHost* host,
+			AYF::IjvxReport* report,
+			AYF::IjvxHost* host,
 			ayfAutoConnect_callbacks* cb,
 			jvxSize purpId,
 			const ayfConnectConfigCpEntrySyncIo& cfgPriChain,
 			const ayfConnectConfigSrc2SnkPreChain& cfgSecChain,
-			CjvxObjectLog* ptrLog)
+			AYF::CjvxObjectLog* ptrLog)
 	{
 		jvxErrorType res = JVX_NO_ERROR; 
 		
@@ -48,10 +48,10 @@ namespace CayfAutomationModules
 
 		jvxErrorType res = JVX_NO_ERROR;
 		jvxSize theDataConnectionDefRule_id = JVX_SIZE_UNSELECTED;
-		IjvxDataConnections* con = nullptr;
+		AYF::IjvxDataConnections* con = nullptr;
 
 		jvxErrorType resC = JVX_NO_ERROR;
-		con = reqInterface<IjvxDataConnections>(refHostRefPtr);
+		con = reqInterface<AYF::IjvxDataConnections>(refHostRefPtr);
 		if (con)
 		{
 			// Get the creation rule!
@@ -106,7 +106,7 @@ namespace CayfAutomationModules
 	}
 
 	jvxErrorType
-	CayfAutomationModulesSrc2SnkPreChainPriChain::pre_run_chain_prepare(IjvxObject* obj_dev, IayfEstablishedProcessesCommon* realizeChainArg)
+	CayfAutomationModulesSrc2SnkPreChainPriChain::pre_run_chain_prepare(AYF::IjvxObject* obj_dev, IayfEstablishedProcessesCommon* realizeChainArg)
 	{
 		jvxErrorType res = JVX_NO_ERROR;
 		ayfConnectConfigCpEntrySyncIoRuntime cpElm(driveSupportNodeChain);
@@ -177,7 +177,7 @@ namespace CayfAutomationModules
 	void
 		CayfAutomationModulesSrc2SnkPreChainPriChain::pre_run_chain_connect(
 			jvxComponentIdentification tp_reg,
-			IjvxDataConnections* con, 
+			AYF::IjvxDataConnections* con, 
 			IayfEstablishedProcessesCommon* sglElmPtr)
 	{
 		IayfEstablishedProcessesSrc2SnkPreChainPriChain& sglElm = castEstablishProcess< IayfEstablishedProcessesSrc2SnkPreChainPriChain>(sglElmPtr);

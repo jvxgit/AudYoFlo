@@ -12,14 +12,14 @@
 
 class CayfATStarter : public CjvxAutomationReportConnect,
 	public CayfAutomationModules::ayfAutoConnect_callbacks,
-	public IjvxProperties, public CjvxProperties, 
-	public IjvxConfiguration,
+	public AYF::IjvxProperties, public AYF::CjvxProperties, 
+	public AYF::IjvxConfiguration,
 	public genATStarter
 {
 protected:
 	
 	jvxSize phoneConnections = 0;
-	IjvxProperties* propsMixerNode = nullptr;
+	AYF::IjvxProperties* propsMixerNode = nullptr;
 
 	// ==========================================================================
 	// Audio input/output and output
@@ -60,11 +60,11 @@ public:
 	// =======================================================================
 	jvxErrorType report_connection_factory_to_be_added(
 		jvxComponentIdentification tp_activated,
-		IjvxConnectorFactory* toadd) override;
+		AYF::IjvxConnectorFactory* toadd) override;
 
 	jvxErrorType report_connection_factory_removed(
 		jvxComponentIdentification tp_activated,
-		IjvxConnectorFactory* toremove) override;
+		AYF::IjvxConnectorFactory* toremove) override;
 
 	//! We define this member function to catch the moment when all configuration has been done! Then, we will try to re-connect
 	jvxErrorType request_command(const CjvxReportCommandRequest& request) override;
@@ -74,7 +74,7 @@ public:
 	// =====================================================================
 	jvxErrorType adapt_single_property_on_event(jvxSize purposeId,
 		const std::string& nmChain, const std::string& modName,
-		const std::string& description, jvxReportCommandRequest req, IjvxProperties* props) override;
+		const std::string& description, jvxReportCommandRequest req, AYF::IjvxProperties* props) override;
 
 	//! Callback to allow trigger of autoconnection rule. Purpose ID provides the ID as installed, tpIdTrigger allows to filter upon which component to act.
 	jvxErrorType allow_master_connect(jvxSize purposeId, jvxComponentIdentification tpIdTrigger) override;
@@ -85,11 +85,11 @@ public:
 	jvxErrorType request_hidden_interface(jvxInterfaceType tp, jvxHandle** hdl)override;
 	jvxErrorType return_hidden_interface(jvxInterfaceType tp, jvxHandle* hdl)override;
 
-	jvxErrorType put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor,
+	jvxErrorType put_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename = "", jvxInt32 lineno = -1) override;
 
 	jvxErrorType get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
 
 };
 

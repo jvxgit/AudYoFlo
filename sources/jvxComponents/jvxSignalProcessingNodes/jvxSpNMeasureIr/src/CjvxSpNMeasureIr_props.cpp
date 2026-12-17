@@ -95,7 +95,7 @@ CjvxSpNMeasureIr::reconstruct_properties(jvxSize selMeasuresNew, jvxBool trigger
 	{
 		jvxCBitField prio = 0;
 		jvx_bitZSet(prio, JVX_REPORT_REQUEST_UPDATE_PROPERTY_VIEWER_FULL_SHIFT);
-		CjvxObject::_report_command_request(prio);
+		AYF::CjvxObject::_report_command_request(prio);
 	}
 }
 
@@ -503,10 +503,10 @@ void
 CjvxSpNMeasureIr::read_result(const std::string fName, jvxBool& updateUi)
 {
 	oneMeasurementResult oneResult;
-	IjvxRtAudioFileReader* theReader = NULL;
-	IjvxConfigProcessor* confHdl = NULL;
-	IjvxObject* confObj = NULL;
-	IjvxObject* readObj = NULL;
+	AYF::IjvxRtAudioFileReader* theReader = NULL;
+	AYF::IjvxConfigProcessor* confHdl = NULL;
+	AYF::IjvxObject* confObj = NULL;
+	AYF::IjvxObject* readObj = NULL;
 
 	_common_set.theToolsHost->reference_tool(JVX_COMPONENT_CONFIG_PROCESSOR, &confObj, 0, NULL);
 	if (confObj)

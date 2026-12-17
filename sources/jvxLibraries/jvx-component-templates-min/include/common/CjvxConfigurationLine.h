@@ -3,6 +3,8 @@
 
 #include "jvx-helpers.h"
 
+namespace AYF {
+
 class CjvxConfigurationLine
 {
 protected:
@@ -67,13 +69,15 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION _remove_line(const jvxComponentIdentification& tp_master);
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION _report_property_was_set(const jvxComponentIdentification& tp_master, jvxPropertyCategoryType cat, jvxSize propIdx,
-		IjvxHost* theHost, jvxBool onlyContent, const jvxComponentIdentification& tpTo);
+		AYF::IjvxHost* theHost, jvxBool onlyContent, const jvxComponentIdentification& tpTo);
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION _refresh_all(IjvxHost* theHost);
+	virtual jvxErrorType JVX_CALLINGCONVENTION _refresh_all(AYF::IjvxHost* theHost);
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION _updateAllAfterStateChanged(jvxComponentIdentification tp, jvxState newState, IjvxHost* theHost);
+	virtual jvxErrorType JVX_CALLINGCONVENTION _updateAllAfterStateChanged(jvxComponentIdentification tp, jvxState newState, AYF::IjvxHost* theHost);
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION _remove_all_lines();
 };
 
+
+} // namespace AYF
 #endif

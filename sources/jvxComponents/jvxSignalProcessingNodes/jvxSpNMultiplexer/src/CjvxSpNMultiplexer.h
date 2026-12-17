@@ -33,9 +33,9 @@
 
 #define JVX_SPN_MULTIPLEXER_MAX_CONNECTORS 128
 
-class CjvxSpNMultiplexer : public CjvxBareNode1ioRearrange,
-	public CjvxSingleConnector_report<CjvxSingleOutputConnector>,
-	public CjvxSingleConnectorTransfer_report<CjvxSingleOutputConnector>,
+class CjvxSpNMultiplexer : public AYF::CjvxBareNode1ioRearrange,
+	public AYF::CjvxSingleConnector_report<AYF::CjvxSingleOutputConnector>,
+	public AYF::CjvxSingleConnectorTransfer_report<AYF::CjvxSingleOutputConnector>,
 	public genMultiplexer_node
 {
 protected:
@@ -100,40 +100,40 @@ public:
 	// Chain iterator: there is one "next" element for each connected output connector
 	// ===================================================================================
 	jvxErrorType number_next(jvxSize* num) override;
-	jvxErrorType reference_next_handle(jvxSize idx, IjvxConnectionIterator** next, jvxApiString* nmOcon = nullptr, jvxApiString* nmIcon = nullptr) override;
+	jvxErrorType reference_next_handle(jvxSize idx, AYF::IjvxConnectionIterator** next, jvxApiString* nmOcon = nullptr, jvxApiString* nmIcon = nullptr) override;
 
 	// ===================================================================================
 	// Callbacks output connectors
 	// ===================================================================================
-	jvxErrorType report_selected_connector(CjvxSingleOutputConnector* oconn) override;
-	jvxErrorType report_test_connector(CjvxSingleOutputConnector* oconn JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
-	void request_unique_id_start(CjvxSingleOutputConnector* oconn, jvxSize* uId) override;
-	jvxErrorType report_started_connector(CjvxSingleOutputConnector* oconn) override;
-	jvxErrorType report_stopped_connector(CjvxSingleOutputConnector* oconn) override;
-	void release_unique_id_stop(CjvxSingleOutputConnector* oconn, jvxSize uId) override;
-	jvxErrorType report_unselected_connector(CjvxSingleOutputConnector* oconn) override;
-	void report_process_buffers(CjvxSingleOutputConnector* oconn, jvxLinkDataDescriptor& datThisConnector, jvxSize idx_stage) override;
+	jvxErrorType report_selected_connector(AYF::CjvxSingleOutputConnector* oconn) override;
+	jvxErrorType report_test_connector(AYF::CjvxSingleOutputConnector* oconn JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
+	void request_unique_id_start(AYF::CjvxSingleOutputConnector* oconn, jvxSize* uId) override;
+	jvxErrorType report_started_connector(AYF::CjvxSingleOutputConnector* oconn) override;
+	jvxErrorType report_stopped_connector(AYF::CjvxSingleOutputConnector* oconn) override;
+	void release_unique_id_stop(AYF::CjvxSingleOutputConnector* oconn, jvxSize uId) override;
+	jvxErrorType report_unselected_connector(AYF::CjvxSingleOutputConnector* oconn) override;
+	void report_process_buffers(AYF::CjvxSingleOutputConnector* oconn, jvxLinkDataDescriptor& datThisConnector, jvxSize idx_stage) override;
 
 	//! All transfers arriving at one of the output connectors from the successor end up here
-	jvxErrorType report_transfer_connector(CjvxSingleOutputConnector* oconn, jvxLinkDataTransferType tp, jvxHandle* data JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
+	jvxErrorType report_transfer_connector(AYF::CjvxSingleOutputConnector* oconn, jvxLinkDataTransferType tp, jvxHandle* data JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 
 	// ===================================================================================
 	// Configuration
 	// ===================================================================================
 	jvxErrorType put_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename,
 		jvxInt32 lineno) override;
 
 	jvxErrorType get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections) override;
 
 	JVX_PROPERTIES_FORWARD_C_CALLBACK_DECLARE(set_config);
 
 	//! Entry for the output connectors: check if a connector can currently be involved in a connection
-	jvxErrorType check_output_connector_available(CjvxSpNMultiplexerOutputConnector* oconn, IjvxDataConnectionCommon* ass_connection_common);
+	jvxErrorType check_output_connector_available(CjvxSpNMultiplexerOutputConnector* oconn, AYF::IjvxDataConnectionCommon* ass_connection_common);
 
 protected:
 

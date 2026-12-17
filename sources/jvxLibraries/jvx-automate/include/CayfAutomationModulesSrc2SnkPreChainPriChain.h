@@ -22,13 +22,13 @@ namespace CayfAutomationModules
 
 		CayfAutomationModulesSrc2SnkPreChainPriChain();
 
-		jvxErrorType activate(IjvxReport* report,
-			IjvxHost* host,
+		jvxErrorType activate(AYF::IjvxReport* report,
+			AYF::IjvxHost* host,
 			ayfAutoConnect_callbacks* cb,
 			jvxSize purpId,
 			const ayfConnectConfigCpEntrySyncIo& cfgPriChain,
 			const ayfConnectConfigSrc2SnkPreChain& cfgSecChain,
-			CjvxObjectLog* ptrLog = nullptr);
+			AYF::CjvxObjectLog* ptrLog = nullptr);
 
 		// void try_connect(jvxComponentIdentification tp_reg, jvxBool& fullyEstablished)override;
 
@@ -37,10 +37,10 @@ namespace CayfAutomationModules
 		IayfEstablishedProcessesCommon* allocate_chain_realization()override;
 		void deallocate_chain_realization(IayfEstablishedProcessesCommon*)override;
 		void pre_run_chain_connect(jvxComponentIdentification tp_reg,
-			IjvxDataConnections* con, IayfEstablishedProcessesCommon* realizeChain) override;
+			AYF::IjvxDataConnections* con, IayfEstablishedProcessesCommon* realizeChain) override;
 
 		// void deallocate_chain_realization(IayfEstablishedProcessesCommon* deleteMe)override; <- take from base class
-		jvxErrorType pre_run_chain_prepare(IjvxObject* obj_dev, IayfEstablishedProcessesCommon* realizeChain) override;
+		jvxErrorType pre_run_chain_prepare(AYF::IjvxObject* obj_dev, IayfEstablishedProcessesCommon* realizeChain) override;
 		jvxErrorType post_run_chain_prepare(IayfEstablishedProcessesCommon* realizeChain) override;
 		void deriveArguments(ayfConnectDerivedSrc2Snk& derivedArgs, const jvxComponentIdentification& tp_activated,
 			IayfEstablishedProcessesCommon* sglElmPtr) override;

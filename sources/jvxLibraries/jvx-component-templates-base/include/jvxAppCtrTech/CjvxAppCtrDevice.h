@@ -9,10 +9,12 @@
 
 #include "pcg_CjvxAppCtrDevice_pcg.h"
 
-class CjvxApplicationControllerDevice: public IjvxDevice, public CjvxDevice, public CjvxObject, 
-	public IjvxProperties, public CjvxProperties, 
-	public IjvxSequencerControl, public CjvxSequencerControl, 
-	public IjvxConfiguration, public CjvxApplicationControllerDevice_genpcg
+namespace AYF {
+
+class CjvxApplicationControllerDevice: public AYF::IjvxDevice, public CjvxDevice, public CjvxObject, 
+	public AYF::IjvxProperties, public CjvxProperties, 
+	public AYF::IjvxSequencerControl, public CjvxSequencerControl, 
+	public AYF::IjvxConfiguration, public CjvxApplicationControllerDevice_genpcg
 {
 protected:
 
@@ -46,14 +48,14 @@ public:
 
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION  put_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe,
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename, jvxInt32 lineno )override
 	{
 		return(JVX_ERROR_UNSUPPORTED);
 	};
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION  get_configuration(jvxCallManagerConfiguration* callMan, 
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)override
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)override
 	{
 		return(JVX_ERROR_UNSUPPORTED);
 	};
@@ -77,4 +79,6 @@ public:
 
 };
 
+
+} // namespace AYF
 #endif

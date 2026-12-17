@@ -11,7 +11,7 @@ ayfHrtfDispenser::~ayfHrtfDispenser()
 }
 
 // ==============================================================================
-// IjvxPropertyExtender
+// AYF::IjvxPropertyExtender
 // ==============================================================================
 
 jvxErrorType ayfHrtfDispenser::supports_prop_extender_type(jvxPropertyExtenderType tp)
@@ -30,7 +30,7 @@ ayfHrtfDispenser::prop_extender_specialization(jvxHandle** prop_extender, jvxPro
 	{
 		if (tp == jvxPropertyExtenderType::JVX_PROPERTY_EXTENDER_HRTF_DISPENSER)
 		{
-			*prop_extender = static_cast<IjvxPropertyExtenderHrtfDispenser*>(this);
+			*prop_extender = static_cast<AYF::IjvxPropertyExtenderHrtfDispenser*>(this);
 			return JVX_NO_ERROR;
 		}
 		return JVX_ERROR_INVALID_SETTING;
@@ -532,7 +532,7 @@ jvxErrorType oneSofaDataBase::open(jvxSize samplerate)
 
 
 jvxErrorType 
-ayfHrtfDispenser::register_change_listener(IjvxPropertyExtenderHrtfDispenser_report* ref)
+ayfHrtfDispenser::register_change_listener(AYF::IjvxPropertyExtenderHrtfDispenser_report* ref)
 {
 	for (auto elm : registeredListeners)
 	{
@@ -548,7 +548,7 @@ ayfHrtfDispenser::register_change_listener(IjvxPropertyExtenderHrtfDispenser_rep
 }
 
 jvxErrorType
-ayfHrtfDispenser::unregister_change_listener(IjvxPropertyExtenderHrtfDispenser_report* ref)
+ayfHrtfDispenser::unregister_change_listener(AYF::IjvxPropertyExtenderHrtfDispenser_report* ref)
 {
 	auto elm = registeredListeners.begin();
 	for (; elm != registeredListeners.end(); elm++)

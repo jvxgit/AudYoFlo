@@ -14,7 +14,7 @@ CjvxConsoleHost_be_drivehost::terminateHost()
 		// Stop main central widget
 		//subWidgets.main.theWidget->inform_about_to_shutdown();
 
-		(static_cast<IjvxObject*>(this->involvedComponents.theHost.hHost))->state(&theState);
+		(static_cast<AYF::IjvxObject*>(this->involvedComponents.theHost.hHost))->state(&theState);
 		//this->involvedComponents.theHost.hHost->state(&theState);
 
 		assert(theState > JVX_STATE_INIT);

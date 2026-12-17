@@ -71,14 +71,14 @@ public:
 	CjvxConnectionDropzone();
 
 	jvxErrorType connect_process_from_dropzone(
-		IjvxDataConnections* allConnections, IjvxDataConnectionProcess* theProc
+		AYF::IjvxDataConnections* allConnections, AYF::IjvxDataConnectionProcess* theProc
 		JVX_CONNECTION_FEEDBACK_TYPE_A(fdb));
 
 	jvxErrorType connect_group_from_dropzone(
-		IjvxDataConnections* allConnections, IjvxDataConnectionGroup* theGroup
+		AYF::IjvxDataConnections* allConnections, AYF::IjvxDataConnectionGroup* theGroup
 		JVX_CONNECTION_FEEDBACK_TYPE_A(fdb));
 
-	void jvx_cleanup_candidates_dropzone(IjvxDataConnections* allConnections);
+	void jvx_cleanup_candidates_dropzone(AYF::IjvxDataConnections* allConnections);
 
 	void jvx_reset_dropzone();
 

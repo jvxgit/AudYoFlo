@@ -6,9 +6,11 @@
 
 // CjvxAudioPWireDevice
 
+namespace AYF {
+
 template <class T> class CjvxMixedDevicesAudioTechnology :
 	public CjvxTemplateTechnologyVD<T>, 
-	public IjvxConfiguration
+	public AYF::IjvxConfiguration
 {
 public:
 	JVX_CALLINGCONVENTION CjvxMixedDevicesAudioTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
@@ -72,7 +74,7 @@ public:
 
 	// void local_init(CjvxAudioPWireDevice* newDevice, jvxBool actAsProxy_init) override;
 
-	virtual jvxErrorType request_device(jvxSize idx, IjvxDevice** dev, jvxCBitField requestFlags)override
+	virtual jvxErrorType request_device(jvxSize idx, AYF::IjvxDevice** dev, jvxCBitField requestFlags)override
 	{
 		jvxSize numDevicesBefore = 0;
 		this->number_devices(&numDevicesBefore);
@@ -94,7 +96,7 @@ public:
 		return res;
 	};
 
-	virtual jvxErrorType return_device(IjvxDevice* dev)override
+	virtual jvxErrorType return_device(AYF::IjvxDevice* dev)override
 	{
 		jvxSize numDevicesBefore = 0;
 		this->number_devices(&numDevicesBefore);
@@ -119,7 +121,7 @@ public:
 	// ====================================================================
 
 	jvxErrorType put_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe,
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename = "", jvxInt32 lineno = -1)override
 	{
 		std::vector<std::string> warnings;
@@ -131,7 +133,7 @@ public:
 	};
 
 	jvxErrorType get_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)override
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)override
 	{
 		this->_get_configuration_active(callConf, processor, sectionWhereToAddAllSubsections);
 		return JVX_NO_ERROR;
@@ -152,4 +154,6 @@ public:
 #include "codeFragments/simplify/jvxInterfaceReference_simplify.h"
 };
 
+
+} // namespace AYF
 #endif

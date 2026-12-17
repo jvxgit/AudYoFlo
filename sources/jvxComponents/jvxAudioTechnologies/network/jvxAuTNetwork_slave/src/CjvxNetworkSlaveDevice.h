@@ -77,10 +77,10 @@ namespace JVX_PROJECT_NAMESPACE {
 
 class CjvxNetworkSlaveTechnology;
 
-class CjvxNetworkSlaveDevice: public CjvxAudioDevice, 
+class CjvxNetworkSlaveDevice: public AYF::CjvxAudioDevice, 
 	public HjvxDataLogger, public HjvxDataLogger_Otf,
 	public IjvxDataLogger_Otf_report, 
-	public IjvxEventLoop_backend,
+	public AYF::IjvxEventLoop_backend,
 	public CjvxComponentTempConfig,
 	public genNetworkSlave_device
 {
@@ -253,16 +253,16 @@ private:
 
 	struct
 	{
-		IjvxToolsHost* theToolsHost;
-		IjvxObject* theDataLogger_obj;
-		IjvxDataLogger* theDataLogger_hdl;
+		AYF::IjvxToolsHost* theToolsHost;
+		AYF::IjvxObject* theDataLogger_obj;
+		AYF::IjvxDataLogger* theDataLogger_hdl;
 		jvxByte** fldWrite_rawaudio;
 		jvxSize* idxWrite_rawaudio;
 		jvxByte* fldWrite_timing;
 		jvxSize idxWrite_timing;
 	} dataLogging;
 
-	IjvxEventLoop* theEventLoop;
+	AYF::IjvxEventLoop* theEventLoop;
 	jvxBool forceDown;
 	jvxBool connectionEstablished;
 public:
@@ -270,7 +270,7 @@ public:
 	CjvxNetworkSlaveDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE);
 	~CjvxNetworkSlaveDevice();
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* theOwner)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* theOwner)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION unselect()override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION activate()override;
@@ -282,12 +282,12 @@ public:
 		const jvx::propertyAddress::IjvxPropertyAddress& ident,
 		const jvx::propertyDetail::CjvxTranferDetail& trans)override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 								     jvxHandle* sectionToContainAllSubsectionsForMe, 
 								     const char* filename = "",
 								     jvxInt32 lineno = -1)override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 								     jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION is_ready(jvxBool* suc, jvxApiString* reasonIfNot)override;
@@ -334,8 +334,8 @@ public:
 
 	// ===================================================================================
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_register_be_commandline(IjvxCommandLine* comLine)override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_readout_be_commandline(IjvxCommandLine* comLine) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_register_be_commandline(AYF::IjvxCommandLine* comLine)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_readout_be_commandline(AYF::IjvxCommandLine* comLine) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION process_event(TjvxEventLoopElement* theQueueElement) override;
 
 	virtual jvxErrorType test_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb)) override;

@@ -3,11 +3,13 @@
 
 #include "jvx.h"
 
+namespace AYF {
+
 JVX_INTERFACE IjvxDevice_report
 {
 public:
 	virtual ~IjvxDevice_report() {};
-	virtual jvxErrorType JVX_CALLINGCONVENTION on_device_caps_changed(IjvxDevice* dev) = 0;
+	virtual jvxErrorType JVX_CALLINGCONVENTION on_device_caps_changed(AYF::IjvxDevice* dev) = 0;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION config_device_set(jvxSize subslotid, const char* txt = nullptr) = 0;
 	virtual jvxErrorType JVX_CALLINGCONVENTION config_device_get(jvxSize subslotid, jvxApiString* astr) = 0;
@@ -33,4 +35,6 @@ public:
 	jvxErrorType _capabilities_device(jvxDeviceCapabilities& caps);
 };
 
+
+} // namespace AYF
 #endif

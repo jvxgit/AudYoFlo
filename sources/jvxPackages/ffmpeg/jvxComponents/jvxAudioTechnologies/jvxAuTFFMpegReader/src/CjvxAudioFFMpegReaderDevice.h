@@ -20,7 +20,7 @@ enum class processingState
 class CjvxAudioFFMpegReaderTechnology;
 
 class CjvxAudioFFMpegReaderDevice :
-	public CjvxAudioDevice,
+	public AYF::CjvxAudioDevice,
     public genFFMpegReader_device
 {
 	friend class CjvxAudioFFMpegReaderTechnology;
@@ -58,7 +58,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION stop()override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION postprocess()override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION deactivate()override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* owner)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* owner)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION unselect()override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION set_property(
@@ -67,15 +67,15 @@ public:
 		const jvx::propertyAddress::IjvxPropertyAddress& ident,
 		const jvx::propertyDetail::CjvxTranferDetail& trans)override;
 
-	// Interface IjvxConfiguration
+	// Interface AYF::IjvxConfiguration
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(
 		jvxCallManagerConfiguration* callConf, 
-		IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe, 
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe, 
 		const char* filename = "", jvxInt32 lineno = -1 )override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(
 		jvxCallManagerConfiguration* callConf, 
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)override;
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	// ===================================================================================
 	// New linkdata connection interface

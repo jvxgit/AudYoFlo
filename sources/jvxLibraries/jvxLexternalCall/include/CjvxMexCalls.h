@@ -10,7 +10,7 @@
  * Class to encapsulate mexcall functoionality for integration in various classes
  *///===============================================================================
 
-class CjvxMexCalls: public IjvxExternalCallTarget, public CjvxMexCallsProfiler
+class CjvxMexCalls: public AYF::IjvxExternalCallTarget, public CjvxMexCallsProfiler
 {
 
 private:
@@ -25,7 +25,7 @@ public:
 
 	~CjvxMexCalls();
 
-	jvxErrorType select(IjvxHiddenInterface* theHost, CjvxProperties* theProps, const char* c_postfix = "", const char* component_specified = NULL);
+	jvxErrorType select(AYF::IjvxHiddenInterface* theHost, AYF::CjvxProperties* theProps, const char* c_postfix = "", const char* component_specified = NULL);
 
 	jvxErrorType unselect();
 
@@ -34,10 +34,10 @@ public:
 	jvxErrorType deactivate();
 	
 	jvxErrorType put_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor, jvxState theState, jvxHandle* sectionToContainAllSubsectionsForMe,
+		AYF::IjvxConfigProcessor* processor, jvxState theState, jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename, jvxInt32 lineno );
 	
-	jvxErrorType get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections);
+	jvxErrorType get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections);
 
 	jvxErrorType prepare();
 	
@@ -78,39 +78,39 @@ public:
 #define JVX_MEXCALL_DEFINE_COMPONENT_NAME std::string _theExtCallObjectName;
 
 #define JVX_MEXCALL_SELECT_SIMPLE(classname, baseclassname) \
-	jvxErrorType classname::select(IjvxObject* theOwner) \
+	jvxErrorType classname::select(AYF::IjvxObject* theOwner) \
 	{ \
 		jvxErrorType res = JVX_NO_ERROR; \
 		res = baseclassname::select(theOwner); \
 		if(res == JVX_NO_ERROR) \
 		{ \
-			res = CjvxMexCalls::select(_common_set.theHostRef, static_cast<CjvxProperties*>(this), "", #classname); \
+			res = CjvxMexCalls::select(_common_set.theHostRef, static_cast<AYF::CjvxProperties*>(this), "", #classname); \
 		} \
 		return(res); \
 	}
 
 #define JVX_MEXCALL_SELECT(classname, baseclassname, compNameStr) \
-	jvxErrorType classname::select(IjvxObject* theOwner) \
+	jvxErrorType classname::select(AYF::IjvxObject* theOwner) \
 	{ \
 		jvxErrorType res = JVX_NO_ERROR; \
 		res = baseclassname::select(theOwner); \
 		if(res == JVX_NO_ERROR) \
 		{ \
-			res = CjvxMexCalls::select(_common_set_min.theHostRef, static_cast<CjvxProperties*>(this), "", compNameStr.c_str()); \
+			res = CjvxMexCalls::select(_common_set_min.theHostRef, static_cast<AYF::CjvxProperties*>(this), "", compNameStr.c_str()); \
 		} \
 		return(res); \
 	}
 
 #define JVX_MEXCALL_SELECT_REGISTER(classname, baseclassname, compNameStr) \
-	jvxErrorType classname::select(IjvxObject* theOwner) \
+	jvxErrorType classname::select(AYF::IjvxObject* theOwner) \
 	{ \
 		jvxErrorType res = JVX_NO_ERROR; \
 		res = baseclassname::select(theOwner); \
 		if(res == JVX_NO_ERROR) \
 		{ \
 			requestExternalCallHandle(_common_set_min.theHostRef, &_theExtCallHandler); \
-			initExternalCallhandler(_theExtCallHandler, static_cast<IjvxExternalCallTarget*>(this), compNameStr); \
-			res = CjvxMexCalls::select(_common_set_min.theHostRef, static_cast<CjvxProperties*>(this), "", compNameStr.c_str()); \
+			initExternalCallhandler(_theExtCallHandler, static_cast<AYF::IjvxExternalCallTarget*>(this), compNameStr); \
+			res = CjvxMexCalls::select(_common_set_min.theHostRef, static_cast<AYF::CjvxProperties*>(this), "", compNameStr.c_str()); \
 		} \
 		return(res); \
 	}
@@ -246,7 +246,7 @@ public:
 	} 
 
 #define JVX_MEXCALL_PUT_CONFIGURATION(classname, baseclassname) jvxErrorType \
-	classname::put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor, \
+	classname::put_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor, \
 		jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename,jvxInt32 lineno) \
 	{ \
 		std::vector<std::string> warnings; \
@@ -258,7 +258,7 @@ public:
 	}
 
 #define JVX_MEXCALL_PUT_CONFIGURATION_NO_BASE(classname) jvxErrorType \
-	classname::put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor, \
+	classname::put_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor, \
 		jvxHandle* sectionToContainAllSubsectionsForMe,const char* filename,jvxInt32 lineno) \
 	{ \
 		jvxErrorType res = JVX_NO_ERROR; \
@@ -269,7 +269,7 @@ public:
 	}
 
 #define JVX_MEXCALL_GET_CONFIGURATION(classname, baseclassname) jvxErrorType \
-	classname::get_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor, jvxHandle* sectionToWriteTo ) \
+	classname::get_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor, jvxHandle* sectionToWriteTo ) \
 	{ \
 		std::vector<std::string> warnings; \
 		jvxErrorType res =  baseclassname::get_configuration(callMan, processor, sectionToWriteTo); \
@@ -280,7 +280,7 @@ public:
 	}
 
 #define JVX_MEXCALL_GET_CONFIGURATION_NO_BASE(classname) jvxErrorType \
-	classname::get_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor, \
+	classname::get_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor, \
 		jvxHandle* sectionWhereToAddAllSubsections) \
 	{ \
 		jvxErrorType res = JVX_NO_ERROR; \

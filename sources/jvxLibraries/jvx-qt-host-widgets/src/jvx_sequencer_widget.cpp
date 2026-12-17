@@ -8,7 +8,7 @@ JVX_QT_WIDGET_INIT_DEFINE(IjvxQtSequencerWidget, jvxQtSequencerWidget, jvx_seque
 JVX_QT_WIDGET_TERMINATE_DEFINE(IjvxQtSequencerWidget, jvxQtSequencerWidget)
 
 void 
-jvx_sequencer_widget::init(IjvxHost* theHost, jvxCBitField mode, jvxHandle* specPtr, IjvxQtSpecificWidget_report* bwd)
+jvx_sequencer_widget::init(AYF::IjvxHost* theHost, jvxCBitField mode, jvxHandle* specPtr, AYF::IjvxQtSpecificWidget_report* bwd)
 {
 	jvxSize i;
 	QStringList lst;
@@ -128,7 +128,7 @@ jvx_sequencer_widget::update_window_periodic()
 
 //=========================================================================
 void
-jvx_sequencer_widget::set_control_ref(IjvxMainWindowControl* cntrl, IjvxQtSequencerWidget_report* theSeq)
+jvx_sequencer_widget::set_control_ref(AYF::IjvxMainWindowControl* cntrl, IjvxQtSequencerWidget_report* theSeq)
 {
 	theControl = cntrl;
 	theSeqRep = theSeq;
@@ -1035,7 +1035,7 @@ jvx_sequencer_widget::control_start_process(jvxSize period_msec, jvxSize granula
 	runtime.firstError = "";
 
 	JVX_GET_TICKCOUNT_US_SETREF(&others.tStamp);
-	res = theSequencer->run_process(static_cast<IjvxSequencer_report*>(this), (jvxCBitField)-1, granularity_state_report);
+	res = theSequencer->run_process(static_cast<AYF::IjvxSequencer_report*>(this), (jvxCBitField)-1, granularity_state_report);
 	
 	start_timer(period_msec);
 

@@ -1,5 +1,7 @@
 #include "common/CjvxTechnology.h"
 
+namespace AYF {
+
 CjvxTechnology::CjvxTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
@@ -112,7 +114,7 @@ CjvxTechnology::_module_name_device(jvxSize idx, jvxApiString* fldStr)
 }
 
 jvxErrorType
-CjvxTechnology::_request_device(jvxSize idx, IjvxDevice** hdl_onreturn, jvxCBitField requestReferenceProxy)
+CjvxTechnology::_request_device(jvxSize idx, AYF::IjvxDevice** hdl_onreturn, jvxCBitField requestReferenceProxy)
 {
 	jvxErrorType res = JVX_ERROR_WRONG_STATE;
 	if (_common_set_min.theState == JVX_STATE_ACTIVE)
@@ -136,7 +138,7 @@ CjvxTechnology::_request_device(jvxSize idx, IjvxDevice** hdl_onreturn, jvxCBitF
 }
 
 jvxErrorType
-CjvxTechnology::_ident_device(jvxSize* idx, IjvxDevice* dev)
+CjvxTechnology::_ident_device(jvxSize* idx, AYF::IjvxDevice* dev)
 {
 	jvxSize id = JVX_SIZE_UNSELECTED;
 
@@ -164,7 +166,7 @@ CjvxTechnology::_ident_device(jvxSize* idx, IjvxDevice* dev)
 };
 
 jvxErrorType
-CjvxTechnology::_return_device(IjvxDevice* dev)
+CjvxTechnology::_return_device(AYF::IjvxDevice* dev)
 {
 	if (_common_set_min.theState == JVX_STATE_ACTIVE)
 	{
@@ -264,9 +266,9 @@ CjvxTechnology::_status_device(jvxSize idx, jvxState* stat)
 	return(res);
 }
 jvxErrorType
-CjvxTechnology::on_device_caps_changed(IjvxDevice* dev)
+CjvxTechnology::on_device_caps_changed(AYF::IjvxDevice* dev)
 {
-	IjvxReport* rep = reqInterface<IjvxReport>(_common_set_min.theHostRef);
+	AYF::IjvxReport* rep = reqInterface<AYF::IjvxReport>(_common_set_min.theHostRef);
 	if (rep)
 	{
 		
@@ -327,3 +329,5 @@ CjvxTechnology::config_device_get(jvxSize subslotid, jvxApiString* astr)
 	
 	return res;
 }
+
+} // namespace AYF

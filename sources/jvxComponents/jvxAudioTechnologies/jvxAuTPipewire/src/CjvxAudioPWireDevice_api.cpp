@@ -154,7 +154,7 @@ CjvxAudioPWireDevice::deactivate_device_api()
 jvxErrorType
 CjvxAudioPWireDevice::try_match_settings_backward_ocon(jvxLinkDataDescriptor *ld_con JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
-    JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<IjvxObject *>(this),
+    JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<AYF::IjvxObject *>(this),
                                                    _common_set_io_common.descriptor.c_str(), "Entering CjvxAudioPWireDevice default output connector");
 
     std::list<std::string> modProps;
@@ -190,6 +190,6 @@ CjvxAudioPWireDevice::try_match_settings_backward_ocon(jvxLinkDataDescriptor *ld
                                            &_common_set_ocon.theData_out);
     }
 
-    return CjvxMixDevicesAudioDevice<CjvxAudioPWireDevice>::try_match_settings_backward_ocon(ld_con JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+    return AYF::CjvxMixDevicesAudioDevice<CjvxAudioPWireDevice>::try_match_settings_backward_ocon(ld_con JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 }
 

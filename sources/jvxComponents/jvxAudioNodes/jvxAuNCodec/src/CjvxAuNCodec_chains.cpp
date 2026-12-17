@@ -5,7 +5,7 @@ CjvxAuNCodec::connect_connect_icon(jvxLinkDataDescriptor* theData JVX_CONNECTION
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxErrorType resL = JVX_NO_ERROR;
-	res = CjvxAudioNode::connect_connect_icon(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	res = AYF::CjvxAudioNode::connect_connect_icon(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		mainModuleConnected = true;
@@ -37,7 +37,7 @@ CjvxAuNCodec::disconnect_connect_icon(jvxLinkDataDescriptor* theData JVX_CONNECT
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxErrorType resL = JVX_NO_ERROR;
-	res = CjvxAudioNode::disconnect_connect_icon(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	res = AYF::CjvxAudioNode::disconnect_connect_icon(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		if (connection_lane[0].stat == JVX_STATE_ACTIVE)
@@ -118,7 +118,7 @@ CjvxAuNCodec::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(var))
 	}
 		
 	// This function negotiates the input settings and the output settings (number channels)
-	res = CjvxAudioNode::test_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(var));
+	res = AYF::CjvxAudioNode::test_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(var));
 
 	CjvxAudioNode_genpcg::properties_parameters.numberoutputchannels.value = _common_set_ocon.theData_out.con_params.number_channels;
 	CjvxAudioNode_genpcg::properties_parameters.buffersize.value = _common_set_icon.theData_in->con_params.buffersize;

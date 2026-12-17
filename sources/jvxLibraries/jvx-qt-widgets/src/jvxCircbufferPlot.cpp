@@ -146,7 +146,7 @@ jvxCircbufferPlot::unsetPlotRef()
 jvxErrorType
 jvxCircbufferPlot::startCircBuffer(
 	const std::string& token_prop, 
-	IjvxAccessProperties* accProps,
+	AYF::IjvxAccessProperties* accProps,
 	jvxSize bSizeArg)
 {
 	jvxSize i;

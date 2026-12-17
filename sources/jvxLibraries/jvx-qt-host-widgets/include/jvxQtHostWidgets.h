@@ -4,7 +4,7 @@
 #include "IjvxQtSpecificWidget.h"
 #include "IjvxQtWidgetFrameDialog.h"
 
-JVX_INTERFACE IjvxQtConnectionWidget : public IjvxQtSpecificWidget_h_base
+JVX_INTERFACE IjvxQtConnectionWidget : public AYF::IjvxQtSpecificWidget_h_base
 {
 public:
 	~IjvxQtConnectionWidget() {};
@@ -13,8 +13,8 @@ public:
 
 typedef struct
 {
-	IjvxQtWidgetFrameDialog* theConnectionsFrame;
-	IjvxQtSpecificWidget_base* theConnectionsWidget;
+	AYF::IjvxQtWidgetFrameDialog* theConnectionsFrame;
+	AYF::IjvxQtSpecificWidget_base* theConnectionsWidget;
 	const char* description;
 } jvxQtFrameAndWidget;
 
@@ -32,13 +32,13 @@ public:
 	virtual void report_sequencer_update_timeout() = 0;
 };
 
-JVX_INTERFACE IjvxQtSequencerWidget: public IjvxQtSpecificWidget_h_base
+JVX_INTERFACE IjvxQtSequencerWidget: public AYF::IjvxQtSpecificWidget_h_base
 {
 public:
 	virtual ~IjvxQtSequencerWidget() {};
 
 	virtual void update_window_rebuild() = 0;
-	virtual void set_control_ref(IjvxMainWindowControl* cntrl, IjvxQtSequencerWidget_report* seqrep) = 0;
+	virtual void set_control_ref(AYF::IjvxMainWindowControl* cntrl, IjvxQtSequencerWidget_report* seqrep) = 0;
 	virtual void unset_control_ref() = 0;
 
 	virtual void status_process(jvxSequencerStatus* seqStat, jvxSize* stackDepth) = 0;
@@ -57,8 +57,8 @@ public:
 JVX_QT_WIDGET_INIT_DECLARE(IjvxQtSequencerWidget, jvxQtSequencerWidget);
 JVX_QT_WIDGET_TERMINATE_DECLARE(IjvxQtSequencerWidget, jvxQtSequencerWidget);
 
-JVX_QT_WIDGET_INIT_DECLARE(IjvxQtWidgetFrameDialog, jvxQtWidgetFrameDialog);
-JVX_QT_WIDGET_TERMINATE_DECLARE(IjvxQtWidgetFrameDialog, jvxQtWidgetFrameDialog);
+JVX_QT_WIDGET_INIT_DECLARE(AYF::IjvxQtWidgetFrameDialog, jvxQtWidgetFrameDialog);
+JVX_QT_WIDGET_TERMINATE_DECLARE(AYF::IjvxQtWidgetFrameDialog, jvxQtWidgetFrameDialog);
 
 // ===============================================================================
 
@@ -78,8 +78,8 @@ public:
 	virtual ~IjvxQtMenuComponentsBridge() {};
 
 	virtual void createMenues(configureHost_features* host_features_arg,
-		IjvxHost* hHost_arg,
-		IjvxToolsHost* hTools_arg,
+		AYF::IjvxHost* hHost_arg,
+		AYF::IjvxToolsHost* hTools_arg,
 		QMenu* menuConfiguration_arg,
 		jvxComponentIdentification* tpAll_arg,
 		jvxBool* skipStateSelected_arg,
@@ -98,7 +98,7 @@ JVX_QT_WIDGET_INIT_DECLARE(IjvxQtMenuComponentsBridge, jvxQtMenuComponentsBridge
 JVX_QT_WIDGET_TERMINATE_DECLARE(IjvxQtMenuComponentsBridge, jvxQtMenuComponentsBridge);
 
 #include "IjvxQtWidgetFrameDialog.h"
-JVX_QT_WIDGET_INIT_DECLARE(IjvxQtWidgetFrameDialog, jvxQtWidgetFrameDialog);
-JVX_QT_WIDGET_TERMINATE_DECLARE(IjvxQtWidgetFrameDialog, jvxQtWidgetFrameDialog);
+JVX_QT_WIDGET_INIT_DECLARE(AYF::IjvxQtWidgetFrameDialog, jvxQtWidgetFrameDialog);
+JVX_QT_WIDGET_TERMINATE_DECLARE(AYF::IjvxQtWidgetFrameDialog, jvxQtWidgetFrameDialog);
 
 #endif

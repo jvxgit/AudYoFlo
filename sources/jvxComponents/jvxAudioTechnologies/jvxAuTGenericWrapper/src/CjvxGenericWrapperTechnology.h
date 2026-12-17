@@ -10,7 +10,7 @@
 
 #include "CjvxGenericWrapperTechnology_hostRelocator.h"
 
-#define JVX_MY_BASE_CLASS_T  CjvxTemplateTechnology<CjvxGenericWrapperDevice>
+#define JVX_MY_BASE_CLASS_T  AYF::CjvxTemplateTechnology<CjvxGenericWrapperDevice>
 // CjvxAudioTechnology
 
 enum class jvxWavFileType
@@ -28,7 +28,7 @@ enum class jvxWavFileType
 
 // class CjvxGenericWrapperDevice;
 
-class CjvxGenericWrapperTechnology: public JVX_MY_BASE_CLASS_T, public IjvxConfiguration, 
+class CjvxGenericWrapperTechnology: public JVX_MY_BASE_CLASS_T, public AYF::IjvxConfiguration, 
 	public IjvxExternalAudioChannels, public genGenericWrapper_technology
 {
 	friend CjvxGenericWrapperTechnology_hostRelocator;
@@ -41,20 +41,20 @@ private:
 	jvxSize inPropCallId;
 	struct oneTechnologyElement
 	{
-		IjvxObject* theObj = nullptr;
-		CjvxAudioTechnology* theTech = nullptr;
+		AYF::IjvxObject* theObj = nullptr;
+		AYF::CjvxAudioTechnology* theTech = nullptr;
 		std::string name;
 		jvxSize id = JVX_SIZE_UNSELECTED;
 	} ;
 
 	struct runtimeT
 	{
-		IjvxToolsHost* theToolsHost = nullptr;
+		AYF::IjvxToolsHost* theToolsHost = nullptr;
 		std::vector<oneTechnologyElement> theTechnologies;	
 		std::string entrySelect = "";
 		std::string entrySelectDefault = "";
-		IjvxTechnology* theSelectedTech = nullptr;
-		IjvxProperties* theSelectedTechProps = nullptr;
+		AYF::IjvxTechnology* theSelectedTech = nullptr;
+		AYF::IjvxProperties* theSelectedTechProps = nullptr;
 	} ;
 
 	runtimeT runtime;
@@ -71,7 +71,7 @@ public:
 
 	virtual ~CjvxGenericWrapperTechnology();
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* theOwner)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* theOwner)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION unselect()override;
 
@@ -80,11 +80,11 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION deactivate()override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe,
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename, jvxInt32 lineno)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)override;
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION system_ready() override;
 
@@ -133,7 +133,7 @@ public:
 
 	jvxErrorType return_hidden_interface(jvxInterfaceType tp, jvxHandle* hdl)override;
 
-	jvxErrorType request_device(jvxSize idx, IjvxDevice** dev, jvxCBitField requestFlags)override;
+	jvxErrorType request_device(jvxSize idx, AYF::IjvxDevice** dev, jvxCBitField requestFlags)override;
 
 	CjvxGenericWrapperDevice* local_allocate_device(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE, jvxSize idx, jvxBool actAsProxy_init, jvxHandle* fwd_arg) override;
 	jvxErrorType local_deallocate_device(CjvxGenericWrapperDevice** elmDev, jvxHandle* fwd_arg)override;

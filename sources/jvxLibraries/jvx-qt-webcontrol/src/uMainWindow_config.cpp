@@ -64,7 +64,7 @@ void
 uMainWindow::openConfigFile()
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxSequencer* sequencer = NULL;
+	AYF::IjvxSequencer* sequencer = NULL;
 	jvxState theStat = JVX_STATE_NONE;
 	QString str = QFileDialog::getOpenFileName(this, tr("Open Config File"), tr(".\\"), tr("(*.jvx)"));
 	jvxBool requestHandled = false;
@@ -78,7 +78,7 @@ void
 uMainWindow::openConfigFile_core(const char* fName, jvxBool allowOverlayOnly_config)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxSequencer* sequencer = NULL;
+	AYF::IjvxSequencer* sequencer = NULL;
 	jvxState theStat = JVX_STATE_NONE;
 	jvxBool requestHandled = false;
 	QSplashScreen* spl = NULL;
@@ -256,7 +256,7 @@ uMainWindow::configureFromFile(std::string fName, jvxFlagTag flagtag)
 	std::string content;
 	jvxConfigData* datTmp1 = NULL, *datTmp2 = NULL;
 	jvxApiString fldStr;
-	IjvxConfiguration* cfg = NULL;
+	AYF::IjvxConfiguration* cfg = NULL;
 	std::string secName;
 	std::vector<std::string> warnings;
 	jvxInt16 valI;
@@ -266,10 +266,10 @@ uMainWindow::configureFromFile(std::string fName, jvxFlagTag flagtag)
 	jvxComponentIdentification tpConf(JVX_COMPONENT_CONFIG_PROCESSOR, JVX_SIZE_UNSELECTED, JVX_SIZE_UNSELECTED);
 	
 	// Obtain encryption for text file
-	IjvxObject* theCryptObj = NULL;
-	IjvxCrypt* theCryptInst = NULL;
+	AYF::IjvxObject* theCryptObj = NULL;
+	AYF::IjvxCrypt* theCryptInst = NULL;
 
-	IjvxConfigurationExtender* cfgExt = NULL;
+	AYF::IjvxConfigurationExtender* cfgExt = NULL;
 	if(theHost.hThost)
 	{
 		resL = theHost.hThost->reference_tool(tpCrypt, &theCryptObj, 0, NULL);
@@ -298,8 +298,8 @@ uMainWindow::configureFromFile(std::string fName, jvxFlagTag flagtag)
 
 	if(res == JVX_NO_ERROR)
 	{
-		IjvxObject* obj = NULL;
-		IjvxConfigProcessor* cfgProc = NULL;
+		AYF::IjvxObject* obj = NULL;
+		AYF::IjvxConfigProcessor* cfgProc = NULL;
 
 		this->theHost.hThost->reference_tool(tpConf, &obj, 0, NULL);
 		if(obj)
@@ -470,10 +470,10 @@ uMainWindow::configurationToFile(std::string& fName, jvxFlagTag flagtag)
 	jvxComponentIdentification tpConf(JVX_COMPONENT_CONFIG_PROCESSOR, JVX_SIZE_UNSELECTED, JVX_SIZE_UNSELECTED);
 	if(res == JVX_NO_ERROR)
 	{
-		IjvxObject* obj = NULL;
-		IjvxConfigProcessor* cfgProc = NULL;
-		IjvxConfiguration* cfg = NULL;
-		IjvxConfigurationExtender* cfgExt = NULL;
+		AYF::IjvxObject* obj = NULL;
+		AYF::IjvxConfigProcessor* cfgProc = NULL;
+		AYF::IjvxConfiguration* cfg = NULL;
+		AYF::IjvxConfigurationExtender* cfgExt = NULL;
 		jvxConfigData* datTmp1 = NULL, * datTmp2 = NULL;
 		jvxApiString fldStr;
 		jvxValue val;
@@ -557,8 +557,8 @@ uMainWindow::configurationToFile(std::string& fName, jvxFlagTag flagtag)
 	if(res == JVX_NO_ERROR)
 	{
 		// Obtain encryption for text file
-		IjvxObject* theCryptObj = NULL;
-		IjvxCrypt* theCryptInst = NULL;
+		AYF::IjvxObject* theCryptObj = NULL;
+		AYF::IjvxCrypt* theCryptInst = NULL;
 		if(theHost.hThost)
 		{
 			res = theHost.hThost->reference_tool(tpCrypt, &theCryptObj, 0, NULL);

@@ -3,7 +3,7 @@
 #include "jvx_circbuffer/jvx_circbuffer.h"
 #include "pcg_exports_node.h"
 
-class CjvxAuNPlayChannelId : public CjvxBareNode1io, public genChannelPlayback_node
+class CjvxAuNPlayChannelId : public AYF::CjvxBareNode1io, public genChannelPlayback_node
 {
 private:
 
@@ -24,8 +24,8 @@ private:
 	} oneT2SOutput;
 
 
-	IjvxObject* theText2Speech_obj;
-	IjvxText2Speech* theText2Speech_hdl;
+	AYF::IjvxObject* theText2Speech_obj;
+	AYF::IjvxText2Speech* theText2Speech_hdl;
 
 	struct
 	{
@@ -58,13 +58,13 @@ private:
 	JVX_PROPERTIES_FORWARD_C_CALLBACK_DECLARE(set_processing_props);
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename,
 		jvxInt32 lineno)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_property(

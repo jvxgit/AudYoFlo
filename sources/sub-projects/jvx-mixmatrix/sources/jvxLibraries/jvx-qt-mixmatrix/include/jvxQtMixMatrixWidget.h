@@ -3,7 +3,7 @@
 
 #include "IjvxQtSpecificWidget.h"
 
-JVX_INTERFACE IjvxQtMixMatrixWidget: public IjvxQtSpecificHWidget
+JVX_INTERFACE IjvxQtMixMatrixWidget: public AYF::IjvxQtSpecificHWidget
 {
 public:
 

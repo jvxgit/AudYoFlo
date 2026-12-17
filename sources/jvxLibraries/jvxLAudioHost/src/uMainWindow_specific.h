@@ -10,9 +10,9 @@ class uMainWindow;
 class configureHost_features;
 
 class uMainWindow_specific: 
-	public QMainWindow, // , public IjvxAutoDataConnect
-	public IjvxProperties, public CjvxProperties, public CjvxObjectMin,
-	public IjvxConfiguration, public genQtAudioHost
+	public QMainWindow, // , public AYF::IjvxAutoDataConnect
+	public AYF::IjvxProperties, public AYF::CjvxProperties, public AYF::CjvxObjectMin,
+	public AYF::IjvxConfiguration, public genQtAudioHost
 {
 public:
 	uMainWindow_specific();
@@ -22,13 +22,13 @@ private:
 	uMainWindow* parentRef;
 	QMenu* menuAlgorithms;
 
-	IjvxInputConnector* in_au_node;
-	IjvxOutputConnector* out_au_node;
-	IjvxInputConnector* in_au_device;
-	IjvxOutputConnector* out_au_device;
-	IjvxConnectionMaster* master_au_device;
+	AYF::IjvxInputConnector* in_au_node;
+	AYF::IjvxOutputConnector* out_au_node;
+	AYF::IjvxInputConnector* in_au_device;
+	AYF::IjvxOutputConnector* out_au_device;
+	AYF::IjvxConnectionMaster* master_au_device;
 
-	IjvxDataConnectionProcess* theProcess;
+	AYF::IjvxDataConnectionProcess* theProcess;
 
 	jvxSize the_conn_id;
 	jvxSize the_bridge_dev2node;
@@ -49,11 +49,11 @@ private:
 		const jvx::propertyAddress::IjvxPropertyAddress& ident,
 		const jvx::propertyDetail::CjvxTranferDetail& detail)override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor,
+	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename = "", jvxInt32 lineno = -1) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
 
 	Q_OBJECT
 
@@ -85,11 +85,11 @@ private:
 
 	/*
 	virtual jvxErrorType JVX_CALLINGCONVENTION request_new_connection_factory_to_be_added(
-		IjvxDataConnections* connections, IjvxConnectorFactory* toadd, IjvxConnectionMasterFactory* toaddmaster);
-	virtual jvxErrorType JVX_CALLINGCONVENTION request_new_connection_factory_to_be_removed(IjvxDataConnections* connections, IjvxConnectorFactory* toremove, IjvxConnectionMasterFactory* toremovemaster);
+		AYF::IjvxDataConnections* connections, AYF::IjvxConnectorFactory* toadd, AYF::IjvxConnectionMasterFactory* toaddmaster);
+	virtual jvxErrorType JVX_CALLINGCONVENTION request_new_connection_factory_to_be_removed(AYF::IjvxDataConnections* connections, AYF::IjvxConnectorFactory* toremove, AYF::IjvxConnectionMasterFactory* toremovemaster);
 	*/
 
-	void display_data_connections(IjvxDataConnections* connections);
+	void display_data_connections(AYF::IjvxDataConnections* connections);
 public slots:
 
 };

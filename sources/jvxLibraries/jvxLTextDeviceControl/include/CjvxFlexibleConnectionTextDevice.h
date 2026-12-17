@@ -109,8 +109,8 @@ public:
 	{
 		jvxErrorType res = JVX_NO_ERROR;
 		jvxSize i;
-		IjvxObject* cfProcObj = NULL;
-		IjvxConfigProcessor* hdlProcObj = NULL;
+		AYF::IjvxObject* cfProcObj = NULL;
+		AYF::IjvxConfigProcessor* hdlProcObj = NULL;
 		jvxErrorType resL = JVX_NO_ERROR;
 		std::vector<std::string> errs;
 
@@ -138,7 +138,7 @@ public:
 			jvxSize desired_mq_size = 0;
 			resL = theControl.init(hdlProcObj, fname_config,
 				static_cast<IjvxFlexibleTextControlDevice_interact*>(this),
-				static_cast<CjvxProperties*>(this), errs,
+				static_cast<AYF::CjvxProperties*>(this), errs,
 				&desired_mq_size, true);
 			if (resL == JVX_NO_ERROR)
 			{
@@ -186,9 +186,9 @@ public:
 
 		if (res == JVX_NO_ERROR)
 		{
-			theTrip.theObj = static_cast<IjvxObject*>(this);
-			theTrip.theHdl = static_cast<IjvxObject*>(this);
-			theTrip.theProps = static_cast<IjvxProperties*>(this);
+			theTrip.theObj = static_cast<AYF::IjvxObject*>(this);
+			theTrip.theHdl = static_cast<AYF::IjvxObject*>(this);
+			theTrip.theProps = static_cast<AYF::IjvxProperties*>(this);
 		}
 
 		return res;

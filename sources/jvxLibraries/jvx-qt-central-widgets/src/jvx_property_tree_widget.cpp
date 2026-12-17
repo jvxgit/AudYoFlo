@@ -19,7 +19,7 @@ jvx_property_tree_widget::~jvx_property_tree_widget()
 }
 
 void 
-jvx_property_tree_widget::init(IjvxHost* theHost, jvxCBitField mode, jvxHandle* specPtr, IjvxQtSpecificWidget_report* bwd)
+jvx_property_tree_widget::init(AYF::IjvxHost* theHost, jvxCBitField mode, jvxHandle* specPtr, AYF::IjvxQtSpecificWidget_report* bwd)
 {
 	if (specPtr)
 	{
@@ -65,7 +65,7 @@ jvx_property_tree_widget::return_sub_interface(jvxQtInterfaceType, jvxHandle*)
 }
 
 jvxErrorType 
-jvx_property_tree_widget::addPropertyReference(IjvxAccessProperties* propRef, const std::string& prefixArg, const std::string& identArg)
+jvx_property_tree_widget::addPropertyReference(AYF::IjvxAccessProperties* propRef, const std::string& prefixArg, const std::string& identArg)
 {
 	auto elm = mapAllPropsStore.find(propRef);
 	if (elm == mapAllPropsStore.end())
@@ -104,7 +104,7 @@ jvx_property_tree_widget::addPropertyReference(IjvxAccessProperties* propRef, co
 
 
 jvxErrorType
-jvx_property_tree_widget::removePropertyReference(IjvxAccessProperties* propRef)
+jvx_property_tree_widget::removePropertyReference(AYF::IjvxAccessProperties* propRef)
 {
 	auto elm = mapAllPropsStore.find(propRef);
 	if (elm != mapAllPropsStore.end())
@@ -321,7 +321,7 @@ jvx_property_tree_widget::update_connectors_view()
 	}
 	jvxComponentIdentification cpIdSel = elmSel->second.cpId;
 
-	IjvxDataConnections* dataConn = reqInterface<IjvxDataConnections>(theHostRef);
+	AYF::IjvxDataConnections* dataConn = reqInterface<AYF::IjvxDataConnections>(theHostRef);
 	if (!dataConn)
 	{
 		return;
@@ -333,7 +333,7 @@ jvx_property_tree_widget::update_connectors_view()
 	dataConn->number_connection_factories(&numCF);
 	for (i = 0; i < numCF; i++)
 	{
-		IjvxConnectorFactory* theFac = NULL;
+		AYF::IjvxConnectorFactory* theFac = NULL;
 		jvxSize uId = JVX_SIZE_UNSELECTED;
 		dataConn->reference_connection_factory(i, &theFac, &uId);
 		if (!theFac)
@@ -391,7 +391,7 @@ jvx_property_tree_widget::update_connectors_view()
 		dataConn->return_reference_connection_factory(theFac);
 	}
 
-	retInterface<IjvxDataConnections>(theHostRef, dataConn);
+	retInterface<AYF::IjvxDataConnections>(theHostRef, dataConn);
 
 	jvxSize cnt = treeWidget_connectors->columnCount();
 	for (i = 0; i < cnt; i++)
@@ -570,10 +570,10 @@ jvx_property_tree_widget::fwd_command_request(const CjvxReportCommandRequest& re
 		if (uid)
 		{
 			uid->uid(&uidLoc);
-			auto dataProc = reqInterface<IjvxDataConnections>(theHostRef);
+			auto dataProc = reqInterface<AYF::IjvxDataConnections>(theHostRef);
 			if (dataProc)
 			{
-				IjvxDataConnectionProcess* proc = nullptr;
+				AYF::IjvxDataConnectionProcess* proc = nullptr;
 				dataProc->reference_connection_process_uid(uidLoc, &proc);
 				if (proc)
 				{
@@ -582,7 +582,7 @@ jvx_property_tree_widget::fwd_command_request(const CjvxReportCommandRequest& re
 					proc->description(&astr);
 					theProc.description = astr.std_str();
 
-					IjvxConnectionIterator* it = nullptr;
+					AYF::IjvxConnectionIterator* it = nullptr;
 					proc->iterator_chain(&it);
 					fillProcessRecursively(theProc, it);
 
@@ -642,7 +642,7 @@ jvx_property_tree_widget::fwd_command_request(const CjvxReportCommandRequest& re
 }
 
 void
-jvx_property_tree_widget::fillProcessRecursively(oneProcess& theProc, IjvxConnectionIterator* it)
+jvx_property_tree_widget::fillProcessRecursively(oneProcess& theProc, AYF::IjvxConnectionIterator* it)
 {
 	jvxSize i = 0;
 	jvxSize num = 0; 
@@ -657,7 +657,7 @@ jvx_property_tree_widget::fillProcessRecursively(oneProcess& theProc, IjvxConnec
 	{
 		jvxApiString nmOcon;
 		jvxApiString nmIcon;
-		IjvxConnectionIterator* itN = nullptr;
+		AYF::IjvxConnectionIterator* itN = nullptr;
 		it->reference_next_handle(i, &itN, &nmOcon, &nmIcon);
 		if (itN)
 		{

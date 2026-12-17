@@ -90,7 +90,7 @@ uMainWindow::report_simple_text_message(const char* txt, jvxReportPriority prio)
 // =========================================================================
 
 jvxErrorType 
-uMainWindow::interface_sub_report(IjvxSubReport** subReport)
+uMainWindow::interface_sub_report(AYF::IjvxSubReport** subReport)
 {
 	return JVX_ERROR_UNSUPPORTED;
 }
@@ -143,8 +143,8 @@ uMainWindow::request_command_inThread(CjvxReportCommandRequest* request)
 	jvxReportCommandRequest req = request->request();
 	jvxComponentIdentification cp;
 	jvxCBitField prio = 0;
-	IjvxObject* theObj = NULL;
-	IjvxInterfaceFactory* theFac = NULL;
+	AYF::IjvxObject* theObj = NULL;
+	AYF::IjvxInterfaceFactory* theFac = NULL;
 	jvxComponentIdentification cpId = request->origin();
 	jvxSize schedId = JVX_SIZE_UNSELECTED;
 	jvxErrorType resL = JVX_NO_ERROR;
@@ -181,7 +181,7 @@ uMainWindow::request_command_inThread(CjvxReportCommandRequest* request)
 					theObj->interface_factory(&theFac);
 					if (theFac)
 					{
-						IjvxSchedule* theSchedule = NULL;
+						AYF::IjvxSchedule* theSchedule = NULL;
 						theFac->request_hidden_interface(JVX_INTERFACE_SCHEDULE, reinterpret_cast<jvxHandle**>(&theSchedule));
 						if (theSchedule)
 						{
@@ -259,9 +259,9 @@ uMainWindow::report_command_request_inThread(jvxCBitField request,
 	if (
 		(jvx_cbitTest(request, JVX_REPORT_REQUEST_TEST_CHAIN_MASTER_SHIFT)))
 	{
-		IjvxDataConnections* theDataConnections = NULL;
-		IjvxDataConnectionProcess* theRef = NULL;
-		IjvxConnectionMaster* theMas = NULL;
+		AYF::IjvxDataConnections* theDataConnections = NULL;
+		AYF::IjvxDataConnectionProcess* theRef = NULL;
+		AYF::IjvxConnectionMaster* theMas = NULL;
 		JVX_CONNECTION_FEEDBACK_TYPE_DEFINE(fdb);
 		jvxBool testOk = false;
 
@@ -306,18 +306,18 @@ uMainWindow::report_command_request_inThread(jvxCBitField request,
 
 
 jvxErrorType
-uMainWindow::report_internals_have_changed(const jvxComponentIdentification& tpFrom, IjvxObject* theObj, jvxPropertyCategoryType cat, 
+uMainWindow::report_internals_have_changed(const jvxComponentIdentification& tpFrom, AYF::IjvxObject* theObj, jvxPropertyCategoryType cat, 
 	jvxSize propId, bool onlyContent, jvxSize offset_start, jvxSize numElements,
 	const jvxComponentIdentification& tpTo,	jvxPropertyCallPurpose callpurpose)
 {
 	// Check config lines..
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxErrorType resL = JVX_NO_ERROR;
-	IjvxPropertyPool* thePropPool = NULL;
+	AYF::IjvxPropertyPool* thePropPool = NULL;
 	jvxBool fullUpdateRequired = false;
 /*
 	// Follow deployment of properties as specified in the configuration lines
-	IjvxConfigurationLine* theConfigLine = NULL;
+	AYF::IjvxConfigurationLine* theConfigLine = NULL;
 
 
 	// Config parameters to config line
@@ -363,7 +363,7 @@ uMainWindow::report_internals_have_changed(const jvxComponentIdentification& tpF
 
 
 jvxErrorType
-uMainWindow::report_take_over_property(const jvxComponentIdentification& tpFrom, IjvxObject* objRef,
+uMainWindow::report_take_over_property(const jvxComponentIdentification& tpFrom, AYF::IjvxObject* objRef,
                                        jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent,
 									   jvxPropertyCategoryType cat, jvxSize propId, const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose callpurpose)
 {
@@ -386,14 +386,14 @@ uMainWindow::report_take_over_property(const jvxComponentIdentification& tpFrom,
 
 
 void
-uMainWindow::report_internals_have_changed_outThread(const jvxComponentIdentification& tp, IjvxObject* theObj, jvxPropertyCategoryType cat, jvxSize propId, 
+uMainWindow::report_internals_have_changed_outThread(const jvxComponentIdentification& tp, AYF::IjvxObject* theObj, jvxPropertyCategoryType cat, jvxSize propId, 
 	bool onlyContent, const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose callpurp)
 {
 	emit emit_report_internals_have_changed_inThread(tp, theObj, cat, propId, onlyContent, tpTo, callpurp);
 }
 
 void
-uMainWindow::report_internals_have_changed_inThread( jvxComponentIdentification tp, IjvxObject* theObj, jvxPropertyCategoryType cat, jvxSize propId, 
+uMainWindow::report_internals_have_changed_inThread( jvxComponentIdentification tp, AYF::IjvxObject* theObj, jvxPropertyCategoryType cat, jvxSize propId, 
 	bool onlyContent,  jvxComponentIdentification tpTo, jvxPropertyCallPurpose callpurp)
 {
 	if(callpurp == JVX_PROPERTY_CALL_PURPOSE_INTERNAL_PASS)

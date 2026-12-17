@@ -1,7 +1,7 @@
 #include "jvxLibHost.h"
 
 // =============================================================================
-// IjvxReport IjvxReport IjvxReport IjvxReport IjvxReport IjvxReport IjvxReport
+// AYF::IjvxReport AYF::IjvxReport AYF::IjvxReport AYF::IjvxReport AYF::IjvxReport AYF::IjvxReport AYF::IjvxReport
 // =============================================================================
 jvxErrorType
 jvxLibHost::report_simple_text_message(const char* txt, jvxReportPriority prio)
@@ -17,7 +17,7 @@ jvxLibHost::report_simple_text_message(const char* txt, jvxReportPriority prio)
 }
 
 jvxErrorType
-jvxLibHost::report_internals_have_changed(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+jvxLibHost::report_internals_have_changed(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 	jvxPropertyCategoryType cat, jvxSize propId, bool onlyContent, jvxSize offset_start, jvxSize numElements,
 	const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose callpurpose )
 {
@@ -47,7 +47,7 @@ jvxLibHost::report_internals_have_changed(const jvxComponentIdentification& this
 }
 
 jvxErrorType
-jvxLibHost::report_take_over_property(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+jvxLibHost::report_take_over_property(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 	jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent,
 	jvxPropertyCategoryType cat, jvxSize propId, const jvxComponentIdentification& tpTo,
 	jvxPropertyCallPurpose callpurpose )
@@ -145,23 +145,23 @@ jvxLibHost::request_command(const CjvxReportCommandRequest& request)
 	return res;
 }
 
-//virtual jvxErrorType JVX_CALLINGCONVENTION interface_sub_report(IjvxSubReport** subReport) override;
+//virtual jvxErrorType JVX_CALLINGCONVENTION interface_sub_report(AYF::IjvxSubReport** subReport) override;
 jvxErrorType
-jvxLibHost::interface_sub_report(IjvxSubReport** subReport)
+jvxLibHost::interface_sub_report(AYF::IjvxSubReport** subReport)
 {
 	if (subReport)
 	{
-		*subReport = static_cast<IjvxSubReport*>(this);
+		*subReport = static_cast<AYF::IjvxSubReport*>(this);
 		return JVX_NO_ERROR;
 	}
 	return JVX_ERROR_INVALID_ARGUMENT;
 }
 
 //JVX_MUTEX_HANDLE safeAccessSubReports;
-//std::list< IjvxSubReport*> subReports;
+//std::list< AYF::IjvxSubReport*> subReports;
 
 jvxErrorType
-jvxLibHost::register_sub_report(IjvxReportSystem* request)
+jvxLibHost::register_sub_report(AYF::IjvxReportSystem* request)
 {
 	jvxErrorType res = JVX_ERROR_ALREADY_IN_USE;
 	JVX_LOCK_MUTEX(safeAccessSubReports);
@@ -176,7 +176,7 @@ jvxLibHost::register_sub_report(IjvxReportSystem* request)
 }
 
 jvxErrorType 
-jvxLibHost::unregister_sub_report(IjvxReportSystem* request)
+jvxLibHost::unregister_sub_report(AYF::IjvxReportSystem* request)
 {
 	jvxErrorType res = JVX_ERROR_ELEMENT_NOT_FOUND;
 	JVX_LOCK_MUTEX(safeAccessSubReports);

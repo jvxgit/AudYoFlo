@@ -2,16 +2,16 @@
 #include "CjvxAudioWindowsTechnology.h"
 
 CjvxAudioWindowsDevice::CjvxAudioWindowsDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-		CjvxAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+		AYF::CjvxAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDevice*>(this));
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxDevice*>(this));
 
 	_common_set_audio_device.formats.push_back(JVX_DATAFORMAT_DATA);
 	_common_set_audio_device.formats.push_back(JVX_DATAFORMAT_16BIT_LE);
 	_common_set_audio_device.formats.push_back(JVX_DATAFORMAT_32BIT_LE);
 	_common_set_audio_device.formats.push_back(JVX_DATAFORMAT_64BIT_LE);
 
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 }
 
 
@@ -25,14 +25,14 @@ CjvxAudioWindowsDevice::~CjvxAudioWindowsDevice()
 }
 
 jvxErrorType
-CjvxAudioWindowsDevice::select(IjvxObject* owner)
+CjvxAudioWindowsDevice::select(AYF::IjvxObject* owner)
 {
-	jvxErrorType res = CjvxAudioDevice::select(owner);
+	jvxErrorType res = AYF::CjvxAudioDevice::select(owner);
 	if (res == JVX_NO_ERROR)
 	{
 		genWindows_device::init__properties_selected();
 		genWindows_device::allocate__properties_selected();
-		genWindows_device::register__properties_selected(static_cast<CjvxProperties*>(this));
+		genWindows_device::register__properties_selected(static_cast<AYF::CjvxProperties*>(this));
 		_common_set_device.caps.selectable = false;
 
 		if (isInput)
@@ -47,7 +47,7 @@ CjvxAudioWindowsDevice::select(IjvxObject* owner)
 
 		if (_common_set_device.report)
 		{
-			_common_set_device.report->on_device_caps_changed(static_cast<IjvxDevice*>(this));
+			_common_set_device.report->on_device_caps_changed(static_cast<AYF::IjvxDevice*>(this));
 		}
 	}
 	return (res);
@@ -57,15 +57,15 @@ CjvxAudioWindowsDevice::select(IjvxObject* owner)
 jvxErrorType
 CjvxAudioWindowsDevice::unselect()
 {
-	jvxErrorType res = CjvxAudioDevice::unselect();
+	jvxErrorType res = AYF::CjvxAudioDevice::unselect();
 	if (res == JVX_NO_ERROR)
 	{
-		genWindows_device::unregister__properties_selected(static_cast<CjvxProperties*>(this));
+		genWindows_device::unregister__properties_selected(static_cast<AYF::CjvxProperties*>(this));
 		genWindows_device::deallocate__properties_selected();
 		_common_set_device.caps.selectable = true;
 		if (_common_set_device.report)
 		{
-			_common_set_device.report->on_device_caps_changed(static_cast<IjvxDevice*>(this));
+			_common_set_device.report->on_device_caps_changed(static_cast<AYF::IjvxDevice*>(this));
 		}
 	}
 	return (res);
@@ -78,19 +78,19 @@ CjvxAudioWindowsDevice::activate()
 {
 	jvxSize i,j;
 
-	jvxErrorType res = CjvxAudioDevice::activate();
+	jvxErrorType res = AYF::CjvxAudioDevice::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		genWindows_device::init__properties_active();
 		genWindows_device::allocate__properties_active();
-		genWindows_device::register__properties_active(static_cast<CjvxProperties*>(this));
+		genWindows_device::register__properties_active(static_cast<AYF::CjvxProperties*>(this));
 
 		genWindows_device::init__properties_active_higher();
 		genWindows_device::allocate__properties_active_higher();
-		genWindows_device::register__properties_active_higher(static_cast<CjvxProperties*>(this));
+		genWindows_device::register__properties_active_higher(static_cast<AYF::CjvxProperties*>(this));
 		genWindows_device::properties_active_higher.loadpercent.isValid = false;
 
-		genWindows_device::register_callbacks(static_cast<CjvxProperties*>(this),
+		genWindows_device::register_callbacks(static_cast<AYF::CjvxProperties*>(this),
 			set_new_rate, reinterpret_cast<jvxHandle*>(this), nullptr);
 
 		// Start with 2 buffers on inputand 3 buffers on output side
@@ -114,12 +114,12 @@ jvxErrorType
 CjvxAudioWindowsDevice::prepare()
 {
 	jvxSize i;
-	jvxErrorType res = CjvxAudioDevice::prepare();
+	jvxErrorType res = AYF::CjvxAudioDevice::prepare();
 	jvxErrorType resL = JVX_NO_ERROR;
 
 	if (res == JVX_NO_ERROR)
 	{        
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, genWindows_device::properties_active.ratesselection);
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, genWindows_device::properties_active.ratesselection);
 
 		//CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, genAlsa_device::properties_active.accessType.cat, genAlsa_device::properties_active.accessType.id);
 		//CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, genAlsa_device::properties_active.formatType.cat, genAlsa_device::properties_active.accessType.id);
@@ -134,12 +134,12 @@ CjvxAudioWindowsDevice::prepare()
 jvxErrorType
 CjvxAudioWindowsDevice::postprocess()
 {
-	jvxErrorType res = CjvxAudioDevice::postprocess();
+	jvxErrorType res = AYF::CjvxAudioDevice::postprocess();
 	jvxSize numNotDeallocated = 0;
 	jvxErrorType resL;
 	if (res == JVX_NO_ERROR)
 	{
-		CjvxProperties::_undo_update_property_access_type(genWindows_device::properties_active.ratesselection);
+		AYF::CjvxProperties::_undo_update_property_access_type(genWindows_device::properties_active.ratesselection);
 		/*
 		CjvxProperties::_undo_update_property_access_type(genAlsa_device::properties_active.sizesselection.cat, genAlsa_device::properties_active.sizesselection.id);
 		CjvxProperties::_undo_update_property_access_type(genAlsa_device::properties_active.accessType.cat, genAlsa_device::properties_active.accessType.id);
@@ -161,21 +161,21 @@ CjvxAudioWindowsDevice::deactivate()
 		res = deactivate_wasapi_device();
 		assert(res == JVX_NO_ERROR);
 
-		genWindows_device::unregister__properties_active_higher(static_cast<CjvxProperties*>(this));
+		genWindows_device::unregister__properties_active_higher(static_cast<AYF::CjvxProperties*>(this));
 		genWindows_device::deallocate__properties_active_higher();
 
-		genWindows_device::unregister_callbacks(static_cast<CjvxProperties*>(this), nullptr);
+		genWindows_device::unregister_callbacks(static_cast<AYF::CjvxProperties*>(this), nullptr);
 
-		genWindows_device::unregister__properties_active(static_cast<CjvxProperties*>(this));
+		genWindows_device::unregister__properties_active(static_cast<AYF::CjvxProperties*>(this));
 		genWindows_device::deallocate__properties_active();
 
-		res = CjvxAudioDevice::deactivate();
+		res = AYF::CjvxAudioDevice::deactivate();
 	}
 	return (res);
 }
 
 jvxErrorType
-CjvxAudioWindowsDevice::put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxAudioWindowsDevice::put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno)
 {
     jvxSize i;
@@ -183,7 +183,7 @@ CjvxAudioWindowsDevice::put_configuration(jvxCallManagerConfiguration* callConf,
 	std::vector<std::string> warnings;
 
 // Read all parameters for base class
-	CjvxAudioDevice::put_configuration(callConf, processor, sectionToContainAllSubsectionsForMe, filename, lineno);
+	AYF::CjvxAudioDevice::put_configuration(callConf, processor, sectionToContainAllSubsectionsForMe, filename, lineno);
 
 	if (this->_common_set_min.theState == JVX_STATE_ACTIVE)
 	{
@@ -207,10 +207,10 @@ CjvxAudioWindowsDevice::put_configuration(jvxCallManagerConfiguration* callConf,
 }
 
 jvxErrorType
-CjvxAudioWindowsDevice::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+CjvxAudioWindowsDevice::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 // Write all parameters from base class
-    CjvxAudioDevice::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
+    AYF::CjvxAudioDevice::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
 
 // Write all parameters from this class
      genWindows_device::get_configuration__properties_active(callConf, processor, sectionWhereToAddAllSubsections);
@@ -237,7 +237,7 @@ CjvxAudioWindowsDevice::updateDependentParameters(jvxBool inform_chain)
 		}
 	}
 		
-	CjvxAudioDevice::properties_active.samplerate.value = newValue;
+	AYF::CjvxAudioDevice::properties_active.samplerate.value = newValue;
 
 	if (inform_chain)
 	{
@@ -266,7 +266,7 @@ CjvxAudioWindowsDevice::prepare_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
     _common_set_ocon.theData_out.con_data.buffers = NULL;
     _common_set_ocon.theData_out.con_data.number_buffers = 1;
     _common_set_ocon.theData_out.con_params.number_channels = _inproc.numInputs;
-    _common_set_ocon.theData_out.con_params.rate = CjvxAudioDevice::properties_active.samplerate.value;
+    _common_set_ocon.theData_out.con_params.rate = AYF::CjvxAudioDevice::properties_active.samplerate.value;
     //_common_set_ocon.theData_out.pipeline.idx_stage = 0;
 
     // New type of connection by propagating through linked elements
@@ -456,7 +456,7 @@ CjvxAudioWindowsDevice::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHa
 	jvxErrorType res = JVX_NO_ERROR;
 	if (tp == JVX_LINKDATA_TRANSFER_COMPLAIN_DATA_SETTINGS)
 	{
-		res = CjvxAudioDevice::transfer_backward_ocon_match_setting(tp, data,
+		res = AYF::CjvxAudioDevice::transfer_backward_ocon_match_setting(tp, data,
 			&genWindows_device::properties_active.ratesselection,
 			nullptr
 			JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
@@ -465,7 +465,7 @@ CjvxAudioWindowsDevice::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHa
 			return res;
 		}
 	}
-	return  CjvxAudioDevice::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	return  AYF::CjvxAudioDevice::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 }
 
 jvxErrorType 
@@ -474,7 +474,7 @@ CjvxAudioWindowsDevice::set_property(jvxCallManagerProperties& callGate,
 	const jvx::propertyAddress::IjvxPropertyAddress& ident,
 	const jvx::propertyDetail::CjvxTranferDetail& trans)
 {
-	return CjvxAudioDevice::set_property(callGate,
+	return AYF::CjvxAudioDevice::set_property(callGate,
 		rawPtr, ident, trans);
 }
 

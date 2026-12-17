@@ -47,7 +47,7 @@ protected:
 
 	jvxSize uniqueId;
 
-	CjvxProperties* propRef;
+	AYF::CjvxProperties* propRef;
 	std::string propPrefix;
 
 public:
@@ -55,7 +55,7 @@ public:
 
 	~CjvxIntegrateWaveGenerators();
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION activate(CjvxProperties* theProps, const char* propertyPrefix)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION activate(AYF::CjvxProperties* theProps, const char* propertyPrefix)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION  deactivate()override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION  setParameters(jvxInt32 rate_param, jvxSize bSize_param, jvxInt32 numchans_param,
@@ -72,12 +72,12 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION  process(jvxHandle** fldsFill, jvxSize& numFilled, jvxBool& allStopped)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename,
 		jvxInt32 lineno)override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 								     jvxHandle* sectionWhereToAddAllSubsections)override;
 	// ==========================================================
 

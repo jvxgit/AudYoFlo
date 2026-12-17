@@ -5,8 +5,10 @@
 
 #include "pcg_CjvxGenericSocketTechnology_pcg.h"
 
+namespace AYF {
+
 class CjvxGenericSocketTechnology : public CjvxGenericConnectionTechnology, 
-	public IjvxConfiguration,
+	public AYF::IjvxConfiguration,
 	public CjvxGenericSocketTechnology_pcg
 {
 protected:
@@ -18,19 +20,19 @@ public:
 	JVX_CALLINGCONVENTION CjvxGenericSocketTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE);
 	virtual JVX_CALLINGCONVENTION ~CjvxGenericSocketTechnology();
 
-	jvxErrorType select(IjvxObject* owner) override;
+	jvxErrorType select(AYF::IjvxObject* owner) override;
 	jvxErrorType unselect() override;
 
 	jvxErrorType activate() override;
 	jvxErrorType deactivate() override;
 
-	jvxErrorType initializeConnectionCoreModule(IjvxConnection* conn)override;
+	jvxErrorType initializeConnectionCoreModule(AYF::IjvxConnection* conn)override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor,
+	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename = "", jvxInt32 lineno = -1) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION request_hidden_interface(jvxInterfaceType tp, jvxHandle** hdl)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION return_hidden_interface(jvxInterfaceType tp, jvxHandle* hdl)override;
@@ -39,4 +41,6 @@ public:
 
 };
 
+
+} // namespace AYF
 #endif

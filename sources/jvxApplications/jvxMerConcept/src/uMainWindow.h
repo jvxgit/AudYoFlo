@@ -41,7 +41,7 @@
 #include "codeFragments/commandline/CjvxCommandline.h"
 class QDockWidget_ext;
 
-class uMainWindow: public QMainWindow, public Ui::MainWindow, public IjvxReport, public IjvxExternalAudioChannels_data, public CjvxCommandline, public IjvxSequencer_report
+class uMainWindow: public QMainWindow, public Ui::MainWindow, public AYF::IjvxReport, public IjvxExternalAudioChannels_data, public CjvxCommandline, public AYF::IjvxSequencer_report
 {
 	friend QDockWidget_ext;
 
@@ -63,20 +63,20 @@ private:
 	{
 		struct
 		{
-			IjvxObject* hobject;
-			IjvxHost* hHost;
+			AYF::IjvxObject* hobject;
+			AYF::IjvxHost* hHost;
 		} theHost;
 
 		struct
 		{
-			IjvxToolsHost* hTools;
+			AYF::IjvxToolsHost* hTools;
 		} theTools;
 
 		struct
 		{
-			IjvxObject* theWrapper;
-			IjvxObject* theAsioDriver;
-			IjvxObject* theAlgorithm;
+			AYF::IjvxObject* theWrapper;
+			AYF::IjvxObject* theAsioDriver;
+			AYF::IjvxObject* theAlgorithm;
 		} components;
 	} involvedComponents;
 
@@ -129,8 +129,8 @@ private:
 
 	struct
 	{
-		IjvxObject* theObject;
-		IjvxTechnology* theTech;
+		AYF::IjvxObject* theObject;
+		AYF::IjvxTechnology* theTech;
 		IjvxExternalAudioChannels* theChannels;
 		jvxSize inId;
 		jvxSize outId;
@@ -203,11 +203,11 @@ public:
 	/* = = = = = = = = = = = = = = = = = */
 	void postMessage_outThread(const char* txt, QColor col);
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_simple_text_message(const char* txt, jvxReportPriority prio);
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_internals_have_changed(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_internals_have_changed(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 		jvxPropertyCategoryType cat, jvxSize propId, bool onlyContent, const jvxComponentIdentification& tpTo,
 		jvxPropertyCallPurpose callpurpose = JVX_PROPERTY_CALL_PURPOSE_NONE_SPECIFIC);
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_command_request(jvxCommandRequestType request,jvxHandle *,jvxSize);
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_take_over_property(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_take_over_property(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 		 jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent,
 		 jvxPropertyCategoryType cat, jvxSize propId, const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose callpurp);
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_os_specific(jvxSize commandId, void* context);
@@ -260,7 +260,7 @@ private:
 	/* = = = = = = = = = = = = = = = = = */
 	/* Functions in uMainWindow_menu.cpp */
 	/* = = = = = = = = = = = = = = = = = */
-	void report_internals_have_changed_outThread(jvxComponentIdentification tp, IjvxObject* theObj, jvxPropertyCategoryType cat, jvxSize propId, bool onlyContent, jvxComponentIdentification tpTo, jvxPropertyCallPurpose callpurp);
+	void report_internals_have_changed_outThread(jvxComponentIdentification tp, AYF::IjvxObject* theObj, jvxPropertyCategoryType cat, jvxSize propId, bool onlyContent, jvxComponentIdentification tpTo, jvxPropertyCallPurpose callpurp);
 public slots:
 
 	void postMessage_inThread(QString txt, QColor col);
@@ -270,7 +270,7 @@ public slots:
 	/* = = = = = = = = = = = = = = = = = */
 	void bootDelayed();
 
-	void report_internals_have_changed_inThread(jvxComponentIdentification, IjvxObject*, jvxPropertyCategoryType, jvxSize, bool, jvxComponentIdentification, jvxPropertyCallPurpose);
+	void report_internals_have_changed_inThread(jvxComponentIdentification, AYF::IjvxObject*, jvxPropertyCategoryType, jvxSize, bool, jvxComponentIdentification, jvxPropertyCallPurpose);
 	void report_command_request_inThread(short);
 
 	void newSelection_inoutslider();
@@ -303,7 +303,7 @@ public slots:
 signals:
 	void emit_postMessage(QString txt, QColor col);
 	void emit_bootDelayed();
-	void emit_report_internals_have_changed_inThread(jvxComponentType, IjvxObject*, jvxPropertyCategoryType, jvxInt16, bool, jvxComponentType, jvxPropertyCallPurpose);
+	void emit_report_internals_have_changed_inThread(jvxComponentType, AYF::IjvxObject*, jvxPropertyCategoryType, jvxInt16, bool, jvxComponentType, jvxPropertyCallPurpose);
 	void emit_close_app();
 	void emit_report_command_request(short);
 

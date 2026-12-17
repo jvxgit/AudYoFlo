@@ -95,11 +95,13 @@
 	prop_to.segmentsize_y.value = prop_from.segmentsize_y.value; \
 	prop_to.subformat.value = prop_from.subformat.value; 
 
-class CjvxNodeBaseNtask : public IjvxNode, public CjvxObject,
-	public IjvxProperties, public CjvxProperties,
-	public IjvxSequencerControl, public CjvxSequencerControl,
-	public IjvxConnectorFactory, public CjvxConnectorFactory,
-	public IjvxConfiguration, 
+namespace AYF {
+
+class CjvxNodeBaseNtask : public AYF::IjvxNode, public CjvxObject,
+	public AYF::IjvxProperties, public CjvxProperties,
+	public AYF::IjvxSequencerControl, public CjvxSequencerControl,
+	public AYF::IjvxConnectorFactory, public CjvxConnectorFactory,
+	public AYF::IjvxConfiguration, 
 	public CjvxNode_genpcg
 {
 protected:
@@ -107,9 +109,9 @@ protected:
 public:
 	JVX_CALLINGCONVENTION CjvxNodeBaseNtask(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
 	{
-		_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
-		_common_set.thisisme = static_cast<IjvxObject*>(this);
-		_common_set.theInterfaceFactory = static_cast<IjvxInterfaceFactory*>(this);
+		_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxNode*>(this));
+		_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
+		_common_set.theInterfaceFactory = static_cast<AYF::IjvxInterfaceFactory*>(this);
 	};
 
 
@@ -139,17 +141,17 @@ public:
 #include "codeFragments/simplify/jvxConnectorFactory_simplify.h"
 
 	// ===================================================================================================
-	// Interface IjvxConfiguration
+	// Interface AYF::IjvxConfiguration
 	// ===================================================================================================
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename,
 		jvxInt32 lineno)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	// ===================================================================================================
@@ -165,4 +167,6 @@ public:
 };
 
 
+
+} // namespace AYF
 #endif

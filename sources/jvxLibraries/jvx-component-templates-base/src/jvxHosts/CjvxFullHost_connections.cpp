@@ -2,11 +2,13 @@
 #include "jvxHosts/CjvxFullHost.h"
 #include <sstream>
 
+namespace AYF {
+
 jvxErrorType
 CjvxFullHost::connection_factory_to_be_added(
 	jvxComponentIdentification tp_activated,
-	IjvxConnectorFactory* add_this, 
-	IjvxConnectionMasterFactory* and_this)
+	AYF::IjvxConnectorFactory* add_this, 
+	AYF::IjvxConnectionMasterFactory* and_this)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxBool run_autoconnect = true;
@@ -31,8 +33,8 @@ CjvxFullHost::connection_factory_to_be_added(
 	while (run_autoconnect)
 	{
 		// Apply auto connection rule
-		res = _try_auto_connect(static_cast<IjvxDataConnections*>(this),
-			static_cast<IjvxHost*>(this));
+		res = _try_auto_connect(static_cast<AYF::IjvxDataConnections*>(this),
+			static_cast<AYF::IjvxHost*>(this));
 
 		run_autoconnect = false;
 
@@ -49,14 +51,14 @@ CjvxFullHost::connection_factory_to_be_added(
 				_common_set_host.externalInterfaces, JVX_INTERFACE_AUTO_DATA_CONNECT, 0);
 			if (elm != _common_set_host.externalInterfaces.end())
 			{
-				res = reinterpret_cast<IjvxAutoDataConnect*>(elm->theHdl)->report_connection_factory_to_be_added(
+				res = reinterpret_cast<AYF::IjvxAutoDataConnect*>(elm->theHdl)->report_connection_factory_to_be_added(
 					tp_activated,
 					add_this
 					/*,
-					static_cast<IjvxDataConnections*>(this),
+					static_cast<AYF::IjvxDataConnections*>(this),
 					add_this,
 					and_this,
-					static_cast<IjvxHost*>(this)*/);
+					static_cast<AYF::IjvxHost*>(this)*/);
 				switch (res)
 				{
 				case JVX_NO_ERROR:
@@ -67,7 +69,7 @@ CjvxFullHost::connection_factory_to_be_added(
 					run_autoconnect = true;
 					break;
 				default:
-					std::cout << "External interface <IjvxAutoDataConnect> failed on function <request_new_connection_factory_to_be_added>, error: <" << jvxErrorType_descr(res) << ">." << std::endl;
+					std::cout << "External interface <AYF::IjvxAutoDataConnect> failed on function <request_new_connection_factory_to_be_added>, error: <" << jvxErrorType_descr(res) << ">." << std::endl;
 				}
 			}
 		}
@@ -79,7 +81,7 @@ CjvxFullHost::connection_factory_to_be_added(
 
 jvxErrorType
 CjvxFullHost::connection_factory_to_be_removed(
-	jvxComponentIdentification tp_activated, IjvxConnectorFactory* rem_this, IjvxConnectionMasterFactory* and_this)
+	jvxComponentIdentification tp_activated, AYF::IjvxConnectorFactory* rem_this, AYF::IjvxConnectionMasterFactory* and_this)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSize numP, numG, i;
@@ -92,16 +94,16 @@ CjvxFullHost::connection_factory_to_be_removed(
 	std::vector<oneInterface> ::iterator elm = jvx_findItemSelectorInList_one<oneInterface, jvxInterfaceType>(_common_set_host.externalInterfaces, JVX_INTERFACE_AUTO_DATA_CONNECT, 0);
 	if (elm != _common_set_host.externalInterfaces.end())
 	{
-		res = reinterpret_cast<IjvxAutoDataConnect*>(elm->theHdl)->request_new_connection_factory_to_be_removed(
+		res = reinterpret_cast<AYF::IjvxAutoDataConnect*>(elm->theHdl)->request_new_connection_factory_to_be_removed(
 			tp_activated
 			/*,
-			static_cast<IjvxDataConnections*>(this), 
+			static_cast<AYF::IjvxDataConnections*>(this), 
 			rem_this, 
 			and_this,
-			static_cast<IjvxHost*>(this)*/);
+			static_cast<AYF::IjvxHost*>(this)*/);
 		if (res != JVX_NO_ERROR)
 		{
-			std::cout << "External interface <IjvxAutoDataConnect> failed on function <request_new_connection_factory_to_be_added>, error: <" << jvxErrorType_descr(res) << ">." << std::endl;
+			std::cout << "External interface <AYF::IjvxAutoDataConnect> failed on function <request_new_connection_factory_to_be_added>, error: <" << jvxErrorType_descr(res) << ">." << std::endl;
 		}
 	}
 #endif
@@ -129,19 +131,21 @@ CjvxFullHost::connection_factory_to_be_removed(
 	std::vector<oneInterface> ::iterator elm = jvx_findItemSelectorInList_one<oneInterface, jvxInterfaceType>(_common_set_host.externalInterfaces, JVX_INTERFACE_AUTO_DATA_CONNECT, 0);
 	if (elm != _common_set_host.externalInterfaces.end())
 	{
-		res = reinterpret_cast<IjvxAutoDataConnect*>(elm->theHdl)->report_connection_factory_removed(
+		res = reinterpret_cast<AYF::IjvxAutoDataConnect*>(elm->theHdl)->report_connection_factory_removed(
 			tp_activated,
 			rem_this
 			/*,
-			static_cast<IjvxDataConnections*>(this),
+			static_cast<AYF::IjvxDataConnections*>(this),
 			
 			and_this,
-			static_cast<IjvxHost*>(this)*/);
+			static_cast<AYF::IjvxHost*>(this)*/);
 		if (res != JVX_NO_ERROR)
 		{
-			std::cout << "External interface <IjvxAutoDataConnect> failed on function <request_new_connection_factory_to_be_added>, error: <" << jvxErrorType_descr(res) << ">." << std::endl;
+			std::cout << "External interface <AYF::IjvxAutoDataConnect> failed on function <request_new_connection_factory_to_be_added>, error: <" << jvxErrorType_descr(res) << ">." << std::endl;
 		}
 	}
 	return res;
 }
+
+} // namespace AYF
 

@@ -10,9 +10,11 @@
 
 // #include "pcg_CjvxDeviceCaps_pcg.h"
 
+namespace AYF {
+
 class CjvxAudioMasterDevice : public CjvxSimpleMasterDevice,
-	public IjvxProperties, public CjvxProperties,
-	public IjvxConfiguration,
+	public AYF::IjvxProperties, public CjvxProperties,
+	public AYF::IjvxConfiguration,
 	public CjvxAudioMasterDevice_genpcg
 {
 protected:
@@ -87,16 +89,16 @@ public:
 	// =====================================================================
 
 	// =======================================================================
-	// Interface IjvxConfiguration
+	// Interface AYF::IjvxConfiguration
 	// =======================================================================
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename = "",
 		jvxInt32 lineno = -1)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections)override;
 	// =====================================================================
 	// =====================================================================
@@ -146,4 +148,6 @@ public:
 
 };
 
+
+} // namespace AYF
 #endif

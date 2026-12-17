@@ -2,7 +2,7 @@
 #define __CAYFAUTOMATIONMODULES_H__
 
 #include "jvx.h"
-class CjvxObjectLog;
+namespace AYF { class CjvxObjectLog; }
 
 #include "CayfAutomationModulesTypes.h"
 #include "CayfAutomationModulesHelper.h"
@@ -21,7 +21,7 @@ namespace CayfAutomationModules
 			const std::string& modName,
 			const std::string& description,
 			jvxReportCommandRequest req,
-			IjvxProperties* props) = 0;
+			AYF::IjvxProperties* props) = 0;
 		
 		virtual jvxErrorType allow_master_connect(
 			jvxSize purposeId, jvxComponentIdentification tpIdTrigger) = 0;
@@ -48,7 +48,7 @@ namespace CayfAutomationModules
 		// This is how the support node is remapped
 		jvxComponentType tpRemap = JVX_COMPONENT_UNKNOWN;
 
-		// This flag activates to attach uid to component description via IjvxManipulate - to distinguish between components of the same type
+		// This flag activates to attach uid to component description via AYF::IjvxManipulate - to distinguish between components of the same type
 		jvxBool attachUi = false;
 
 		// A way to parameterize the component name
@@ -98,9 +98,9 @@ namespace CayfAutomationModules
 	class CayfAutomationModulesCommon
 	{
 	public:
-		IjvxReport* reportRefPtr = nullptr;
-		IjvxHost* refHostRefPtr = nullptr;
-		CjvxObjectLog* objLogRefPtr = nullptr;
+		AYF::IjvxReport* reportRefPtr = nullptr;
+		AYF::IjvxHost* refHostRefPtr = nullptr;
+		AYF::CjvxObjectLog* objLogRefPtr = nullptr;
 		jvxSize purposeId = JVX_SIZE_UNSELECTED;
 		jvxBool lockOperation = false;
 
@@ -109,18 +109,18 @@ namespace CayfAutomationModules
 	public:
 		CayfAutomationModulesCommon() ;
 
-		jvxErrorType activate(IjvxReport* report,
-			IjvxHost* host,
+		jvxErrorType activate(AYF::IjvxReport* report,
+			AYF::IjvxHost* host,
 			jvxSize purpId,
-			CjvxObjectLog* ptrLog);
+			AYF::CjvxObjectLog* ptrLog);
 
 		jvxErrorType deactivate();
 
 		virtual IayfEstablishedProcessesCommon* allocate_chain_realization() = 0;
 		virtual void deallocate_chain_realization(IayfEstablishedProcessesCommon* deallocMe) = 0;
-		virtual jvxErrorType pre_run_chain_prepare(IjvxObject* obj_dev, IayfEstablishedProcessesCommon* realizeChain) = 0;
+		virtual jvxErrorType pre_run_chain_prepare(AYF::IjvxObject* obj_dev, IayfEstablishedProcessesCommon* realizeChain) = 0;
 		virtual void pre_run_chain_connect(jvxComponentIdentification tp_reg, 
-			IjvxDataConnections* con, IayfEstablishedProcessesCommon* realizeChain) = 0;
+			AYF::IjvxDataConnections* con, IayfEstablishedProcessesCommon* realizeChain) = 0;
 
 		virtual jvxErrorType post_run_chain_prepare(IayfEstablishedProcessesCommon* realizeChain) = 0;
 	};

@@ -14,7 +14,7 @@ CjvxAuCPcmDecoder::activate()
 
 		CjvxAudioCodec_genpcg::init_all();
 		CjvxAudioCodec_genpcg::allocate_all();
-		CjvxAudioCodec_genpcg::register_all(static_cast<CjvxProperties*>(this));
+		CjvxAudioCodec_genpcg::register_all(static_cast<AYF::CjvxProperties*>(this));
 		//CjvxAudioCodec_genpcg::general_init_all();
 
 		// Decoder is in slave mode for encoder!!
@@ -33,7 +33,7 @@ CjvxAuCPcmDecoder::deactivate()
 	if (res == JVX_NO_ERROR)
 	{
 		_undo_update_property_access_type_all();
-		CjvxAudioCodec_genpcg::unregister_all(static_cast<CjvxProperties*>(this));
+		CjvxAudioCodec_genpcg::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		CjvxAudioCodec_genpcg::deallocate_all();
 
 		res = CjvxAudioDecoder::deactivate();

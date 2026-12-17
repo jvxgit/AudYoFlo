@@ -371,7 +371,7 @@ CjvxSpNMeasureIr_oneMeasurement::copy_measurement(oneMeasurementResult* result)
 
 void
 CjvxSpNMeasureIr_oneMeasurement::write_data(const std::string& token, const std::string& tag, 
-	IjvxRtAudioFileWriter* fWriter, IjvxConfigProcessor* proc,
+	AYF::IjvxRtAudioFileWriter* fWriter, AYF::IjvxConfigProcessor* proc,
 	IjvxSpNMeasureIr_oneMeasurement_report* rep)
 {
 	jvxSize cnt = 0;
@@ -644,8 +644,8 @@ CjvxSpNMeasureIr_oneMeasurement::write_data(const std::string& token, const std:
 jvxErrorType 
 CjvxSpNMeasureIr_oneMeasurement::read_measurement(
 	oneMeasurementResult* oneResult, 
-	const std::string& fNameNew, IjvxRtAudioFileReader* theReader,
-	IjvxConfigProcessor* confHdl,
+	const std::string& fNameNew, AYF::IjvxRtAudioFileReader* theReader,
+	AYF::IjvxConfigProcessor* confHdl,
 	jvxSize internal_bsize)
 {
 	std::string cont;
@@ -875,10 +875,10 @@ CjvxSpNMeasureIr_oneMeasurement::writeOneFile(
 	const std::string& pathStore,
 	const std::string& cf_token_prefix,
 	jvxData* fldBufferTestSignal, 
-	jvxSize lRecording, IjvxConfigProcessor* proc, 
+	jvxSize lRecording, AYF::IjvxConfigProcessor* proc, 
 	jvxConfigData* datSubSec,
 	jvxSize rate, 
-	IjvxRtAudioFileWriter* fWriter)
+	AYF::IjvxRtAudioFileWriter* fWriter)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSize i;
@@ -991,9 +991,9 @@ CjvxSpNMeasureIr_oneMeasurement::readOneFile_allocate(
 	const std::string& tokenPrefix,
 	const std::string& pathExpr,
 	jvxSize* lBuf, jvxData** buf, jvxSize* rate,
-	IjvxConfigProcessor* confHdl,
+	AYF::IjvxConfigProcessor* confHdl,
 	jvxConfigData* datSubSec,
-	IjvxRtAudioFileReader* theReader,
+	AYF::IjvxRtAudioFileReader* theReader,
 	jvxSize internal_bsize)
 {
 	jvxErrorType res = JVX_NO_ERROR;

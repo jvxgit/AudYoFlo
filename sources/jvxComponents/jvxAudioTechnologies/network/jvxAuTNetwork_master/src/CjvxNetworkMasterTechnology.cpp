@@ -51,14 +51,14 @@ CjvxNetworkMasterTechnology::initializeUnderlyingConnection()
 	return res;
 }
 
-IjvxDevice*
+AYF::IjvxDevice*
 CjvxNetworkMasterTechnology::allocateOneDevice(const char* fldTxt, jvxSize idx)
 {
 	CjvxNetworkMasterDevice* newDevice = new CjvxNetworkMasterDevice(fldTxt, false, _common_set.theDescriptor.c_str(),
 		_common_set.theFeatureClass, _common_set.theModuleName.c_str(),
 		JVX_COMPONENT_ACCESS_SUB_COMPONENT, JVX_COMPONENT_AUDIO_DEVICE, "", NULL);
 	newDevice->setReferences(this, idx, tp);
-	return static_cast<IjvxDevice*>(newDevice);
+	return static_cast<AYF::IjvxDevice*>(newDevice);
 }
 
 #ifdef JVX_PROJECT_NAMESPACE

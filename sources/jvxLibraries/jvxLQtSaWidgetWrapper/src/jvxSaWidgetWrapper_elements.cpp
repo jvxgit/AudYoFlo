@@ -31,7 +31,7 @@ QComboBox_fdb::QComboBox_fdb(QTreeWidgetItem* assoc, CjvxMaWrapperElementTreeWid
 bool
 QComboBox_fdb::update_window()
 {
-	IjvxAccessProperties* propRefLoc = NULL;
+	AYF::IjvxAccessProperties* propRefLoc = NULL;
 	jvxSelectionList selLst;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSize i = 0;
@@ -190,7 +190,7 @@ QComboBox_fdb::mousePressEvent ( QMouseEvent * event )
 void 
 QComboBox_fdb::newSelection(int sel)
 {
-	IjvxAccessProperties* propRefLoc = NULL;
+	AYF::IjvxAccessProperties* propRefLoc = NULL;
 	jvxSelectionList selLst;
 	jvxInt16 valI16 = 0;
 	jvxErrorType res = JVX_NO_ERROR;
@@ -337,7 +337,7 @@ QLineEdit_fdb::~QLineEdit_fdb()
 bool
 QLineEdit_fdb::update_window()
 {
-	IjvxAccessProperties* propRefLoc = NULL;
+	AYF::IjvxAccessProperties* propRefLoc = NULL;
 
 	jvxHandle* ptrVal = NULL;
 	jvxData valD = 0;
@@ -572,7 +572,7 @@ QLineEdit_fdb::newText()
 {
 	QString txt = this->text();
 
-	IjvxAccessProperties* propRefLoc = NULL;
+	AYF::IjvxAccessProperties* propRefLoc = NULL;
 	jvxHandle* ptrVal = NULL;
 	jvxData valD = 0;
 	jvxInt16 valI16 = 0;
@@ -809,7 +809,7 @@ QCheckBox_fdb::QCheckBox_fdb(QTreeWidgetItem* assoc, CjvxMaWrapperElementTreeWid
 bool
 QCheckBox_fdb::update_window()
 {
-	IjvxAccessProperties* propRefLoc = NULL;
+	AYF::IjvxAccessProperties* propRefLoc = NULL;
 	jvxSelectionList selLst;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxCallManagerProperties callGate;
@@ -872,7 +872,7 @@ QCheckBox_fdb::focusOutEvent(QFocusEvent* e)
 void
 QCheckBox_fdb::toggled(bool tog)
 {
-	IjvxAccessProperties* propRefLoc = NULL;
+	AYF::IjvxAccessProperties* propRefLoc = NULL;
 	jvxSelectionList selLst;
 	jvxCallManagerProperties callGate;
 	jvxErrorType res = JVX_NO_ERROR;

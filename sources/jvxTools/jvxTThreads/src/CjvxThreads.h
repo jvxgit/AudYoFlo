@@ -9,7 +9,7 @@
 
 #include "jvx_threads.h"
 
-class CjvxThreads : public IjvxThreads, public CjvxObject
+class CjvxThreads : public AYF::IjvxThreads, public AYF::CjvxObject
 {
 public:
 
@@ -21,7 +21,7 @@ private:
 	} thread;
 
 	JVX_THREADS_FORWARD_C_CALLBACK_DECLARE_ALL;
-	IjvxThreads_report* rep;
+	AYF::IjvxThreads_report* rep;
 	std::string descr; 
 public:
 
@@ -34,7 +34,7 @@ public:
 	// =====================================================================================
 	// Interface API
 	// =====================================================================================
-	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxThreads_report* bwdReport, const char* descriptor) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxThreads_report* bwdReport, const char* descriptor) override;
 	
 	virtual jvxErrorType JVX_CALLINGCONVENTION start(jvxSize timeout, jvxBool push_prio, jvxBool rep_tstamp, jvxBool nonblock, jvxBool async) override;
 	

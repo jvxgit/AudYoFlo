@@ -13,7 +13,7 @@
  * and all data is at first stored to this buffer. The stored buffer is then written
  * to harddrive in the background.
  *///=======================================================
-class jvxFileWriter: public IjvxThreads_report
+class jvxFileWriter: public AYF::IjvxThreads_report
 {
 	private:
 
@@ -64,7 +64,7 @@ class jvxFileWriter: public IjvxThreads_report
 	} eval;
 
 	IjvxAudioWriter* hdlWriter = nullptr;
-	IjvxThreads* theThread = nullptr;
+	AYF::IjvxThreads* theThread = nullptr;
 
 public:
 
@@ -77,7 +77,7 @@ public:
 	void reset();
 
 	jvxErrorType activate(std::string fName, jvxEndpointClass endpoint, 
-		jvxFileDescriptionEndpoint_open* fileDescr, IjvxThreads* threadHd = nullptr);
+		jvxFileDescriptionEndpoint_open* fileDescr, AYF::IjvxThreads* threadHd = nullptr);
 
 	jvxErrorType deactivate();
 

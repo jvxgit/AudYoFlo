@@ -84,7 +84,7 @@ private:
 public:
 
 	textProcessor_core(){};
-	bool scanInputFromIr(jvxConfigData* theMainSection, IjvxConfigProcessor* theReader, std::string& purefilenameOutput);
+	bool scanInputFromIr(jvxConfigData* theMainSection, AYF::IjvxConfigProcessor* theReader, std::string& purefilenameOutput);
 	void generateCode(const std::string& outFilenameH, const std::string& outFilenameHP);
 
 };

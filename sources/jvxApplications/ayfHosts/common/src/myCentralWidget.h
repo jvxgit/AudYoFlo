@@ -27,13 +27,13 @@ namespace JVX_PROJECT_NAMESPACE {
 
 class myCentralWidget: 
 	public JVX_MAINCENTRAL_CLASSNAME,
-	public IjvxConfigurationExtender_report, 
+	public AYF::IjvxConfigurationExtender_report, 
 #ifndef JVX_COMPILE_REMOTE_CONTROL
-	public IjvxQtSpecificWidget_report,
+	public AYF::IjvxQtSpecificWidget_report,
 #endif
 	public Ui::Form_myMainWidget
 {
-	IjvxAccessProperties* thePropRef_host;
+	AYF::IjvxAccessProperties* thePropRef_host;
 
 #ifndef JVX_COMPILE_REMOTE_CONTROL
 
@@ -41,7 +41,7 @@ class myCentralWidget:
 
 #endif
 
-	IjvxAccessProperties* thePropRef_loc;
+	AYF::IjvxAccessProperties* thePropRef_loc;
 
 private:
 
@@ -53,13 +53,13 @@ public:
 	myCentralWidget(QWidget* parent);
 	~myCentralWidget(){};
 
-	void inform_internals_have_changed(const jvxComponentIdentification& tp, IjvxObject* theObj, jvxPropertyCategoryType cat, jvxSize propId,
+	void inform_internals_have_changed(const jvxComponentIdentification& tp, AYF::IjvxObject* theObj, jvxPropertyCategoryType cat, jvxSize propId,
 			bool onlyContent, const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose purpose) override;
 
 #ifdef JVX_COMPILE_REMOTE_CONTROL
-	virtual void init_submodule(IjvxFactoryHost* theHost) override;
+	virtual void init_submodule(AYF::IjvxFactoryHost* theHost) override;
 #else
-	virtual void init_submodule(IjvxHost* theHost) override;
+	virtual void init_submodule(AYF::IjvxHost* theHost) override;
 #endif
 	virtual void terminate_submodule() override;
 
@@ -67,17 +67,17 @@ public:
 
 	virtual void inform_update_window_periodic() override;
 
-	virtual void inform_select(const jvxComponentIdentification& tp, IjvxAccessProperties* propRef) override;
+	virtual void inform_select(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* propRef) override;
 
-	virtual void inform_active(const jvxComponentIdentification& tp, IjvxAccessProperties* propRef) override;
+	virtual void inform_active(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* propRef) override;
 
-	virtual void inform_inactive(const jvxComponentIdentification& tp, IjvxAccessProperties* propRef) override;
+	virtual void inform_inactive(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* propRef) override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration_ext(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration_ext(jvxCallManagerConfiguration* callConf, 
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, 
 		const char* filename, jvxInt32 lineno) override;
 

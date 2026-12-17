@@ -6,7 +6,7 @@
 #define JVX_WS_READY_COMMAND "show(system, compact)"
 
 CjvxWebControlNode::CjvxWebControlNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
-	CjvxApplicationControllerNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
+	AYF::CjvxApplicationControllerNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), AYF::CjvxProperties(module_name, *this)
 {
 	JVX_INITIALIZE_RW_MUTEX(safeAccessWebConnection);
 }
@@ -20,7 +20,7 @@ void
 CjvxWebControlNode::right_before_start()
 {
 	jvxCallManagerProperties callGate;
-	IjvxProperties* props = reqInterfaceObj<IjvxProperties>(webServ.objPtr);
+	AYF::IjvxProperties* props = reqInterfaceObj<AYF::IjvxProperties>(webServ.objPtr);
 	if (props)
 	{
 		
@@ -32,19 +32,19 @@ CjvxWebControlNode::right_before_start()
 		assert(res == JVX_NO_ERROR);
 		res = props->set_property(callGate, jPRFS(&genAppCtrWeb_device::werbserver_config.www_numthreads.value), jPAD("/wwwNumberThreads"));
 		assert(res == JVX_NO_ERROR);
-		retInterfaceObj<IjvxProperties>(webServ.objPtr, props);
+		retInterfaceObj<AYF::IjvxProperties>(webServ.objPtr, props);
 	}
 }
 
 jvxErrorType
-CjvxWebControlNode::select(IjvxObject* owner)
+CjvxWebControlNode::select(AYF::IjvxObject* owner)
 {
-	jvxErrorType res = CjvxApplicationControllerNode::select(owner);
+	jvxErrorType res = AYF::CjvxApplicationControllerNode::select(owner);
 	if (res == JVX_NO_ERROR)
 	{
 		genAppCtrWeb_device::init__werbserver_config();
 		genAppCtrWeb_device::allocate__werbserver_config();
-		genAppCtrWeb_device::register__werbserver_config(static_cast<CjvxProperties*>(this));
+		genAppCtrWeb_device::register__werbserver_config(static_cast<AYF::CjvxProperties*>(this));
 	}
 
 	return(res);
@@ -53,10 +53,10 @@ CjvxWebControlNode::select(IjvxObject* owner)
 jvxErrorType
 CjvxWebControlNode::unselect()
 {
-	jvxErrorType res = CjvxApplicationControllerNode::unselect();
+	jvxErrorType res = AYF::CjvxApplicationControllerNode::unselect();
 	if (res == JVX_NO_ERROR)
 	{
-		genAppCtrWeb_device::unregister__werbserver_config(static_cast<CjvxProperties*>(this));
+		genAppCtrWeb_device::unregister__werbserver_config(static_cast<AYF::CjvxProperties*>(this));
 		genAppCtrWeb_device::deallocate__werbserver_config();		
 	}
 
@@ -68,13 +68,13 @@ CjvxWebControlNode::unselect()
 jvxErrorType
 CjvxWebControlNode::activate()
 {
-	jvxErrorType res = CjvxApplicationControllerNode::activate();
+	jvxErrorType res = AYF::CjvxApplicationControllerNode::activate();
 	if(res == JVX_NO_ERROR)
 	{		
-		cmdInterpreter = reqInterface<IjvxCommandInterpreter>(_common_set_min.theHostRef);
-		hostRef = reqInterface<IjvxHost>(_common_set_min.theHostRef);
+		cmdInterpreter = reqInterface<AYF::IjvxCommandInterpreter>(_common_set_min.theHostRef);
+		hostRef = reqInterface<AYF::IjvxHost>(_common_set_min.theHostRef);
 
-		webServ = reqRefTool<IjvxWebServer>(_common_set.theToolsHost, JVX_COMPONENT_WEBSERVER);
+		webServ = reqRefTool<AYF::IjvxWebServer>(_common_set.theToolsHost, JVX_COMPONENT_WEBSERVER);
 		
 		acceptNewEvents = true;
 		if (webServ.cpPtr)
@@ -95,7 +95,7 @@ jvxErrorType
 CjvxWebControlNode::deactivate()
 {
 	jvxSize i;
-	jvxErrorType res = CjvxApplicationControllerNode::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxApplicationControllerNode::_pre_check_deactivate();
 	if(res == JVX_NO_ERROR)
 	{
 		acceptNewEvents = false;
@@ -167,19 +167,19 @@ restart_end_loop_conn:
 		}
 		if (webServ.cpPtr)
 		{
-			retRefTool<IjvxWebServer>(_common_set.theToolsHost, webServ, JVX_COMPONENT_WEBSERVER);
+			retRefTool<AYF::IjvxWebServer>(_common_set.theToolsHost, webServ, JVX_COMPONENT_WEBSERVER);
 		}
 		if (hostRef)
 		{
-			retInterface<IjvxHost>(_common_set_min.theHostRef, hostRef);
+			retInterface<AYF::IjvxHost>(_common_set_min.theHostRef, hostRef);
 			hostRef = nullptr;
 		}
 		if (cmdInterpreter)
 		{
-			retInterface<IjvxCommandInterpreter>(_common_set_min.theHostRef, cmdInterpreter);
+			retInterface<AYF::IjvxCommandInterpreter>(_common_set_min.theHostRef, cmdInterpreter);
 			cmdInterpreter = nullptr;
 		}
-		res = CjvxApplicationControllerNode::deactivate();
+		res = AYF::CjvxApplicationControllerNode::deactivate();
 		
 	}
 	return(res);
@@ -370,7 +370,7 @@ CjvxWebControlNode::schedule_main_loop(jvxSize rescheduleId, jvxHandle* user_dat
 					_common_set.theReport->interface_sub_report(&wsObject->subReport);
 					if (wsObject->subReport)
 					{
-						wsObject->subReport->register_sub_report(static_cast<IjvxReportSystem*>(wsObject));
+						wsObject->subReport->register_sub_report(static_cast<AYF::IjvxReportSystem*>(wsObject));
 					}
 				}
 			}
@@ -490,9 +490,9 @@ CjvxWebControlNode::synchronizeWebServerWsEvents(jvxHandle* context_server,
 			jvx_unlock_text_log(embLog.jvxrtst_bkp);
 		}
 
-		elm.origin_fe = static_cast<IjvxEventLoop_frontend*>(this);
+		elm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(this);
 		elm.priv_fe = NULL;
-		elm.target_be = static_cast<IjvxEventLoop_backend*>(this);
+		elm.target_be = static_cast<AYF::IjvxEventLoop_backend*>(this);
 		elm.priv_be = NULL;
 
 		elm.param = ctxt;
@@ -595,9 +595,9 @@ CjvxWebControlNode::synchronizeWebServerWsEvents(jvxHandle* context_server,
 					}
 
 					// Schedule removal of timeout thread followed by new timeout thread
-					elm.origin_fe = static_cast<IjvxEventLoop_frontend*>(this);
+					elm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(this);
 					elm.priv_fe = NULL;
-					elm.target_be = static_cast<IjvxEventLoop_backend*>(this);
+					elm.target_be = static_cast<AYF::IjvxEventLoop_backend*>(this);
 					elm.priv_be = NULL;
 
 					elm.param = (jvxHandle*)pconfheader;
@@ -638,9 +638,9 @@ CjvxWebControlNode::synchronizeWebServerWsEvents(jvxHandle* context_server,
 					assert(szFld >= sizeof(jvxPropertyPropertyObserveHeader));
 
 					jvxPropertyPropertyObserveHeader* paddheader = (jvxPropertyPropertyObserveHeader*)protheader;
-					elm.origin_fe = static_cast<IjvxEventLoop_frontend*>(this);
+					elm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(this);
 					elm.priv_fe = NULL;
-					elm.target_be = static_cast<IjvxEventLoop_backend*>(this);
+					elm.target_be = static_cast<AYF::IjvxEventLoop_backend*>(this);
 					elm.priv_be = NULL;
 
 					elm.param = (jvxHandle*)paddheader;
@@ -681,9 +681,9 @@ CjvxWebControlNode::synchronizeWebServerWsEvents(jvxHandle* context_server,
 					assert(szFld >= sizeof(jvxPropertyPropertyObserveHeader));
 
 					jvxPropertyPropertyObserveHeader* paddheader = (jvxPropertyPropertyObserveHeader*)protheader;
-					elm.origin_fe = static_cast<IjvxEventLoop_frontend*>(this);
+					elm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(this);
 					elm.priv_fe = NULL;
-					elm.target_be = static_cast<IjvxEventLoop_backend*>(this);
+					elm.target_be = static_cast<AYF::IjvxEventLoop_backend*>(this);
 					elm.priv_be = NULL;
 
 					elm.param = (jvxHandle*)paddheader;
@@ -724,9 +724,9 @@ CjvxWebControlNode::synchronizeWebServerWsEvents(jvxHandle* context_server,
 					assert(szFld >= sizeof(jvxRawStreamHeader_response));
 
 					//jvxPropertyPropertyObserveHeader_response* paddheader = (jvxPropertyPropertyObserveHeader_response*)protheader;
-					elm.origin_fe = static_cast<IjvxEventLoop_frontend*>(this);
+					elm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(this);
 					elm.priv_fe = NULL;
-					elm.target_be = static_cast<IjvxEventLoop_backend*>(this);
+					elm.target_be = static_cast<AYF::IjvxEventLoop_backend*>(this);
 					elm.priv_be = NULL;
 
 					elm.param = (jvxHandle*)protheader;
@@ -812,9 +812,9 @@ CjvxWebControlNode::synchronizeWebServerWsEvents(jvxHandle* context_server,
 		}
 
 		/*
-		elm.origin_fe = static_cast<IjvxEventLoop_frontend*>(this);
+		elm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(this);
 		elm.priv_fe = NULL;
-		elm.target_be = static_cast<IjvxEventLoop_backend*>(this);
+		elm.target_be = static_cast<AYF::IjvxEventLoop_backend*>(this);
 		elm.priv_be = NULL;
 
 		elm.param = NULL;

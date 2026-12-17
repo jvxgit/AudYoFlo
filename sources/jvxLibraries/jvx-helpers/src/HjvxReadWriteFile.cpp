@@ -3,7 +3,7 @@
 jvxErrorType
 jvx_writeContentToFile(std::string fName,
 		       const std::string& writeContentStr,
-		       IjvxCrypt* theCryptor)
+		       AYF::IjvxCrypt* theCryptor)
 {
 	FILE* fPtr = NULL;
 	size_t val = 0;
@@ -47,7 +47,7 @@ jvx_writeContentToFile(std::string fName,
 }
 
 jvxErrorType
-jvx_readContentFromFile(std::string fName, std::string& storeContent, IjvxCrypt* theCryptor)
+jvx_readContentFromFile(std::string fName, std::string& storeContent, AYF::IjvxCrypt* theCryptor)
 {
 	char c;
 	FILE* fPtr = NULL;

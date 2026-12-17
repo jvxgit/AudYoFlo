@@ -6,13 +6,13 @@
 namespace AyfConnection
 {
 	template <class T>
-	class CayfAuNConnection : public T, public IjvxPropertyExtender, public IjvxPropertyExtenderChainControl
+	class CayfAuNConnection : public T, public AYF::IjvxPropertyExtender, public AYF::IjvxPropertyExtenderChainControl
 	{
 	protected:
 		AyfConnection::CayfConnection theConnection;
 		std::list<AyfConnection::CayfConnectionComponent> lstMods;
 		jvxSize uid = 1;
-		IayfConnectionStateSwitchNode* stateSwitchHandler = nullptr;
+		AYF::IayfConnectionStateSwitchNode* stateSwitchHandler = nullptr;
 		jvxBool isFlexibleConnection = false;
 		std::string nmProcess = "simple-connection-chain";
 		std::string descrProcess = "Simple Connection";
@@ -24,8 +24,8 @@ namespace AyfConnection
 			T(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 		{
 		  T::_common_set.theComponentType.unselected(JVX_COMPONENT_AUDIO_NODE);
-		  T::_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
-		  T::_common_set.thisisme = static_cast<IjvxObject*>(this);
+		  T::_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxNode*>(this));
+		  T::_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 		};
 
 		virtual jvxErrorType shutdown_connection(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
@@ -61,7 +61,7 @@ namespace AyfConnection
 			return res;
 		};
 
-		virtual jvxErrorType JVX_CALLINGCONVENTION set_stateswitch_node_handler(IayfConnectionStateSwitchNode* ssCb) override
+		virtual jvxErrorType JVX_CALLINGCONVENTION set_stateswitch_node_handler(AYF::IayfConnectionStateSwitchNode* ssCb) override
 		{
 			stateSwitchHandler = ssCb;
 			return JVX_NO_ERROR;
@@ -69,7 +69,7 @@ namespace AyfConnection
 
 		virtual jvxErrorType JVX_CALLINGCONVENTION attach_component_chain(
 			const char* str, jvxComponentType tp, jvxBool activateBeforeAttach = false,
-			jvxSize* uniqueId = nullptr, IjvxReferenceSelector* deciderArg = nullptr) override
+			jvxSize* uniqueId = nullptr, AYF::IjvxReferenceSelector* deciderArg = nullptr) override
 		{
 			jvxSize uIdLoc = uid++;
 			lstMods.push_back(AyfConnection::CayfConnectionComponent(str, tp, activateBeforeAttach, uIdLoc, deciderArg));
@@ -79,7 +79,7 @@ namespace AyfConnection
 		};
 
 		virtual jvxErrorType JVX_CALLINGCONVENTION attach_component_chain(
-			const char* str, IjvxObject* theObj, jvxSize* uniqueId = nullptr) override
+			const char* str, AYF::IjvxObject* theObj, jvxSize* uniqueId = nullptr) override
 		{
 			jvxSize uIdLoc = uid++;
 			lstMods.push_back(AyfConnection::CayfConnectionComponent(str, theObj, false, uIdLoc));

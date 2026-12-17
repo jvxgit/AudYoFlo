@@ -6,13 +6,13 @@
 #include "common/CjvxObject.h"
 #include "jvxFileReader.h"
 
-class CjvxRtAudioFileReader : public IjvxRtAudioFileReader, public CjvxObject, private jvxFileReader
+class CjvxRtAudioFileReader : public AYF::IjvxRtAudioFileReader, public AYF::CjvxObject, private jvxFileReader
 {
 protected:
 	struct
 	{
-		IjvxObject* theObj = nullptr;
-		IjvxThreads* theHdl = nullptr;
+		AYF::IjvxObject* theObj = nullptr;
+		AYF::IjvxThreads* theHdl = nullptr;
 	} threads;
 
 public:
@@ -23,7 +23,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_tag(jvxAudioFileTagType tp, jvxApiString* val)override;
 
 	//! API: Initialize the objects
-	virtual jvxErrorType JVX_CALLINGCONVENTION  initialize(IjvxHiddenInterface* theHost)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION  initialize(AYF::IjvxHiddenInterface* theHost)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION  activate(const char* fName, jvxEndpointClass descr, jvxFileDescriptionEndpoint_open* fileDescr)override;
 

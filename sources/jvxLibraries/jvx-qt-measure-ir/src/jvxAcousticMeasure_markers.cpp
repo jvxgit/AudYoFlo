@@ -652,11 +652,11 @@ jvxAcousticMeasure::marker_export_fd()
 
 	if (!qstr.isEmpty())
 	{
-		IjvxToolsHost* toolsHostRef = reqInterface< IjvxToolsHost>(theHostRef);
+		AYF::IjvxToolsHost* toolsHostRef = reqInterface< AYF::IjvxToolsHost>(theHostRef);
 		if (toolsHostRef)
 		{
-			refComp<IjvxConfigProcessor> refInst;
-			refInst = reqRefTool<IjvxConfigProcessor>(toolsHostRef, JVX_COMPONENT_CONFIG_PROCESSOR);
+			refComp<AYF::IjvxConfigProcessor> refInst;
+			refInst = reqRefTool<AYF::IjvxConfigProcessor>(toolsHostRef, JVX_COMPONENT_CONFIG_PROCESSOR);
 			if (refInst.cpPtr)
 			{
 				std::string fPath = qstr.toLatin1().data();
@@ -728,9 +728,9 @@ jvxAcousticMeasure::marker_export_fd()
 					cfgDat = nullptr;
 
 				}
-				retRefTool<IjvxConfigProcessor>(toolsHostRef, refInst, JVX_COMPONENT_CONFIG_PROCESSOR);
+				retRefTool<AYF::IjvxConfigProcessor>(toolsHostRef, refInst, JVX_COMPONENT_CONFIG_PROCESSOR);
 			}
-			retInterface< IjvxToolsHost>(theHostRef, toolsHostRef);
+			retInterface< AYF::IjvxToolsHost>(theHostRef, toolsHostRef);
 		}
 	}
 }
@@ -752,11 +752,11 @@ jvxAcousticMeasure::marker_export_td()
 
 	if (!qstr.isEmpty())
 	{
-		IjvxToolsHost* toolsHostRef = reqInterface< IjvxToolsHost>(theHostRef);
+		AYF::IjvxToolsHost* toolsHostRef = reqInterface< AYF::IjvxToolsHost>(theHostRef);
 		if (toolsHostRef)
 		{
-			refComp<IjvxConfigProcessor> refInst;
-			refInst = reqRefTool<IjvxConfigProcessor>(toolsHostRef, JVX_COMPONENT_CONFIG_PROCESSOR);
+			refComp<AYF::IjvxConfigProcessor> refInst;
+			refInst = reqRefTool<AYF::IjvxConfigProcessor>(toolsHostRef, JVX_COMPONENT_CONFIG_PROCESSOR);
 			if (refInst.cpPtr)
 			{
 				std::string fPath = qstr.toLatin1().data();
@@ -826,9 +826,9 @@ jvxAcousticMeasure::marker_export_td()
 					cfgDat = nullptr;
 
 				}
-				retRefTool<IjvxConfigProcessor>(toolsHostRef, refInst, JVX_COMPONENT_CONFIG_PROCESSOR);
+				retRefTool<AYF::IjvxConfigProcessor>(toolsHostRef, refInst, JVX_COMPONENT_CONFIG_PROCESSOR);
 			}
-			retInterface< IjvxToolsHost>(theHostRef, toolsHostRef);
+			retInterface< AYF::IjvxToolsHost>(theHostRef, toolsHostRef);
 		}
 	}
 }
@@ -850,11 +850,11 @@ jvxAcousticMeasure::marker_import_fd()
 
 	if (!qstr.isEmpty())
 	{
-		IjvxToolsHost* toolsHostRef = reqInterface< IjvxToolsHost>(theHostRef);
+		AYF::IjvxToolsHost* toolsHostRef = reqInterface< AYF::IjvxToolsHost>(theHostRef);
 		if (toolsHostRef)
 		{
-			refComp<IjvxConfigProcessor> refInst;
-			refInst = reqRefTool<IjvxConfigProcessor>(toolsHostRef, JVX_COMPONENT_CONFIG_PROCESSOR);
+			refComp<AYF::IjvxConfigProcessor> refInst;
+			refInst = reqRefTool<AYF::IjvxConfigProcessor>(toolsHostRef, JVX_COMPONENT_CONFIG_PROCESSOR);
 			if (refInst.cpPtr)
 			{
 				std::string fname = qstr.toLatin1().data();
@@ -959,9 +959,9 @@ jvxAcousticMeasure::marker_import_fd()
 					cfgDat = nullptr;
 				}
 			}
-			retRefTool<IjvxConfigProcessor>(toolsHostRef, refInst, JVX_COMPONENT_CONFIG_PROCESSOR);
+			retRefTool<AYF::IjvxConfigProcessor>(toolsHostRef, refInst, JVX_COMPONENT_CONFIG_PROCESSOR);
 		}
-		retInterface< IjvxToolsHost>(theHostRef, toolsHostRef);
+		retInterface< AYF::IjvxToolsHost>(theHostRef, toolsHostRef);
 
 		if (updatePlots)
 		{
@@ -989,11 +989,11 @@ jvxAcousticMeasure::marker_import_td()
 
 	if (!qstr.isEmpty())
 	{
-		IjvxToolsHost* toolsHostRef = reqInterface< IjvxToolsHost>(theHostRef);
+		AYF::IjvxToolsHost* toolsHostRef = reqInterface< AYF::IjvxToolsHost>(theHostRef);
 		if (toolsHostRef)
 		{
-			refComp<IjvxConfigProcessor> refInst;
-			refInst = reqRefTool<IjvxConfigProcessor>(toolsHostRef, JVX_COMPONENT_CONFIG_PROCESSOR);
+			refComp<AYF::IjvxConfigProcessor> refInst;
+			refInst = reqRefTool<AYF::IjvxConfigProcessor>(toolsHostRef, JVX_COMPONENT_CONFIG_PROCESSOR);
 			if (refInst.cpPtr)
 			{
 				std::string fname = qstr.toLatin1().data();
@@ -1098,9 +1098,9 @@ jvxAcousticMeasure::marker_import_td()
 					cfgDat = nullptr;
 				}
 			}
-			retRefTool<IjvxConfigProcessor>(toolsHostRef, refInst, JVX_COMPONENT_CONFIG_PROCESSOR);
+			retRefTool<AYF::IjvxConfigProcessor>(toolsHostRef, refInst, JVX_COMPONENT_CONFIG_PROCESSOR);
 		}
-		retInterface< IjvxToolsHost>(theHostRef, toolsHostRef);
+		retInterface< AYF::IjvxToolsHost>(theHostRef, toolsHostRef);
 
 		if (updatePlots)
 		{

@@ -5,7 +5,7 @@
 #include "jvxAudioNodes/CjvxAudioNode.h"
 #include "pcg_exports_node.h"
 
-class CjvxAuNMyAlgorithm: public CjvxAudioNode, public genSimple_node
+class CjvxAuNMyAlgorithm: public AYF::CjvxAudioNode, public genSimple_node
 {
 	
 public:

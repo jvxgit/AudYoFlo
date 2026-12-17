@@ -14,18 +14,17 @@
 #include "pcg_CjvxCustomDevice_pcg.h"
 
 
-#ifdef JVX_PROJECT_NAMESPACE
-namespace JVX_PROJECT_NAMESPACE {
-#endif
 
-class CjvxCustomDevice: public IjvxDevice, public CjvxDevice, public CjvxObject, 
-	public IjvxProperties, public CjvxProperties,
-	public IjvxSequencerControl, public CjvxSequencerControl,
-	public IjvxConfiguration,
-	public IjvxConnectorFactory, public CjvxConnectorFactory,
-	public IjvxInputConnector, public IjvxOutputConnector, public CjvxInputOutputConnector,
-	public IjvxConnectionMaster, public CjvxConnectionMaster,
-	public IjvxConnectionMasterFactory, public CjvxConnectionMasterFactory,
+namespace AYF {
+
+class CjvxCustomDevice: public AYF::IjvxDevice, public CjvxDevice, public CjvxObject, 
+	public AYF::IjvxProperties, public CjvxProperties,
+	public AYF::IjvxSequencerControl, public CjvxSequencerControl,
+	public AYF::IjvxConfiguration,
+	public AYF::IjvxConnectorFactory, public CjvxConnectorFactory,
+	public AYF::IjvxInputConnector, public AYF::IjvxOutputConnector, public CjvxInputOutputConnector,
+	public AYF::IjvxConnectionMaster, public CjvxConnectionMaster,
+	public AYF::IjvxConnectionMasterFactory, public CjvxConnectionMasterFactory,
 	public CjvxCustomDevice_genpcg
 {
 protected:
@@ -66,16 +65,16 @@ public:
 	// =======================================================================
 #include "codeFragments/simplify/jvxProperties_simplify.h"
 
-	// Interface IjvxConfiguration
+	// Interface AYF::IjvxConfiguration
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename = "",
 		jvxInt32 lineno = -1)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	// All other interfaces
@@ -144,8 +143,7 @@ public:
 #include "codeFragments/simplify/jvxDevice_simplify.h"
 };
 
-#ifdef JVX_PROJECT_NAMESPACE
-}
-#endif
 
+
+} // namespace AYF
 #endif

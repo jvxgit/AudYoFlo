@@ -5,7 +5,7 @@
 #include "jvxNodes/CjvxBareNode1ioRearrange.h"
 #include "pcg_exports_node.h"
 
-class CjvxAuNChannelRearrange: public CjvxBareNode1ioRearrange, 
+class CjvxAuNChannelRearrange: public AYF::CjvxBareNode1ioRearrange, 
 	
 	public genChannelRearrange_node
 {
@@ -19,7 +19,7 @@ public:
 	~CjvxAuNChannelRearrange();
 
 #if 0
-	virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* owner)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* owner)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION unselect()override;
 #endif
 
@@ -38,13 +38,13 @@ public:
 	jvxErrorType transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHandle* data JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename,
 		jvxInt32 lineno)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	void takeOverMixing(const std::string& expr);

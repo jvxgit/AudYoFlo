@@ -189,10 +189,10 @@ uMainWindow::request_command(const CjvxReportCommandRequest& request)
 		const CjvxReportCommandRequest_uid* ptrReq = castCommandRequest<CjvxReportCommandRequest_uid>(request);
 		if (ptrReq)
 		{
-			IjvxDataConnections* theDataConnections = NULL;
+			AYF::IjvxDataConnections* theDataConnections = NULL;
 			if (involvedComponents.theHost.hFHost)
 			{
-				theDataConnections = reqInterfaceObj<IjvxDataConnections>(involvedComponents.theHost.hFHost);
+				theDataConnections = reqInterfaceObj<AYF::IjvxDataConnections>(involvedComponents.theHost.hFHost);
 				if (theDataConnections)
 				{
 					jvxSize num = 0;
@@ -217,7 +217,7 @@ uMainWindow::request_command(const CjvxReportCommandRequest& request)
 							this->report_command_request(requestStart, NULL, 0);
 						}
 					}
-					retInterfaceObj<IjvxDataConnections>(involvedComponents.theHost.hFHost, theDataConnections);
+					retInterfaceObj<AYF::IjvxDataConnections>(involvedComponents.theHost.hFHost, theDataConnections);
 				}
 			}
 		}
@@ -260,7 +260,7 @@ uMainWindow::request_command(const CjvxReportCommandRequest& request)
 }
 
 jvxErrorType 
-uMainWindow::interface_sub_report(IjvxSubReport** subReport)
+uMainWindow::interface_sub_report(AYF::IjvxSubReport** subReport)
 {
 	return JVX_ERROR_UNSUPPORTED;
 }
@@ -274,8 +274,8 @@ uMainWindow::request_command_inThread(CjvxReportCommandRequest* request)
 	jvxReportCommandRequest req = request->request();
 	jvxComponentIdentification cp;
 	jvxCBitField prio = 0;
-	IjvxObject* theObj = NULL;
-	IjvxInterfaceFactory* theFac = NULL;
+	AYF::IjvxObject* theObj = NULL;
+	AYF::IjvxInterfaceFactory* theFac = NULL;
 	jvxComponentIdentification cpId = request->origin();
 	jvxSize schedId = JVX_SIZE_UNSELECTED;
 	jvxErrorType resL = JVX_NO_ERROR;
@@ -431,9 +431,9 @@ uMainWindow::report_command_request_inThread(jvxCBitField request,
 		// This case should have been handled outside
 		assert(0);
 		/*
-		IjvxDataConnections* theDataConnections = NULL;
-		IjvxDataConnectionProcess* theRef = NULL;
-		IjvxConnectionMaster* theMas = NULL;
+		AYF::IjvxDataConnections* theDataConnections = NULL;
+		AYF::IjvxDataConnectionProcess* theRef = NULL;
+		AYF::IjvxConnectionMaster* theMas = NULL;
 		JVX_CONNECTION_FEEDBACK_TYPE_DEFINE(fdb);
 		jvxBool testOk = false;
 		jvxSize i;
@@ -524,14 +524,14 @@ uMainWindow::report_command_request_inThread(jvxCBitField request,
 
 
 jvxErrorType
-uMainWindow::report_internals_have_changed(const jvxComponentIdentification& tpFrom, IjvxObject* theObj, jvxPropertyCategoryType cat, 
+uMainWindow::report_internals_have_changed(const jvxComponentIdentification& tpFrom, AYF::IjvxObject* theObj, jvxPropertyCategoryType cat, 
 	jvxSize propId, bool onlyContent, jvxSize offs, jvxSize num, const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose callpurp)
 {
 	// Check config lines..
 	jvxErrorType res = JVX_NO_ERROR;
 
 	// Follow deployment of properties as specified in the configuration lines
-	IjvxConfigurationLine* theConfigLine = NULL;
+	AYF::IjvxConfigurationLine* theConfigLine = NULL;
 
 	// Config parameters to config line
 	res = this->involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_CONFIGURATIONLINE, reinterpret_cast<jvxHandle**>(&theConfigLine));
@@ -550,7 +550,7 @@ uMainWindow::report_internals_have_changed(const jvxComponentIdentification& tpF
 }
 
 jvxErrorType
-uMainWindow::report_take_over_property(const jvxComponentIdentification& tpFrom, IjvxObject* objRef,
+uMainWindow::report_take_over_property(const jvxComponentIdentification& tpFrom, AYF::IjvxObject* objRef,
 		jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent
 		, jvxPropertyCategoryType cat, jvxSize propId, const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose callpurp)
 {
@@ -572,7 +572,7 @@ uMainWindow::report_take_over_property(const jvxComponentIdentification& tpFrom,
 
 
 void
-uMainWindow::report_internals_have_changed_outThread(const jvxComponentIdentification& tp, IjvxObject* theObj, jvxPropertyCategoryType cat, 
+uMainWindow::report_internals_have_changed_outThread(const jvxComponentIdentification& tp, AYF::IjvxObject* theObj, jvxPropertyCategoryType cat, 
 	jvxSize propId, bool onlyContent, const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose callpurp)
 {
 	// Switch thread to come into main thread
@@ -580,7 +580,7 @@ uMainWindow::report_internals_have_changed_outThread(const jvxComponentIdentific
 }
 
 void
-uMainWindow::report_internals_have_changed_inThread(jvxComponentIdentification tp, IjvxObject* theObj, jvxPropertyCategoryType cat, jvxSize propId, 
+uMainWindow::report_internals_have_changed_inThread(jvxComponentIdentification tp, AYF::IjvxObject* theObj, jvxPropertyCategoryType cat, jvxSize propId, 
 	bool onlyContent, jvxComponentIdentification tpTo, jvxPropertyCallPurpose callpurp)
 {
 
@@ -756,7 +756,7 @@ uMainWindow::boot_initialize_specific(jvxApiString* errloc)
 
 	theEventLoop.initialize(involvedComponents.theHost.hFHost, JVX_SIZE_UNSELECTED, JVX_SIZE_UNSELECTED, JVX_SIZE_UNSELECTED, 1000);
 	theEventLoop.start();
-	involvedComponents.theHost.hFHost->add_external_interface(reinterpret_cast<jvxHandle*>(static_cast<IjvxEventLoop*>(&theEventLoop)), JVX_INTERFACE_EVENTLOOP);
+	involvedComponents.theHost.hFHost->add_external_interface(reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxEventLoop*>(&theEventLoop)), JVX_INTERFACE_EVENTLOOP);
 
 	// ====================================================================
 	// Start main central widget
@@ -770,7 +770,7 @@ uMainWindow::boot_initialize_specific(jvxApiString* errloc)
 	assert(theNewWidget);
 
 	// ==========================================================================================
-	IjvxProperties* theProps = NULL;
+	AYF::IjvxProperties* theProps = NULL;
 	jvxCallManagerProperties callGate;
 	res = involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_PROPERTIES, (jvxHandle**)&theProps);
 	if (theProps)
@@ -974,7 +974,7 @@ uMainWindow::shutdown_terminate_specific(jvxApiString* errloc)
 	subWidgets.main.theWidget = NULL;
 
 	involvedComponents.theHost.hFHost->remove_external_interface(
-		reinterpret_cast<jvxHandle*>(static_cast<IjvxEventLoop*>(&theEventLoop)), JVX_INTERFACE_EVENTLOOP);
+		reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxEventLoop*>(&theEventLoop)), JVX_INTERFACE_EVENTLOOP);
 
 	theEventLoop.stop();
 	theEventLoop.terminate();

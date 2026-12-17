@@ -62,7 +62,7 @@ jvxIosCppHost::initialize(callback bwd_cb, void* priv_cb, const char* fName_conf
             theSystemRefs.hHost->select();
             
             // Set cross references such that all report callbacks end up in this class
-            theSystemRefs.hHost->set_external_report_target(static_cast<IjvxReport*>(this));
+            theSystemRefs.hHost->set_external_report_target(static_cast<AYF::IjvxReport*>(this));
             
             // ++++++++++++++++++++++++++++++++++++++++++++++++++++
             // bootup phase BEFORE config file has been processed
@@ -190,7 +190,7 @@ jvxIosCppHost::report_simple_text_message(const char* txt, jvxReportPriority pri
 }
 
 jvxErrorType
-jvxIosCppHost::report_internals_have_changed(jvxComponentType thisismytype, IjvxObject* thisisme,
+jvxIosCppHost::report_internals_have_changed(jvxComponentType thisismytype, AYF::IjvxObject* thisisme,
                                                                          jvxPropertyCategoryType cat, jvxInt16 propId, bool onlyContent, jvxComponentType tpTo,
                                                                          jvxPropertyCallPurpose callpurpose)
 {
@@ -198,7 +198,7 @@ jvxIosCppHost::report_internals_have_changed(jvxComponentType thisismytype, Ijvx
     jvxErrorType res = JVX_NO_ERROR;
     
     // Follow deployment of properties as specified in the configuration lines
-    IjvxConfigurationLine* theConfigLine = NULL;
+    AYF::IjvxConfigurationLine* theConfigLine = NULL;
     
     // Config parameters to config line
     res = theSystemRefs.hHost->request_hidden_interface(JVX_INTERFACE_CONFIGURATIONLINE, reinterpret_cast<jvxHandle**>(&theConfigLine));
@@ -219,7 +219,7 @@ jvxIosCppHost::report_internals_have_changed(jvxComponentType thisismytype, Ijvx
 
 
 jvxErrorType
-jvxIosCppHost::report_take_over_property(jvxComponentType thisismytype, IjvxObject* thisisme,
+jvxIosCppHost::report_take_over_property(jvxComponentType thisismytype, AYF::IjvxObject* thisisme,
                                                                      jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent,
                                                                      jvxPropertyCategoryType cat, jvxInt16 propId, jvxComponentType tpTo, jvxPropertyCallPurpose callpurpose)
 {
@@ -308,7 +308,7 @@ jvxErrorType
 jvxIosCppHost::request_component_filewriter(jvxHandle** instOnReturn)
 {
     jvxErrorType res = JVX_NO_ERROR;
-    IjvxObject* theObject = NULL;
+    AYF::IjvxObject* theObject = NULL;
     IjvxRtAudioFileWriter * theFileWriter = NULL;
     
     if(instOnReturn)
@@ -350,7 +350,7 @@ jvxErrorType
 jvxIosCppHost::request_component_filereader(jvxHandle** instOnReturn)
 {
     jvxErrorType res = JVX_NO_ERROR;
-    IjvxObject* theObject = NULL;
+    AYF::IjvxObject* theObject = NULL;
     IjvxRtAudioFileReader * theFileReader = NULL;
     
     if(instOnReturn)
@@ -392,7 +392,7 @@ jvxErrorType
 jvxIosCppHost::return_component_filewriter(jvxHandle* instToReturn)
 {
     jvxErrorType res = JVX_NO_ERROR;
-    IjvxObject* theObject = NULL;
+    AYF::IjvxObject* theObject = NULL;
     IjvxRtAudioFileWriter * theFileWriter = NULL;
 
     if(instToReturn)
@@ -403,7 +403,7 @@ jvxIosCppHost::return_component_filewriter(jvxHandle* instToReturn)
             {
                 theFileWriter = reinterpret_cast<IjvxRtAudioFileWriter*>(instToReturn);
                 theFileWriter->terminate();
-                theObject = static_cast<IjvxObject*>(theFileWriter);
+                theObject = static_cast<AYF::IjvxObject*>(theFileWriter);
                 res = theSystemRefs.hTools->return_instance_tool(JVX_COMPONENT_RT_AUDIO_FILE_WRITER, 0, theObject);
             }
             else
@@ -427,7 +427,7 @@ jvxErrorType
 jvxIosCppHost::return_component_filereader(jvxHandle* instToReturn)
 {
     jvxErrorType res = JVX_NO_ERROR;
-    IjvxObject* theObject = NULL;
+    AYF::IjvxObject* theObject = NULL;
     IjvxRtAudioFileReader * theFileReader = NULL;
     
     if(instToReturn)
@@ -438,7 +438,7 @@ jvxIosCppHost::return_component_filereader(jvxHandle* instToReturn)
             {
                 theFileReader = reinterpret_cast<IjvxRtAudioFileReader*>(instToReturn);
                 theFileReader->terminate();
-                theObject = static_cast<IjvxObject*>(theFileReader);
+                theObject = static_cast<AYF::IjvxObject*>(theFileReader);
                 res = theSystemRefs.hTools->return_instance_tool(JVX_COMPONENT_RT_AUDIO_FILE_READER, 0, theObject);
             }
             else

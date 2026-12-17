@@ -4,12 +4,12 @@
 namespace CayfAutomationModules
 {
 	jvxErrorType 
-		CayfAutomationModulesSrc2Snk::activate(IjvxReport* report,
-		IjvxHost* host,
+		CayfAutomationModulesSrc2Snk::activate(AYF::IjvxReport* report,
+		AYF::IjvxHost* host,
 			ayfAutoConnect_callbacks* cb,
 		jvxSize purpId,
 		const ayfConnectConfigSrc2Snk& cfg,
-		CjvxObjectLog* ptrLog)
+		AYF::CjvxObjectLog* ptrLog)
 	{
 		reportRefPtr = report;
 		refHostRefPtr = host;
@@ -56,10 +56,10 @@ namespace CayfAutomationModules
 
 		jvxErrorType res = JVX_NO_ERROR;
 		jvxSize theDataConnectionDefRule_id = JVX_SIZE_UNSELECTED;
-		IjvxDataConnections* con = nullptr;
+		AYF::IjvxDataConnections* con = nullptr;
 		
 		jvxErrorType resC = JVX_NO_ERROR;
-		con = reqInterface<IjvxDataConnections>(refHostRefPtr);
+		con = reqInterface<AYF::IjvxDataConnections>(refHostRefPtr);
 		if (con)
 		{
 			// Get the creation rule!
@@ -87,7 +87,7 @@ namespace CayfAutomationModules
 				log << "Created rule for chain <" << chainName << ">." << std::endl;
 				JVX_STOP_LOCK_LOG_REF(objLogRefPtr, JVX_CREATE_CODE_LOCATION_TAG);
 
-				IjvxDataConnectionRule* theDataConnectionDefRuleHdl = NULL;
+				AYF::IjvxDataConnectionRule* theDataConnectionDefRuleHdl = NULL;
 				res = con->reference_connection_rule_uid(theDataConnectionDefRule_id, &theDataConnectionDefRuleHdl);
 				if ((res == JVX_NO_ERROR) && (theDataConnectionDefRuleHdl))
 				{	
@@ -158,7 +158,7 @@ namespace CayfAutomationModules
 
 	void
 		CayfAutomationModulesSrc2Snk::create_bridges(
-			IjvxDataConnectionRule* theDataConnectionDefRuleHdl,
+			AYF::IjvxDataConnectionRule* theDataConnectionDefRuleHdl,
 			jvxComponentIdentification tp_src,
 			jvxComponentIdentification tp_sink,
 			std::list<ayfConnectConfigCpEntryRuntime>& elm,
@@ -263,7 +263,7 @@ namespace CayfAutomationModules
 		// Activate the bitsream decoder
 		//jvxComponentIdentification tp_dec = JVX_COMPONENT_AUDIO_NODE;
 		//jvxComponentIdentification tp_fwdbuf = JVX_COMPONENT_AUDIO_NODE;
-		IjvxObject* obj_dev = nullptr;
+		AYF::IjvxObject* obj_dev = nullptr;
 		refHostRefPtr->request_object_selected_component(tp_activated, &obj_dev);
 		
 		IayfEstablishedProcessesCommon* realizeChainPtr = allocate_chain_realization();
@@ -412,22 +412,22 @@ namespace CayfAutomationModules
 
 		if (JVX_CHECK_SIZE_SELECTED(theProc.processUid))
 		{			
-			IjvxObject* obj = nullptr;
+			AYF::IjvxObject* obj = nullptr;
 			refHostRefPtr->request_object_selected_component(tpCp, &obj);
 			if (obj)
 			{
-				IjvxInterfaceFactory* ifFac = nullptr;
+				AYF::IjvxInterfaceFactory* ifFac = nullptr;
 				obj->interface_factory(&ifFac);
 				if (ifFac)
 				{
-					IjvxProperties* props = reqInterface<IjvxProperties>(ifFac);
+					AYF::IjvxProperties* props = reqInterface<AYF::IjvxProperties>(ifFac);
 					if (props)
 					{
 						if (cbPtr)
 						{
 							cbPtr->adapt_single_property_on_event(purposeId, theProc.chainName, modName, description, req, props);
 						}
-						retInterface<IjvxProperties>(ifFac, props);
+						retInterface<AYF::IjvxProperties>(ifFac, props);
 					}
 				}
 				refHostRefPtr->return_object_selected_component(tpCp, obj);
@@ -539,7 +539,7 @@ namespace CayfAutomationModules
 	}
 
 	jvxErrorType 
-	CayfAutomationModulesSrc2Snk::pre_run_chain_prepare(IjvxObject* obj_dev, IayfEstablishedProcessesCommon* sglElmPtr)
+	CayfAutomationModulesSrc2Snk::pre_run_chain_prepare(AYF::IjvxObject* obj_dev, IayfEstablishedProcessesCommon* sglElmPtr)
 	{
 		jvxErrorType res = JVX_NO_ERROR;
 		
@@ -574,7 +574,7 @@ namespace CayfAutomationModules
 	void 
 		CayfAutomationModulesSrc2Snk::pre_run_chain_connect(
 			jvxComponentIdentification tp_reg,
-			IjvxDataConnections* con,
+			AYF::IjvxDataConnections* con,
 			IayfEstablishedProcessesCommon* sglElmPtr)
 	{
 		// Do nothing here!!

@@ -1,6 +1,8 @@
 #include "jvxNodes/CjvxNVTasks.h"
 
 /* This thread only for master connection */
+namespace AYF {
+
 jvxErrorType
 CjvxNVTasks::process_buffers_icon_nvtask_master(
 	jvxLinkDataDescriptor* theData_in,
@@ -259,3 +261,5 @@ CjvxNVTasks::process_buffers_icon_vtask(
 	}
 	return res;
 }
+
+} // namespace AYF

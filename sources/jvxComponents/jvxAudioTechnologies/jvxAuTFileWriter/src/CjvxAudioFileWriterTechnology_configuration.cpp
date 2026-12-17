@@ -1,7 +1,7 @@
 #include "CjvxAudioFileWriterTechnology.h"
 
 jvxErrorType
-CjvxAudioFileWriterTechnology::put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor,
+CjvxAudioFileWriterTechnology::put_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno )
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -97,7 +97,7 @@ CjvxAudioFileWriterTechnology::put_configuration(jvxCallManagerConfiguration* ca
 
 jvxErrorType 
 CjvxAudioFileWriterTechnology::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	
 	genFileWriter_technology::get_configuration_all(callMan,
@@ -137,7 +137,7 @@ CjvxAudioFileWriterTechnology::get_configuration(jvxCallManagerConfiguration* ca
 					processor->addSubsectionToSection(locSec, subSec);
 				}
 
-				IjvxConfiguration* cfgs = static_cast<IjvxConfiguration*>(oneElm.second);
+				AYF::IjvxConfiguration* cfgs = static_cast<AYF::IjvxConfiguration*>(oneElm.second);
 				if (cfgs)
 				{
 					// Store local configuration as part of the technology config section

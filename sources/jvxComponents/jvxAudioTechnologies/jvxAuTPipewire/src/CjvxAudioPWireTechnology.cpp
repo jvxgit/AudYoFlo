@@ -1,7 +1,7 @@
 #include "CjvxAudioPWireTechnology.h"
 
 CjvxAudioPWireTechnology::CjvxAudioPWireTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-	CjvxMixedDevicesAudioTechnology<CjvxAudioPWireDevice>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxMixedDevicesAudioTechnology<CjvxAudioPWireDevice>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	// Add one proxy device
 	numberDevicesInit = 1;
@@ -19,12 +19,12 @@ CjvxAudioPWireTechnology::~CjvxAudioPWireTechnology()
 jvxErrorType 
 CjvxAudioPWireTechnology::activate()
 {
-	jvxErrorType res = CjvxMixedDevicesAudioTechnology<CjvxAudioPWireDevice>::activate();
+	jvxErrorType res = AYF::CjvxMixedDevicesAudioTechnology<CjvxAudioPWireDevice>::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		genPWire_technology::init_all();
 		genPWire_technology::allocate_all();
-		genPWire_technology::register_all(static_cast<CjvxProperties*>(this));
+		genPWire_technology::register_all(static_cast<AYF::CjvxProperties*>(this));
 	}
 	return res;
 }
@@ -32,22 +32,22 @@ CjvxAudioPWireTechnology::activate()
 jvxErrorType 
 CjvxAudioPWireTechnology::deactivate()
 {
-	jvxErrorType res = CjvxMixedDevicesAudioTechnology<CjvxAudioPWireDevice>::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxMixedDevicesAudioTechnology<CjvxAudioPWireDevice>::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
-		genPWire_technology::unregister_all(static_cast<CjvxProperties*>(this));
+		genPWire_technology::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genPWire_technology::deallocate_all();
 		
-		CjvxMixedDevicesAudioTechnology<CjvxAudioPWireDevice>::deactivate();
+		AYF::CjvxMixedDevicesAudioTechnology<CjvxAudioPWireDevice>::deactivate();
 	}
 	return res;
 }
 
 jvxErrorType 
-CjvxAudioPWireTechnology::put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor,
+CjvxAudioPWireTechnology::put_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno)
 {
-	jvxErrorType res = CjvxMixedDevicesAudioTechnology<CjvxAudioPWireDevice>::put_configuration(callMan,
+	jvxErrorType res = AYF::CjvxMixedDevicesAudioTechnology<CjvxAudioPWireDevice>::put_configuration(callMan,
 		processor, sectionToContainAllSubsectionsForMe, filename, lineno);
 	if (res == JVX_NO_ERROR)
 	{
@@ -58,9 +58,9 @@ CjvxAudioPWireTechnology::put_configuration(jvxCallManagerConfiguration* callMan
 
 jvxErrorType 
 CjvxAudioPWireTechnology::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
-	jvxErrorType res = CjvxMixedDevicesAudioTechnology<CjvxAudioPWireDevice>::get_configuration(callMan, processor, sectionWhereToAddAllSubsections);
+	jvxErrorType res = AYF::CjvxMixedDevicesAudioTechnology<CjvxAudioPWireDevice>::get_configuration(callMan, processor, sectionWhereToAddAllSubsections);
 	if (res == JVX_NO_ERROR)
 	{
 		genPWire_technology::get_configuration_all(callMan, processor, sectionWhereToAddAllSubsections);
@@ -71,7 +71,7 @@ CjvxAudioPWireTechnology::get_configuration(jvxCallManagerConfiguration* callMan
 CjvxAudioPWireDevice* 
 CjvxAudioPWireTechnology::local_allocate_device(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE, jvxSize idx, jvxBool actAsProxy_init, jvxHandle* fwd_arg)
 {
-	CjvxAudioPWireDevice* newDevice = CjvxMixedDevicesAudioTechnology<CjvxAudioPWireDevice>::local_allocate_device(
+	CjvxAudioPWireDevice* newDevice = AYF::CjvxMixedDevicesAudioTechnology<CjvxAudioPWireDevice>::local_allocate_device(
 		JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL,  idx, actAsProxy_init,  fwd_arg);
 	
 	oneDevice* devRef = nullptr;
@@ -141,5 +141,5 @@ CjvxAudioPWireTechnology::local_deallocate_device(CjvxAudioPWireDevice** elmDev,
 	{
 		JVX_SAFE_DELETE_OBJ(theDevice);
 	}
-	return CjvxMixedDevicesAudioTechnology<CjvxAudioPWireDevice>::local_deallocate_device(elmDev, fwd_arg);
+	return AYF::CjvxMixedDevicesAudioTechnology<CjvxAudioPWireDevice>::local_deallocate_device(elmDev, fwd_arg);
 }

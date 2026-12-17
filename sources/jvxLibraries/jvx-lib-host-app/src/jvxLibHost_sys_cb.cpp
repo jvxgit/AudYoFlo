@@ -36,7 +36,7 @@ jvxLibHost::boot_initialize_specific(jvxApiString* errloc)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	// ==========================================================================================
-	IjvxProperties* theProps = NULL;
+	AYF::IjvxProperties* theProps = NULL;
 	jvxSize i, cnt;
 	// char descriptionComponent[JVX_MAXSTRING];
 	jvxCallManagerProperties callGate;
@@ -56,13 +56,13 @@ jvxLibHost::boot_initialize_specific(jvxApiString* errloc)
 
 	/**
 	 * TODO: We may add an event loop at this point
-	 * involvedComponents.theHost.hFHost->add_external_interface(reinterpret_cast<jvxHandle*>(static_cast<IjvxEventLoop*>(xy)), JVX_INTERFACE_EVENTLOOP);
+	 * involvedComponents.theHost.hFHost->add_external_interface(reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxEventLoop*>(xy)), JVX_INTERFACE_EVENTLOOP);
 	 */
 	 
-	IjvxPropertyAttach* thePropExp = nullptr;
+	AYF::IjvxPropertyAttach* thePropExp = nullptr;
 	genLibHost::init_all();
 	genLibHost::allocate_all();
-	genLibHost::register_all(static_cast<CjvxProperties*>(this));
+	genLibHost::register_all(static_cast<AYF::CjvxProperties*>(this));
 
 	_common_set_properties.propIdSpan = 20;
 	_common_set_min.theState = JVX_STATE_ACTIVE;
@@ -77,16 +77,16 @@ jvxLibHost::boot_initialize_specific(jvxApiString* errloc)
 	jvxErrorType resL = involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_PROPERTY_ATTACH, (jvxHandle**)&thePropExp);
 	if (thePropExp)
 	{
-		thePropExp->attach_property_submodule("frontend_hooks", static_cast<IjvxProperties*>(this));
+		thePropExp->attach_property_submodule("frontend_hooks", static_cast<AYF::IjvxProperties*>(this));
 		involvedComponents.theHost.hFHost->return_hidden_interface(JVX_INTERFACE_PROPERTY_ATTACH, (jvxHandle*)thePropExp);
 		thePropExp = nullptr;
 	}
 
-	IjvxConfigurationAttach* theCfgAtt = nullptr;
+	AYF::IjvxConfigurationAttach* theCfgAtt = nullptr;
 	resL = involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_CONFIGURATION_ATTACH, (jvxHandle**)&theCfgAtt);
 	if (theCfgAtt)
 	{
-		theCfgAtt->attach_configuration_submodule("frontend_hooks", static_cast<IjvxConfiguration*>(this));
+		theCfgAtt->attach_configuration_submodule("frontend_hooks", static_cast<AYF::IjvxConfiguration*>(this));
 		involvedComponents.theHost.hFHost->return_hidden_interface(JVX_INTERFACE_CONFIGURATION_ATTACH, (jvxHandle*)theCfgAtt);
 		theCfgAtt = nullptr;
 	}
@@ -109,7 +109,7 @@ jvxLibHost::boot_initialize_specific(jvxApiString* errloc)
      * ==============================================================================================================
      */
 	// Pass report handle to the UI elements
-	theHostFeatures.if_report = static_cast<IjvxReport*>(this);
+	theHostFeatures.if_report = static_cast<AYF::IjvxReport*>(this);
 
 	// Pass host handle to the UI elements
 	theHostFeatures.fHost = involvedComponents.theHost.hFHost;
@@ -287,7 +287,7 @@ jvxLibHost::boot_initialize_specific(jvxApiString* errloc)
 	 * ==============================================================================================================
 	 */
 #ifdef JVX_LIBHOST_WITH_JSON_SHOW
-	involvedComponents.theHost.hFHost->add_external_interface(reinterpret_cast<jvxHandle*>(static_cast<IjvxCommandInterpreter*>(this)), JVX_INTERFACE_COMMAND_INTERPRETER);
+	involvedComponents.theHost.hFHost->add_external_interface(reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxCommandInterpreter*>(this)), JVX_INTERFACE_COMMAND_INTERPRETER);
 #endif
 
 	return JVX_NO_ERROR;
@@ -308,7 +308,7 @@ jvxLibHost::boot_prepare_specific(jvxApiString* errloc)
 	 */
 	jvxState stat = JVX_STATE_NONE;
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxObject* theObject = NULL;
+	AYF::IjvxObject* theObject = NULL;
 	jvxApiString  fldStr;
 	jvxSize num = 0;
 	jvxSize foundComp = JVX_SIZE_UNSELECTED;
@@ -403,7 +403,7 @@ jvxLibHost::shutdown_terminate_specific(jvxApiString* errloc)
 	pixbuffer_plot_release_all();
 
 #ifdef JVX_LIBHOST_WITH_JSON_SHOW
-	involvedComponents.theHost.hFHost->remove_external_interface(reinterpret_cast<jvxHandle*>(static_cast<IjvxCommandInterpreter*>(this)), JVX_INTERFACE_COMMAND_INTERPRETER);
+	involvedComponents.theHost.hFHost->remove_external_interface(reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxCommandInterpreter*>(this)), JVX_INTERFACE_COMMAND_INTERPRETER);
 #endif
 
 	involvedComponents.theHost.hFHost->set_component_load_filter_function(NULL, NULL);
@@ -431,32 +431,32 @@ jvxLibHost::shutdown_terminate_specific(jvxApiString* errloc)
 
 	shutdown_terminate_base();
 	
-	IjvxConfigurationAttach* theCfgAtt = nullptr;
+	AYF::IjvxConfigurationAttach* theCfgAtt = nullptr;
 	jvxErrorType resL = involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_CONFIGURATION_ATTACH, (jvxHandle**)&theCfgAtt);
 	if (theCfgAtt)
 	{
-		theCfgAtt->detach_configuration_submodule( static_cast<IjvxConfiguration*>(this));
+		theCfgAtt->detach_configuration_submodule( static_cast<AYF::IjvxConfiguration*>(this));
 		involvedComponents.theHost.hFHost->return_hidden_interface(JVX_INTERFACE_CONFIGURATION_ATTACH, (jvxHandle*)theCfgAtt);
 		theCfgAtt = nullptr;
 	}
 
 
-	IjvxPropertyAttach* thePropExp = nullptr;
+	AYF::IjvxPropertyAttach* thePropExp = nullptr;
 
 	resL = involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_PROPERTY_ATTACH, (jvxHandle**)&thePropExp);
 	if (thePropExp)
 	{
-		thePropExp->detach_property_submodule(static_cast<IjvxProperties*>(this));
+		thePropExp->detach_property_submodule(static_cast<AYF::IjvxProperties*>(this));
 		involvedComponents.theHost.hFHost->return_hidden_interface(JVX_INTERFACE_PROPERTY_ATTACH, (jvxHandle*)thePropExp);
 		thePropExp = nullptr;
 	}
-	genLibHost::unregister_all(static_cast<CjvxProperties*>(this));
+	genLibHost::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 	genLibHost::deallocate_all();
 
 	if (sysRefPtr)
 	{
 		jvxNativeHostSysPointers* ptrSetNull = nullptr;
-		IjvxProperties* theProps = nullptr;
+		AYF::IjvxProperties* theProps = nullptr;
 		jvxErrorType res = involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_PROPERTIES, (jvxHandle**)&theProps);
 		if ((res == JVX_NO_ERROR) && theProps)
 		{

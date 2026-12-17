@@ -1,7 +1,7 @@
 #include "HjvxMicroConnection.h"
 
 HjvxMicroConnection::HjvxMicroConnection(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	theConnections = NULL;
 	/*
@@ -23,7 +23,7 @@ HjvxMicroConnection::HjvxMicroConnection(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE
 	uId_bridge_dev_node = JVX_SIZE_UNSELECTED;
 	uId_bridge_node_dev = JVX_SIZE_UNSELECTED;
 
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 }
 HjvxMicroConnection::~HjvxMicroConnection()
@@ -33,15 +33,15 @@ HjvxMicroConnection::~HjvxMicroConnection()
 
 jvxErrorType 
 HjvxMicroConnection::activate_connection(
-	IjvxHiddenInterface* href,
-	IjvxHiddenInterface* target,
+	AYF::IjvxHiddenInterface* href,
+	AYF::IjvxHiddenInterface* target,
 	const std::string& iconn,
 	const std::string& oconn,
 	const std::string& mastern,
 	const std::string& mioconn,
 	const std::string& nmprocess,
 	jvxBool interceptors,
-	IjvxObject* theOwner, 
+	AYF::IjvxObject* theOwner, 
 	jvxSize idProcDepends
 	)
 {
@@ -59,13 +59,13 @@ HjvxMicroConnection::activate_connection(
 	{
 		dbg_hint = "MicroConnection-" + nmprocess;
 		oneInvolvedObject newElm;
-		JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<IjvxObject*>(this), mioconn,
-			static_cast<IjvxConnectionMaster*>(this), dbg_hint.c_str());
-		JVX_ACTIVATE_DEFAULT_ONE_CONNECTOR_MASTER(static_cast<CjvxObject*>(this), mastern);
+		JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<AYF::IjvxObject*>(this), mioconn,
+			static_cast<AYF::IjvxConnectionMaster*>(this), dbg_hint.c_str());
+		JVX_ACTIVATE_DEFAULT_ONE_CONNECTOR_MASTER(static_cast<AYF::CjvxObject*>(this), mastern);
 
-		CjvxObject::_initialize(href);
-		CjvxObject::_select();
-		CjvxObject::_activate();
+		AYF::CjvxObject::_initialize(href);
+		AYF::CjvxObject::_select();
+		AYF::CjvxObject::_activate();
 
 		_common_set_min.theHostRef->request_hidden_interface(JVX_INTERFACE_DATA_CONNECTIONS, reinterpret_cast<jvxHandle**>(&theConnections));
 		newElm.theTarget = target;
@@ -146,7 +146,7 @@ HjvxMicroConnection::activate_connection(
 			
 			if (master && mocon && micon)
 			{
-				IjvxDataConnectionProcess* theProc = NULL;
+				AYF::IjvxDataConnectionProcess* theProc = NULL;
 				JVX_CONNECTION_FEEDBACK_TYPE_DEFINE(fdb);
 				res = theConnections->create_connection_process(nmprocess.c_str(), &uId_process, interceptors, false, false, false, idProcDepends);
 				if (res != JVX_NO_ERROR)
@@ -219,8 +219,8 @@ exit_error:
 
 jvxErrorType
 HjvxMicroConnection::activate_connection(
-	IjvxHiddenInterface* href,
-	IjvxHiddenInterface** target,
+	AYF::IjvxHiddenInterface* href,
+	AYF::IjvxHiddenInterface** target,
 	const char** iconn,
 	const char** oconn,
 	jvxSize num_objs,
@@ -228,7 +228,7 @@ HjvxMicroConnection::activate_connection(
 	const std::string& mioconn,
 	const std::string& nmprocess,
 	jvxBool interceptors,
-	IjvxObject* theOwner,
+	AYF::IjvxObject* theOwner,
 	jvxSize idProcDepends, 
 	jvxBool fwdTestToDependent,
 	jvxBool allowSeqCtrl)
@@ -256,13 +256,13 @@ HjvxMicroConnection::activate_connection(
 		oneInvolvedObject newElm;
 		jvxBool all_connectors_ok = true;
 
-		JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<IjvxObject*>(this), mioconn,
-			static_cast<IjvxConnectionMaster*>(this), dbg_hint.c_str());
-		JVX_ACTIVATE_DEFAULT_ONE_CONNECTOR_MASTER(static_cast<CjvxObject*>(this), mioconn);
+		JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<AYF::IjvxObject*>(this), mioconn,
+			static_cast<AYF::IjvxConnectionMaster*>(this), dbg_hint.c_str());
+		JVX_ACTIVATE_DEFAULT_ONE_CONNECTOR_MASTER(static_cast<AYF::CjvxObject*>(this), mioconn);
 
-		CjvxObject::_initialize(href);
-		CjvxObject::_select();
-		CjvxObject::_activate();
+		AYF::CjvxObject::_initialize(href);
+		AYF::CjvxObject::_select();
+		AYF::CjvxObject::_activate();
 
 		_common_set_min.theHostRef->request_hidden_interface(JVX_INTERFACE_DATA_CONNECTIONS, reinterpret_cast<jvxHandle**>(&theConnections));
 		
@@ -355,7 +355,7 @@ HjvxMicroConnection::activate_connection(
 
 			if (master && mocon && micon)
 			{
-				IjvxDataConnectionProcess* theProc = NULL;
+				AYF::IjvxDataConnectionProcess* theProc = NULL;
 				JVX_CONNECTION_FEEDBACK_TYPE_DEFINE(fdb);
 				res = theConnections->create_connection_process(nmprocess.c_str(), &uId_process, interceptors, false, false, false, idProcDepends);
 				if (res != JVX_NO_ERROR)
@@ -385,7 +385,7 @@ HjvxMicroConnection::activate_connection(
 					goto exit_error;
 				}
 
-				res = theProc->associate_master(master, static_cast<IjvxObject*>(this));
+				res = theProc->associate_master(master, static_cast<AYF::IjvxObject*>(this));
 				if (res != JVX_NO_ERROR)
 				{
 					goto exit_error;
@@ -439,8 +439,8 @@ exit_error:
 /*
 jvxErrorType
 HjvxMicroConnection::activate_connection(
-	IjvxHiddenInterface* href,
-	IjvxHiddenInterface** target,
+	AYF::IjvxHiddenInterface* href,
+	AYF::IjvxHiddenInterface** target,
 	std::string* connectors,
 	jvxSize num_objs,
 	const std::string& mastern,
@@ -461,7 +461,7 @@ HjvxMicroConnection::activate_connection(
 
 	if (theConnections == NULL)
 	{
-		JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<IjvxObject*>(this), "default", static_cast<IjvxConnectionMaster*>(this));
+		JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<AYF::IjvxObject*>(this), "default", static_cast<AYF::IjvxConnectionMaster*>(this));
 		JVX_ACTIVATE_DEFAULT_ONE_CONNECTOR_MASTER(static_cast<CjvxObject*>(this), "default");
 
 		CjvxObject::_initialize(href);
@@ -547,7 +547,7 @@ HjvxMicroConnection::activate_connection(
 
 			if (master && mocon && micon)
 			{
-				IjvxDataConnectionProcess* theProc = NULL;
+				AYF::IjvxDataConnectionProcess* theProc = NULL;
 				JVX_CONNECTION_FEEDBACK_TYPE_DEFINE(fdb);
 				res = theConnections->create_connection_process(nmprocess.c_str(), &uId_process, interceptors);
 				if (res != JVX_NO_ERROR)
@@ -617,7 +617,7 @@ HjvxMicroConnection::connect_connection(
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	JVX_CONNECTION_FEEDBACK_TYPE_DEFINE(fdb);
-	IjvxDataConnectionProcess* theProc = NULL;
+	AYF::IjvxDataConnectionProcess* theProc = NULL;
 	if (theConnections)
 	{
 		typeConnection = connTypeArg;
@@ -677,7 +677,7 @@ HjvxMicroConnection::disconnect_connection()
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	JVX_CONNECTION_FEEDBACK_TYPE_DEFINE(fdb);
-	IjvxDataConnectionProcess* theProc = NULL;
+	AYF::IjvxDataConnectionProcess* theProc = NULL;
 	if (theConnections)
 	{
 		// The process may already have been removed if the overall system is being shut down
@@ -737,9 +737,9 @@ jvxErrorType
 HjvxMicroConnection::test_connection(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxDataConnectionProcess* theProc = NULL;
+	AYF::IjvxDataConnectionProcess* theProc = NULL;
 
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<IjvxObject*>(this),
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<AYF::IjvxObject*>(this),
 		_common_set_io_common.descriptor.c_str(),
 		"Starting part of micro connection subbranch.");
 	if (theConnections)
@@ -793,7 +793,7 @@ HjvxMicroConnection::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 	jvxBool forward = false;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxLinkDataDescriptor ld_con;
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<IjvxObject*>(this),
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<AYF::IjvxObject*>(this),
 		_common_set_io_common.descriptor.c_str(),
 		"Stopping part of micro connection subbranch.");
 
@@ -902,9 +902,9 @@ HjvxMicroConnection::prepare_connection(jvxBool buffersInPlaceIn, jvxBool buffer
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	JVX_CONNECTION_FEEDBACK_TYPE_DEFINE(fdb);
-	IjvxDataConnectionProcess* theProc = NULL;
+	AYF::IjvxDataConnectionProcess* theProc = NULL;
 	
-	res = CjvxObject::_prepare();
+	res = AYF::CjvxObject::_prepare();
 	if (res != JVX_NO_ERROR)
 	{
 		return JVX_ERROR_WRONG_STATE;
@@ -978,9 +978,9 @@ HjvxMicroConnection::start_connection()
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	JVX_CONNECTION_FEEDBACK_TYPE_DEFINE(fdb);
-	IjvxDataConnectionProcess* theProc = NULL;
+	AYF::IjvxDataConnectionProcess* theProc = NULL;
 
-	res = CjvxObject::_start();
+	res = AYF::CjvxObject::_start();
 	if (res != JVX_NO_ERROR)
 	{
 		return JVX_ERROR_WRONG_STATE;
@@ -1018,9 +1018,9 @@ HjvxMicroConnection::postprocess_connection()
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	JVX_CONNECTION_FEEDBACK_TYPE_DEFINE(fdb);
-	IjvxDataConnectionProcess* theProc = NULL;
+	AYF::IjvxDataConnectionProcess* theProc = NULL;
 
-	res = CjvxObject::_postprocess();
+	res = AYF::CjvxObject::_postprocess();
 	if (res != JVX_NO_ERROR)
 	{
 		return JVX_ERROR_WRONG_STATE;
@@ -1047,9 +1047,9 @@ HjvxMicroConnection::stop_connection()
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	JVX_CONNECTION_FEEDBACK_TYPE_DEFINE(fdb);
-	IjvxDataConnectionProcess* theProc = NULL;
+	AYF::IjvxDataConnectionProcess* theProc = NULL;
 
-	res = CjvxObject::_stop();
+	res = AYF::CjvxObject::_stop();
 	if (res != JVX_NO_ERROR)
 	{
 		return JVX_ERROR_WRONG_STATE;
@@ -1124,9 +1124,9 @@ HjvxMicroConnection::deactivate_connection()
 		involvedObjects.clear();
 		theConnections = NULL;
 
-		CjvxObject::_deactivate();
-		CjvxObject::_unselect();
-		CjvxObject::_terminate();
+		AYF::CjvxObject::_deactivate();
+		AYF::CjvxObject::_unselect();
+		AYF::CjvxObject::_terminate();
 
 		JVX_DEACTIVATE_DEFAULT_ONE_CONNECTOR_MASTER();
 		JVX_DEACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS();
@@ -1139,7 +1139,7 @@ HjvxMicroConnection::deactivate_connection()
 jvxErrorType
 HjvxMicroConnection::transfer_forward_connection(jvxLinkDataTransferType tp, jvxHandle* data JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
-	IjvxDataConnectionProcess* theProc = nullptr;
+	AYF::IjvxDataConnectionProcess* theProc = nullptr;
 	jvxErrorType res = theConnections->reference_connection_process_uid(uId_process, &theProc);
 	assert(res == JVX_NO_ERROR);
 
@@ -1498,13 +1498,13 @@ HjvxMicroConnection::connect_chain_master(const jvxChainConnectArguments& args,
 	const jvxLinkDataDescriptor_con_params* init_params JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	res = _activate_master(_common_set_ocon.ocon, static_cast<IjvxConnectionMaster*>(this));
+	res = _activate_master(_common_set_ocon.ocon, static_cast<AYF::IjvxConnectionMaster*>(this));
 	assert(res == JVX_NO_ERROR);
 
 	res = _connect_chain_master(args JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	if (res != JVX_NO_ERROR)
 	{
-		jvxErrorType resL = _deactivate_master(_common_set_ocon.ocon, static_cast<IjvxConnectionMaster*>(this));
+		jvxErrorType resL = _deactivate_master(_common_set_ocon.ocon, static_cast<AYF::IjvxConnectionMaster*>(this));
 		assert(resL == JVX_NO_ERROR);
 	}
 

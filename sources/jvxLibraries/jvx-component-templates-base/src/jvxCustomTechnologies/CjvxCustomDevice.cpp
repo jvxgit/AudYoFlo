@@ -1,15 +1,14 @@
 #include "jvxCustomTechnologies/CjvxCustomDevice.h"
 
-#ifdef JVX_PROJECT_NAMESPACE
-namespace JVX_PROJECT_NAMESPACE {
-#endif
+
+namespace AYF {
 
 CjvxCustomDevice::CjvxCustomDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_CUSTOM_DEVICE);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDevice*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxDevice*>(this));
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	this->_common_set_custom_device.dummy = 0;
 }
 
@@ -47,7 +46,7 @@ CjvxCustomDevice::deactivate()
 }
 
 jvxErrorType
-CjvxCustomDevice::put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxCustomDevice::put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno)
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -78,7 +77,7 @@ CjvxCustomDevice::put_configuration(jvxCallManagerConfiguration* callConf, IjvxC
 
 jvxErrorType
 CjvxCustomDevice::get_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 
 	// Write all parameters from this class
@@ -111,6 +110,4 @@ CjvxCustomDevice::postprocess()
 	return(res);
 }
 
-#ifdef JVX_PROJECT_NAMESPACE
-}
-#endif
+} // namespace AYF

@@ -14,12 +14,12 @@
 
 jvxErrorType
 CjvxAppHost::put_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno)
 {
 	jvxConfigData* datTmp = NULL, *datTmpLoc = NULL, *datTmpOut = NULL;
 	jvxApiValueList datLst;
-	IjvxConfiguration* config_local = NULL;
+	AYF::IjvxConfiguration* config_local = NULL;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSize targetStateIdx = 0;
 	jvxApiString fldStr;
@@ -40,13 +40,13 @@ CjvxAppHost::put_configuration(jvxCallManagerConfiguration* callConf,
 	jvxSize numSlots = 1;
 	jvxValue val;
 	jvxConfigData* theSlotNum = NULL;
-	IjvxBootSteps* theBootSteps = NULL;
+	AYF::IjvxBootSteps* theBootSteps = NULL;
 
 	// First, deactivate all components which have been previously selected
 	auto elm = jvx_findItemSelectorInList_one<oneInterface, jvxInterfaceType>(_common_set_host.externalInterfaces, JVX_INTERFACE_BOOT_STEPS, 0);
 	if (elm != _common_set_host.externalInterfaces.end())
 	{
-		theBootSteps = reinterpret_cast<IjvxBootSteps*>(elm->theHdl);
+		theBootSteps = reinterpret_cast<AYF::IjvxBootSteps*>(elm->theHdl);
 	}
 	if (callConf->configModeFlags & JVX_CONFIG_MODE_FULL)
 	{
@@ -66,7 +66,7 @@ CjvxAppHost::put_configuration(jvxCallManagerConfiguration* callConf,
 			std::vector<std::string> warnMess;
 			// Store sequencer data
 			jvx_put_configuration_dataproc_rules(callConf, processor, sectionToContainAllSubsectionsForMe, filename, lineno,
-				static_cast<IjvxDataConnections*>(this), warnMess);
+				static_cast<AYF::IjvxDataConnections*>(this), warnMess);
 
 			for (i = 0; i < warnMess.size(); i++)
 			{
@@ -213,7 +213,7 @@ CjvxAppHost::put_configuration(jvxCallManagerConfiguration* callConf,
 						slotid = h;
 						slotsubid = 0;
 						jvxComponentIdentification idTp(_common_set_types.registeredTechnologyTypes[i].selector[0], slotid, slotsubid);
-						put_configuration_technology<technologiesT, std::vector<oneTechnology> >(callConf,
+						put_configuration_technology<AYF::technologiesT, std::vector<AYF::oneTechnology> >(callConf,
 							_common_set_types.registeredTechnologyTypes[i].technologyInstances,
 							_common_set_types.registeredTechnologyTypes[i].technologyInstances.availableTechnologies,
 							processor, datTmp, filename, lineno,
@@ -227,7 +227,7 @@ CjvxAppHost::put_configuration(jvxCallManagerConfiguration* callConf,
 							_common_set_types.registeredTechnologyTypes[i].selector[1],
 							"[" + _common_set_types.registeredTechnologyTypes[i].description + "]<technology>",
 							"[" + _common_set_types.registeredTechnologyTypes[i].description + "]<device>",
-							this->_common_set_host.reportUnit, this->_common_set_host.reportOnConfig, static_cast<IjvxHost*>(this));
+							this->_common_set_host.reportUnit, this->_common_set_host.reportOnConfig, static_cast<AYF::IjvxHost*>(this));
 					}
 				}
 			}
@@ -263,7 +263,7 @@ CjvxAppHost::put_configuration(jvxCallManagerConfiguration* callConf,
 						for (l = 0; l < JVX_PUT_CONFIGURATION_COMPONENT_NUMBER_ITERATIONS_NODES; l++)
 						{
 							jvx_bitZSet(whatToDo, l);
-							put_configuration_component_node<objT<IjvxNode>, std::vector<oneObj<IjvxNode>> >(callConf,
+							put_configuration_component_node<AYF::objT<AYF::IjvxNode>, std::vector<AYF::oneObj<AYF::IjvxNode>> >(callConf,
 								_common_set_types.registeredNodeTypes[i].instances,
 								_common_set_types.registeredNodeTypes[i].instances.availableEndpoints,
 								processor, datTmp, filename, lineno,
@@ -272,7 +272,7 @@ CjvxAppHost::put_configuration(jvxCallManagerConfiguration* callConf,
 								SECTIONNAME_SUBSECTION_ENDPOINT_PREFIX + _common_set_types.registeredNodeTypes[i].tokenInConfigFile + slottoken,
 								idTp,
 								"[" + _common_set_types.registeredNodeTypes[i].description + "]<endpoint>",
-								this->_common_set_host.reportUnit, this->_common_set_host.reportOnConfig, static_cast<IjvxHost*>(this),
+								this->_common_set_host.reportUnit, this->_common_set_host.reportOnConfig, static_cast<AYF::IjvxHost*>(this),
 								whatToDo);
 						}
 					}
@@ -310,7 +310,7 @@ CjvxAppHost::put_configuration(jvxCallManagerConfiguration* callConf,
 						for (l = 0; l < JVX_PUT_CONFIGURATION_COMPONENT_NUMBER_ITERATIONS_NODES; l++)
 						{
 							jvx_bitZSet(whatToDo, l);
-							put_configuration_component_node<objT<IjvxSimpleComponent>, std::vector<oneObj<IjvxSimpleComponent>> >(callConf,
+							put_configuration_component_node<AYF::objT<AYF::IjvxSimpleComponent>, std::vector<AYF::oneObj<AYF::IjvxSimpleComponent>> >(callConf,
 								_common_set_types.registeredSimpleTypes[i].instances,
 								_common_set_types.registeredSimpleTypes[i].instances.availableEndpoints,
 								processor, datTmp, filename, lineno,
@@ -319,7 +319,7 @@ CjvxAppHost::put_configuration(jvxCallManagerConfiguration* callConf,
 								SECTIONNAME_SUBSECTION_SIMPLETYPE_PREFIX + _common_set_types.registeredSimpleTypes[i].tokenInConfigFile + slottoken,
 								idTp,
 								"[" + _common_set_types.registeredSimpleTypes[i].description + "]<simplecomponent>",
-								this->_common_set_host.reportUnit, this->_common_set_host.reportOnConfig, static_cast<IjvxHost*>(this),
+								this->_common_set_host.reportUnit, this->_common_set_host.reportOnConfig, static_cast<AYF::IjvxHost*>(this),
 								whatToDo);
 						}
 					}
@@ -332,7 +332,7 @@ CjvxAppHost::put_configuration(jvxCallManagerConfiguration* callConf,
 				SECTIONNAME_NAME_SCANNER_TECHNOLOGY, SECTIONNAME_NAME_SCANNER_DEVICE,
 				SECTIONNAME_SUBSECTION_SCANNER_TECHNOLOGY, SECTIONNAME_SUBSECTION_SCANNER_DEVICE,
 				JVX_COMPONENT_SCANNER_TECHNOLOGY, JVX_COMPONENT_SCANNER_DEVICE, "scanner technology", "scanner device",
-				this->_common_set_host.reportUnit, static_cast<IjvxHost*>(this));
+				this->_common_set_host.reportUnit, static_cast<AYF::IjvxHost*>(this));
 
 			put_configuration_technology<technologiesT, std::vector<oneTechnology>>(_common_set_host.spectrumProcessorTechnologies,
 				_common_set_host.spectrumProcessorTechnologies.availableTechnologies, processor,
@@ -340,7 +340,7 @@ CjvxAppHost::put_configuration(jvxCallManagerConfiguration* callConf,
 				SECTIONNAME_NAME_SPECPROC_TECHNOLOGY, SECTIONNAME_NAME_SPECPROC_DEVICE,
 				SECTIONNAME_SUBSECTION_SPECPROC_TECHNOLOGY, SECTIONNAME_SUBSECTION_SPECPROC_DEVICE,
 				JVX_COMPONENT_SPECTRUM_PROCESSOR_TECHNOLOGY, JVX_COMPONENT_SPECTRUM_PROCESSOR_DEVICE, "spectrum processor technology", "spectrum processor device",
-				this->_common_set_host.reportUnit, static_cast<IjvxHost*>(this));
+				this->_common_set_host.reportUnit, static_cast<AYF::IjvxHost*>(this));
 
 			put_configuration_technology<technologiesT, std::vector<oneTechnology>>(_common_set_host.lampTechnologies,
 				_common_set_host.lampTechnologies.availableTechnologies, processor,
@@ -348,7 +348,7 @@ CjvxAppHost::put_configuration(jvxCallManagerConfiguration* callConf,
 				SECTIONNAME_NAME_LAMP_TECHNOLOGY, SECTIONNAME_NAME_LAMP_DEVICE,
 				SECTIONNAME_SUBSECTION_LAMP_TECHNOLOGY, SECTIONNAME_SUBSECTION_LAMP_DEVICE,
 				JVX_COMPONENT_LAMP_TECHNOLOGY, JVX_COMPONENT_LAMP_DEVICE, "lamp technology", "lamp device",
-				this->_common_set_host.reportUnit, static_cast<IjvxHost*>(this));
+				this->_common_set_host.reportUnit, static_cast<AYF::IjvxHost*>(this));
 
 			put_configuration_technology<technologiesT, std::vector<oneTechnology>>(_common_set_host.cameraTechnologies,
 				_common_set_host.cameraTechnologies.availableTechnologies, processor,
@@ -356,7 +356,7 @@ CjvxAppHost::put_configuration(jvxCallManagerConfiguration* callConf,
 				SECTIONNAME_NAME_CAMERA_TECHNOLOGY, SECTIONNAME_NAME_CAMERA_DEVICE,
 				SECTIONNAME_SUBSECTION_CAMERA_TECHNOLOGY, SECTIONNAME_SUBSECTION_CAMERA_DEVICE,
 				JVX_COMPONENT_CAMERA_TECHNOLOGY, JVX_COMPONENT_CAMERA_DEVICE, "camera technology", "camera device",
-				this->_common_set_host.reportUnit, static_cast<IjvxHost*>(this));
+				this->_common_set_host.reportUnit, static_cast<AYF::IjvxHost*>(this));
 
 			// Components
 			put_configuration_component<nodesT, std::vector<oneNode>>(_common_set_host.ascanEndpoints,
@@ -364,7 +364,7 @@ CjvxAppHost::put_configuration(jvxCallManagerConfiguration* callConf,
 				datTmp, filename, lineno, SECTIONNAME_STATE_ASCANENDPOINT, SECTIONNAME_STATE_ASCANENDPOINT,
 				SECTIONNAME_SUBSECTION_ASCANENDPOINT,
 				JVX_COMPONENT_ASCAN_ENDPOINT, "ascan endpoint",
-				this->_common_set_host.reportUnit, static_cast<IjvxHost*>(this));
+				this->_common_set_host.reportUnit, static_cast<AYF::IjvxHost*>(this));
 			*/
 
 			for (i = 0; i < externalConfigHooks.size(); i++)
@@ -417,7 +417,7 @@ CjvxAppHost::put_configuration(jvxCallManagerConfiguration* callConf,
 			std::vector<std::string> warnMess;
 			// Store sequencer data
 			jvx_put_configuration_dataproc(callConf, processor, sectionToContainAllSubsectionsForMe, filename, lineno, 
-				static_cast<IjvxDataConnections*>(this), warnMess);
+				static_cast<AYF::IjvxDataConnections*>(this), warnMess);
 
 			for (i = 0; i < warnMess.size(); i++)
 			{
@@ -443,12 +443,12 @@ CjvxAppHost::put_configuration(jvxCallManagerConfiguration* callConf,
 
 jvxErrorType
 CjvxAppHost::get_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxSize i,j,k,h;
 	jvxConfigData* datTmp = NULL;
 	jvxConfigData* datTmp_add = NULL;
-	IjvxConfiguration* config_local = NULL;
+	AYF::IjvxConfiguration* config_local = NULL;
 	jvxApiString fldStr;
 	jvxBool errorDetected = false;
 	std::string entry;
@@ -485,7 +485,7 @@ CjvxAppHost::get_configuration(jvxCallManagerConfiguration* callConf,
 					{
 						slottoken = "_slot_" + jvx_size2String(h);
 					}
-					get_configuration_technology<technologiesT>(callConf, 
+					get_configuration_technology<AYF::technologiesT>(callConf, 
 						_common_set_types.registeredTechnologyTypes[i].technologyInstances,
 						processor, datTmp,
 						SECTIONNAME_STATE_TECHNOLOGY_PREFIX + _common_set_types.registeredTechnologyTypes[i].tokenInConfigFile + slottoken,
@@ -520,7 +520,7 @@ CjvxAppHost::get_configuration(jvxCallManagerConfiguration* callConf,
 						slottoken = "_slot_" + jvx_size2String(h);
 					}
 					// Components
-					get_configuration_component_node<objT<IjvxNode>>(callConf,
+					get_configuration_component_node<AYF::objT<AYF::IjvxNode>>(callConf,
 						_common_set_types.registeredNodeTypes[i].instances,
 						processor,
 						datTmp,
@@ -553,7 +553,7 @@ CjvxAppHost::get_configuration(jvxCallManagerConfiguration* callConf,
 						slottoken = "_slot_" + jvx_size2String(h);
 					}
 					// Components
-					get_configuration_component_node<objT<IjvxSimpleComponent>>(callConf,
+					get_configuration_component_node<AYF::objT<AYF::IjvxSimpleComponent>>(callConf,
 						_common_set_types.registeredSimpleTypes[i].instances,
 						processor,
 						datTmp,
@@ -669,7 +669,7 @@ CjvxAppHost::get_configuration(jvxCallManagerConfiguration* callConf,
 							processor->createAssignmentString(&cfgCpId, "location", jvxComponentIdentification_txt(cpId).c_str());
 							processor->addSubsectionToSection(datSubSec, cfgCpId);
 
-							auto ifElm = reqInterfaceObj<IjvxConfiguration>(elmI.obj);
+							auto ifElm = reqInterfaceObj<AYF::IjvxConfiguration>(elmI.obj);
 
 							if (ifElm)
 							{
@@ -684,7 +684,7 @@ CjvxAppHost::get_configuration(jvxCallManagerConfiguration* callConf,
 							}
 							cnt++;
 							processor->addSubsectionToSection(datSubSec, datTmp_add);
-							retInterfaceObj<IjvxConfiguration>(elmI.obj, ifElm);
+							retInterfaceObj<AYF::IjvxConfiguration>(elmI.obj, ifElm);
 						}
 						processor->addSubsectionToSection(datAdd, datSubSec);
 					}
@@ -725,19 +725,19 @@ CjvxAppHost::get_configuration(jvxCallManagerConfiguration* callConf,
 		if (callConf->configModeFlags & JVX_CONFIG_MODE_FULL)
 		{
 			// Store sequencer data
-			this->_get_configuration_seq(callConf, processor, sectionWhereToAddAllSubsections, static_cast<IjvxObject*>(this));
+			this->_get_configuration_seq(callConf, processor, sectionWhereToAddAllSubsections, static_cast<AYF::IjvxObject*>(this));
 		}
 
 		if (callConf->configModeFlags & JVX_CONFIG_MODE_FULL)
 		{
 			// Store connection rule data
-			CjvxDataConnections::get_configuration_dataproc_rules(callConf, processor, sectionWhereToAddAllSubsections);
+			AYF::CjvxDataConnections::get_configuration_dataproc_rules(callConf, processor, sectionWhereToAddAllSubsections);
 		}
 
 		if (callConf->configModeFlags & JVX_CONFIG_MODE_FULL)
 		{
 			// Store connection data
-			CjvxDataConnections::get_configuration_dataproc(callConf, processor, sectionWhereToAddAllSubsections);
+			AYF::CjvxDataConnections::get_configuration_dataproc(callConf, processor, sectionWhereToAddAllSubsections);
 		}
 		return(JVX_NO_ERROR);
 	}
@@ -749,25 +749,25 @@ CjvxAppHost::done_configuration()
 {
 	// =======================================================================
 	// Run the post-configuration step
-	auto reportDone = [&](IjvxObject* theOwner, IjvxHiddenInterface* iface)
+	auto reportDone = [&](AYF::IjvxObject* theOwner, AYF::IjvxHiddenInterface* iface)
 	{
-		IjvxConfigurationDone* conf = nullptr;
+		AYF::IjvxConfigurationDone* conf = nullptr;
 		if (theOwner == nullptr)
 		{
 			if (iface)
 			{
-				conf = reqInterface<IjvxConfigurationDone>(iface);
+				conf = reqInterface<AYF::IjvxConfigurationDone>(iface);
 				if (conf)
 				{
 					conf->done_configuration();
-					retInterface<IjvxConfigurationDone>(iface, conf);
+					retInterface<AYF::IjvxConfigurationDone>(iface, conf);
 				}
 			}
 		}
 	};
 
 	// Actually trigger it - involve the lambda from previous definition
-	jvx_runAllActiveMainComponents(static_cast<IjvxHost*>(this), reportDone);
+	jvx_runAllActiveMainComponents(static_cast<AYF::IjvxHost*>(this), reportDone);
 	// =======================================================================
 
 	if (_common_set_host.reportUnit)
@@ -783,7 +783,7 @@ CjvxAppHost::done_configuration()
 }
 
 jvxErrorType
-CjvxAppHost::register_extension(IjvxConfigurationExtender_report* bwd, const char* sectionName)
+CjvxAppHost::register_extension(AYF::IjvxConfigurationExtender_report* bwd, const char* sectionName)
 {
 	std::string entryStr = sectionName;
 	std::vector<oneExternalConfigHook>::iterator elm = jvx_findItemSelectorInList<oneExternalConfigHook, std::string>(externalConfigHooks, entryStr);

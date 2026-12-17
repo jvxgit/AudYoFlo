@@ -19,17 +19,17 @@
 namespace AYF {
 
 	class CjvxAudioDecoder : public IjvxAudioDecoder, public CjvxObject, 
-		public IjvxProperties, public CjvxProperties,
-		public IjvxConnectorFactory, public CjvxConnectorFactory,
-		public IjvxInputConnector, public IjvxOutputConnector, public CjvxInputOutputConnector
+		public AYF::IjvxProperties, public CjvxProperties,
+		public AYF::IjvxConnectorFactory, public CjvxConnectorFactory,
+		public AYF::IjvxInputConnector, public AYF::IjvxOutputConnector, public CjvxInputOutputConnector
 	{
 	protected:
 		wav_params params;
 
 	protected:
 
-		CjvxNegotiate_input neg_input;
-		CjvxNegotiate_output neg_output;
+		AYF::CjvxNegotiate_input neg_input;
+		AYF::CjvxNegotiate_output neg_output;
 
 		// std::string encode_hint_transferred;
 		jvxBool lendian = false;

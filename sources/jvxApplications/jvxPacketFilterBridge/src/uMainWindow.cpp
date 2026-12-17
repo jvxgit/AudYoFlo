@@ -108,7 +108,7 @@ uMainWindow::initialize(QApplication* hdlApp, char* clStr[], int clNum)
 	}
 #endif
 
-	res = this->boot_configure(&errMess, static_cast<IjvxCommandLine*>(&commLine), static_cast<IjvxReport*>(this), NULL, NULL, NULL);
+	res = this->boot_configure(&errMess, static_cast<AYF::IjvxCommandLine*>(&commLine), static_cast<AYF::IjvxReport*>(this), NULL, NULL, NULL);
 	if (res != JVX_NO_ERROR)
 	{
 		this->fatalStop("Fatal Error", errMess.c_str());
@@ -351,8 +351,8 @@ uMainWindow::pushed_start()
 		{
 			// LEFT TO RIGHT
 			(*elm).thRule_core->preprare_rule(context_id, 
-				static_cast<IjvxOnePacketQueue_queue*>(&queues.leftrightqueue), static_cast<IjvxOnePacketQueue_send*>(&queues.leftrightqueue),
-				static_cast<IjvxOnePacketQueue_queue*>(&queues.rightleftqueue), static_cast<IjvxOnePacketQueue_send*>(&queues.rightleftqueue));
+				static_cast<AYF::IjvxOnePacketQueue_queue*>(&queues.leftrightqueue), static_cast<AYF::IjvxOnePacketQueue_send*>(&queues.leftrightqueue),
+				static_cast<AYF::IjvxOnePacketQueue_queue*>(&queues.rightleftqueue), static_cast<AYF::IjvxOnePacketQueue_send*>(&queues.rightleftqueue));
 		}
 
 		context_id = 1;
@@ -360,8 +360,8 @@ uMainWindow::pushed_start()
 		for (; elm != filters.fRules.end(); elm++)
 		{
 			(*elm).thRule_core->preprare_rule(context_id, 
-				static_cast<IjvxOnePacketQueue_queue*>(&queues.rightleftqueue), static_cast<IjvxOnePacketQueue_send*>(&queues.rightleftqueue),
-				static_cast<IjvxOnePacketQueue_queue*>(&queues.leftrightqueue), static_cast<IjvxOnePacketQueue_send*>(&queues.leftrightqueue));
+				static_cast<AYF::IjvxOnePacketQueue_queue*>(&queues.rightleftqueue), static_cast<AYF::IjvxOnePacketQueue_send*>(&queues.rightleftqueue),
+				static_cast<AYF::IjvxOnePacketQueue_queue*>(&queues.leftrightqueue), static_cast<AYF::IjvxOnePacketQueue_send*>(&queues.leftrightqueue));
 		}
 
 		JVX_GET_TICKCOUNT_US_SETREF(&tStamp);
@@ -375,10 +375,10 @@ uMainWindow::pushed_start()
 
 		queues.leftrightqueue.initialize(this, CjvxOneQueueGateway::JVX_PACKETFILTER_LEFT_TO_RIGHT, 
 			JVX_NUMBER_ENTRIES_QUEUE, JVX_MTU_SIZE_MAX, JVX_DEFAULT_TIMEOUT_PACKET_DELAY_MS, 
-			static_cast<IjvxOnePacketQueue_send*>(&queues.rightleftqueue), "Left To Right Queue");
+			static_cast<AYF::IjvxOnePacketQueue_send*>(&queues.rightleftqueue), "Left To Right Queue");
 		queues.rightleftqueue.initialize(this, CjvxOneQueueGateway::JVX_PACKETFILTER_RIGHT_TO_LEFT, 
 			JVX_NUMBER_ENTRIES_QUEUE, JVX_MTU_SIZE_MAX, JVX_DEFAULT_TIMEOUT_PACKET_DELAY_MS, 
-			static_cast<IjvxOnePacketQueue_send*>(&queues.leftrightqueue), "Right To Left Queue");
+			static_cast<AYF::IjvxOnePacketQueue_send*>(&queues.leftrightqueue), "Right To Left Queue");
 
 		jvx_connect_spec_pcap cfgPcap;
 
@@ -735,7 +735,7 @@ uMainWindow::report_simple_text_message(const char* txt, jvxReportPriority prio)
 }
 
 jvxErrorType 
-uMainWindow::report_internals_have_changed(const jvxComponentIdentification&, IjvxObject*, jvxPropertyCategoryType cat,
+uMainWindow::report_internals_have_changed(const jvxComponentIdentification&, AYF::IjvxObject*, jvxPropertyCategoryType cat,
 	jvxSize propId, bool, jvxSize offs, jvxSize num, const jvxComponentIdentification&, jvxPropertyCallPurpose callpurpose)
 {
 	return(JVX_NO_ERROR);
@@ -757,13 +757,13 @@ uMainWindow::request_command(const CjvxReportCommandRequest& request)
 }
 
 jvxErrorType 
-uMainWindow::interface_sub_report(IjvxSubReport** subReport)
+uMainWindow::interface_sub_report(AYF::IjvxSubReport** subReport)
 {
 	return JVX_ERROR_UNSUPPORTED;
 }
 
 jvxErrorType 
-uMainWindow::report_take_over_property(const jvxComponentIdentification&  thisismytype, IjvxObject* thisisme,
+uMainWindow::report_take_over_property(const jvxComponentIdentification&  thisismytype, AYF::IjvxObject* thisisme,
 	jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent,
 	jvxPropertyCategoryType cat, jvxSize propId, const jvxComponentIdentification&  tpTo,
 	jvxPropertyCallPurpose callpurpose)
@@ -868,24 +868,24 @@ uMainWindow::inform_config_read_stop(jvxErrorType resRead, const char* nmfile, j
 
 
 void 
-uMainWindow::get_configuration_specific_ext(jvxCallManagerConfiguration* callConf, IjvxConfigurationExtender* ext)
+uMainWindow::get_configuration_specific_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigurationExtender* ext)
 {
 
 }
 
 void 
-uMainWindow::get_configuration_specific(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* cfg, jvxConfigData* data)
+uMainWindow::get_configuration_specific(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* cfg, jvxConfigData* data)
 {
 
 }
 
 void 
-uMainWindow::put_configuration_specific(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* cfg, jvxConfigData* data, const char* fName)
+uMainWindow::put_configuration_specific(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* cfg, jvxConfigData* data, const char* fName)
 {
 }
 
 void 
-uMainWindow::put_configuration_specific_ext(jvxCallManagerConfiguration* callConf, IjvxConfigurationExtender* ext)
+uMainWindow::put_configuration_specific_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigurationExtender* ext)
 {
 }
 

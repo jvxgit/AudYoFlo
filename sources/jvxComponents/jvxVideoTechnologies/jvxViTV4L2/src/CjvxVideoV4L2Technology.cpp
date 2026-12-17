@@ -288,18 +288,18 @@ void print_video_capabilities(const struct v4l2_capability& cap)
 #endif
 
 CjvxVideoV4L2Technology::CjvxVideoV4L2Technology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
-	CjvxTemplateTechnology<CjvxVideoV4L2Device>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxTemplateTechnology<CjvxVideoV4L2Device>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	this->numberDevicesInit = 0;
 	this->deviceNamePrefix = "VideoDevice";
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxTechnology*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxTechnology*>(this));
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 }
 
 jvxErrorType
 CjvxVideoV4L2Technology::activate()
 {
-	jvxErrorType res = CjvxTemplateTechnology<CjvxVideoV4L2Device>::activate();
+	jvxErrorType res = AYF::CjvxTemplateTechnology<CjvxVideoV4L2Device>::activate();
 
 	if (res == JVX_NO_ERROR)
 	{
@@ -371,7 +371,7 @@ CjvxVideoV4L2Technology::activate()
 
 			// Whatever to be done for initialization
 			oneDeviceWrapper elm;
-			elm.hdlDev = static_cast<IjvxDevice*>(newDevice);
+			elm.hdlDev = static_cast<AYF::IjvxDevice*>(newDevice);
 
 			_common_tech_set.lstDevices.push_back(elm);
 		}

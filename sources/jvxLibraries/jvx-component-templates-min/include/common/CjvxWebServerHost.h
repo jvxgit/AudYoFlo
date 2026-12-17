@@ -23,6 +23,8 @@ static const char* JVX_CHAR_REPLACE_BY[JVX_NUMBER_CHAR_REPLACE] =
 };
 */
 
+namespace AYF {
+
 class IjvxWebServerHost_hooks
 {
 public:
@@ -55,7 +57,7 @@ public:
 
 
 
-class CjvxWebServerHost: public IjvxWebServerCo_report, public IjvxWebServerWs_report
+class CjvxWebServerHost: public AYF::IjvxWebServerCo_report, public AYF::IjvxWebServerWs_report
 {
 protected:
 
@@ -65,8 +67,8 @@ protected:
 		jvxSize identify;
 	};
 
-	IjvxWebServer* hdl;
-	IjvxHost* hostHdl;
+	AYF::IjvxWebServer* hdl;
+	AYF::IjvxHost* hostHdl;
 
 	struct
 	{
@@ -109,7 +111,7 @@ public:
 
 	CjvxWebServerHost();
 
-	jvxErrorType start_webserver(IjvxWebServer* server, IjvxHost* hostRef,
+	jvxErrorType start_webserver(AYF::IjvxWebServer* server, AYF::IjvxHost* hostRef,
 		IjvxWebServerHost_hooks* theHooksPass = NULL);
 
 	jvxErrorType stop_webserver();
@@ -220,4 +222,6 @@ public:
 	virtual jvxErrorType check_status_all_websockets_closed();
 };
 
+
+} // namespace AYF
 #endif

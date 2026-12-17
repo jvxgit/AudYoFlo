@@ -13,7 +13,7 @@ extern "C"
 	// Sequencer default steps
 #define FUNC_CORE_PROT_DECLARE jvx_default_connection_rules_add
 #define FUNC_CORE_PROT_DECLARE_LOCAL jvx_default_connection_rules_add_local
-#define FUNC_CORE_PROT_ARGS IjvxDataConnections* theConn
+#define FUNC_CORE_PROT_ARGS AYF::IjvxDataConnections* theConn
 #define FUNC_CORE_PROT_RETURNVAL jvxErrorType
 
 #if defined(JVX_SYS_WINDOWS_MSVC_64BIT)
@@ -37,7 +37,7 @@ extern "C"
 	// Sequencer default steps
 #define FUNC_CORE_PROT_DECLARE jvx_default_connections_add
 #define FUNC_CORE_PROT_DECLARE_LOCAL jvx_default_connections_add_local
-#define FUNC_CORE_PROT_ARGS IjvxDataConnections* theConn
+#define FUNC_CORE_PROT_ARGS AYF::IjvxDataConnections* theConn
 #define FUNC_CORE_PROT_RETURNVAL jvxErrorType
 
 #if defined(JVX_SYS_WINDOWS_MSVC_64BIT)
@@ -61,7 +61,7 @@ extern "C"
 	// Sequencer default steps
 #define FUNC_CORE_PROT_DECLARE jvx_default_sequence_add
 #define FUNC_CORE_PROT_DECLARE_LOCAL jvx_default_sequence_add_local
-#define FUNC_CORE_PROT_ARGS IjvxSequencer* theSeq
+#define FUNC_CORE_PROT_ARGS AYF::IjvxSequencer* theSeq
 #define FUNC_CORE_PROT_RETURNVAL jvxErrorType
 
 #if defined(JVX_SYS_WINDOWS_MSVC_64BIT)
@@ -93,7 +93,7 @@ JVX_APPHOST_CLASSNAME::JVX_APPHOST_CLASSNAME()
 	onComponentsConfigured = false;
 	onSequencerStarted = false;
 	onConnectionsStarted = false;
-	boot_steps = static_cast<IjvxBootSteps*>(this);
+	boot_steps = static_cast<AYF::IjvxBootSteps*>(this);
 }
 
 JVX_APPHOST_CLASSNAME::~JVX_APPHOST_CLASSNAME()
@@ -155,7 +155,7 @@ JVX_APPHOST_CLASSNAME::openHostFactory(jvxApiString* errorMessage, jvxHandle* co
 
 	// ==============================================================================
 
-	involvedComponents.theHost.hFHost = static_cast<IjvxFactoryHost*>(involvedHost.hHost);
+	involvedComponents.theHost.hFHost = static_cast<AYF::IjvxFactoryHost*>(involvedHost.hHost);
 	return res;
 }
 
@@ -265,20 +265,20 @@ JVX_APPHOST_CLASSNAME::shutdownHostFactory(jvxApiString* errorMessage, jvxHandle
 		// If we have received the pointers from the component, release it.
 		if (if_report_automate_ || if_autoconnect_)
 		{
-			IjvxToolsHost* tools = nullptr;
+			AYF::IjvxToolsHost* tools = nullptr;
 			involvedHost.hHost->request_hidden_interface(JVX_INTERFACE_TOOLS_HOST, reinterpret_cast<jvxHandle**>(&tools));
 			if (tools)
 			{
-				IjvxSimpleComponent* automation = nullptr;
+				AYF::IjvxSimpleComponent* automation = nullptr;
 				jvxComponentIdentification tp = JVX_COMPONENT_SYSTEM_AUTOMATION;
 				tp.slotid = JVX_SIZE_UNSELECTED;
-				refComp< IjvxSimpleComponent> elmRet = reqRefTool<IjvxSimpleComponent>(tools, tp, JVX_SIZE_UNSELECTED, modSelectionStringAutomate.c_str());
+				refComp< AYF::IjvxSimpleComponent> elmRet = reqRefTool<AYF::IjvxSimpleComponent>(tools, tp, JVX_SIZE_UNSELECTED, modSelectionStringAutomate.c_str());
 				automation = elmRet.cpPtr;
 				involvedHost.hHost->return_hidden_interface(JVX_INTERFACE_TOOLS_HOST, tools);
 				if (automation)
 				{
-					IjvxReportSystem* rep = nullptr;
-					IjvxAutoDataConnect* dcon = nullptr;
+					AYF::IjvxReportSystem* rep = nullptr;
+					AYF::IjvxAutoDataConnect* dcon = nullptr;
 					if (if_report_automate_)
 					{
 						automation->return_hidden_interface(JVX_INTERFACE_REPORT_SYSTEM, reinterpret_cast<jvxHandle*>(if_report_automate_));
@@ -345,7 +345,7 @@ JVX_APPHOST_CLASSNAME::shutdownHostFactory(jvxApiString* errorMessage, jvxHandle
 }
 
 void 
-JVX_APPHOST_CLASSNAME::init_command_line_parameters(IjvxCommandLine* commLine)
+JVX_APPHOST_CLASSNAME::init_command_line_parameters(AYF::IjvxCommandLine* commLine)
 {
 		 		_command_line_parameters_hosttype.num_slots_max = 1;
 			_command_line_parameters_hosttype.num_subslots_max = 1;
@@ -353,7 +353,7 @@ JVX_APPHOST_CLASSNAME::init_command_line_parameters(IjvxCommandLine* commLine)
 }
 
 void
-JVX_APPHOST_CLASSNAME::register_command_line_parameters(IjvxCommandLine* commLine)
+JVX_APPHOST_CLASSNAME::register_command_line_parameters(AYF::IjvxCommandLine* commLine)
 {
 	commLine->register_option("--num_slots_max", "-smax", "Specify default number of slots", "1", true, JVX_DATAFORMAT_SIZE);
 	commLine->register_option("--num_subslots_max", "-ssmax", "Specify default number of subslots", "1", true, JVX_DATAFORMAT_SIZE);
@@ -361,7 +361,7 @@ JVX_APPHOST_CLASSNAME::register_command_line_parameters(IjvxCommandLine* commLin
 }
 
 void
-JVX_APPHOST_CLASSNAME::read_command_line_parameters(IjvxCommandLine* commLine)
+JVX_APPHOST_CLASSNAME::read_command_line_parameters(AYF::IjvxCommandLine* commLine)
 {
 	jvxErrorType resL = JVX_NO_ERROR;
 	jvxSize opt_sz = 0;
@@ -393,7 +393,7 @@ JVX_APPHOST_CLASSNAME::boot_initialize_base(jvxSize* numSlots, const std::map<jv
 	// Add the types to be handled by host
 	//=================================================================
 
-	IjvxHostTypeHandler* theTypeHandler = NULL;
+	AYF::IjvxHostTypeHandler* theTypeHandler = NULL;
 	res = involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_HOSTTYPEHANDLER, 
 		reinterpret_cast<jvxHandle**>(&theTypeHandler));
 	if ((res == JVX_NO_ERROR) && theTypeHandler)
@@ -542,7 +542,7 @@ JVX_APPHOST_CLASSNAME::boot_initialize_base(jvxSize* numSlots, const std::map<jv
 }
 
 jvxErrorType
-JVX_APPHOST_CLASSNAME::reference_properties(const jvxComponentIdentification& tpId, IjvxAccessProperties** accProps)
+JVX_APPHOST_CLASSNAME::reference_properties(const jvxComponentIdentification& tpId, AYF::IjvxAccessProperties** accProps)
 {
 	std::map<jvxComponentIdentification, jvx_componentIdPropsCombo>::iterator elm = theRegisteredComponentReferenceTriples.find(tpId);
 	if (elm != theRegisteredComponentReferenceTriples.end())
@@ -568,7 +568,7 @@ JVX_APPHOST_CLASSNAME::shutdown_terminate_base()
 	reqHandle.hostRef = nullptr;
 
 	// The following two actions only work on host app types, factory host does not support it
-	IjvxHostTypeHandler* theTypeHandler = NULL;
+	AYF::IjvxHostTypeHandler* theTypeHandler = NULL;
 	res = this->involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_HOSTTYPEHANDLER, reinterpret_cast<jvxHandle**>(&theTypeHandler));
 	if ((res == JVX_NO_ERROR) && theTypeHandler)
 	{
@@ -585,7 +585,7 @@ JVX_APPHOST_CLASSNAME::shutdown_terminate_base()
 jvxErrorType
 JVX_APPHOST_CLASSNAME::on_connection_rules_started()
 {
-	IjvxDataConnections* theConnections = NULL;
+	AYF::IjvxDataConnections* theConnections = NULL;
 	involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_DATA_CONNECTIONS, reinterpret_cast<jvxHandle**>(&theConnections));
 	if (theConnections)
 	{
@@ -625,20 +625,20 @@ JVX_APPHOST_CLASSNAME::on_components_before_configure()
 		}
 		if(!modSelectionStringAutomate.empty())
 		{
-			IjvxToolsHost* tools = nullptr;
+			AYF::IjvxToolsHost* tools = nullptr;
 			involvedHost.hHost->request_hidden_interface(JVX_INTERFACE_TOOLS_HOST, reinterpret_cast<jvxHandle**>(&tools));
 			if (tools)
 			{
-				IjvxSimpleComponent* automation = nullptr;
+				AYF::IjvxSimpleComponent* automation = nullptr;
 				jvxComponentIdentification tp = JVX_COMPONENT_SYSTEM_AUTOMATION;
 				tp.slotid = JVX_SIZE_UNSELECTED;
-				refComp< IjvxSimpleComponent> elmRet = reqRefTool<IjvxSimpleComponent>(tools, tp, JVX_SIZE_UNSELECTED, modSelectionStringAutomate.c_str());
+				refComp< AYF::IjvxSimpleComponent> elmRet = reqRefTool<AYF::IjvxSimpleComponent>(tools, tp, JVX_SIZE_UNSELECTED, modSelectionStringAutomate.c_str());
 				automation = elmRet.cpPtr;
 				involvedHost.hHost->return_hidden_interface(JVX_INTERFACE_TOOLS_HOST, tools);
 				if (automation)
 				{
-					IjvxReportSystem* rep = nullptr;
-					IjvxAutoDataConnect* dcon = nullptr;
+					AYF::IjvxReportSystem* rep = nullptr;
+					AYF::IjvxAutoDataConnect* dcon = nullptr;
 
 					// If the external pointer is unset we use the one from the automation component
 					if (!confHostFeatures->automation.if_report_automate)
@@ -664,7 +664,7 @@ JVX_APPHOST_CLASSNAME::on_components_before_configure()
 		
 		// Here we accept the autoconnect interface. This interface always runs as part of the main process.
 		// Therefore it can be installed here without interfering with the UI.
-		// The IjvxReport interface confHostFeatures->automation.if_report_automate, however, can only be installed in the 
+		// The AYF::IjvxReport interface confHostFeatures->automation.if_report_automate, however, can only be installed in the 
 		// UI system or in a component which can be triggered from within the UI thread
 		if (confHostFeatures->automation.if_autoconnect)
 		{
@@ -703,7 +703,7 @@ JVX_APPHOST_CLASSNAME::on_components_configured()
 jvxErrorType
 JVX_APPHOST_CLASSNAME::on_sequencer_started()
 {
-	IjvxSequencer* theSequencer = NULL;
+	AYF::IjvxSequencer* theSequencer = NULL;
 	// Call the weakly defined callback to add sequencer steps
 	involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_SEQUENCER, reinterpret_cast<jvxHandle**>(&theSequencer));
 	if (theSequencer)
@@ -720,7 +720,7 @@ JVX_APPHOST_CLASSNAME::on_sequencer_started()
 jvxErrorType
 JVX_APPHOST_CLASSNAME::on_connections_started()
 {
-	IjvxDataConnections* theConnections = NULL;
+	AYF::IjvxDataConnections* theConnections = NULL;
 	involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_DATA_CONNECTIONS, reinterpret_cast<jvxHandle**>(&theConnections));
 	if (theConnections)
 	{
@@ -785,7 +785,7 @@ JVX_APPHOST_CLASSNAME::boot_prepare_host_stop()
 jvxErrorType 
 JVX_APPHOST_CLASSNAME::on_sequencer_stop()
 {
-	IjvxSequencer* theSequencer = NULL;
+	AYF::IjvxSequencer* theSequencer = NULL;
 	onSequencerStarted = false;
 	jvxErrorType res = involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_SEQUENCER, reinterpret_cast<jvxHandle**>(&theSequencer));
 	if (theSequencer)
@@ -803,7 +803,7 @@ JVX_APPHOST_CLASSNAME::on_sequencer_stop()
 jvxErrorType 
 JVX_APPHOST_CLASSNAME::on_connections_stop()
 {
-	IjvxDataConnections* theConnections = NULL;
+	AYF::IjvxDataConnections* theConnections = NULL;
 	onConnectionsStarted = false;
 	jvxErrorType res = this->involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_DATA_CONNECTIONS, reinterpret_cast<jvxHandle**>(&theConnections));
 	if ((res == JVX_NO_ERROR) && theConnections)
@@ -819,7 +819,7 @@ jvxErrorType
 JVX_APPHOST_CLASSNAME::on_components_stop()
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxToolsHost* tools = nullptr;
+	AYF::IjvxToolsHost* tools = nullptr;
 
 	// First part
 	onComponentsConfigured = false;
@@ -850,7 +850,7 @@ JVX_APPHOST_CLASSNAME::on_components_stop()
 jvxErrorType 
 JVX_APPHOST_CLASSNAME::on_connectionrules_stop()
 {
-	IjvxDataConnections* theConnections = NULL;
+	AYF::IjvxDataConnections* theConnections = NULL;
 	onConnectionRulesStarted = false;
 
 	jvxErrorType res = this->involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_DATA_CONNECTIONS, reinterpret_cast<jvxHandle**>(&theConnections));

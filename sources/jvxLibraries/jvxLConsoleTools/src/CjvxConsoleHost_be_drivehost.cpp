@@ -9,7 +9,7 @@
 CjvxConsoleHost_be_drivehost::CjvxConsoleHost_be_drivehost(): 
 	CjvxConsoleHost_be_print(),
 	CjvxHostJsonCommandsActShow(involvedHost.hHost),
-	CjvxProperties("jvxConsoleHost", *this)
+	AYF::CjvxProperties("jvxConsoleHost", *this)
 {
 	jvxSize i;
 	
@@ -46,7 +46,7 @@ CjvxConsoleHost_be_drivehost::~CjvxConsoleHost_be_drivehost()
 
 // ============================================================================================
 void
-CjvxConsoleHost_be_drivehost::process_init(IjvxCommandLine* comLine)
+CjvxConsoleHost_be_drivehost::process_init(AYF::IjvxCommandLine* comLine)
 {
 	jvxSize i;
 	jvxErrorType resL = JVX_NO_ERROR;
@@ -88,8 +88,8 @@ CjvxConsoleHost_be_drivehost::process_init(IjvxCommandLine* comLine)
 
 	// ======================================================================
 
-	resL = this->boot_configure(&errMess, comLine, static_cast<IjvxReport*>(this), static_cast<IjvxReportOnConfig*>(this), 
-		static_cast<IjvxReportStateSwitch*>(this), static_cast<IjvxReport*>(this));
+	resL = this->boot_configure(&errMess, comLine, static_cast<AYF::IjvxReport*>(this), static_cast<AYF::IjvxReportOnConfig*>(this), 
+		static_cast<AYF::IjvxReportStateSwitch*>(this), static_cast<AYF::IjvxReport*>(this));
 	if (resL != JVX_NO_ERROR)
 	{
 		std::string txtMsg;
@@ -166,7 +166,7 @@ CjvxConsoleHost_be_drivehost::process_init(IjvxCommandLine* comLine)
 	res = involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_CONFIGURATION_EXTENDER, reinterpret_cast<jvxHandle**>(&config.hostRefConfigExtender));
 	if ((res == JVX_NO_ERROR) && config.hostRefConfigExtender)
 	{
-		res = config.hostRefConfigExtender->register_extension(static_cast<IjvxConfigurationExtender_report*>(this), JVX_CONSOLE_BE_SECTION);
+		res = config.hostRefConfigExtender->register_extension(static_cast<AYF::IjvxConfigurationExtender_report*>(this), JVX_CONSOLE_BE_SECTION);
 	}
 
 	// Inform all frontends about that the main backend has been started
@@ -286,7 +286,7 @@ CjvxConsoleHost_be_drivehost::process_shutdown()
 	// the components may request some blocking calls on deactivate!
 	//evLop->force_clear_end_event_loop();
 	evLop->backend_block(this);
-	evLop->event_clear(JVX_SIZE_UNSELECTED, NULL, static_cast<IjvxEventLoop_backend*>(this));
+	evLop->event_clear(JVX_SIZE_UNSELECTED, NULL, static_cast<AYF::IjvxEventLoop_backend*>(this));
 	
 	strResponse = "Shutting down backend..";
 	strResponse += "\n";
@@ -312,9 +312,9 @@ CjvxConsoleHost_be_drivehost::postMessage_outThread(std::string message)
 	// Put this string into the event loop queue
 	TjvxEventLoopElement evelm;
 
-	evelm.origin_fe = static_cast<IjvxEventLoop_frontend*>(this);
+	evelm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(this);
 	evelm.priv_fe = NULL;
-	evelm.target_be = static_cast<IjvxEventLoop_backend*>(this);
+	evelm.target_be = static_cast<AYF::IjvxEventLoop_backend*>(this);
 	evelm.priv_be = NULL;
 
 	evelm.param = (jvxHandle*)(&message);
@@ -340,7 +340,7 @@ void
 CjvxConsoleHost_be_drivehost::addDefaultSequence(bool	onlyIfNoSequence, jvxOneSequencerStepDefinition* defaultSteps_run, jvxSize numSteps_run,
 	jvxOneSequencerStepDefinition* defaultSteps_leave, jvxSize numSteps_leave, const std::string& nm_def)
 {
-	IjvxSequencer* sequencer = NULL;
+	AYF::IjvxSequencer* sequencer = NULL;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSize numSeq = 0;
 	jvxSize numStepsRun = 0;
@@ -373,7 +373,7 @@ CjvxConsoleHost_be_drivehost::addDefaultSequence(bool	onlyIfNoSequence, jvxOneSe
 }
   
 jvxErrorType 
-CjvxConsoleHost_be_drivehost::report_register_fe_commandline(IjvxCommandLine* comLine)
+CjvxConsoleHost_be_drivehost::report_register_fe_commandline(AYF::IjvxCommandLine* comLine)
 {
 	if (comLine)
 	{
@@ -382,7 +382,7 @@ CjvxConsoleHost_be_drivehost::report_register_fe_commandline(IjvxCommandLine* co
 }
 
 jvxErrorType
-CjvxConsoleHost_be_drivehost::report_readout_fe_commandline(IjvxCommandLine* comLine)
+CjvxConsoleHost_be_drivehost::report_readout_fe_commandline(AYF::IjvxCommandLine* comLine)
 {
 	jvxSize num = 0;
 	if (comLine)
@@ -392,7 +392,7 @@ CjvxConsoleHost_be_drivehost::report_readout_fe_commandline(IjvxCommandLine* com
 }
 
 jvxErrorType
-CjvxConsoleHost_be_drivehost::report_register_be_commandline(IjvxCommandLine* comLine)
+CjvxConsoleHost_be_drivehost::report_register_be_commandline(AYF::IjvxCommandLine* comLine)
 {	
 	jvxErrorType res = CjvxConsoleHost_be_print::report_register_be_commandline(comLine);
 	if (res == JVX_NO_ERROR)
@@ -405,7 +405,7 @@ CjvxConsoleHost_be_drivehost::report_register_be_commandline(IjvxCommandLine* co
 }
 
 jvxErrorType
-CjvxConsoleHost_be_drivehost::report_readout_be_commandline(IjvxCommandLine* comLine)
+CjvxConsoleHost_be_drivehost::report_readout_be_commandline(AYF::IjvxCommandLine* comLine)
 {
 	
 	jvxErrorType res = CjvxConsoleHost_be_print::report_readout_be_commandline(comLine);
@@ -484,7 +484,7 @@ CjvxConsoleHost_be_drivehost::post_hook_stateswitch(jvxStateSwitch ss, const jvx
 }
 
 jvxErrorType
-CjvxConsoleHost_be_drivehost::one_step_sequencer(IjvxSequencer* sequencer, jvxSize timeout_msec)
+CjvxConsoleHost_be_drivehost::one_step_sequencer(AYF::IjvxSequencer* sequencer, jvxSize timeout_msec)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 
@@ -495,9 +495,9 @@ CjvxConsoleHost_be_drivehost::one_step_sequencer(IjvxSequencer* sequencer, jvxSi
 		// Re-trigger timer event in timeout 
 		TjvxEventLoopElement evelm;
 
-		evelm.origin_fe = static_cast<IjvxEventLoop_frontend*>(this);
+		evelm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(this);
 		evelm.priv_fe = reinterpret_cast<jvxHandle*>(this);
-		evelm.target_be = static_cast<IjvxEventLoop_backend*>(this);
+		evelm.target_be = static_cast<AYF::IjvxEventLoop_backend*>(this);
 		evelm.priv_be = reinterpret_cast<jvxHandle*>(this);
 
 		evelm.param = NULL;
@@ -523,7 +523,7 @@ CjvxConsoleHost_be_drivehost::one_step_sequencer(IjvxSequencer* sequencer, jvxSi
 }
 
 void
-CjvxConsoleHost_be_drivehost::handle_step_process_non_usual_return(IjvxSequencer* sequencer, jvxErrorType res)
+CjvxConsoleHost_be_drivehost::handle_step_process_non_usual_return(AYF::IjvxSequencer* sequencer, jvxErrorType res)
 {
 	if ((res == JVX_ERROR_PROCESS_COMPLETE) || (res == JVX_ERROR_ABORT))
 	{
@@ -548,7 +548,7 @@ CjvxConsoleHost_be_drivehost::handle_step_process_non_usual_return(IjvxSequencer
 }
 
 jvxErrorType
-CjvxConsoleHost_be_drivehost::put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor,
+CjvxConsoleHost_be_drivehost::put_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno)
 {
 	std::vector<std::string> warns;
@@ -558,7 +558,7 @@ CjvxConsoleHost_be_drivehost::put_configuration(jvxCallManagerConfiguration* cal
 
 jvxErrorType
 CjvxConsoleHost_be_drivehost::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	genConsoleHost::get_configuration_all(callMan, processor, sectionWhereToAddAllSubsections);
 	return JVX_NO_ERROR;

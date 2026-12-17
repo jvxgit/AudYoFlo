@@ -16,6 +16,8 @@
 		} \
 	}
 
+namespace AYF {
+
 class CjvxInputOutputConnector: 
 	public CjvxInputConnectorCore, 
 	public CjvxOutputConnectorCore, 
@@ -26,7 +28,7 @@ protected:
 	class common_set_ldslave_t
 	{
 	public:
-		IjvxDataProcessor* data_processor = nullptr;
+		AYF::IjvxDataProcessor* data_processor = nullptr;
 
 		jvxBool detectLoop = false;
 
@@ -51,9 +53,9 @@ protected:
 
 	// jvxErrorType _available_connector(jvxBool* isAvail);
 
-	 jvxErrorType lds_activate(IjvxDataProcessor* theDataProc, IjvxObject* theObjRef,
-		IjvxConnectorFactory* myPar, IjvxConnectionMaster* master, std::string descror,
-		IjvxInputConnector* icon, IjvxOutputConnector* ocon
+	 jvxErrorType lds_activate(AYF::IjvxDataProcessor* theDataProc, AYF::IjvxObject* theObjRef,
+		AYF::IjvxConnectorFactory* myPar, AYF::IjvxConnectionMaster* master, std::string descror,
+		AYF::IjvxInputConnector* icon, AYF::IjvxOutputConnector* ocon
 #ifdef JVX_GLOBAL_BUFFERING_VERBOSE
 		 , const char* dbg_hint
 #endif
@@ -113,11 +115,11 @@ protected:
 
 	 virtual jvxErrorType JVX_CALLINGCONVENTION _number_next(jvxSize* num);
 
-	 virtual jvxErrorType JVX_CALLINGCONVENTION _reference_next_handle(jvxSize idx, IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon);
+	 virtual jvxErrorType JVX_CALLINGCONVENTION _reference_next_handle(jvxSize idx, AYF::IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon);
 	 // virtual jvxErrorType JVX_CALLINGCONVENTION _reference_next_ocon_name(jvxSize idx, jvxApiString* nmOcon);
 
-	 virtual jvxErrorType JVX_CALLINGCONVENTION _reference_component(IjvxObject** objRefRet, jvxApiString* lContext);
-	 virtual jvxErrorType JVX_CALLINGCONVENTION _return_reference_component(IjvxObject* objRefRet);
+	 virtual jvxErrorType JVX_CALLINGCONVENTION _reference_component(AYF::IjvxObject** objRefRet, jvxApiString* lContext);
+	 virtual jvxErrorType JVX_CALLINGCONVENTION _return_reference_component(AYF::IjvxObject* objRefRet);
 
 	 // ==============================================================
 
@@ -129,15 +131,17 @@ protected:
 	 jvxErrorType allocate_pipeline_and_buffers_prepare_to_zerocopy();
 
 	 //! (Simplifying) function to request to run the test function on the chain which is locally connected
-	 void request_test_chain(IjvxReport* theRep);
+	 void request_test_chain(AYF::IjvxReport* theRep);
 	 jvxErrorType request_process_id_chain(jvxSize* procId);
 
-	 jvxErrorType _check_common_icon(IjvxDataConnectionCommon* ass_connection_common, IjvxConnectionMaster* master) override;
-	 jvxErrorType _check_common_ocon(IjvxDataConnectionCommon* ass_connection_common, IjvxConnectionMaster* master) override;
-	 jvxErrorType _check_common(IjvxDataConnectionCommon* ass_connection_common, IjvxConnectionMaster* master);
+	 jvxErrorType _check_common_icon(AYF::IjvxDataConnectionCommon* ass_connection_common, AYF::IjvxConnectionMaster* master) override;
+	 jvxErrorType _check_common_ocon(AYF::IjvxDataConnectionCommon* ass_connection_common, AYF::IjvxConnectionMaster* master) override;
+	 jvxErrorType _check_common(AYF::IjvxDataConnectionCommon* ass_connection_common, AYF::IjvxConnectionMaster* master);
 };
 
 // Declare a macro to make behavior more clear
 #define fwd_process_buffers_icon _process_buffers_icon
 
+
+} // namespace AYF
 #endif

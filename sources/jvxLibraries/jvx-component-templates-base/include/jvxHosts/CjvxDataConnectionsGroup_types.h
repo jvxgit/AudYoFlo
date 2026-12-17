@@ -1,6 +1,8 @@
 #ifndef __CJVXDATACONNECTIONSGROUP_TYPES_H__
 #define __CJVXDATACONNECTIONSGROUP_TYPES_H__
 
+namespace AYF {
+
 typedef enum
 {
 	JVX_DATACONNECTION_GROUP_IO_CONNECTOR_UNKNOWN = 0,
@@ -9,5 +11,7 @@ typedef enum
 	JVX_DATACONNECTION_GROUP_IO_CONNECTOR_CONNECT = 3
 } jvxCjvxDataConnectionsConnectorType;
 
+
+} // namespace AYF
 #endif
 

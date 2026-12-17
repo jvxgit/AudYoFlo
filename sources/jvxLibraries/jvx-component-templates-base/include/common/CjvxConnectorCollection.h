@@ -1,6 +1,8 @@
 #ifndef __CJVXCONNECTORCOLLECTION_H__
 #define __CJVXCONNECTORCOLLECTION_H__
 
+namespace AYF {
+
 JVX_INTERFACE CjvxConnectorCollection_lock
 {
 public:
@@ -40,7 +42,7 @@ public:
 
 	CjvxConnectorCollection_lock* cbRef = nullptr;
 	CjvxConnectorCollection_fwd_in_lock<T1>* cbStartStop = nullptr;
-	IjvxUniqueId* theUniqueId = nullptr;
+	AYF::IjvxUniqueId* theUniqueId = nullptr;
 
 	jvxSize lockId = JVX_SIZE_UNSELECTED;
 
@@ -133,4 +135,6 @@ public:
 	}
 };
 
+
+} // namespace AYF
 #endif

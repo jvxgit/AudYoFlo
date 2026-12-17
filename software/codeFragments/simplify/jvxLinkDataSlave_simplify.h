@@ -33,12 +33,12 @@ jvxErrorType JVX_CALLINGCONVENTION stop_connect(jvxLinkDataDescriptor* theData)o
 	return _stop_connect(theData);
 };
 
-jvxErrorType JVX_CALLINGCONVENTION link_request_reference_object(IjvxObject** obj)override
+jvxErrorType JVX_CALLINGCONVENTION link_request_reference_object(AYF::IjvxObject** obj)override
 {
 	return _link_request_reference_object(obj);
 };
 
-jvxErrorType JVX_CALLINGCONVENTION link_return_reference_object(IjvxObject* obj)override
+jvxErrorType JVX_CALLINGCONVENTION link_return_reference_object(AYF::IjvxObject* obj)override
 {
 	return _link_return_reference_object(obj);
 };

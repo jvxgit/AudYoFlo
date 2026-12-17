@@ -1,5 +1,7 @@
 #include "jvxGenericSocketTechnologies/CjvxGenericSocketTechnology.h"
 
+namespace AYF {
+
 CjvxGenericSocketTechnology::CjvxGenericSocketTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 	CjvxGenericConnectionTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL) 
 {
@@ -11,7 +13,7 @@ CjvxGenericSocketTechnology::~CjvxGenericSocketTechnology()
 }
 
 jvxErrorType 
-CjvxGenericSocketTechnology::select(IjvxObject* owner)
+CjvxGenericSocketTechnology::select(AYF::IjvxObject* owner)
 {
 	jvxErrorType res = CjvxGenericConnectionTechnology::select(owner);
 	if (res == JVX_NO_ERROR)
@@ -70,7 +72,7 @@ CjvxGenericSocketTechnology::deactivate()
 // ==============================================================================
 
 jvxErrorType
-CjvxGenericSocketTechnology::initializeConnectionCoreModule(IjvxConnection* conn)
+CjvxGenericSocketTechnology::initializeConnectionCoreModule(AYF::IjvxConnection* conn)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	std::string txtConfigure;
@@ -90,7 +92,7 @@ CjvxGenericSocketTechnology::request_hidden_interface(jvxInterfaceType tp, jvxHa
 	switch (tp)
 	{
 	case JVX_INTERFACE_CONFIGURATION:
-		*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxConfiguration*>(this));
+		*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfiguration*>(this));
 		break;
 
 	default:
@@ -107,7 +109,7 @@ CjvxGenericSocketTechnology::return_hidden_interface(jvxInterfaceType tp, jvxHan
 	switch (tp)
 	{
 	case JVX_INTERFACE_CONFIGURATION:
-		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxConfiguration*>(this)))
+		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfiguration*>(this)))
 		{
 			res = JVX_NO_ERROR;
 		}
@@ -123,7 +125,7 @@ CjvxGenericSocketTechnology::return_hidden_interface(jvxInterfaceType tp, jvxHan
 };
 
 jvxErrorType 
-CjvxGenericSocketTechnology::put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor,
+CjvxGenericSocketTechnology::put_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename , jvxInt32 lineno )
 {
 	if (_common_set_min.theState == JVX_STATE_SELECTED)
@@ -137,7 +139,7 @@ CjvxGenericSocketTechnology::put_configuration(jvxCallManagerConfiguration* call
 
 jvxErrorType 
 CjvxGenericSocketTechnology::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {	
 	if (_common_set_min.theState >= JVX_STATE_SELECTED)
 	{
@@ -146,3 +148,5 @@ CjvxGenericSocketTechnology::get_configuration(jvxCallManagerConfiguration* call
 	}
 	return JVX_NO_ERROR;
 }
+
+} // namespace AYF

@@ -2,12 +2,12 @@
 #include "CjvxAudioNodeSimple.h"
 
 CjvxAudioNodeSimple::CjvxAudioNodeSimple(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxAudioNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxAudioNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_AUDIO_NODE);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);	
-	_common_spec_proc_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxNode*>(this));
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);	
+	_common_spec_proc_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	
 }
 
@@ -18,12 +18,12 @@ CjvxAudioNodeSimple::~CjvxAudioNodeSimple()
 jvxErrorType 
 CjvxAudioNodeSimple::activate()
 {
-	jvxErrorType res = CjvxAudioNode::activate();
+	jvxErrorType res = AYF::CjvxAudioNode::activate();
 	if(res == JVX_NO_ERROR)
 	{
 		genSimple_node::init__properties_active();
 		genSimple_node::allocate__properties_active();
-		genSimple_node::register__properties_active(static_cast<CjvxProperties*>(this));
+		genSimple_node::register__properties_active(static_cast<AYF::CjvxProperties*>(this));
 	}
 	return(res);
 };
@@ -31,10 +31,10 @@ CjvxAudioNodeSimple::activate()
 jvxErrorType 
 CjvxAudioNodeSimple::deactivate()
 {
-	jvxErrorType res = CjvxAudioNode::deactivate();
+	jvxErrorType res = AYF::CjvxAudioNode::deactivate();
 	if(res == JVX_NO_ERROR)
 	{
-		genSimple_node::unregister__properties_active(static_cast<CjvxProperties*>(this));
+		genSimple_node::unregister__properties_active(static_cast<AYF::CjvxProperties*>(this));
 		genSimple_node::deallocate__properties_active();
 	}
 	return(res);

@@ -32,7 +32,7 @@ Q_DECLARE_METATYPE(jvxUInt32)\
 Q_DECLARE_METATYPE(jvxReportPriority)\
 Q_DECLARE_METATYPE(jvxComponentType)\
 Q_DECLARE_METATYPE(jvxComponentIdentification)\
-Q_DECLARE_METATYPE(IjvxObject*)\
+Q_DECLARE_METATYPE(AYF::IjvxObject*)\
 Q_DECLARE_METATYPE(jvxPropertyCategoryType)\
 Q_DECLARE_METATYPE(jvxPropertyCallPurpose) \
 Q_DECLARE_METATYPE(jvxSequencerQueueType) \
@@ -52,7 +52,7 @@ qRegisterMetaType<jvxUInt64>("jvxUInt64");\
 qRegisterMetaType<jvxReportPriority>("jvxReportPriority");\
 qRegisterMetaType<jvxComponentType>("jvxComponentType");\
 qRegisterMetaType<jvxComponentIdentification>("jvxComponentIdentification");\
-qRegisterMetaType<IjvxObject*>("IjvxObject*");\
+qRegisterMetaType<AYF::IjvxObject*>("AYF::IjvxObject*");\
 qRegisterMetaType<jvxPropertyCategoryType>("jvxPropertyCategoryType");\
 qRegisterMetaType<bool>("bool");\
 qRegisterMetaType<jvxPropertyCallPurpose>("jvxPropertyCallPurpose"); \

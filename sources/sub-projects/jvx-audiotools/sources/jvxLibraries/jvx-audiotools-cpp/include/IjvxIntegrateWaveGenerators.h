@@ -7,7 +7,7 @@ JVX_INTERFACE IjvxIntegrateWaveGenerators
 public:
 	virtual JVX_CALLINGCONVENTION ~IjvxIntegrateWaveGenerators(){};
 
-	virtual JVX_CALLINGCONVENTION jvxErrorType activate(CjvxProperties* theProps, const char* propertyPrefix) = 0;
+	virtual JVX_CALLINGCONVENTION jvxErrorType activate(AYF::CjvxProperties* theProps, const char* propertyPrefix) = 0;
 	virtual JVX_CALLINGCONVENTION jvxErrorType deactivate() = 0;
 
 	virtual JVX_CALLINGCONVENTION jvxErrorType setParameters(jvxInt32 rate_param, jvxSize bSize_param, jvxInt32 numchans_param, jvxDataFormat format, jvxBool* updateUi ) = 0;
@@ -19,13 +19,13 @@ public:
 		jvxBool* updateUi) = 0;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename,
 		jvxInt32 lineno) = 0;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections) = 0;
 
 	virtual JVX_CALLINGCONVENTION jvxErrorType startAll() = 0;

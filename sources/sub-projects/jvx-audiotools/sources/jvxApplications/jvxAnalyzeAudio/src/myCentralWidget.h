@@ -23,15 +23,15 @@ namespace JVX_PROJECT_NAMESPACE {
 #endif
 
 
-class myCentralWidget: public mainCentral_host_ww_log, public IjvxQtSpecificWidget_report, public Ui::Form_myMainWidget
+class myCentralWidget: public mainCentral_host_ww_log, public AYF::IjvxQtSpecificWidget_report, public Ui::Form_myMainWidget
 {
 
-	IjvxQtSpecificHWidget* myWidgetAudioSpectrum;
+	AYF::IjvxQtSpecificHWidget* myWidgetAudioSpectrum;
 
 	jvxBool seqRunning;
 
-	IjvxAccessProperties* thePropRef_algo;
-	IjvxAccessProperties* thePropRef_dev;
+	AYF::IjvxAccessProperties* thePropRef_algo;
+	AYF::IjvxAccessProperties* thePropRef_dev;
 
 	struct
 	{
@@ -49,12 +49,12 @@ public:
 
 	~myCentralWidget();
 
-	virtual void init_submodule(IjvxHost* theHost) override;
+	virtual void init_submodule(AYF::IjvxHost* theHost) override;
 	void terminate_submodule() override;
 
-	virtual void inform_active(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)override;
+	virtual void inform_active(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)override;
 
-	virtual void inform_inactive(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)override;
+	virtual void inform_inactive(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)override;
 
 	virtual void inform_sequencer_about_to_start()override;
 

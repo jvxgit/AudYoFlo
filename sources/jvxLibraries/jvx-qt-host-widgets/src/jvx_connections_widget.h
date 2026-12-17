@@ -14,9 +14,9 @@ typedef enum
 class jvx_connections_widget: public QWidget, public IjvxQtConnectionWidget, public Ui::ConnectionsForm, public CjvxConnectionDropzone
 {
 private:
-	IjvxHost* theHostRef;
-	IjvxQtSpecificWidget_report* theBwdRef;
-	IjvxDataConnections* theDataConnections;
+	AYF::IjvxHost* theHostRef;
+	AYF::IjvxQtSpecificWidget_report* theBwdRef;
+	AYF::IjvxDataConnections* theDataConnections;
 	
 	struct
 	{
@@ -103,7 +103,7 @@ public:
 
 	// ==========================================================
 
-	virtual void init(IjvxHost* theHost, jvxCBitField mode = 0, jvxHandle* specPtr = NULL, IjvxQtSpecificWidget_report* bwd = NULL) override;
+	virtual void init(AYF::IjvxHost* theHost, jvxCBitField mode = 0, jvxHandle* specPtr = NULL, AYF::IjvxQtSpecificWidget_report* bwd = NULL) override;
 	virtual void getMyQWidget(QWidget** retWidget, jvxSize id = 0) override;
 	virtual void terminate()override;
 	virtual void activate() override;
@@ -118,13 +118,13 @@ public:
 
 	void update_window_core(jvxBitField  oper, const char* propLst = nullptr);
 	void ui_redraw_process_list();
-	void ui_get_reference_process(IjvxDataConnectionProcess** theProcess_select, IjvxDataConnectionGroup** theGroup_select, jvxSize* select_id_proc);
+	void ui_get_reference_process(AYF::IjvxDataConnectionProcess** theProcess_select, AYF::IjvxDataConnectionGroup** theGroup_select, jvxSize* select_id_proc);
 	void ui_refine_process_list(jvxSize);
-	void ui_redraw_factories(IjvxDataConnectionProcess* theProcess_select, IjvxDataConnectionGroup* theGroup_select);
-	void ui_redraw_dropzone(IjvxDataConnectionProcess* theProcess_select, IjvxDataConnectionGroup* theGroup_select);
-	void ui_refine_dropzone(IjvxDataConnectionProcess* theProcess_select, IjvxDataConnectionGroup* theGroup_select);
-	void ui_highlight_dropzone(IjvxDataConnectionProcess* theProcess_select, IjvxDataConnectionGroup* theGroup_select);
-	void ui_update_work_buttons(IjvxDataConnectionProcess* theProcess_select, IjvxDataConnectionGroup* theGroup_select);
+	void ui_redraw_factories(AYF::IjvxDataConnectionProcess* theProcess_select, AYF::IjvxDataConnectionGroup* theGroup_select);
+	void ui_redraw_dropzone(AYF::IjvxDataConnectionProcess* theProcess_select, AYF::IjvxDataConnectionGroup* theGroup_select);
+	void ui_refine_dropzone(AYF::IjvxDataConnectionProcess* theProcess_select, AYF::IjvxDataConnectionGroup* theGroup_select);
+	void ui_highlight_dropzone(AYF::IjvxDataConnectionProcess* theProcess_select, AYF::IjvxDataConnectionGroup* theGroup_select);
+	void ui_update_work_buttons(AYF::IjvxDataConnectionProcess* theProcess_select, AYF::IjvxDataConnectionGroup* theGroup_select);
 	
 	void ui_redraw_connection_rules();
 	void ui_show_connection_rule();
@@ -132,9 +132,9 @@ public:
 	void duplicate_content_bridge(jvxSize id);
 	void show_status_test_chain(jvxSize id);
 
-	std::string connectorToExpression(IjvxCommonConnector* con);
-	std::string connectionParamsToExpression_ocon(IjvxOutputConnector* ocon);
-	std::string connectionParamsToExpression_icon(IjvxInputConnector* icon);
+	std::string connectorToExpression(AYF::IjvxCommonConnector* con);
+	std::string connectionParamsToExpression_ocon(AYF::IjvxOutputConnector* ocon);
+	std::string connectionParamsToExpression_icon(AYF::IjvxInputConnector* icon);
 
 public slots:
 

@@ -1,6 +1,8 @@
 #include "jvxHosts/CjvxHostInteraction.h"
 
 
+namespace AYF {
+
 CjvxHostInteraction::CjvxHostInteraction()
 {
 	_common_set_host.reportUnit = NULL;
@@ -18,7 +20,7 @@ CjvxHostInteraction::~CjvxHostInteraction()
 
 jvxErrorType
 CjvxHostInteraction::_add_external_component(CjvxObject* meObj,
-	IjvxObject* theObj, IjvxGlobalInstance* theGlob, const char* locationDescription, jvxBool allowMultipleInstance,
+	AYF::IjvxObject* theObj, AYF::IjvxGlobalInstance* theGlob, const char* locationDescription, jvxBool allowMultipleInstance,
 	jvxInitObject_tp funcInit, jvxTerminateObject_tp funcTerm)
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -110,7 +112,7 @@ CjvxHostInteraction::_add_external_component(CjvxObject* meObj,
 }
 
 jvxErrorType
-CjvxHostInteraction::_remove_external_component(CjvxObject* meObj, IjvxObject* theObj)
+CjvxHostInteraction::_remove_external_component(CjvxObject* meObj, AYF::IjvxObject* theObj)
 {
 	jvxSize i;
 	jvxErrorType res = JVX_NO_ERROR;
@@ -148,7 +150,7 @@ CjvxHostInteraction::_remove_external_component(CjvxObject* meObj, IjvxObject* t
 }
 
 jvxErrorType
-CjvxHostInteraction::_set_external_report_target(CjvxObject* meObj, IjvxReport* theHdl)
+CjvxHostInteraction::_set_external_report_target(CjvxObject* meObj, AYF::IjvxReport* theHdl)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxState stat = JVX_STATE_NONE;
@@ -166,7 +168,7 @@ CjvxHostInteraction::_set_external_report_target(CjvxObject* meObj, IjvxReport* 
 }
 
 jvxErrorType
-CjvxHostInteraction::_set_external_report_on_config(CjvxObject* meObj, IjvxReportOnConfig* theHdl)
+CjvxHostInteraction::_set_external_report_on_config(CjvxObject* meObj, AYF::IjvxReportOnConfig* theHdl)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxState stat = JVX_STATE_NONE;
@@ -184,7 +186,7 @@ CjvxHostInteraction::_set_external_report_on_config(CjvxObject* meObj, IjvxRepor
 }
 
 jvxErrorType
-CjvxHostInteraction::_add_external_report_state_switch(IjvxReportStateSwitch* theHdl, const char* tag)
+CjvxHostInteraction::_add_external_report_state_switch(AYF::IjvxReportStateSwitch* theHdl, const char* tag)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	oneEntryReportStateSwitch newElm;
@@ -203,7 +205,7 @@ CjvxHostInteraction::_add_external_report_state_switch(IjvxReportStateSwitch* th
 }
 
 jvxErrorType
-CjvxHostInteraction::_remove_external_report_state_switch(IjvxReportStateSwitch* theHdl)
+CjvxHostInteraction::_remove_external_report_state_switch(AYF::IjvxReportStateSwitch* theHdl)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	auto elm = _common_set_host.registeredStateSwitchHandlers.find(theHdl);
@@ -526,8 +528,8 @@ CjvxHostInteraction::loadAllComponents(jvxBool do_unload_dlls, std::vector<std::
 					// Open the DLL
 					if (dllHandle)
 					{
-						IjvxObject* newObjEnter = NULL;
-						IjvxGlobalInstance* newGlobInstEnter = NULL;
+						AYF::IjvxObject* newObjEnter = NULL;
+						AYF::IjvxGlobalInstance* newGlobInstEnter = NULL;
 						jvxInitObject_tp funcInitEnter = NULL;
 						jvxTerminateObject_tp funcTermEnter = NULL;
 						jvxDllProperties_tp funcDllsProps = NULL;
@@ -642,18 +644,18 @@ CjvxHostInteraction::loadAllComponents(jvxBool do_unload_dlls, std::vector<std::
 								jvxSize numTryAdd = 1;
 								jvxSize numAdded = 0;
 
-								IjvxPackage* thePack = nullptr;
+								AYF::IjvxPackage* thePack = nullptr;
 								jvxComponentIdentification tpCheck = tpEnter;
 								jvxBool isPackageMainComponent = true;
-								IjvxObject* newObjAdd = newObjEnter;
+								AYF::IjvxObject* newObjAdd = newObjEnter;
 								jvxInitObject_tp funcInitAdd = funcInitEnter;
 								jvxTerminateObject_tp funcTermAdd = funcTermEnter;
 								jvxHandle* specCompAdd = specCompEnter;
-								IjvxGlobalInstance* newGlobInstAdd = newGlobInstEnter;
+								AYF::IjvxGlobalInstance* newGlobInstAdd = newGlobInstEnter;
 								jvxBool allowMultipleObjectsAdd = allowMultipleObjectsEnter;
 
 								jvxApiString descriptionComponentPackage;
-								thePack = reqInterfaceObj<IjvxPackage>(newObjEnter);
+								thePack = reqInterfaceObj<AYF::IjvxPackage>(newObjEnter);
 								if (thePack)
 								{
 									jvxSize numCompsPackage = 0;
@@ -1166,7 +1168,7 @@ CjvxHostInteraction::_report_boot_complete(jvxBool isComplete)
 }
 
 jvxErrorType
-CjvxHostInteraction::_add_external_factory(IjvxExternalModuleFactory* oneModFactory)
+CjvxHostInteraction::_add_external_factory(AYF::IjvxExternalModuleFactory* oneModFactory)
 {
 	auto elm = extModuleFactories.find(oneModFactory);
 	if (elm == extModuleFactories.end())
@@ -1180,7 +1182,7 @@ CjvxHostInteraction::_add_external_factory(IjvxExternalModuleFactory* oneModFact
 }
 
 jvxErrorType
-CjvxHostInteraction::_remove_external_factory(IjvxExternalModuleFactory* oneModFactory)
+CjvxHostInteraction::_remove_external_factory(AYF::IjvxExternalModuleFactory* oneModFactory)
 {
 	auto elm = extModuleFactories.find(oneModFactory);
 	if (elm == extModuleFactories.end())
@@ -1192,7 +1194,7 @@ CjvxHostInteraction::_remove_external_factory(IjvxExternalModuleFactory* oneModF
 }
 
 jvxErrorType
-CjvxHostInteraction::_trigger_external_factory(IjvxExternalModuleFactory* oneModFactory, jvxBool isInvite)
+CjvxHostInteraction::_trigger_external_factory(AYF::IjvxExternalModuleFactory* oneModFactory, jvxBool isInvite)
 {
 	for (auto elm : extModuleFactories)
 	{
@@ -1206,22 +1208,22 @@ CjvxHostInteraction::_trigger_external_factory(IjvxExternalModuleFactory* oneMod
 
 jvxErrorType 
 CjvxHostInteraction::fwd_add_external_component(CjvxObject* meObj,
-	IjvxObject* theObj, IjvxGlobalInstance* theGlob, const char* locationDescription, jvxBool allowMultipleInstance,
+	AYF::IjvxObject* theObj, AYF::IjvxGlobalInstance* theGlob, const char* locationDescription, jvxBool allowMultipleInstance,
 	jvxInitObject_tp funcInit, jvxTerminateObject_tp funcTerm, jvxComponentType tp)
 {
 	return JVX_ERROR_ELEMENT_NOT_FOUND;
 }
 
 void 
-CjvxHostInteraction::fwd_remove_external_component(CjvxObject* meObj, IjvxObject* theObj)
+CjvxHostInteraction::fwd_remove_external_component(CjvxObject* meObj, AYF::IjvxObject* theObj)
 {
 }
 
 jvxErrorType 
 CjvxHostInteraction::fwd_load_all_components(jvxComponentType tp,
 	jvxHandle* specCompAdd, jvxBool allowMultipleObjectsAdd,
-	IjvxObject* newObjAdd, IjvxGlobalInstance* newGlobInstAdd,
-	IjvxPackage* thePack, jvxSize thePackIdx,
+	AYF::IjvxObject* newObjAdd, AYF::IjvxGlobalInstance* newGlobInstAdd,
+	AYF::IjvxPackage* thePack, jvxSize thePackIdx,
 	const std::string& fileName,
 	jvxInitObject_tp funcInitAdd, jvxTerminateObject_tp funcTermAdd,
 	JVX_HMODULE dllHandle, jvxBitField dllProps, jvxSize& numAdded)
@@ -1239,4 +1241,6 @@ void
 CjvxHostInteraction::fwd_unload_all_components()
 {
 }
+
+} // namespace AYF
 

@@ -104,7 +104,7 @@ CjvxTextWebSockets::process_incoming_text_message(jvxOneWsTextRequest* mess)
 
 				// Transfer command to the primary backend
 
-				elm.origin_fe = static_cast<IjvxEventLoop_frontend*>(hostRef);
+				elm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(hostRef);
 				elm.priv_fe = NULL;
 				elm.target_be = hostRef->linkedPriBackend.be;
 				elm.priv_be = NULL;

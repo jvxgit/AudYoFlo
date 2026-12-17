@@ -6,9 +6,9 @@
 #include "CayfAutomationModuleHandler.h"
 
 class CjvxAutomationReportConnect :
-	public CjvxAutomationReport, public IjvxAutoDataConnect,
+	public CjvxAutomationReport, public AYF::IjvxAutoDataConnect,
 	public CayfAutomationModules::CayfAutomationModuleHandler,
-	public IjvxSimpleComponent, public CjvxObject
+	public AYF::IjvxSimpleComponent, public AYF::CjvxObject
 {
 protected:
 
@@ -22,7 +22,7 @@ public:
 	CjvxAutomationReportConnect(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE);
 	~CjvxAutomationReportConnect();
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxHiddenInterface* hostRef)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxHiddenInterface* hostRef)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION activate()override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION deactivate()override;
 
@@ -60,16 +60,16 @@ public:
 	virtual jvxErrorType request_command(const CjvxReportCommandRequest& request)override;
 
 	// ======================================================================================
-	// Interface IjvxAutoDataConnect
+	// Interface AYF::IjvxAutoDataConnect
 	// ======================================================================================
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_connection_factory_to_be_added(
 		jvxComponentIdentification tp_activated,
-		IjvxConnectorFactory* toadd		
+		AYF::IjvxConnectorFactory* toadd		
 	) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_connection_factory_removed(
 		jvxComponentIdentification tp_activated,
-		IjvxConnectorFactory* toremove		
+		AYF::IjvxConnectorFactory* toremove		
 	) override;
 
 #include "codeFragments/simplify/jvxObjects_simplify.h"
@@ -85,7 +85,7 @@ public:
 	// Hidden interface to expose the "automation" interfaces
 	virtual jvxErrorType JVX_CALLINGCONVENTION request_hidden_interface(jvxInterfaceType tp, jvxHandle** hdl)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION return_hidden_interface(jvxInterfaceType tp, jvxHandle* hdl)override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION object_hidden_interface(IjvxObject** objRef) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION object_hidden_interface(AYF::IjvxObject** objRef) override;
 };
 
 #endif

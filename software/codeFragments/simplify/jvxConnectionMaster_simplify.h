@@ -8,7 +8,7 @@ virtual jvxErrorType JVX_CALLINGCONVENTION data_delivery_type(jvxCBitField* delt
 	return _data_delivery_type(deltp);
 }
 
-virtual jvxErrorType JVX_CALLINGCONVENTION select_master(IjvxDataConnectionProcess* ref)override
+virtual jvxErrorType JVX_CALLINGCONVENTION select_master(AYF::IjvxDataConnectionProcess* ref)override
 {
 	return _select_master(ref);
 }
@@ -23,23 +23,23 @@ virtual jvxErrorType JVX_CALLINGCONVENTION available_master(jvxBool* avail)overr
 	return _available_master(avail);
 }
 
-virtual jvxErrorType JVX_CALLINGCONVENTION associated_process(IjvxDataConnectionProcess **ref)override
+virtual jvxErrorType JVX_CALLINGCONVENTION associated_process(AYF::IjvxDataConnectionProcess **ref)override
 {
 	return _associated_process(ref);
 }
 
-virtual jvxErrorType JVX_CALLINGCONVENTION set_connection_context(IjvxDataConnectionCommon* ctxt)override
+virtual jvxErrorType JVX_CALLINGCONVENTION set_connection_context(AYF::IjvxDataConnectionCommon* ctxt)override
 {
 	return _set_connection_context(ctxt);
 }
 
-virtual jvxErrorType JVX_CALLINGCONVENTION connection_context(IjvxDataConnectionCommon** ctxt)override
+virtual jvxErrorType JVX_CALLINGCONVENTION connection_context(AYF::IjvxDataConnectionCommon** ctxt)override
 {
 	return _connection_context(ctxt);
 }
 
 #ifndef JVX_CONNECTION_MASTER_OUTPUT_CONNECTOR
-#define JVX_CONNECTION_MASTER_OUTPUT_CONNECTOR static_cast<IjvxOutputConnector*>(this)
+#define JVX_CONNECTION_MASTER_OUTPUT_CONNECTOR static_cast<AYF::IjvxOutputConnector*>(this)
 #define UNDEFINE_JVX_CONNECTION_MASTER_OUTPUT_CONNECTOR
 #endif
 
@@ -48,13 +48,13 @@ virtual jvxErrorType JVX_CALLINGCONVENTION connect_chain_master(const jvxChainCo
 	const jvxLinkDataDescriptor_con_params* init_params JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))override
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	res = _activate_master(JVX_CONNECTION_MASTER_OUTPUT_CONNECTOR, static_cast<IjvxConnectionMaster*>(this));
+	res = _activate_master(JVX_CONNECTION_MASTER_OUTPUT_CONNECTOR, static_cast<AYF::IjvxConnectionMaster*>(this));
 	assert(res == JVX_NO_ERROR);
 
 	res = _connect_chain_master(args JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	if (res != JVX_NO_ERROR)
 	{
-		jvxErrorType resL = _deactivate_master(JVX_CONNECTION_MASTER_OUTPUT_CONNECTOR, static_cast<IjvxConnectionMaster*>(this));
+		jvxErrorType resL = _deactivate_master(JVX_CONNECTION_MASTER_OUTPUT_CONNECTOR, static_cast<AYF::IjvxConnectionMaster*>(this));
 		assert(resL == JVX_NO_ERROR);
 	}
 	return res;
@@ -66,7 +66,7 @@ virtual jvxErrorType JVX_CALLINGCONVENTION disconnect_chain_master(const jvxChai
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	res = _disconnect_chain_master(args JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
-	res = _deactivate_master(JVX_CONNECTION_MASTER_OUTPUT_CONNECTOR, static_cast<IjvxConnectionMaster*>(this));
+	res = _deactivate_master(JVX_CONNECTION_MASTER_OUTPUT_CONNECTOR, static_cast<AYF::IjvxConnectionMaster*>(this));
 	return res;
 }
 #endif
@@ -77,12 +77,12 @@ virtual jvxErrorType JVX_CALLINGCONVENTION inform_changed_master(jvxMasterChange
 	switch (tp)
 	{
 	case JVX_MASTER_UPDATE_EVENT_STARTED:
-		_activate_master(JVX_CONNECTION_MASTER_OUTPUT_CONNECTOR, static_cast<IjvxConnectionMaster*>(this));
+		_activate_master(JVX_CONNECTION_MASTER_OUTPUT_CONNECTOR, static_cast<AYF::IjvxConnectionMaster*>(this));
 		res = _inform_changed_master(tp JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 		break;
 	case JVX_MASTER_UPDATE_EVENT_ABOUT_TO_STOP:
 		res = _inform_changed_master(tp JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
-		_deactivate_master(JVX_CONNECTION_MASTER_OUTPUT_CONNECTOR, static_cast<IjvxConnectionMaster*>(this));
+		_deactivate_master(JVX_CONNECTION_MASTER_OUTPUT_CONNECTOR, static_cast<AYF::IjvxConnectionMaster*>(this));
 		break;
 	}
 	return res;
@@ -155,7 +155,7 @@ virtual jvxErrorType JVX_CALLINGCONVENTION stop_chain_master(JVX_CONNECTION_FEED
 }
 #endif
 
-virtual jvxErrorType JVX_CALLINGCONVENTION parent_master_factory(IjvxConnectionMasterFactory** my_parent)override
+virtual jvxErrorType JVX_CALLINGCONVENTION parent_master_factory(AYF::IjvxConnectionMasterFactory** my_parent)override
 {
 	return _parent_master_factory(my_parent);
 }
@@ -165,7 +165,7 @@ virtual jvxErrorType JVX_CALLINGCONVENTION descriptor_master(jvxApiString* str) 
 	return _descriptor_master(str);
 }
 
-virtual jvxErrorType JVX_CALLINGCONVENTION iterator_chain(IjvxConnectionIterator** it) override
+virtual jvxErrorType JVX_CALLINGCONVENTION iterator_chain(AYF::IjvxConnectionIterator** it) override
 {
 	return _iterator_chain(it);
 }

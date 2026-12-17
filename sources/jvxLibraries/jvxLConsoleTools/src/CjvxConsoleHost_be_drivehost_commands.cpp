@@ -10,7 +10,7 @@
 void
 CjvxConsoleHost_be_drivehost::process_full_command(const std::string& command, jvxSize message_id, jvxHandle* param, jvxSize paramType,
 	jvxOneEventClass event_class, jvxOneEventPriority event_priority,
-	IjvxEventLoop_frontend* origin, jvxHandle* privBlock, jvxCBitField* extFlags)
+	AYF::IjvxEventLoop_frontend* origin, jvxHandle* privBlock, jvxCBitField* extFlags)
 {
 	jvxSize i;
 	std::string f_expr;

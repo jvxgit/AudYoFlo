@@ -2,6 +2,8 @@
 #include "jvxAudioNodes/CjvxBareAudioNode.h"
 
 
+namespace AYF {
+
 CjvxBareAudioNode::CjvxBareAudioNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	CjvxAudioNodeBase(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
@@ -15,7 +17,7 @@ CjvxBareAudioNode::activate()
 
 	if (res == JVX_NO_ERROR)
 	{
-		JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<IjvxObject*>(this), "default", NULL, _common_set.theModuleName.c_str());
+		JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<AYF::IjvxObject*>(this), "default", NULL, _common_set.theModuleName.c_str());
 	}
 	return(res);
 };
@@ -282,3 +284,5 @@ CjvxBareAudioNode::process_buffers_icon(jvxSize mt_mask, jvxSize idx_stage)
 	// Forward to next chain
 	return _process_buffers_icon( mt_mask,  idx_stage);
 };
+
+} // namespace AYF

@@ -1,5 +1,7 @@
 #include "jvxGenericRs232Technologies/CjvxGenericRs232Technology.h"
 
+namespace AYF {
+
 CjvxGenericRs232Technology::CjvxGenericRs232Technology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 	CjvxGenericConnectionTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL) 
 {
@@ -38,7 +40,7 @@ CjvxGenericRs232Technology::deactivate()
 }
 
 jvxErrorType
-CjvxGenericRs232Technology::initializeConnectionCoreModule(IjvxConnection* conn)
+CjvxGenericRs232Technology::initializeConnectionCoreModule(AYF::IjvxConnection* conn)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	if (JVX_CHECK_SIZE_SELECTED(numPortsPolled))
@@ -51,3 +53,5 @@ CjvxGenericRs232Technology::initializeConnectionCoreModule(IjvxConnection* conn)
 	}
 	return res;
 }
+
+} // namespace AYF

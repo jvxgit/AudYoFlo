@@ -6,7 +6,7 @@
 
 class uMainWindow;
 
-class CjvxOneQueueGateway : public IjvxOnePacketQueue_send, public IjvxOnePacketQueue_queue, public IjvxOnePacketQueue_report
+class CjvxOneQueueGateway : public AYF::IjvxOnePacketQueue_send, public AYF::IjvxOnePacketQueue_queue, public AYF::IjvxOnePacketQueue_report
 {
 
 public:
@@ -29,7 +29,7 @@ public:
 	~CjvxOneQueueGateway();
 
 	jvxErrorType initialize(uMainWindow* ref, packetQueueType tp, jvxSize numberEntriesMax, 
-		jvxSize maxLengthPacket, jvxSize defTimeout_msec, IjvxOnePacketQueue_send* irregularLnk, const std::string& nmQueue);
+		jvxSize maxLengthPacket, jvxSize defTimeout_msec, AYF::IjvxOnePacketQueue_send* irregularLnk, const std::string& nmQueue);
 
 	jvxErrorType terminate();
 

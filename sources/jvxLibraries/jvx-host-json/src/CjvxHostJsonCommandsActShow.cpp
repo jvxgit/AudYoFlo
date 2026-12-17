@@ -179,7 +179,7 @@ CjvxHostJsonCommandsActShow::act_edit_add_sequence(const std::vector<std::string
 	std::string labelSequence;
 	std::string errTxt;
 
-	IjvxSequencer* sequencer = NULL;
+	AYF::IjvxSequencer* sequencer = NULL;
 	
 	if (args.size() > off)
 	{
@@ -234,7 +234,7 @@ CjvxHostJsonCommandsActShow::act_edit_remove_sequence(const std::vector<std::str
 	jvxBool err = false;
 	jvxSize i;
 	jvxApiString  fldStr;
-	IjvxSequencer* sequencer = NULL;
+	AYF::IjvxSequencer* sequencer = NULL;
 	std::string argString;
 	std::string listedString;
 	std::string errTxt;
@@ -327,7 +327,7 @@ CjvxHostJsonCommandsActShow::act_edit_activate_sequence(const std::vector<std::s
 	jvxBool err = false;
 	jvxSize i;
 	jvxApiString  fldStr;
-	IjvxSequencer* sequencer = NULL;
+	AYF::IjvxSequencer* sequencer = NULL;
 	std::string argString;
 	std::string listedString;
 	std::string errTxt;
@@ -418,7 +418,7 @@ CjvxHostJsonCommandsActShow::act_edit_deactivate_sequence(const std::vector<std:
 	jvxBool err = false;
 	jvxSize i;
 	jvxApiString  fldStr;
-	IjvxSequencer* sequencer = NULL;
+	AYF::IjvxSequencer* sequencer = NULL;
 	std::string argString;
 	std::string listedString;
 	std::string errTxt;
@@ -506,7 +506,7 @@ CjvxHostJsonCommandsActShow::act_edit_add_step_sequence(const std::vector<std::s
 	jvxSize idS = JVX_SIZE_UNSELECTED;
 	jvxSize num = JVX_SIZE_UNSELECTED;
 	jvxBool err = false;
-	IjvxSequencer* sequencer = NULL;
+	AYF::IjvxSequencer* sequencer = NULL;
 	std::string errTxt;
 
 	jvxSequencerQueueType qTp = JVX_SEQUENCER_QUEUE_TYPE_NONE;
@@ -714,7 +714,7 @@ CjvxHostJsonCommandsActShow::act_edit_modify_step_sequence(const std::vector<std
 	jvxSize idS = JVX_SIZE_UNSELECTED;
 	jvxSize num = JVX_SIZE_UNSELECTED;
 	jvxBool err = false;
-	IjvxSequencer* sequencer = NULL;
+	AYF::IjvxSequencer* sequencer = NULL;
 	std::string errTxt;
 
 	jvxSequencerQueueType qTp = JVX_SEQUENCER_QUEUE_TYPE_NONE;
@@ -922,7 +922,7 @@ CjvxHostJsonCommandsActShow::act_edit_remove_step_sequence(const std::vector<std
 	jvxSize idS = JVX_SIZE_UNSELECTED;
 	jvxSize num = JVX_SIZE_UNSELECTED;
 	jvxBool err = false;
-	IjvxSequencer* sequencer = NULL;
+	AYF::IjvxSequencer* sequencer = NULL;
 	std::string errTxt;
 
 	jvxSequencerQueueType qTp = JVX_SEQUENCER_QUEUE_TYPE_NONE;
@@ -1044,7 +1044,7 @@ CjvxHostJsonCommandsActShow::act_edit_switch_step_sequence(const std::vector<std
 	jvxSize idS = JVX_SIZE_UNSELECTED;
 	jvxSize num = JVX_SIZE_UNSELECTED;
 	jvxBool err = false;
-	IjvxSequencer* sequencer = NULL;
+	AYF::IjvxSequencer* sequencer = NULL;
 	std::string errTxt;
 
 	jvxSequencerQueueType qTp = JVX_SEQUENCER_QUEUE_TYPE_NONE;
@@ -1308,11 +1308,11 @@ CjvxHostJsonCommandsActShow::act_edit_connection(const oneDrivehostCommand& dh_c
 	std::string firstArg, secondArg, thirdArg, fourthArg;
 	jvxBool foundOperation = false;
 	jvxState stat = JVX_STATE_NONE;
-	IjvxDataConnections* connections = NULL;
+	AYF::IjvxDataConnections* connections = NULL;
 	jvxStateSwitch theSwitch = JVX_STATE_SWITCH_NONE;
 	std::string errTxt;
 	jvxSize idConnection = JVX_SIZE_UNSELECTED;
-	IjvxDataConnectionProcess* proc = NULL;
+	AYF::IjvxDataConnectionProcess* proc = NULL;
 	jvxApiString fldStr;
 	jvxSize uId = JVX_SIZE_UNSELECTED;
 	assert(hHost);
@@ -1500,7 +1500,7 @@ CjvxHostJsonCommandsActShow::act_edit_dropzone(const oneDrivehostCommand& dh_com
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxErrorType resL = JVX_NO_ERROR;
 	std::string arg1, arg2, arg3, arg4, arg5, arg6;
-	IjvxDataConnections* connections = NULL;
+	AYF::IjvxDataConnections* connections = NULL;
 	std::string errTxt;
 	jvxApiString fldStr;
 
@@ -1642,11 +1642,11 @@ exit_fail:
 
 jvxErrorType
 CjvxHostJsonCommandsActShow::act_add_master_dz(const std::string& arg2, const std::string& arg3, const std::string& arg4,
-	IjvxDataConnections* connections, std::string& errTxt)
+	AYF::IjvxDataConnections* connections, std::string& errTxt)
 {
 	jvxErrorType resL = JVX_NO_ERROR;
-	IjvxConnectionMasterFactory* masFac = NULL;
-	IjvxConnectionMaster* mas = NULL;
+	AYF::IjvxConnectionMasterFactory* masFac = NULL;
+	AYF::IjvxConnectionMaster* mas = NULL;
 	jvxComponentIdentification tpId;
 	jvxComponentIdentification tpIdL;
 	jvxApiString strMF;
@@ -1656,7 +1656,7 @@ CjvxHostJsonCommandsActShow::act_add_master_dz(const std::string& arg2, const st
 	jvxSize num, numcons, i, j;
 	jvxSize uId = JVX_SIZE_UNSELECTED;
 	jvxApiString fldStr;
-	IjvxDataConnectionProcess* proc = NULL;
+	AYF::IjvxDataConnectionProcess* proc = NULL;
 
 	if (!arg4.empty())
 	{
@@ -1772,11 +1772,11 @@ CjvxHostJsonCommandsActShow::act_add_master_dz(const std::string& arg2, const st
 
 jvxErrorType
 CjvxHostJsonCommandsActShow::act_add_ocon_dz(const std::string& arg2, const std::string& arg3, const std::string& arg4,
-	IjvxDataConnections* connections, std::string& errTxt)
+	AYF::IjvxDataConnections* connections, std::string& errTxt)
 {
 	jvxErrorType resL = JVX_NO_ERROR;
-	IjvxConnectorFactory* conFac = NULL;
-	IjvxInputConnectorSelect* icons = NULL;
+	AYF::IjvxConnectorFactory* conFac = NULL;
+	AYF::IjvxInputConnectorSelect* icons = NULL;
 	jvxComponentIdentification tpId;
 	jvxComponentIdentification tpIdL;
 	jvxApiString strMF;
@@ -1838,7 +1838,7 @@ CjvxHostJsonCommandsActShow::act_add_ocon_dz(const std::string& arg2, const std:
 						if (fldStr.std_str() == arg3)
 						{
 							jvxBool availCon = false;
-							IjvxInputConnector* iconc = icons->reference_icon();
+							AYF::IjvxInputConnector* iconc = icons->reference_icon();
 							if (iconc)
 							{
 								availCon = (iconc->available_to_connect_icon() == JVX_NO_ERROR);
@@ -1916,11 +1916,11 @@ CjvxHostJsonCommandsActShow::act_create_bridge_dz(const std::string& arg2, const
 	
 	jvxComponentIdentification tpId;
 	jvxComponentIdentification tpIdL;
-	IjvxDataConnectionCommon* proc = NULL;
+	AYF::IjvxDataConnectionCommon* proc = NULL;
 	jvxApiString strMF;*/
-	IjvxConnectorFactory* conFac = NULL;
-	IjvxInputConnector* icon = NULL;
-	IjvxInputConnector* ocon = NULL;
+	AYF::IjvxConnectorFactory* conFac = NULL;
+	AYF::IjvxInputConnector* icon = NULL;
+	AYF::IjvxInputConnector* ocon = NULL;
 	jvxBool foundit = false;
 	jvxSize num, numcons, i, j;
 	jvxSize uId = JVX_SIZE_UNSELECTED;
@@ -2054,13 +2054,13 @@ CjvxHostJsonCommandsActShow::act_disconnect_bridge_dz(const std::string& arg2, s
 
 
 jvxErrorType
-CjvxHostJsonCommandsActShow::act_process_connect_dz(const std::string& arg2, const std::string& arg3, IjvxDataConnections* connections, std::string& errTxt)
+CjvxHostJsonCommandsActShow::act_process_connect_dz(const std::string& arg2, const std::string& arg3, AYF::IjvxDataConnections* connections, std::string& errTxt)
 {
 	// 6) Connection start
 	// arg2: Connection name or id
 	jvxErrorType resL = JVX_NO_ERROR;
 	jvxBool err = false;
-	IjvxDataConnectionProcess* proc = NULL;
+	AYF::IjvxDataConnectionProcess* proc = NULL;
 	jvxSize i = 0, num = 0;
 	jvxState stat = JVX_STATE_NONE;
 	jvxApiString fldStr;
@@ -2139,13 +2139,13 @@ exit_fail:
 
 jvxErrorType
 CjvxHostJsonCommandsActShow::act_connection_create_connect_dz(const std::string& arg2, const std::string& arg3, 
-	const std::string& arg4, const std::string& arg5, IjvxDataConnections* connections, std::string& errTxt)
+	const std::string& arg4, const std::string& arg5, AYF::IjvxDataConnections* connections, std::string& errTxt)
 {
 	// 7) Connection create and start
 	// arg2: connection name
 	jvxErrorType resL = JVX_NO_ERROR;
 	jvxBool err = false;
-	IjvxDataConnectionProcess* proc = NULL;
+	AYF::IjvxDataConnectionProcess* proc = NULL;
 	jvxSize num = 0;
 	jvxState stat = JVX_STATE_NONE;
 	jvxSize id_proc = jvx_string2Size(arg2, err);
@@ -2207,11 +2207,11 @@ exit_fail:
 
 jvxErrorType
 CjvxHostJsonCommandsActShow::act_add_icon_dz(const std::string& arg2, const std::string& arg3, const std::string& arg4,
-	IjvxDataConnections* connections, std::string& errTxt)
+	AYF::IjvxDataConnections* connections, std::string& errTxt)
 {
 	jvxErrorType resL = JVX_NO_ERROR;
-	IjvxConnectorFactory* conFac = NULL;
-	IjvxOutputConnectorSelect* ocons = NULL;
+	AYF::IjvxConnectorFactory* conFac = NULL;
+	AYF::IjvxOutputConnectorSelect* ocons = NULL;
 	jvxComponentIdentification tpId;
 	jvxComponentIdentification tpIdL;
 	
@@ -2274,7 +2274,7 @@ CjvxHostJsonCommandsActShow::act_add_icon_dz(const std::string& arg2, const std:
 						if (fldStr.std_str() == arg3)
 						{
 							jvxBool availCon = false;
-							IjvxOutputConnector* oconc = ocons->reference_ocon();
+							AYF::IjvxOutputConnector* oconc = ocons->reference_ocon();
 							if (oconc)
 							{
 								availCon = (oconc->available_to_connect_ocon() == JVX_NO_ERROR);

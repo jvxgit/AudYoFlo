@@ -26,13 +26,16 @@
 
 // Macro to output timing messages about the communication on the std::cout channel
 // #define JVX_RS232_OUTPUT_MESSAGE_TIMING 
+
+namespace AYF {
+
 class CjvxTechnology;
 
-class CjvxGenericConnectionDevice : public IjvxDevice, public CjvxDevice,
-	public CjvxObject, public IjvxProperties,
-	public CjvxProperties, public IjvxSequencerControl,
-	public CjvxSequencerControl, public IjvxConnection_report,
-	public IjvxConfiguration,
+class CjvxGenericConnectionDevice : public AYF::IjvxDevice, public CjvxDevice,
+	public CjvxObject, public AYF::IjvxProperties,
+	public CjvxProperties, public AYF::IjvxSequencerControl,
+	public CjvxSequencerControl, public AYF::IjvxConnection_report,
+	public AYF::IjvxConfiguration,
 	public CjvxGenericConnectionDevice_pcg
 {
 
@@ -44,8 +47,8 @@ protected:
 	jvxSize mIdMessages;
 	jvxBool fullPingPong;
 
-	IjvxObject* theConnectionObj = nullptr;
-	IjvxConnection* theConnectionTool = nullptr;
+	AYF::IjvxObject* theConnectionObj = nullptr;
+	AYF::IjvxConnection* theConnectionTool = nullptr;
 	jvxSize idDevice;
 
 	jvxHandle* theObserverThread = nullptr;
@@ -124,7 +127,7 @@ public:
 
 #include "codeFragments/simplify/jvxDevice_simplify.h"
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* theOwner)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* theOwner)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION unselect()override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION activate()override;
@@ -142,7 +145,7 @@ public:
 		jvxConnectionPrivateTypeEnum whatsthis)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_event(jvxBitField eventMask, jvxSize id_port, jvxHandle* addInfo, jvxConnectionPrivateTypeEnum whatsthis)override;
 
-	void setPortId(int id, IjvxConnection* theRs232Tool, IjvxObject* theRs232Obj);
+	void setPortId(int id, AYF::IjvxConnection* theRs232Tool, AYF::IjvxObject* theRs232Obj);
 
 	/* MESSAGE QUEUE FOR RS-232 MESSAGES*/
 	// Static member functions for MESSAGE QUEUE
@@ -195,4 +198,6 @@ public:
 	void unlock_channel();
 };
 
+
+} // namespace AYF
 #endif

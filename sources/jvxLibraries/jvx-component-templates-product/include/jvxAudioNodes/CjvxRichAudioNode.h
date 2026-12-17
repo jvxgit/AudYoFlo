@@ -7,11 +7,13 @@
 #include "jvx_beampattern/jvx_beampattern.h"
 #include "pcg_CjvxRichAudioNode.h"
 
-class CjvxRichAudioNode : public CjvxAudioNode
+namespace AYF {
+
+class CjvxRichAudioNode : public AYF::CjvxAudioNode
 {
  protected:
 
-    IjvxStateMachine* sMachine = nullptr;
+    AYF::IjvxStateMachine* sMachine = nullptr;
 
 	JVX_CALLINGCONVENTION CjvxRichAudioNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE);
 
@@ -29,13 +31,13 @@ class CjvxRichAudioNode : public CjvxAudioNode
                                                               jvxSize idx_sender_to_receiver,
                                                               jvxSize idx_receiver_to_sender)override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 								     jvxHandle* sectionToContainAllSubsectionsForMe, 
 								     const char* filename,
 								     jvxInt32 lineno)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 								     jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION set_property(
@@ -122,4 +124,6 @@ class CjvxRichAudioNode : public CjvxAudioNode
         jvxErrorType processBeampatternSimulator(jvxData **beampattern = NULL);
 };
 
+
+} // namespace AYF
 #endif

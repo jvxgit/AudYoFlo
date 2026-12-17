@@ -25,9 +25,9 @@ Q_DECLARE_METATYPE(CjvxQtSaWidgetWrapper_elementbase*);
 Q_DECLARE_METATYPE(basePropInfos);
 
 CjvxMaWrapperElementTreeWidget::CjvxMaWrapperElementTreeWidget(QTreeWidget* uiRefLoc, CjvxQtSaWidgetWrapper* backRefLoc, 
-	IjvxAccessProperties* propRefIn, std::string propertyGetSetTagLoc, std::vector<std::string> paramLstLoc,
+	AYF::IjvxAccessProperties* propRefIn, std::string propertyGetSetTagLoc, std::vector<std::string> paramLstLoc,
 	const std::string& tag_cp, const std::string& tag_key, const std::string& uiObjectNameLoc, const std::string& prefix, jvxBool verboseLoc, jvxSize uId,
-	IjvxHiddenInterface* hostRef):
+	AYF::IjvxHiddenInterface* hostRef):
 	CjvxSaWrapperElementBase(static_cast<QWidget*>(uiRefLoc), backRefLoc, propRefIn, propertyGetSetTagLoc, 
 		paramLstLoc, tag_cp, tag_key, uiObjectNameLoc, prefix, verboseLoc, uId, hostRef)
 {
@@ -1676,7 +1676,7 @@ CjvxMaWrapperElementTreeWidget::editingCompleted(CjvxQtSaWidgetWrapper_elementba
 }
 
 void 
-CjvxMaWrapperElementTreeWidget::propertyReference(IjvxAccessProperties** propRefLoc)
+CjvxMaWrapperElementTreeWidget::propertyReference(AYF::IjvxAccessProperties** propRefLoc)
 {
 	if (propRefLoc)
 	{
@@ -1687,7 +1687,7 @@ CjvxMaWrapperElementTreeWidget::propertyReference(IjvxAccessProperties** propRef
 std::string
 CjvxMaWrapperElementTreeWidget::property2Text(const jvxPropertyDescriptor connectedProp, const std::string& paramlst)
 {
-	IjvxAccessProperties* propRefLoc = NULL;
+	AYF::IjvxAccessProperties* propRefLoc = NULL;
 
 	jvxHandle* ptrVal = NULL;
 	jvxData valD = 0;

@@ -7,7 +7,7 @@ class CjvxHostJsonCommandsActShowStartStop : public CjvxHostJsonCommandsActShow
 {
 public:
 	jvxLibHost* theRef = nullptr;
-	CjvxHostJsonCommandsActShowStartStop(IjvxHost*& hHostRefArg, jvxLibHost* ref) :
+	CjvxHostJsonCommandsActShowStartStop(AYF::IjvxHost*& hHostRefArg, jvxLibHost* ref) :
 		CjvxHostJsonCommandsActShow(hHostRefArg)
 	{
 		theRef = ref;

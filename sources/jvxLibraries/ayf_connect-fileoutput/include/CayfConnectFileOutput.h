@@ -18,8 +18,8 @@ class CayfConnectFileOutput : public CayfComponentLib
 public:
 	jvxBool passthroughMode = true;
 	// CayfComponentLib::_oneSubModule subModMixOut;
-	IjvxObject* priObj = nullptr;
-	IjvxObject* secObj = nullptr;
+	AYF::IjvxObject* priObj = nullptr;
+	AYF::IjvxObject* secObj = nullptr;
 
 
 	CayfConnectFileOutput(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE, jvxBool passthgroughModeArg, CayfComponentLibContainer* parent, const char* regTokenArg);
@@ -31,7 +31,7 @@ public:
 	jvxErrorType allocate_nodes(ayfConnectArgAllocateDeallocate& arg) override;
 	jvxErrorType deallocate_nodes(ayfConnectArgAllocateDeallocate& arg) override;
 
-	jvxErrorType on_node_state_switch(IjvxHiddenInterface* hostRef, IjvxNode* node, jvxStateSwitch sw) override;
+	jvxErrorType on_node_state_switch(AYF::IjvxHiddenInterface* hostRef, AYF::IjvxNode* node, jvxStateSwitch sw) override;
 	
 };
 

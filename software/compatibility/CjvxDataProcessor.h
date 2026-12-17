@@ -24,7 +24,7 @@ protected:
 
 		std::vector<oneSlot> active_slots;
 
-		IjvxObject* thisisme;
+		AYF::IjvxObject* thisisme;
 
 		jvxBool supportsMultiThreading;
 	} _common_spec_proc_set;
@@ -79,7 +79,7 @@ public:
 		return(JVX_NO_ERROR);
 	};
 
-	jvxErrorType _reference_object(IjvxObject** theObj)
+	jvxErrorType _reference_object(AYF::IjvxObject** theObj)
 	{
 		if(theObj)
 		{

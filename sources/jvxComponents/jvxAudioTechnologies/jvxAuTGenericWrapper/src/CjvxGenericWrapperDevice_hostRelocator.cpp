@@ -30,7 +30,7 @@ CjvxGenericWrapperDevice_hostRelocator::~CjvxGenericWrapperDevice_hostRelocator(
 }
 
 jvxErrorType 
-CjvxGenericWrapperDevice_hostRelocator::reference_component(IjvxObject** refPtrRet, jvxApiString* lContext)
+CjvxGenericWrapperDevice_hostRelocator::reference_component(AYF::IjvxObject** refPtrRet, jvxApiString* lContext)
 {
 	// Re-locate the component information towards generic wrapper
 	jvxErrorType res = runtime.refDevice->_reference_component(refPtrRet, lContext);
@@ -38,7 +38,7 @@ CjvxGenericWrapperDevice_hostRelocator::reference_component(IjvxObject** refPtrR
 }
 
 jvxErrorType
-CjvxGenericWrapperDevice_hostRelocator::return_reference_component(IjvxObject* refPtrRet)
+CjvxGenericWrapperDevice_hostRelocator::return_reference_component(AYF::IjvxObject* refPtrRet)
 {
 	// Re-locate the component information towards generic wrapper
 	jvxErrorType res = runtime.refDevice->_return_reference_component(refPtrRet);
@@ -115,7 +115,7 @@ CjvxGenericWrapperDevice_hostRelocator::x_select_master()
 		res = runtime.refDevice->onInit.connectedDevice->request_hidden_interface(JVX_INTERFACE_CONNECTOR_MASTER_FACTORY, reinterpret_cast<jvxHandle**>(&theMasterFac_dev));
 		assert(res == JVX_NO_ERROR); 
 		
-		theConnFac_me = static_cast<IjvxConnectorFactory*>(this);
+		theConnFac_me = static_cast<AYF::IjvxConnectorFactory*>(this);
 
 		assert(theConnFac_dev);
 		assert(theMasterFac_dev);
@@ -374,7 +374,7 @@ CjvxGenericWrapperDevice_hostRelocator::x_test_master(JVX_CONNECTION_FEEDBACK_TY
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxApiString strC;
 	this->unique_descriptor(&strC);
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_CONTEXT(fdb, static_cast<IjvxObject*>(runtime.refDevice), strC.c_str());
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_CONTEXT(fdb, static_cast<AYF::IjvxObject*>(runtime.refDevice), strC.c_str());
 	if (runtime.refDevice->onInit.connectedDevice)
 	{
 		// Direct access to master
@@ -388,7 +388,7 @@ CjvxGenericWrapperDevice_hostRelocator::x_test_master(JVX_CONNECTION_FEEDBACK_TY
 jvxErrorType
 CjvxGenericWrapperDevice_hostRelocator::connect_connect_icon(jvxLinkDataDescriptor* theData JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
-	CjvxInputOutputConnector::_connect_connect_icon(theData, false JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	AYF::CjvxInputOutputConnector::_connect_connect_icon(theData, false JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	return runtime.refDevice->connect_connect_icon_x(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 }
 
@@ -396,14 +396,14 @@ jvxErrorType
 CjvxGenericWrapperDevice_hostRelocator::disconnect_connect_icon(jvxLinkDataDescriptor* theData JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxErrorType res = runtime.refDevice->disconnect_connect_icon_x(JVX_CONNECTION_FEEDBACK_CALL(fdb));
-	CjvxInputOutputConnector::_disconnect_connect_icon(theData, false JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	AYF::CjvxInputOutputConnector::_disconnect_connect_icon(theData, false JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	return res;
 }
 
 jvxErrorType
 CjvxGenericWrapperDevice_hostRelocator::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {	
-	CjvxInputOutputConnector::_prepare_connect_icon(false JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	AYF::CjvxInputOutputConnector::_prepare_connect_icon(false JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	return runtime.refDevice->prepare_connect_icon_x(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 };
 
@@ -413,7 +413,7 @@ CjvxGenericWrapperDevice_hostRelocator::prepare_connect_icon_x(jvxLinkDataDescri
 	jvxErrorType res = JVX_NO_ERROR;
 
 	// _common_set_ocon.theData_out.con_params.number_channels = ? ;
-	res = CjvxInputOutputConnector::_prepare_connect_ocon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	res = AYF::CjvxInputOutputConnector::_prepare_connect_ocon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 
 	jvx_ccopyDataLinkDescriptor(_common_set_icon.theData_in, &_common_set_ocon.theData_out);
 	_common_set_icon.theData_in->con_compat.from_receiver_buffer_allocated_by_sender =
@@ -433,7 +433,7 @@ CjvxGenericWrapperDevice_hostRelocator::postprocess_connect_icon_x(jvxLinkDataDe
 
 	// What to do here??
 	// _common_set_ocon.theData_out.con_params.number_channels = ? ;
-	res = CjvxInputOutputConnector::_postprocess_connect_ocon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	res = AYF::CjvxInputOutputConnector::_postprocess_connect_ocon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 
 	_common_set_icon.theData_in->con_compat.user_hints = NULL;
 
@@ -455,7 +455,7 @@ CjvxGenericWrapperDevice_hostRelocator::start_connect_icon(JVX_CONNECTION_FEEDBA
 
 	runtime.refDevice->_common_set.theUniqueId->obtain_unique_id(&idRuntime, "GW-HR");
 
-	CjvxInputOutputConnector::_start_connect_icon(false, idRuntime JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	AYF::CjvxInputOutputConnector::_start_connect_icon(false, idRuntime JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 
 	// Initialize output processing index
 	*_common_set_ocon.theData_out.con_pipeline.idx_stage_ptr = 0;
@@ -468,7 +468,7 @@ jvxErrorType
 CjvxGenericWrapperDevice_hostRelocator::stop_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
 	jvxSize idRuntime = JVX_SIZE_UNSELECTED;
-	CjvxInputOutputConnector::_stop_connect_icon(false, &idRuntime JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	AYF::CjvxInputOutputConnector::_stop_connect_icon(false, &idRuntime JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	runtime.refDevice->_common_set.theUniqueId->release_unique_id(idRuntime);
 
 	return runtime.refDevice->stop_connect_icon_x(JVX_CONNECTION_FEEDBACK_CALL(fdb));
@@ -477,7 +477,7 @@ CjvxGenericWrapperDevice_hostRelocator::stop_connect_icon(JVX_CONNECTION_FEEDBAC
 jvxErrorType
 CjvxGenericWrapperDevice_hostRelocator::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	CjvxInputOutputConnector::_postprocess_connect_icon(false JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	AYF::CjvxInputOutputConnector::_postprocess_connect_icon(false JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	return runtime.refDevice->postprocess_connect_icon_x(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 };
 
@@ -610,8 +610,8 @@ CjvxGenericWrapperDevice_hostRelocator::process_stop_icon(jvxSize idx_stage, jvx
 jvxErrorType 
 CjvxGenericWrapperDevice_hostRelocator::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<IjvxObject*>(runtime.refDevice));
-	CjvxInputOutputConnector::_test_connect_icon(false JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<AYF::IjvxObject*>(runtime.refDevice));
+	AYF::CjvxInputOutputConnector::_test_connect_icon(false JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 
 	JVX_CONNECTION_FEEDBACK_ON_ENTER_LINKDATA_TEXT_I(fdb, _common_set_icon.theData_in);
 
@@ -624,7 +624,7 @@ CjvxGenericWrapperDevice_hostRelocator::test_connect_icon(JVX_CONNECTION_FEEDBAC
 jvxErrorType
 CjvxGenericWrapperDevice_hostRelocator::test_connect_ocon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	return CjvxInputOutputConnector::_test_connect_ocon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	return AYF::CjvxInputOutputConnector::_test_connect_ocon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 }
 
 // =====================================================================================================
@@ -632,7 +632,7 @@ CjvxGenericWrapperDevice_hostRelocator::test_connect_ocon(JVX_CONNECTION_FEEDBAC
 jvxErrorType
 CjvxGenericWrapperDevice_hostRelocator::transfer_forward_icon(jvxLinkDataTransferType tp, jvxHandle* data JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
-	CjvxInputOutputConnector::_transfer_forward_icon(false, tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	AYF::CjvxInputOutputConnector::_transfer_forward_icon(false, tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	return runtime.refDevice->transfer_forward_icon_x(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 }
 
@@ -640,7 +640,7 @@ jvxErrorType
 CjvxGenericWrapperDevice_hostRelocator::transfer_backward_icon(jvxLinkDataTransferType tp, jvxHandle* data JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	assert(0);
-	return CjvxInputOutputConnector::_transfer_backward_icon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	return AYF::CjvxInputOutputConnector::_transfer_backward_icon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	return JVX_ERROR_UNSUPPORTED;
 }
 
@@ -648,7 +648,7 @@ jvxErrorType
 CjvxGenericWrapperDevice_hostRelocator::transfer_forward_ocon(jvxLinkDataTransferType tp, jvxHandle* data JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	assert(0);
-	return CjvxInputOutputConnector::_transfer_forward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	return AYF::CjvxInputOutputConnector::_transfer_forward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	return JVX_ERROR_UNSUPPORTED;
 }
 
@@ -657,7 +657,7 @@ CjvxGenericWrapperDevice_hostRelocator::transfer_backward_ocon(jvxLinkDataTransf
 {
 	std::string txt;
 	jvxErrorType res = JVX_NO_ERROR;
-	CjvxInputOutputConnector::_transfer_backward_ocon(false, tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	AYF::CjvxInputOutputConnector::_transfer_backward_ocon(false, tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	if (tp == JVX_LINKDATA_TRANSFER_COMPLAIN_DATA_SETTINGS)
 	{
 		jvxBool errorDetected = false;
@@ -782,7 +782,7 @@ CjvxGenericWrapperDevice_hostRelocator::request_hidden_interface(jvxInterfaceTyp
 		res = runtime.refDevice->_common_set_min.theHostRef->request_hidden_interface(tp, reinterpret_cast<jvxHandle**>(&runtime.refReport));
 		if((res == JVX_NO_ERROR) && runtime.refReport)
 		{
-			*rethdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxReport*>(this));
+			*rethdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxReport*>(this));
             runtime.cntRefReport++;
 			return(JVX_NO_ERROR);
 		}
@@ -799,7 +799,7 @@ CjvxGenericWrapperDevice_hostRelocator::return_hidden_interface(jvxInterfaceType
 	{
 		if(runtime.refReport)
 		{
-			if(hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxReport*>(this)))
+			if(hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxReport*>(this)))
 			{
                 runtime.cntRefReport--;
                 if(runtime.cntRefReport == 0)
@@ -826,7 +826,7 @@ CjvxGenericWrapperDevice_hostRelocator::report_simple_text_message(const char* t
 }
 
 jvxErrorType
-CjvxGenericWrapperDevice_hostRelocator::report_internals_have_changed(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme, jvxPropertyCategoryType cat, 
+CjvxGenericWrapperDevice_hostRelocator::report_internals_have_changed(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme, jvxPropertyCategoryType cat, 
 	jvxSize propId, bool onlyContent, jvxSize offs, jvxSize numElm, const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose callpurp)
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -853,7 +853,7 @@ CjvxGenericWrapperDevice_hostRelocator::report_internals_have_changed(const jvxC
 }
 
 jvxErrorType
-CjvxGenericWrapperDevice_hostRelocator::report_take_over_property(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+CjvxGenericWrapperDevice_hostRelocator::report_take_over_property(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 		jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent,
 		jvxPropertyCategoryType cat, jvxSize propId, const jvxComponentIdentification&, jvxPropertyCallPurpose callpurp)
 {
@@ -950,7 +950,7 @@ CjvxGenericWrapperDevice_hostRelocator::report_os_specific(jvxSize commandId, vo
 }
 
 jvxErrorType
-CjvxGenericWrapperDevice_hostRelocator::interface_sub_report(IjvxSubReport** subReport)
+CjvxGenericWrapperDevice_hostRelocator::interface_sub_report(AYF::IjvxSubReport** subReport)
 {
 	return JVX_ERROR_UNSUPPORTED;
 }
@@ -961,7 +961,7 @@ CjvxGenericWrapperDevice_hostRelocator::test_connect_icon_x(JVX_CONNECTION_FEEDB
 	jvxApiString strC;
 	local_proc_params params;
 	this->unique_descriptor(&strC);
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_CONTEXT(fdb, static_cast<IjvxObject*>(runtime.refDevice), strC.c_str());
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_CONTEXT(fdb, static_cast<AYF::IjvxObject*>(runtime.refDevice), strC.c_str());
 
 	runtime.refDevice->populate_countchannels_datatype(params);
 	/*
@@ -981,7 +981,7 @@ CjvxGenericWrapperDevice_hostRelocator::test_connect_icon_x(JVX_CONNECTION_FEEDB
 
 	// runtime.refDevice->release_countchannels_datatype(params); <- not required since local variable
 
-	return CjvxInputOutputConnector::_test_connect_ocon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	return AYF::CjvxInputOutputConnector::_test_connect_ocon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 };
 
 
@@ -1011,13 +1011,13 @@ CjvxGenericWrapperDevice_hostRelocator::number_next(jvxSize* num)
 }
 
 jvxErrorType
-CjvxGenericWrapperDevice_hostRelocator::reference_next_handle(jvxSize idx, IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon)
+CjvxGenericWrapperDevice_hostRelocator::reference_next_handle(jvxSize idx, AYF::IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon)
 {
 	return runtime.refDevice->reference_next_handle_x(idx, next, nmOcon, nmIcon);
 }
 
 jvxErrorType
-CjvxGenericWrapperDevice_hostRelocator::iterator_chain_x(IjvxConnectionIterator** it)
+CjvxGenericWrapperDevice_hostRelocator::iterator_chain_x(AYF::IjvxConnectionIterator** it)
 {
 	if (runtime.refDevice->onInit.connectedDevice)
 	{
@@ -1033,7 +1033,7 @@ CjvxGenericWrapperDevice_hostRelocator::number_next_x(jvxSize* num)
 }
 
 jvxErrorType 
-CjvxGenericWrapperDevice_hostRelocator::reference_next_handle_x(jvxSize idx, IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon)
+CjvxGenericWrapperDevice_hostRelocator::reference_next_handle_x(jvxSize idx, AYF::IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon)
 {
 	_common_set_ocon.ocon->descriptor_connector(nmOcon);
 	return _reference_next_handle(idx, next, nmOcon, nmIcon);

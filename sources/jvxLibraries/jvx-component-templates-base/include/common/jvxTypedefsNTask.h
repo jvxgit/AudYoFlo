@@ -1,11 +1,13 @@
 #ifndef _JVXTYPEDEFSNTASK_H__
 #define _JVXTYPEDEFSNTASK_H__
 
+namespace AYF {
+
 struct jvxOneConnectorDefine
 	{
 		jvxSize idCon;
 		std::string nmConnector;
-		IjvxConnectionMaster* assocMaster;
+		AYF::IjvxConnectionMaster* assocMaster;
 
 		jvxOneConnectorDefine()
 		{
@@ -33,5 +35,7 @@ struct jvxOneConnectorDefine
 	} ;
 
 	
+
+} // namespace AYF
 #endif
 	

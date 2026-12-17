@@ -43,27 +43,27 @@ protected:
 	{
 		struct
 		{
-			IjvxObject* hobject;
-			IjvxFactoryHost* hFHost;
+			AYF::IjvxObject* hobject;
+			AYF::IjvxFactoryHost* hFHost;
 		} theHost;
 
 		struct
 		{
-			IjvxToolsHost* hTools;
+			AYF::IjvxToolsHost* hTools;
 		} theTools;
 
 		std::vector<oneAddedStaticComponent> addedStaticObjects;
 	} involvedComponents;
 
-	IjvxReport* report;
-	IjvxReportOnConfig* report_on_config;
-	IjvxReportStateSwitch* report_on_state_switch;
+	AYF::IjvxReport* report;
+	AYF::IjvxReportOnConfig* report_on_config;
+	AYF::IjvxReportStateSwitch* report_on_state_switch;
 	jvxState bootState;
 	jvxBool verbose;
-	IjvxCommandLine* command_line;
-	IjvxBootSteps* boot_steps;
+	AYF::IjvxCommandLine* command_line;
+	AYF::IjvxBootSteps* boot_steps;
 
-	IjvxSectionOriginList* lstSectionsFile = nullptr;
+	AYF::IjvxSectionOriginList* lstSectionsFile = nullptr;
 
 	std::string cfg_filename_in_use;
 	std::string cfg_filename_olay_in_use;
@@ -74,8 +74,8 @@ public:
 	JVX_APP_FACTORY_HOST_CLASSNAME();
 	~JVX_APP_FACTORY_HOST_CLASSNAME();
 
-	virtual jvxErrorType boot_configure(jvxApiString* errorMessage, IjvxCommandLine* comLine, IjvxReport* report_ptr, 
-		IjvxReportOnConfig* report_on_config_ptr, IjvxReportStateSwitch* report_on_state_switch, jvxHandle* context);
+	virtual jvxErrorType boot_configure(jvxApiString* errorMessage, AYF::IjvxCommandLine* comLine, AYF::IjvxReport* report_ptr, 
+		AYF::IjvxReportOnConfig* report_on_config_ptr, AYF::IjvxReportStateSwitch* report_on_state_switch, jvxHandle* context);
 	virtual jvxErrorType shutdown_unconfigure(jvxApiString* errorMessage, jvxHandle* context);
 	//virtual jvxErrorType shutdown_dropconfig(jvxApiString* errorMessage, jvxHandle* context);
 
@@ -97,8 +97,8 @@ public:
 
 	// Entries for higher level functions
 
-	virtual void command_line_specify_specific(IjvxCommandLine* cmdLine);	
-	virtual void command_line_read_specific(IjvxCommandLine* cmdLine);
+	virtual void command_line_specify_specific(AYF::IjvxCommandLine* cmdLine);	
+	virtual void command_line_read_specific(AYF::IjvxCommandLine* cmdLine);
 
 	virtual jvxErrorType boot_initialize_specific(jvxApiString* errloc) = 0;
 	virtual jvxErrorType boot_specify_slots_specific() = 0;
@@ -120,19 +120,19 @@ public:
 	virtual void inform_config_read_stop(jvxErrorType resRead, const char* nmfile, jvxHandle* context) = 0;
 
 	virtual void get_configuration_specific_ext(jvxCallManagerConfiguration* callConf,
-		IjvxConfigurationExtender* ext) = 0;
+		AYF::IjvxConfigurationExtender* ext) = 0;
 	virtual void get_configuration_specific(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* cfg, jvxConfigData* data) = 0;
+		AYF::IjvxConfigProcessor* cfg, jvxConfigData* data) = 0;
 	virtual void put_configuration_specific(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* cfg, jvxConfigData* data, const char* fName) = 0;
+		AYF::IjvxConfigProcessor* cfg, jvxConfigData* data, const char* fName) = 0;
 	virtual void put_configuration_specific_ext(jvxCallManagerConfiguration* callConf,
-		IjvxConfigurationExtender* ext) = 0;
+		AYF::IjvxConfigurationExtender* ext) = 0;
 
 	virtual void report_config_file_read_successful(jvxCallManagerConfiguration* callConf, const char* fName) = 0;
 
-	virtual void init_command_line_parameters(IjvxCommandLine* commLine);
-	virtual void register_command_line_parameters(IjvxCommandLine* commLine);
-	virtual void read_command_line_parameters(IjvxCommandLine* commLine);
+	virtual void init_command_line_parameters(AYF::IjvxCommandLine* commLine);
+	virtual void register_command_line_parameters(AYF::IjvxCommandLine* commLine);
+	virtual void read_command_line_parameters(AYF::IjvxCommandLine* commLine);
 
 	virtual void static_load_loop();
 	virtual void static_unload_loop();
@@ -170,20 +170,20 @@ protected:
 	{
 		struct
 		{
-			IjvxObject* hobject;
-			IjvxHost* hHost;
+			AYF::IjvxObject* hobject;
+			AYF::IjvxHost* hHost;
 		} theHost;
 
 		struct
 		{
-			IjvxToolsHost* hTools;
+			AYF::IjvxToolsHost* hTools;
 		} theTools;
 
 		std::vector<oneAddedStaticComponent> addedStaticObjects;
 	} involvedComponents;
 
-	IjvxReport* report;
-	IjvxReportOnConfig* report_on_config;
+	AYF::IjvxReport* report;
+	AYF::IjvxReportOnConfig* report_on_config;
 	jvxState bootState;
 	jvxBool verbose;
 
@@ -191,7 +191,7 @@ public:
 	JVX_APPHOST_CLASSNAME();
 	~JVX_APPHOST_CLASSNAME();
 	
-	jvxErrorType boot_configure(jvxApiString* errorMessage, char* clStr[], int clNum, IjvxReport* report_ptr, IjvxReportOnConfig* report_on_config_ptr, jvxHandle* context);
+	jvxErrorType boot_configure(jvxApiString* errorMessage, char* clStr[], int clNum, AYF::IjvxReport* report_ptr, AYF::IjvxReportOnConfig* report_on_config_ptr, jvxHandle* context);
 	jvxErrorType boot_initialize(jvxApiString* errorMessage, jvxHandle* context);
 	jvxErrorType boot_activate(jvxApiString* errorMessage, jvxHandle* context);
 	jvxErrorType boot_prepare(jvxApiString* errorMessage, jvxHandle* context);
@@ -219,10 +219,10 @@ public:
 	virtual void inform_config_read_start(const char* nmfile, jvxHandle* context) = 0;
 	virtual void inform_config_read_stop(jvxErrorType resRead, const char* nmfile, jvxHandle* context) = 0;
 
-	virtual void get_configuration_specific_ext(IjvxConfigurationExtender* ext, jvxFlagTag flagtag) = 0;
-	virtual void get_configuration_specific(IjvxConfigProcessor* cfg, jvxConfigData* data, jvxFlagTag flagtag) = 0;
-	virtual void put_configuration_specific(IjvxConfigProcessor* cfg, jvxConfigData* data, jvxFlagTag flagtag, const char* fName) = 0;
-	virtual void put_configuration_specific_ext(IjvxConfigurationExtender* ext, jvxFlagTag flagtag) = 0;
+	virtual void get_configuration_specific_ext(AYF::IjvxConfigurationExtender* ext, jvxFlagTag flagtag) = 0;
+	virtual void get_configuration_specific(AYF::IjvxConfigProcessor* cfg, jvxConfigData* data, jvxFlagTag flagtag) = 0;
+	virtual void put_configuration_specific(AYF::IjvxConfigProcessor* cfg, jvxConfigData* data, jvxFlagTag flagtag, const char* fName) = 0;
+	virtual void put_configuration_specific_ext(AYF::IjvxConfigurationExtender* ext, jvxFlagTag flagtag) = 0;
 
 	virtual void report_config_file_read_successful(const char* fName, jvxFlagTag flagtag) = 0;
 

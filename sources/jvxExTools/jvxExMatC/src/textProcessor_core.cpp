@@ -10,7 +10,7 @@
 #define SAFE_CALL_WITH_WARNING(a,b,c) res = a; if(res == JVX_ERROR_WRONG_SECTION_TYPE) {std::string fName; jvxInt32 lineno;HjvxConfigProcessor_readEntry_originEntry(theReader, c, b, fName, lineno); std::cerr << fName << "(" << jvx_int2String(lineno) << "): Warning: Entry " << b << " is associated to wrong type." << std::endl;}
 
 bool
-textProcessor_core::scanInputFromIr(jvxConfigData* theMainSection, IjvxConfigProcessor* theReader, std::string& purefilenameOutput)
+textProcessor_core::scanInputFromIr(jvxConfigData* theMainSection, AYF::IjvxConfigProcessor* theReader, std::string& purefilenameOutput)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxConfigData* theContent = NULL;

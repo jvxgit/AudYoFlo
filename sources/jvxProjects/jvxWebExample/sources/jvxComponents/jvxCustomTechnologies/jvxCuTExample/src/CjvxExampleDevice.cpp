@@ -13,7 +13,7 @@ static char str[strsize] = { 0 };
 // =====================================================================
 
 CjvxExampleDevice::CjvxExampleDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-    CjvxCustomDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+    AYF::CjvxCustomDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	if (jvxrtst_bkp.dbgModule && jvxrtst_bkp.dbgLevel > 3)
 	{
@@ -42,7 +42,7 @@ CjvxExampleDevice::~CjvxExampleDevice()
 jvxErrorType
 CjvxExampleDevice::activate()
 {
-	jvxErrorType res = CjvxCustomDevice::activate();
+	jvxErrorType res = AYF::CjvxCustomDevice::activate();
 	jvxDspBaseErrorType resL = JVX_DSP_NO_ERROR;
 	if (res == JVX_NO_ERROR)
 	{
@@ -79,21 +79,21 @@ CjvxExampleDevice::activate()
 		genExample::allocate_all();
 
 		genExample::associate__field1(
-			static_cast<CjvxProperties*>(this),
+			static_cast<AYF::CjvxProperties*>(this),
 			(jvxInt32*)runtime.inspField1.prmSync.fld, runtime.inspField1.prmSync.fld_num);
 
 		genExample::associate__field2(
-			static_cast<CjvxProperties*>(this),
+			static_cast<AYF::CjvxProperties*>(this),
 			(jvxInt32*)runtime.inspField2.prmSync.fld, runtime.inspField2.prmSync.fld_num);
 
-		genExample::register_callbacks(static_cast<CjvxProperties*>(this),
+		genExample::register_callbacks(static_cast<AYF::CjvxProperties*>(this),
 			//cb_example_ascan_read_trigger_pre, 
 			//cb_example_ascan_read_trigger_post,
 			cb_example_field1_read_memory_get_pre,
 			cb_example_field2_read_memory_get_pre,
 			reinterpret_cast<jvxHandle*>(this), NULL);
 
-		genExample::register_all(static_cast<CjvxProperties*>(this));
+		genExample::register_all(static_cast<AYF::CjvxProperties*>(this));
 
 		//startThread();
 
@@ -111,9 +111,9 @@ CjvxExampleDevice::deactivate()
 	{
 		//stopThread();
 
-		genExample::unregister_all(static_cast<CjvxProperties*>(this));
-		genExample::deassociate__field1(static_cast<CjvxProperties*>(this));
-		genExample::unregister_callbacks(static_cast<CjvxProperties*>(this), NULL);
+		genExample::unregister_all(static_cast<AYF::CjvxProperties*>(this));
+		genExample::deassociate__field1(static_cast<AYF::CjvxProperties*>(this));
+		genExample::unregister_callbacks(static_cast<AYF::CjvxProperties*>(this), NULL);
 		genExample::deallocate_all();
 
 		if (jvxrtst_bkp.dbgModule && jvxrtst_bkp.dbgLevel > 3)
@@ -129,7 +129,7 @@ CjvxExampleDevice::deactivate()
 		resL = jvx_example_field1_terminate(&runtime.inspField1);
 		assert(resL == JVX_DSP_NO_ERROR);
 
-		res = CjvxCustomDevice::deactivate();
+		res = AYF::CjvxCustomDevice::deactivate();
 		assert(res == JVX_NO_ERROR);
 	}
 	return res;
@@ -140,7 +140,7 @@ jvxErrorType
 CjvxExampleDevice::prepare()
 {
     jvxSize num = 0;
-    jvxErrorType res = CjvxCustomDevice::prepare();
+    jvxErrorType res = AYF::CjvxCustomDevice::prepare();
     if (res == JVX_NO_ERROR)
     {
     }
@@ -150,7 +150,7 @@ CjvxExampleDevice::prepare()
 jvxErrorType
 CjvxExampleDevice::postprocess()
 {
-    jvxErrorType res = CjvxCustomDevice::postprocess();
+    jvxErrorType res = AYF::CjvxCustomDevice::postprocess();
     if (res == JVX_NO_ERROR)
     {
 	
@@ -161,7 +161,7 @@ CjvxExampleDevice::postprocess()
 jvxErrorType
 CjvxExampleDevice::start()
 {
-    jvxErrorType res = CjvxCustomDevice::start();
+    jvxErrorType res = AYF::CjvxCustomDevice::start();
     if (res == JVX_NO_ERROR)
     {
 
@@ -172,7 +172,7 @@ CjvxExampleDevice::start()
 jvxErrorType
 CjvxExampleDevice::stop()
 {
-    jvxErrorType res = CjvxCustomDevice::stop();
+    jvxErrorType res = AYF::CjvxCustomDevice::stop();
     if (res == JVX_NO_ERROR)
     {
 
@@ -182,12 +182,12 @@ CjvxExampleDevice::stop()
 
 jvxErrorType
 CjvxExampleDevice::put_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, 
 	const char* filename, jvxInt32 lineno)
 {
     std::vector<std::string> warns;
-    jvxErrorType res = CjvxCustomDevice::put_configuration(callConf, processor,
+    jvxErrorType res = AYF::CjvxCustomDevice::put_configuration(callConf, processor,
 							   sectionToContainAllSubsectionsForMe,
 							   filename, lineno);
     if (res == JVX_NO_ERROR)
@@ -204,10 +204,10 @@ CjvxExampleDevice::put_configuration(jvxCallManagerConfiguration* callConf,
 
 jvxErrorType
 CjvxExampleDevice::get_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
-    jvxErrorType res = CjvxCustomDevice::get_configuration(callConf, processor,
+    jvxErrorType res = AYF::CjvxCustomDevice::get_configuration(callConf, processor,
 							   sectionWhereToAddAllSubsections);
     if (res == JVX_NO_ERROR)
     {
@@ -224,7 +224,7 @@ CjvxExampleDevice::set_property(
 	const jvx::propertyAddress::IjvxPropertyAddress& ident,
 	const jvx::propertyDetail::CjvxTranferDetail& trans)
 {
-	jvxErrorType res = CjvxCustomDevice::set_property(
+	jvxErrorType res = AYF::CjvxCustomDevice::set_property(
 		callGate, rawPtr, ident, trans);
 
     if (res == JVX_NO_ERROR)

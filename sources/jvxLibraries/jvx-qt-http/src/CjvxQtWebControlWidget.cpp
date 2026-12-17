@@ -30,7 +30,7 @@ CjvxQtWebControlWidget::hideEvent(QHideEvent *)
 }
 
 void
-CjvxQtWebControlWidget::init(IjvxFactoryHost* theHost, jvxCBitField mode, jvxHandle* specPtr, IjvxQtSpecificWidget_report* bwd)
+CjvxQtWebControlWidget::init(AYF::IjvxFactoryHost* theHost, jvxCBitField mode, jvxHandle* specPtr, AYF::IjvxQtSpecificWidget_report* bwd)
 {
 	setupUi(this);
 	bwdMainUi = bwd;
@@ -41,7 +41,7 @@ CjvxQtWebControlWidget::init(IjvxFactoryHost* theHost, jvxCBitField mode, jvxHan
 
 	if (theHost)
 	{
-		theHost->add_external_interface(reinterpret_cast<jvxHandle*>(static_cast<IjvxHttpApi*>(myControl)), JVX_INTERFACE_HTTP_API);
+		theHost->add_external_interface(reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxHttpApi*>(myControl)), JVX_INTERFACE_HTTP_API);
 	}
 
 	update_window();
@@ -102,7 +102,7 @@ CjvxQtWebControlWidget::terminate()
 {
 	if (theHost)
 	{
-		theHost->remove_external_interface(reinterpret_cast<jvxHandle*>(static_cast<IjvxHttpApi*>(myControl)), JVX_INTERFACE_HTTP_API);
+		theHost->remove_external_interface(reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxHttpApi*>(myControl)), JVX_INTERFACE_HTTP_API);
 	}
 	myControl->terminate();
 	delete(myControl);
@@ -174,7 +174,7 @@ CjvxQtWebControlWidget::trigger_openws()
 	jvxErrorType res = myControl->the_socket_state(myWsId, &stat);
 	if(stat == QAbstractSocket::UnconnectedState)
 	{
-		myControl->open_websocket(&myWsId, static_cast<IjvxHttpApi_wsreport*>(this), NULL);
+		myControl->open_websocket(&myWsId, static_cast<AYF::IjvxHttpApi_wsreport*>(this), NULL);
 	}
 	else
 	{
@@ -345,15 +345,15 @@ CjvxQtWebControlWidget::webcontrol_print_text_return(const std::string& txt)
 // ====================================================================================
 
 jvxErrorType 
-CjvxQtWebControlWidget::request_http_api(IjvxHttpApi** theHttpRef)
+CjvxQtWebControlWidget::request_http_api(AYF::IjvxHttpApi** theHttpRef)
 {
 	if (theHttpRef)
-		*theHttpRef = static_cast<IjvxHttpApi*>(myControl);
+		*theHttpRef = static_cast<AYF::IjvxHttpApi*>(myControl);
 	return JVX_NO_ERROR;
 }
 
 jvxErrorType 
-CjvxQtWebControlWidget::return_http_api(IjvxHttpApi* theHttpRef)
+CjvxQtWebControlWidget::return_http_api(AYF::IjvxHttpApi* theHttpRef)
 {
 	return JVX_NO_ERROR;
 }
@@ -361,17 +361,17 @@ CjvxQtWebControlWidget::return_http_api(IjvxHttpApi* theHttpRef)
 // ==============================================================================
 
 jvxErrorType
-CjvxQtWebControlWidget::request_configuration_ext_report(IjvxConfigurationExtender_report** theConfigExtenderReport)
+CjvxQtWebControlWidget::request_configuration_ext_report(AYF::IjvxConfigurationExtender_report** theConfigExtenderReport)
 {
 	if (theConfigExtenderReport)
-		*theConfigExtenderReport = static_cast<IjvxConfigurationExtender_report*>(this);
+		*theConfigExtenderReport = static_cast<AYF::IjvxConfigurationExtender_report*>(this);
 	return JVX_NO_ERROR;
 }
 
 jvxErrorType
-CjvxQtWebControlWidget::return_configuration_ext_report(IjvxConfigurationExtender_report* theConfigExtenderReport)
+CjvxQtWebControlWidget::return_configuration_ext_report(AYF::IjvxConfigurationExtender_report* theConfigExtenderReport)
 {
-	if (theConfigExtenderReport == static_cast<IjvxConfigurationExtender_report*>(this))
+	if (theConfigExtenderReport == static_cast<AYF::IjvxConfigurationExtender_report*>(this))
 		return JVX_NO_ERROR;
 	return JVX_ERROR_INVALID_ARGUMENT;
 }
@@ -385,7 +385,7 @@ CjvxQtWebControlWidget::set_report(IjvxQtWebControlWidget_report* ptr)
 
 jvxErrorType
 CjvxQtWebControlWidget::get_configuration_ext(jvxCallManagerConfiguration* callConf, 
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxConfigData* datTmp = NULL;
@@ -410,7 +410,7 @@ CjvxQtWebControlWidget::get_configuration_ext(jvxCallManagerConfiguration* callC
 
 jvxErrorType
 CjvxQtWebControlWidget::put_configuration_ext(jvxCallManagerConfiguration* callConf, 
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, 
 	const char* filename, jvxInt32 lineno)
 {

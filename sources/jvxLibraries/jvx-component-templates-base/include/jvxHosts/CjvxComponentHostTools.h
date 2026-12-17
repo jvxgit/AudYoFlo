@@ -4,6 +4,8 @@
 #include "jvxHosts/CjvxComponentHost.h"
 #include "jvxHosts/CjvxHostInteractionTools.h"
 
+namespace AYF {
+
 class CjvxComponentHostTools : public CjvxHostInteractionTools<CjvxComponentHost>
 {
 public:
@@ -15,35 +17,37 @@ public:
 		jvxSize idx, jvxApiString* description,
 		jvxApiString* descriptor, jvxBool* multipleInstances) override;
 	
-	virtual jvxErrorType JVX_CALLINGCONVENTION _reference_tool(const jvxComponentIdentification& tp, IjvxObject** theObject, jvxSize filter_id,
+	virtual jvxErrorType JVX_CALLINGCONVENTION _reference_tool(const jvxComponentIdentification& tp, AYF::IjvxObject** theObject, jvxSize filter_id,
 		const char* filter_descriptor, jvxBitField filter_stateMask = (jvxBitField)JVX_STATE_DONTCARE,
-		IjvxReferenceSelector* decider = nullptr) override;
+		AYF::IjvxReferenceSelector* decider = nullptr) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION _return_reference_tool(const jvxComponentIdentification&, 
-		IjvxObject* theObject) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION _instance_tool(jvxComponentType, IjvxObject** theObject, 
+		AYF::IjvxObject* theObject) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION _instance_tool(jvxComponentType, AYF::IjvxObject** theObject, 
 		jvxSize filter_id, const char* filter_descriptor) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION _return_instance_tool(jvxComponentType tp, IjvxObject* theObject, 
+	virtual jvxErrorType JVX_CALLINGCONVENTION _return_instance_tool(jvxComponentType tp, AYF::IjvxObject* theObject, 
 		jvxSize filter_id, const char* filter_descriptor) override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION map_reference_tool(const jvxComponentIdentification& tp, IjvxObject** theObject, jvxSize filter_id,
+	virtual jvxErrorType JVX_CALLINGCONVENTION map_reference_tool(const jvxComponentIdentification& tp, AYF::IjvxObject** theObject, jvxSize filter_id,
 		const char* filter_descriptor, jvxBitField filter_stateMask = (jvxBitField)JVX_STATE_DONTCARE,
-		IjvxReferenceSelector* decider = nullptr) override;
+		AYF::IjvxReferenceSelector* decider = nullptr) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION map_return_reference_tool(const jvxComponentIdentification&,
-		IjvxObject* theObject) override;
+		AYF::IjvxObject* theObject) override;
 
 	// File CjvxHost-tpl.cpp
 	template <class T> jvxErrorType t_reference_tool(
 		std::vector<oneObjType<T>>& registeredTypes,
 		const jvxComponentIdentification& tp,
-		IjvxObject** theObject, jvxSize filter_id,
+		AYF::IjvxObject** theObject, jvxSize filter_id,
 		const char* filter_descriptor,
 		jvxBitField filter_stateMask,
-		IjvxReferenceSelector* decider = nullptr);
+		AYF::IjvxReferenceSelector* decider = nullptr);
 
 	template <class T> jvxErrorType t_return_reference_tool(
 		std::vector<oneObjType<T>>& registeredTypes,
 		jvxComponentType tp,
-		IjvxObject* theObject);
+		AYF::IjvxObject* theObject);
 };
 
+
+} // namespace AYF
 #endif

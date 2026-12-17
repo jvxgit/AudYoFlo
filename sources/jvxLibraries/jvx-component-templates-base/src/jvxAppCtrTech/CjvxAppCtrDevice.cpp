@@ -1,12 +1,14 @@
 
 #include "jvxAppCtrTech/CjvxAppCtrDevice.h"
 
+namespace AYF {
+
 CjvxApplicationControllerDevice::CjvxApplicationControllerDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
 	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_APPLICATION_CONTROLLER_DEVICE);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDevice*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxDevice*>(this));
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 
 }
@@ -51,3 +53,5 @@ CjvxApplicationControllerDevice::deactivate()
 	}
 	return(res);
 }
+
+} // namespace AYF

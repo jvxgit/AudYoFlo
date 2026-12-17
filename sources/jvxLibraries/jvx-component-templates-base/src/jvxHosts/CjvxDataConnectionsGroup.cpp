@@ -5,6 +5,8 @@
 // =====================================================================================================
 // =====================================================================================================
 
+namespace AYF {
+
 CjvxDataConnectionsGroup::CjvxDataConnectionsGroup(
 	CjvxDataConnections* parentArg,
 	const std::string& nm, 
@@ -20,7 +22,7 @@ CjvxDataConnectionsGroup::CjvxDataConnectionsGroup(
 		verbose_out,
 		false), CjvxProperties(nm, *this) // Always interceptors
 {
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	
 	_common_set.theComponentType.tp = JVX_COMPONENT_PROCESSING_GROUP;
 	_common_set.theComponentType.slotid = JVX_SIZE_SLOT_OFF_SYSTEM;
@@ -28,7 +30,7 @@ CjvxDataConnectionsGroup::CjvxDataConnectionsGroup(
 	_common_set_min.theDescription = nm;
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(this);
 
-	theDataConnectionGroup = static_cast<IjvxDataConnectionGroup*>(this);
+	theDataConnectionGroup = static_cast<AYF::IjvxDataConnectionGroup*>(this);
 
 	// =================================================================================0
 
@@ -74,8 +76,8 @@ CjvxDataConnectionsGroup::set_name_unique_descriptor(IjvxCallProt* fdb)
 #endif
 
 jvxErrorType
-CjvxDataConnectionsGroup::create_bridge(IjvxOutputConnectorSelect* conn_from, 
-	IjvxInputConnectorSelect* conn_to, const char* nm, jvxSize* unique_id, jvxBool dedicatedThread, jvxBool boostThread,
+CjvxDataConnectionsGroup::create_bridge(AYF::IjvxOutputConnectorSelect* conn_from, 
+	AYF::IjvxInputConnectorSelect* conn_to, const char* nm, jvxSize* unique_id, jvxBool dedicatedThread, jvxBool boostThread,
 	jvxSize oconIdTrigger, jvxSize iconIdTrigger)
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -93,12 +95,12 @@ CjvxDataConnectionsGroup::create_bridge(IjvxOutputConnectorSelect* conn_from,
 	if (!conn_from)
 	{
 		uId_from = JVX_SIZE_UNSELECTED;
-		// conn_from = static_cast<IjvxOutputConnector*>(this->my_local_master);
+		// conn_from = static_cast<AYF::IjvxOutputConnector*>(this->my_local_master);
 	}
 	if (!conn_to)
 	{
 		uId_to = JVX_SIZE_UNSELECTED;
-		// conn_to = static_cast<IjvxInputConnector*>(this->my_local_master);
+		// conn_to = static_cast<AYF::IjvxInputConnector*>(this->my_local_master);
 	}
 
 	res = create_bridge_check();
@@ -139,11 +141,11 @@ CjvxDataConnectionsGroup::create_bridge(IjvxOutputConnectorSelect* conn_from,
 		CjvxDataChainInterceptorGroup* theInterceptor = NULL;
 
 		JVX_DSP_SAFE_ALLOCATE_OBJECT(theInterceptor,
-			CjvxDataChainInterceptorGroup(static_cast<IjvxConnectorFactory*>(&exposeConnectors),
-				static_cast<IjvxObject*>(this), 
+			CjvxDataChainInterceptorGroup(static_cast<AYF::IjvxConnectorFactory*>(&exposeConnectors),
+				static_cast<AYF::IjvxObject*>(this), 
 			_common_set_conn_comm.name, bname,
 				theInterceptors.size(),
-				static_cast<IjvxDataChainInterceptorReport*>(this),
+				static_cast<AYF::IjvxDataChainInterceptorReport*>(this),
 				dedicatedThread, boostThread, this));
 		myInterceptor.ptr = theInterceptor;
 
@@ -169,7 +171,7 @@ CjvxDataConnectionsGroup::create_bridge(IjvxOutputConnectorSelect* conn_from,
 			myInterceptor.fromConnected = true;
 			newElm_from.refCnt = 0;
 
-			resf = newElm_from.ptr->init(get_master_ref(), theDataConnectionGroup/*static_cast<IjvxDataConnectionCommon*>(this)*/);
+			resf = newElm_from.ptr->init(get_master_ref(), theDataConnectionGroup/*static_cast<AYF::IjvxDataConnectionCommon*>(this)*/);
 			if (resf != JVX_NO_ERROR)
 			{
 				noErr = false;
@@ -189,7 +191,7 @@ CjvxDataConnectionsGroup::create_bridge(IjvxOutputConnectorSelect* conn_from,
 			myInterceptor.toConnected = true;
 			newElm_to.refCnt = 0;
 
-			rest = newElm_to.ptr->init(get_master_ref(), theDataConnectionGroup/*static_cast<IjvxDataConnectionCommon*>(this)*/);
+			rest = newElm_to.ptr->init(get_master_ref(), theDataConnectionGroup/*static_cast<AYF::IjvxDataConnectionCommon*>(this)*/);
 			if (rest != JVX_NO_ERROR)
 			{
 				noErr = false;
@@ -275,14 +277,14 @@ CjvxDataConnectionsGroup::create_bridge(IjvxOutputConnectorSelect* conn_from,
 #if 0
 
 
-		IjvxConnectionMaster* master = NULL;
+		AYF::IjvxConnectionMaster* master = NULL;
 		newElm.ptr = NULL;
 		
 		JVX_DSP_SAFE_ALLOCATE_OBJECT(newElm.ptr, CjvxConnectorBridge<CjvxDataConnectionCommon>(conn_from, conn_to, this, bname));
 		newElm.refCnt = 0;
 		newElm.ptr->set_uid_from_to( uId_from,  uId_to);
 
-		res = newElm.ptr->init(get_master_ref(), theDataConnectionGroup/*static_cast<IjvxDataConnectionCommon*>(this)*/);
+		res = newElm.ptr->init(get_master_ref(), theDataConnectionGroup/*static_cast<AYF::IjvxDataConnectionCommon*>(this)*/);
 		if (res != JVX_NO_ERROR)
 		{
 			newElm.ptr->terminate();
@@ -314,7 +316,7 @@ CjvxDataConnectionsGroup::connect_chain(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 	std::cout << "+++++++++++++++++++++++++++++ " << std::endl;
 	std::cout << "DataConnectionGroup <" << _common_set_conn_comm.name << ">" << std::endl;
 	std::cout << "++ connecting master " << std::flush;
-	std::cout << JVX_DISPLAY_MASTER(static_cast<IjvxConnectionMaster*>(_common_set_conn_comm.associated_master)) << std::endl;
+	std::cout << JVX_DISPLAY_MASTER(static_cast<AYF::IjvxConnectionMaster*>(_common_set_conn_comm.associated_master)) << std::endl;
 #endif		
 	
 	// This part would be in associate_master in processes
@@ -372,7 +374,7 @@ CjvxDataConnectionsGroup::connect_chain(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 	_unlock_properties_local();
 
 	// Register new factory
-	exposeConnectors.set_object_ref(static_cast<IjvxObject*>(this));
+	exposeConnectors.set_object_ref(static_cast<AYF::IjvxObject*>(this));
 	
 	cnt = 0;
 	auto elmii = interceptors_in.begin();
@@ -507,7 +509,7 @@ CjvxDataConnectionsGroup::disconnect_chain(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 	std::cout << "+++++++++++++++++++++++++++++ " << std::endl;
 	std::cout << "DataConnectionProcess <" << _common_set_conn_comm.name << ">" << std::endl;
 	std::cout << "++ disconnecting master " << std::flush;
-	std::cout << JVX_DISPLAY_MASTER(static_cast<IjvxConnectionMaster*>(_common_set_conn_comm.associated_master)) << std::endl;
+	std::cout << JVX_DISPLAY_MASTER(static_cast<AYF::IjvxConnectionMaster*>(_common_set_conn_comm.associated_master)) << std::endl;
 #endif
 
 	auto elmi = theInterceptors.begin();
@@ -532,10 +534,10 @@ CjvxDataConnectionsGroup::disconnect_chain(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 
 void
 CjvxDataConnectionsGroup::get_configuration_local(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section)
+	AYF::IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section)
 {
 	jvxConfigData* datTmp = NULL;
-	IjvxConnectionMasterFactory* masFac = NULL;
+	AYF::IjvxConnectionMasterFactory* masFac = NULL;
 	jvxComponentIdentification tpId = JVX_COMPONENT_UNKNOWN;
 	jvxApiString strMF, strMa;
 	jvxValue val;
@@ -553,10 +555,10 @@ CjvxDataConnectionsGroup::create_bridge_check()
 	return JVX_NO_ERROR;
 }
 
-IjvxConnectionMaster*
+AYF::IjvxConnectionMaster*
 CjvxDataConnectionsGroup::get_master_ref()
 {
-	return static_cast<IjvxConnectionMaster*>(NULL);
+	return static_cast<AYF::IjvxConnectionMaster*>(NULL);
 }
 
 jvxErrorType
@@ -605,14 +607,14 @@ CjvxDataConnectionsGroup::request_hidden_interface(jvxInterfaceType tp, jvxHandl
 	case JVX_INTERFACE_PROPERTIES:
 		if (ret)
 		{
-			*ret = static_cast<IjvxProperties*>(this);
+			*ret = static_cast<AYF::IjvxProperties*>(this);
 		}
 		return JVX_NO_ERROR;
 		break;
 	case JVX_INTERFACE_CONFIGURATION:
 		if (ret)
 		{
-			*ret = static_cast<IjvxConfiguration*>(this);
+			*ret = static_cast<AYF::IjvxConfiguration*>(this);
 		}
 		return JVX_NO_ERROR;
 		break;
@@ -626,11 +628,11 @@ CjvxDataConnectionsGroup::return_hidden_interface(jvxInterfaceType tp, jvxHandle
 	switch (tp)
 	{
 	case JVX_INTERFACE_PROPERTIES:
-		assert(ret == static_cast<IjvxProperties*>(this));
+		assert(ret == static_cast<AYF::IjvxProperties*>(this));
 		return JVX_NO_ERROR;
 		break;
 	case JVX_INTERFACE_CONFIGURATION:
-		assert(ret == static_cast<IjvxConfiguration*>(this));
+		assert(ret == static_cast<AYF::IjvxConfiguration*>(this));
 		return JVX_NO_ERROR;
 		break;
 	}
@@ -638,7 +640,7 @@ CjvxDataConnectionsGroup::return_hidden_interface(jvxInterfaceType tp, jvxHandle
 }
 
 jvxErrorType
-CjvxDataConnectionsGroup::object_hidden_interface(IjvxObject** objRef)
+CjvxDataConnectionsGroup::object_hidden_interface(AYF::IjvxObject** objRef)
 {
 	if (objRef)
 	{
@@ -829,9 +831,9 @@ CjvxDataConnectionsGroup::postprocess_local()
 }
 
 jvxErrorType
-CjvxDataConnectionsGroup::connector_factory_is_involved(IjvxConnectorFactory* rem_this)
+CjvxDataConnectionsGroup::connector_factory_is_involved(AYF::IjvxConnectorFactory* rem_this)
 {
-	if (rem_this == static_cast<IjvxConnectorFactory*>(&exposeConnectors))
+	if (rem_this == static_cast<AYF::IjvxConnectorFactory*>(&exposeConnectors))
 	{
 		return JVX_ERROR_ELEMENT_NOT_FOUND;
 	}
@@ -840,7 +842,7 @@ CjvxDataConnectionsGroup::connector_factory_is_involved(IjvxConnectorFactory* re
 
 /*
 jvxErrorType
-CjvxDataConnectionsGroup::trigger_thread_interceptors(IjvxConnectionMaster* master)
+CjvxDataConnectionsGroup::trigger_thread_interceptors(AYF::IjvxConnectionMaster* master)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	while (1)
@@ -1064,7 +1066,7 @@ CjvxDataConnectionsGroup::stop_thread_pipeline(CjvxDataChainInterceptorGroup* en
 // ===========================================================================================
 
 jvxErrorType
-CjvxDataConnectionsGroup::put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxDataConnectionsGroup::put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,  const char* filename, jvxInt32 lineno)
 {
 	jvxSize i;
@@ -1127,7 +1129,7 @@ CjvxDataConnectionsGroup::put_configuration(jvxCallManagerConfiguration* callCon
 
 jvxErrorType
 CjvxDataConnectionsGroup::get_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	if (JVX_CHECK_SIZE_SELECTED(this->connRuleId))
@@ -1334,3 +1336,5 @@ CjvxDataConnectionsGroup::write_single_instance(jvxSize id_write)
 }
 
 #endif
+
+} // namespace AYF

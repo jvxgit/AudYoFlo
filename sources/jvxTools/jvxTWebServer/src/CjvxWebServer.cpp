@@ -4,12 +4,12 @@
 #define IP_ADDRESS_CHAR_SIZE 1024
 
 CjvxWebServer::CjvxWebServer(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
+	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), AYF::CjvxProperties(module_name, *this)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_WEBSERVER);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxWebServer*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
-	_common_set.theInterfaceFactory = static_cast<IjvxInterfaceFactory*>(this);
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxWebServer*>(this));
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
+	_common_set.theInterfaceFactory = static_cast<AYF::IjvxInterfaceFactory*>(this);
 	_common_set_min.theState = JVX_STATE_NONE;
 }
 
@@ -35,7 +35,7 @@ CjvxWebServer::initialize()
 	{
 		genWebserver::init__properties_init();
 		genWebserver::allocate__properties_init();
-		genWebserver::register__properties_init(static_cast<CjvxProperties*>(this));
+		genWebserver::register__properties_init(static_cast<AYF::CjvxProperties*>(this));
 
 		_common_set_min.theState = JVX_STATE_INIT;
 		return(JVX_NO_ERROR);
@@ -46,7 +46,7 @@ CjvxWebServer::initialize()
 jvxErrorType 
 CjvxWebServer::register_co_handler(jvxSize* unique_handler_id, 
 									jvxCBitField purp, jvxHandle* identification, 									
-									IjvxWebServerCo_report* bwd)
+									AYF::IjvxWebServerCo_report* bwd)
 {
 
 	if(_common_set_min.theState == JVX_STATE_INIT)
@@ -68,7 +68,7 @@ CjvxWebServer::register_co_handler(jvxSize* unique_handler_id,
 jvxErrorType
 CjvxWebServer::register_ws_handler(jvxSize* unique_handler_id,
 	jvxCBitField purp, jvxHandle* identification,
-	IjvxWebServerWs_report* bwd)
+	AYF::IjvxWebServerWs_report* bwd)
 {
 
 	if (_common_set_min.theState == JVX_STATE_INIT)
@@ -645,7 +645,7 @@ CjvxWebServer::terminate()
 
 	if(_common_set_min.theState == JVX_STATE_INIT)
 	{
-		genWebserver::unregister__properties_init(static_cast<CjvxProperties*>(this));
+		genWebserver::unregister__properties_init(static_cast<AYF::CjvxProperties*>(this));
 		genWebserver::deallocate__properties_init();
 
 		for(i = 0; i < coendpoints.size(); i++)

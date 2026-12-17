@@ -3,6 +3,8 @@
 
 #include "CjvxNodeBase1io.h"
 	
+namespace AYF {
+
 class CjvxBareNode1io: public CjvxNodeBase1io
 {
 protected:
@@ -122,4 +124,6 @@ public:
 	virtual bool check_positive_zero_copy();
 };
 
+
+} // namespace AYF
 #endif

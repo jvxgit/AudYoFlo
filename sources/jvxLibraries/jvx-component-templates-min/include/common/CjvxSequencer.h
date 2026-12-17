@@ -43,12 +43,14 @@
 	}
 
 // #define JVX_SEQUENCER_WITH_LOCK
+namespace AYF {
+
 struct currentStatusSeqContext
 {
 	jvxSize idxSequence;
 	jvxSize idxStep;
 	jvxBool loop_enabled;
-	IjvxHost* hostRef;
+	AYF::IjvxHost* hostRef;
 	jvxUInt64 eventMask;
 	jvxSequencerStatus theSeqState;
 	jvxSequencerQueueType currentQueueTp;
@@ -62,7 +64,7 @@ struct currentStatusSeqContext
 		jvxSequencerElementType step_tp;
 	} thisStep;
 	jvxSequencerEvent howtosaygoodbye;
-	IjvxSequencerTask* sequencer_task = nullptr;
+	AYF::IjvxSequencerTask* sequencer_task = nullptr;
 
 	currentStatusSeqContext()
 	{
@@ -106,7 +108,7 @@ protected:
 	class oneTaskStep
 	{
 	public:
-		IjvxSequencerTask* task = nullptr;
+		AYF::IjvxSequencerTask* task = nullptr;
 		jvxSize stack_height_run = 0;
 	};
 
@@ -122,7 +124,7 @@ protected:
 		jvxInt64 default_step_timeout_on_leave_ms;
 		jvxBool loop_enable;
 
-		IjvxSequencer_report* report;
+		AYF::IjvxSequencer_report* report;
 		jvxSize in_processing_state;
 
 		jvxSize granularity_report_state;
@@ -227,7 +229,7 @@ public:
 	virtual jvxErrorType _set_sequence_default(jvxSize in_idxsequence);
 
 	// Run a process which is composed of a list of sequences
-	virtual jvxErrorType _run_process(IjvxSequencer_report* report, jvxHandle* privateData, 
+	virtual jvxErrorType _run_process(AYF::IjvxSequencer_report* report, jvxHandle* privateData, 
 		jvxCBitField eventMask /*= JVX_SEQUENCER_EVENT_SUCCESSFUL_COMPLETION_PROCESS*/, jvxInt64 timestamp_us /*= JVX_SIZE_UNSELECTED*/,
 		jvxSize run_granularity_report_state_wait /*= JVX_SIZE_UNSELECTED*/);
 
@@ -264,42 +266,42 @@ public:
 
 	virtual jvxErrorType _switch_sequences(jvxSize idx1, jvxSize idx2);
 
-	virtual jvxErrorType _add_sequencer_task(IjvxSequencerTask* theTask, jvxSize* uIdTask);
+	virtual jvxErrorType _add_sequencer_task(AYF::IjvxSequencerTask* theTask, jvxSize* uIdTask);
 	virtual jvxErrorType _remove_sequencer_task(jvxSize uIdTask);
 	
 	// ==========================================================================================
 	// Put/get configuration
 	// ==========================================================================================
 	virtual jvxErrorType _put_configuration_seq(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllEntries, 
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllEntries, 
 		const char* filename = "", jvxInt32 lineno = -1);
 
 	virtual jvxErrorType _get_configuration_seq(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections, IjvxObject* me_object);
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections, AYF::IjvxObject* me_object);
 
 	jvxErrorType put_configuration_seq_v1_0(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 			jvxHandle* sectionAll, 
 			const char* filename, jvxInt32 lineno);
 	jvxErrorType put_configuration_seq_v2_0(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionAll, 
 		const char* filename, jvxInt32 lineno);
 
 	jvxErrorType get_configuration_seq_v2_0(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections, 
-		IjvxObject* me_object);
+		AYF::IjvxObject* me_object);
 	jvxErrorType get_configuration_seq_v1_0(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections, 
-		IjvxObject* me_object);
+		AYF::IjvxObject* me_object);
 
 	// ==========================================================================================
 	// Helpers
 	// ==========================================================================================
 
-	void addOneStepSequencerConfig(IjvxConfigProcessor* processor, jvxConfigData* oneStep, 
+	void addOneStepSequencerConfig(AYF::IjvxConfigProcessor* processor, jvxConfigData* oneStep, 
 		const std::string& nameSeq, jvxSize idSeq, jvxSequencerQueueType qTp);
 
 	std::vector<oneSequence>::iterator findSequenceNameInList(std::vector<oneSequence>& all_sequences, std::string description);
@@ -320,4 +322,6 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION sequencer_stopped(jvxInt64 timestamp_us) = 0;
 };
 
+
+} // namespace AYF
 #endif

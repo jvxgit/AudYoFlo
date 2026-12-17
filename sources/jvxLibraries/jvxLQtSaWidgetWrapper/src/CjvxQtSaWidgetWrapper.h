@@ -29,7 +29,7 @@ public:
 	virtual jvxErrorType reportPropertySpecific(jvxSaWidgetWrapperspecificReport, jvxHandle* props) = 0;
 };
 
-class CjvxQtSaWidgetWrapper: public QObject, public IjvxAccessProperties_delayed_report
+class CjvxQtSaWidgetWrapper: public QObject, public AYF::IjvxAccessProperties_delayed_report
 {
 	friend class CjvxQtSaWidgetWrapper_treewidget_slots;
 private:
@@ -56,7 +56,7 @@ private:
 	{
 		std::string selector;
 		std::vector<oneAssociation> theAssociations;
-		IjvxAccessProperties* propRef = nullptr;
+		AYF::IjvxAccessProperties* propRef = nullptr;
 		jvxBitField thePropAFeatures;
 		IjvxQtSaWidgetWrapper_report* report = nullptr;
 		std::string tag_key;
@@ -101,13 +101,13 @@ public:
 	~CjvxQtSaWidgetWrapper();
 
 
-	jvxErrorType associateAutoWidgets(QWidget* theWidget, IjvxAccessProperties* propRefIn,
+	jvxErrorType associateAutoWidgets(QWidget* theWidget, AYF::IjvxAccessProperties* propRefIn,
 		IjvxQtSaWidgetWrapper_report* reportLoc = NULL,
 		std::string selector_lst = "", jvxBool verboseLoc = true,
 		jvxWwSearchMode startWithWidgetRoot = JVX_WW_WIDGET_SEARCH_ALL_CHILDREN, 
 		std::string prefix = "",
 		std::string tag = "",
-		IjvxHiddenInterface* hostRef = NULL);
+		AYF::IjvxHiddenInterface* hostRef = NULL);
 	jvxErrorType deassociateAutoWidgets(std::string tag = "");
 
 	jvxErrorType set_config(jvxWwConfigType tp, const char* tag, jvxHandle* load);
@@ -158,9 +158,9 @@ public:
 
 private:
 	void browseWidgets(oneAssociationList& addto, QWidget* theWidget, 
-		const std::string& tag, const std::string& tag_key, IjvxAccessProperties* propRefIn,
+		const std::string& tag, const std::string& tag_key, AYF::IjvxAccessProperties* propRefIn,
 		QWidget* crossReferences, jvxBool verboseLoc, const std::string& prefix,
-		IjvxHiddenInterface* hostRef);
+		AYF::IjvxHiddenInterface* hostRef);
 
 	void processLeefs(QTreeWidgetItem *theItem, int cnt);
 	void initKeymappers();

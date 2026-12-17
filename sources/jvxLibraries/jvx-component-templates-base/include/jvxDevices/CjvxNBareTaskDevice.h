@@ -8,13 +8,12 @@
 #include <fcntl.h>
 #endif
 
-#ifdef JVX_PROJECT_NAMESPACE
-namespace JVX_PROJECT_NAMESPACE {
-#endif
+
+namespace AYF {
 
 class CjvxNBareTaskDevice : public CjvxBareDeviceNtask,
-	public IjvxProperties, public CjvxProperties,
-	public IjvxConfiguration
+	public AYF::IjvxProperties, public CjvxProperties,
+	public AYF::IjvxConfiguration
 {
 private:
 	
@@ -29,12 +28,12 @@ public:
 	// ======================================================
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, 
 		const char* filename, jvxInt32 lineno) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections) override;
 
 	// ======================================================
@@ -73,7 +72,7 @@ public:
 
 	// This callback is within the test chain. It is the task to move the chain forward in the callback - therefore the refto pointer is passed as an argument
 	virtual jvxErrorType JVX_CALLINGCONVENTION test_connect_ocon_ntask(jvxLinkDataDescriptor* theData_out,
-		jvxSize idTask, IjvxInputConnector* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
+		jvxSize idTask, AYF::IjvxInputConnector* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 
 	// This callback is within the test chain. It is the task to move the chain forward in the callback - therefore the refto pointer is passed as an argument
 	virtual jvxErrorType JVX_CALLINGCONVENTION start_connect_icon_ntask(jvxLinkDataDescriptor* theData_in,
@@ -97,7 +96,7 @@ public:
 
 #define JVX_INTERFACE_SUPPORT_PROPERTIES
 #define JVX_INTERFACE_SUPPORT_CONFIGURATION
-#define JVX_INTERFACE_SUPPORT_BASE_CLASS CjvxBareDeviceNtask
+#define JVX_INTERFACE_SUPPORT_BASE_CLASS AYF::CjvxBareDeviceNtask
 #include "codeFragments/simplify/jvxHiddenInterface_simplify.h"
 #undef JVX_INTERFACE_SUPPORT_BASE_CLASS
 #undef JVX_INTERFACE_SUPPORT_PROPERTIES
@@ -106,10 +105,9 @@ public:
 	// =======================================================================================
 };
 
-#ifdef JVX_PROJECT_NAMESPACE
-}
-#endif
 
+
+} // namespace AYF
 #endif
 
 

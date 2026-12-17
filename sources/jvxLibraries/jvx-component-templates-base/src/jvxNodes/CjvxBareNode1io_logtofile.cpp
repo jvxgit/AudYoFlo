@@ -1,6 +1,8 @@
 #include "jvx.h"
 #include "jvxNodes/CjvxBareNode1io_logtofile.h"
 
+namespace AYF {
+
 CjvxBareNode1io_logfile::CjvxBareNode1io_logfile(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	CjvxBareNode1ioRearrange(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
@@ -24,7 +26,7 @@ CjvxBareNode1io_logfile::activate()
 	if (res == JVX_NO_ERROR)
 	{
 		resL = theMainLogFile.lfc_activate(
-			static_cast<IjvxObject*>(this),
+			static_cast<AYF::IjvxObject*>(this),
 			static_cast<CjvxProperties*>(this),
 			_common_set_min.theHostRef, 
 			_common_set_audio_log_to_file.logger_prop_prefix,
@@ -51,7 +53,7 @@ CjvxBareNode1io_logfile::deactivate()
 
 jvxErrorType
 CjvxBareNode1io_logfile::put_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, 
 	const char* filename,
 	jvxInt32 lineno)
@@ -79,7 +81,7 @@ CjvxBareNode1io_logfile::put_configuration(jvxCallManagerConfiguration* callConf
 
 jvxErrorType
 CjvxBareNode1io_logfile::get_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxErrorType res = CjvxBareNode1io::get_configuration(callConf, processor,sectionWhereToAddAllSubsections);
@@ -194,4 +196,6 @@ CjvxBareNode1io_logfile::set_property(
 	}
 	return res;
 }
+
+} // namespace AYF
 

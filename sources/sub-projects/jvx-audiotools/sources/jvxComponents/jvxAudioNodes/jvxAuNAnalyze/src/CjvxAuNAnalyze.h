@@ -15,7 +15,7 @@
 
 // =========================================================================
 
-class CjvxAuNAnalyze: public CjvxBareNode1io /*CjvxAudioNode_logfile*/, 
+class CjvxAuNAnalyze: public AYF::CjvxBareNode1io /*CjvxAudioNode_logfile*/, 
 	public genAnalyzeAudio_node
 {
 	jvxSpectralPlot theSpectrumMatHdl;
@@ -44,13 +44,13 @@ public:
 
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename,
 		jvxInt32 lineno)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	void update_plot_part2();

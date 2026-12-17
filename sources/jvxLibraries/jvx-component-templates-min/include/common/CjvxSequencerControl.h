@@ -3,6 +3,8 @@
 
 #include "jvx.h"
 
+namespace AYF {
+
 typedef jvxErrorType (*callback_trigger_command)(jvxSize uniqueId, jvxSize* oper_state_on_return, jvxHandle* privData);
 typedef jvxErrorType(*callback_trigger_condition)(jvxSize uniqueId, jvxBool* cond, jvxSize* oper_state_on_return, jvxHandle* privData);
 typedef jvxErrorType (*callback_trigger_relative_jump)(jvxSize uniqueId, jvxSize* pc_increment, jvxSize* oper_state_on_return, jvxHandle* privData);
@@ -77,19 +79,19 @@ public:
 
 	jvxErrorType _description_condition(jvxSize idx, jvxSize* uniqueId, jvxApiString* description, jvxCBitField* stateValid);
 
-	jvxErrorType _status_condition(jvxSize uniqueId, jvxBool* fulfilled, jvxSize* oper_state_on_return, IjvxObject* theObj);
+	jvxErrorType _status_condition(jvxSize uniqueId, jvxBool* fulfilled, jvxSize* oper_state_on_return, AYF::IjvxObject* theObj);
 
 	jvxErrorType _number_commands(jvxSize* num);
 
 	jvxErrorType _description_command(jvxSize idx, jvxSize* uniqueId, jvxApiString* description, jvxCBitField* stateValid);
 
-	jvxErrorType _trigger_command(jvxSize uniqueId, jvxSize* oper_state_on_return, IjvxObject* theObj);
+	jvxErrorType _trigger_command(jvxSize uniqueId, jvxSize* oper_state_on_return, AYF::IjvxObject* theObj);
 
 	jvxErrorType _number_relative_jumps(jvxSize* num);
 
 	jvxErrorType _description_relative_jump(jvxSize idx, jvxSize* uniqueId, jvxApiString* description, jvxCBitField* stateValid);
 
-	jvxErrorType _trigger_relative_jump(jvxSize uniqueId, jvxSize* pc_increment, jvxSize* oper_state_on_return, IjvxObject* theObj);
+	jvxErrorType _trigger_relative_jump(jvxSize uniqueId, jvxSize* pc_increment, jvxSize* oper_state_on_return, AYF::IjvxObject* theObj);
 
 	// Some local helpers
 
@@ -165,4 +167,6 @@ callbackname(jvxSize uniqueId, jvxBool* fulfilled, jvxSize* oper_state, jvxHandl
 jvxErrorType \
 ic_ ## callbackname(jvxSize uniqueId, jvxBool* fulfilled, jvxSize* oper_state)
 
+
+} // namespace AYF
 #endif

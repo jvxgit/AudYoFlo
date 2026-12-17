@@ -5,6 +5,8 @@
 #include "CjvxJson.h"
 #endif
 
+namespace AYF {
+
 CjvxOutputConnectorCore::CjvxOutputConnectorCore()
 {
 	_common_set_ocon.conn_out = NULL;
@@ -17,7 +19,7 @@ CjvxOutputConnectorCore::CjvxOutputConnectorCore()
 }
 
 jvxErrorType 
-CjvxOutputConnectorCore::activate(CjvxInputOutputConnectorCore* commRef, IjvxOutputConnector* ocon)
+CjvxOutputConnectorCore::activate(CjvxInputOutputConnectorCore* commRef, AYF::IjvxOutputConnector* ocon)
 {
 	_common_set_io_common_ptr = commRef;
 	_common_set_ocon.ocon = ocon;
@@ -32,7 +34,7 @@ CjvxOutputConnectorCore::deactivate()
 }
 
 jvxErrorType
-CjvxOutputConnectorCore::_associated_connection_ocon(IjvxDataConnectionCommon** ref)
+CjvxOutputConnectorCore::_associated_connection_ocon(AYF::IjvxDataConnectionCommon** ref)
 {
 	if (ref)
 	{
@@ -74,8 +76,8 @@ CjvxOutputConnectorCore::_supports_connector_class_ocon(
 }
 
 jvxErrorType
-CjvxOutputConnectorCore::_select_connect_ocon(IjvxConnectorBridge* bri, IjvxConnectionMaster* master,
-	IjvxDataConnectionCommon* ass_connection_common, IjvxOutputConnector** replace_connector)
+CjvxOutputConnectorCore::_select_connect_ocon(AYF::IjvxConnectorBridge* bri, AYF::IjvxConnectionMaster* master,
+	AYF::IjvxDataConnectionCommon* ass_connection_common, AYF::IjvxOutputConnector** replace_connector)
 {
 	// To and from conector must be associated in the same process/group
 	if (_common_set_ocon.theCommon_from != NULL)
@@ -102,7 +104,7 @@ CjvxOutputConnectorCore::_select_connect_ocon(IjvxConnectorBridge* bri, IjvxConn
 }
 
 jvxErrorType
-CjvxOutputConnectorCore::_unselect_connect_ocon(IjvxConnectorBridge* bri, IjvxOutputConnector* replace_connector)
+CjvxOutputConnectorCore::_unselect_connect_ocon(AYF::IjvxConnectorBridge* bri, AYF::IjvxOutputConnector* replace_connector)
 {
 	if (_common_set_ocon.conn_out)
 	{
@@ -198,7 +200,7 @@ CjvxOutputConnectorCore::_disconnect_connect_ocon(const jvxChainConnectArguments
 jvxErrorType
 CjvxOutputConnectorCore::_test_connect_ocon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<IjvxObject*>(_common_set_io_common_ptr->_common_set_io_common.object),
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<AYF::IjvxObject*>(_common_set_io_common_ptr->_common_set_io_common.object),
 		_common_set_io_common_ptr->_common_set_io_common.descriptor.c_str(), "Leaving single default CjvxInputOutputConnector output connector");
 	JVX_CONNECTION_FEEDBACK_ON_ENTER_LINKDATA_TEXT_O(fdb, (&_common_set_ocon.theData_out));
 
@@ -584,7 +586,7 @@ CjvxOutputConnectorCore::_process_stop_ocon(jvxSize idx_stage, jvxBool shift_fwd
 // ===============================================================================
 
 jvxErrorType
-CjvxOutputConnectorCore::_connected_icon(IjvxInputConnector** ocon)
+CjvxOutputConnectorCore::_connected_icon(AYF::IjvxInputConnector** ocon)
 {
 	if (ocon)
 	{
@@ -599,12 +601,12 @@ jvxSize
 CjvxOutputConnectorCore::number_connected_ocon(jvxConnectorSelectType sel, jvxHandle* ctxt)
 {
 	jvxSize nn = 1;
-	IjvxOutputConnector* oconPtr = _common_set_ocon.ocon;
+	AYF::IjvxOutputConnector* oconPtr = _common_set_ocon.ocon;
 	switch (sel)
 	{
 	case jvxConnectorSelectType::JVX_CONNECTOR_SELECT_CONNECTED:
 	{
-		IjvxDataConnectionCommon* refDataConn = nullptr;
+		AYF::IjvxDataConnectionCommon* refDataConn = nullptr;
 		oconPtr->associated_connection_ocon(&refDataConn);
 		if (!refDataConn)
 		{
@@ -619,17 +621,17 @@ CjvxOutputConnectorCore::number_connected_ocon(jvxConnectorSelectType sel, jvxHa
 	return nn;
 }
 
-IjvxOutputConnector*
+AYF::IjvxOutputConnector*
 CjvxOutputConnectorCore::reference_connected_ocon(jvxSize idx, jvxConnectorSelectType sel, jvxHandle* ctxt)
 {
-	IjvxOutputConnector* retPtr = _common_set_ocon.ocon;
+	AYF::IjvxOutputConnector* retPtr = _common_set_ocon.ocon;
 	if (idx == 0)
 	{
 		switch (sel)
 		{
 		case jvxConnectorSelectType::JVX_CONNECTOR_SELECT_CONNECTED:
 		{
-			IjvxDataConnectionCommon* refDataConn = nullptr;
+			AYF::IjvxDataConnectionCommon* refDataConn = nullptr;
 			retPtr->associated_connection_ocon(&refDataConn);
 			if (!refDataConn)
 			{
@@ -646,21 +648,23 @@ CjvxOutputConnectorCore::reference_connected_ocon(jvxSize idx, jvxConnectorSelec
 }
 
 jvxErrorType
-CjvxOutputConnectorCore::return_connected_ocon(IjvxOutputConnector* ocon, jvxConnectorSelectType sel, jvxHandle* ctxt)
+CjvxOutputConnectorCore::return_connected_ocon(AYF::IjvxOutputConnector* ocon, jvxConnectorSelectType sel, jvxHandle* ctxt)
 {
-	if (ocon == static_cast<IjvxOutputConnector*>(_common_set_ocon.ocon))
+	if (ocon == static_cast<AYF::IjvxOutputConnector*>(_common_set_ocon.ocon))
 		return JVX_NO_ERROR;
 	return JVX_ERROR_ELEMENT_NOT_FOUND;
 }
 
-IjvxOutputConnectorMulti*
+AYF::IjvxOutputConnectorMulti*
 CjvxOutputConnectorCore::_request_references_ocon()
 {
 	return this;
 }
 
 jvxErrorType
-CjvxOutputConnectorCore::_return_references_ocon(IjvxOutputConnectorMulti* ptr)
+CjvxOutputConnectorCore::_return_references_ocon(AYF::IjvxOutputConnectorMulti* ptr)
 {
 	return JVX_NO_ERROR;
 }
+
+} // namespace AYF

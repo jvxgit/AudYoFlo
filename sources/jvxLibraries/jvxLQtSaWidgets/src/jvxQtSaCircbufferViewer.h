@@ -42,7 +42,7 @@ public:
 		std::string descr_command;
 		std::string descr_xaxis_data;
 		std::string descr_xaxis_title;
-		IjvxAccessProperties* theProps;
+		AYF::IjvxAccessProperties* theProps;
 	} configurePropertyInterface;
 
 	jvx::propertyAddress::CjvxPropertyAddressGlobalId ident;

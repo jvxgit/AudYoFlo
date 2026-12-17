@@ -6,11 +6,11 @@
 #include <QtWidgets/QWidget>
 #include "jvxQtSaCustomBase.h"
 
-class jvxQtSaWebServerWidget: public QWidget, public IjvxWebServerCo_report, public IjvxWebServerWs_report, public jvxQtSaCustomBase
+class jvxQtSaWebServerWidget: public QWidget, public AYF::IjvxWebServerCo_report, public AYF::IjvxWebServerWs_report, public jvxQtSaCustomBase
 {
 private:
 	
-	IjvxWebServer* theLinkServer;
+	AYF::IjvxWebServer* theLinkServer;
 
 	Q_OBJECT
 	
@@ -20,7 +20,7 @@ public:
 	
 	~jvxQtSaWebServerWidget();
 	
-	jvxErrorType initialize(IjvxWebServer* theLink);
+	jvxErrorType initialize(AYF::IjvxWebServer* theLink);
 
 	void setupUi();
 	

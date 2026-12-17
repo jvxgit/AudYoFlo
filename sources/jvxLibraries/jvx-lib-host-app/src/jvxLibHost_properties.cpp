@@ -2,18 +2,18 @@
 
 jvxErrorType
 jvxLibHost::property_request_handle(jvxComponentIdentification cpId,
-	IjvxObject** obj_ptr,
-	IjvxProperties** prop_ptr)
+	AYF::IjvxObject** obj_ptr,
+	AYF::IjvxProperties** prop_ptr)
 {
 	jvxErrorType res = JVX_ERROR_INVALID_SETTING;
-	IjvxObject* objPtr = nullptr;
-	IjvxProperties* propPtr = nullptr;
+	AYF::IjvxObject* objPtr = nullptr;
+	AYF::IjvxProperties* propPtr = nullptr;
 	if (involvedHost.hHost)
 	{
 		involvedHost.hHost->request_object_selected_component(cpId, &objPtr);
 		if (objPtr)
 		{
-			propPtr = reqInterfaceObj<IjvxProperties>(objPtr);
+			propPtr = reqInterfaceObj<AYF::IjvxProperties>(objPtr);
 			if (propPtr)
 			{
 				*obj_ptr = objPtr;
@@ -43,8 +43,8 @@ jvxLibHost::property_request_handle(jvxComponentIdentification cpId,
 
 jvxErrorType 
 jvxLibHost::property_return_handle(jvxComponentIdentification cpId,
-	IjvxObject* obj_ptr,
-	IjvxProperties* prop_ptr)
+	AYF::IjvxObject* obj_ptr,
+	AYF::IjvxProperties* prop_ptr)
 {
 	jvxErrorType res = JVX_ERROR_INVALID_SETTING;
 	if (involvedHost.hHost)
@@ -73,8 +73,8 @@ jvxLibHost::property_return_handle(jvxComponentIdentification cpId,
 jvxErrorType
 jvxLibHost::verify_property_handle(
 	jvxComponentIdentification cpId,
-	IjvxObject* obj_ptr,
-	IjvxProperties* prop_ptr)
+	AYF::IjvxObject* obj_ptr,
+	AYF::IjvxProperties* prop_ptr)
 {
 	auto elm = checkedOutPropReferences.find(cpId);
 	if (elm != checkedOutPropReferences.end())
@@ -89,7 +89,7 @@ jvxLibHost::verify_property_handle(
 jvxErrorType
 jvxLibHost::set_property(
 	jvxCallManagerProperties& callGate, jvxComponentIdentification cpId,
-	IjvxObject* objPtr, IjvxProperties* propPtr,	
+	AYF::IjvxObject* objPtr, AYF::IjvxProperties* propPtr,	
 	const jvx::propertyRawPointerType::IjvxRawPointerType& rawPtr,
 	const jvx::propertyAddress::IjvxPropertyAddress& ident,
 	const jvx::propertyDetail::CjvxTranferDetail& trans,
@@ -119,7 +119,7 @@ jvxLibHost::set_property(
 
 jvxErrorType
 jvxLibHost::start_property_set_collect(jvxCallManagerProperties& callGate, jvxComponentIdentification cpId,
-	IjvxObject* objPtr, IjvxProperties* propPtr)
+	AYF::IjvxObject* objPtr, AYF::IjvxProperties* propPtr)
 {
 	jvxErrorType res = JVX_ERROR_INVALID_ARGUMENT;
 	if (propPtr && objPtr)
@@ -135,7 +135,7 @@ jvxLibHost::start_property_set_collect(jvxCallManagerProperties& callGate, jvxCo
 
 jvxErrorType
 jvxLibHost::stop_property_set_collect(jvxCallManagerProperties& callGate, jvxComponentIdentification cpId,
-	IjvxObject* objPtr, IjvxProperties* propPtr)
+	AYF::IjvxObject* objPtr, AYF::IjvxProperties* propPtr)
 {
 	jvxErrorType res = JVX_ERROR_INVALID_ARGUMENT;
 	if (propPtr && objPtr)
@@ -166,7 +166,7 @@ jvxLibHost::set_request_command_handler(CjvxHandleRequestCommands_callbacks* ref
 }
 
 jvxErrorType 
-jvxLibHost::put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor,
+jvxLibHost::put_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename , jvxInt32 lineno )
 {
 	std::vector<std::string> warns;
@@ -176,7 +176,7 @@ jvxLibHost::put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigPr
 
 jvxErrorType
 jvxLibHost::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	genLibHost::get_configuration_all(callMan, processor, sectionWhereToAddAllSubsections);
 	return JVX_NO_ERROR;

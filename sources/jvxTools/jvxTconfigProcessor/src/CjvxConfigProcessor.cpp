@@ -26,11 +26,11 @@ FILE* logParseErrors = NULL;
 //=======================================================
 
 CjvxConfigProcessor::CjvxConfigProcessor(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_CONFIG_PROCESSOR);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxConfigProcessor*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfigProcessor*>(this));
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 	this->topElementTree = NULL;
 	this->errorCode = CjvxConfigProcessor::CONFIG_NOERROR;
@@ -50,7 +50,7 @@ CjvxConfigProcessor::~CjvxConfigProcessor()
 }
 
 jvxErrorType 
-CjvxConfigProcessor::generate_section_origin_list(IjvxSectionOriginList** lst, jvxConfigData* cfgDat)
+CjvxConfigProcessor::generate_section_origin_list(AYF::IjvxSectionOriginList** lst, jvxConfigData* cfgDat)
 {
 	treeListElement* elm = reinterpret_cast<treeListElement*>(cfgDat);
 	CjvxSectionOriginList* newSecList = nullptr;
@@ -119,7 +119,7 @@ CjvxConfigProcessor::generate_section_origin_list(const std::string & path, Cjvx
 }
 
 jvxErrorType 
-CjvxConfigProcessor::release_section_origin_list(IjvxSectionOriginList* lst) 
+CjvxConfigProcessor::release_section_origin_list(AYF::IjvxSectionOriginList* lst) 
 {
 	auto elm = allocated_SectionOrigins.find(lst);
 	if (elm != allocated_SectionOrigins.end())
@@ -1151,7 +1151,7 @@ CjvxConfigProcessor::getOriginSection(jvxConfigData* dataIn, jvxApiString* fName
 
 
 jvxErrorType
-CjvxConfigProcessor::printConfiguration(jvxConfigData* print, jvxApiString* str, bool compactForm, const char* fNameOut, IjvxSectionOriginList* decomposeIntoFiles)
+CjvxConfigProcessor::printConfiguration(jvxConfigData* print, jvxApiString* str, bool compactForm, const char* fNameOut, AYF::IjvxSectionOriginList* decomposeIntoFiles)
 {
 	treeListElement* elm = reinterpret_cast<treeListElement*>(print);
 

@@ -4,16 +4,16 @@
 #include "jvxAppCtrTech/CjvxAppCtrDevice.h"
 #include "pcg_exports_device.h"
 
-class CjvxCoreControllerDevice: public CjvxApplicationControllerDevice, public genAppController_device
+class CjvxCoreControllerDevice: public AYF::CjvxApplicationControllerDevice, public genAppController_device
 {
 	struct
 	{
-		IjvxToolsHost* theToolsHost;
+		AYF::IjvxToolsHost* theToolsHost;
 
 		struct
 		{
-			IjvxObject* object;
-			IjvxThreadController* hdl;
+			AYF::IjvxObject* object;
+			AYF::IjvxThreadController* hdl;
 		} coreHdl;
 
 		jvxBool subModuleLoaded;

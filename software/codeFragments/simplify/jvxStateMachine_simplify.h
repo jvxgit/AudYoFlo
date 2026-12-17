@@ -1,12 +1,12 @@
 #ifndef JVX_STATEMACHINE_FULL_SKIP_INIT_TERM
-virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxHiddenInterface* hostRef)override
+virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxHiddenInterface* hostRef)override
 	{
-		return(CjvxObject::_initialize(hostRef));
+		return(AYF::CjvxObject::_initialize(hostRef));
 	};
 
 virtual jvxErrorType JVX_CALLINGCONVENTION terminate()override
 {
-	jvxErrorType res = CjvxObject::_terminate();
+	jvxErrorType res = AYF::CjvxObject::_terminate();
 
 #ifdef JVX_RESET_PROPERTIES_ON_TERMINATE
 
@@ -23,9 +23,9 @@ virtual jvxErrorType JVX_CALLINGCONVENTION terminate()override
 #endif
 
 #ifndef JVX_STATEMACHINE_FULL_SKIP_SELECT_UNSELECT
-	virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* owner)override
+	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* owner)override
 	{
-		return(CjvxObject::_select(owner));
+		return(AYF::CjvxObject::_select(owner));
 	};
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION unselect()override
@@ -42,7 +42,7 @@ virtual jvxErrorType JVX_CALLINGCONVENTION terminate()override
 		{
 			deactivate();
 		}
-		return(CjvxObject::_unselect());
+		return(AYF::CjvxObject::_unselect());
 	};
 #endif
 
@@ -158,8 +158,8 @@ virtual jvxErrorType JVX_CALLINGCONVENTION terminate()override
 
 #endif
 
-virtual jvxErrorType JVX_CALLINGCONVENTION owner(IjvxObject** ownerOnRet) override
+virtual jvxErrorType JVX_CALLINGCONVENTION owner(AYF::IjvxObject** ownerOnRet) override
 {
-	return(CjvxObject::_owner(ownerOnRet));
+	return(AYF::CjvxObject::_owner(ownerOnRet));
 };
 

@@ -3,13 +3,13 @@
 #include "mcg_export_project.h"
 
 CjvxAuNMcas::CjvxAuNMcas(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-	CjvxAudioNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxAudioNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_AUDIO_NODE);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);	
-	_common_spec_proc_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxNode*>(this));
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);	
+	_common_spec_proc_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 }
 
 CjvxAuNMcas::~CjvxAuNMcas()
@@ -17,22 +17,22 @@ CjvxAuNMcas::~CjvxAuNMcas()
 }
 
 #ifdef JVX_EXTERNAL_CALL_ENABLED
-JVX_MEXCALL_SELECT(CjvxAuNMcas, CjvxAudioNode, _theExtCallObjectName)
-JVX_MEXCALL_UNSELECT(CjvxAuNMcas, CjvxAudioNode, _theExtCallObjectName)
-JVX_MEXCALL_PREPARE(CjvxAuNMcas, CjvxAudioNode)
-JVX_MEXCALL_POSTPROCESS(CjvxAuNMcas, CjvxAudioNode)
+JVX_MEXCALL_SELECT(CjvxAuNMcas, AYF::CjvxAudioNode, _theExtCallObjectName)
+JVX_MEXCALL_UNSELECT(CjvxAuNMcas, AYF::CjvxAudioNode, _theExtCallObjectName)
+JVX_MEXCALL_PREPARE(CjvxAuNMcas, AYF::CjvxAudioNode)
+JVX_MEXCALL_POSTPROCESS(CjvxAuNMcas, AYF::CjvxAudioNode)
 // JVX_MEXCALL_PREPARE_SENDER_TO_RECEIVER(CjvxAuNMcas, CjvxAudioNode)
-JVX_MEXCALL_PREPARE_COMPLETE_RECEIVER_TO_SENDER(CjvxAuNMcas, CjvxAudioNode, &_common_set_ocon.theData_out)
-JVX_MEXCALL_POSTPROCESS_SENDER_TO_RECEIVER(CjvxAuNMcas, CjvxAudioNode)
-JVX_MEXCALL_BEFORE_POSTPROCESS_RECEIVER_TO_SENDER(CjvxAuNMcas, CjvxAudioNode)
-JVX_MEXCALL_PUT_CONFIGURATION(CjvxAuNMcas, CjvxAudioNode)
-JVX_MEXCALL_GET_CONFIGURATION(CjvxAuNMcas, CjvxAudioNode)
+JVX_MEXCALL_PREPARE_COMPLETE_RECEIVER_TO_SENDER(CjvxAuNMcas, AYF::CjvxAudioNode, &_common_set_ocon.theData_out)
+JVX_MEXCALL_POSTPROCESS_SENDER_TO_RECEIVER(CjvxAuNMcas, AYF::CjvxAudioNode)
+JVX_MEXCALL_BEFORE_POSTPROCESS_RECEIVER_TO_SENDER(CjvxAuNMcas, AYF::CjvxAudioNode)
+JVX_MEXCALL_PUT_CONFIGURATION(CjvxAuNMcas, AYF::CjvxAudioNode)
+JVX_MEXCALL_GET_CONFIGURATION(CjvxAuNMcas, AYF::CjvxAudioNode)
 #endif
 
 jvxErrorType 
 CjvxAuNMcas::activate()
 {
-	jvxErrorType res = CjvxAudioNode::activate();
+	jvxErrorType res = AYF::CjvxAudioNode::activate();
 	if(res == JVX_NO_ERROR)
 	{
 		this->myPlayControl = new playControl();
@@ -42,9 +42,9 @@ CjvxAuNMcas::activate()
 #endif
 		genSimple_node::init__properties_active();
 		genSimple_node::allocate__properties_active();
-		genSimple_node::register__properties_active(static_cast<CjvxProperties*>(this));
+		genSimple_node::register__properties_active(static_cast<AYF::CjvxProperties*>(this));
 
-		associate__properties_active(static_cast<CjvxProperties*>(this),
+		associate__properties_active(static_cast<AYF::CjvxProperties*>(this),
 			&(this->myPlayControl->playProps.volume), 1,
 			&(this->myPlayControl->playProps.numberOfChannels), 1,
 		    &(this->myPlayControl->playProps.inputChannelOffset), 1,
@@ -63,10 +63,10 @@ CjvxAuNMcas::activate()
 jvxErrorType 
 CjvxAuNMcas::deactivate()
 {
-	jvxErrorType res = CjvxAudioNode::deactivate();
+	jvxErrorType res = AYF::CjvxAudioNode::deactivate();
 	if(res == JVX_NO_ERROR)
 	{
-		genSimple_node::unregister__properties_active(static_cast<CjvxProperties*>(this));
+		genSimple_node::unregister__properties_active(static_cast<AYF::CjvxProperties*>(this));
 		genSimple_node::deallocate__properties_active();
 #ifdef JVX_EXTERNAL_CALL_ENABLED
 		res = CjvxMexCalls::deactivate();
@@ -125,7 +125,7 @@ jvxErrorType  CjvxAuNMcas::set_property(
 	const jvx::propertyDetail::CjvxTranferDetail& trans)
 {
 
-	jvxErrorType res = CjvxAudioNode::set_property(callGate, rawPtr, ident, trans);
+	jvxErrorType res = AYF::CjvxAudioNode::set_property(callGate, rawPtr, ident, trans);
 
 	return res;
 }
@@ -158,7 +158,7 @@ CjvxAuNMcas::myFirstMatlabEntry()
 
 jvxErrorType JVX_CALLINGCONVENTION CjvxAuNMcas::prepare_sender_to_receiver(jvxLinkDataDescriptor * theData JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
-	jvxErrorType res = CjvxAudioNode::prepare_sender_to_receiver(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	jvxErrorType res = AYF::CjvxAudioNode::prepare_sender_to_receiver(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	if (res) return res;
 
 	res = CjvxMexCalls::prepare_sender_to_receiver(theData);

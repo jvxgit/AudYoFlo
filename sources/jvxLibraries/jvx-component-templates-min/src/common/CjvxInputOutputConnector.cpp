@@ -5,6 +5,8 @@
 #include "CjvxJson.h"
 #endif
 
+namespace AYF {
+
 CjvxInputOutputConnector::CjvxInputOutputConnector()
 	{
 		_common_set_ldslave.data_processor = NULL;
@@ -48,9 +50,9 @@ CjvxInputOutputConnector::~CjvxInputOutputConnector()
 	
 
 	jvxErrorType 
-		CjvxInputOutputConnector::lds_activate(IjvxDataProcessor* theDataProc, IjvxObject* theObjRef,
-		IjvxConnectorFactory* myPar, IjvxConnectionMaster* master, std::string descror,
-		IjvxInputConnector* icon, IjvxOutputConnector* ocon
+		CjvxInputOutputConnector::lds_activate(AYF::IjvxDataProcessor* theDataProc, AYF::IjvxObject* theObjRef,
+		AYF::IjvxConnectorFactory* myPar, AYF::IjvxConnectionMaster* master, std::string descror,
+		AYF::IjvxInputConnector* icon, AYF::IjvxOutputConnector* ocon
 #ifdef JVX_GLOBAL_BUFFERING_VERBOSE
 		, const char* dbg_hint
 #endif
@@ -102,7 +104,7 @@ CjvxInputOutputConnector::~CjvxInputOutputConnector()
 	// ==============================================================	
 
 	jvxErrorType 
-		CjvxInputOutputConnector::_check_common_icon(IjvxDataConnectionCommon* ass_connection_common, IjvxConnectionMaster* master)
+		CjvxInputOutputConnector::_check_common_icon(AYF::IjvxDataConnectionCommon* ass_connection_common, AYF::IjvxConnectionMaster* master)
 	{
 		// Cross check
 		if (_common_set_ocon.theCommon_from != NULL)
@@ -117,7 +119,7 @@ CjvxInputOutputConnector::~CjvxInputOutputConnector()
 	}
 
 	jvxErrorType
-		CjvxInputOutputConnector::_check_common_ocon(IjvxDataConnectionCommon* ass_connection_common, IjvxConnectionMaster* master)
+		CjvxInputOutputConnector::_check_common_ocon(AYF::IjvxDataConnectionCommon* ass_connection_common, AYF::IjvxConnectionMaster* master)
 	{
 		if (_common_set_icon.theCommon_to != NULL)
 		{
@@ -131,7 +133,7 @@ CjvxInputOutputConnector::~CjvxInputOutputConnector()
 	}
 	
 	jvxErrorType
-		CjvxInputOutputConnector::_check_common(IjvxDataConnectionCommon* ass_connection_common, IjvxConnectionMaster* master)
+		CjvxInputOutputConnector::_check_common(AYF::IjvxDataConnectionCommon* ass_connection_common, AYF::IjvxConnectionMaster* master)
 	{
 		// If we are linked with a master since we are a master with connectors, passed master must match
 		if (master && _common_set_io_common.theMaster)
@@ -494,19 +496,19 @@ CjvxInputOutputConnector::~CjvxInputOutputConnector()
 	}
 
 	jvxErrorType
-		CjvxInputOutputConnector::_reference_next_handle(jvxSize idx, IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon)
+		CjvxInputOutputConnector::_reference_next_handle(jvxSize idx, AYF::IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon)
 	{
 		if(idx == 0)
 		{
 			if (next)
 			{
 				*next = nullptr;
-				IjvxInputConnector* icon = nullptr;
+				AYF::IjvxInputConnector* icon = nullptr;
 				_common_set_ocon.ocon->descriptor_connector(nmOcon);
 				this->_connected_icon(&icon);
 				if (icon)
 				{
-					*next = static_cast<IjvxConnectionIterator*>(icon);
+					*next = static_cast<AYF::IjvxConnectionIterator*>(icon);
 					icon->descriptor_connector(nmIcon);
 				}
 			}
@@ -517,10 +519,10 @@ CjvxInputOutputConnector::~CjvxInputOutputConnector()
 	}	
 
 	jvxErrorType
-		CjvxInputOutputConnector::_reference_component(IjvxObject** objRefRet,jvxApiString* lContext)
+		CjvxInputOutputConnector::_reference_component(AYF::IjvxObject** objRefRet,jvxApiString* lContext)
 	{
 		jvxComponentIdentification cpId;
-		IjvxObject* objRef = nullptr;
+		AYF::IjvxObject* objRef = nullptr;
 		if(_common_set_io_common.myParent)
 		{
 			_common_set_io_common.myParent->request_reference_object(objRefRet);
@@ -531,7 +533,7 @@ CjvxInputOutputConnector::~CjvxInputOutputConnector()
 	}
 
 	jvxErrorType
-		CjvxInputOutputConnector::_return_reference_component(IjvxObject* objRefRet)
+		CjvxInputOutputConnector::_return_reference_component(AYF::IjvxObject* objRefRet)
 	{
 		if (_common_set_io_common.myParent)
 		{
@@ -547,10 +549,10 @@ CjvxInputOutputConnector::~CjvxInputOutputConnector()
 	}
 
 	void
-		CjvxInputOutputConnector::request_test_chain(IjvxReport* theRep)
+		CjvxInputOutputConnector::request_test_chain(AYF::IjvxReport* theRep)
 	{
 		jvxCBitField req = 0;
-		IjvxDataConnectionCommon* ctxt = NULL;
+		AYF::IjvxDataConnectionCommon* ctxt = NULL;
 		jvxSize idConn = JVX_SIZE_UNSELECTED;
 
 		jvx_bitSet(req, JVX_REPORT_REQUEST_TEST_CHAIN_MASTER_SHIFT);
@@ -573,7 +575,7 @@ jvxErrorType
 CjvxInputOutputConnector::request_process_id_chain(jvxSize* procId)
 {
 	jvxErrorType res = JVX_ERROR_NOT_READY;
-	IjvxDataConnectionProcess* theProc = NULL;
+	AYF::IjvxDataConnectionProcess* theProc = NULL;
 	if (_common_set_icon.theData_in)
 	{
 		if (_common_set_icon.theData_in->con_link.master)
@@ -590,3 +592,5 @@ CjvxInputOutputConnector::request_process_id_chain(jvxSize* procId)
 }
 
 	
+
+} // namespace AYF

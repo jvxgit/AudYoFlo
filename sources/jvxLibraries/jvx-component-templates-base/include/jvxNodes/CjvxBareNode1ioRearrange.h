@@ -3,6 +3,8 @@
 
 #include "jvxNodes/CjvxBareNode1io.h"
 
+namespace AYF {
+
 class CjvxBareNode1ioRearrange : public CjvxBareNode1io
 {
 protected:
@@ -40,4 +42,6 @@ public:
 	void output_params_from_ldesc_on_test();
 };
 
+
+} // namespace AYF
 #endif

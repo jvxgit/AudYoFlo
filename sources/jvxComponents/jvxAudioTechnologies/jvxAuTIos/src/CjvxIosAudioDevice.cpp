@@ -20,14 +20,14 @@ void process_buffer(void* priv)
 // ===============================================================================
 
 CjvxIosAudioDevice::CjvxIosAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-		CjvxAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+		AYF::CjvxAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDevice*>(this));
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxDevice*>(this));
 
 	_common_set_audio_device.formats.push_back(JVX_DATAFORMAT_DATA);
 	_common_set_audio_device.formats.push_back(JVX_DATAFORMAT_16BIT_LE);
 
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 }
 
 // ===============================================================================
@@ -55,9 +55,9 @@ CjvxIosAudioDevice::init(jvxSize idPort, CjvxIosAudioTechnology* par)
 // ===============================================================================
 
 jvxErrorType
-CjvxIosAudioDevice::select(IjvxObject* theOwner)
+CjvxIosAudioDevice::select(AYF::IjvxObject* theOwner)
 {
-	jvxErrorType res = CjvxAudioDevice::select(theOwner);
+	jvxErrorType res = AYF::CjvxAudioDevice::select(theOwner);
 	if (res == JVX_NO_ERROR)
 	{
 	}
@@ -73,7 +73,7 @@ CjvxIosAudioDevice::select(IjvxObject* theOwner)
 jvxErrorType
 CjvxIosAudioDevice::unselect()
 {
-	jvxErrorType res = CjvxAudioDevice::unselect();
+	jvxErrorType res = AYF::CjvxAudioDevice::unselect();
 	if (res == JVX_NO_ERROR)
 	{
 	}
@@ -91,7 +91,7 @@ CjvxIosAudioDevice::activate()
 {
 	jvxSize i,j;
     jvxSize num = 0;
-	jvxErrorType res = CjvxAudioDevice::activate();
+	jvxErrorType res = AYF::CjvxAudioDevice::activate();
     std::string tt;
     jvxSize bsize;
     jvxInt32 srate;
@@ -104,11 +104,11 @@ CjvxIosAudioDevice::activate()
 	{
 		genIosAudio_device::init__properties_active();
 		genIosAudio_device::allocate__properties_active();
-		genIosAudio_device::register__properties_active(static_cast<CjvxProperties*>(this));
+		genIosAudio_device::register__properties_active(static_cast<AYF::CjvxProperties*>(this));
 
 		genIosAudio_device::init__properties_active_higher();
 		genIosAudio_device::allocate__properties_active_higher();
-		genIosAudio_device::register__properties_active_higher(static_cast<CjvxProperties*>(this));
+		genIosAudio_device::register__properties_active_higher(static_cast<AYF::CjvxProperties*>(this));
 
         // Activate this device
         theProcHandle->initializeDevice(device.inputPortId);
@@ -119,41 +119,41 @@ CjvxIosAudioDevice::activate()
 
         // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-        CjvxAudioDevice::properties_active.inputchannelselection.value.entries.clear();
-        CjvxAudioDevice::properties_active.inputchannelselection.value.selection = 0;
-        CjvxAudioDevice::properties_active.inputchannelselection.value.exclusive = 0;
+        AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.entries.clear();
+        AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.selection = 0;
+        AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.exclusive = 0;
 
         num = 0;
 
         res = theProcHandle->get_number_input_channels(&num);
         assert(res == JVX_NO_ERROR);
 
-        jvx_bitFClear(CjvxAudioDevice::properties_active.inputchannelselection.value.selection);
+        jvx_bitFClear(AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.selection);
         for(i = 0; i < num; i++)
         {
             theProcHandle->get_description_input_channel(i, tt);
             assert(res == JVX_NO_ERROR);
-            CjvxAudioDevice::properties_active.inputchannelselection.value.entries.push_back(tt.c_str());
-            jvx_bitSet(CjvxAudioDevice::properties_active.inputchannelselection.value.selection, i);
+            AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.entries.push_back(tt.c_str());
+            jvx_bitSet(AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.selection, i);
         }
 
         // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-        CjvxAudioDevice::properties_active.outputchannelselection.value.entries.clear();
-        CjvxAudioDevice::properties_active.outputchannelselection.value.selection = 0;
-        CjvxAudioDevice::properties_active.outputchannelselection.value.exclusive = 0;
+        AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.entries.clear();
+        AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.selection = 0;
+        AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.exclusive = 0;
 
         num = 0;
 
         res = theProcHandle->get_number_output_channels(&num);
         assert(res == JVX_NO_ERROR);
-        jvx_bitFClear(CjvxAudioDevice::properties_active.outputchannelselection.value.selection);
+        jvx_bitFClear(AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.selection);
         for(i = 0; i < num; i++)
         {
             theProcHandle->get_description_output_channel(i, tt);
             assert(res == JVX_NO_ERROR);
-            CjvxAudioDevice::properties_active.outputchannelselection.value.entries.push_back(tt.c_str());
-            jvx_bitSet(CjvxAudioDevice::properties_active.outputchannelselection.value.selection, i);
+            AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.entries.push_back(tt.c_str());
+            jvx_bitSet(AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.selection, i);
         }
 
         // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -198,9 +198,9 @@ CjvxIosAudioDevice::activate()
 
         // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-        CjvxAudioDevice::properties_active.formatselection.value.entries.clear();
-        CjvxAudioDevice::properties_active.formatselection.value.selection = 0;
-        CjvxAudioDevice::properties_active.format.value = JVX_DATAFORMAT_NONE;
+        AYF::CjvxAudioDevice::properties_active.formatselection.value.entries.clear();
+        AYF::CjvxAudioDevice::properties_active.formatselection.value.selection = 0;
+        AYF::CjvxAudioDevice::properties_active.format.value = JVX_DATAFORMAT_NONE;
         shortcuts.formats.clear();
         num = 0;
 
@@ -211,12 +211,12 @@ CjvxIosAudioDevice::activate()
         {
             theProcHandle->get_dataformat(i, form);
             assert(form > JVX_DATAFORMAT_NONE);
-            CjvxAudioDevice::properties_active.formatselection.value.entries.push_back(jvxDataFormat_txt(form));
+            AYF::CjvxAudioDevice::properties_active.formatselection.value.entries.push_back(jvxDataFormat_txt(form));
             if(i == 0)
             {
-                CjvxAudioDevice::properties_active.format.value = (jvxInt16) form;
-                CjvxAudioDevice::properties_active.formatselection.value.selection = ((jvxBitField)1 << 0);
-                CjvxAudioDevice::properties_active.formatselection.value.exclusive = (jvxBitField) -1;
+                AYF::CjvxAudioDevice::properties_active.format.value = (jvxInt16) form;
+                AYF::CjvxAudioDevice::properties_active.formatselection.value.selection = ((jvxBitField)1 << 0);
+                AYF::CjvxAudioDevice::properties_active.formatselection.value.exclusive = (jvxBitField) -1;
                 shortcuts.formats.push_back(form);
             }
         }
@@ -264,7 +264,7 @@ CjvxIosAudioDevice::activate()
 
         if (res == JVX_NO_ERROR)
 		{
-			CjvxAudioDevice::updateDependentVariables_lock(1, JVX_PROPERTY_CATEGORY_PREDEFINED, true);
+			AYF::CjvxAudioDevice::updateDependentVariables_lock(1, JVX_PROPERTY_CATEGORY_PREDEFINED, true);
             updateDependentVariables(-1, JVX_PROPERTY_CATEGORY_PREDEFINED, true);
 		}
 		else
@@ -289,7 +289,7 @@ jvxErrorType
 CjvxIosAudioDevice::prepare()
 {
 	jvxSize i;
-	jvxErrorType res = CjvxAudioDevice::prepare();
+	jvxErrorType res = AYF::CjvxAudioDevice::prepare();
 	jvxErrorType resL = JVX_NO_ERROR;
     jvxSize idSRate = 0;
     jvxSize idBSize = 0;
@@ -300,13 +300,13 @@ CjvxIosAudioDevice::prepare()
 
 	if (res == JVX_NO_ERROR)
 	{
-		CjvxProperties::_lock_properties_local();
+		AYF::CjvxProperties::_lock_properties_local();
 
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, genIosAudio_device::properties_active.ratesselection.cat, genIosAudio_device::properties_active.ratesselection.id);
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, genIosAudio_device::properties_active.sizesselection.cat, genIosAudio_device::properties_active.sizesselection.id);
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, genIosAudio_device::properties_active.ratesselection.cat, genIosAudio_device::properties_active.ratesselection.id);
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, genIosAudio_device::properties_active.sizesselection.cat, genIosAudio_device::properties_active.sizesselection.id);
 		//CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, genIosAudio_device::properties_active.controlThreads.cat, genIosAudio_device::properties_active.controlThreads.id);
 
-		CjvxProperties::_unlock_properties_local();
+		AYF::CjvxProperties::_unlock_properties_local();
 
 	}
 	return (res);
@@ -325,7 +325,7 @@ CjvxIosAudioDevice::prepare_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
     _common_set_ldslave.theData_out.con_data.buffers = NULL;
     _common_set_ldslave.theData_out.con_data.number_buffers = 1;
     _common_set_ldslave.theData_out.con_params.number_channels = _inproc.numInputs;
-    _common_set_ldslave.theData_out.con_params.rate = CjvxAudioDevice::properties_active.samplerate.value;
+    _common_set_ldslave.theData_out.con_params.rate = AYF::CjvxAudioDevice::properties_active.samplerate.value;
 
     // New type of connection by propagating through linked elements
     res = _prepare_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
@@ -364,20 +364,20 @@ leave_error:
 jvxErrorType
 CjvxIosAudioDevice::postprocess()
 {
-	jvxErrorType res = CjvxAudioDevice::postprocess();
+	jvxErrorType res = AYF::CjvxAudioDevice::postprocess();
 	jvxSize numNotDeallocated = 0;
 	jvxErrorType resL;
   
 	if (res == JVX_NO_ERROR)
 	{
 
-		CjvxProperties::_lock_properties_local();
+		AYF::CjvxProperties::_lock_properties_local();
 
-		CjvxProperties::_undo_update_property_access_type(genIosAudio_device::properties_active.ratesselection.cat, genIosAudio_device::properties_active.ratesselection.id);
-		CjvxProperties::_undo_update_property_access_type(genIosAudio_device::properties_active.sizesselection.cat, genIosAudio_device::properties_active.sizesselection.id);
+		AYF::CjvxProperties::_undo_update_property_access_type(genIosAudio_device::properties_active.ratesselection.cat, genIosAudio_device::properties_active.ratesselection.id);
+		AYF::CjvxProperties::_undo_update_property_access_type(genIosAudio_device::properties_active.sizesselection.cat, genIosAudio_device::properties_active.sizesselection.id);
 		//CjvxProperties::_undo_update_property_access_type(genIosAudio_device::properties_active.controlThreads.cat, genIosAudio_device::properties_active.controlThreads.id);
 
-		CjvxProperties::_unlock_properties_local();
+		AYF::CjvxProperties::_unlock_properties_local();
 	}
 	return (res);
 }
@@ -551,7 +551,7 @@ CjvxIosAudioDevice::process_stop_icon(
 jvxErrorType 
 CjvxIosAudioDevice::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHandle* data JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
-	return CjvxAudioDevice::ext_transfer_backward_ocon(tp, data, &genIosAudio_device::properties_active.ratesselection, &genIosAudio_device::properties_active.sizesselection JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	return AYF::CjvxAudioDevice::ext_transfer_backward_ocon(tp, data, &genIosAudio_device::properties_active.ratesselection, &genIosAudio_device::properties_active.sizesselection JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 }
 // ===============================================================================
 // ===============================================================================
@@ -562,21 +562,21 @@ CjvxIosAudioDevice::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHandle
 jvxErrorType
 CjvxIosAudioDevice::deactivate()
 {
-	jvxErrorType res = CjvxAudioDevice::deactivate();
+	jvxErrorType res = AYF::CjvxAudioDevice::deactivate();
     jvxAudioProcessor_cpp* theProcHandle = &device.theParent->theAudioLink;
 
 	if (res == JVX_NO_ERROR)
 	{
-        CjvxAudioDevice::properties_active.inputchannelselection.value.entries.clear();
-        CjvxAudioDevice::properties_active.inputchannelselection.value.selection = 0;
-        CjvxAudioDevice::properties_active.inputchannelselection.value.exclusive = 0;
+        AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.entries.clear();
+        AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.selection = 0;
+        AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.exclusive = 0;
 
 
         // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-        CjvxAudioDevice::properties_active.outputchannelselection.value.entries.clear();
-        CjvxAudioDevice::properties_active.outputchannelselection.value.selection = 0;
-        CjvxAudioDevice::properties_active.outputchannelselection.value.exclusive = 0;
+        AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.entries.clear();
+        AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.selection = 0;
+        AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.exclusive = 0;
 
 
         // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -593,9 +593,9 @@ CjvxIosAudioDevice::deactivate()
 
         // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-        CjvxAudioDevice::properties_active.formatselection.value.entries.clear();
-        CjvxAudioDevice::properties_active.formatselection.value.selection = 0;
-        CjvxAudioDevice::properties_active.format.value = JVX_DATAFORMAT_NONE;
+        AYF::CjvxAudioDevice::properties_active.formatselection.value.entries.clear();
+        AYF::CjvxAudioDevice::properties_active.formatselection.value.selection = 0;
+        AYF::CjvxAudioDevice::properties_active.format.value = JVX_DATAFORMAT_NONE;
         shortcuts.formats.clear();
 
         CjvxIosAudioDevice::properties_active_higher.inputDataSource.value.entries.clear();
@@ -608,10 +608,10 @@ CjvxIosAudioDevice::deactivate()
 
 		updateDependentVariables(-1, JVX_PROPERTY_CATEGORY_PREDEFINED, true);
 
-		genIosAudio_device::unregister__properties_active_higher(static_cast<CjvxProperties*>(this));
+		genIosAudio_device::unregister__properties_active_higher(static_cast<AYF::CjvxProperties*>(this));
 		genIosAudio_device::deallocate__properties_active_higher();
 
-		genIosAudio_device::unregister__properties_active(static_cast<CjvxProperties*>(this));
+		genIosAudio_device::unregister__properties_active(static_cast<AYF::CjvxProperties*>(this));
 		genIosAudio_device::deallocate__properties_active();
 	}
 	return (res);
@@ -633,7 +633,7 @@ CjvxIosAudioDevice::set_property(jvxCallManagerProperties* callGate,
     Boolean locRes = false;
     jvxAudioProcessor_cpp* theProcHandle = &device.theParent->theAudioLink;
 
-    jvxErrorType res = CjvxAudioDevice::set_property(callGate,
+    jvxErrorType res = AYF::CjvxAudioDevice::set_property(callGate,
 		fld, numElements, format, propId, category, 
         offsetStart, contentOnly);
 
@@ -722,14 +722,14 @@ CjvxIosAudioDevice::set_property(jvxCallManagerProperties* callGate,
 
 jvxErrorType
 CjvxIosAudioDevice::put_configuration(jvxCallManagerConfiguration* callConf, 
-		IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe, 
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe, 
 		const char* filename, jvxInt32 lineno )
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	std::vector<std::string> warnings;
 
 // Read all parameters for base class
-    CjvxAudioDevice::put_configuration(callConf, 
+    AYF::CjvxAudioDevice::put_configuration(callConf, 
 		processor, sectionToContainAllSubsectionsForMe, 
 		filename, lineno);
 
@@ -773,10 +773,10 @@ CjvxIosAudioDevice::put_configuration(jvxCallManagerConfiguration* callConf,
 
 jvxErrorType
 CjvxIosAudioDevice::get_configuration(jvxCallManagerConfiguration* callConf, 
-    	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+    	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
     // Write all parameters from base class
-	CjvxAudioDevice::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
+	AYF::CjvxAudioDevice::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
 
     // Write all parameters from this class
 	genIosAudio_device::get_configuration__properties_active(callConf, processor, sectionWhereToAddAllSubsections);
@@ -806,7 +806,7 @@ CjvxIosAudioDevice::updateDependentVariables(jvxSize propId, jvxPropertyCategory
 
 	if (category == JVX_PROPERTY_CATEGORY_PREDEFINED)
 	{
-		if ((propId == genIosAudio_device::properties_active.ratesselection.id) || (propId == CjvxAudioDevice::properties_active.samplerate.id) || updateAll)
+		if ((propId == genIosAudio_device::properties_active.ratesselection.id) || (propId == AYF::CjvxAudioDevice::properties_active.samplerate.id) || updateAll)
 		{
 			for (i = 0; i < (int) genIosAudio_device::properties_active.ratesselection.value.entries.size(); i++)
 			{
@@ -816,12 +816,12 @@ CjvxIosAudioDevice::updateDependentVariables(jvxSize propId, jvxPropertyCategory
 					break;
 				}
 			}
-			CjvxAudioDevice::properties_active.samplerate.value = newValue;
+			AYF::CjvxAudioDevice::properties_active.samplerate.value = newValue;
 
 		}
 
 		// =================================================================================================
-		if ((propId == genIosAudio_device::properties_active.sizesselection.id) || (propId == CjvxAudioDevice::properties_active.buffersize.id) || updateAll)
+		if ((propId == genIosAudio_device::properties_active.sizesselection.id) || (propId == AYF::CjvxAudioDevice::properties_active.buffersize.id) || updateAll)
 		{
 			for (i = 0; i < (int) genIosAudio_device::properties_active.sizesselection.value.entries.size(); i++)
 			{
@@ -832,7 +832,7 @@ CjvxIosAudioDevice::updateDependentVariables(jvxSize propId, jvxPropertyCategory
 					break;
 				}
 			}
-			CjvxAudioDevice::properties_active.buffersize.value = newValue;
+			AYF::CjvxAudioDevice::properties_active.buffersize.value = newValue;
 
 
 		}

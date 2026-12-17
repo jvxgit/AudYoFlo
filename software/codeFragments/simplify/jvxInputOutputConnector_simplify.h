@@ -6,7 +6,7 @@ protected:
 public: 
 
 #ifndef JVX_INPUTOUTPUT_CONNECTOR_OBJECT_REFERENCE
-#define JVX_INPUTOUTPUT_CONNECTOR_OBJECT_REFERENCE static_cast<IjvxObject*>(this)
+#define JVX_INPUTOUTPUT_CONNECTOR_OBJECT_REFERENCE static_cast<AYF::IjvxObject*>(this)
 #define JVX_INPUTOUTPUT_CONNECTOR_UNDEFINE_OBJECT_REFERENCE
 #endif
 
@@ -237,7 +237,7 @@ public:
 #endif
 	}
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION reference_next_handle(jvxSize idx, IjvxConnectionIterator** next, jvxApiString* nmOcon = nullptr, jvxApiString* nmIcon = nullptr) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION reference_next_handle(jvxSize idx, AYF::IjvxConnectionIterator** next, jvxApiString* nmOcon = nullptr, jvxApiString* nmIcon = nullptr) override
 	{
 #ifdef JVX_INPUT_OUTPUT_CONNECTOR_MASTER
 		if (next)
@@ -268,12 +268,12 @@ public:
 	}
 	*/
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION reference_component(IjvxObject** objRef, jvxApiString* lContext) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION reference_component(AYF::IjvxObject** objRef, jvxApiString* lContext) override
 	{
 		return _reference_component(objRef, lContext);
 	}
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_component(IjvxObject* objRef) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_component(AYF::IjvxObject* objRef) override
 	{
 		return _return_reference_component(objRef);
 	}

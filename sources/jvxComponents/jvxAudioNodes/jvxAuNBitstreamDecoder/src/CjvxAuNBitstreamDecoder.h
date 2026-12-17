@@ -10,14 +10,14 @@
 #include "HjvxMicroConnection.h"
 
 #include "CayfAuNFixedConnection.h"
-#define JVX_LOCAL_BASE_CLASS AyfConnection::CayfAuNFixedConnection<CjvxBareNode1ioRearrange>
+#define JVX_LOCAL_BASE_CLASS AyfConnection::CayfAuNFixedConnection<AYF::CjvxBareNode1ioRearrange>
 
 class CjvxAuNBitstreamDecoder: 
 	public JVX_LOCAL_BASE_CLASS,
-	public IayfConnectionStateSwitchNode,
+	public AYF::IayfConnectionStateSwitchNode,
 	public genBitstreamDecoder_node,
-	// public IjvxPropertyExtender, <- already implemented!!
-	public IjvxPropertyExtenderSimpleToolsHostInstall,
+	// public AYF::IjvxPropertyExtender, <- already implemented!!
+	public AYF::IjvxPropertyExtenderSimpleToolsHostInstall,
 	public genBitstreamDecoder_node_select
 {
 private:
@@ -45,28 +45,28 @@ private:
 	jvxBiStreamClass theBstreamClass = jvxBiStreamClass::JVX_AUDIO_BITSTREAM_NONE;
 	audio_params_wav params_wav;
 
-	std::map<jvxSize, refComp<IjvxAudioCodec> > lstCodecInstances;
+	std::map<jvxSize, refComp<AYF::IjvxAudioCodec> > lstCodecInstances;
 	jvxSize id_selected = JVX_SIZE_UNSELECTED;
 
 	std::string config_token;
 
-	IjvxAudioCodec* ptrCodec = nullptr;
-	IjvxAudioDecoder* theDecoder = nullptr;
-	IjvxProperties* theDecoderProps = nullptr;
+	AYF::IjvxAudioCodec* ptrCodec = nullptr;
+	AYF::IjvxAudioDecoder* theDecoder = nullptr;
+	AYF::IjvxProperties* theDecoderProps = nullptr;
 
 	jvxSize uIdl = JVX_SIZE_UNSELECTED;
 	jvxSize refCountHost = 1;
 	jvxLinkDataDescriptor decoderDescrIn;
 	jvxLinkDataDescriptor decoderDescrOut;
 
-	IjvxPropertyExtenderSimpleToolsHost* registeredToolsHost = nullptr;
+	AYF::IjvxPropertyExtenderSimpleToolsHost* registeredToolsHost = nullptr;
 
 public:
 
 	JVX_CALLINGCONVENTION CjvxAuNBitstreamDecoder(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE);
 	~CjvxAuNBitstreamDecoder();
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* owner)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* owner)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION unselect()override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION activate()override;
@@ -83,13 +83,13 @@ public:
 	JVX_PROPERTIES_FORWARD_C_CALLBACK_DECLARE(get_processing_monitor);
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename,
 		jvxInt32 lineno)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	// ==============================================================================
@@ -97,16 +97,16 @@ public:
 	jvxErrorType activate_decoder();
 	jvxErrorType deactivate_decoder();
 
-	virtual jvxErrorType runStateSwitch(jvxStateSwitch ss, IjvxSimpleNode* node, const char* moduleName, IjvxObject* theOwner = nullptr) override;
+	virtual jvxErrorType runStateSwitch(jvxStateSwitch ss, AYF::IjvxSimpleNode* node, const char* moduleName, AYF::IjvxObject* theOwner = nullptr) override;
 	virtual jvxErrorType componentsAboutToConnect() override;
-	virtual jvxErrorType runTestChainComplete(jvxErrorType lastResult, IjvxSimpleNode* node, const char* moduleName, jvxSize uniqueId) override;
+	virtual jvxErrorType runTestChainComplete(jvxErrorType lastResult, AYF::IjvxSimpleNode* node, const char* moduleName, jvxSize uniqueId) override;
 
-	// Interface IjvxPropertyExtender
+	// Interface AYF::IjvxPropertyExtender
 	virtual jvxErrorType supports_prop_extender_type(jvxPropertyExtenderType tp) override;
 	virtual jvxErrorType prop_extender_specialization(jvxHandle** prop_extender, jvxPropertyExtenderType tp)override;
 
 	// Interface IjvxPropertyExtenderSimpleToolsHostInstall
-	virtual jvxErrorType install(IjvxPropertyExtenderSimpleToolsHost* installThis) override;
-	virtual jvxErrorType uninstall(IjvxPropertyExtenderSimpleToolsHost* uninstallThis) override;
+	virtual jvxErrorType install(AYF::IjvxPropertyExtenderSimpleToolsHost* installThis) override;
+	virtual jvxErrorType uninstall(AYF::IjvxPropertyExtenderSimpleToolsHost* uninstallThis) override;
 
 };

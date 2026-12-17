@@ -24,7 +24,7 @@ extern "C"
 namespace JVX_PROJECT_NAMESPACE {
 #endif
 
-class CjvxAuNMeasure: public CjvxAudioNode_logfile, public genMeasure_node, public CjvxMaStatAnalysis_report
+class CjvxAuNMeasure: public AYF::CjvxAudioNode_logfile, public genMeasure_node, public CjvxMaStatAnalysis_report
 {
 	typedef struct
 	{
@@ -154,12 +154,12 @@ public:
 		const jvx::propertyDetail::CjvxTranferDetail& transy)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename,
 		jvxInt32 lineno)override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 								     jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION prepare_sender_to_receiver(jvxLinkDataDescriptor* theData JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))override;

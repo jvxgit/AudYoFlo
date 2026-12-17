@@ -2,7 +2,7 @@
 #include "jvxNodes/CjvxBareNode1io.h"
 #include "pcg_exports_node.h"
 
-class CjvxSpNSimpleZeroCopy : public CjvxBareNode1io, public genSimpleZeroCopy_node
+class CjvxSpNSimpleZeroCopy : public AYF::CjvxBareNode1io, public genSimpleZeroCopy_node
 {
 	 
 private:
@@ -21,13 +21,13 @@ public:
 	// ===============================================================
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename,
 		jvxInt32 lineno)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	// ===============================================================

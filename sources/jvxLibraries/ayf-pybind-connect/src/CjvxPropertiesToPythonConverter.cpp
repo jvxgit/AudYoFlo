@@ -12,7 +12,7 @@ namespace py = pybind11;
 
 //! Allocates a 1D numpy array matching the given jvxDataFormat and returns both
 //! the owning python object and a raw pointer to its (still empty) buffer, so
-//! that IjvxProperties::get_property can write directly into it - analog of
+//! that AYF::IjvxProperties::get_property can write directly into it - analog of
 //! mxCreateNumericArray(...) + mxGetData(...) in the Matlab variant.
 static pybind11::object
 jvx_py_allocate_numeric_array(jvxDataFormat format, jvxSize numElms, jvxHandle** dataOut)

@@ -11,7 +11,7 @@ virtual jvxErrorType JVX_CALLINGCONVENTION descriptor_connector(jvxApiString* st
 	return res;
 }
 
-virtual jvxErrorType JVX_CALLINGCONVENTION parent_factory(IjvxConnectorFactory** my_parent)override
+virtual jvxErrorType JVX_CALLINGCONVENTION parent_factory(AYF::IjvxConnectorFactory** my_parent)override
 {
 	return _parent_factory(my_parent);
 }

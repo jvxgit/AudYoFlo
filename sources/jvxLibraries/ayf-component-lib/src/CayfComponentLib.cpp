@@ -21,7 +21,7 @@
 #define VERBOSEOUT
 
 // Create a local data connections object if required
-class myLocalHost : public IjvxDataConnections, public CjvxDataConnections, public IjvxHiddenInterface
+class myLocalHost : public AYF::IjvxDataConnections, public AYF::CjvxDataConnections, public AYF::IjvxHiddenInterface
 {
 public:
 
@@ -32,7 +32,7 @@ public:
 		case JVX_INTERFACE_DATA_CONNECTIONS:
 			if (retPtr)
 			{
-				*retPtr = reinterpret_cast<jvxHandle*>(static_cast<IjvxDataConnections*>(this));
+				*retPtr = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxDataConnections*>(this));
 			}
 			return JVX_NO_ERROR;
 			break;
@@ -47,7 +47,7 @@ public:
 		switch (ifTp)
 		{
 		case JVX_INTERFACE_DATA_CONNECTIONS:
-			if (ptrRet == reinterpret_cast<jvxHandle*>(static_cast<IjvxDataConnections*>(this)))
+			if (ptrRet == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxDataConnections*>(this)))
 			{
 				return JVX_NO_ERROR;
 			}
@@ -59,7 +59,7 @@ public:
 		return JVX_ERROR_UNSUPPORTED;
 	}
 
-	jvxErrorType object_hidden_interface(IjvxObject** objRef) override
+	jvxErrorType object_hidden_interface(AYF::IjvxObject** objRef) override
 	{
 		if (objRef) *objRef = nullptr;
 		return JVX_NO_ERROR;
@@ -69,8 +69,8 @@ public:
 };
 
 /*
-extern jvxErrorType register_module_host(const char* nm, jvxApiString& nmAsRegistered, IjvxObject* regMe, IjvxMinHost** hostOnReturn);
-extern jvxErrorType unregister_module_host(IjvxObject* regMe);
+extern jvxErrorType register_module_host(const char* nm, jvxApiString& nmAsRegistered, AYF::IjvxObject* regMe, AYF::IjvxMinHost** hostOnReturn);
+extern jvxErrorType unregister_module_host(AYF::IjvxObject* regMe);
 */
 
 // ================================================================================================
@@ -255,9 +255,9 @@ CayfComponentLib::unpopulateBindingRefs()
 // ===========================================================================
 
 CayfComponentLib::CayfComponentLib(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE, CayfComponentLibContainer* parentArg) :
-	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
+	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), AYF::CjvxProperties(module_name, *this)
 {
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxNode*>(this));
 	switch (bindingGlobal->bindType)
 	{
 	case ayfHostBindingType::AYF_HOST_BINDING_NONE:
@@ -289,7 +289,7 @@ CayfComponentLib::~CayfComponentLib()
 }
 
 jvxErrorType 
-CayfComponentLib::initialize(IjvxHiddenInterface* hostRef)
+CayfComponentLib::initialize(AYF::IjvxHiddenInterface* hostRef)
 {
 	// This entry to be done later..
 	jvxErrorType res = JVX_NO_ERROR;
@@ -299,26 +299,26 @@ CayfComponentLib::initialize(IjvxHiddenInterface* hostRef)
 	{
 		// 
 	*/
-	IjvxToolsHost* toolsHost = reqInterface<IjvxToolsHost>(hostRef);
+	AYF::IjvxToolsHost* toolsHost = reqInterface<AYF::IjvxToolsHost>(hostRef);
 	if (toolsHost)
 	{
-		embHost.retCfgProc = reqRefTool<IjvxConfigProcessor>(toolsHost, embHost.tp);
-		retInterface<IjvxToolsHost>(hostRef, toolsHost);
+		embHost.retCfgProc = reqRefTool<AYF::IjvxConfigProcessor>(toolsHost, embHost.tp);
+		retInterface<AYF::IjvxToolsHost>(hostRef, toolsHost);
 	}
-	embHost.hostRef = reqInterface<IjvxHost>(hostRef);
+	embHost.hostRef = reqInterface<AYF::IjvxHost>(hostRef);
 	return initialize(embHost.hostRef, embHost.retCfgProc.cpPtr, _common_set.theModuleName);
 }
 
 jvxErrorType
-CayfComponentLib::initialize(IjvxMinHost* hostRef, IjvxConfigProcessor* confProc, const std::string& realRegName)
+CayfComponentLib::initialize(AYF::IjvxMinHost* hostRef, AYF::IjvxConfigProcessor* confProc, const std::string& realRegName)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	res = CjvxObject::_initialize(hostRef);
+	res = AYF::CjvxObject::_initialize(hostRef);
 	if (res == JVX_NO_ERROR)
 	{
 		this->minHostRef = hostRef;
 		this->confProcHdl = confProc;
-		this->hostRef = static_cast<IjvxHiddenInterface*>(this->minHostRef);
+		this->hostRef = static_cast<AYF::IjvxHiddenInterface*>(this->minHostRef);
 
 		// If there is no host embedding available, open this tiny local host implementation
 		if (this->hostRef == nullptr)
@@ -352,17 +352,17 @@ CayfComponentLib::terminate()
 	jvxErrorType res = JVX_NO_ERROR;
 	ayfHostBindingReferencesMinHost* bind = nullptr;
 
-	IjvxHiddenInterface* hostRefLoc = _common_set_min.theHostRef;
+	AYF::IjvxHiddenInterface* hostRefLoc = _common_set_min.theHostRef;
 
 	res = terminate(bind);
 
-	IjvxToolsHost* toolsHost = reqInterface<IjvxToolsHost>(hostRefLoc);
+	AYF::IjvxToolsHost* toolsHost = reqInterface<AYF::IjvxToolsHost>(hostRefLoc);
 	if (toolsHost)
 	{
-		retRefTool<IjvxConfigProcessor>(toolsHost, embHost.retCfgProc, embHost.tp.tp);
-		retInterface<IjvxToolsHost>(embHost.hostRef, toolsHost);
+		retRefTool<AYF::IjvxConfigProcessor>(toolsHost, embHost.retCfgProc, embHost.tp.tp);
+		retInterface<AYF::IjvxToolsHost>(embHost.hostRef, toolsHost);
 	}
-	retInterface<IjvxHost>(hostRefLoc, embHost.hostRef);
+	retInterface<AYF::IjvxHost>(hostRefLoc, embHost.hostRef);
 
 	return res;
 
@@ -402,7 +402,7 @@ CayfComponentLib::terminate(ayfHostBindingReferencesMinHost*& refOnReturn)
 	_common_set_min.theHostRef = nullptr;
 
 	this->confProcHdl = nullptr;
-	CjvxObject::_terminate();
+	AYF::CjvxObject::_terminate();
 
 	return res;
 }
@@ -415,9 +415,9 @@ CayfComponentLib::activate()
 	jvxSize i;
 	jvxApiString astr;
 	jvxErrorType resC = JVX_NO_ERROR;
-	IjvxDataConnections* theConnections = NULL;
-	IjvxDataConnectionProcess* theProc = NULL;
-	IjvxProperties* props = nullptr;
+	AYF::IjvxDataConnections* theConnections = NULL;
+	AYF::IjvxDataConnectionProcess* theProc = NULL;
+	AYF::IjvxProperties* props = nullptr;
 	JVX_CONNECTION_FEEDBACK_TYPE_DEFINE(fdb);
 	jvxBool errorDetected = false;
 
@@ -428,34 +428,34 @@ CayfComponentLib::activate()
 
 		// Need this link
 		/*
-		_common_set_ocon.ocon = static_cast<IjvxOutputConnector*>(this);
-		_common_set_icon.icon = static_cast<IjvxInputConnector*>(this);
-		_common_set_io_common.theMaster = static_cast<IjvxConnectionMaster*>(this);
+		_common_set_ocon.ocon = static_cast<AYF::IjvxOutputConnector*>(this);
+		_common_set_icon.icon = static_cast<AYF::IjvxInputConnector*>(this);
+		_common_set_io_common.theMaster = static_cast<AYF::IjvxConnectionMaster*>(this);
 		*/
 		if (exposeFactories)
 		{
-			JVX_SAFE_ALLOCATE_OBJECT(optConFactory, CjvySimpleConnectorFactory(static_cast<IjvxObject*>(this)));
-			JVX_SAFE_ALLOCATE_OBJECT(optMasFactory, CjvxSimpleConnectionMasterFactory(static_cast<IjvxObject*>(this)));
+			JVX_SAFE_ALLOCATE_OBJECT(optConFactory, CjvySimpleConnectorFactory(static_cast<AYF::IjvxObject*>(this)));
+			JVX_SAFE_ALLOCATE_OBJECT(optMasFactory, CjvxSimpleConnectionMasterFactory(static_cast<AYF::IjvxObject*>(this)));
 		}
 
-		CjvxInputOutputConnector::lds_activate(nullptr, static_cast<IjvxObject*>(this),
-			optConFactory, static_cast<IjvxConnectionMaster*>(this), "default",
-			static_cast<IjvxInputConnector*>(this), static_cast<IjvxOutputConnector*>(this));
+		AYF::CjvxInputOutputConnector::lds_activate(nullptr, static_cast<AYF::IjvxObject*>(this),
+			optConFactory, static_cast<AYF::IjvxConnectionMaster*>(this), "default",
+			static_cast<AYF::IjvxInputConnector*>(this), static_cast<AYF::IjvxOutputConnector*>(this));
 
 		// Start the input output connector factory
 		if (optConFactory)
 		{
 			optConFactory->activate(
-				static_cast<IjvxInputConnectorSelect*>(this), 
-				static_cast<IjvxOutputConnectorSelect*>(this), 
-				static_cast<IjvxConnectionMaster*>(this), 
+				static_cast<AYF::IjvxInputConnectorSelect*>(this), 
+				static_cast<AYF::IjvxOutputConnectorSelect*>(this), 
+				static_cast<AYF::IjvxConnectionMaster*>(this), 
 				_common_set.theModuleName.c_str());
 		}
 
 		if (optMasFactory)
 		{
-			_init_master(static_cast<CjvxObject*>(this), "default", optMasFactory);
-			optMasFactory->activate("default", static_cast<IjvxConnectionMaster*>(this));
+			_init_master(static_cast<AYF::CjvxObject*>(this), "default", optMasFactory);
+			optMasFactory->activate("default", static_cast<AYF::IjvxConnectionMaster*>(this));
 		}
 
 		// Allocate the single main node for processing 
@@ -471,7 +471,7 @@ CayfComponentLib::activate()
 			oneNodeSequence oneNodeSeq;
 			if (mainObj)
 			{
-				oneNodeSeq.nodePtr = castFromObject<IjvxNode>(this->mainObj);
+				oneNodeSeq.nodePtr = castFromObject<AYF::IjvxNode>(this->mainObj);
 				oneNodeSeq.nodeStat = JVX_STATE_NONE;
 				oneNodeSeq.isEntryNode = true;
 				oneNodeSeq.attachToHost = attachToHostRef;
@@ -479,7 +479,7 @@ CayfComponentLib::activate()
 			}
 			for (auto& elm : subsequentComponents)
 			{
-				oneNodeSeq.nodePtr = castFromObject<IjvxNode>(elm);
+				oneNodeSeq.nodePtr = castFromObject<AYF::IjvxNode>(elm);
 				oneNodeSeq.nodeStat = JVX_STATE_NONE;
 				oneNodeSeq.isEntryNode = false;
 				oneNodeSeq.attachToHost = attachToHostRef;
@@ -501,8 +501,8 @@ CayfComponentLib::activate()
 					// Attach main node to host control - if embedded in full host
 					if (elm.attachToHost)
 					{
-						IjvxComponentHostExt* hostExt = nullptr;
-						hostExt = reqInterface<IjvxComponentHostExt>(hostRef);
+						AYF::IjvxComponentHostExt* hostExt = nullptr;
+						hostExt = reqInterface<AYF::IjvxComponentHostExt>(hostRef);
 						if (hostExt)
 						{
 							hostExt->attach_external_component(elm.nodePtr, cpTpOrig.tp, parent->modName.c_str(), parent->regToken.c_str(), true, true, desiredSlot);
@@ -531,7 +531,7 @@ CayfComponentLib::activate()
 			if ((mainNodes.size()))
 			{
 				// Create simple connection
-				theConnections = reqInterface<IjvxDataConnections>(this->hostRef);
+				theConnections = reqInterface<AYF::IjvxDataConnections>(this->hostRef);
 				assert(theConnections);
 
 				std::string nmprocess = chainName;
@@ -581,19 +581,19 @@ CayfComponentLib::activate()
 				{
 					// We need to specify this object as the owener, otherwise, the connection will
 					// be removed before the "deactivate" member function is called
-					resC = theProc->associate_master(static_cast<IjvxConnectionMaster*>(this), nullptr);
+					resC = theProc->associate_master(static_cast<AYF::IjvxConnectionMaster*>(this), nullptr);
 				}
 
 				// Create all bridges
 				if (resC == JVX_NO_ERROR)
 				{
 					jvxSize cntB = 0;
-					IjvxOutputConnectorSelect* outConnector = static_cast<IjvxOutputConnector*>(this);
+					AYF::IjvxOutputConnectorSelect* outConnector = static_cast<AYF::IjvxOutputConnector*>(this);
 					std::string bridgeName = "Device to node bridge";
 
 					for (auto& elm : mainNodes)
 					{
-						elm.iFac = reqInterfaceObj< IjvxConnectorFactory>(elm.nodePtr);
+						elm.iFac = reqInterfaceObj< AYF::IjvxConnectorFactory>(elm.nodePtr);
 						if (elm.iFac)
 						{
 							jvxSize numIcons = 0;
@@ -655,7 +655,7 @@ CayfComponentLib::activate()
 					} // for (auto& elm : mainNodes)
 
 					// Still the output bridge
-					theProc->create_bridge(outConnector, static_cast<IjvxInputConnector*>(this), "Last Node to Device Bridge", &uId_bridge_node_dev, false, false);
+					theProc->create_bridge(outConnector, static_cast<AYF::IjvxInputConnector*>(this), "Last Node to Device Bridge", &uId_bridge_node_dev, false, false);
 				}
 
 				if (resC == JVX_NO_ERROR)
@@ -677,7 +677,7 @@ CayfComponentLib::activate()
 								elm.ocon = nullptr;
 							}
 
-							retInterfaceObj< IjvxConnectorFactory>(elm.nodePtr, elm.iFac);
+							retInterfaceObj< AYF::IjvxConnectorFactory>(elm.nodePtr, elm.iFac);
 							elm.iFac = nullptr;
 						}
 					}
@@ -698,7 +698,7 @@ CayfComponentLib::activate()
 						theProc = nullptr;
 
 					}
-					retInterface<IjvxDataConnections>(this->hostRef, theConnections);
+					retInterface<AYF::IjvxDataConnections>(this->hostRef, theConnections);
 					theConnections = nullptr;
 
 				} // if ((mainNodes.size()))
@@ -725,7 +725,7 @@ exit_error:
 	}
 	if (theConnections)
 	{
-		retInterface<IjvxDataConnections>(this->host, theConnections);
+		retInterface<AYF::IjvxDataConnections>(this->host, theConnections);
 		theConnections = nullptr;
 	}
 	return JVX_NO_ERROR;
@@ -737,10 +737,10 @@ CayfComponentLib::deactivate()
 {
 	jvxErrorType resC = JVX_NO_ERROR;
 	JVX_CONNECTION_FEEDBACK_TYPE_DEFINE(fdb);
-	IjvxDataConnections* theConnections = NULL;
-	IjvxDataConnectionProcess* theProc = NULL;
-	IjvxProperties* props = nullptr;
-	theConnections = reqInterface<IjvxDataConnections>(this->hostRef);
+	AYF::IjvxDataConnections* theConnections = NULL;
+	AYF::IjvxDataConnectionProcess* theProc = NULL;
+	AYF::IjvxProperties* props = nullptr;
+	theConnections = reqInterface<AYF::IjvxDataConnections>(this->hostRef);
 	resC = _pre_check_deactivate();
 	if (resC == JVX_NO_ERROR)
 	{
@@ -771,7 +771,7 @@ CayfComponentLib::deactivate()
 				}
 				resC = JVX_NO_ERROR;
 				uId_process = JVX_SIZE_UNSELECTED;
-				retInterface<IjvxDataConnections>(this->hostRef, theConnections);
+				retInterface<AYF::IjvxDataConnections>(this->hostRef, theConnections);
 			}
 			theConnections = nullptr;
 		}
@@ -779,8 +779,8 @@ CayfComponentLib::deactivate()
 		{
 			if (elm.nodeReady && elm.attachToHost)
 			{
-				IjvxComponentHostExt* hostExt = nullptr;
-				hostExt = reqInterface<IjvxComponentHostExt>(hostRef);
+				AYF::IjvxComponentHostExt* hostExt = nullptr;
+				hostExt = reqInterface<AYF::IjvxComponentHostExt>(hostRef);
 				if (hostExt)
 				{
 					resC = hostExt->detach_external_component(elm.nodePtr, parent->modName.c_str(), JVX_STATE_ACTIVE);
@@ -832,7 +832,7 @@ CayfComponentLib::deactivate()
 			JVX_SAFE_DELETE_OBJECT(optConFactory);
 		}
 
-		CjvxInputOutputConnector::lds_deactivate();
+		AYF::CjvxInputOutputConnector::lds_deactivate();
 
 		resC = _deactivate();
 		assert(resC == JVX_NO_ERROR);
@@ -846,7 +846,7 @@ jvxErrorType
 CayfComponentLib::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
 	jvxErrorType res = neg_input._negotiate_connect_icon(_common_set_icon.theData_in,
-		static_cast<IjvxObject*>(this),
+		static_cast<AYF::IjvxObject*>(this),
 		_common_set_io_common.descriptor.c_str()
 		JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	if (res == JVX_NO_ERROR)
@@ -987,7 +987,7 @@ CayfComponentLib::new_text_message_status(int value, char* fldRespond, jvxSize s
 }
 
 jvxErrorType
-CayfComponentLib::passConfigSection(IjvxSimpleNode* node, const std::string& moduleName)
+CayfComponentLib::passConfigSection(AYF::IjvxSimpleNode* node, const std::string& moduleName)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxConfigData* datSec = nullptr;
@@ -1002,12 +1002,12 @@ CayfComponentLib::passConfigSection(IjvxSimpleNode* node, const std::string& mod
 			{
 				// The passed configuration is a section with the name as it fits. We need not search for any 
 				// sub section to match it properly
-				IjvxConfiguration* cfg = reqInterfaceObj<IjvxConfiguration>(node);
+				AYF::IjvxConfiguration* cfg = reqInterfaceObj<AYF::IjvxConfiguration>(node);
 				if (cfg)
 				{
 					jvxCallManagerConfiguration callMan;
 					res = cfg->put_configuration(&callMan, confProcHdl, datSubSec);
-					retInterfaceObj<IjvxConfiguration>(node, cfg);
+					retInterfaceObj<AYF::IjvxConfiguration>(node, cfg);
 				}
 			}
 		}
@@ -1030,34 +1030,34 @@ CayfComponentLib::system_about_to_shutdown()
 }
 
 jvxErrorType
-CayfComponentLib::on_node_state_switch(IjvxHiddenInterface* hostRef, IjvxNode* node, jvxStateSwitch sw)
+CayfComponentLib::on_node_state_switch(AYF::IjvxHiddenInterface* hostRef, AYF::IjvxNode* node, jvxStateSwitch sw)
 {
-	IjvxProperties* props = nullptr;
+	AYF::IjvxProperties* props = nullptr;
 	// Add the sub components
-	props = reqInterfaceObj<IjvxProperties>(node);
+	props = reqInterfaceObj<AYF::IjvxProperties>(node);
 	if (props)
 	{
-		retInterfaceObj<IjvxProperties>(node, props);
+		retInterfaceObj<AYF::IjvxProperties>(node, props);
 	}
 	return JVX_NO_ERROR;
 }
 
 
 jvxErrorType
-CayfComponentLib::before_node_state_switch(IjvxHiddenInterface* hostRef, IjvxNode* node, jvxStateSwitch sw)
+CayfComponentLib::before_node_state_switch(AYF::IjvxHiddenInterface* hostRef, AYF::IjvxNode* node, jvxStateSwitch sw)
 {
-	IjvxProperties* props = nullptr;
+	AYF::IjvxProperties* props = nullptr;
 	// Add the sub components
-	props = reqInterfaceObj<IjvxProperties>(node);
+	props = reqInterfaceObj<AYF::IjvxProperties>(node);
 	if (props)
 	{
-		retInterfaceObj<IjvxProperties>(node, props);
+		retInterfaceObj<AYF::IjvxProperties>(node, props);
 	}
 	return JVX_NO_ERROR;
 }
 
 jvxErrorType
-CayfComponentLib::post_allocate_one_main_node(IjvxNode* mainNode, jvxState& statMainNodeOnInit)
+CayfComponentLib::post_allocate_one_main_node(AYF::IjvxNode* mainNode, jvxState& statMainNodeOnInit)
 {
 	jvxApiString astr;
 	jvxErrorType resC = JVX_NO_ERROR;
@@ -1117,7 +1117,7 @@ CayfComponentLib::post_allocate_one_main_node(IjvxNode* mainNode, jvxState& stat
 }
 
 jvxErrorType
-CayfComponentLib::pre_deallocate_one_main_node(IjvxNode* mainNode, jvxState& statMainNodeOnInit)
+CayfComponentLib::pre_deallocate_one_main_node(AYF::IjvxNode* mainNode, jvxState& statMainNodeOnInit)
 {
 	jvxErrorType resC = JVX_NO_ERROR;
 	if (statMainNodeOnInit < JVX_STATE_ACTIVE)

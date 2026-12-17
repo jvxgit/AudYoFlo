@@ -20,7 +20,7 @@ class callbacks_capi
 public:
 	jvxErrorType(*async_report_simple_text_message)(const char* txt, jvxReportPriority prio) = nullptr;
 	
-	jvxErrorType(*sync_report_internals_have_changed)(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+	jvxErrorType(*sync_report_internals_have_changed)(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 		jvxPropertyCategoryType cat, jvxSize propId, bool onlyContent, jvxSize offset_start, jvxSize numElements,
 		const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose callpurpose, jvxLibHost* backref) = nullptr;
 	
@@ -36,18 +36,18 @@ public:
 // ==============================================================================
 
 class jvxLibHost : public JVX_APPHOST_PRODUCT_CLASSNAME,
-	public IjvxReport, 
-	public IjvxReportOnConfig,
-	public IjvxSequencer_report,
-	public IjvxCommandInterpreter,
-	public IjvxSubReport,
-	public IjvxProperties, public CjvxProperties, public CjvxObjectMin,
-	public IjvxConfiguration,
+	public AYF::IjvxReport, 
+	public AYF::IjvxReportOnConfig,
+	public AYF::IjvxSequencer_report,
+	public AYF::IjvxCommandInterpreter,
+	public AYF::IjvxSubReport,
+	public AYF::IjvxProperties, public AYF::CjvxProperties, public AYF::CjvxObjectMin,
+	public AYF::IjvxConfiguration,
 	public genLibHost
 {
 private:
 	
-	CjvxCommandLine commLine;
+	AYF::CjvxCommandLine commLine;
 	configureLibHost_features theHostFeatures;
 	
 	// Main thread id preset on initSystem!
@@ -65,8 +65,8 @@ private:
 	class oneCheckoutPropReference
 	{
 	public:
-		IjvxProperties* ptrProp = nullptr;
-		IjvxObject* ptrObj = nullptr;
+		AYF::IjvxProperties* ptrProp = nullptr;
+		AYF::IjvxObject* ptrObj = nullptr;
 		jvxSize refCnt = 0;
 	};
 	std::map<jvxComponentIdentification, oneCheckoutPropReference> checkedOutPropReferences;
@@ -79,7 +79,7 @@ private:
 	} oConfig;
 
 	JVX_MUTEX_HANDLE safeAccessSubReports;
-	std::list< IjvxReportSystem*> subReports;
+	std::list< AYF::IjvxReportSystem*> subReports;
 
 	// =====================================================================
 
@@ -145,11 +145,11 @@ public:
 	jvxErrorType request_test_chain(const CjvxReportCommandRequest_uid& req);
 
 	// ======================================================================
-	jvxErrorType process_access(jvxSize uId, jvxSize* catId, jvxApiString* astr, IjvxConnectionIterator** itRet);
-	jvxErrorType process_decode_iterator(IjvxConnectionIterator* it,
+	jvxErrorType process_access(jvxSize uId, jvxSize* catId, jvxApiString* astr, AYF::IjvxConnectionIterator** itRet);
+	jvxErrorType process_decode_iterator(AYF::IjvxConnectionIterator* it,
 		jvxComponentIdentification* retCp, jvxSize* numBranch, jvxApiString* modName, jvxApiString* description, jvxApiString* lContext);
-	jvxErrorType process_next_iterator_handle(IjvxConnectionIterator* it, IjvxConnectionIterator** next, jvxSize id, jvxApiString* nmOcon, jvxApiString* nmIcon);
-	// jvxErrorType process_next_iterator_ocon_name(IjvxConnectionIterator* it, jvxApiString* nmVia, jvxSize id);
+	jvxErrorType process_next_iterator_handle(AYF::IjvxConnectionIterator* it, AYF::IjvxConnectionIterator** next, jvxSize id, jvxApiString* nmOcon, jvxApiString* nmIcon);
+	// jvxErrorType process_next_iterator_ocon_name(AYF::IjvxConnectionIterator* it, jvxApiString* nmVia, jvxSize id);
 	jvxErrorType process_system_ready(jvxApiString* astr);
 
 	// ======================================================================
@@ -213,14 +213,14 @@ public:
 
 	// ======================================================================
 	jvxErrorType property_request_handle(jvxComponentIdentification cpId,
-		IjvxObject** obj_ptr,
-		IjvxProperties** prop_ptr);
+		AYF::IjvxObject** obj_ptr,
+		AYF::IjvxProperties** prop_ptr);
 	jvxErrorType property_return_handle(jvxComponentIdentification cpId,
-		IjvxObject* obj_ptr,
-		IjvxProperties* prop_ptr);
+		AYF::IjvxObject* obj_ptr,
+		AYF::IjvxProperties* prop_ptr);
 	jvxErrorType verify_property_handle(jvxComponentIdentification cpId,
-		IjvxObject* obj_ptr,
-		IjvxProperties* prop_ptr);
+		AYF::IjvxObject* obj_ptr,
+		AYF::IjvxProperties* prop_ptr);
 
 	// ======================================================================
 	// JVX_APP_FACTORY_HOST_CLASSNAME
@@ -240,17 +240,17 @@ public:
 
 	jvxErrorType set_property(
 		jvxCallManagerProperties& callGate, jvxComponentIdentification cpId,
-		IjvxObject* objPtr, IjvxProperties* propPtr,		
+		AYF::IjvxObject* objPtr, AYF::IjvxProperties* propPtr,		
 		const jvx::propertyRawPointerType::IjvxRawPointerType& rawPtr,
 		const jvx::propertyAddress::IjvxPropertyAddress& ident,
 		const jvx::propertyDetail::CjvxTranferDetail& trans,
 		AyfBackendReportPropertySet propSetType);
 	
 	jvxErrorType start_property_set_collect(jvxCallManagerProperties& callGate, jvxComponentIdentification cpId,
-			IjvxObject* objPtr, IjvxProperties* propPtr);
+			AYF::IjvxObject* objPtr, AYF::IjvxProperties* propPtr);
 	
 	jvxErrorType stop_property_set_collect(jvxCallManagerProperties& callGate, jvxComponentIdentification cpId,
-			IjvxObject* objPtr, IjvxProperties* propPtr);
+			AYF::IjvxObject* objPtr, AYF::IjvxProperties* propPtr);
 
 	// ======================================================================
 
@@ -262,16 +262,16 @@ public:
 	virtual void report_config_file_read_successful(jvxCallManagerConfiguration* callConf, const char* fName) override;
 
 	virtual void get_configuration_specific_ext(jvxCallManagerConfiguration* callConf,
-		IjvxConfigurationExtender* ext) override;
+		AYF::IjvxConfigurationExtender* ext) override;
 	virtual void get_configuration_specific(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* cfg, jvxConfigData* data) override;
+		AYF::IjvxConfigProcessor* cfg, jvxConfigData* data) override;
 	virtual void put_configuration_specific(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* cfg, jvxConfigData* data, const char* fName) override;
+		AYF::IjvxConfigProcessor* cfg, jvxConfigData* data, const char* fName) override;
 	virtual void put_configuration_specific_ext(jvxCallManagerConfiguration* callConf,
-		IjvxConfigurationExtender* ext) override;
+		AYF::IjvxConfigurationExtender* ext) override;
 
 	// =============================================================================
-	// Interface IjvxReportStateSwitch
+	// Interface AYF::IjvxReportStateSwitch
 	// =============================================================================
 	virtual jvxErrorType JVX_CALLINGCONVENTION pre_hook_stateswitch(jvxStateSwitch ss, const jvxComponentIdentification& tp) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION post_hook_stateswitch(jvxStateSwitch ss, const jvxComponentIdentification& tp, jvxErrorType suc) override;
@@ -279,13 +279,13 @@ public:
 	// =============================================================================
 
 	// =============================================================================
-	//	IjvxReport	IjvxReport	IjvxReport	IjvxReport	IjvxReport	IjvxReport	IjvxReport
+	//	AYF::IjvxReport	AYF::IjvxReport	AYF::IjvxReport	AYF::IjvxReport	AYF::IjvxReport	AYF::IjvxReport	AYF::IjvxReport
 	// =============================================================================
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_simple_text_message(const char* txt, jvxReportPriority prio) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_internals_have_changed(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_internals_have_changed(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 		jvxPropertyCategoryType cat, jvxSize propId, bool onlyContent, jvxSize offset_start, jvxSize numElements,
 		const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose callpurpose = JVX_PROPERTY_CALL_PURPOSE_NONE_SPECIFIC)override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_take_over_property(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_take_over_property(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 		jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent,
 		jvxPropertyCategoryType cat, jvxSize propId, const jvxComponentIdentification& tpTo, 
 		jvxPropertyCallPurpose callpurpose = JVX_PROPERTY_CALL_PURPOSE_NONE_SPECIFIC)override;
@@ -296,19 +296,19 @@ public:
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION request_command(const CjvxReportCommandRequest& request) override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION interface_sub_report(IjvxSubReport** subReport) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION interface_sub_report(AYF::IjvxSubReport** subReport) override;
 
 	// =============================================================================
 	// =============================================================================
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION register_sub_report(IjvxReportSystem* request) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION unregister_sub_report(IjvxReportSystem* request) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION register_sub_report(AYF::IjvxReportSystem* request) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION unregister_sub_report(AYF::IjvxReportSystem* request) override;
 
 	// =============================================================================
 	// =============================================================================
 
 	// =============================================================================
-	// IjvxReportOnConfig IjvxReportOnConfig IjvxReportOnConfig IjvxReportOnConfig IjvxReportOnConfig
+	// AYF::IjvxReportOnConfig AYF::IjvxReportOnConfig AYF::IjvxReportOnConfig AYF::IjvxReportOnConfig AYF::IjvxReportOnConfig
 	// =============================================================================
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_component_select_on_config(const jvxComponentIdentification& tp) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_component_active_on_config(const jvxComponentIdentification& tp) override;
@@ -318,7 +318,7 @@ public:
 	// =============================================================================
 
 	// =============================================================================
-	// IjvxSequencer_report IjvxSequencer_report IjvxSequencer_report IjvxSequencer_report
+	// AYF::IjvxSequencer_report AYF::IjvxSequencer_report AYF::IjvxSequencer_report AYF::IjvxSequencer_report
 	// =============================================================================	
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_event(jvxSequencerStatus stat, jvxCBitField event_mask, const char* description, jvxSize sequenceId, jvxSize stepId,
 		jvxSequencerQueueType tp, jvxSequencerElementType stp, jvxSize fId, jvxSize current_state, jvxBool indicateFirstError) override;
@@ -327,7 +327,7 @@ public:
 	// =============================================================================
 
 	// =============================================================================
-	// IjvxReportStateSwitch IjvxReportStateSwitch IjvxReportStateSwitch IjvxReportStateSwitch
+	// AYF::IjvxReportStateSwitch AYF::IjvxReportStateSwitch AYF::IjvxReportStateSwitch AYF::IjvxReportStateSwitch
 	// =============================================================================
 	// virtual jvxErrorType JVX_CALLINGCONVENTION pre_hook_stateswitch(jvxStateSwitch ss, const jvxComponentIdentification& tp) override;
 	// virtual jvxErrorType JVX_CALLINGCONVENTION post_hook_stateswitch(jvxStateSwitch ss, const jvxComponentIdentification& tp, jvxErrorType suc) override;
@@ -353,11 +353,11 @@ public:
 
 	// ================================================================================================
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor,
+	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename = "", jvxInt32 lineno = -1) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
 
 	// ================================================================================================
 
@@ -365,8 +365,8 @@ public:
 
 	// ================================================================================================
 
-	virtual void command_line_specify_specific(IjvxCommandLine* cmdLine) override;
-	virtual void command_line_read_specific(IjvxCommandLine* cmdLine) override;	
+	virtual void command_line_specify_specific(AYF::IjvxCommandLine* cmdLine) override;
+	virtual void command_line_read_specific(AYF::IjvxCommandLine* cmdLine) override;	
 
 	// ================================================================================================
 

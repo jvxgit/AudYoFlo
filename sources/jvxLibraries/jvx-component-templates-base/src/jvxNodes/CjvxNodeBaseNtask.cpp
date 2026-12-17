@@ -1,5 +1,7 @@
 #include "jvxNodes/CjvxNodeBaseNtask.h"
 
+namespace AYF {
+
 jvxErrorType
 CjvxNodeBaseNtask::activate()
 {
@@ -11,7 +13,7 @@ CjvxNodeBaseNtask::activate()
 		CjvxNode_genpcg::init_all();
 		CjvxNode_genpcg::allocate_all();
 		CjvxNode_genpcg::register_all(static_cast<CjvxProperties*>(this));
-		//JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<IjvxObject*>(this), "default", NULL);
+		//JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<AYF::IjvxObject*>(this), "default", NULL);
 	}
 	return(res);
 };
@@ -48,7 +50,7 @@ CjvxNodeBaseNtask::is_ready(jvxBool* suc, jvxApiString* reasonIfNot)
 
 jvxErrorType
 CjvxNodeBaseNtask::put_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename,
 	jvxInt32 lineno)
@@ -67,11 +69,13 @@ CjvxNodeBaseNtask::put_configuration(jvxCallManagerConfiguration* callConf,
 	return JVX_NO_ERROR;
 }
 jvxErrorType
-CjvxNodeBaseNtask::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxNodeBaseNtask::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	CjvxNode_genpcg::get_configuration_all(callConf, processor, sectionWhereToAddAllSubsections);
 
 	return JVX_NO_ERROR;
 }
+
+} // namespace AYF
 

@@ -1,6 +1,8 @@
 #include "jvx.h"
 #include "jvxHosts/CjvxUniqueId.h"
 
+namespace AYF {
+
 jvxErrorType
 CjvxUniqueId::_obtain_unique_id(jvxSize* idOnReturn, const char* descr)
 {
@@ -45,4 +47,6 @@ CjvxUniqueId::_descriptor_unique_id(jvxSize idOnReturn, jvxApiString* onRet)
 	}
 	return JVX_ERROR_ELEMENT_NOT_FOUND;
 }
+
+} // namespace AYF
 

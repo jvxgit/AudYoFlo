@@ -14,7 +14,7 @@ public:
 	virtual jvxErrorType report_connection_error(const char* errorText) = 0;
 };
 
-class HjvxPropertyStreamUdpSocket: public IjvxConnection_report
+class HjvxPropertyStreamUdpSocket: public AYF::IjvxConnection_report
 {
 private:
 	typedef enum
@@ -25,11 +25,11 @@ private:
 
 	jvxInt32 port;
 	std::string target;
-	IjvxConnection* theSocket;
-	IjvxObject* obj;
+	AYF::IjvxConnection* theSocket;
+	AYF::IjvxObject* obj;
 	std::list<jvxSize> prop_ids;
-	IjvxToolsHost* tools;
-	IjvxHiddenInterface* host;
+	AYF::IjvxToolsHost* tools;
+	AYF::IjvxHiddenInterface* host;
 	jvxState theState;
 	jvxUdpOperationType oper_tp;
 
@@ -45,7 +45,7 @@ private:
 public:
 	HjvxPropertyStreamUdpSocket();
 	
-	jvxErrorType initialize(HjvxPropertyStreamUdpSocket_report* reportRef, IjvxToolsHost* toolsRef, IjvxHiddenInterface* theHostRef, jvxBool init_client = true);
+	jvxErrorType initialize(HjvxPropertyStreamUdpSocket_report* reportRef, AYF::IjvxToolsHost* toolsRef, AYF::IjvxHiddenInterface* theHostRef, jvxBool init_client = true);
 	
 	jvxErrorType terminate();
 

@@ -6,10 +6,12 @@
 #include "common/CjvxProperties.h"
 #include "common/CjvxTechnology.h"
 
+namespace AYF {
+
 class CjvxGenericConnectionDevice;
 
-class CjvxGenericConnectionTechnology: public IjvxTechnology, public CjvxTechnology,
-	public IjvxProperties, public CjvxProperties
+class CjvxGenericConnectionTechnology: public AYF::IjvxTechnology, public CjvxTechnology,
+	public AYF::IjvxProperties, public CjvxProperties
 {
 protected:
 
@@ -18,9 +20,9 @@ protected:
 
 	struct
 	{
-		IjvxToolsHost* theToolsHost;
-		IjvxObject* theConnectionObj;
-		IjvxConnection* theConnectionRef;
+		AYF::IjvxToolsHost* theToolsHost;
+		AYF::IjvxObject* theConnectionObj;
+		AYF::IjvxConnection* theConnectionRef;
 	} subcomponents;
 
 public:
@@ -48,7 +50,9 @@ public:
 // #include "codeFragments/simplify/jvxInterfaceReference_simplify.h"
 
 	virtual CjvxGenericConnectionDevice* allocate_device(const std::string& pName, jvxSize id) = 0;
-	virtual jvxErrorType initializeConnectionCoreModule(IjvxConnection* conn) = 0;
+	virtual jvxErrorType initializeConnectionCoreModule(AYF::IjvxConnection* conn) = 0;
 };
 
+
+} // namespace AYF
 #endif

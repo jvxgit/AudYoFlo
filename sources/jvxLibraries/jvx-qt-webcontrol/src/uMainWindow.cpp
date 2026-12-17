@@ -147,7 +147,7 @@ uMainWindow::initSystem(QApplication* hdlApp, char* clStr[], int clNum)
 	jvxCBool textLog_activate = c_false;
 	jvxApiString theStr;
 
-	IjvxConfigurationExtender* cfgExt = NULL;
+	AYF::IjvxConfigurationExtender* cfgExt = NULL;
 
 	commLine.assign_args((const char**)&clStr[1], clNum - 1, clStr[0]);
 
@@ -202,7 +202,7 @@ uMainWindow::initSystem(QApplication* hdlApp, char* clStr[], int clNum)
 	}
 #endif
 
-	res = this->boot_configure(&errMess, static_cast<IjvxCommandLine*>(&commLine), static_cast<IjvxReport*>(this), NULL, NULL, NULL);
+	res = this->boot_configure(&errMess, static_cast<AYF::IjvxCommandLine*>(&commLine), static_cast<AYF::IjvxReport*>(this), NULL, NULL, NULL);
 	if (res != JVX_NO_ERROR)
 	{
 		this->fatalStop("Fatal Error", errMess.c_str());
@@ -480,7 +480,7 @@ void
 uMainWindow::open()
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxSequencer* sequencer = NULL;
+	AYF::IjvxSequencer* sequencer = NULL;
 	jvxState theStat = JVX_STATE_NONE;
 	QString str = QFileDialog::getOpenFileName(this, tr("Open Config File"), tr(".\\"), tr("(*.jvx)"));
 	jvxBool requestHandled = false;
@@ -505,7 +505,7 @@ uMainWindow::report_simple_text_message(const char* txt, jvxReportPriority prio)
 }
 
 jvxErrorType 
-uMainWindow::report_internals_have_changed(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+uMainWindow::report_internals_have_changed(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 	jvxPropertyCategoryType cat, jvxSize propId, bool onlyContent, jvxSize offs, jvxSize num, const jvxComponentIdentification& tpTo,
 	jvxPropertyCallPurpose callpurpose )
 {
@@ -513,7 +513,7 @@ uMainWindow::report_internals_have_changed(const jvxComponentIdentification& thi
 }
 
 jvxErrorType 
-uMainWindow::report_take_over_property(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+uMainWindow::report_take_over_property(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 	jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent,
 	jvxPropertyCategoryType cat, jvxSize propId, const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose callpurpose)
 {
@@ -542,7 +542,7 @@ uMainWindow::report_os_specific(jvxSize commandId, void* context)
 }
 
 jvxErrorType 
-uMainWindow::interface_sub_report(IjvxSubReport** subReport)
+uMainWindow::interface_sub_report(AYF::IjvxSubReport** subReport)
 {
 	return JVX_ERROR_UNSUPPORTED;
 }
@@ -570,7 +570,7 @@ uMainWindow::http_connect()
 		
 		// Send out the initial status check
 		initCommand = "/jvx/host/system/version";
-		httpRef->request_transfer_get(initCommand, uIdGroup, JVX_SIZE_UNSELECTED, static_cast<IjvxHttpApi_httpreport*>(this), NULL);	
+		httpRef->request_transfer_get(initCommand, uIdGroup, JVX_SIZE_UNSELECTED, static_cast<AYF::IjvxHttpApi_httpreport*>(this), NULL);	
 		requestedGets[uIdGroup] = initCommand;
 		uIdGroup++;		
 
@@ -724,7 +724,7 @@ jvxErrorType
 uMainWindow::report_error()
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxHttpApi* httpRef = NULL;
+	AYF::IjvxHttpApi* httpRef = NULL;
 	jvxState stat = JVX_STATE_NONE;
 
 	theConnState = JVX_CONNECTION_STATE_ERROR;
@@ -743,7 +743,7 @@ uMainWindow::report_error()
 			{
 				this->trigger_stop();
 			}
-			subWidgets.main.theWidget->inform_inactive(tp, static_cast<IjvxAccessProperties*>(theHttpControl));
+			subWidgets.main.theWidget->inform_inactive(tp, static_cast<AYF::IjvxAccessProperties*>(theHttpControl));
 			theHttpControl_loc->terminate(&httpRef, NULL);
 			res = myHttpWidget_class->return_http_api(httpRef);
 			delete theHttpControl_loc;
@@ -858,7 +858,7 @@ uMainWindow::trigger_seq_start()
 {
 	std::string initCommand = "/jvx/host/sequencer/start";
 	subWidgets.main.theWidget->inform_sequencer_about_to_start();
-	httpRef->request_transfer_post(initCommand, "", uIdGroup, JVX_SIZE_UNSELECTED, static_cast<IjvxHttpApi_httpreport*>(this), NULL);
+	httpRef->request_transfer_post(initCommand, "", uIdGroup, JVX_SIZE_UNSELECTED, static_cast<AYF::IjvxHttpApi_httpreport*>(this), NULL);
 	requestedPosts[uIdGroup] = initCommand;
 	uIdGroup++;
 	return JVX_NO_ERROR;
@@ -869,7 +869,7 @@ uMainWindow::trigger_seq_stop()
 {
 	std::string initCommand = "/jvx/host/sequencer/stop";
 	subWidgets.main.theWidget->inform_sequencer_about_to_stop();
-	httpRef->request_transfer_post(initCommand, "", uIdGroup, JVX_SIZE_UNSELECTED, static_cast<IjvxHttpApi_httpreport*>(this), NULL);
+	httpRef->request_transfer_post(initCommand, "", uIdGroup, JVX_SIZE_UNSELECTED, static_cast<AYF::IjvxHttpApi_httpreport*>(this), NULL);
 	requestedPosts[uIdGroup] = initCommand;
 	uIdGroup++;
 	return JVX_NO_ERROR;
@@ -880,7 +880,7 @@ uMainWindow::trigger_seq_break()
 {
 	std::string initCommand = "/jvx/host/sequencer/stops";
 	subWidgets.main.theWidget->inform_sequencer_about_to_stop();
-	httpRef->request_transfer_post(initCommand, "", uIdGroup, JVX_SIZE_UNSELECTED, static_cast<IjvxHttpApi_httpreport*>(this), NULL);
+	httpRef->request_transfer_post(initCommand, "", uIdGroup, JVX_SIZE_UNSELECTED, static_cast<AYF::IjvxHttpApi_httpreport*>(this), NULL);
 	requestedPosts[uIdGroup] = initCommand;
 	uIdGroup++;
 }
@@ -1058,7 +1058,7 @@ uMainWindow::boot_initialize_specific(jvxApiString* errloc)
 
 	theEventLoop.initialize(involvedComponents.theHost.hFHost, JVX_SIZE_UNSELECTED, JVX_SIZE_UNSELECTED, JVX_SIZE_UNSELECTED, 1000);
 	theEventLoop.start();
-	involvedComponents.theHost.hFHost->add_external_interface(reinterpret_cast<jvxHandle*>(static_cast<IjvxEventLoop*>(&theEventLoop)), JVX_INTERFACE_EVENTLOOP);
+	involvedComponents.theHost.hFHost->add_external_interface(reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxEventLoop*>(&theEventLoop)), JVX_INTERFACE_EVENTLOOP);
 
 	// ====================================================================
 	// Start main central widget
@@ -1188,20 +1188,20 @@ uMainWindow::boot_initialize_specific(jvxApiString* errloc)
 
 	theControl.register_action_widget("Http Connect Control", myHttpWidget_class, myHttpWidget_frame);
 	theControl.register_functional_callback(JVX_MAINWINDOWCONTROLLER_REGISTER_MENU_ITEM_ONOFF,
-		static_cast<IjvxMainWindowController_report*>(this),
+		static_cast<AYF::IjvxMainWindowController_report*>(this),
 		reinterpret_cast<jvxHandle*>(this),
 		"Http Connect Trigger",
 		&myHttpWidget_trig_id,
 		false, 
 		JVX_REGISTER_FUNCTION_MENU_SEPARATOR_IF_NOT_FIRST);
 	theControl.register_functional_callback(JVX_MAINWINDOWCONTROLLER_REGISTER_MENU_ITEM_ONOFF,
-		static_cast<IjvxMainWindowController_report*>(this),
+		static_cast<AYF::IjvxMainWindowController_report*>(this),
 		reinterpret_cast<jvxHandle*>(this),
 		"Http Auto Connect",
 		&myHttpWidget_autoc_id,
 		false, JVX_REGISTER_FUNCTION_MENU_NO_SEPARATOR);
 	theControl.register_functional_callback(JVX_MAINWINDOWCONTROLLER_REGISTER_MENU_ITEM_ONOFF,
-		static_cast<IjvxMainWindowController_report*>(this),
+		static_cast<AYF::IjvxMainWindowController_report*>(this),
 		reinterpret_cast<jvxHandle*>(this),
 		"Http Auto Observe",
 		&myHttpWidget_autoo_id,
@@ -1210,7 +1210,7 @@ uMainWindow::boot_initialize_specific(jvxApiString* errloc)
 
 	if (subWidgets.main.theWidget)
 	{
-		subWidgets.main.theWidget->init_extend_specific_widgets(static_cast<IjvxMainWindowControl*>(&theControl), static_cast<IjvxQtSpecificWidget_report*>(this));
+		subWidgets.main.theWidget->init_extend_specific_widgets(static_cast<AYF::IjvxMainWindowControl*>(&theControl), static_cast<AYF::IjvxQtSpecificWidget_report*>(this));
 	}
 
 	return JVX_NO_ERROR;
@@ -1242,7 +1242,7 @@ uMainWindow::boot_activate_specific(jvxApiString* errloc)
 	/* Activate all attached widgets */
 	theControl.activate();
 
-	IjvxConfigurationExtender* cfgExtender = NULL;
+	AYF::IjvxConfigurationExtender* cfgExtender = NULL;
 	res = involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_CONFIGURATION_EXTENDER, reinterpret_cast<jvxHandle**>(&cfgExtender));
 	if ((res == JVX_NO_ERROR) && cfgExtender)
 	{
@@ -1304,7 +1304,7 @@ uMainWindow::shutdown_terminate_specific(jvxApiString* errloc)
 	theEventLoop.stop();
 	theEventLoop.terminate();
 	involvedComponents.theHost.hFHost->remove_external_interface(
-		reinterpret_cast<jvxHandle*>(static_cast<IjvxEventLoop*>(&theEventLoop)), JVX_INTERFACE_EVENTLOOP);
+		reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxEventLoop*>(&theEventLoop)), JVX_INTERFACE_EVENTLOOP);
 
 	return JVX_NO_ERROR;
 }
@@ -1315,13 +1315,13 @@ uMainWindow::shutdown_deactivate_specific(jvxApiString* errloc)
 	// Better to be done in a better way in the future!!
 	if (theHttpControl)
 	{
-		subWidgets.main.theWidget->inform_inactive(tp, static_cast<IjvxAccessProperties*>(theHttpControl));
+		subWidgets.main.theWidget->inform_inactive(tp, static_cast<AYF::IjvxAccessProperties*>(theHttpControl));
 		theHttpControl->terminate(&httpRef, NULL);
 		delete theHttpControl;
 		theHttpControl = NULL;
 	}
 
-	IjvxConfigurationExtender* cfgExtender = NULL;
+	AYF::IjvxConfigurationExtender* cfgExtender = NULL;
 	jvxErrorType res = involvedComponents.theHost.hFHost->request_hidden_interface(JVX_INTERFACE_CONFIGURATION_EXTENDER, reinterpret_cast<jvxHandle**>(&cfgExtender));
 	if ((res == JVX_NO_ERROR) && cfgExtender)
 	{
@@ -1370,7 +1370,7 @@ uMainWindow::inform_config_read_stop(jvxErrorType resRead, const char* nmfile, j
 }
 
 void
-uMainWindow::get_configuration_specific_ext(jvxCallManagerConfiguration* callConf, IjvxConfigurationExtender* ext)
+uMainWindow::get_configuration_specific_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigurationExtender* ext)
 {
 	jvxValue val;
 	val.assign(auto_connect);
@@ -1381,17 +1381,17 @@ uMainWindow::get_configuration_specific_ext(jvxCallManagerConfiguration* callCon
 }
 
 void
-uMainWindow::get_configuration_specific(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* cfg, jvxConfigData* data)
+uMainWindow::get_configuration_specific(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* cfg, jvxConfigData* data)
 {
 }
 
 void
-uMainWindow::put_configuration_specific(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* cfg, jvxConfigData* data, const char* fName)
+uMainWindow::put_configuration_specific(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* cfg, jvxConfigData* data, const char* fName)
 {
 }
 
 void
-uMainWindow::put_configuration_specific_ext(jvxCallManagerConfiguration* callConf, IjvxConfigurationExtender* ext)
+uMainWindow::put_configuration_specific_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigurationExtender* ext)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxValue val;
@@ -1523,7 +1523,7 @@ uMainWindow::complete_transfer_http(jvxSize uniqueIdGroup, jvxSize uniqueId_ingr
 						webSockRuntime.idWebSock = JVX_SIZE_UNSELECTED;
 
 						resL = httpRef->request_connect_websocket("jvx/host/socket/", &webSockRuntime.theWSId,
-							static_cast<IjvxHttpApi_wsreport*>(this), NULL);
+							static_cast<AYF::IjvxHttpApi_wsreport*>(this), NULL);
 						assert(resL == JVX_NO_ERROR);
 					}
 				}
@@ -2305,7 +2305,7 @@ uMainWindow::request_status()
 {
 	// Directly re-emit the status update request  and avoid any intermediate stuff
 	std::string initCommand = "/jvx/host/system/status?purpose=compact";
-	httpRef->request_transfer_get(initCommand, uIdGroup, JVX_SIZE_UNSELECTED, static_cast<IjvxHttpApi_httpreport*>(this), NULL);
+	httpRef->request_transfer_get(initCommand, uIdGroup, JVX_SIZE_UNSELECTED, static_cast<AYF::IjvxHttpApi_httpreport*>(this), NULL);
 	requestedGets[uIdGroup] = initCommand;
 	uIdGroup++;
 }
@@ -2448,8 +2448,8 @@ uMainWindow::report_connection_error(const char* errorText)
 jvxErrorType
 jvxSyncRemoteHttp::initialize(
 	mainWindow_UiExtension_hostfactory* theMainWidgetL, 
-	IjvxHttpApi* httpRefL,
-	IjvxFactoryHost* hFHostRef)
+	AYF::IjvxHttpApi* httpRefL,
+	AYF::IjvxFactoryHost* hFHostRef)
 {
 	if (myState == JVX_STATE_NONE)
 	{
@@ -2933,7 +2933,7 @@ jvxSyncRemoteHttp::match_new_old_lists(
 						if (elm->second.theHttpControl)
 						{
 							theMainWidget->inform_inactive(elm->second.tp,
-								static_cast<IjvxAccessProperties*>(elm->second.theHttpControl));
+								static_cast<AYF::IjvxAccessProperties*>(elm->second.theHttpControl));
 						}
 						break;
 					default:
@@ -2974,7 +2974,7 @@ jvxSyncRemoteHttp::match_new_old_lists(
 						if (elm->second.theHttpControl)
 						{
 							theMainWidget->inform_active(elm->second.tp,
-								static_cast<IjvxAccessProperties*>(elm->second.theHttpControl));
+								static_cast<AYF::IjvxAccessProperties*>(elm->second.theHttpControl));
 						}
 						break;
 					default:
@@ -3037,7 +3037,7 @@ jvxSyncRemoteHttp::match_new_old_lists(
 						if (elm->second.theHttpControl)
 						{
 							theMainWidget->inform_active(elm->second.tp,
-								static_cast<IjvxAccessProperties*>(elm->second.theHttpControl));
+								static_cast<AYF::IjvxAccessProperties*>(elm->second.theHttpControl));
 						}
 					}
 				}

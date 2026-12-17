@@ -24,7 +24,7 @@ private:
 
 	jvxState theState;
 
-	CjvxProperties* propRef;
+	AYF::CjvxProperties* propRef;
 	std::string propPrefix;
 
 	typedef struct
@@ -53,7 +53,7 @@ public:
 	CjvxMixMatrix();
 	~CjvxMixMatrix();
 
-	virtual JVX_CALLINGCONVENTION jvxErrorType activate(CjvxProperties* theProps, const char* propertyPrefix)override;
+	virtual JVX_CALLINGCONVENTION jvxErrorType activate(AYF::CjvxProperties* theProps, const char* propertyPrefix)override;
 	virtual JVX_CALLINGCONVENTION jvxErrorType deactivate()override;
 
 	virtual JVX_CALLINGCONVENTION jvxErrorType setParameters(jvxSize bSize_param, jvxSize numchansin_param, jvxSize numchansout_param, jvxBool* updateUi)override;
@@ -64,12 +64,12 @@ public:
 		jvxSize offsetStart, jvxBool contentOnly, jvxPropertyCallPurpose callPurpose,
 		jvxBool* updateUi)override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, 
 		const char* filename,
 		jvxInt32 lineno)override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	virtual JVX_CALLINGCONVENTION jvxErrorType start()override;

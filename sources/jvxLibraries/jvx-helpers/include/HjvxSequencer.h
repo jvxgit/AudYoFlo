@@ -3,7 +3,7 @@
 
 #include "jvx.h"
 
-class CjvxSequencerTask: public IjvxSequencerTask
+class CjvxSequencerTask: public AYF::IjvxSequencerTask
 {
 public:
 	class oneStepSequencer
@@ -37,7 +37,7 @@ public:
 	jvxSequencerTaskState my_status = jvxSequencerTaskState::JVX_STATE_SEQUENCER_TASK_WAITING;
 	jvxSequencerQueueType queue_tp = JVX_SEQUENCER_QUEUE_TYPE_NONE;
 
-	IjvxSequencerTask_report* report = nullptr;
+	AYF::IjvxSequencerTask_report* report = nullptr;
 
 	jvxBool is_active = false;
 	jvxBool is_complete = false;
@@ -45,7 +45,7 @@ public:
 
 public:
 	CjvxSequencerTask();
-	void reset(const char* taskname = nullptr, IjvxSequencerTask_report* repArg = nullptr, jvxHandle* privArg = NULL);
+	void reset(const char* taskname = nullptr, AYF::IjvxSequencerTask_report* repArg = nullptr, jvxHandle* privArg = NULL);
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION description_task(jvxApiString* astr) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION number_steps(jvxSize& num, jvxSequencerQueueType tp) override;

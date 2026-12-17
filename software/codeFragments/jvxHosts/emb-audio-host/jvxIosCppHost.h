@@ -21,10 +21,10 @@
 // Callback function to pass data to obj c objects
 typedef jvxErrorType (*callback)(jvxIosBwdReportEvent commandId, void* priv_data, void *context);
 
-class jvxIosCppHost: public IjvxReport, public IjvxReportOnConfig,
-    public JVX_APPHOST_PRODUCT_CLASSNAME, public IjvxSequencer_report
+class jvxIosCppHost: public AYF::IjvxReport, public AYF::IjvxReportOnConfig,
+    public JVX_APPHOST_PRODUCT_CLASSNAME, public AYF::IjvxSequencer_report
 {
-    CjvxCommandLine commLine;
+    AYF::CjvxCommandLine commLine;
     struct
     {
         callback cb_entry;
@@ -37,9 +37,9 @@ class jvxIosCppHost: public IjvxReport, public IjvxReportOnConfig,
 
     struct
     {
-        IjvxObject* hObject;
-        IjvxHost* hHost;
-        IjvxToolsHost* hTools;
+        AYF::IjvxObject* hObject;
+        AYF::IjvxHost* hHost;
+        AYF::IjvxToolsHost* hTools;
         
         std::vector<oneAddedStaticComponent> addedStaticObjects;
 
@@ -48,12 +48,12 @@ class jvxIosCppHost: public IjvxReport, public IjvxReportOnConfig,
     struct
     {
         jvxBool running;
-        IjvxSequencer* theSeq;
+        AYF::IjvxSequencer* theSeq;
         jvxData progress;
     } stateRun;
     
-    CjvxRealtimeViewer viewer_props;
-    CjvxRealtimeViewer viewer_plots;
+    AYF::CjvxRealtimeViewer viewer_props;
+    AYF::CjvxRealtimeViewer viewer_plots;
     
 public:
 
@@ -61,7 +61,7 @@ public:
     
     ~jvxIosCppHost();
     
-    IjvxHost* get_host_ref(){return(theSystemRefs.hHost);};
+    AYF::IjvxHost* get_host_ref(){return(theSystemRefs.hHost);};
         
     // ===================================================================
 
@@ -72,11 +72,11 @@ public:
     
     virtual jvxErrorType JVX_CALLINGCONVENTION report_simple_text_message(const char* txt, jvxReportPriority prio)override;
 
-    virtual jvxErrorType JVX_CALLINGCONVENTION report_internals_have_changed(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+    virtual jvxErrorType JVX_CALLINGCONVENTION report_internals_have_changed(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
                                                                              jvxPropertyCategoryType cat, jvxSize propId, bool onlyContent, const jvxComponentIdentification& tpTo,
                                                                              jvxPropertyCallPurpose callpurpose = JVX_PROPERTY_CALL_PURPOSE_NONE_SPECIFIC)override;
 
-    virtual jvxErrorType JVX_CALLINGCONVENTION report_take_over_property(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+    virtual jvxErrorType JVX_CALLINGCONVENTION report_take_over_property(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
                                                                          jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent,
                                                                          jvxPropertyCategoryType cat, jvxSize propId, const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose callpurpose = JVX_PROPERTY_CALL_PURPOSE_NONE_SPECIFIC)override;
 
@@ -113,11 +113,11 @@ public:
     
     jvxErrorType configureFromFile(const char* fName_config);
     
-    jvxErrorType rtv_get_configuration(IjvxConfigProcessor* theReader, jvxHandle* ir, jvxFlagTag flagtag, IjvxHost* theHost, 
-		CjvxRealtimeViewer& theViewer, jvxRealtimeViewerType configurationType);
+    jvxErrorType rtv_get_configuration(AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, jvxFlagTag flagtag, AYF::IjvxHost* theHost, 
+		AYF::CjvxRealtimeViewer& theViewer, AYF::jvxRealtimeViewerType configurationType);
     
-    jvxErrorType rtv_put_configuration(IjvxConfigProcessor* theReader, jvxHandle* ir, jvxFlagTag flagtag, IjvxHost* theHost, const char* fName, 
-		int lineno, std::vector<std::string>& warnings, CjvxRealtimeViewer& theViewer, jvxRealtimeViewerType configurationType);
+    jvxErrorType rtv_put_configuration(AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, jvxFlagTag flagtag, AYF::IjvxHost* theHost, const char* fName, 
+		int lineno, std::vector<std::string>& warnings, AYF::CjvxRealtimeViewer& theViewer, AYF::jvxRealtimeViewerType configurationType);
     
     jvxErrorType configurationToFile(const char* fName_config);
     

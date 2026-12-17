@@ -3,6 +3,8 @@
 
 #include "jvx-helpers.h"
 
+namespace AYF {
+
 class onePropertyPoolMember
 {
 public:
@@ -58,11 +60,13 @@ public:
 	// ===========================================================================================
 
 	jvxErrorType _report_property_changed(
-		IjvxHost* host, jvxSize propId,
+		AYF::IjvxHost* host, jvxSize propId,
 		jvxPropertyCategoryType category, jvxBool contentOnly,
 		jvxSize offsetStart, jvxSize numElements, 
 		jvxComponentIdentification tpOrigin);
 
 };
 
+
+} // namespace AYF
 #endif

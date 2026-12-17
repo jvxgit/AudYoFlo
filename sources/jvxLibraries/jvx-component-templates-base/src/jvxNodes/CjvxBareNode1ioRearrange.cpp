@@ -1,5 +1,7 @@
 #include "jvxNodes/CjvxBareNode1ioRearrange.h"
 
+namespace AYF {
+
 CjvxBareNode1ioRearrange::CjvxBareNode1ioRearrange(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 	CjvxBareNode1io(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
@@ -118,7 +120,7 @@ CjvxBareNode1ioRearrange::transfer_backward_ocon(jvxLinkDataTransferType tp, jvx
 
 			// There is only room to negotiate 
 			res = neg_output._negotiate_transfer_backward_ocon(ld,
-				&_common_set_ocon.theData_out, static_cast<IjvxObject*>(this), nullptr
+				&_common_set_ocon.theData_out, static_cast<AYF::IjvxObject*>(this), nullptr
 				JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 			if (res == JVX_NO_ERROR)
 			{
@@ -133,7 +135,7 @@ CjvxBareNode1ioRearrange::transfer_backward_ocon(jvxLinkDataTransferType tp, jvx
 			// If we are at this point, ld which may not be changed will hold outdated information!!
 			/*
 			res = neg_output._negotiate_transfer_backward_ocon(ld,
-				&_common_set_ocon.theData_out, static_cast<IjvxObject*>(this), nullptr
+				&_common_set_ocon.theData_out, static_cast<AYF::IjvxObject*>(this), nullptr
 				JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 			if (res == JVX_NO_ERROR)
 			{
@@ -226,3 +228,5 @@ CjvxBareNode1ioRearrange::from_input_to_output()
 	// Copy output properties from input properties
 	update_output_params_from_input_params();
 }
+
+} // namespace AYF

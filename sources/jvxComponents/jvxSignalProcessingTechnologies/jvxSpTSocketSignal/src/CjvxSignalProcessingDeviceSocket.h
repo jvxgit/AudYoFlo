@@ -15,7 +15,7 @@ class CjvxSignalProcessingTechnologySocket;
 // ======================================================================
 
 class CjvxSignalProcessingDeviceSocket : 
-	public CjvxFullMasterDevice, 
+	public AYF::CjvxFullMasterDevice, 
 	//public IjvxSocketsConnection_report,
 	public IjvxAudioSocketsStateMachine_common,
 	public CjvxSignalProcessingDeviceSocket_genpcg

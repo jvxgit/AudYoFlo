@@ -12,7 +12,7 @@ public:
 	
 	integerProperties(jvxComponentIdentification tp, jvxSize idx, jvxPropertyCategoryType category, jvxUInt64 allowStateMask, 
 		 jvxUInt64 allowThreadingMask, jvxDataFormat format, jvxSize num, jvxPropertyAccessType accessType, jvxPropertyDecoderHintType decTp,
-		jvxSize handleIdx, IjvxProperties* theProps, IjvxObject* theObj);
+		jvxSize handleIdx, AYF::IjvxProperties* theProps, AYF::IjvxObject* theObj);
 
 	void init();
 	void updateWindow();

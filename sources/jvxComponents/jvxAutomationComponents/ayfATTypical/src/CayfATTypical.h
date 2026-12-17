@@ -11,8 +11,8 @@
 #include "pcg_exports_automation.h"
 
 class CayfATTypical : public CjvxAutomationReportConnect,
-	public IjvxProperties, public CjvxProperties, 
-	public IjvxConfiguration,
+	public AYF::IjvxProperties, public AYF::CjvxProperties, 
+	public AYF::IjvxConfiguration,
 	public genATTypical
 {
 protected:
@@ -22,7 +22,7 @@ public:
 	CayfATTypical(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE);
 	~CayfATTypical();
 
-	jvxErrorType select(IjvxObject* owner) override;
+	jvxErrorType select(AYF::IjvxObject* owner) override;
 	jvxErrorType unselect() override;
 
 	jvxErrorType activate() override;
@@ -39,11 +39,11 @@ public:
 	// =======================================================================
 	jvxErrorType report_connection_factory_to_be_added(
 		jvxComponentIdentification tp_activated,
-		IjvxConnectorFactory* toadd) override;
+		AYF::IjvxConnectorFactory* toadd) override;
 
 	jvxErrorType report_connection_factory_removed(
 		jvxComponentIdentification tp_activated,
-		IjvxConnectorFactory* toremove) override;
+		AYF::IjvxConnectorFactory* toremove) override;
 
 	//! We define this member function to catch the moment when all configuration has been done! Then, we will try to re-connect
 	jvxErrorType request_command(const CjvxReportCommandRequest& request) override;
@@ -58,14 +58,14 @@ public:
 	jvxErrorType request_hidden_interface(jvxInterfaceType tp, jvxHandle** hdl)override;
 	jvxErrorType return_hidden_interface(jvxInterfaceType tp, jvxHandle* hdl)override;
 
-	jvxErrorType put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor,
+	jvxErrorType put_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename = "", jvxInt32 lineno = -1) override;
 
 	jvxErrorType get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
 
 	// ===========================================================================================
-	jvxErrorType prepareAudioTechnologyOnStateSwitch(jvxStateSwitch ss, IjvxProperties* theProp, const std::string& lookforAudioTechWC);
+	jvxErrorType prepareAudioTechnologyOnStateSwitch(jvxStateSwitch ss, AYF::IjvxProperties* theProp, const std::string& lookforAudioTechWC);
 
 };
 

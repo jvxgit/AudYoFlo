@@ -66,8 +66,8 @@ class jvx_menu_host_bridge_components : public QObject, public IjvxQtMenuCompone
 	std::map<jvxComponentType, oneSetMenuItems> theMenuItems;
 
 	configureHost_features* host_features_ref;
-	IjvxHost* hHost_ref;
-	IjvxToolsHost* hTools_ref;
+	AYF::IjvxHost* hHost_ref;
+	AYF::IjvxToolsHost* hTools_ref;
 	QMenu* menuConfiguration_ref;
 	jvxComponentIdentification* tpAll_ref;
 	jvxComponentIdentification tpAllNext[JVX_COMPONENT_ALL_LIMIT];
@@ -84,8 +84,8 @@ public:
 	~jvx_menu_host_bridge_components();
 
 	virtual void createMenues(configureHost_features* host_features_arg,
-		IjvxHost* hHost_arg,
-		IjvxToolsHost* hTools_arg,
+		AYF::IjvxHost* hHost_arg,
+		AYF::IjvxToolsHost* hTools_arg,
 		QMenu* menuConfiguration_arg,
 		jvxComponentIdentification* tpAll_arg,
 		jvxBool* skipStateSelected_arg,

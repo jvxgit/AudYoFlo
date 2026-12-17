@@ -22,11 +22,11 @@
  * Constructor: Set all into uninitialized.
  *///===================================================
 CjvxSimpleDotfuscation::CjvxSimpleDotfuscation(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_CRYPT);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxCrypt*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxCrypt*>(this));
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 }
 
@@ -34,10 +34,10 @@ CjvxSimpleDotfuscation::CjvxSimpleDotfuscation(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_D
  * Initialize the file writer module, that is set the size for the buffer.
  *///=======================================================================
 jvxErrorType
-CjvxSimpleDotfuscation::initialize(IjvxHiddenInterface* theHost)
+CjvxSimpleDotfuscation::initialize(AYF::IjvxHiddenInterface* theHost)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	res = CjvxObject::_initialize(theHost);
+	res = AYF::CjvxObject::_initialize(theHost);
 	if(res == JVX_NO_ERROR)
 	{
 		

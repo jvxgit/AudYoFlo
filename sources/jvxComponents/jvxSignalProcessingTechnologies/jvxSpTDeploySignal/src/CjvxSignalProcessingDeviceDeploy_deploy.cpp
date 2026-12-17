@@ -34,7 +34,7 @@ CjvxSignalProcessingDeviceDeploy::setInputParameters(jvxLinkDataDescriptor_con_p
 
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSize processId = JVX_SIZE_UNSELECTED;
-	IjvxDataConnectionCommon* dataConn = NULL;
+	AYF::IjvxDataConnectionCommon* dataConn = NULL;
 
 	inputParams = *params;
 

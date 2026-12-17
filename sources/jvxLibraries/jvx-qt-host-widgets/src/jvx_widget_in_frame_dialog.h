@@ -5,17 +5,17 @@
 #include "jvx.h"
 #include "IjvxQtWidgetFrameDialog.h"
 
-class jvx_widget_in_frame_dialog: public QDialog, public Ui::WidgetInFrameDialog, public IjvxQtWidgetFrameDialog
+class jvx_widget_in_frame_dialog: public QDialog, public Ui::WidgetInFrameDialog, public AYF::IjvxQtWidgetFrameDialog
 {
-	IjvxQtSpecificWidget_report* bwdReport;
+	AYF::IjvxQtSpecificWidget_report* bwdReport;
 	Q_OBJECT
 protected:
 	virtual void closeEvent(QCloseEvent * event)override;
 public:
 	jvx_widget_in_frame_dialog(QWidget* parent);
 	~jvx_widget_in_frame_dialog();
-	virtual void init(IjvxQtSpecificWidget_report* bwd) override;
-	virtual void reset_bwd_reference(IjvxQtSpecificWidget_report* bwdRep)override;
+	virtual void init(AYF::IjvxQtSpecificWidget_report* bwd) override;
+	virtual void reset_bwd_reference(AYF::IjvxQtSpecificWidget_report* bwdRep)override;
 	virtual void attachWidget(QWidget* theWidget) override;
 	virtual void detachWidget(QWidget* theWidget) override;
 	virtual void getMyQDialog(QDialog** retWidget, jvxSize id = 0)override;

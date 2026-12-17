@@ -35,7 +35,7 @@ CjvxIntegrateWaveGenerators::~CjvxIntegrateWaveGenerators()
 }
 
 jvxErrorType
-CjvxIntegrateWaveGenerators::activate(CjvxProperties* theProps, const char* prefix)
+CjvxIntegrateWaveGenerators::activate(AYF::CjvxProperties* theProps, const char* prefix)
 {
 	this->propRef = theProps;
 	this->propPrefix = prefix;
@@ -775,7 +775,7 @@ CjvxIntegrateWaveGenerators::classifyPropertySetType(jvxBool& setAsync, jvxBool&
 }
 
 jvxErrorType
-CjvxIntegrateWaveGenerators::put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxIntegrateWaveGenerators::put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 								     jvxHandle* sectionToContainAllSubsectionsForMe, 
 								     const char* filename, jvxInt32 lineno)
 {
@@ -835,7 +835,7 @@ CjvxIntegrateWaveGenerators::put_configuration(jvxCallManagerConfiguration* call
 }
 
 jvxErrorType
-CjvxIntegrateWaveGenerators::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxIntegrateWaveGenerators::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 								     jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxSize i;

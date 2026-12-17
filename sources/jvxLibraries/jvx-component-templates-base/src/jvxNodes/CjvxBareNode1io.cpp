@@ -4,6 +4,8 @@
 #define JVX_NODE_TYPE_SPECIFIER_TYPE_DEFAULT JVX_COMPONENT_AUDIO_NODE
 #define JVX_NODE_TYPE_SPECIFIER_DESCRIPTOR_DEFAULT "signal_processing_node/audio_node"
 
+namespace AYF {
+
 CjvxBareNode1io::CjvxBareNode1io(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	CjvxNodeBase1io(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
@@ -398,7 +400,7 @@ CjvxBareNode1io::prepare_autostart()
 		{
 			if (_common_set_node_base_1io.involveStateSwitchHost)
 			{
-				IjvxHost* hh = reqInterface<IjvxHost>(_common_set_min.theHostRef);
+				AYF::IjvxHost* hh = reqInterface<AYF::IjvxHost>(_common_set_min.theHostRef);
 				if (hh)
 				{
 					hh->switch_state_component(_common_set.theComponentType, JVX_STATE_SWITCH_PREPARE);
@@ -427,7 +429,7 @@ CjvxBareNode1io::postprocess_autostart()
 		{
 			if (_common_set_node_base_1io.involveStateSwitchHost)
 			{
-				IjvxHost* hh = reqInterface<IjvxHost>(_common_set_min.theHostRef);
+				AYF::IjvxHost* hh = reqInterface<AYF::IjvxHost>(_common_set_min.theHostRef);
 				if (hh)
 				{
 					hh->switch_state_component(_common_set.theComponentType, JVX_STATE_SWITCH_POSTPROCESS);
@@ -457,7 +459,7 @@ CjvxBareNode1io::start_autostart()
 		{
 			if (_common_set_node_base_1io.involveStateSwitchHost)
 			{
-				IjvxHost* hh = reqInterface<IjvxHost>(_common_set_min.theHostRef);
+				AYF::IjvxHost* hh = reqInterface<AYF::IjvxHost>(_common_set_min.theHostRef);
 				if (hh)
 				{
 					hh->switch_state_component(_common_set.theComponentType, JVX_STATE_SWITCH_START);
@@ -486,7 +488,7 @@ CjvxBareNode1io::stop_autostart()
 		{
 			if (_common_set_node_base_1io.involveStateSwitchHost)
 			{
-				IjvxHost* hh = reqInterface<IjvxHost>(_common_set_min.theHostRef);
+				AYF::IjvxHost* hh = reqInterface<AYF::IjvxHost>(_common_set_min.theHostRef);
 				if (hh)
 				{
 					hh->switch_state_component(_common_set.theComponentType, JVX_STATE_SWITCH_STOP);
@@ -528,3 +530,5 @@ bool CjvxBareNode1io::check_positive_zero_copy()
 		(_common_set_ocon.theData_out.con_params.rate == node_inout._common_set_node_params_a_1io.samplerate) &&
 		(_common_set_ocon.theData_out.con_params.number_channels == node_inout._common_set_node_params_a_1io.number_channels));
 }
+
+} // namespace AYF

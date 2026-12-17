@@ -26,7 +26,7 @@ mainCentral_hostfactory::mainCentral_hostfactory(QWidget* parent): QWidget(paren
 
 // #################################################################
 void
-mainCentral_hostfactory::init_submodule(IjvxFactoryHost* theHost)
+mainCentral_hostfactory::init_submodule(AYF::IjvxFactoryHost* theHost)
 {
 	jvxSize i,j;
 	theHostRef = theHost;
@@ -51,7 +51,7 @@ mainCentral_hostfactory::terminate_submodule( )
 }
 
 void
-mainCentral_hostfactory::init_extend_specific_widgets(IjvxMainWindowControl* ctrl, IjvxQtSpecificWidget_report* rep_spec_widgets)
+mainCentral_hostfactory::init_extend_specific_widgets(AYF::IjvxMainWindowControl* ctrl, AYF::IjvxQtSpecificWidget_report* rep_spec_widgets)
 {
 	mwCtrlRef = ctrl;
 }
@@ -63,23 +63,23 @@ mainCentral_hostfactory::terminate_extend_specific_widgets()
 }
 
 void
-mainCentral_hostfactory::inform_select(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)
+mainCentral_hostfactory::inform_select(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)
 {
 }
 
 
 void 
-mainCentral_hostfactory::inform_active(const jvxComponentIdentification& tp, IjvxAccessProperties* propRef)
+mainCentral_hostfactory::inform_active(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* propRef)
 {
 }
 
 void
-mainCentral_hostfactory::inform_inactive(const jvxComponentIdentification& tp, IjvxAccessProperties* propRef)
+mainCentral_hostfactory::inform_inactive(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* propRef)
 {
 }
 
 void
-mainCentral_hostfactory::inform_unselect(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)
+mainCentral_hostfactory::inform_unselect(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)
 {
 }
 
@@ -208,7 +208,7 @@ mainCentral_hostfactory::inform_request_shutdown(jvxBool* requestHandled)
 
 void
 mainCentral_hostfactory::inform_internals_have_changed(const jvxComponentIdentification& tp,
-	IjvxObject* theObj,
+	AYF::IjvxObject* theObj,
 	jvxPropertyCategoryType cat,
 	jvxSize propId,
 	bool onlyContent,

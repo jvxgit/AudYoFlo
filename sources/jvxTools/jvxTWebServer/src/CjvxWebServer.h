@@ -19,12 +19,12 @@ private:
 
 	std::string reg_expression_cb;
 	jvxSize reg_id;
-	IjvxWebServerCo_report* theReport;
+	AYF::IjvxWebServerCo_report* theReport;
 	jvxCBitField purp_cb;
 
 public:
 
-	jvxOneCallbackEndpoint(std::string reg_expr, jvxSize id, IjvxWebServerCo_report* rep, jvxCBitField purp)
+	jvxOneCallbackEndpoint(std::string reg_expr, jvxSize id, AYF::IjvxWebServerCo_report* rep, jvxCBitField purp)
 	{
 		reg_expression_cb = reg_expr;
 		reg_id = id;
@@ -133,11 +133,11 @@ private:
 
 	std::string reg_expression_cb;
 	jvxSize reg_id;
-	IjvxWebServerWs_report* theReport;
+	AYF::IjvxWebServerWs_report* theReport;
 	jvxCBitField purp_cb;
 public:
 
-	jvxOneWsCallbackEndpoint(std::string reg_expr, jvxSize id, IjvxWebServerWs_report* rep, jvxCBitField purp)
+	jvxOneWsCallbackEndpoint(std::string reg_expr, jvxSize id, AYF::IjvxWebServerWs_report* rep, jvxCBitField purp)
 	{
 		reg_expression_cb = reg_expr;
 		reg_id = id;
@@ -221,7 +221,7 @@ public:
 
 // ==============================================================================================
 
-class CjvxWebServer: public IjvxWebServer, public IjvxProperties, public CjvxObject, public CjvxProperties, public genWebserver
+class CjvxWebServer: public AYF::IjvxWebServer, public AYF::IjvxProperties, public AYF::CjvxObject, public AYF::CjvxProperties, public genWebserver
 {
 private:
 	std::vector<jvxOneCallbackEndpoint*> coendpoints; 
@@ -241,11 +241,11 @@ public:
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION register_co_handler(jvxSize* unique_handler_id, 
 									jvxCBitField purp, jvxHandle* identification, 									
-									IjvxWebServerCo_report* bwd) override;
+									AYF::IjvxWebServerCo_report* bwd) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION register_ws_handler(jvxSize* unique_handler_id,
 		jvxCBitField purp, jvxHandle* identification,
-		IjvxWebServerWs_report* bwd) override;
+		AYF::IjvxWebServerWs_report* bwd) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION in_connect_request_specifiers(jvxHandle* server, jvxHandle* conn,
 		jvxApiString* request_uri_on_return, jvxApiString* query_on_return,

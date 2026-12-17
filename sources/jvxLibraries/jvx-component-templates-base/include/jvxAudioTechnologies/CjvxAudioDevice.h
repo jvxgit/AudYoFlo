@@ -8,10 +8,12 @@
 #include "pcg_CjvxAudioDevice_pcg.h"
 // #include "pcg_CjvxDeviceCaps_pcg.h"
 
+namespace AYF {
+
 class CjvxAudioDevice: public CjvxSimpleMasterDevice,
-	public IjvxProperties, public CjvxProperties,
-	public IjvxSequencerControl, public CjvxSequencerControl,
-	public IjvxConfiguration,
+	public AYF::IjvxProperties, public CjvxProperties,
+	public AYF::IjvxSequencerControl, public CjvxSequencerControl,
+	public AYF::IjvxConfiguration,
 	public CjvxAudioDevice_genpcg
 	//public CjvxDeviceCaps_genpcg
 {
@@ -53,7 +55,7 @@ public:
 #undef JVX_STATE_MACHINE_DEFINE_READY
 #undef JVX_STATE_MACHINE_DEFINE_STARTSTOP
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* owner)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* owner)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION unselect()override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION activate()override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION prepare()override;
@@ -85,16 +87,16 @@ public:
 
 
 	// =======================================================================
-	// Interface IjvxConfiguration
+	// Interface AYF::IjvxConfiguration
 	// =======================================================================
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename = "",
 		jvxInt32 lineno = -1)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan, 
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections)override;
 	// =====================================================================
 	// =====================================================================
@@ -159,4 +161,6 @@ public:
 
 };
 
+
+} // namespace AYF
 #endif

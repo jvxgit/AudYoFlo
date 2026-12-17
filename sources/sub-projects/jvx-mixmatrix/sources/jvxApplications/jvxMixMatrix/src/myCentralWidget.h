@@ -31,8 +31,8 @@ private:
 	IjvxQtMixMatrixWidget* myWidgetMixMatrix;
 	QWidget* theQWidget;
 
-	IjvxAccessProperties* thePropRef_algo;
-	IjvxAccessProperties* thePropRef_dev;
+	AYF::IjvxAccessProperties* thePropRef_algo;
+	AYF::IjvxAccessProperties* thePropRef_dev;
 
 public:
 
@@ -44,15 +44,15 @@ public:
 		thePropRef_dev = NULL;
 	};
 	~myCentralWidget(){};
-	virtual void init_submodule(IjvxHost* theHost) override;
+	virtual void init_submodule(AYF::IjvxHost* theHost) override;
 
 	virtual void inform_update_window(jvxCBitField prio = (jvxCBitField)1 << JVX_REPORT_REQUEST_UPDATE_WINDOW_SHIFT)override;
 
 	virtual void inform_update_window_periodic()override;
 
-	virtual void inform_active(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)override;
+	virtual void inform_active(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)override;
 
-	virtual void inform_inactive(const jvxComponentIdentification& tp, IjvxAccessProperties* propRef)override;
+	virtual void inform_inactive(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* propRef)override;
 
 	// ====================================================================
 

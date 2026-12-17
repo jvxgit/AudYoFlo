@@ -1,7 +1,7 @@
 #include "CjvxHrtfDispenser.h"
 
 CjvxHrtfDispenser::CjvxHrtfDispenser(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxNodeBase(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxNodeBase(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	
 }
@@ -9,9 +9,9 @@ CjvxHrtfDispenser::CjvxHrtfDispenser(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 // ===============================================================================================
 
 jvxErrorType
-CjvxHrtfDispenser::select(IjvxObject* owner)
+CjvxHrtfDispenser::select(AYF::IjvxObject* owner)
 {
-	jvxErrorType res = CjvxNodeBase::select(owner);
+	jvxErrorType res = AYF::CjvxNodeBase::select(owner);
 	if (res == JVX_NO_ERROR)
 	{
 		genHrtfDispenser_node::init__binaural_rendering_select();
@@ -23,12 +23,12 @@ CjvxHrtfDispenser::select(IjvxObject* owner)
 jvxErrorType
 CjvxHrtfDispenser::unselect()
 {
-	jvxErrorType res = CjvxNodeBase::_pre_check_unselect();
+	jvxErrorType res = AYF::CjvxNodeBase::_pre_check_unselect();
 	if (res == JVX_NO_ERROR)
 	{
 		genHrtfDispenser_node::unregister__binaural_rendering_select(this);
 		genHrtfDispenser_node::deallocate__binaural_rendering_select();
-		res = CjvxNodeBase::unselect();
+		res = AYF::CjvxNodeBase::unselect();
 	}
 	return res;
 }
@@ -39,7 +39,7 @@ jvxErrorType
 CjvxHrtfDispenser::activate()
 {
 	jvxSize i;
-	jvxErrorType res = CjvxNodeBase::activate();
+	jvxErrorType res = AYF::CjvxNodeBase::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		genHrtfDispenser_node::init__binaural_rendering_active();
@@ -53,11 +53,11 @@ CjvxHrtfDispenser::activate()
 		genHrtfDispenser_node::register_callbacks(this, select_hrtf_slot,  select_sofa_file, this);
 
 		// Install property extender interface to this
-		genHrtfDispenser_node::extend_if.ex_interface.ptr = static_cast<IjvxPropertyExtender*>(this);
+		genHrtfDispenser_node::extend_if.ex_interface.ptr = static_cast<AYF::IjvxPropertyExtender*>(this);
 
 		jvxSize idxSlot = jvx_bitfieldSelection2Id(genHrtfDispenser_node::binaural_rendering_select.slot_definition);
 
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_AND_WRITE_CONTENT, genHrtfDispenser_node::binaural_rendering_select.slot_definition);
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_AND_WRITE_CONTENT, genHrtfDispenser_node::binaural_rendering_select.slot_definition);
 		jvxSize num = genHrtfDispenser_node::binaural_rendering_select.slot_definition.value.entries.size();
 		if (num == 0)
 		{
@@ -110,7 +110,7 @@ CjvxHrtfDispenser::activate()
 		jvx_bitZSet(genHrtfDispenser_node::binaural_rendering_active.select_sofa_db.value.selection(0), selDatabase);
 
 		genHrtfDispenser_node::binaural_rendering_active.select_sofa_db.value.resize(genHrtfDispenser_node::binaural_rendering_select.slot_definition.value.entries.size());
-		CjvxProperties::_update_property_size(genHrtfDispenser_node::binaural_rendering_active.select_sofa_db.value.num, 
+		AYF::CjvxProperties::_update_property_size(genHrtfDispenser_node::binaural_rendering_active.select_sofa_db.value.num, 
 			genHrtfDispenser_node::binaural_rendering_active.select_sofa_db.category, genHrtfDispenser_node::binaural_rendering_active.select_sofa_db.globalIdx, false);
 		structToProperty();
 	}
@@ -120,13 +120,13 @@ CjvxHrtfDispenser::activate()
 jvxErrorType 
 CjvxHrtfDispenser::deactivate()
 {
-	jvxErrorType res = CjvxNodeBase::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxNodeBase::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
 		theDispenser->stop();
 		genHrtfDispenser_node::binaural_rendering_active.select_sofa_db.value.entries.clear();
 
-		CjvxProperties::_undo_update_property_access_type(genHrtfDispenser_node::binaural_rendering_select.slot_definition);
+		AYF::CjvxProperties::_undo_update_property_access_type(genHrtfDispenser_node::binaural_rendering_select.slot_definition);
 
 		genHrtfDispenser_node::unregister_callbacks(this);
 		genHrtfDispenser_node::unregister__extend_if(this);
@@ -135,7 +135,7 @@ CjvxHrtfDispenser::deactivate()
 		genHrtfDispenser_node::unregister__binaural_rendering_active(this);
 		genHrtfDispenser_node::deallocate__binaural_rendering_active();
 		
-		res = CjvxNodeBase::deactivate();
+		res = AYF::CjvxNodeBase::deactivate();
 	}
 	return res;
 }
@@ -161,7 +161,7 @@ CjvxHrtfDispenser::prop_extender_specialization(jvxHandle** prop_extender, jvxPr
 	switch (tp)
 	{
 	case jvxPropertyExtenderType::JVX_PROPERTY_EXTENDER_HRTF_DISPENSER:
-		JVX_PTR_SAFE_ASSIGN(prop_extender, reinterpret_cast<jvxHandle*>(static_cast<IjvxPropertyExtenderHrtfDispenser*>(theDispenser)));
+		JVX_PTR_SAFE_ASSIGN(prop_extender, reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxPropertyExtenderHrtfDispenser*>(theDispenser)));
 		return JVX_NO_ERROR;
 	default:
 		break;
@@ -172,13 +172,13 @@ CjvxHrtfDispenser::prop_extender_specialization(jvxHandle** prop_extender, jvxPr
 jvxErrorType 
 CjvxHrtfDispenser::put_configuration(
 	jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename,
 	jvxInt32 lineno)
 {
 	jvxSize i, j;
-	jvxErrorType res = CjvxNodeBase::put_configuration(
+	jvxErrorType res = AYF::CjvxNodeBase::put_configuration(
 		callMan, processor,
 		sectionToContainAllSubsectionsForMe, filename, lineno);
 	if (res == JVX_NO_ERROR)
@@ -280,11 +280,11 @@ CjvxHrtfDispenser::put_configuration(
 jvxErrorType 
 CjvxHrtfDispenser::get_configuration(
 	jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxSize i;
-	jvxErrorType res = CjvxNodeBase::get_configuration(
+	jvxErrorType res = AYF::CjvxNodeBase::get_configuration(
 		callMan, processor, sectionWhereToAddAllSubsections);
 	if (res == JVX_NO_ERROR)
 	{

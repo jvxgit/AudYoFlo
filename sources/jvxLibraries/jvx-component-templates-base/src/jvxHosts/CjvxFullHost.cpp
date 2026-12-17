@@ -11,6 +11,8 @@
 /**
  * Check entries in list to detect existing entries
  */
+namespace AYF {
+
 static bool
 isInList(std::vector<std::string> lst, std::string entry)
 {
@@ -33,14 +35,14 @@ isInList(std::vector<std::string> lst, std::string entry)
  * Constructor: Only those commands required on this class derivation level.
  */
 CjvxFullHost::CjvxFullHost(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-	CjvxComConHostTpl< CjvxInterfaceHostTplConnections<IjvxHost, CjvxComponentHostTools>>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	CjvxComConHostTpl< CjvxInterfaceHostTplConnections<AYF::IjvxHost, CjvxComponentHostTools>>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.tp = JVX_COMPONENT_HOST;
 	_common_set.theComponentType.slotid = JVX_SIZE_UNSELECTED;
 	_common_set.theComponentType.slotsubid = JVX_SIZE_UNSELECTED;
 
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxHost*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxHost*>(this));
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 	_common_set_host.reportOnConfig = NULL;
 	_common_set_host.reportUnit = NULL;
@@ -50,7 +52,7 @@ CjvxFullHost::CjvxFullHost(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 	myUniqueIdSelf = 1;
 	hostUniqueId = myUniqueIdSelf + 1;
 
-	_common_set.theInterfaceFactory = static_cast<IjvxInterfaceFactory*>(this);
+	_common_set.theInterfaceFactory = static_cast<AYF::IjvxInterfaceFactory*>(this);
 
 	this->_set_unique_descriptor("main host");
 
@@ -58,10 +60,10 @@ CjvxFullHost::CjvxFullHost(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 	// ===========================================================================
 	// Create these reference to drive the mixin classes corectly
 	// ===========================================================================
-	datConns = static_cast<IjvxDataConnections*>(this);
-	uIdInst = static_cast<IjvxUniqueId*>(this);
-	hIfRef = static_cast<IjvxHiddenInterface*>(this);
-	myObjectRef_ = static_cast<IjvxObject*>(this);
+	datConns = static_cast<AYF::IjvxDataConnections*>(this);
+	uIdInst = static_cast<AYF::IjvxUniqueId*>(this);
+	hIfRef = static_cast<AYF::IjvxHiddenInterface*>(this);
+	myObjectRef_ = static_cast<AYF::IjvxObject*>(this);
 	loggerRef = static_cast<CjvxObjectLog*>(this);
 	// ===========================================================================
 
@@ -88,12 +90,12 @@ CjvxFullHost::~CjvxFullHost()
  * Initialize the current component
  */
 jvxErrorType
-CjvxFullHost::initialize(IjvxHiddenInterface* theOtherhost)
+CjvxFullHost::initialize(AYF::IjvxHiddenInterface* theOtherhost)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	if (theOtherhost == NULL)
 	{
-		theOtherhost = static_cast<IjvxHiddenInterface*>(this);
+		theOtherhost = static_cast<AYF::IjvxHiddenInterface*>(this);
 	}
 	else
 	{
@@ -112,7 +114,7 @@ CjvxFullHost::initialize(IjvxHiddenInterface* theOtherhost)
 }
 
 jvxErrorType
-CjvxFullHost::select(IjvxObject* theOwner)
+CjvxFullHost::select(AYF::IjvxObject* theOwner)
 {
 	jvxErrorType res = _select(theOwner);
 	if (res == JVX_NO_ERROR)
@@ -148,7 +150,7 @@ CjvxFullHost::add_self_reference()
 	// All other components
 	jvxOneComponentModule elm;
 
-	elm.theObj_single = static_cast<IjvxObject*>(this);
+	elm.theObj_single = static_cast<AYF::IjvxObject*>(this);
 	elm.common.isExternalComponent = true;
 	elm.common.id = (jvxSize)_common_set_host.otherComponents.availableOtherComponents.size();
 	elm.common.linkage.dllPath = "NONE";
@@ -170,7 +172,7 @@ CjvxFullHost::remove_self_reference()
 	auto elm = _common_set_host.otherComponents.availableOtherComponents.begin();
 	for (; elm != _common_set_host.otherComponents.availableOtherComponents.end(); elm++)
 	{
-		if (elm->theObj_single == static_cast<IjvxObject*>(this))
+		if (elm->theObj_single == static_cast<AYF::IjvxObject*>(this))
 		{
 			_common_set_host.otherComponents.availableOtherComponents.erase(elm);
 			break;
@@ -231,7 +233,7 @@ CjvxFullHost::activate()
 		{
 			if (_common_set_host.otherComponents.availableOtherComponents[i].theGlob_single)
 			{
-				_common_set_host.otherComponents.availableOtherComponents[i].theGlob_single->single_instance_post_bootup(static_cast<IjvxHiddenInterface*>(this));
+				_common_set_host.otherComponents.availableOtherComponents[i].theGlob_single->single_instance_post_bootup(static_cast<AYF::IjvxHiddenInterface*>(this));
 			}
 		}
 
@@ -258,7 +260,7 @@ CjvxFullHost::activate()
 				std::cout << " --> Log output cout = " << CjvxHost_genpcg::properties_selected.textLog_dbgCout.value << std::endl;
 
 				embLog.jvxrtst_bkp.theTextLogger_hdl->initialize(
-					static_cast<IjvxHiddenInterface*>(this),
+					static_cast<AYF::IjvxHiddenInterface*>(this),
 					CjvxHost_genpcg::properties_selected.textLog_filename.value.c_str(),
 					CjvxHost_genpcg::properties_selected.textLog_sizeInternBufferFile.value,
 					CjvxHost_genpcg::properties_selected.textLog_sizeTransferFile.value,
@@ -534,15 +536,15 @@ CjvxHost::set_external_widget_host(jvxHandle* theWidgetHost, jvxWidgetHostType w
 */
 
 // ====================================================================
-// Member functions: IjvxHiddenInterface
+// Member functions: AYF::IjvxHiddenInterface
 // ====================================================================
 
 jvxErrorType
-CjvxFullHost::object_hidden_interface(IjvxObject** objRef)
+CjvxFullHost::object_hidden_interface(AYF::IjvxObject** objRef)
 {
 	if (objRef)
 	{
-		*objRef = static_cast<IjvxObject*>(this);
+		*objRef = static_cast<AYF::IjvxObject*>(this);
 	}
 	return JVX_NO_ERROR;
 }
@@ -558,34 +560,34 @@ CjvxFullHost::request_hidden_interface(jvxInterfaceType tp, jvxHandle** hdl)
 		case JVX_INTERFACE_PROPERTY_ATTACH:
 			if (hdl)
 			{
-				*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxPropertyAttach*>(this));
+				*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxPropertyAttach*>(this));
 			}
 			return(JVX_NO_ERROR);
 
 		case JVX_INTERFACE_SEQUENCER:
 			if (hdl)
 			{
-				*hdl = static_cast<IjvxSequencer*>(this);
+				*hdl = static_cast<AYF::IjvxSequencer*>(this);
 			}
 			break;
 
 		case JVX_INTERFACE_COMPONENT_HOST_EXT:
 			if (hdl)
 			{
-				*hdl = static_cast<IjvxComponentHostExt*>(this);
+				*hdl = static_cast<AYF::IjvxComponentHostExt*>(this);
 			}
 			break;
 
 		case JVX_INTERFACE_COMPONENT_HOST:
 			if (hdl)
 			{
-				*hdl = static_cast<IjvxComponentHost*>(this);
+				*hdl = static_cast<AYF::IjvxComponentHost*>(this);
 			}
 			break;
 
 		default:
 
-			res = CjvxComConHostTpl< CjvxInterfaceHostTplConnections<IjvxHost, CjvxComponentHostTools>>::request_hidden_interface(tp, hdl);
+			res = CjvxComConHostTpl< CjvxInterfaceHostTplConnections<AYF::IjvxHost, CjvxComponentHostTools>>::request_hidden_interface(tp, hdl);
 		
 	}
 	return(res);
@@ -600,7 +602,7 @@ CjvxFullHost::return_hidden_interface(jvxInterfaceType tp, jvxHandle* hdl)
 		{
 
 		case JVX_INTERFACE_PROPERTY_ATTACH:
-			if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxPropertyAttach*>(this)))
+			if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxPropertyAttach*>(this)))
 			{
 				return(JVX_NO_ERROR);
 			}
@@ -608,7 +610,7 @@ CjvxFullHost::return_hidden_interface(jvxInterfaceType tp, jvxHandle* hdl)
 
 
 		case JVX_INTERFACE_SEQUENCER:
-			if (hdl == static_cast<IjvxSequencer*>(this))
+			if (hdl == static_cast<AYF::IjvxSequencer*>(this))
 			{
 				res = JVX_NO_ERROR;
 			}
@@ -619,7 +621,7 @@ CjvxFullHost::return_hidden_interface(jvxInterfaceType tp, jvxHandle* hdl)
 			break;		
 
 		case JVX_INTERFACE_COMPONENT_HOST_EXT:
-			if (hdl == static_cast<IjvxComponentHostExt*>(this))
+			if (hdl == static_cast<AYF::IjvxComponentHostExt*>(this))
 			{
 				res = JVX_NO_ERROR;
 			}
@@ -630,7 +632,7 @@ CjvxFullHost::return_hidden_interface(jvxInterfaceType tp, jvxHandle* hdl)
 			break;
 
 		case JVX_INTERFACE_COMPONENT_HOST:
-			if (hdl == static_cast<IjvxComponentHost*>(this))
+			if (hdl == static_cast<AYF::IjvxComponentHost*>(this))
 			{
 				res = JVX_NO_ERROR;
 			}
@@ -640,7 +642,7 @@ CjvxFullHost::return_hidden_interface(jvxInterfaceType tp, jvxHandle* hdl)
 			}
 			break;
 		default:
-			res = CjvxComConHostTpl< CjvxInterfaceHostTplConnections<IjvxHost, CjvxComponentHostTools>>::return_hidden_interface(tp, hdl);
+			res = CjvxComConHostTpl< CjvxInterfaceHostTplConnections<AYF::IjvxHost, CjvxComponentHostTools>>::return_hidden_interface(tp, hdl);
 		
 	}
 	return res;
@@ -670,8 +672,10 @@ CjvxFullHost::unload_dynamic_objects()
 // ===============================================================================================
 
 // ================================================================
-// Interface IjvxToolsHost
+// Interface AYF::IjvxToolsHost
 // ================================================================
+
+} // namespace AYF
 
 
 

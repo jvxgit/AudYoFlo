@@ -1374,11 +1374,11 @@ CjvxIosAudioDevice::evaluateProperties()
 	UInt32 inChans = 0;
 	UInt32 outChans = 0;
 
-    CjvxAudioDevice::properties_active.inputchannelselection.value.entries.clear();
-    CjvxAudioDevice::properties_active.inputchannelselection.value.selection = 0;
+    AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.entries.clear();
+    AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.selection = 0;
 
-    CjvxAudioDevice::properties_active.outputchannelselection.value.entries.clear();
-    CjvxAudioDevice::properties_active.outputchannelselection.value.selection = 0;
+    AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.entries.clear();
+    AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.selection = 0;
 
     int idChannels = 0;
 
@@ -1407,14 +1407,14 @@ CjvxIosAudioDevice::evaluateProperties()
 
             if(nm.empty())
             {
-                CjvxAudioDevice::properties_active.inputchannelselection.value.entries.push_back(
+                AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.entries.push_back(
                         ("In #" + jvx_int2String(idChannels) + ":" + _common_set_min.theDescription).c_str());
             }
             else
             {
-                CjvxAudioDevice::properties_active.inputchannelselection.value.entries.push_back(nm.c_str());
+                AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.entries.push_back(nm.c_str());
             }
-            CjvxAudioDevice::properties_active.inputchannelselection.value.selection |= ((jvxUInt64) 1 << idChannels);
+            AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.selection |= ((jvxUInt64) 1 << idChannels);
             idChannels++;
         }
 	}
@@ -1446,15 +1446,15 @@ CjvxIosAudioDevice::evaluateProperties()
 
             if(nm.empty())
             {
-                CjvxAudioDevice::properties_active.outputchannelselection.value.entries.push_back(
+                AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.entries.push_back(
                 ("Out #" + jvx_int2String(idChannels) + ":" + _common_set_min.theDescription).c_str());
             }
             else
             {
-                CjvxAudioDevice::properties_active.outputchannelselection.value.entries.push_back(nm.c_str());
+                AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.entries.push_back(nm.c_str());
 
             }
-            CjvxAudioDevice::properties_active.outputchannelselection.value.selection |= ((jvxUInt64) 1 << idChannels);
+            AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.selection |= ((jvxUInt64) 1 << idChannels);
             idChannels++;
 		}
 	}
@@ -1682,9 +1682,9 @@ CjvxIosAudioDevice::prepareCoreAudio()
         this->setDeviceFramesize(_inproc.buffersize);
 
         runtime.references.chan_map_input.clear();
-        for(i = 0; i < CjvxAudioDevice::properties_active.inputchannelselection.value.entries.size(); i++)
+        for(i = 0; i < AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.entries.size(); i++)
         {
-            if(CjvxAudioDevice::properties_active.inputchannelselection.value.selection & ((jvxBitField)1 << i))
+            if(AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.selection & ((jvxBitField)1 << i))
             {
                 runtime.references.chan_map_input.push_back(i);
             }
@@ -1696,9 +1696,9 @@ CjvxIosAudioDevice::prepareCoreAudio()
         //assert(runtime.references.chan_map_input.size() == _inproc.numInputs);
 
         runtime.references.chan_map_output.clear();
-        for(i = 0; i < CjvxAudioDevice::properties_active.outputchannelselection.value.entries.size(); i++)
+        for(i = 0; i < AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.entries.size(); i++)
         {
-            if(CjvxAudioDevice::properties_active.outputchannelselection.value.selection & ((jvxBitField)1 << i))
+            if(AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.selection & ((jvxBitField)1 << i))
             {
                 runtime.references.chan_map_output.push_back(i);
             }

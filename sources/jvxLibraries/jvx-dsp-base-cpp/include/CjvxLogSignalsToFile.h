@@ -18,10 +18,10 @@ private:
 		jvxSize offsetChannels;
 	} oneLogFileLane;
 
-	IjvxObject* theDataLogger_obj;
-	IjvxDataLogger* theDataLogger_hdl;
-	IjvxToolsHost* theToolsHost;		
-	IjvxHiddenInterface* theHost;
+	AYF::IjvxObject* theDataLogger_obj;
+	AYF::IjvxDataLogger* theDataLogger_hdl;
+	AYF::IjvxToolsHost* theToolsHost;		
+	AYF::IjvxHiddenInterface* theHost;
 
 	std::vector<oneLogFileLane> theStoreLanes;
 
@@ -46,7 +46,7 @@ public:
 	CjvxLogSignalsToFile();
 	~CjvxLogSignalsToFile();
 	
-	jvxErrorType init_logging(IjvxHiddenInterface* theHostIn, jvxSize numFramesMemory, jvxSize stopTimeout_msec);
+	jvxErrorType init_logging(AYF::IjvxHiddenInterface* theHostIn, jvxSize numFramesMemory, jvxSize stopTimeout_msec);
 
 	jvxErrorType add_one_lane(jvxSize numChans, jvxSize bSize, jvxDataFormat form, const std::string& channelName, jvxInt32 dataDescriptor, jvxSize& uniqueId);
 	jvxErrorType remove_all_lanes();

@@ -12,7 +12,7 @@
 		jvxComponentTypeClass classType, 
 		jvxSize numSlotsMax, jvxSize numSubslotsMax, jvxComponentTypeClass childClassType) override
 	{
-		return this->_add_type_host(static_cast<IjvxObject*>(this), tp, numtp, description, tokenConfig, 
+		return this->_add_type_host(static_cast<AYF::IjvxObject*>(this), tp, numtp, description, tokenConfig, 
 			classType, numSlotsMax, numSubslotsMax, childClassType);
 	};
 

@@ -1286,9 +1286,9 @@ CjvxBinaryWebSockets::report_incoming_packet(jvxByte* fld, jvxSize sz, HjvxPrope
 	assert(sz >= sizeof(jvxRawStreamHeader_response));
 	TjvxEventLoopElement elm;
 	//jvxPropertyPropertyObserveHeader_response* paddheader = (jvxPropertyPropertyObserveHeader_response*)fld;
-	elm.origin_fe = static_cast<IjvxEventLoop_frontend*>(hostRef);
+	elm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(hostRef);
 	elm.priv_fe = NULL;
-	elm.target_be = static_cast<IjvxEventLoop_backend*>(hostRef);
+	elm.target_be = static_cast<AYF::IjvxEventLoop_backend*>(hostRef);
 	elm.priv_be = NULL;
 
 	elm.param = (jvxHandle*)fld;
@@ -1322,9 +1322,9 @@ CjvxBinaryWebSockets::report_connection_error(const char* errorText)
 	TjvxEventLoopElement elm;
 	std::string err = errorText;
 
-	elm.origin_fe = static_cast<IjvxEventLoop_frontend*>(hostRef);
+	elm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(hostRef);
 	elm.priv_fe = NULL;
-	elm.target_be = static_cast<IjvxEventLoop_backend*>(hostRef);
+	elm.target_be = static_cast<AYF::IjvxEventLoop_backend*>(hostRef);
 	elm.priv_be = NULL;
 
 	elm.param = (jvxHandle*)&err;
@@ -1364,9 +1364,9 @@ CjvxBinaryWebSockets::timeout_reconfigure(jvxHandle* param, jvxSize paramType)
 	}
 
 	// Reschedule timer event
-	evLElm.origin_fe = static_cast<IjvxEventLoop_frontend*>(hostRef);
+	evLElm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(hostRef);
 	evLElm.priv_fe = NULL;
-	evLElm.target_be = static_cast<IjvxEventLoop_backend*>(hostRef);
+	evLElm.target_be = static_cast<AYF::IjvxEventLoop_backend*>(hostRef);
 	evLElm.priv_be = NULL;
 
 	evLElm.param = NULL;

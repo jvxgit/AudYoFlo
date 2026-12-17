@@ -4,15 +4,15 @@
 #include "ffmpeg-helpers.h"
 
 CjvxAudioFFMpegReaderDevice::CjvxAudioFFMpegReaderDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-		CjvxAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+		AYF::CjvxAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDevice*>(this));
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxDevice*>(this));
 	_common_set_audio_device.formats.push_back(JVX_DATAFORMAT_BYTE);
 	
 	_common_set_properties.moduleReference = _common_set.theModuleName;
 	//_config.reportMissedCallbacks = false;
 
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	fParams.reset();
 }
 
@@ -258,14 +258,14 @@ CjvxAudioFFMpegReaderDevice::get_last_error()
 // =============================================================================
 
 jvxErrorType
-CjvxAudioFFMpegReaderDevice::select(IjvxObject* owner)
+CjvxAudioFFMpegReaderDevice::select(AYF::IjvxObject* owner)
 {
-	jvxErrorType res = CjvxAudioDevice::select(owner);
+	jvxErrorType res = AYF::CjvxAudioDevice::select(owner);
 	if (res == JVX_NO_ERROR)
 	{	
 		if (_common_set_device.report)
 		{
-			_common_set_device.report->on_device_caps_changed(static_cast<IjvxDevice*>(this));
+			_common_set_device.report->on_device_caps_changed(static_cast<AYF::IjvxDevice*>(this));
 		}
 	}
 	return (res);
@@ -275,12 +275,12 @@ CjvxAudioFFMpegReaderDevice::select(IjvxObject* owner)
 jvxErrorType
 CjvxAudioFFMpegReaderDevice::unselect()
 {
-	jvxErrorType res = CjvxAudioDevice::unselect();
+	jvxErrorType res = AYF::CjvxAudioDevice::unselect();
 	if (res == JVX_NO_ERROR)
 	{
 		if (_common_set_device.report)
 		{
-			_common_set_device.report->on_device_caps_changed(static_cast<IjvxDevice*>(this));
+			_common_set_device.report->on_device_caps_changed(static_cast<AYF::IjvxDevice*>(this));
 		}
 	}
 	return (res);
@@ -291,14 +291,14 @@ CjvxAudioFFMpegReaderDevice::activate()
 {
 	jvxSize i, j;
 
-	jvxErrorType res = CjvxAudioDevice::activate();
+	jvxErrorType res = AYF::CjvxAudioDevice::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		genFFMpegReader_device::init_all();
 		genFFMpegReader_device::allocate_all();
-		genFFMpegReader_device::register_all(static_cast<CjvxProperties*>(this));
+		genFFMpegReader_device::register_all(static_cast<AYF::CjvxProperties*>(this));
 		genFFMpegReader_device::register_callbacks(
-			static_cast<CjvxProperties*>(this),
+			static_cast<AYF::CjvxProperties*>(this),
 			set_config,
 			trigger_command,
 			reinterpret_cast<jvxHandle*>(this),
@@ -312,28 +312,28 @@ CjvxAudioFFMpegReaderDevice::activate()
 		// 
 		// We show the audio properties here, not the bitstream parameters which are different
 		// 
-		CjvxAudioDevice::properties_active.inputchannelselection.value.entries.clear();
-		jvx_bitFClear(CjvxAudioDevice::properties_active.inputchannelselection.value.selection());
+		AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.entries.clear();
+		jvx_bitFClear(AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.selection());
 		for (i = 0; i < fParams.nChans; i++)
 		{
-			CjvxAudioDevice::properties_active.inputchannelselection.value.entries.push_back("In #" + jvx_size2String(i));
-			jvx_bitSet(CjvxAudioDevice::properties_active.inputchannelselection.value.selection(), i);
+			AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.entries.push_back("In #" + jvx_size2String(i));
+			jvx_bitSet(AYF::CjvxAudioDevice::properties_active.inputchannelselection.value.selection(), i);
 		}
-		CjvxAudioDevice::properties_active.samplerate.value = fParams.sRate;
+		AYF::CjvxAudioDevice::properties_active.samplerate.value = fParams.sRate;
 
-		CjvxAudioDevice::properties_active.outputchannelselection.value.entries.clear();
-		jvx_bitFClear(CjvxAudioDevice::properties_active.outputchannelselection.value.selection());
+		AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.entries.clear();
+		jvx_bitFClear(AYF::CjvxAudioDevice::properties_active.outputchannelselection.value.selection());
 
 		if (fParams.frameSize == 0)
 		{
-			CjvxAudioDevice::properties_active.buffersize.value = fParams.bSizeAudio;
+			AYF::CjvxAudioDevice::properties_active.buffersize.value = fParams.bSizeAudio;
 		}
 		else
 		{
-			CjvxAudioDevice::properties_active.buffersize.value = fParams.frameSize;
+			AYF::CjvxAudioDevice::properties_active.buffersize.value = fParams.frameSize;
 		}
 
-		_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, CjvxAudioDevice::properties_active.buffersize);
+		_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, AYF::CjvxAudioDevice::properties_active.buffersize);
 
 		this->updateDependentVariables_lock(-1, JVX_PROPERTY_CATEGORY_PREDEFINED, true);
 
@@ -344,22 +344,22 @@ CjvxAudioFFMpegReaderDevice::activate()
 		genFileReader_device::translate__wav_properties__sample_resolution_to(file_params.resolution);
 		genFileReader_device::translate__wav_properties__endian_to(file_params.endian);
 		genFileReader_device::translate__wav_properties__sub_type_to(file_params.sub_type);
-		file_params.bsize = CjvxAudioDevice::properties_active.buffersize.value;
+		file_params.bsize = AYF::CjvxAudioDevice::properties_active.buffersize.value;
 		file_params.fsizemax = jvx_wav_compute_bsize_bytes_pcm(&file_params, file_params.bsize);
 #endif
 
 		// ==============================================================================
 
-		_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, CjvxAudioDevice::properties_active.outputchannelselection);
-		_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, CjvxAudioDevice::properties_active.inputchannelselection);
-		_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, CjvxAudioDevice::properties_active.samplerate);
+		_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, AYF::CjvxAudioDevice::properties_active.outputchannelselection);
+		_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, AYF::CjvxAudioDevice::properties_active.inputchannelselection);
+		_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY, AYF::CjvxAudioDevice::properties_active.samplerate);
 
-		CjvxAudioDevice::properties_active.sourceName.value = jvx_shortenStringName(32, fParams.fName);
-		CjvxAudioDevice::properties_active.sinkName.value = "not-connected";
+		AYF::CjvxAudioDevice::properties_active.sourceName.value = jvx_shortenStringName(32, fParams.fName);
+		AYF::CjvxAudioDevice::properties_active.sinkName.value = "not-connected";
 
 		if (_common_set_device.report)
 		{
-			_common_set_device.report->on_device_caps_changed(static_cast<IjvxDevice*>(this));
+			_common_set_device.report->on_device_caps_changed(static_cast<AYF::IjvxDevice*>(this));
 		}
 
 	}
@@ -372,25 +372,25 @@ CjvxAudioFFMpegReaderDevice::deactivate()
 	jvxErrorType res = _pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
-		_undo_update_property_access_type(CjvxAudioDevice::properties_active.outputchannelselection);
-		_undo_update_property_access_type(CjvxAudioDevice::properties_active.inputchannelselection);
-		_undo_update_property_access_type(CjvxAudioDevice::properties_active.samplerate);
+		_undo_update_property_access_type(AYF::CjvxAudioDevice::properties_active.outputchannelselection);
+		_undo_update_property_access_type(AYF::CjvxAudioDevice::properties_active.inputchannelselection);
+		_undo_update_property_access_type(AYF::CjvxAudioDevice::properties_active.samplerate);
 
 		if (fParams.frameSize != 0)
 		{
-			_undo_update_property_access_type(CjvxAudioDevice::properties_active.buffersize);
+			_undo_update_property_access_type(AYF::CjvxAudioDevice::properties_active.buffersize);
 		}
 
 		genFFMpegReader_device::unregister_callbacks(
-			static_cast<CjvxProperties*>(this),
+			static_cast<AYF::CjvxProperties*>(this),
 			nullptr);
-		genFFMpegReader_device::unregister_all(static_cast<CjvxProperties*>(this));
+		genFFMpegReader_device::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genFFMpegReader_device::deallocate_all();
-		res = CjvxAudioDevice::deactivate();
+		res = AYF::CjvxAudioDevice::deactivate();
 
 		if (_common_set_device.report)
 		{
-			_common_set_device.report->on_device_caps_changed(static_cast<IjvxDevice*>(this));
+			_common_set_device.report->on_device_caps_changed(static_cast<AYF::IjvxDevice*>(this));
 		}
 	}
 	return (res);
@@ -402,14 +402,14 @@ jvxErrorType
 CjvxAudioFFMpegReaderDevice::prepare()
 {
 	jvxSize i;
-	jvxErrorType res = CjvxAudioDevice::prepare();
+	jvxErrorType res = AYF::CjvxAudioDevice::prepare();
 	jvxErrorType resL = JVX_NO_ERROR;
 
 	if (res == JVX_NO_ERROR)
 	{       
 		if (_common_set_device.report)
 		{
-			_common_set_device.report->on_device_caps_changed(static_cast<IjvxDevice*>(this));
+			_common_set_device.report->on_device_caps_changed(static_cast<AYF::IjvxDevice*>(this));
 		}
 	}
 	return (res);
@@ -419,13 +419,13 @@ jvxErrorType
 CjvxAudioFFMpegReaderDevice::start()
 {
 	jvxSize i;
-	jvxErrorType res = CjvxAudioDevice::start();
+	jvxErrorType res = AYF::CjvxAudioDevice::start();
 
 	if (res == JVX_NO_ERROR)
 	{
 		if (_common_set_device.report)
 		{
-			_common_set_device.report->on_device_caps_changed(static_cast<IjvxDevice*>(this));
+			_common_set_device.report->on_device_caps_changed(static_cast<AYF::IjvxDevice*>(this));
 		}
 	}
 	return (res);
@@ -434,14 +434,14 @@ CjvxAudioFFMpegReaderDevice::start()
 jvxErrorType
 CjvxAudioFFMpegReaderDevice::stop()
 {
-	jvxErrorType res = CjvxAudioDevice::stop();
+	jvxErrorType res = AYF::CjvxAudioDevice::stop();
 	jvxSize numNotDeallocated = 0;
 	jvxErrorType resL;
 	if (res == JVX_NO_ERROR)
 	{
 		if (_common_set_device.report)
 		{
-			_common_set_device.report->on_device_caps_changed(static_cast<IjvxDevice*>(this));
+			_common_set_device.report->on_device_caps_changed(static_cast<AYF::IjvxDevice*>(this));
 		}
 	}
 	return (res);
@@ -450,14 +450,14 @@ CjvxAudioFFMpegReaderDevice::stop()
 jvxErrorType
 CjvxAudioFFMpegReaderDevice::postprocess()
 {
-	jvxErrorType res = CjvxAudioDevice::postprocess();
+	jvxErrorType res = AYF::CjvxAudioDevice::postprocess();
 	jvxSize numNotDeallocated = 0;
 	jvxErrorType resL;
 	if (res == JVX_NO_ERROR)
 	{		
 		if (_common_set_device.report)
 		{
-			_common_set_device.report->on_device_caps_changed(static_cast<IjvxDevice*>(this));
+			_common_set_device.report->on_device_caps_changed(static_cast<AYF::IjvxDevice*>(this));
 		}
 	}
 	return (res);
@@ -466,7 +466,7 @@ CjvxAudioFFMpegReaderDevice::postprocess()
 // ===============================================================================
 
 jvxErrorType
-CjvxAudioFFMpegReaderDevice::put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxAudioFFMpegReaderDevice::put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno)
 {
     jvxSize i;
@@ -474,7 +474,7 @@ CjvxAudioFFMpegReaderDevice::put_configuration(jvxCallManagerConfiguration* call
 	std::vector<std::string> warnings;
 
 	// Read all parameters for base class
-	CjvxAudioDevice::put_configuration(callConf, processor, sectionToContainAllSubsectionsForMe, filename, lineno);
+	AYF::CjvxAudioDevice::put_configuration(callConf, processor, sectionToContainAllSubsectionsForMe, filename, lineno);
 
 	if (this->_common_set_min.theState == JVX_STATE_ACTIVE)
 	{
@@ -484,10 +484,10 @@ CjvxAudioFFMpegReaderDevice::put_configuration(jvxCallManagerConfiguration* call
 }
 
 jvxErrorType
-CjvxAudioFFMpegReaderDevice::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+CjvxAudioFFMpegReaderDevice::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	// Write all parameters from base class
-    CjvxAudioDevice::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
+    AYF::CjvxAudioDevice::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
 
 	return (JVX_NO_ERROR);
 }
@@ -495,10 +495,10 @@ CjvxAudioFFMpegReaderDevice::get_configuration(jvxCallManagerConfiguration* call
 jvxErrorType 
 CjvxAudioFFMpegReaderDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	jvxErrorType res =  CjvxAudioDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res =  AYF::CjvxAudioDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res == JVX_ERROR_REQUEST_CALL_AGAIN)
 	{
-		res = CjvxAudioDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+		res = AYF::CjvxAudioDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	}
 	return res;
 }
@@ -526,7 +526,7 @@ CjvxAudioFFMpegReaderDevice::test_set_output_parameters()
 	_common_set_ocon.theData_out.con_params.segmentation.y = 1;
 	_common_set_ocon.theData_out.con_params.data_flow = jvxDataflow::JVX_DATAFLOW_PUSH_ON_PULL;
 
-	fParams.bSizeAudio = CjvxAudioDevice::properties_active.buffersize.value;
+	fParams.bSizeAudio = AYF::CjvxAudioDevice::properties_active.buffersize.value;
 	// This field is only used for wav pcm
 	jvx_ffmpeg_wav_params(fParams);
 	
@@ -641,9 +641,9 @@ CjvxAudioFFMpegReaderDevice::start_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb
 	statusOutput = processingState::JVX_STATUS_RUNNING;
 	genFFMpegReader_device::translate__monitor__file_status_to(statusOutput);
 
-	CjvxProperties::_start_property_report_collect(callMan);
-	CjvxProperties::add_property_report_collect(genFFMpegReader_device::monitor.file_status.descriptor.std_str());
-	CjvxProperties::_stop_property_report_collect(callMan);
+	AYF::CjvxProperties::_start_property_report_collect(callMan);
+	AYF::CjvxProperties::add_property_report_collect(genFFMpegReader_device::monitor.file_status.descriptor.std_str());
+	AYF::CjvxProperties::_stop_property_report_collect(callMan);
 
 	return res;
 leave_error:
@@ -660,9 +660,9 @@ CjvxAudioFFMpegReaderDevice::stop_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb)
 	genFFMpegReader_device::translate__monitor__file_status_to(statusOutput);
 
 	jvxCallManagerProperties callMan;
-	CjvxProperties::_start_property_report_collect(callMan);
-	CjvxProperties::add_property_report_collect(genFFMpegReader_device::monitor.file_status.descriptor.std_str());
-	CjvxProperties::_stop_property_report_collect(callMan);
+	AYF::CjvxProperties::_start_property_report_collect(callMan);
+	AYF::CjvxProperties::add_property_report_collect(genFFMpegReader_device::monitor.file_status.descriptor.std_str());
+	AYF::CjvxProperties::_stop_property_report_collect(callMan);
 
 
 	res = _stop_chain_master(JVX_CONNECTION_FEEDBACK_CALL_NULL);
@@ -776,7 +776,7 @@ CjvxAudioFFMpegReaderDevice::transfer_backward_ocon(jvxLinkDataTransferType tp, 
 		}
 		return JVX_NO_ERROR;
 	default:
-		CjvxAudioDevice::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+		AYF::CjvxAudioDevice::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	}
 	return res;
 }
@@ -787,7 +787,7 @@ CjvxAudioFFMpegReaderDevice::set_property(jvxCallManagerProperties& callGate,
 	const jvx::propertyAddress::IjvxPropertyAddress& ident,
 	const jvx::propertyDetail::CjvxTranferDetail& trans)
 {
-	return CjvxAudioDevice::set_property(callGate,
+	return AYF::CjvxAudioDevice::set_property(callGate,
 		rawPtr, ident, trans);
 }
 
@@ -966,7 +966,7 @@ JVX_PROPERTIES_FORWARD_C_CALLBACK_EXECUTE_FULL(CjvxAudioFFMpegReaderDevice, trig
 		}
 		genFFMpegReader_device::translate__monitor__file_status_to(statusOutput);
 		genFFMpegReader_device::command.togpause.value = false;
-		CjvxProperties::add_property_report_collect(genFFMpegReader_device::monitor.file_status.descriptor.std_str());
+		AYF::CjvxProperties::add_property_report_collect(genFFMpegReader_device::monitor.file_status.descriptor.std_str());
 	}
 
 	if (JVX_PROPERTY_CHECK_ID_CAT(ident.id, ident.cat, genFFMpegReader_device::command.close))

@@ -35,9 +35,9 @@
 
 #define JVX_SPN_DEMULTIPLEXER_MAX_CONNECTORS 128
 
-class CjvxSpNDemultiplexer : public CjvxBareNode1ioRearrange,
-	public CjvxSingleConnector_report<CjvxSingleInputConnector>,
-	public CjvxSingleConnectorTransfer_report<CjvxSingleInputConnector>,
+class CjvxSpNDemultiplexer : public AYF::CjvxBareNode1ioRearrange,
+	public AYF::CjvxSingleConnector_report<AYF::CjvxSingleInputConnector>,
+	public AYF::CjvxSingleConnectorTransfer_report<AYF::CjvxSingleInputConnector>,
 	public genDemultiplexer_node
 {
 protected:
@@ -85,29 +85,29 @@ public:
 	// ===================================================================================
 	// Callbacks input connectors
 	// ===================================================================================
-	jvxErrorType report_selected_connector(CjvxSingleInputConnector* iconn) override;
-	jvxErrorType report_test_connector(CjvxSingleInputConnector* iconn JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
-	void request_unique_id_start(CjvxSingleInputConnector* iconn, jvxSize* uId) override;
-	jvxErrorType report_started_connector(CjvxSingleInputConnector* iconn) override;
-	jvxErrorType report_stopped_connector(CjvxSingleInputConnector* iconn) override;
-	void release_unique_id_stop(CjvxSingleInputConnector* iconn, jvxSize uId) override;
-	jvxErrorType report_unselected_connector(CjvxSingleInputConnector* iconn) override;
-	void report_process_buffers(CjvxSingleInputConnector* iconn, jvxLinkDataDescriptor& datThisConnector, jvxSize idx_stage) override;
+	jvxErrorType report_selected_connector(AYF::CjvxSingleInputConnector* iconn) override;
+	jvxErrorType report_test_connector(AYF::CjvxSingleInputConnector* iconn JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
+	void request_unique_id_start(AYF::CjvxSingleInputConnector* iconn, jvxSize* uId) override;
+	jvxErrorType report_started_connector(AYF::CjvxSingleInputConnector* iconn) override;
+	jvxErrorType report_stopped_connector(AYF::CjvxSingleInputConnector* iconn) override;
+	void release_unique_id_stop(AYF::CjvxSingleInputConnector* iconn, jvxSize uId) override;
+	jvxErrorType report_unselected_connector(AYF::CjvxSingleInputConnector* iconn) override;
+	void report_process_buffers(AYF::CjvxSingleInputConnector* iconn, jvxLinkDataDescriptor& datThisConnector, jvxSize idx_stage) override;
 
 	//! All forward transfers arriving at one of the input connectors end up here
-	jvxErrorType report_transfer_connector(CjvxSingleInputConnector* iconn, jvxLinkDataTransferType tp, jvxHandle* data JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
+	jvxErrorType report_transfer_connector(AYF::CjvxSingleInputConnector* iconn, jvxLinkDataTransferType tp, jvxHandle* data JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 
 	// ===================================================================================
 	// Configuration
 	// ===================================================================================
 	jvxErrorType put_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename,
 		jvxInt32 lineno) override;
 
 	jvxErrorType get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections) override;
 
 	JVX_PROPERTIES_FORWARD_C_CALLBACK_DECLARE(set_config);
@@ -115,7 +115,7 @@ public:
 	// ===================================================================================
 	// Entries for the input connectors
 	// ===================================================================================
-	jvxErrorType check_input_connector_available(CjvxSpNDemultiplexerInputConnector* iconn, IjvxDataConnectionCommon* ass_connection_common);
+	jvxErrorType check_input_connector_available(CjvxSpNDemultiplexerInputConnector* iconn, AYF::IjvxDataConnectionCommon* ass_connection_common);
 
 	jvxErrorType icon_connect(CjvxSpNDemultiplexerInputConnector* iconn, jvxLinkDataDescriptor* theData JVX_CONNECTION_FEEDBACK_TYPE_A(fdb));
 	jvxErrorType icon_disconnect(CjvxSpNDemultiplexerInputConnector* iconn, jvxLinkDataDescriptor* theData JVX_CONNECTION_FEEDBACK_TYPE_A(fdb));
@@ -139,7 +139,7 @@ public:
 		callback_process_stop_in_lock clbk,
 		jvxHandle* priv_ptr);
 
-	jvxErrorType icon_reference_next_handle(jvxSize idx, IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon);
+	jvxErrorType icon_reference_next_handle(jvxSize idx, AYF::IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon);
 
 protected:
 

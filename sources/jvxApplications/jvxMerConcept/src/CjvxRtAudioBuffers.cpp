@@ -413,7 +413,7 @@ jvxErrorType res = JVX_NO_ERROR;
 // ========================================================================
 
 jvxErrorType 
-CjvxRtAudioBuffers::save_session(IjvxConfigProcessor* proc)
+CjvxRtAudioBuffers::save_session(AYF::IjvxConfigProcessor* proc)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	if(theState == JVX_STATE_ACTIVE)
@@ -423,7 +423,7 @@ CjvxRtAudioBuffers::save_session(IjvxConfigProcessor* proc)
 }
 	
 jvxErrorType 
-CjvxRtAudioBuffers::open_session(IjvxConfigProcessor* proc)
+CjvxRtAudioBuffers::open_session(AYF::IjvxConfigProcessor* proc)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	if(theState == JVX_STATE_ACTIVE)

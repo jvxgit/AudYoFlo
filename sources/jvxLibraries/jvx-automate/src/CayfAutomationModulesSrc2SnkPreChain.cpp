@@ -10,12 +10,12 @@ namespace CayfAutomationModules
 	}
 
 	jvxErrorType 
-		CayfAutomationModulesSrc2SnkPreChain::activate(IjvxReport* report,
-		IjvxHost* host,
+		CayfAutomationModulesSrc2SnkPreChain::activate(AYF::IjvxReport* report,
+		AYF::IjvxHost* host,
 			ayfAutoConnect_callbacks* cb,
 		jvxSize purpId,
 		const ayfConnectConfigSrc2SnkPreChain& cfg,
-		CjvxObjectLog* ptrLog)
+		AYF::CjvxObjectLog* ptrLog)
 	{
 		jvxErrorType res = CayfAutomationModulesSrc2Snk::activate(report,
 			host,
@@ -58,7 +58,7 @@ namespace CayfAutomationModules
 	
 	void 
 		CayfAutomationModulesSrc2SnkPreChain::create_bridges(
-			IjvxDataConnectionRule* theDataConnectionDefRuleHdl,
+			AYF::IjvxDataConnectionRule* theDataConnectionDefRuleHdl,
 			jvxComponentIdentification tp_src,
 			jvxComponentIdentification tp_sink,
 			std::list<ayfConnectConfigCpEntryRuntime>& elm,
@@ -146,7 +146,7 @@ namespace CayfAutomationModules
 	}
 
 	jvxErrorType
-		CayfAutomationModulesSrc2SnkPreChain::pre_run_chain_prepare(IjvxObject* obj_dev, IayfEstablishedProcessesCommon* sglElmPtr)
+		CayfAutomationModulesSrc2SnkPreChain::pre_run_chain_prepare(AYF::IjvxObject* obj_dev, IayfEstablishedProcessesCommon* sglElmPtr)
 	{
 		jvxErrorType res = JVX_NO_ERROR;
 

@@ -137,11 +137,11 @@ public:
 };
 
 class HjvxMicroConnection :	
-	public IjvxObject, protected CjvxObject,
-	public IjvxConnectorFactory, protected CjvxConnectorFactory,
-	public IjvxInputConnector, protected IjvxOutputConnector, protected CjvxInputOutputConnector,
-	public IjvxConnectionMaster, protected CjvxConnectionMaster,
-	public IjvxConnectionMasterFactory, protected CjvxConnectionMasterFactory
+	public AYF::IjvxObject, protected AYF::CjvxObject,
+	public AYF::IjvxConnectorFactory, protected AYF::CjvxConnectorFactory,
+	public AYF::IjvxInputConnector, protected AYF::IjvxOutputConnector, protected AYF::CjvxInputOutputConnector,
+	public AYF::IjvxConnectionMaster, protected AYF::CjvxConnectionMaster,
+	public AYF::IjvxConnectionMasterFactory, protected AYF::CjvxConnectionMasterFactory
 {
 public:
 
@@ -167,10 +167,10 @@ private:
 
 	struct oneInvolvedObject
 	{
-		IjvxHiddenInterface* theTarget = nullptr;
-		IjvxInputConnectorSelect* iconr = nullptr;
-		IjvxOutputConnectorSelect* oconr = nullptr;
-		IjvxConnectorFactory* theConFac = nullptr;
+		AYF::IjvxHiddenInterface* theTarget = nullptr;
+		AYF::IjvxInputConnectorSelect* iconr = nullptr;
+		AYF::IjvxOutputConnectorSelect* oconr = nullptr;
+		AYF::IjvxConnectorFactory* theConFac = nullptr;
 
 		jvxSize uId_bridge_node_node = JVX_SIZE_UNSELECTED;
 		oneInvolvedObject()
@@ -182,12 +182,12 @@ private:
 			uId_bridge_node_node = JVX_SIZE_UNSELECTED;
 		};
 	};
-	IjvxDataConnections* theConnections = nullptr;
+	AYF::IjvxDataConnections* theConnections = nullptr;
 	std::vector<oneInvolvedObject> involvedObjects;
 
-	IjvxOutputConnectorSelect* mocon = nullptr;
-	IjvxInputConnectorSelect* micon = nullptr;
-	IjvxConnectionMaster* master = nullptr;
+	AYF::IjvxOutputConnectorSelect* mocon = nullptr;
+	AYF::IjvxInputConnectorSelect* micon = nullptr;
+	AYF::IjvxConnectionMaster* master = nullptr;
 
 	HjvxMicroConnection_hooks_simple* refHandleSimple = nullptr;
 	HjvxMicroConnection_hooks_fwd* refHandleFwd = nullptr;
@@ -229,8 +229,8 @@ public:
 	 * If the interfaces are not exposed properly, the micro connection will notcomplete successfully.
 	 *///=====================================================================
 	jvxErrorType activate_connection(
-		IjvxHiddenInterface* href,
-		IjvxHiddenInterface** target,
+		AYF::IjvxHiddenInterface* href,
+		AYF::IjvxHiddenInterface** target,
 		const char** iconn,
 		const char** oconn,
 		jvxSize num_objs,
@@ -238,7 +238,7 @@ public:
 		const std::string& mioconn = "default",
 		const std::string& nmprocess = "process",
 		jvxBool interceptors = false,
-		IjvxObject* theOwner = NULL,
+		AYF::IjvxObject* theOwner = NULL,
 		jvxSize idProcDepends = JVX_SIZE_UNSELECTED,
 		jvxBool fwdTestToDependent = false,
 		jvxBool allowSeqCtrl = true);
@@ -249,15 +249,15 @@ public:
 	 * If the interfaces are not exposed properly, the micro connection will notcomplete successfully.
 	 *///=====================================================================
 	jvxErrorType activate_connection(
-		IjvxHiddenInterface* href,
-		IjvxHiddenInterface* target,
+		AYF::IjvxHiddenInterface* href,
+		AYF::IjvxHiddenInterface* target,
 		const std::string& iconn = "default",
 		const std::string& oconn = "default",
 		const std::string& mastern = "default",
 		const std::string& mioconn = "default",
 		const std::string& nmprocess = "default",
 		jvxBool interceptors = false,
-		IjvxObject* theOwner = NULL,
+		AYF::IjvxObject* theOwner = NULL,
 		jvxSize idProcDepends = JVX_SIZE_UNSELECTED
 	); 
 	

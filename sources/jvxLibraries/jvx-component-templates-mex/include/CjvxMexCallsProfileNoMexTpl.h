@@ -3,6 +3,8 @@
 
 #include "CjvxMexCallsProfileInterfacing.h"
 
+namespace AYF {
+
 template <class T>
 class CjvxMexCallsProfileNoMexTpl : public T, public CjvxMexCallsProfileInterfacing
 {
@@ -43,5 +45,7 @@ public:
 		return T::fwd_process_buffers_icon(mt_mask, idx_stage);
 	};
 };
+
+} // namespace AYF
 
 #endif

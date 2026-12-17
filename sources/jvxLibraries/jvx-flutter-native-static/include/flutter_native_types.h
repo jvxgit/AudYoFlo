@@ -224,7 +224,7 @@ struct connector_list
 
 struct connector_bridge
 {
-	void* next; // IjvxConnectionIterator
+	void* next; // AYF::IjvxConnectionIterator
 	char* nmOconFrom;
 	char* nmIconTo;
 };

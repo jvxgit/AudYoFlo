@@ -23,7 +23,7 @@
  * If you are using filters with only few tabs, do not use
  * stopband attenuation of 60 dB but less!
  *///==================================================
-class CjvxResampler: public IjvxResampler, public CjvxObject
+class CjvxResampler: public AYF::IjvxResampler, public AYF::CjvxObject
 {
 private:
 
@@ -35,7 +35,7 @@ public:
 	//! Destructor, deallocate buffers if necessary
 	~CjvxResampler();
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxHiddenInterface* hostRef)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxHiddenInterface* hostRef)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION prepare(jvxSize sizeInput, jvxSize sizeOutput, jvxData inFrequency, jvxData outFrequency, jvxSize filterLength,
 							   jvxBool adaptOutputRateIfNec, jvxDataFormat format, jvxData stopBandAtten = 60.0, jvxData socket = 0.0 )override;

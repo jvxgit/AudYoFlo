@@ -301,7 +301,7 @@ configureAudio::startProperties()
 jvxErrorType
 configureAudio::refreshPropertyIds()
 {
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState stat = JVX_STATE_INIT;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSize num;
@@ -481,7 +481,7 @@ configureAudio::refreshPropertyIds()
 jvxErrorType
 configureAudio::refreshPropertyIds_run()
 {
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState stat = JVX_STATE_INIT;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSize num;
@@ -689,7 +689,7 @@ void
 }
 
 void
-configureAudio::inform_internals_have_changed(const jvxComponentIdentification& tp, IjvxObject* theObj, jvxPropertyCategoryType cat, jvxSize propId, 
+configureAudio::inform_internals_have_changed(const jvxComponentIdentification& tp, AYF::IjvxObject* theObj, jvxPropertyCategoryType cat, jvxSize propId, 
 	bool onlyContent, const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose purpose)
 {
 	if((purpose == JVX_PROPERTY_CALL_PURPOSE_INTERNAL_PASS)||
@@ -703,7 +703,7 @@ void
 configureAudio::updateWindow()
 {
 	jvxSize i;
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState statHost = JVX_STATE_INIT;
 	jvxState statTech = JVX_STATE_INIT;
 	jvxState statDev = JVX_STATE_INIT;
@@ -1821,7 +1821,7 @@ void
 configureAudio::select_technology(int idx)
 {
 	jvxSize i;
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState stat = JVX_STATE_INIT;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSize num;
@@ -1930,7 +1930,7 @@ configureAudio::select_technology(int idx)
 void 
 configureAudio::add_dummy_in()
 {
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState stat = JVX_STATE_INIT;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxBool foundit = false;
@@ -1965,7 +1965,7 @@ configureAudio::add_dummy_in()
 void
 configureAudio::add_dummy_out()
 {
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState stat = JVX_STATE_INIT;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxBool foundit = false;
@@ -1997,7 +1997,7 @@ configureAudio::add_dummy_out()
 void 
 configureAudio::rem_dummy_in()
 {
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState stat = JVX_STATE_INIT;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxBool foundit = false;
@@ -2028,7 +2028,7 @@ configureAudio::rem_dummy_in()
 void 
 configureAudio::rem_dummy_out()
 {
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState stat = JVX_STATE_INIT;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxBool foundit = false;
@@ -2059,7 +2059,7 @@ void
 	configureAudio::add_infile()
 {
 	jvxSize i;
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState stat = JVX_STATE_INIT;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxBool foundit = false;
@@ -2172,7 +2172,7 @@ configureAudio::rem_infile()
 void
 configureAudio::add_outfile()
 {
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState stat = JVX_STATE_INIT;
 	jvxErrorType res1 = JVX_NO_ERROR, res2 = JVX_NO_ERROR;
 	jvxBool foundit = false;
@@ -2331,7 +2331,7 @@ configureAudio::add_outfile()
 void
 configureAudio::rem_outfile()
 {
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState stat = JVX_STATE_INIT;
 	jvxErrorType res1 = JVX_NO_ERROR, res2 = JVX_NO_ERROR;
 	jvxBool foundit = false;
@@ -2401,7 +2401,7 @@ configureAudio::rem_outfile()
 void
 	configureAudio::select_device(int idx)
 {
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState stat = JVX_STATE_NONE;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxComponentIdentification tpHere;
@@ -2462,7 +2462,7 @@ void
 configureAudio::up_inchan()
 {
 	jvxSize i;
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState stat = JVX_STATE_INIT;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxBool foundit = false;
@@ -2552,7 +2552,7 @@ void
 	configureAudio::down_inchan()
 {
 	jvxSize i;
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState stat = JVX_STATE_INIT;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxBool foundit = false;
@@ -2645,7 +2645,7 @@ void
 	configureAudio::up_outchan()
 {
 	jvxSize i;
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState stat = JVX_STATE_INIT;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxBool foundit = false;
@@ -2733,7 +2733,7 @@ void
 	configureAudio::down_outchan()
 {
 	jvxSize i;
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState stat = JVX_STATE_INIT;
 	jvxErrorType res = JVX_NO_ERROR;
 	
@@ -2824,7 +2824,7 @@ void
 void
 	configureAudio::select_format(int selection)
 {
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState stat = JVX_STATE_INIT;
 	jvxErrorType res = JVX_NO_ERROR;
 	
@@ -2934,7 +2934,7 @@ void
 void
 	configureAudio::selection_inchans(QTreeWidgetItem* it,int colId)
 {
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState stat = JVX_STATE_INIT;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSelectionList selList;
@@ -2987,7 +2987,7 @@ void
 void
 configureAudio::selection_outchans(QTreeWidgetItem* it,int colId)
 {
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState stat = JVX_STATE_INIT;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSelectionList selList;
@@ -3039,7 +3039,7 @@ configureAudio::selection_outchans(QTreeWidgetItem* it,int colId)
 void
 	configureAudio::technology_use_button()
 {
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState stat = JVX_STATE_INIT;
 	jvxErrorType res = JVX_NO_ERROR;
 
@@ -3067,7 +3067,7 @@ void
 void
 	configureAudio::device_use_button()
 {
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState stat = JVX_STATE_NONE;
 	jvxErrorType res = JVX_NO_ERROR;
 
@@ -3141,7 +3141,7 @@ configureAudio::stopProcessing()
 void
 	configureAudio::timerExpired()
 {
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState stat = JVX_STATE_INIT;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxBool foundit = false;
@@ -3289,7 +3289,7 @@ void
 void
 	configureAudio::edit_samplerate()
 {
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState stat = JVX_STATE_INIT;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxInt32 valI32;
@@ -3325,7 +3325,7 @@ void
 void
 	configureAudio::edit_buffersize()
 {
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState stat = JVX_STATE_INIT;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxInt32 valI32;
@@ -3574,7 +3574,7 @@ void
 configureAudio::updateVariables_whileRunning()
 {
 	jvxSize i;
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState stat = JVX_STATE_INIT;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxData valDbl;
@@ -3865,7 +3865,7 @@ configureAudio::button_outwav_apply()
 void
 configureAudio::pushed_inallon()
 {
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState stat = JVX_STATE_INIT;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxBool foundit = false;
@@ -3909,7 +3909,7 @@ configureAudio::pushed_inallon()
 void
 configureAudio::pushed_inalloff()
 {
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState stat = JVX_STATE_INIT;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxBool foundit = false;
@@ -3952,7 +3952,7 @@ configureAudio::pushed_inalloff()
 void
 configureAudio::pushed_outallon()
 {
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState stat = JVX_STATE_INIT;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxBool foundit = false;
@@ -3998,7 +3998,7 @@ configureAudio::pushed_outallon()
 void
 configureAudio::pushed_outalloff()
 {
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState stat = JVX_STATE_INIT;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxBool foundit = false;
@@ -4087,7 +4087,7 @@ configureAudio::toggled_fillfromlast_in(bool tog)
 
 
 void
-configureAudio::inform_component_select(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)
+configureAudio::inform_component_select(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)
 {
 	IjvxQtComponentWidget* tmp = NULL;
 	
@@ -4118,7 +4118,7 @@ configureAudio::inform_component_select(const jvxComponentIdentification& tp, Ij
 	myParent->reference_properties(this->tpAll[JVX_COMPONENT_AUDIO_TECHNOLOGY], &currentPropsTech);
 }
 void
-configureAudio::inform_component_active(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)
+configureAudio::inform_component_active(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)
 {
 	IjvxQtComponentWidget* tmp = NULL;
 	IjvxQtComponentWidget* spec_Class_dev = NULL;
@@ -4182,7 +4182,7 @@ configureAudio::inform_component_active(const jvxComponentIdentification& tp, Ij
 }
 
 void 
-configureAudio::inform_component_inactive(const jvxComponentIdentification& tp, IjvxAccessProperties* props)
+configureAudio::inform_component_inactive(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* props)
 {
 	jvxHandle* tmp = NULL;
 	jvxCallManagerProperties callGate;
@@ -4233,7 +4233,7 @@ configureAudio::inform_component_inactive(const jvxComponentIdentification& tp, 
 }
 
 void
-configureAudio::inform_component_unselect(const jvxComponentIdentification& tp, IjvxAccessProperties* props)
+configureAudio::inform_component_unselect(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* props)
 {
 	jvxHandle* tmp = NULL;
 	switch (tp.tp)

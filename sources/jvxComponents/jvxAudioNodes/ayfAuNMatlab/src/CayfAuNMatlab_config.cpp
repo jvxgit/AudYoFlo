@@ -6,7 +6,7 @@ namespace JVX_PROJECT_NAMESPACE {
 
 jvxErrorType
 CayfAuNMatlab::put_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, 
 	const char* filename,
 	jvxInt32 lineno)
@@ -15,7 +15,7 @@ CayfAuNMatlab::put_configuration(jvxCallManagerConfiguration* callConf,
 	jvxBool err = false;
 	std::vector<std::string> warns;
 	jvxCBitField prio;
-	IjvxReport* theReport = NULL;
+	AYF::IjvxReport* theReport = NULL;
 	jvxErrorType res = JVX_LOCAL_BASE_CLASS::put_configuration(callConf,
 		processor,
 		sectionToContainAllSubsectionsForMe,
@@ -36,7 +36,7 @@ CayfAuNMatlab::put_configuration(jvxCallManagerConfiguration* callConf,
 }
 
 jvxErrorType
-CayfAuNMatlab::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CayfAuNMatlab::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxSize i;

@@ -16,7 +16,7 @@ class myCentralWidget: public mainCentral_host_ww, public Ui::Form_myMainWidget
 {
 private:
 
-	IjvxAccessProperties* thePropRef_algo;
+	AYF::IjvxAccessProperties* thePropRef_algo;
 
 	Q_OBJECT
 
@@ -28,11 +28,11 @@ public:
 	};
 	~myCentralWidget(){};
 
-	virtual void init_submodule(IjvxHost* theHost)override; 
+	virtual void init_submodule(AYF::IjvxHost* theHost)override; 
 
-	virtual void inform_active(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)override;
+	virtual void inform_active(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)override;
 
-	virtual void inform_inactive(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)override;
+	virtual void inform_inactive(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)override;
 
 	virtual void inform_sequencer_about_to_start()override;
 

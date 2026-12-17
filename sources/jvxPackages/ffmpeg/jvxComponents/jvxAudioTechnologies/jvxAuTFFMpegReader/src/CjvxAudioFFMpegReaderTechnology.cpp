@@ -4,7 +4,7 @@
 // =========================================================================================
 
 CjvxAudioFFMpegReaderTechnology::CjvxAudioFFMpegReaderTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
-	CjvxTemplateTechnologyVD<CjvxAudioFFMpegReaderDevice>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxTemplateTechnologyVD<CjvxAudioFFMpegReaderDevice>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	this->numberDevicesInit = 0;
 	this->deviceNamePrefix = "Input File";
@@ -18,14 +18,14 @@ jvxErrorType
 CjvxAudioFFMpegReaderTechnology::activate()
 {
 	// "Jump" over the base class implementation 
-	jvxErrorType res = CjvxTemplateTechnology<CjvxAudioFFMpegReaderDevice>::activate();
+	jvxErrorType res = AYF::CjvxTemplateTechnology<CjvxAudioFFMpegReaderDevice>::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		genFileReader_technology::init_all();
 		genFileReader_technology::allocate_all();
-		genFileReader_technology::register_all(static_cast<CjvxProperties*>(this));
+		genFileReader_technology::register_all(static_cast<AYF::CjvxProperties*>(this));
 		
-		genFileReader_technology::register_callbacks(static_cast<CjvxProperties*>(this),
+		genFileReader_technology::register_callbacks(static_cast<AYF::CjvxProperties*>(this),
 			modify_fileio, reinterpret_cast<jvxHandle*>(this), nullptr);
 	}
 	return(res);
@@ -34,24 +34,24 @@ CjvxAudioFFMpegReaderTechnology::activate()
 jvxErrorType
 CjvxAudioFFMpegReaderTechnology::deactivate()
 {
-	jvxErrorType res = CjvxTemplateTechnology<CjvxAudioFFMpegReaderDevice>::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxTemplateTechnology<CjvxAudioFFMpegReaderDevice>::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
-		genFileReader_technology::unregister_callbacks(static_cast<CjvxProperties*>(this), nullptr);
+		genFileReader_technology::unregister_callbacks(static_cast<AYF::CjvxProperties*>(this), nullptr);
 
-		genFileReader_technology::unregister_all(static_cast<CjvxProperties*>(this));
+		genFileReader_technology::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genFileReader_technology::deallocate_all();
 
-		CjvxTemplateTechnology<CjvxAudioFFMpegReaderDevice>::deactivate();
+		AYF::CjvxTemplateTechnology<CjvxAudioFFMpegReaderDevice>::deactivate();
 	}
 	return res;
 }
 
 jvxErrorType
-CjvxAudioFFMpegReaderTechnology::return_device(IjvxDevice* dev)
+CjvxAudioFFMpegReaderTechnology::return_device(AYF::IjvxDevice* dev)
 {
 	// If we are here, the device was returned. We ay remove it here!
-	jvxErrorType res = CjvxTemplateTechnologyVD<CjvxAudioFFMpegReaderDevice>::return_device(dev);
+	jvxErrorType res = AYF::CjvxTemplateTechnologyVD<CjvxAudioFFMpegReaderDevice>::return_device(dev);
 	if (res == JVX_NO_ERROR)
 	{
 		auto elm = lstDevType.find(dev);
@@ -106,7 +106,7 @@ JVX_PROPERTIES_FORWARD_C_CALLBACK_EXECUTE_FULL(CjvxAudioFFMpegReaderTechnology, 
 			genFileReader_technology::file_selection.open_filename.value = "ok";
 			if (callGate.on_set.report_set)
 			{
-				CjvxProperties::add_property_report_collect(genFileReader_technology::file_selection.file_lists.descriptor.std_str(),
+				AYF::CjvxProperties::add_property_report_collect(genFileReader_technology::file_selection.file_lists.descriptor.std_str(),
 					false);
 			}
 		}
@@ -156,7 +156,7 @@ CjvxAudioFFMpegReaderTechnology::update_local_properties(jvxBool trig_host, jvxS
 	idSel = JVX_SIZE_UNSELECTED;
 	cnt = 0;
 	genFileReader_technology::file_selection.file_lists.value.entries.clear();
-	for (std::pair<IjvxDevice*, CjvxAudioFFMpegReaderDevice*> elm : lstDevType)
+	for (std::pair<AYF::IjvxDevice*, CjvxAudioFFMpegReaderDevice*> elm : lstDevType)
 	{
 		genFileReader_technology::file_selection.file_lists.value.entries.push_back(elm.second->fParams.fName);
 		if (elm.second->fParams.fName == old_sel)
@@ -205,10 +205,10 @@ CjvxAudioFFMpegReaderTechnology::update_local_properties(jvxBool trig_host, jvxS
 }
 
 void
-CjvxAudioFFMpegReaderTechnology::trigger_close_file_core(std::pair<IjvxDevice*, CjvxAudioFFMpegReaderDevice*> elm)
+CjvxAudioFFMpegReaderTechnology::trigger_close_file_core(std::pair<AYF::IjvxDevice*, CjvxAudioFFMpegReaderDevice*> elm)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxDevice* devPtr = elm.first;
+	AYF::IjvxDevice* devPtr = elm.first;
 	auto elmL = _common_tech_set.lstDevices.begin();
 	for (; elmL != _common_tech_set.lstDevices.end(); elmL++)
 	{
@@ -232,12 +232,12 @@ CjvxAudioFFMpegReaderTechnology::trigger_close_file_core(std::pair<IjvxDevice*, 
 	update_local_properties(true, JVX_SIZE_UNSELECTED);
 	
 	// Always report change of property
-	CjvxProperties::add_property_report_collect(genFileReader_technology::file_selection.file_lists.descriptor.std_str(),
+	AYF::CjvxProperties::add_property_report_collect(genFileReader_technology::file_selection.file_lists.descriptor.std_str(),
 		false);
 }
 
 jvxErrorType
-CjvxAudioFFMpegReaderTechnology::put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor,
+CjvxAudioFFMpegReaderTechnology::put_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno )
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -269,7 +269,7 @@ CjvxAudioFFMpegReaderTechnology::put_configuration(jvxCallManagerConfiguration* 
 
 jvxErrorType 
 CjvxAudioFFMpegReaderTechnology::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	
 	genFileReader_technology::get_configuration_all(callMan,
@@ -284,7 +284,7 @@ CjvxAudioFFMpegReaderTechnology::activateOneFile(
 	jvxSize& idSelectNew )
 {
 	CjvxAudioFFMpegReaderDevice* newDevice = nullptr;
-	IjvxDevice* newDevicePtr = nullptr;
+	AYF::IjvxDevice* newDevicePtr = nullptr;
 	oneDeviceWrapper elm;
 	std::string errTxt;
 	jvxErrorType resL = JVX_NO_ERROR;
@@ -293,7 +293,7 @@ CjvxAudioFFMpegReaderTechnology::activateOneFile(
 	std::cout << "Trying to open file <" << filename_to_be_opened << ">" << std::endl;
 
 	// Avoid file opened multiple times
-	for (std::pair<IjvxDevice*, CjvxAudioFFMpegReaderDevice*> elm : lstDevType)
+	for (std::pair<AYF::IjvxDevice*, CjvxAudioFFMpegReaderDevice*> elm : lstDevType)
 	{
 		if (elm.second->fParams.fName == filename_to_be_opened)
 		{
@@ -317,7 +317,7 @@ CjvxAudioFFMpegReaderTechnology::activateOneFile(
 		JVX_COMPONENT_ACCESS_SUB_COMPONENT,
 		(jvxComponentType)(_common_set.theComponentType.tp + 1),
 		"", NULL);
-	newDevicePtr = static_cast<IjvxDevice*>(newDevice);
+	newDevicePtr = static_cast<AYF::IjvxDevice*>(newDevice);
 
 	// Initialize input file from filename
 	resL = newDevice->init_from_filename(filename_to_be_opened, this);
@@ -381,7 +381,7 @@ CjvxAudioFFMpegReaderTechnology::done_configuration()
 	update_local_properties(true, selId);
 
 	// Always report change of property
-	CjvxProperties::add_property_report_collect(genFileReader_technology::file_selection.file_lists.descriptor.std_str(),
+	AYF::CjvxProperties::add_property_report_collect(genFileReader_technology::file_selection.file_lists.descriptor.std_str(),
 		false);
 
 	return JVX_NO_ERROR;

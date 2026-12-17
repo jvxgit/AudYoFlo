@@ -1,7 +1,7 @@
 #include "CjvxSpNSpeaker2Binaural.h"
 
 CjvxSpNSpeaker2Binaural::CjvxSpNSpeaker2Binaural(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-	CjvxBareNode1ioRearrange(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxBareNode1ioRearrange(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	/*
 	 * Configurations:
@@ -36,9 +36,9 @@ CjvxSpNSpeaker2Binaural::~CjvxSpNSpeaker2Binaural()
 } 
 
 jvxErrorType
-CjvxSpNSpeaker2Binaural::select(IjvxObject* owner)
+CjvxSpNSpeaker2Binaural::select(AYF::IjvxObject* owner)
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::select(owner);
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::select(owner);
 	if (res == JVX_NO_ERROR)
 	{
 		/*
@@ -46,8 +46,8 @@ CjvxSpNSpeaker2Binaural::select(IjvxObject* owner)
 		 */
 		genSpeaker2Binaural_node::init_all();
 		genSpeaker2Binaural_node::allocate_all();
-		genSpeaker2Binaural_node::register_all(static_cast<CjvxProperties*>(this));
-		genSpeaker2Binaural_node::register_callbacks(static_cast<CjvxProperties*>(this),
+		genSpeaker2Binaural_node::register_all(static_cast<AYF::CjvxProperties*>(this));
+		genSpeaker2Binaural_node::register_callbacks(static_cast<AYF::CjvxProperties*>(this),
 			set_bypass_mode,
 			select_hrtf_file,
 			set_speaker_posthook,
@@ -63,11 +63,11 @@ CjvxSpNSpeaker2Binaural::select(IjvxObject* owner)
 jvxErrorType
 CjvxSpNSpeaker2Binaural::unselect()
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::unselect();
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::unselect();
 	if (res == JVX_NO_ERROR)
 	{
-		genSpeaker2Binaural_node::unregister_callbacks(static_cast<CjvxProperties*>(this), NULL);
-		genSpeaker2Binaural_node::unregister_all(static_cast<CjvxProperties*>(this));
+		genSpeaker2Binaural_node::unregister_callbacks(static_cast<AYF::CjvxProperties*>(this), NULL);
+		genSpeaker2Binaural_node::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genSpeaker2Binaural_node::deallocate_all();
 	}
 	return res;
@@ -77,7 +77,7 @@ CjvxSpNSpeaker2Binaural::unselect()
 jvxErrorType
 CjvxSpNSpeaker2Binaural::activate()
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::activate();
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
@@ -91,13 +91,13 @@ CjvxSpNSpeaker2Binaural::activate()
 jvxErrorType
 CjvxSpNSpeaker2Binaural::deactivate()
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
 		_undo_update_property_access_type(
 			genSpeaker2Binaural_node::mode.slave_mode);
 
-		CjvxBareNode1ioRearrange::deactivate();
+		AYF::CjvxBareNode1ioRearrange::deactivate();
 	}
 	return res;
 }
@@ -141,12 +141,12 @@ CjvxSpNSpeaker2Binaural::process_buffers_icon(jvxSize mt_mask, jvxSize idx_stage
 
 jvxErrorType
 CjvxSpNSpeaker2Binaural::put_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename,
 	jvxInt32 lineno)
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::put_configuration(
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::put_configuration(
 		callMan,
 		processor,
 		sectionToContainAllSubsectionsForMe,
@@ -172,10 +172,10 @@ CjvxSpNSpeaker2Binaural::put_configuration(jvxCallManagerConfiguration* callMan,
 
 jvxErrorType
 CjvxSpNSpeaker2Binaural::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::get_configuration(
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::get_configuration(
 		callMan,
 		processor,
 		sectionWhereToAddAllSubsections);
@@ -194,7 +194,7 @@ CjvxSpNSpeaker2Binaural::get_configuration(jvxCallManagerConfiguration* callMan,
 jvxErrorType
 CjvxSpNSpeaker2Binaural::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	return CjvxBareNode1ioRearrange::test_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	return AYF::CjvxBareNode1ioRearrange::test_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 }
 
 jvxErrorType
@@ -202,9 +202,9 @@ CjvxSpNSpeaker2Binaural::accept_input_parameters_stop(jvxErrorType resTest)
 {
 	if (force2OutputChannels)
 	{
-		return CjvxBareNode1ioRearrange::accept_input_parameters_stop(resTest);
+		return AYF::CjvxBareNode1ioRearrange::accept_input_parameters_stop(resTest);
 	}
-	return CjvxBareNode1io::accept_input_parameters_stop(resTest);
+	return AYF::CjvxBareNode1io::accept_input_parameters_stop(resTest);
 }
 
 void
@@ -212,9 +212,9 @@ CjvxSpNSpeaker2Binaural::from_input_to_output()
 {
 	if (force2OutputChannels)
 	{
-		return CjvxBareNode1ioRearrange::from_input_to_output();
+		return AYF::CjvxBareNode1ioRearrange::from_input_to_output();
 	}
-	return CjvxBareNode1io::from_input_to_output();
+	return AYF::CjvxBareNode1io::from_input_to_output();
 }
 
 jvxErrorType
@@ -222,9 +222,9 @@ CjvxSpNSpeaker2Binaural::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxH
 {
 	if (force2OutputChannels)
 	{
-		return CjvxBareNode1ioRearrange::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+		return AYF::CjvxBareNode1ioRearrange::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	}
-	return CjvxBareNode1io::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	return AYF::CjvxBareNode1io::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 }
 
 void
@@ -232,9 +232,9 @@ CjvxSpNSpeaker2Binaural::test_set_output_parameters()
 {
 	if (force2OutputChannels)
 	{
-		return CjvxBareNode1ioRearrange::test_set_output_parameters();
+		return AYF::CjvxBareNode1ioRearrange::test_set_output_parameters();
 	}
-	return CjvxBareNode1io::test_set_output_parameters();
+	return AYF::CjvxBareNode1io::test_set_output_parameters();
 }
 
 // =====================================================================================
@@ -242,11 +242,11 @@ CjvxSpNSpeaker2Binaural::test_set_output_parameters()
 jvxErrorType
 CjvxSpNSpeaker2Binaural::prepare()
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::prepare();
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::prepare();
 	if (res == JVX_NO_ERROR)
 	{
 		// Lock the bypass property
-		CjvxProperties::_update_properties_on_start();
+		AYF::CjvxProperties::_update_properties_on_start();
 	}
 	return res;
 }
@@ -254,11 +254,11 @@ CjvxSpNSpeaker2Binaural::prepare()
 jvxErrorType
 CjvxSpNSpeaker2Binaural::postprocess()
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::postprocess();
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::postprocess();
 	if (res == JVX_NO_ERROR)
 	{
 		// Unlock the bypass property
-		CjvxProperties::_update_properties_on_stop();
+		AYF::CjvxProperties::_update_properties_on_stop();
 	}
 	return res;
 }
@@ -268,7 +268,7 @@ CjvxSpNSpeaker2Binaural::postprocess()
 jvxErrorType 
 CjvxSpNSpeaker2Binaural::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		engageRendererProc = false;
@@ -289,7 +289,7 @@ CjvxSpNSpeaker2Binaural::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 jvxErrorType 
 CjvxSpNSpeaker2Binaural::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		if (engageRendererProc)
@@ -335,5 +335,5 @@ CjvxSpNSpeaker2Binaural::transfer_forward_icon(jvxLinkDataTransferType tp, jvxHa
 		}
 		break;
 	}
-	return CjvxBareNode1ioRearrange::transfer_forward_icon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	return AYF::CjvxBareNode1ioRearrange::transfer_forward_icon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 }

@@ -32,7 +32,7 @@ jvxAudioProcessor_cpp::state(jvxState* stateOnReturn)
 }
 
 jvxErrorType
-jvxAudioProcessor_cpp::initializeTechnology(IjvxHiddenInterface* hostRef)
+jvxAudioProcessor_cpp::initializeTechnology(AYF::IjvxHiddenInterface* hostRef)
 {
     jvxErrorType res = JVX_NO_ERROR;
     if(theState == JVX_STATE_INIT)
@@ -169,7 +169,7 @@ void
 jvxAudioProcessor_cpp::report_os_specific(jvxSize commandId, void *context)
 {
     jvxErrorType res = JVX_NO_ERROR;
-    IjvxReport* theReport = NULL;;
+    AYF::IjvxReport* theReport = NULL;;
     NSString* myText;
     res = this->theHostRef->request_hidden_interface(JVX_INTERFACE_REPORT, reinterpret_cast<jvxHandle**>(&theReport));
     if(res == JVX_NO_ERROR)

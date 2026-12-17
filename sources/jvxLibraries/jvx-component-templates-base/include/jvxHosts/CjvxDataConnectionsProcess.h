@@ -8,8 +8,10 @@
 
 // ====================================================================================================
 
-class CjvxDataConnectionsProcess: public IjvxDataConnectionProcess, public CjvxDataConnectionCommon,
-	public IjvxConfiguration, public IjvxProperties, public CjvxProperties, public IjvxDataChainInterceptorReport,
+namespace AYF {
+
+class CjvxDataConnectionsProcess: public AYF::IjvxDataConnectionProcess, public CjvxDataConnectionCommon,
+	public AYF::IjvxConfiguration, public AYF::IjvxProperties, public CjvxProperties, public AYF::IjvxDataChainInterceptorReport,
 	public CjvxDataConnectionProcess_genpcg
 {
 protected:
@@ -17,7 +19,7 @@ protected:
 	class _common_set_conn_proc_t
 	{
 	public:
-		IjvxConnectionMaster* associated_master;
+		AYF::IjvxConnectionMaster* associated_master;
 		jvxBool lastTestOk;
 		jvxBool lastCheckReady;
 		jvxBool test_on_connect;
@@ -81,12 +83,12 @@ public:
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION depends_on_process(jvxSize* uIdProcess) override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION create_bridge(IjvxOutputConnectorSelect* conn_from, 
-		IjvxInputConnectorSelect* conn_to, const char* nm, jvxSize* unique_id, jvxBool dedicatedThread, 
+	virtual jvxErrorType JVX_CALLINGCONVENTION create_bridge(AYF::IjvxOutputConnectorSelect* conn_from, 
+		AYF::IjvxInputConnectorSelect* conn_to, const char* nm, jvxSize* unique_id, jvxBool dedicatedThread, 
 		jvxBool boostThread, jvxSize oconIdTrigger, jvxSize iconIdTrigger)override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION connection_master_factory_is_involved(IjvxConnectionMasterFactory* and_this)override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION associated_master(IjvxConnectionMaster** theMasterPtr) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION associate_master(IjvxConnectionMaster* theMaster, IjvxObject* theOwner) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION connection_master_factory_is_involved(AYF::IjvxConnectionMasterFactory* and_this)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION associated_master(AYF::IjvxConnectionMaster** theMasterPtr) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION associate_master(AYF::IjvxConnectionMaster* theMaster, AYF::IjvxObject* theOwner) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION match_master(jvxBool* doesMatchRet, jvxComponentIdentification tpMatch, const char* wildcardMatch) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION deassociate_master() override;
 
@@ -116,12 +118,12 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION check_process_ready(jvxApiString* reason_if_not_ready)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION detail_connection_not_ready(jvxApiString* reason_if_not_ready) override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION iterator_chain(IjvxConnectionIterator** it) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION iterator_chain(AYF::IjvxConnectionIterator** it) override;
 
 	virtual void get_configuration_local(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section)override;
+		AYF::IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section)override;
 	virtual jvxErrorType create_bridge_check()override;
-	virtual IjvxConnectionMaster* get_master_ref()override;
+	virtual AYF::IjvxConnectionMaster* get_master_ref()override;
 	virtual jvxErrorType remove_bridge_local(jvxSize unique_id)override;
 	virtual jvxErrorType remove_all_bridges_local()override;
 
@@ -129,16 +131,16 @@ public:
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION request_hidden_interface(jvxInterfaceType, jvxHandle**) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION return_hidden_interface(jvxInterfaceType, jvxHandle*) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION object_hidden_interface(IjvxObject** objRef) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION object_hidden_interface(AYF::IjvxObject** objRef) override;
 
 	// ===============================================================================
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename = "", jvxInt32 lineno = -1) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
 
 	// ===============================================================================
 
@@ -156,4 +158,6 @@ public:
 
 };
 
+
+} // namespace AYF
 #endif

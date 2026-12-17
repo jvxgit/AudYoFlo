@@ -67,7 +67,7 @@ uMainWindow::updateWindow(jvxCBitField prio)
 	jvxBool checkSequencerDialog = false;
 
 	jvxErrorType res;
-	IjvxObject* theObj = NULL;
+	AYF::IjvxObject* theObj = NULL;
 	jvxBool iamready = false;
 	jvxBool weareready = true;
 	jvxSize num = 0;
@@ -232,8 +232,8 @@ uMainWindow::updateWindow(jvxCBitField prio)
 		
 		/*
 		// Check if all processes are ready
-		IjvxDataConnections* theDataConnections = NULL;
-		IjvxDataConnectionProcess* theProc = NULL;
+		AYF::IjvxDataConnections* theDataConnections = NULL;
+		AYF::IjvxDataConnectionProcess* theProc = NULL;
 		jvxState statProc = JVX_STATE_NONE;
 		jvxBool lastTestOk = false;
 		JVX_CONNECTION_FEEDBACK_TYPE_DEFINE(fdb);

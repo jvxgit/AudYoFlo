@@ -17,7 +17,7 @@ jvxExtractHrtfs::~jvxExtractHrtfs()
 JVX_FFT_TOOLS_DEFINE_FFT_SIZES
 
 void
-jvxExtractHrtfs::init(IjvxQtAcousticMeasurement* refMeasureArg, IjvxHost* hostRef)
+jvxExtractHrtfs::init(IjvxQtAcousticMeasurement* refMeasureArg, AYF::IjvxHost* hostRef)
 {
 	jvxSize i;
 

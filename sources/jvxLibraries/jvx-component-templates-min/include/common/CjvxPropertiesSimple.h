@@ -6,6 +6,8 @@
 #include <iostream>
 //#define CJVXPROPERTIESSIMPLIFY_VERBOSE_OUTPUT
 
+namespace AYF {
+
 class CjvxPropertiesSimple
 {
 public:
@@ -66,7 +68,7 @@ public:
 		jvxBool contentOnly,
 		jvxCallManagerProperties& callGate);
 
-	virtual jvxErrorType init_properties(IjvxAccessProperties* thePropRef);
+	virtual jvxErrorType init_properties(AYF::IjvxAccessProperties* thePropRef);
 
 	virtual jvxErrorType terminate_properties();
 
@@ -80,11 +82,13 @@ private:
 
 	jvxErrorType refresh_properties();
 
-	IjvxAccessProperties* thePropRef; 
+	AYF::IjvxAccessProperties* thePropRef; 
 
 	std::map<std::string,jvxInt32> propidmap;
 	jvxSize savedPropRevision;
 
 };
 
+
+} // namespace AYF
 #endif

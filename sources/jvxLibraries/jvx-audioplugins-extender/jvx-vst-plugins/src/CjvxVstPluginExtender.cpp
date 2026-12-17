@@ -1,7 +1,7 @@
 #include "CjvxVstPluginExtender.h"
 
 jvxErrorType 
-CjvxVstPluginExtender::set_runtime_reference(IjvxAudioPluginRuntime* refRt)
+CjvxVstPluginExtender::set_runtime_reference(AYF::IjvxAudioPluginRuntime* refRt)
 {
 	if (rt_ext == nullptr)
 	{
@@ -133,7 +133,7 @@ CjvxVstPluginExtender::prop_extender_specialization(jvxHandle** prop_extender, j
 }
 
 jvxErrorType
-CjvxVstPluginExtender::register_report(IjvxAudioPluginReport* rep, const char* descr)
+CjvxVstPluginExtender::register_report(AYF::IjvxAudioPluginReport* rep, const char* descr)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	auto elm = registered_listeners.find(rep);
@@ -149,7 +149,7 @@ CjvxVstPluginExtender::register_report(IjvxAudioPluginReport* rep, const char* d
 }
 
 jvxErrorType
-CjvxVstPluginExtender::register_id_parameter(IjvxAudioPluginReport* rep, jvxSize id, const char* descr)
+CjvxVstPluginExtender::register_id_parameter(AYF::IjvxAudioPluginReport* rep, jvxSize id, const char* descr)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	auto elm = registered_listeners.find(rep);
@@ -170,7 +170,7 @@ CjvxVstPluginExtender::register_id_parameter(IjvxAudioPluginReport* rep, jvxSize
 }
 
 jvxErrorType
-CjvxVstPluginExtender::unregister_report(IjvxAudioPluginReport* rep) 
+CjvxVstPluginExtender::unregister_report(AYF::IjvxAudioPluginReport* rep)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	auto elm = registered_listeners.find(rep);
@@ -183,7 +183,7 @@ CjvxVstPluginExtender::unregister_report(IjvxAudioPluginReport* rep)
 }
 
 jvxErrorType 
-CjvxVstPluginExtender::request_report_handle(IjvxAudioPluginReport** rep, const char* tag)
+CjvxVstPluginExtender::request_report_handle(AYF::IjvxAudioPluginReport** rep, const char* tag)
 {
 	auto elm = registered_listeners.begin();
 	for (; elm != registered_listeners.end(); elm++)
@@ -198,7 +198,7 @@ CjvxVstPluginExtender::request_report_handle(IjvxAudioPluginReport** rep, const 
 }
 
 jvxErrorType 
-CjvxVstPluginExtender::return_report_handle(IjvxAudioPluginReport* rep)
+CjvxVstPluginExtender::return_report_handle(AYF::IjvxAudioPluginReport* rep)
 {
 	auto elm = registered_listeners.begin();
 	for (; elm != registered_listeners.end(); elm++)
@@ -212,7 +212,7 @@ CjvxVstPluginExtender::return_report_handle(IjvxAudioPluginReport* rep)
 }
 
 jvxErrorType 
-CjvxVstPluginExtender::request_runtime_handle(IjvxAudioPluginRuntime** rep)
+CjvxVstPluginExtender::request_runtime_handle(AYF::IjvxAudioPluginRuntime** rep)
 {
 	if (rep)
 		*rep = rt_ext;
@@ -220,7 +220,7 @@ CjvxVstPluginExtender::request_runtime_handle(IjvxAudioPluginRuntime** rep)
 }
 
 jvxErrorType 
-CjvxVstPluginExtender::return_runtime_handle(IjvxAudioPluginRuntime* rep)
+CjvxVstPluginExtender::return_runtime_handle(AYF::IjvxAudioPluginRuntime* rep)
 {
 	if (rep == rt_ext)
 	{
@@ -264,7 +264,7 @@ CjvxVstPluginExtender::get_entry_fine_structure(jvxSize idx, jvxSize* sample_off
 }
 
 jvxErrorType
-CjvxVstPluginExtender::create_entry_fine_structure(IjvxAudioPluginReport* rep, jvxSize idx, jvxHandle** association)
+CjvxVstPluginExtender::create_entry_fine_structure(AYF::IjvxAudioPluginReport* rep, jvxSize idx, jvxHandle** association)
 {
 	if (ext_access_output)
 	{

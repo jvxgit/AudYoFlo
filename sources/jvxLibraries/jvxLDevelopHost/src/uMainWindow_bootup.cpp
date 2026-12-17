@@ -91,8 +91,8 @@ uMainWindow::initSystem(QApplication* hdlApp, char* clStr[], int clNum)
 	// Connect for different purposes
 	connect(this, SIGNAL(emit_postMessage(QString, QColor)), this, SLOT(postMessage_inThread(QString, QColor)), Qt::QueuedConnection);
 	connect(this, SIGNAL(emit_bootDelayed()), this, SLOT(bootDelayed()), Qt::QueuedConnection);
-	connect(this, SIGNAL(emit_report_internals_have_changed_inThread(jvxComponentIdentification, IjvxObject*, jvxPropertyCategoryType, jvxSize, bool, jvxComponentIdentification, jvxPropertyCallPurpose)), this,
-		SLOT(report_internals_have_changed_inThread(jvxComponentIdentification, IjvxObject*, jvxPropertyCategoryType, jvxSize, bool, jvxComponentIdentification, jvxPropertyCallPurpose)), Qt::QueuedConnection);
+	connect(this, SIGNAL(emit_report_internals_have_changed_inThread(jvxComponentIdentification, AYF::IjvxObject*, jvxPropertyCategoryType, jvxSize, bool, jvxComponentIdentification, jvxPropertyCallPurpose)), this,
+		SLOT(report_internals_have_changed_inThread(jvxComponentIdentification, AYF::IjvxObject*, jvxPropertyCategoryType, jvxSize, bool, jvxComponentIdentification, jvxPropertyCallPurpose)), Qt::QueuedConnection);
 	connect(this, SIGNAL(emit_report_command_request(jvxCBitField , jvxHandle*, jvxSize )), 
 		this, SLOT(report_command_request_inThread(jvxCBitField , jvxHandle* , jvxSize)), Qt::QueuedConnection);
 	connect(this, SIGNAL(emit_request_command(CjvxReportCommandRequest*)), this,
@@ -120,8 +120,8 @@ uMainWindow::initSystem(QApplication* hdlApp, char* clStr[], int clNum)
 	}
 #endif
 
-	res = this->boot_configure(&errMess, static_cast<IjvxCommandLine*>(&commLine), static_cast<IjvxReport*>(this), 
-		static_cast<IjvxReportOnConfig*>(this), static_cast<IjvxReportStateSwitch*>(this), NULL);
+	res = this->boot_configure(&errMess, static_cast<AYF::IjvxCommandLine*>(&commLine), static_cast<AYF::IjvxReport*>(this), 
+		static_cast<AYF::IjvxReportOnConfig*>(this), static_cast<AYF::IjvxReportStateSwitch*>(this), NULL);
 	if (res != JVX_NO_ERROR)
 	{
 		this->fatalStop("Fatal Error", errMess.c_str());
@@ -243,7 +243,7 @@ uMainWindow::setup_dock_widgets()
 
 	subWidgets.realtimeViewer.props.theWidgetD = new QDockWidget_ext("RT Viewer Properties", this, &subWidgets.realtimeViewer.props.added, JVX_QT_POSITION_REALTIMEVIEWER_DOCK_WIDGET);
 	subWidgets.realtimeViewer.props.theWidgetD->setAllowedAreas(JVX_QT_POSITION_REALTIMEVIEWER_DOCK_WIDGET);
-	subWidgets.realtimeViewer.props.theWidget = new CrealtimeViewer(subWidgets.realtimeViewer.props.theWidgetD, JVX_REALTIME_VIEWER_VIEW_PROPERTIES, tpAll);
+	subWidgets.realtimeViewer.props.theWidget = new CrealtimeViewer(subWidgets.realtimeViewer.props.theWidgetD, AYF::JVX_REALTIME_VIEWER_VIEW_PROPERTIES, tpAll);
 	subWidgets.realtimeViewer.props.theWidget->init();
 	subWidgets.realtimeViewer.props.theWidgetD->setWidget(subWidgets.realtimeViewer.props.theWidget);
 	subWidgets.realtimeViewer.props.added = true;
@@ -251,7 +251,7 @@ uMainWindow::setup_dock_widgets()
 
 	subWidgets.realtimeViewer.plots.theWidgetD = new QDockWidget_ext("RT Viewer Plots", this, &subWidgets.realtimeViewer.plots.added, JVX_QT_POSITION_REALTIMEVIEWER_DOCK_WIDGET);
 	subWidgets.realtimeViewer.plots.theWidgetD->setAllowedAreas(JVX_QT_POSITION_REALTIMEVIEWER_DOCK_WIDGET);
-	subWidgets.realtimeViewer.plots.theWidget = new CrealtimeViewer(subWidgets.realtimeViewer.plots.theWidgetD, JVX_REALTIME_VIEWER_VIEW_PLOTS, tpAll);
+	subWidgets.realtimeViewer.plots.theWidget = new CrealtimeViewer(subWidgets.realtimeViewer.plots.theWidgetD, AYF::JVX_REALTIME_VIEWER_VIEW_PLOTS, tpAll);
 	subWidgets.realtimeViewer.plots.theWidget->init();
 	subWidgets.realtimeViewer.plots.theWidgetD->setWidget(subWidgets.realtimeViewer.plots.theWidget);
 	subWidgets.realtimeViewer.plots.added = true;
@@ -284,7 +284,7 @@ uMainWindow::setup_dock_widgets()
 
 	if (subWidgets.main.theWidget)
 	{
-		subWidgets.main.theWidget->init_extend_specific_widgets(static_cast<IjvxMainWindowControl*>(&theControl), static_cast<IjvxQtSpecificWidget_report*>(this));
+		subWidgets.main.theWidget->init_extend_specific_widgets(static_cast<AYF::IjvxMainWindowControl*>(&theControl), static_cast<IjvxQtSpecificWidget_report*>(this));
 	}
 
 	// 2 start
@@ -349,8 +349,8 @@ uMainWindow::finalize_dock_widgets()
 {
 	// Pass host reference to sequencer ui
 	subWidgets.sequencer.theWidget->activate();
-	subWidgets.realtimeViewer.props.theWidget->setHostRef(involvedHost.hHost, static_cast<IjvxReport*>(this));
-	subWidgets.realtimeViewer.plots.theWidget->setHostRef(involvedHost.hHost, static_cast<IjvxReport*>(this));
+	subWidgets.realtimeViewer.props.theWidget->setHostRef(involvedHost.hHost, static_cast<AYF::IjvxReport*>(this));
+	subWidgets.realtimeViewer.plots.theWidget->setHostRef(involvedHost.hHost, static_cast<AYF::IjvxReport*>(this));
 	subWidgets.connections.theWidget->activate();
 
 	theControl.activate();
@@ -361,5 +361,5 @@ uMainWindow::postbootup_dock_widgets()
 {
 	// Update sequencer/editor
 	subWidgets.sequencer.theWidget->update_window_rebuild();
-	subWidgets.sequencer.theWidget->set_control_ref(static_cast<IjvxMainWindowControl*>(&theControl), static_cast<IjvxQtSequencerWidget_report*>(this));
+	subWidgets.sequencer.theWidget->set_control_ref(static_cast<AYF::IjvxMainWindowControl*>(&theControl), static_cast<IjvxQtSequencerWidget_report*>(this));
 }

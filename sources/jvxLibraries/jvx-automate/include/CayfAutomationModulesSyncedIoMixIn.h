@@ -5,7 +5,7 @@
 #include "CayfAutomationModules.h"
 #include "CayfAutomationModuleHandler.h"
 
-class CjvxObjectLog;
+namespace AYF { class CjvxObjectLog; }
 
 namespace CayfAutomationModules
 {
@@ -16,7 +16,7 @@ namespace CayfAutomationModules
 		CayfAutomationModuleReportConnection* report = nullptr;
 	public:
 		static void try_connect(
-			IjvxDataConnections* con,
+			AYF::IjvxDataConnections* con,
 			jvxComponentIdentification tp_reg,
 			ayfConnectConfigCpEntrySyncIoRuntime& supportNodeRuntime,
 			std::list<ayfOneConnectedProcess>& connectedProcesses,

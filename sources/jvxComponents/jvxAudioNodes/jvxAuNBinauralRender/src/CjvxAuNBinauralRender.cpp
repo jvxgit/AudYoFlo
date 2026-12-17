@@ -5,7 +5,7 @@
 #include "jvx_fft_tools/jvx_firfft_cf_cvrt.h"
 
 CjvxAuNBinauralRender::CjvxAuNBinauralRender(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-	CjvxBareNode1ioRearrange(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxBareNode1ioRearrange(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	// Following already set in componentEntry
 	//_common_set.theComponentType.tp = JVX_NODE_TYPE_SPECIFIER_TYPE;
@@ -41,24 +41,24 @@ CjvxAuNBinauralRender::~CjvxAuNBinauralRender()
 // ===================================================================
 
 jvxErrorType
-CjvxAuNBinauralRender::select(IjvxObject* owner)
+CjvxAuNBinauralRender::select(AYF::IjvxObject* owner)
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::select(owner);
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::select(owner);
 	if (res == JVX_NO_ERROR)
 	{
 		genBinauralRender_node::init__global__if_ext();
 		genBinauralRender_node::allocate__global__if_ext();
-		genBinauralRender_node::register__global__if_ext(static_cast<CjvxProperties*>(this));
+		genBinauralRender_node::register__global__if_ext(static_cast<AYF::CjvxProperties*>(this));
 
 		genBinauralRender_node::init__local__hrtf_rendering();
 		genBinauralRender_node::allocate__local__hrtf_rendering();
-		genBinauralRender_node::register__local__hrtf_rendering(static_cast<CjvxProperties*>(this));
+		genBinauralRender_node::register__local__hrtf_rendering(static_cast<AYF::CjvxProperties*>(this));
 
-		genBinauralRender_node::register_callbacks(static_cast<CjvxProperties*>(this),
+		genBinauralRender_node::register_callbacks(static_cast<AYF::CjvxProperties*>(this),
 			set_extend_ifx_reference, update_source_direction, update_active_slot,
 			reinterpret_cast<jvxHandle*>(this), NULL);
 
-		genBinauralRender_node::global.if_ext.interf_position_direct.ptr = static_cast<IjvxPropertyExtender*>(this);
+		genBinauralRender_node::global.if_ext.interf_position_direct.ptr = static_cast<AYF::IjvxPropertyExtender*>(this);
 	}
 	return res;
 }
@@ -66,18 +66,18 @@ CjvxAuNBinauralRender::select(IjvxObject* owner)
 jvxErrorType
 CjvxAuNBinauralRender::unselect()
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::_pre_check_unselect();
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::_pre_check_unselect();
 	if (res == JVX_NO_ERROR)
 	{
-		genBinauralRender_node::unregister_callbacks(static_cast<CjvxProperties*>(this), nullptr);
+		genBinauralRender_node::unregister_callbacks(static_cast<AYF::CjvxProperties*>(this), nullptr);
 		
-		genBinauralRender_node::unregister__local__hrtf_rendering(static_cast<CjvxProperties*>(this));
+		genBinauralRender_node::unregister__local__hrtf_rendering(static_cast<AYF::CjvxProperties*>(this));
 		genBinauralRender_node::deallocate__local__hrtf_rendering();
 
-		genBinauralRender_node::unregister__global__if_ext(static_cast<CjvxProperties*>(this));
+		genBinauralRender_node::unregister__global__if_ext(static_cast<AYF::CjvxProperties*>(this));
 		genBinauralRender_node::deallocate__global__if_ext();
 
-		res = CjvxBareNode1ioRearrange::unselect();
+		res = AYF::CjvxBareNode1ioRearrange::unselect();
 	}
 	return res;
 }
@@ -87,20 +87,20 @@ CjvxAuNBinauralRender::unselect()
 jvxErrorType
 CjvxAuNBinauralRender::activate()
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::activate();
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		genBinauralRender_node::init__local__source_direction();
 		genBinauralRender_node::allocate__local__source_direction();
-		genBinauralRender_node::register__local__source_direction(static_cast<CjvxProperties*>(this));
+		genBinauralRender_node::register__local__source_direction(static_cast<AYF::CjvxProperties*>(this));
 
 		// register property
 		genBinauralRender_node::associate__local__source_direction(
-			static_cast<CjvxProperties*>(this),
+			static_cast<AYF::CjvxProperties*>(this),
 			source_direction_angles_deg_set, 2,
 			source_direction_angles_deg_inuse, 2);
 
-		threads = reqInstTool<IjvxThreads,IjvxToolsHost>(_common_set.theToolsHost, JVX_COMPONENT_THREADS);
+		threads = reqInstTool<AYF::IjvxThreads,AYF::IjvxToolsHost>(_common_set.theToolsHost, JVX_COMPONENT_THREADS);
 		if (threads.cpPtr)
 		{
 			AYF_ITHREAD_INITIALIZE(threads.cpPtr, this, "CjvxAuNBinauralRender");
@@ -113,20 +113,20 @@ CjvxAuNBinauralRender::activate()
 jvxErrorType
 CjvxAuNBinauralRender::deactivate()
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
 		if (threads.cpPtr)
 		{
 			threads.cpPtr->terminate();
 		}
-		retInstTool<IjvxThreads,IjvxToolsHost>(_common_set.theToolsHost, JVX_COMPONENT_THREADS, threads);
+		retInstTool<AYF::IjvxThreads,AYF::IjvxToolsHost>(_common_set.theToolsHost, JVX_COMPONENT_THREADS, threads);
 		
-		genBinauralRender_node::deassociate__local__source_direction(static_cast<CjvxProperties*>(this));
-		genBinauralRender_node::unregister__local__source_direction(static_cast<CjvxProperties*>(this));
+		genBinauralRender_node::deassociate__local__source_direction(static_cast<AYF::CjvxProperties*>(this));
+		genBinauralRender_node::unregister__local__source_direction(static_cast<AYF::CjvxProperties*>(this));
 		genBinauralRender_node::deallocate__local__source_direction();
 
-		res = CjvxBareNode1ioRearrange::deactivate();
+		res = AYF::CjvxBareNode1ioRearrange::deactivate();
 	}
 	return res;
 }
@@ -150,7 +150,7 @@ CjvxAuNBinauralRender::from_input_to_output()
 jvxErrorType
 CjvxAuNBinauralRender::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb)) 
 {
-	jvxErrorType res = CjvxBareNode1io::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxBareNode1io::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	jvxErrorType resL = JVX_NO_ERROR;
 	if (res != JVX_NO_ERROR) return res;
 
@@ -181,21 +181,21 @@ CjvxAuNBinauralRender::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 
 jvxErrorType JVX_CALLINGCONVENTION CjvxAuNBinauralRender::start_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	jvxErrorType res = CjvxBareNode1io::start_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxBareNode1io::start_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 
 	return res;
 }
 
 jvxErrorType JVX_CALLINGCONVENTION CjvxAuNBinauralRender::stop_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	return CjvxBareNode1io::stop_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	return AYF::CjvxBareNode1io::stop_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 }
 
 jvxErrorType
 CjvxAuNBinauralRender::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
 	jvxErrorType resL = JVX_NO_ERROR;
-	jvxErrorType res = CjvxBareNode1io::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxBareNode1io::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res != JVX_NO_ERROR) return res;
 
 	threads.cpPtr->stop(5000);

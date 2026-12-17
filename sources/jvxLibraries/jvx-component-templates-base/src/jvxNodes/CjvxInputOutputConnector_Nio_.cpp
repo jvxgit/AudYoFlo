@@ -1,7 +1,9 @@
 #include "CjvxInputOutputConnector_Nio.h"
 #include "CjvxJson.h"
 
-CjvxCommonNio::CjvxCommonNio(jvxSize ctxId, const char* descr, IjvxConnectorFactory* par, CjvxCommonNio_report* report, IjvxConnectionMaster* aM)
+namespace AYF {
+
+CjvxCommonNio::CjvxCommonNio(jvxSize ctxId, const char* descr, AYF::IjvxConnectorFactory* par, CjvxCommonNio_report* report, AYF::IjvxConnectionMaster* aM)
 {
 	_common_set_comnio.detectLoop = false;
 	_common_set_comnio.object = NULL;
@@ -31,7 +33,7 @@ CjvxCommonNio::~CjvxCommonNio()
  }
 
  jvxErrorType
-CjvxCommonNio::_parent_factory(IjvxConnectorFactory** my_parent)
+CjvxCommonNio::_parent_factory(AYF::IjvxConnectorFactory** my_parent)
  {
 	 if (my_parent)
 	 {
@@ -40,11 +42,11 @@ CjvxCommonNio::_parent_factory(IjvxConnectorFactory** my_parent)
 	 return JVX_NO_ERROR;
  }
 
- CjvxInputConnectorNio::CjvxInputConnectorNio(jvxSize ctxId, const char* descr, IjvxConnectorFactory* par, CjvxCommonNio_report* report, 
-	 IjvxConnectionMaster* aM):
+ CjvxInputConnectorNio::CjvxInputConnectorNio(jvxSize ctxId, const char* descr, AYF::IjvxConnectorFactory* par, CjvxCommonNio_report* report, 
+	 AYF::IjvxConnectionMaster* aM):
 	 CjvxCommonNio(ctxId, descr, par, report, aM)
  {
-	 //std::vector<IjvxOutputConnector*> ocons;
+	 //std::vector<AYF::IjvxOutputConnector*> ocons;
 	 _common_set_icon_nio.theData_in = NULL;
 	 _common_set_icon_nio.num_min_buffers_in = 1;
 	 _common_set_icon_nio.num_additional_pipleline_stages = 0;
@@ -84,7 +86,7 @@ CjvxInputConnectorNio::descriptor_connector(jvxApiString* str)
  }
 
 jvxErrorType 
-CjvxInputConnectorNio::parent_factory(IjvxConnectorFactory** my_parent)
+CjvxInputConnectorNio::parent_factory(AYF::IjvxConnectorFactory** my_parent)
 {
 	return _parent_factory(my_parent);
 }
@@ -92,7 +94,7 @@ CjvxInputConnectorNio::parent_factory(IjvxConnectorFactory** my_parent)
 	// =======================================================================================================
 
 jvxErrorType
-CjvxInputConnectorNio::associated_common_icon(IjvxDataConnectionCommon** ref)
+CjvxInputConnectorNio::associated_common_icon(AYF::IjvxDataConnectionCommon** ref)
 {
 	if (ref)
 	{
@@ -102,8 +104,8 @@ CjvxInputConnectorNio::associated_common_icon(IjvxDataConnectionCommon** ref)
 }
 
 jvxErrorType
-CjvxInputConnectorNio::select_connect_icon(IjvxConnectorBridge* bri, IjvxConnectionMaster* master,
-	IjvxDataConnectionCommon* ass_connection_common)
+CjvxInputConnectorNio::select_connect_icon(AYF::IjvxConnectorBridge* bri, AYF::IjvxConnectionMaster* master,
+	AYF::IjvxDataConnectionCommon* ass_connection_common)
 {
 	jvxSize i;
 	jvxBool detectedProblem = false;
@@ -151,7 +153,7 @@ CjvxInputConnectorNio::select_connect_icon(IjvxConnectorBridge* bri, IjvxConnect
 }
 
 jvxErrorType
-CjvxInputConnectorNio::unselect_connect_icon(IjvxConnectorBridge* bri)
+CjvxInputConnectorNio::unselect_connect_icon(AYF::IjvxConnectorBridge* bri)
 {
 	if (_common_set_comnio.conBridge == bri)
 	{
@@ -745,11 +747,11 @@ CjvxInputConnectorNio::transfer_forward_icon(jvxLinkDataTransferType tp, jvxHand
 
 // ==========================================================================================================
 
-CjvxOutputConnectorNio::CjvxOutputConnectorNio(jvxSize ctxId, const char* descr, IjvxConnectorFactory* par, 
-	CjvxCommonNio_report* report, IjvxConnectionMaster* aM) :
+CjvxOutputConnectorNio::CjvxOutputConnectorNio(jvxSize ctxId, const char* descr, AYF::IjvxConnectorFactory* par, 
+	CjvxCommonNio_report* report, AYF::IjvxConnectionMaster* aM) :
 	CjvxCommonNio(ctxId, descr, par, report, aM)
 {
-	//std::vector<IjvxOutputConnector*> icons;
+	//std::vector<AYF::IjvxOutputConnector*> icons;
 	//_common_set_icon_nio.theData_out = NULL;
 	_common_set_ocon_nio.icon_connect = NULL;
 	jvx_initDataLinkDescriptor(&_common_set_ocon_nio.theData_out);
@@ -783,7 +785,7 @@ CjvxOutputConnectorNio::descriptor_connector(jvxApiString* str)
 }
 
 jvxErrorType
-CjvxOutputConnectorNio::parent_factory(IjvxConnectorFactory** my_parent)
+CjvxOutputConnectorNio::parent_factory(AYF::IjvxConnectorFactory** my_parent)
 	{
 		return _parent_factory(my_parent);
 	};
@@ -791,7 +793,7 @@ CjvxOutputConnectorNio::parent_factory(IjvxConnectorFactory** my_parent)
 	// =======================================================================================================
 
 jvxErrorType
-CjvxOutputConnectorNio::associated_common_ocon(IjvxDataConnectionCommon** ref)
+CjvxOutputConnectorNio::associated_common_ocon(AYF::IjvxDataConnectionCommon** ref)
 	{
 		if (ref)
 		{
@@ -801,8 +803,8 @@ CjvxOutputConnectorNio::associated_common_ocon(IjvxDataConnectionCommon** ref)
 	}
 
 jvxErrorType
-CjvxOutputConnectorNio::select_connect_ocon(IjvxConnectorBridge* bri, IjvxConnectionMaster* master,
-		IjvxDataConnectionCommon* ass_connection_common)
+CjvxOutputConnectorNio::select_connect_ocon(AYF::IjvxConnectorBridge* bri, AYF::IjvxConnectionMaster* master,
+		AYF::IjvxDataConnectionCommon* ass_connection_common)
 	{
 		jvxBool detectedProblem = false;
 		jvxSize i;
@@ -850,7 +852,7 @@ CjvxOutputConnectorNio::select_connect_ocon(IjvxConnectorBridge* bri, IjvxConnec
 	}
 
 jvxErrorType
-CjvxOutputConnectorNio::unselect_connect_ocon(/*IjvxConnectorBridge* bri*/)
+CjvxOutputConnectorNio::unselect_connect_ocon(/*AYF::IjvxConnectorBridge* bri*/)
 	{
 		//if (_common_set_comnio.conBridge == bri)
 		//{
@@ -864,7 +866,7 @@ CjvxOutputConnectorNio::unselect_connect_ocon(/*IjvxConnectorBridge* bri*/)
 	}
 
 jvxErrorType
-CjvxOutputConnectorNio::connect_connect_ocon(IjvxConnectionMaster* theMaster JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
+CjvxOutputConnectorNio::connect_connect_ocon(AYF::IjvxConnectionMaster* theMaster JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxSize i;
 	jvxErrorType res = JVX_NO_ERROR;
@@ -879,7 +881,7 @@ CjvxOutputConnectorNio::connect_connect_ocon(IjvxConnectionMaster* theMaster JVX
 			// Find the connector where we have come from
 			//_common_set_ocon_nio.theData_out.con_link.connect_from = _common_set_ocon_nio.icons[i];
 			if (_common_set_ocon_nio.icons[i]->_common_set_icon_nio.theData_in->con_link.connect_from ==
-				static_cast<IjvxOutputConnector*>(this))
+				static_cast<AYF::IjvxOutputConnector*>(this))
 			{
 				// Store the input connector at which we connected
 				_common_set_ocon_nio.icon_connect = _common_set_ocon_nio.icons[i];
@@ -933,7 +935,7 @@ CjvxOutputConnectorNio::disconnect_connect_ocon(JVX_CONNECTION_FEEDBACK_TYPE(fdb
 		{
 			// Find the connector where we have come from
 			if (_common_set_ocon_nio.icons[i]->_common_set_icon_nio.theData_in->con_link.connect_from ==
-				static_cast<IjvxOutputConnector*>(this))
+				static_cast<AYF::IjvxOutputConnector*>(this))
 			{
 				if (_common_set_ocon_nio.icons[i] == _common_set_ocon_nio.icon_connect)
 				{
@@ -1193,5 +1195,7 @@ CjvxOutputConnectorNio::transfer_forward_ocon(jvxLinkDataTransferType tp, jvxHan
 
 	return res;
 }
+
+} // namespace AYF
 
 

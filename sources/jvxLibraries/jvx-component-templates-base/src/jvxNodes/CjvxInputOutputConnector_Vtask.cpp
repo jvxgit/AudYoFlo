@@ -1,7 +1,9 @@
 #include "jvxNodes/CjvxInputOutputConnector_Vtask.h"
 
-CjvxCommonVtask::CjvxCommonVtask(jvxSize ctxId, const char* descr, IjvxConnectorFactory* par, IjvxInputOutputConnectorVtask* report,
-	IjvxConnectionMaster* aM, IjvxObject* objRef, jvxSize ctxtSubId,
+namespace AYF {
+
+CjvxCommonVtask::CjvxCommonVtask(jvxSize ctxId, const char* descr, AYF::IjvxConnectorFactory* par, IjvxInputOutputConnectorVtask* report,
+	AYF::IjvxConnectionMaster* aM, AYF::IjvxObject* objRef, jvxSize ctxtSubId,
 	CjvxCommonVtask::vTaskConnectiorRole role ):
 	CjvxCommonNVtask(ctxId, descr, par, aM, 
 		objRef, ctxtSubId)
@@ -16,8 +18,8 @@ CjvxCommonVtask::~CjvxCommonVtask()
 
 // =======================================================================
 
-CjvxInputConnectorVtask::CjvxInputConnectorVtask(jvxSize ctxId, const char* descr, IjvxConnectorFactory* par, IjvxInputOutputConnectorVtask* report,
-	IjvxConnectionMaster* aM, IjvxObject* objRef, jvxSize ctxtSubId,
+CjvxInputConnectorVtask::CjvxInputConnectorVtask(jvxSize ctxId, const char* descr, AYF::IjvxConnectorFactory* par, IjvxInputOutputConnectorVtask* report,
+	AYF::IjvxConnectionMaster* aM, AYF::IjvxObject* objRef, jvxSize ctxtSubId,
 	CjvxCommonVtask::vTaskConnectiorRole role) :
 	common_vtask(ctxId, descr, par, report, 
 		aM, objRef, ctxtSubId, role)
@@ -54,10 +56,10 @@ CjvxInputConnectorVtask::~CjvxInputConnectorVtask()
  */
 jvxErrorType
 CjvxInputConnectorVtask::select_connect_icon(
-	IjvxConnectorBridge* bri, 
-	IjvxConnectionMaster* master,
-	IjvxDataConnectionCommon* ass_connection_common,
-	IjvxInputConnector** replace_connector)
+	AYF::IjvxConnectorBridge* bri, 
+	AYF::IjvxConnectionMaster* master,
+	AYF::IjvxDataConnectionCommon* ass_connection_common,
+	AYF::IjvxInputConnector** replace_connector)
 {
 	jvxErrorType res = JVX_ERROR_UNSUPPORTED;
 	if (common_vtask._common_set_comvtask.cbRef)
@@ -70,7 +72,7 @@ CjvxInputConnectorVtask::select_connect_icon(
 				_common_nvtask->_common_set_comnvtask.ctxtSubId,
 				bri, master,
 				ass_connection_common,
-				static_cast<IjvxInputConnector*>(this),
+				static_cast<AYF::IjvxInputConnector*>(this),
 				replace_connector);
 			break;
 		case CjvxCommonVtask::vTaskConnectiorRole::JVX_VTASK_CONNECTOR_USE:
@@ -89,8 +91,8 @@ CjvxInputConnectorVtask::select_connect_icon(
 }
 
 jvxErrorType
-CjvxInputConnectorVtask::unselect_connect_icon(IjvxConnectorBridge* bri,
-	IjvxInputConnector* replace_connector)
+CjvxInputConnectorVtask::unselect_connect_icon(AYF::IjvxConnectorBridge* bri,
+	AYF::IjvxInputConnector* replace_connector)
 {
 	jvxErrorType res = JVX_ERROR_UNSUPPORTED;
 	if (common_vtask._common_set_comvtask.cbRef)
@@ -101,7 +103,7 @@ CjvxInputConnectorVtask::unselect_connect_icon(IjvxConnectorBridge* bri,
 			res = common_vtask._common_set_comvtask.cbRef->report_unselect_input_vtask(
 				_common_nvtask->_common_set_comnvtask.ctxtId,
 				_common_nvtask->_common_set_comnvtask.ctxtSubId,
-				static_cast<IjvxInputConnector*>(this),
+				static_cast<AYF::IjvxInputConnector*>(this),
 				replace_connector);
 			break;
 		case CjvxCommonVtask::vTaskConnectiorRole::JVX_VTASK_CONNECTOR_USE:
@@ -412,7 +414,7 @@ CjvxInputConnectorVtask::number_next(jvxSize* num)
 }
 
 jvxErrorType
-CjvxInputConnectorVtask::reference_next_handle(jvxSize idx, IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon)
+CjvxInputConnectorVtask::reference_next_handle(jvxSize idx, AYF::IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon)
 {
 	jvxErrorType res = JVX_ERROR_NOT_READY;
 	if (common_vtask._common_set_comvtask.cbRef)
@@ -431,7 +433,7 @@ CjvxInputConnectorVtask::reference_next_handle(jvxSize idx, IjvxConnectionIterat
 }
 
 jvxErrorType
-CjvxInputConnectorVtask::reference_component(IjvxObject** objRefRet,jvxApiString* lContext)
+CjvxInputConnectorVtask::reference_component(AYF::IjvxObject** objRefRet,jvxApiString* lContext)
 {
 	if (objRefRet) *objRefRet = common_vtask._common_set_comnvtask.object;
 	if (lContext)
@@ -447,21 +449,21 @@ CjvxInputConnectorVtask::reference_component(IjvxObject** objRefRet,jvxApiString
 }
 
 jvxErrorType
-CjvxInputConnectorVtask::return_reference_component(IjvxObject* objRefRet)
+CjvxInputConnectorVtask::return_reference_component(AYF::IjvxObject* objRefRet)
 {
 	return JVX_NO_ERROR;
 }
 
-IjvxInputConnectorMulti*
+AYF::IjvxInputConnectorMulti*
 CjvxInputConnectorVtask::request_references_icon(jvxHandle** ctx)
 {	
-	return static_cast<IjvxInputConnectorMulti*>(this);
+	return static_cast<AYF::IjvxInputConnectorMulti*>(this);
 }
 
 jvxErrorType 
-CjvxInputConnectorVtask::return_references_icon(IjvxInputConnectorMulti* ptr, jvxHandle* ctx)
+CjvxInputConnectorVtask::return_references_icon(AYF::IjvxInputConnectorMulti* ptr, jvxHandle* ctx)
 {
-	if (ptr == static_cast<IjvxInputConnectorMulti*>(this))
+	if (ptr == static_cast<AYF::IjvxInputConnectorMulti*>(this))
 	{
 		return JVX_NO_ERROR;
 	}
@@ -482,7 +484,7 @@ CjvxInputConnectorVtask::number_connected_icon(jvxConnectorSelectType sel, jvxHa
 		common_vtask._common_set_comnvtask.ctxtSubId);
 }
 
-IjvxInputConnector* 
+AYF::IjvxInputConnector* 
 CjvxInputConnectorVtask::reference_connected_icon(jvxSize idx, jvxConnectorSelectType sel, jvxHandle* ctxt)
 {
 	if (
@@ -497,7 +499,7 @@ CjvxInputConnectorVtask::reference_connected_icon(jvxSize idx, jvxConnectorSelec
 }
 
 jvxErrorType 
-CjvxInputConnectorVtask::return_connected_icon(IjvxInputConnector* icon, jvxConnectorSelectType sel, jvxHandle* ctxt) 
+CjvxInputConnectorVtask::return_connected_icon(AYF::IjvxInputConnector* icon, jvxConnectorSelectType sel, jvxHandle* ctxt) 
 {
 	if (
 		(common_vtask._common_set_comvtask.myRole == CjvxCommonVtask::vTaskConnectiorRole::JVX_VTASK_CONNECTOR_USE) ||
@@ -516,10 +518,10 @@ CjvxInputConnectorVtask::return_connected_icon(IjvxInputConnector* icon, jvxConn
 
 CjvxOutputConnectorVtask::CjvxOutputConnectorVtask(jvxSize ctxId, 
 	const char* descr,
-	IjvxConnectorFactory* par, 
+	AYF::IjvxConnectorFactory* par, 
 	IjvxInputOutputConnectorVtask* report,
-	IjvxConnectionMaster* aM,
-	IjvxObject* objRef,
+	AYF::IjvxConnectionMaster* aM,
+	AYF::IjvxObject* objRef,
 	jvxSize ctxtSubId ,
 	CjvxCommonVtask::vTaskConnectiorRole role) : 
 	common_vtask(ctxId, descr, par, report, aM, objRef, ctxtSubId, role)
@@ -543,9 +545,9 @@ CjvxOutputConnectorVtask::CjvxOutputConnectorVtask(CjvxOutputConnectorVtask* cop
 }
 
 jvxErrorType
-CjvxOutputConnectorVtask::select_connect_ocon(IjvxConnectorBridge* bri, IjvxConnectionMaster* master,
-	IjvxDataConnectionCommon* ass_connection_common,
-	IjvxOutputConnector** replace_connector)
+CjvxOutputConnectorVtask::select_connect_ocon(AYF::IjvxConnectorBridge* bri, AYF::IjvxConnectionMaster* master,
+	AYF::IjvxDataConnectionCommon* ass_connection_common,
+	AYF::IjvxOutputConnector** replace_connector)
 {
 	jvxErrorType res = JVX_ERROR_UNSUPPORTED;
 	if (common_vtask._common_set_comvtask.cbRef)
@@ -559,7 +561,7 @@ CjvxOutputConnectorVtask::select_connect_ocon(IjvxConnectorBridge* bri, IjvxConn
 				bri,
 				master,
 				ass_connection_common,
-				static_cast<IjvxOutputConnector*>(this),
+				static_cast<AYF::IjvxOutputConnector*>(this),
 				replace_connector);
 			break;
 		case CjvxCommonVtask::vTaskConnectiorRole::JVX_VTASK_CONNECTOR_USE:
@@ -578,8 +580,8 @@ CjvxOutputConnectorVtask::select_connect_ocon(IjvxConnectorBridge* bri, IjvxConn
 
 jvxErrorType
 CjvxOutputConnectorVtask::unselect_connect_ocon(
-	IjvxConnectorBridge* obj, 
-	IjvxOutputConnector* replace_connector)
+	AYF::IjvxConnectorBridge* obj, 
+	AYF::IjvxOutputConnector* replace_connector)
 {
 	jvxErrorType res = JVX_ERROR_UNSUPPORTED;
 	if (common_vtask._common_set_comvtask.cbRef)
@@ -587,7 +589,7 @@ CjvxOutputConnectorVtask::unselect_connect_ocon(
 		res = common_vtask._common_set_comvtask.cbRef->report_unselect_output_vtask(
 			_common_nvtask->_common_set_comnvtask.ctxtId,
 			_common_nvtask->_common_set_comnvtask.ctxtSubId,
-			static_cast<IjvxOutputConnector*>(this),
+			static_cast<AYF::IjvxOutputConnector*>(this),
 			replace_connector);
 	}
 	return res;
@@ -651,7 +653,7 @@ CjvxOutputConnectorVtask::number_connected_ocon(jvxConnectorSelectType sel, jvxH
 		common_vtask._common_set_comnvtask.ctxtSubId);
 }
 
-IjvxOutputConnector* CjvxOutputConnectorVtask::reference_connected_ocon(jvxSize idx, jvxConnectorSelectType sel, jvxHandle* ctxt)
+AYF::IjvxOutputConnector* CjvxOutputConnectorVtask::reference_connected_ocon(jvxSize idx, jvxConnectorSelectType sel, jvxHandle* ctxt)
 {
 	if (
 		(common_vtask._common_set_comvtask.myRole == CjvxCommonVtask::vTaskConnectiorRole::JVX_VTASK_CONNECTOR_USE) ||
@@ -665,7 +667,7 @@ IjvxOutputConnector* CjvxOutputConnectorVtask::reference_connected_ocon(jvxSize 
 }
 
 jvxErrorType 
-CjvxOutputConnectorVtask::return_connected_ocon(IjvxOutputConnector* ocon, jvxConnectorSelectType sel, jvxHandle* ctxt)
+CjvxOutputConnectorVtask::return_connected_ocon(AYF::IjvxOutputConnector* ocon, jvxConnectorSelectType sel, jvxHandle* ctxt)
 {
 	if (
 		(common_vtask._common_set_comvtask.myRole == CjvxCommonVtask::vTaskConnectiorRole::JVX_VTASK_CONNECTOR_USE) ||
@@ -679,19 +681,21 @@ CjvxOutputConnectorVtask::return_connected_ocon(IjvxOutputConnector* ocon, jvxCo
 		common_vtask._common_set_comnvtask.ctxtSubId);
 }
 
-IjvxOutputConnectorMulti*
+AYF::IjvxOutputConnectorMulti*
 CjvxOutputConnectorVtask::request_references_ocon(jvxHandle** ctx)
 {
-	return static_cast<IjvxOutputConnectorMulti*>(this);
+	return static_cast<AYF::IjvxOutputConnectorMulti*>(this);
 }
 
 jvxErrorType
-CjvxOutputConnectorVtask::return_references_ocon(IjvxOutputConnectorMulti* ocon, jvxHandle* ctx)
+CjvxOutputConnectorVtask::return_references_ocon(AYF::IjvxOutputConnectorMulti* ocon, jvxHandle* ctx)
 {
-	if (ocon == static_cast<IjvxOutputConnectorMulti*>(this))
+	if (ocon == static_cast<AYF::IjvxOutputConnectorMulti*>(this))
 	{
 		return JVX_NO_ERROR;
 	}
 	return JVX_ERROR_ELEMENT_NOT_FOUND;
 }
+
+} // namespace AYF
 

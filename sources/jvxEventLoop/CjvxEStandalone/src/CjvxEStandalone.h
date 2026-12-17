@@ -5,7 +5,7 @@
 #include "common/CjvxObject.h"
 #include <map>
 
-class CjvxEStandalone : public IjvxEventLoopObject, public CjvxObject
+class CjvxEStandalone : public AYF::IjvxEventLoopObject, public AYF::CjvxObject
 {
 
 private:
@@ -30,8 +30,8 @@ private:
 		JVX_THREAD_ID theThreadId;
 		jvxBool noMoreIncoming;
 	} inThread;
-	std::list<IjvxEventLoop_frontend*> lstBlockedFrontends;
-	std::list<IjvxEventLoop_backend*> lstBlockedBackends;
+	std::list<AYF::IjvxEventLoop_frontend*> lstBlockedFrontends;
+	std::list<AYF::IjvxEventLoop_backend*> lstBlockedBackends;
 
 public:
 	
@@ -40,7 +40,7 @@ public:
 	virtual JVX_CALLINGCONVENTION ~CjvxEStandalone();
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(
-		IjvxHiddenInterface* theHost,
+		AYF::IjvxHiddenInterface* theHost,
 		jvxSize maxNum_lowprioqueue,
 		jvxSize maxNum_highprioqueue,
 		jvxSize maxNum_timerqueue,
@@ -56,13 +56,13 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION events_process()override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION event_clear(jvxSize event_id,
-		IjvxEventLoop_frontend* fe_filter, IjvxEventLoop_backend* be_filter) override;
+		AYF::IjvxEventLoop_frontend* fe_filter, AYF::IjvxEventLoop_backend* be_filter) override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION frontend_block(IjvxEventLoop_frontend* fe_filter)override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION frontend_unblock(IjvxEventLoop_frontend* fe_filter)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION frontend_block(AYF::IjvxEventLoop_frontend* fe_filter)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION frontend_unblock(AYF::IjvxEventLoop_frontend* fe_filter)override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION backend_block(IjvxEventLoop_backend* fe_filter)override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION backend_unblock(IjvxEventLoop_backend* fe_filter)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION backend_block(AYF::IjvxEventLoop_backend* fe_filter)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION backend_unblock(AYF::IjvxEventLoop_backend* fe_filter)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION force_clear_end_event_loop() override;
 
@@ -84,7 +84,7 @@ public:
 	jvxErrorType deleteMessageContent(jvxHandle** ptr, jvxSize paramType, jvxSize szElm);
 
 	void removeAllEvents(std::list<TjvxEventLoopElement>& queue, jvxSize event_id,
-		IjvxEventLoop_frontend* fe_filter, IjvxEventLoop_backend* be_filter);
+		AYF::IjvxEventLoop_frontend* fe_filter, AYF::IjvxEventLoop_backend* be_filter);
 };
 
 #endif

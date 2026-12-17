@@ -1,11 +1,11 @@
 #include "CjvxRtAudioFileWriter.h"
 
 CjvxRtAudioFileWriter::CjvxRtAudioFileWriter(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_RT_AUDIO_FILE_WRITER);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxRtAudioFileWriter*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 }
 
 CjvxRtAudioFileWriter::~CjvxRtAudioFileWriter()
@@ -105,7 +105,7 @@ CjvxRtAudioFileWriter::postprocess()
 }
 
 jvxErrorType
-CjvxRtAudioFileWriter::initialize(IjvxHiddenInterface* theHost)
+CjvxRtAudioFileWriter::initialize(AYF::IjvxHiddenInterface* theHost)
 {
 	jvxErrorType res = _initialize(theHost);
 	if(res == JVX_NO_ERROR)

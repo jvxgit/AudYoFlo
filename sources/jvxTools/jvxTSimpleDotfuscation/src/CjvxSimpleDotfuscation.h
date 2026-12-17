@@ -9,7 +9,7 @@
 
 #define JVX_SIMPLE_CRYPT_TOKEN "CRYP0"
 
-class CjvxSimpleDotfuscation: public IjvxCrypt, public CjvxObject
+class CjvxSimpleDotfuscation: public AYF::IjvxCrypt, public AYF::CjvxObject
 {
 public:
 
@@ -34,7 +34,7 @@ public:
 	// Interface API
 	// =====================================================================================
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxHiddenInterface* theHostRef)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxHiddenInterface* theHostRef)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION encrypt(jvxByte* fldIn, jvxSize numElmsIn, jvxByte** byteFldOnReturn, jvxSize* numBytesOnReturn) override;
 

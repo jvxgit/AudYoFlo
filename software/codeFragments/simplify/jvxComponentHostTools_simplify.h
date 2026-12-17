@@ -27,14 +27,14 @@ identification_tool(const jvxComponentIdentification& tp,
  * */
 jvxErrorType
 reference_tool(const jvxComponentIdentification& tp,
-	IjvxObject** theObject, jvxSize filter_id,
+	AYF::IjvxObject** theObject, jvxSize filter_id,
 	const char* filter_descriptor,
 	jvxBitField filter_stateMask,
-	IjvxReferenceSelector* decider) override
+	AYF::IjvxReferenceSelector* decider) override
 {
 	if (tp == JVX_COMPONENT_HOST)
 	{
-		if (theObject) *theObject = static_cast<IjvxHost*>(this);
+		if (theObject) *theObject = static_cast<AYF::IjvxHost*>(this);
 		return JVX_NO_ERROR;
 	}
 
@@ -44,11 +44,11 @@ reference_tool(const jvxComponentIdentification& tp,
 }
 
 jvxErrorType
-return_reference_tool(const jvxComponentIdentification& tp, IjvxObject* theObject) override
+return_reference_tool(const jvxComponentIdentification& tp, AYF::IjvxObject* theObject) override
 {
 	if (tp == JVX_COMPONENT_HOST)
 	{
-		if (theObject == static_cast<IjvxHost*>(this))
+		if (theObject == static_cast<AYF::IjvxHost*>(this))
 		{
 			return JVX_NO_ERROR;
 		}
@@ -58,13 +58,13 @@ return_reference_tool(const jvxComponentIdentification& tp, IjvxObject* theObjec
 }
 
 jvxErrorType
-instance_tool(jvxComponentType tp, IjvxObject** theObject, jvxSize filter_id, const char* filter_descriptor) override
+instance_tool(jvxComponentType tp, AYF::IjvxObject** theObject, jvxSize filter_id, const char* filter_descriptor) override
 {
 	return this->_instance_tool(tp, theObject, filter_id, filter_descriptor);
 }
 
 jvxErrorType
-return_instance_tool(jvxComponentType tp, IjvxObject* theObject, jvxSize filter_id, const char* filter_descriptor) override
+return_instance_tool(jvxComponentType tp, AYF::IjvxObject* theObject, jvxSize filter_id, const char* filter_descriptor) override
 {
 	return this->_return_instance_tool(tp, theObject, filter_id, filter_descriptor);
 }

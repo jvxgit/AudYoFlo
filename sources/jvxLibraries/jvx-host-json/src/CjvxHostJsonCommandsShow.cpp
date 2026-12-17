@@ -332,7 +332,7 @@ CjvxHostJsonCommandsShow::show_connections(const oneDrivehostCommand& dh_command
 		}
 	}
 
-	IjvxDataConnections* connections = NULL;
+	AYF::IjvxDataConnections* connections = NULL;
 	// Just list all connections
 	res = hHost->request_hidden_interface(JVX_INTERFACE_DATA_CONNECTIONS, reinterpret_cast<jvxHandle**>(&connections));
 	if ((res == JVX_NO_ERROR) && connections)
@@ -380,7 +380,7 @@ CjvxHostJsonCommandsShow::show_connections(const oneDrivehostCommand& dh_command
 
 jvxErrorType
 CjvxHostJsonCommandsShow::output_connection_processes_core(
-	IjvxDataConnections* connections, 
+	AYF::IjvxDataConnections* connections, 
 	CjvxJsonArray& jarr,
 	jvxDrivehostConnectionShow showmode,
 	jvxBool arg2set, jvxSize specId, const std::string& specName)
@@ -486,7 +486,7 @@ CjvxHostJsonCommandsShow::show_connection_rules(const oneDrivehostCommand& dh_co
 	std::string values;
 	jvxCBitField pMode = 0;
 	jsec.deleteAll();
-	IjvxDataConnections* connections = NULL;
+	AYF::IjvxDataConnections* connections = NULL;
 	jvxSize specId = JVX_SIZE_UNSELECTED;
 	std::string specName;
 	jvxBool err = false;;
@@ -706,7 +706,7 @@ CjvxHostJsonCommandsShow::show_system_compact(const oneDrivehostCommand& dh_comm
 
 	// ====================================================
 	CjvxJsonArray jelmarr;
-	IjvxDataConnections* connections = NULL;
+	AYF::IjvxDataConnections* connections = NULL;
 	// Just list all connections
 	jvxErrorType res = hHost->request_hidden_interface(JVX_INTERFACE_DATA_CONNECTIONS, reinterpret_cast<jvxHandle**>(&connections));
 	if ((res == JVX_NO_ERROR) && connections)
@@ -805,7 +805,7 @@ CjvxHostJsonCommandsShow::show_system(const oneDrivehostCommand& dh_command, con
 		// ====================================================
 		
 		CjvxJsonArray jelmarr;
-		IjvxDataConnections* connections = NULL;
+		AYF::IjvxDataConnections* connections = NULL;
 		// Just list all connections
 		jvxErrorType res = hHost->request_hidden_interface(JVX_INTERFACE_DATA_CONNECTIONS, reinterpret_cast<jvxHandle**>(&connections));
 		if ((res == JVX_NO_ERROR) && connections)
@@ -839,7 +839,7 @@ CjvxHostJsonCommandsShow::show_system(const oneDrivehostCommand& dh_command, con
 		// ====================================================
 
 		CjvxJsonArray jelmarr;
-		IjvxDataConnections* connections = NULL;
+		AYF::IjvxDataConnections* connections = NULL;
 		// Just list all connections
 		jvxErrorType res = hHost->request_hidden_interface(JVX_INTERFACE_DATA_CONNECTIONS, reinterpret_cast<jvxHandle**>(&connections));
 		if ((res == JVX_NO_ERROR) && connections)
@@ -865,7 +865,7 @@ CjvxHostJsonCommandsShow::show_system(const oneDrivehostCommand& dh_command, con
 jvxErrorType
 CjvxHostJsonCommandsShow::show_sequencer(const oneDrivehostCommand& dh_command, const std::vector<std::string>& args, jvxSize off, CjvxJsonElementList& jelmlst)
 {
-	IjvxSequencer* sequencer = NULL;
+	AYF::IjvxSequencer* sequencer = NULL;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxApiString  fldStr;
 	jvxSequencerQueueType tp = JVX_SEQUENCER_QUEUE_TYPE_NONE;
@@ -929,7 +929,7 @@ CjvxHostJsonCommandsShow::show_sequencer(const oneDrivehostCommand& dh_command, 
 }
 
 jvxErrorType
-CjvxHostJsonCommandsShow::output_one_sequence(IjvxSequencer* sequencer, jvxSize i, jvxBool showRunQueue, jvxBool showLeaveQueue, jvxSize idSS, CjvxJsonElementList& lstelmr)
+CjvxHostJsonCommandsShow::output_one_sequence(AYF::IjvxSequencer* sequencer, jvxSize i, jvxBool showRunQueue, jvxBool showLeaveQueue, jvxSize idSS, CjvxJsonElementList& lstelmr)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSize numStepsRun, numStepsLeave;
@@ -1048,7 +1048,7 @@ CjvxHostJsonCommandsShow::output_one_sequence(IjvxSequencer* sequencer, jvxSize 
 }
 
 jvxErrorType
-CjvxHostJsonCommandsShow::output_one_process(IjvxDataConnections* connections, jvxSize idx, const std::string& specName,
+CjvxHostJsonCommandsShow::output_one_process(AYF::IjvxDataConnections* connections, jvxSize idx, const std::string& specName,
 	CjvxJsonElementList& lstelmr, std::string& errTxt, jvxDrivehostConnectionShow showmode)
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -1057,8 +1057,8 @@ CjvxHostJsonCommandsShow::output_one_process(IjvxDataConnections* connections, j
 	CjvxJsonElementList elmlp;
 	jvxSize num = 0;
 	jvxSize i;
-	IjvxDataConnectionProcess* oneProcess = NULL;
-	IjvxDataConnectionRule* oneRule = NULL;
+	AYF::IjvxDataConnectionProcess* oneProcess = NULL;
+	AYF::IjvxDataConnectionRule* oneRule = NULL;
 	std::string txt;
 	jvxSize ruleId = JVX_SIZE_UNSELECTED;
 	jvxApiString astr;
@@ -1129,7 +1129,7 @@ CjvxHostJsonCommandsShow::output_one_process(IjvxDataConnections* connections, j
 			jvxState stat = JVX_STATE_NONE;
 			jvxSize uid = JVX_SIZE_UNSELECTED;
 			jvxSize catId = JVX_SIZE_UNSELECTED;
-			IjvxConnectionIterator* itRet = nullptr;
+			AYF::IjvxConnectionIterator* itRet = nullptr;
 			oneProcess->descriptor_connection(&fldStr);
 			connections->uid_for_reference(oneProcess, &uid);
 
@@ -1234,7 +1234,7 @@ CjvxHostJsonCommandsShow::output_one_process(IjvxDataConnections* connections, j
 }
 
 jvxErrorType
-CjvxHostJsonCommandsShow::output_process_iterator_path(IjvxConnectionIterator* itRet, CjvxJsonElementList& elmlp, const std::string& oconName, const std::string& iconName)
+CjvxHostJsonCommandsShow::output_process_iterator_path(AYF::IjvxConnectionIterator* itRet, CjvxJsonElementList& elmlp, const std::string& oconName, const std::string& iconName)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 
@@ -1278,7 +1278,7 @@ CjvxHostJsonCommandsShow::output_process_iterator_path(IjvxConnectionIterator* i
 
 		for(i = 0; i < nBranches; i++)
 		{
-			IjvxConnectionIterator* itNext = nullptr;
+			AYF::IjvxConnectionIterator* itNext = nullptr;
 			CjvxJsonArrayElement elmArrElm;
 			jvxApiString nmOcon;
 			jvxApiString nmIcon;
@@ -1298,11 +1298,11 @@ CjvxHostJsonCommandsShow::output_process_iterator_path(IjvxConnectionIterator* i
 }
 
 jvxErrorType
-CjvxHostJsonCommandsShow::output_one_process_details(IjvxDataConnectionProcess* oneProcess, CjvxJsonElement& elmr)
+CjvxHostJsonCommandsShow::output_one_process_details(AYF::IjvxDataConnectionProcess* oneProcess, CjvxJsonElement& elmr)
 {
 	jvxApiString fldStr;
-	IjvxConnectionMaster* theMas = NULL;
-	IjvxConnectionMasterFactory* theMasFac = NULL;
+	AYF::IjvxConnectionMaster* theMas = NULL;
+	AYF::IjvxConnectionMasterFactory* theMasFac = NULL;
 	jvxComponentIdentification tpId;
 	jvxApiString strMF;
 	CjvxJsonElementList elml;
@@ -1339,13 +1339,13 @@ CjvxHostJsonCommandsShow::output_one_process_details(IjvxDataConnectionProcess* 
 
 	CjvxJsonArray elmarr;
 	jvxSize i, num = 0;
-	IjvxOutputConnector* ocon = NULL;
-	IjvxInputConnector* icon = NULL;
+	AYF::IjvxOutputConnector* ocon = NULL;
+	AYF::IjvxInputConnector* icon = NULL;
 
 	oneProcess->number_bridges(&num);
 	for (i = 0; i < num; i++)
 	{
-		IjvxConnectorBridge* theBridge = NULL;
+		AYF::IjvxConnectorBridge* theBridge = NULL;
 		oneProcess->reference_bridge(i, &theBridge);
 		assert(theBridge);
 		CjvxJsonArrayElement elmarrelm;
@@ -1364,7 +1364,7 @@ CjvxHostJsonCommandsShow::output_one_process_details(IjvxDataConnectionProcess* 
 			JVX_CREATE_OCON_NAME(newelmloc, fldStr.std_str());
 			newelml.addConsumeElement(newelmloc);
 
-			IjvxConnectorFactory* theOconFac = NULL;
+			AYF::IjvxConnectorFactory* theOconFac = NULL;
 			ocon->parent_factory(&theOconFac);
 			if (theOconFac)
 			{
@@ -1390,7 +1390,7 @@ CjvxHostJsonCommandsShow::output_one_process_details(IjvxDataConnectionProcess* 
 			JVX_CREATE_ICON_NAME(newelmloc, fldStr.std_str());
 			newelml.addConsumeElement(newelmloc);
 
-			IjvxConnectorFactory* theIconFac = NULL;
+			AYF::IjvxConnectorFactory* theIconFac = NULL;
 			icon->parent_factory(&theIconFac);
 			if (theIconFac)
 			{
@@ -1423,12 +1423,12 @@ CjvxHostJsonCommandsShow::output_one_process_details(IjvxDataConnectionProcess* 
 }
 
 jvxErrorType
-CjvxHostJsonCommandsShow::output_one_rule_details(IjvxDataConnectionRule* oneRule, CjvxJsonElement& elmr)
+CjvxHostJsonCommandsShow::output_one_rule_details(AYF::IjvxDataConnectionRule* oneRule, CjvxJsonElement& elmr)
 {
 	jvxApiString fldStr;
 	jvxSize i; jvxSize num = 0;
-	IjvxConnectionMaster* theMas = NULL;
-	IjvxConnectionMasterFactory* theMasFac = NULL;
+	AYF::IjvxConnectionMaster* theMas = NULL;
+	AYF::IjvxConnectionMasterFactory* theMasFac = NULL;
 	jvxComponentIdentification tpId;
 	jvxApiString fldStr1, fldStr2;
 	jvxApiString fldStr_from_fac, fldStr_from_con;
@@ -1493,7 +1493,7 @@ CjvxHostJsonCommandsShow::output_one_rule_details(IjvxDataConnectionRule* oneRul
 }
 
 jvxErrorType
-CjvxHostJsonCommandsShow::output_one_connection_rule(IjvxDataConnections* connections, jvxSize idx, const std::string& specName,
+CjvxHostJsonCommandsShow::output_one_connection_rule(AYF::IjvxDataConnections* connections, jvxSize idx, const std::string& specName,
 	CjvxJsonElementList& lstelmr, std::string& errTxt)
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -1502,8 +1502,8 @@ CjvxHostJsonCommandsShow::output_one_connection_rule(IjvxDataConnections* connec
 	CjvxJsonElementList elmlp;
 	jvxSize num = 0;
 	jvxSize i;
-	IjvxDataConnectionProcess* oneProcess = NULL;
-	IjvxDataConnectionRule* oneRule = NULL;
+	AYF::IjvxDataConnectionProcess* oneProcess = NULL;
+	AYF::IjvxDataConnectionRule* oneRule = NULL;
 	std::string txt;
 	jvxBool isDefaultRule = false;
 	JVX_CONNECTION_FEEDBACK_TYPE_DEFINE(fdb);
@@ -1561,7 +1561,7 @@ CjvxHostJsonCommandsShow::output_one_connection_rule(IjvxDataConnections* connec
 }
 
 jvxErrorType 
-CjvxHostJsonCommandsShow::output_one_step_sequence(IjvxSequencer* sequencer, jvxSize i, jvxSize j, jvxSequencerQueueType qTp, CjvxJsonElementList& jelmlst)
+CjvxHostJsonCommandsShow::output_one_step_sequence(AYF::IjvxSequencer* sequencer, jvxSize i, jvxSize j, jvxSequencerQueueType qTp, CjvxJsonElementList& jelmlst)
 {
 	jvxApiString  fldStr;
 	jvxApiString  fldStr_lab;
@@ -1643,7 +1643,7 @@ CjvxHostJsonCommandsShow::output_one_step_sequence(IjvxSequencer* sequencer, jvx
 }
 
 jvxErrorType
-CjvxHostJsonCommandsShow::output_connectors_list(IjvxConnectorFactory* conFac, jvxBool isInput, jvxConnectorSelectType sel, CjvxJsonArray& jarr)
+CjvxHostJsonCommandsShow::output_connectors_list(AYF::IjvxConnectorFactory* conFac, jvxBool isInput, jvxConnectorSelectType sel, CjvxJsonArray& jarr)
 {
 	jvxSize j;
 	auto lst = jvx::helper::create_factoryConnectorList(conFac, isInput, sel);
@@ -1802,7 +1802,7 @@ CjvxHostJsonCommandsShow::show_single_component(
 					hHost->selection_component(tp, &idS);
 					if (JVX_CHECK_SIZE_SELECTED(idS) || (idS == JVX_SIZE_SLOT_OFF_SYSTEM))
 					{
-						IjvxObject* theObject = NULL;
+						AYF::IjvxObject* theObject = NULL;
 						jvxHandle* theHdl = NULL;
 						//jelmlst_ret
 						CjvxJsonElement jelm_onesec;
@@ -1861,8 +1861,8 @@ CjvxHostJsonCommandsShow::show_single_component(
 								CjvxJsonElement jelm_entry;
 								CjvxJsonArrayElement jarr_entry;
 
-								IjvxObject* obj = nullptr;
-								IjvxTechnology* tPtr = nullptr;
+								AYF::IjvxObject* obj = nullptr;
+								AYF::IjvxTechnology* tPtr = nullptr;
 								jvxComponentIdentification tpGet = pTp;
 								tpGet.slotid = i;
 
@@ -1874,7 +1874,7 @@ CjvxHostJsonCommandsShow::show_single_component(
 									jelm_entry.makeAssignmentSize("slotid", i);
 									jelmlst_entries.addConsumeElement(jelm_entry);
 
-									tPtr = castFromObject<IjvxTechnology>(obj);
+									tPtr = castFromObject<AYF::IjvxTechnology>(obj);
 									assert(tPtr);
 									tPtr->description(&astr);
 
@@ -1899,8 +1899,8 @@ CjvxHostJsonCommandsShow::show_single_component(
 										CjvxJsonElement jelm_subentry;
 										CjvxJsonArrayElement jarr_subentry;
 
-										IjvxObject* obj = nullptr;
-										IjvxDevice* dPtr = nullptr;
+										AYF::IjvxObject* obj = nullptr;
+										AYF::IjvxDevice* dPtr = nullptr;
 										tpGetSub.slotsubid = i;
 
 										hHost->request_object_selected_component(tpGetSub, &obj);
@@ -1911,7 +1911,7 @@ CjvxHostJsonCommandsShow::show_single_component(
 											jelm_subentry.makeAssignmentSize("subslotid", i);
 											jelmlst_subentries.addConsumeElement(jelm_subentry);
 
-											dPtr = castFromObject<IjvxDevice>(obj);
+											dPtr = castFromObject<AYF::IjvxDevice>(obj);
 											assert(dPtr);
 											dPtr->description(&astr);
 
@@ -1947,9 +1947,9 @@ CjvxHostJsonCommandsShow::show_single_component(
 								CjvxJsonElement jelm_entry;
 								CjvxJsonArrayElement jarr_entry;
 
-								IjvxObject* obj = nullptr;
-								IjvxTechnology* tPtr = nullptr;
-								IjvxNode* nPtr = nullptr;
+								AYF::IjvxObject* obj = nullptr;
+								AYF::IjvxTechnology* tPtr = nullptr;
+								AYF::IjvxNode* nPtr = nullptr;
 								jvxComponentIdentification tpGet = tp;
 								tpGet.slotid = i;
 
@@ -1961,8 +1961,8 @@ CjvxHostJsonCommandsShow::show_single_component(
 									jelm_entry.makeAssignmentSize("slotid", i);
 									jelmlst_entries.addConsumeElement(jelm_entry);
 
-									tPtr = castFromObject<IjvxTechnology>(obj);
-									nPtr = castFromObject<IjvxNode>(obj);
+									tPtr = castFromObject<AYF::IjvxTechnology>(obj);
+									nPtr = castFromObject<AYF::IjvxNode>(obj);
 									if (tPtr)
 									{
 										tPtr->description(&astr);
@@ -2000,8 +2000,8 @@ CjvxHostJsonCommandsShow::show_single_component(
 							}
 
 							CjvxJsonElement jelm_devices;
-							IjvxObject* obj = nullptr;
-							IjvxTechnology* tPtr = nullptr;
+							AYF::IjvxObject* obj = nullptr;
+							AYF::IjvxTechnology* tPtr = nullptr;
 							jvxComponentTypeClass cls = jvxComponentTypeClass::JVX_COMPONENT_TYPE_NONE;
 							
 							jvxComponentIdentification tpGet;
@@ -2028,7 +2028,7 @@ CjvxHostJsonCommandsShow::show_single_component(
 							res = hHost->request_object_selected_component(tp, &obj);
 							if ((res == JVX_NO_ERROR) && obj)
 							{
-								tPtr = castFromObject<IjvxTechnology>(obj);
+								tPtr = castFromObject<AYF::IjvxTechnology>(obj);
 								if (tPtr)
 								{
 									tPtr->number_devices(&num);
@@ -2300,11 +2300,11 @@ CjvxHostJsonCommandsShow::show_single_component(
 
 										if (res == JVX_NO_ERROR)
 										{
-											IjvxObject* obj = nullptr;
+											AYF::IjvxObject* obj = nullptr;
 											res = hHost->request_object_selected_component(tp, &obj);
 											if ((res == JVX_NO_ERROR) && obj)
 											{
-												IjvxConnectorFactory* conFac = reqInterfaceObj<IjvxConnectorFactory>(obj);
+												AYF::IjvxConnectorFactory* conFac = reqInterfaceObj<AYF::IjvxConnectorFactory>(obj);
 												if (conFac)
 												{
 													CjvxJsonArray jelmarr;
@@ -2326,7 +2326,7 @@ CjvxHostJsonCommandsShow::show_single_component(
 													JVX_CREATE_CONNECTOR_SELECTION(jelm_entry, jvxConnectorSelectType_txt(sel));
 													jelmlst_ret.addConsumeElement(jelm_entry);
 
-													retInterfaceObj<IjvxConnectorFactory>(obj, conFac);
+													retInterfaceObj<AYF::IjvxConnectorFactory>(obj, conFac);
 												}
 												else
 												{
@@ -2554,14 +2554,14 @@ CjvxHostJsonCommandsShow::show_hosttype_handler(const oneDrivehostCommand& dh_co
 	jvxComponentIdentification cpType;
 	bool multObj = false;
 	jvxCBool cout_mess = c_false;
-	IjvxProperties* theProps = NULL;
+	AYF::IjvxProperties* theProps = NULL;
 	std::string nm = "ERROR";
 	jvxBool isValid = false;
 	jvxSize id = 0;
 	jvxApiString  fldStr;
 	
 
-	IjvxHostTypeHandler* theTypeHandler = NULL;
+	AYF::IjvxHostTypeHandler* theTypeHandler = NULL;
 	res = this->hHost->request_hidden_interface(JVX_INTERFACE_HOSTTYPEHANDLER, reinterpret_cast<jvxHandle**>(&theTypeHandler));
 	if ((res == JVX_NO_ERROR) && theTypeHandler)
 	{
@@ -2659,12 +2659,12 @@ CjvxHostJsonCommandsShow::show_config_line(const oneDrivehostCommand& dh_command
 	jvxComponentIdentification cpType;
 	bool multObj = false;
 	jvxCBool cout_mess = c_false;
-	IjvxProperties* theProps = NULL;
+	AYF::IjvxProperties* theProps = NULL;
 	std::string nm = "ERROR";
 	jvxBool isValid = false;
 	jvxSize id = 0;
 	CjvxJsonElement jelm;
-	IjvxConfigurationLine* theConfigLines = NULL;
+	AYF::IjvxConfigurationLine* theConfigLines = NULL;
 	res = this->hHost->request_hidden_interface(JVX_INTERFACE_CONFIGURATIONLINE, reinterpret_cast<jvxHandle**>(&theConfigLines));
 	if ((res == JVX_NO_ERROR) && theConfigLines)
 	{
@@ -2757,7 +2757,7 @@ CjvxHostJsonCommandsShow::show_alive(const oneDrivehostCommand& dh_command, cons
 jvxErrorType
 CjvxHostJsonCommandsShow::output_sequencer_queues(CjvxJsonElementList& jelmlst, jvxBool showRunQueue, jvxBool showLeaveQueue, jvxSize idS, jvxSize idSS)
 {
-	IjvxSequencer* sequencer = NULL;
+	AYF::IjvxSequencer* sequencer = NULL;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxApiString  fldStr;
 	jvxSequencerQueueType tp = JVX_SEQUENCER_QUEUE_TYPE_NONE;
@@ -2803,7 +2803,7 @@ CjvxHostJsonCommandsShow::output_sequencer_queues(CjvxJsonElementList& jelmlst, 
 jvxErrorType
 CjvxHostJsonCommandsShow::output_sequencer_status(CjvxJsonElementList& jelmlst, jvxBool showRunQueue, jvxBool showLeaveQueue, jvxSize idS, jvxSize idSS)
 {
-	IjvxSequencer* sequencer = NULL;
+	AYF::IjvxSequencer* sequencer = NULL;
 	jvxApiString  fldStr;
 	jvxApiString  fldStrLab;
 	CjvxJsonElement jelm;

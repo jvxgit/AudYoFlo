@@ -1,5 +1,7 @@
 #include "common/CjvxObjectMin.h"
 
+namespace AYF {
+
 CjvxObjectMin::CjvxObjectMin(const std::string& theDescription)
 {
 	_common_set_min.theDescription = theDescription;
@@ -26,7 +28,7 @@ CjvxObjectMin::_state(jvxState* stat)
 }
 
 jvxErrorType
-CjvxObjectMin::_initialize(IjvxHiddenInterface* hostRef)
+CjvxObjectMin::_initialize(AYF::IjvxHiddenInterface* hostRef)
 {
 	if (_common_set_min.theState == JVX_STATE_NONE)
 	{
@@ -49,7 +51,7 @@ CjvxObjectMin::_terminate()
 }
 
 jvxErrorType
-CjvxObjectMin::_select(IjvxObject* newOwner)
+CjvxObjectMin::_select(AYF::IjvxObject* newOwner)
 {
 	if (_common_set_min.theState == JVX_STATE_INIT)
 	{
@@ -105,7 +107,7 @@ CjvxObjectMin::_deactivate()
 }
 
 jvxErrorType
-CjvxObjectMin::_owner(IjvxObject** ownerOnReturn)
+CjvxObjectMin::_owner(AYF::IjvxObject** ownerOnReturn)
 {
 	if (ownerOnReturn)
 	{
@@ -150,3 +152,5 @@ CjvxObjectMin::report_properties_modified(const char* props_set)
 	std::cout << __FUNCTION__ << ": Modified properties were reported. This report will not be forwarded!" << std::endl;
 	return JVX_NO_ERROR;
 }
+
+} // namespace AYF

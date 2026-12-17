@@ -18,7 +18,7 @@
 namespace JVX_PROJECT_NAMESPACE {
 #endif
 
-class CjvxExampleDevice: public CjvxCustomDevice, public genExample
+class CjvxExampleDevice: public AYF::CjvxCustomDevice, public genExample
 {
 private:
 	
@@ -55,12 +55,12 @@ public:
 	// ======================================================
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, 
 		const char* filename, jvxInt32 lineno) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION set_property(
 		jvxCallManagerProperties& callGate, 

@@ -1,3 +1,5 @@
+namespace AYF {
+
 #ifndef __CJVXDATACONNECTIONS_TYPES_H__
 #define __CJVXDATACONNECTIONS_TYPES_H__
 
@@ -11,3 +13,5 @@ struct oneEntrySomething
 };
 
 #endif
+
+} // namespace AYF

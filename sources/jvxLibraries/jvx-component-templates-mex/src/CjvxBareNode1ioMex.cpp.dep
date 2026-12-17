@@ -20,7 +20,7 @@ CjvxBareNode1ioMex::~CjvxBareNode1ioMex()
 
 jvxErrorType
 CjvxBareNode1ioMex::put_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename,
 	jvxInt32 lineno)
 {
@@ -35,7 +35,7 @@ CjvxBareNode1ioMex::put_configuration(jvxCallManagerConfiguration* callConf,
 }
 
 jvxErrorType
-CjvxBareNode1ioMex::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxBareNode1ioMex::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxErrorType res = CjvxBareNode1io::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
@@ -323,15 +323,15 @@ CjvxBareNode1ioMex::process_buffers_icon(jvxSize mt_mask, jvxSize idx_stage)
 }
 
 jvxErrorType 
-CjvxBareNode1ioMex::select(IjvxObject* theOwner)
+CjvxBareNode1ioMex::select(AYF::IjvxObject* theOwner)
 { 
 	jvxErrorType res = JVX_NO_ERROR; 
 	res = CjvxBareNode1io::select(theOwner);
 	
 	if (res == JVX_NO_ERROR) 
 	{ 
-		IjvxToolsHost* theTools = NULL;
-		IjvxObject* theObj = NULL;
+		AYF::IjvxToolsHost* theTools = NULL;
+		AYF::IjvxObject* theObj = NULL;
 		jvxErrorType res = JVX_NO_ERROR;
 		res = _common_set_min.theHostRef->request_hidden_interface(JVX_INTERFACE_TOOLS_HOST, reinterpret_cast<jvxHandle**>(&theTools));
 		if ((res == JVX_NO_ERROR) && theTools)
@@ -349,10 +349,10 @@ CjvxBareNode1ioMex::select(IjvxObject* theOwner)
 		 * local functions. Also, It sets the name of the component which is then forwarded to the
 		 * registration of the "basic" matlab entry points of class CjvxMexCall.
 		 */
-		init_external_call_local(_theExtCallObjectNameBase); // initExternalCallhandler(_theExtCallHandler, static_cast<IjvxExternalCallTarget*>(this), compNameStr);
+		init_external_call_local(_theExtCallObjectNameBase); // initExternalCallhandler(_theExtCallHandler, static_cast<AYF::IjvxExternalCallTarget*>(this), compNameStr);
 		
 
-		// Call the following in the initExternalCallhandler(_theExtCallHandler, static_cast<IjvxExternalCallTarget*>(this), compNameStr); 
+		// Call the following in the initExternalCallhandler(_theExtCallHandler, static_cast<AYF::IjvxExternalCallTarget*>(this), compNameStr); 
 		res = CjvxMexCalls::select(_common_set_min.theHostRef, static_cast<CjvxProperties*>(this), "", _theExtCallObjectNameBase.c_str()); 
 	}
 	return(res);
@@ -371,13 +371,13 @@ CjvxBareNode1ioMex::unselect()
 		// Pass control to the derived class
 		terminate_external_call_local();
 
-		IjvxToolsHost* theTools = NULL;
-		IjvxObject* theObj = NULL;
+		AYF::IjvxToolsHost* theTools = NULL;
+		AYF::IjvxObject* theObj = NULL;
 		jvxErrorType res = JVX_NO_ERROR;
 		res = _common_set_min.theHostRef->request_hidden_interface(JVX_INTERFACE_TOOLS_HOST, reinterpret_cast<jvxHandle**>(&theTools));
 		if ((res == JVX_NO_ERROR) && theTools)
 		{
-			res = theTools->return_reference_tool(JVX_COMPONENT_EXTERNAL_CALL, static_cast<IjvxObject*>(_theExtCallHandlerBase));
+			res = theTools->return_reference_tool(JVX_COMPONENT_EXTERNAL_CALL, static_cast<AYF::IjvxObject*>(_theExtCallHandlerBase));
 			_theExtCallHandlerBase = NULL;
 			_common_set_min.theHostRef->return_hidden_interface(JVX_INTERFACE_TOOLS_HOST, reinterpret_cast<jvxHandle*>(theTools));
 		}
@@ -400,7 +400,7 @@ JVX_MEXCALL_POSTPROCESS(CjvxBareNode1ioMex, CjvxBareNode1io)
 void
 CjvxBareNode1ioMex::init_external_call_local(std::string& _theExtCallObjectNameBase)
 {
-	// Call <initExternalCallhandler(_theExtCallHandler, static_cast<IjvxExternalCallTarget*>(this), compNameStr);> in derived class
+	// Call <initExternalCallhandler(_theExtCallHandler, static_cast<AYF::IjvxExternalCallTarget*>(this), compNameStr);> in derived class
 }
 
 void

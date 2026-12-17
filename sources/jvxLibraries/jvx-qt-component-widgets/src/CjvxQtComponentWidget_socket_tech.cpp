@@ -20,7 +20,7 @@ CjvxQtComponentWidget_socket_tech::~CjvxQtComponentWidget_socket_tech()
 }
 
 void
-CjvxQtComponentWidget_socket_tech::init_submodule(IjvxHost* hostRef)
+CjvxQtComponentWidget_socket_tech::init_submodule(AYF::IjvxHost* hostRef)
 {
 	theHostRef = hostRef;
 	theNetworkW = NULL;
@@ -45,7 +45,7 @@ CjvxQtComponentWidget_socket_tech::updateWindow_periodic()
 }
 
 void
-CjvxQtComponentWidget_socket_tech::start_show(IjvxAccessProperties* propRef, QFrame* placeHere, 
+CjvxQtComponentWidget_socket_tech::start_show(AYF::IjvxAccessProperties* propRef, QFrame* placeHere, 
 	const char* propPrefix)
 {
 	theNetworkW = new jvxQtSaNetworkTechnology(placeHere);

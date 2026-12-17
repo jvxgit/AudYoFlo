@@ -21,9 +21,9 @@ private:
 
 public:
 	CjvxSaWrapperElementJvxNetworkTechnology(jvxQtSaNetworkTechnology* uiRefLoc, CjvxQtSaWidgetWrapper* backRefLoc, 
-		IjvxAccessProperties* propRefIn, std::string propertyName, std::vector<std::string> paramLst,
+		AYF::IjvxAccessProperties* propRefIn, std::string propertyName, std::vector<std::string> paramLst,
 		const std::string& tag_cp, const std::string& tag_key, const std::string& objectName, const std::string& prefix, jvxBool verboseLoc, jvxSize uId,
-		IjvxHiddenInterface* hostRef = NULL);
+		AYF::IjvxHiddenInterface* hostRef = NULL);
 	~CjvxSaWrapperElementJvxNetworkTechnology();
 	
 	virtual void initializeUiElement(jvxPropertyCallContext ccontext = JVX_WIDGET_RWAPPER_UPDATE_NORMAL)override;

@@ -40,7 +40,7 @@ CjvxWebControl_fe::~CjvxWebControl_fe()
 }
 
 jvxErrorType
-CjvxWebControl_fe::add_reference_event_loop(IjvxEventLoopObject* eventLoop)
+CjvxWebControl_fe::add_reference_event_loop(AYF::IjvxEventLoopObject* eventLoop)
 {
 	if (theState == JVX_STATE_INIT)
 	{
@@ -55,7 +55,7 @@ CjvxWebControl_fe::add_reference_event_loop(IjvxEventLoopObject* eventLoop)
 }
 
 jvxErrorType
-CjvxWebControl_fe::clear_reference_event_loop(IjvxEventLoopObject* eventLoop)
+CjvxWebControl_fe::clear_reference_event_loop(AYF::IjvxEventLoopObject* eventLoop)
 {
 	if (theState == JVX_STATE_INIT)
 	{
@@ -72,17 +72,17 @@ CjvxWebControl_fe::clear_reference_event_loop(IjvxEventLoopObject* eventLoop)
 // ===========================================================================
 
 jvxErrorType
-CjvxWebControl_fe::set_pri_reference_event_backend(IjvxEventLoop_backend_ctrl* thePriBackend)
+CjvxWebControl_fe::set_pri_reference_event_backend(AYF::IjvxEventLoop_backend_ctrl* thePriBackend)
 {
 	if (thePriBackend)
 	{
 		if (linkedPriBackend.be == NULL)
 		{
-			IjvxReport* this_report = static_cast<IjvxReport*>(this);
+			AYF::IjvxReport* this_report = static_cast<AYF::IjvxReport*>(this);
 			linkedPriBackend.be = thePriBackend;
 			linkedPriBackend.st = JVX_STATE_SELECTED;
 			linkedPriBackend.be->add_external_interface(JVX_INTERFACE_REPORT, reinterpret_cast<jvxHandle*>(this_report));
-			linkedPriBackend.be->add_sec_reference_backend(static_cast<IjvxEventLoop_backend*>(this));
+			linkedPriBackend.be->add_sec_reference_backend(static_cast<AYF::IjvxEventLoop_backend*>(this));
 			return JVX_NO_ERROR;
 		}
 		return JVX_ERROR_WRONG_STATE;
@@ -91,15 +91,15 @@ CjvxWebControl_fe::set_pri_reference_event_backend(IjvxEventLoop_backend_ctrl* t
 }
 
 jvxErrorType
-CjvxWebControl_fe::clear_pri_reference_event_backend(IjvxEventLoop_backend_ctrl* theBackend)
+CjvxWebControl_fe::clear_pri_reference_event_backend(AYF::IjvxEventLoop_backend_ctrl* theBackend)
 {
 	if (theBackend)
 	{
 		if (linkedPriBackend.be == theBackend)
 		{
-			IjvxReport* this_report = static_cast<IjvxReport*>(this);
+			AYF::IjvxReport* this_report = static_cast<AYF::IjvxReport*>(this);
 			assert(linkedPriBackend.st == JVX_STATE_SELECTED);
-			linkedPriBackend.be->clear_sec_reference_backend(static_cast<IjvxEventLoop_backend*>(this));
+			linkedPriBackend.be->clear_sec_reference_backend(static_cast<AYF::IjvxEventLoop_backend*>(this));
 			linkedPriBackend.be->remove_external_interface(JVX_INTERFACE_REPORT, reinterpret_cast<jvxHandle*>(this_report));
 			linkedPriBackend.be = NULL;
 			linkedPriBackend.st = JVX_STATE_NONE;
@@ -113,7 +113,7 @@ CjvxWebControl_fe::clear_pri_reference_event_backend(IjvxEventLoop_backend_ctrl*
 // ===========================================================================
 
 jvxErrorType
-CjvxWebControl_fe::add_sec_reference_event_backend(IjvxEventLoop_backend* backend)
+CjvxWebControl_fe::add_sec_reference_event_backend(AYF::IjvxEventLoop_backend* backend)
 {
 	std::list<jvxOneBackendAndState>::iterator elm = std::find(linkedSecBackends.begin(), linkedSecBackends.end(), backend);
 	if (elm != linkedSecBackends.end())
@@ -128,7 +128,7 @@ CjvxWebControl_fe::add_sec_reference_event_backend(IjvxEventLoop_backend* backen
 }
 
 jvxErrorType
-CjvxWebControl_fe::clear_sec_reference_event_backend(IjvxEventLoop_backend* backend)
+CjvxWebControl_fe::clear_sec_reference_event_backend(AYF::IjvxEventLoop_backend* backend)
 {
 	std::list<jvxOneBackendAndState>::iterator elm = std::find(linkedSecBackends.begin(), linkedSecBackends.end(), backend);
 	if (elm == linkedSecBackends.end())
@@ -157,7 +157,7 @@ CjvxWebControl_fe::start_timer(jvxSize time_diff_msec)
 	memcpy(newStr, inputText.c_str(), inputText.size());
 
 	res = evLop->event_schedule(
-		static_cast<IjvxEventLoop_frontend*>(this), NULL,
+		static_cast<AYF::IjvxEventLoop_frontend*>(this), NULL,
 		evBackend, NULL,
 		&mId, newStr, JVX_EVENTLOOP_DATAFORMAT_STRING,
 		JVX_EVENTLOOP_EVENT_TEXT_INPUT, JVX_EVENTLOOP_REQUEST_TRIGGER_RESPONSE,
@@ -225,7 +225,7 @@ void
 CjvxWebControl_fe::right_before_start()
 {
 	jvxErrorType resL = JVX_NO_ERROR;
-	IjvxProperties* cfgHdl = NULL;
+	AYF::IjvxProperties* cfgHdl = NULL;
 	jvxApiString tmpStr;
 	jvxCallManagerProperties callGate;
 	myWebServer.hdl->request_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle**>(&cfgHdl));
@@ -273,7 +273,7 @@ CjvxWebControl_fe::report_process_event(TjvxEventLoopElement* theQueueElement)
 		assert(myHostRef == NULL);
 		assert(paramType == JVX_EVENTLOOP_DATAFORMAT_IJVXHOST_REF);
 
-		myHostRef = reinterpret_cast<IjvxHost*>(param);
+		myHostRef = reinterpret_cast<AYF::IjvxHost*>(param);
 		resL = myHostRef->request_hidden_interface(JVX_INTERFACE_TOOLS_HOST, reinterpret_cast<jvxHandle**>(&myToolsHost));
 
 		LOAD_ONE_MODULE_LIB_FULL(jvxTWebServer_init, jvxTWebServer_terminate, "Web Server", addedStaticObjects, myHostRef);
@@ -302,7 +302,7 @@ CjvxWebControl_fe::report_process_event(TjvxEventLoopElement* theQueueElement)
 		}
 
 		assert(myWebServer.hdl);
-		resStart = start_webserver(myWebServer.hdl, myHostRef, static_cast<IjvxWebServerHost_hooks*>(this));
+		resStart = start_webserver(myWebServer.hdl, myHostRef, static_cast<AYF::IjvxWebServerHost_hooks*>(this));
 
 		// Request log file stream
 		jvx_init_text_log(embLog);
@@ -319,7 +319,7 @@ CjvxWebControl_fe::report_process_event(TjvxEventLoopElement* theQueueElement)
 		res = myHostRef->request_hidden_interface(JVX_INTERFACE_CONFIGURATION_EXTENDER, reinterpret_cast<jvxHandle**>(&config.hostRefConfigExtender));
 		if ((res == JVX_NO_ERROR) && config.hostRefConfigExtender)
 		{
-			res = config.hostRefConfigExtender->register_extension(static_cast<IjvxConfigurationExtender_report*>(this), JVX_WEBCONTROL_SECTION);
+			res = config.hostRefConfigExtender->register_extension(static_cast<AYF::IjvxConfigurationExtender_report*>(this), JVX_WEBCONTROL_SECTION);
 		}
 
 		// Report the failed startup to caller
@@ -346,7 +346,7 @@ CjvxWebControl_fe::report_process_event(TjvxEventLoopElement* theQueueElement)
 		evLop->frontend_block(this);
 
 		// Then, delete all pending events
-		evLop->event_clear(JVX_SIZE_UNSELECTED, static_cast<IjvxEventLoop_frontend*>(this), NULL);
+		evLop->event_clear(JVX_SIZE_UNSELECTED, static_cast<AYF::IjvxEventLoop_frontend*>(this), NULL);
 
 		// Stop web server
 		if (myWebServer.hdl)
@@ -495,7 +495,7 @@ CjvxWebControl_fe::synchronizeWebServerCoEvents(jvxHandle* context_server,
 
 		// Transfer command to the primary backend
 		
-		elm.origin_fe = static_cast<IjvxEventLoop_frontend*>(this);
+		elm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(this);
 		elm.priv_fe = NULL;
 		elm.target_be = linkedPriBackend.be;
 		elm.priv_be = NULL;
@@ -553,9 +553,9 @@ CjvxWebControl_fe::synchronizeWebServerCoEvents(jvxHandle* context_server,
 		fwdRequest.ctxt = ctxt;
 
 		// Schedule removal of timeout thread followed by new timeout thread
-		elm.origin_fe = static_cast<IjvxEventLoop_frontend*>(this);
+		elm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(this);
 		elm.priv_fe = NULL;
-		elm.target_be = static_cast<IjvxEventLoop_backend*>(this);
+		elm.target_be = static_cast<AYF::IjvxEventLoop_backend*>(this);
 		elm.priv_be = NULL;
 
 		elm.param = (jvxHandle*)&fwdRequest;
@@ -622,9 +622,9 @@ CjvxWebControl_fe::synchronizeWebServerCoEvents(jvxHandle* context_server,
 				}
 
 				// Schedule removal of timeout thread followed by new timeout thread
-				elm.origin_fe = static_cast<IjvxEventLoop_frontend*>(this);
+				elm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(this);
 				elm.priv_fe = NULL;
-				elm.target_be = static_cast<IjvxEventLoop_backend*>(this);
+				elm.target_be = static_cast<AYF::IjvxEventLoop_backend*>(this);
 				elm.priv_be = NULL;
 
 				elm.param = (jvxHandle*)pconfheader;
@@ -665,9 +665,9 @@ CjvxWebControl_fe::synchronizeWebServerCoEvents(jvxHandle* context_server,
 				assert(szFld >= sizeof(jvxPropertyPropertyObserveHeader));
 
 				jvxPropertyPropertyObserveHeader* paddheader = (jvxPropertyPropertyObserveHeader*)protheader;
-				elm.origin_fe = static_cast<IjvxEventLoop_frontend*>(this);
+				elm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(this);
 				elm.priv_fe = NULL;
-				elm.target_be = static_cast<IjvxEventLoop_backend*>(this);
+				elm.target_be = static_cast<AYF::IjvxEventLoop_backend*>(this);
 				elm.priv_be = NULL;
 
 				elm.param = (jvxHandle*)paddheader;
@@ -708,9 +708,9 @@ CjvxWebControl_fe::synchronizeWebServerCoEvents(jvxHandle* context_server,
 				assert(szFld >= sizeof(jvxPropertyPropertyObserveHeader));
 
 				jvxPropertyPropertyObserveHeader* paddheader = (jvxPropertyPropertyObserveHeader*)protheader;
-				elm.origin_fe = static_cast<IjvxEventLoop_frontend*>(this);
+				elm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(this);
 				elm.priv_fe = NULL;
-				elm.target_be = static_cast<IjvxEventLoop_backend*>(this);
+				elm.target_be = static_cast<AYF::IjvxEventLoop_backend*>(this);
 				elm.priv_be = NULL;
 
 				elm.param = (jvxHandle*)paddheader;
@@ -751,9 +751,9 @@ CjvxWebControl_fe::synchronizeWebServerCoEvents(jvxHandle* context_server,
 				assert(szFld >= sizeof(jvxRawStreamHeader_response));
 
 				//jvxPropertyPropertyObserveHeader_response* paddheader = (jvxPropertyPropertyObserveHeader_response*)protheader;
-				elm.origin_fe = static_cast<IjvxEventLoop_frontend*>(this);
+				elm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(this);
 				elm.priv_fe = NULL;
-				elm.target_be = static_cast<IjvxEventLoop_backend*>(this);
+				elm.target_be = static_cast<AYF::IjvxEventLoop_backend*>(this);
 				elm.priv_be = NULL;
 
 				elm.param = (jvxHandle*)protheader;
@@ -826,9 +826,9 @@ CjvxWebControl_fe::synchronizeWebServerWsEvents(jvxHandle* context_server,
 			jvx_unlock_text_log(embLog JVX_TEXT_LOG_LOCK_ORIGIN_DEFAULT_ADD);
 		}
 
-		elm.origin_fe = static_cast<IjvxEventLoop_frontend*>(this);
+		elm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(this);
 		elm.priv_fe = NULL;
-		elm.target_be = static_cast<IjvxEventLoop_backend*>(this);
+		elm.target_be = static_cast<AYF::IjvxEventLoop_backend*>(this);
 		elm.priv_be = NULL;
 
 		elm.param = ctxt;
@@ -935,9 +935,9 @@ CjvxWebControl_fe::synchronizeWebServerWsEvents(jvxHandle* context_server,
 			jvx_unlock_text_log(embLog JVX_TEXT_LOG_LOCK_ORIGIN_DEFAULT_ADD);
 		}
 
-		elm.origin_fe = static_cast<IjvxEventLoop_frontend*>(this);
+		elm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(this);
 		elm.priv_fe = NULL;
-		elm.target_be = static_cast<IjvxEventLoop_backend*>(this);
+		elm.target_be = static_cast<AYF::IjvxEventLoop_backend*>(this);
 		elm.priv_be = NULL;
 
 		elm.param = context_conn;
@@ -978,7 +978,7 @@ CjvxWebControl_fe::report_assign_output(TjvxEventLoopElement* theQueueElement, j
 {
 	jvxErrorType res = JVX_ERROR_NO_ACCESS;
 	oneThreadReturnType* myPrivateMem = (oneThreadReturnType*)priv;
-	if (theQueueElement->origin_fe == static_cast<IjvxEventLoop_frontend*>(this))
+	if (theQueueElement->origin_fe == static_cast<AYF::IjvxEventLoop_frontend*>(this))
 	{
 		// If we reach here, this callback found its way via this frontend. If not, 
 		// we must decide wether or not to update the connected UI - maybe via websocket?
@@ -1110,7 +1110,7 @@ CjvxWebControl_fe::process_event(TjvxEventLoopElement* theQueueElement)
 	*/
 
 	jvxSize message_id = theQueueElement->message_id;
-	IjvxEventLoop_frontend* origin = theQueueElement->origin_fe;
+	AYF::IjvxEventLoop_frontend* origin = theQueueElement->origin_fe;
 	jvxHandle* priv_fe = theQueueElement->priv_fe;
 	jvxHandle* param = theQueueElement->param;
 	jvxSize paramType = theQueueElement->paramType;
@@ -1349,9 +1349,9 @@ CjvxWebControl_fe::process_event(TjvxEventLoopElement* theQueueElement)
 		*/
 		if (!hasDisconnected)
 		{
-			evLElm.origin_fe = static_cast<IjvxEventLoop_frontend*>(this);
+			evLElm.origin_fe = static_cast<AYF::IjvxEventLoop_frontend*>(this);
 			evLElm.priv_fe = NULL;
-			evLElm.target_be = static_cast<IjvxEventLoop_backend*>(this);
+			evLElm.target_be = static_cast<AYF::IjvxEventLoop_backend*>(this);
 			evLElm.priv_be = NULL;
 
 			evLElm.param = NULL;
@@ -1451,7 +1451,7 @@ CjvxWebControl_fe::report_simple_text_message(const char* txt, jvxReportPriority
 }
 
 jvxErrorType
-CjvxWebControl_fe::report_internals_have_changed(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+CjvxWebControl_fe::report_internals_have_changed(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 	jvxPropertyCategoryType cat, jvxSize propId, bool onlyContent, jvxSize offs, jvxSize num, const jvxComponentIdentification& tpTo,
 	jvxPropertyCallPurpose callpurposeC)
 {
@@ -1485,7 +1485,7 @@ CjvxWebControl_fe::report_internals_have_changed(const jvxComponentIdentificatio
 }
 
 jvxErrorType
-CjvxWebControl_fe::report_take_over_property(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+CjvxWebControl_fe::report_take_over_property(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 	jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent,
 	jvxPropertyCategoryType cat, jvxSize propId, const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose callpurpose )
 {
@@ -1510,7 +1510,7 @@ CjvxWebControl_fe::request_command(const CjvxReportCommandRequest& request)
 }
 
 jvxErrorType 
-CjvxWebControl_fe::interface_sub_report(IjvxSubReport** subReport) 
+CjvxWebControl_fe::interface_sub_report(AYF::IjvxSubReport** subReport) 
 {
 	return JVX_ERROR_UNSUPPORTED;
 }
@@ -1523,7 +1523,7 @@ CjvxWebControl_fe::report_os_specific(jvxSize commandId, void* context)
 
 jvxErrorType 
 CjvxWebControl_fe::get_configuration_ext(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxValue val;
@@ -1550,7 +1550,7 @@ CjvxWebControl_fe::get_configuration_ext(jvxCallManagerConfiguration* callConf,
 }
 
 jvxErrorType 
-CjvxWebControl_fe::put_configuration_ext(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxWebControl_fe::put_configuration_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, 
 	const char* filename, jvxInt32 lineno)
 {
@@ -1569,7 +1569,7 @@ CjvxWebControl_fe::put_configuration_ext(jvxCallManagerConfiguration* callConf, 
 }
 
 jvxErrorType
-CjvxWebControl_fe::report_register_fe_commandline(IjvxCommandLine* comLine)
+CjvxWebControl_fe::report_register_fe_commandline(AYF::IjvxCommandLine* comLine)
 {
 	if (comLine)
 	{
@@ -1581,7 +1581,7 @@ CjvxWebControl_fe::report_register_fe_commandline(IjvxCommandLine* comLine)
 }
 
 jvxErrorType
-CjvxWebControl_fe::report_readout_fe_commandline(IjvxCommandLine* comLine)
+CjvxWebControl_fe::report_readout_fe_commandline(AYF::IjvxCommandLine* comLine)
 {
 	jvxApiString tmpStr;
 	jvxSize num = 0;
@@ -1613,13 +1613,13 @@ CjvxWebControl_fe::report_readout_fe_commandline(IjvxCommandLine* comLine)
 }
 
 jvxErrorType
-CjvxWebControl_fe::report_register_be_commandline(IjvxCommandLine* comLine)
+CjvxWebControl_fe::report_register_be_commandline(AYF::IjvxCommandLine* comLine)
 {
 	return JVX_NO_ERROR;
 }
 
 jvxErrorType
-CjvxWebControl_fe::report_readout_be_commandline(IjvxCommandLine* comLine)
+CjvxWebControl_fe::report_readout_be_commandline(AYF::IjvxCommandLine* comLine)
 {
 	return JVX_NO_ERROR;
 }
@@ -1643,7 +1643,7 @@ CjvxWebControl_fe::trigger_sync(jvxFrontendTriggerType tp, jvxHandle* load, jvxB
 }
 
 jvxErrorType 
-CjvxWebControl_fe::request_if_command_forward(IjvxReportSystemForward** fwdCalls)
+CjvxWebControl_fe::request_if_command_forward(AYF::IjvxReportSystemForward** fwdCalls)
 {
 	if (fwdCalls)
 	{

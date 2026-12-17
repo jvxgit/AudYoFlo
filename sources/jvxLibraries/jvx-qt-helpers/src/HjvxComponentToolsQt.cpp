@@ -1,9 +1,9 @@
 #include "jvx-qt-helpers.h"
 
-void jvx_qt_listComponentsInComboBox_(bool addressesStandardComponents, QComboBox* combo, IjvxHost* hostRef, jvxComponentIdentification& myCp)
+void jvx_qt_listComponentsInComboBox_(bool addressesStandardComponents, QComboBox* combo, AYF::IjvxHost* hostRef, jvxComponentIdentification& myCp)
 {
 	jvxSize i, j, k;
-	IjvxObject* theObj = NULL;
+	AYF::IjvxObject* theObj = NULL;
 	jvxComponentIdentification cpTp;
 	std::string txt;
 	jvxSize szSlots = 0;
@@ -148,11 +148,11 @@ void jvx_qt_listComponentsInComboBox_(bool addressesStandardComponents, QComboBo
 	}
 }
 
-void jvx_qt_listProcessesInComboBox_(bool addressesStandardComponents, QComboBox* combo, IjvxHost* hostRef, 
+void jvx_qt_listProcessesInComboBox_(bool addressesStandardComponents, QComboBox* combo, AYF::IjvxHost* hostRef, 
 	jvxComponentIdentification& myCp, const std::string& procMatch)
 {
 	jvxSize i;
-	IjvxObject* theObj = NULL;
+	AYF::IjvxObject* theObj = NULL;
 	jvxComponentIdentification cpTp;
 	std::string txt;
 	jvxSize szSlots = 0;
@@ -164,8 +164,8 @@ void jvx_qt_listProcessesInComboBox_(bool addressesStandardComponents, QComboBox
 	jvxSize idSelect = JVX_SIZE_UNSELECTED;
 	jvxErrorType resL = JVX_NO_ERROR;
 	QFont myCustomFont_bold;
-	IjvxDataConnections* theConnections = NULL;
-	IjvxDataConnectionProcess* theConnectionProcess = NULL;
+	AYF::IjvxDataConnections* theConnections = NULL;
+	AYF::IjvxDataConnectionProcess* theConnectionProcess = NULL;
 	jvxSize numProcs = 0;
 
 	myCustomFont_bold.setBold(true);
@@ -199,11 +199,11 @@ void jvx_qt_listProcessesInComboBox_(bool addressesStandardComponents, QComboBox
 }
 
 /*
-void jvx_qt_listGroupsInComboBox_(bool addressesStandardComponents, QComboBox* combo, IjvxHost* hostRef,
+void jvx_qt_listGroupsInComboBox_(bool addressesStandardComponents, QComboBox* combo, AYF::IjvxHost* hostRef,
 	jvxComponentIdentification& myCp, const std::string& procMatch)
 {
 	jvxSize i, j, k;
-	IjvxObject* theObj = NULL;
+	AYF::IjvxObject* theObj = NULL;
 	jvxComponentIdentification cpTp;
 	std::string txt;
 	jvxSize szSlots = 0;
@@ -215,8 +215,8 @@ void jvx_qt_listGroupsInComboBox_(bool addressesStandardComponents, QComboBox* c
 	jvxSize idSelect = JVX_SIZE_UNSELECTED;
 	jvxErrorType resL = JVX_NO_ERROR;
 	QFont myCustomFont_bold;
-	IjvxDataConnections* theConnections = NULL;
-	IjvxDataConnectionGroup* theConnectionGroup = NULL;
+	AYF::IjvxDataConnections* theConnections = NULL;
+	AYF::IjvxDataConnectionGroup* theConnectionGroup = NULL;
 	jvxSize numProcs = 0;
 
 	myCustomFont_bold.setBold(true);
@@ -250,11 +250,11 @@ void jvx_qt_listGroupsInComboBox_(bool addressesStandardComponents, QComboBox* c
 }
 */
 
-void jvx_qt_listComponentsInComboBox(bool addressesStandardComponents, QComboBox* combo, IjvxHost* hostRef, jvxComponentIdentification myCp, 
+void jvx_qt_listComponentsInComboBox(bool addressesStandardComponents, QComboBox* combo, AYF::IjvxHost* hostRef, jvxComponentIdentification myCp, 
 	jvxComponentIdentification* spSelect)
 {
 	jvxSize i;
-	IjvxObject* theObj = NULL;
+	AYF::IjvxObject* theObj = NULL;
 	jvxComponentIdentification cpTp;
 
 	combo->clear();
@@ -295,7 +295,7 @@ void jvx_qt_listComponentsInComboBox(bool addressesStandardComponents, QComboBox
 	combo->setCurrentIndex((int)myCp.tp);
 }
 
-void jvx_qt_listPropertiesInComboBox(jvxComponentIdentification tp, jvxPropertyContext ctxtShow, jvxInt16 whatToShow, QComboBox* combo, IjvxHost* hostRef, jvxSize& indexShow, jvxSize* indexComponent, jvxRealtimeViewerFilterShow filter)
+void jvx_qt_listPropertiesInComboBox(jvxComponentIdentification tp, jvxPropertyContext ctxtShow, jvxInt16 whatToShow, QComboBox* combo, AYF::IjvxHost* hostRef, jvxSize& indexShow, jvxSize* indexComponent, jvxRealtimeViewerFilterShow filter)
 {
 	jvxSize i;
 	jvx_propertyReferenceTriple theTriple;
@@ -426,7 +426,7 @@ void jvx_qt_listPropertiesInComboBox(jvxComponentIdentification tp, jvxPropertyC
 	}
 }
 
-void jvx_qt_propertiesIndexShowForIndexComponent(jvxComponentIdentification tp, IjvxHost* hostRef, jvxSize& indexShow, jvxComponentIdentification myCp, jvxRealtimeViewerFilterShow filter)
+void jvx_qt_propertiesIndexShowForIndexComponent(jvxComponentIdentification tp, AYF::IjvxHost* hostRef, jvxSize& indexShow, jvxComponentIdentification myCp, jvxRealtimeViewerFilterShow filter)
 {
 	jvxSize i;
 	jvx_propertyReferenceTriple theTriple;

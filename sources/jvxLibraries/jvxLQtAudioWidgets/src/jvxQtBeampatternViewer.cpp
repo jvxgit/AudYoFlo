@@ -97,7 +97,7 @@ private:
 };
 
 jvxQtBeampatternViewer::jvxQtBeampatternViewer(QWidget* parent,
-                                               CjvxPropertiesSimple* propertyInterface,
+                                               AYF::CjvxPropertiesSimple* propertyInterface,
                                                jvxData mindB,
                                                jvxData maxdB,
                                                std::string idTxt)
@@ -173,7 +173,7 @@ jvxQtBeampatternViewer::~jvxQtBeampatternViewer()
      if(data)
           delete[] data;
 }
-void jvxQtBeampatternViewer::initPropertyAccess(CjvxPropertiesSimple *props)
+void jvxQtBeampatternViewer::initPropertyAccess(AYF::CjvxPropertiesSimple *props)
 {
      // property access
      this->props = props;     

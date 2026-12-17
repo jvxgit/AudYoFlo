@@ -68,7 +68,7 @@ public:
 	static pybind11::object pyReturnSelectionListStruct(const jvxSelectionList& theSelList);
 	static pybind11::object pyReturnValueInRangeStruct(const jvxValueInRange& valRange);
 
-	static pybind11::object pyReturnConfigSection(jvxConfigData* theSection, IjvxConfigProcessor* proc);
+	static pybind11::object pyReturnConfigSection(jvxConfigData* theSection, AYF::IjvxConfigProcessor* proc);
 
 	static pybind11::object pyReturnDataFieldCell(std::vector<jvxData*> lstDbls, std::vector<jvxSize> lengths);
 

@@ -305,7 +305,7 @@ CjvxCToPythonConverter::pyReturnValueInRangeStruct(const jvxValueInRange& valRan
 }
 
 pybind11::object
-CjvxCToPythonConverter::pyReturnConfigSection(jvxConfigData* theSection, IjvxConfigProcessor* proc)
+CjvxCToPythonConverter::pyReturnConfigSection(jvxConfigData* theSection, AYF::IjvxConfigProcessor* proc)
 {
 	signed i, j, k;
 	jvxSize numSections = 0;

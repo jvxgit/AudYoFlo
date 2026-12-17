@@ -59,7 +59,7 @@ additionalArgsWidget::minimumSizeHint() const
 void
 additionalArgsWidget::refreshPropertyIds(jvxBool tecDevIsGenWrapper)
 {
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState stat = JVX_STATE_INIT;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSize num;
@@ -88,7 +88,7 @@ additionalArgsWidget::refreshPropertyIds(jvxBool tecDevIsGenWrapper)
 void
 additionalArgsWidget::refreshPropertyIds_run(jvxBool tecDevIsGenWrapper)
 {
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState stat = JVX_STATE_INIT;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSize num;
@@ -125,7 +125,7 @@ void
 additionalArgsWidget::updateWindow()
 {
 	jvxSize i;
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState stat = JVX_STATE_INIT;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSelectionList selList;
@@ -835,7 +835,7 @@ additionalArgsWidget::updateWindow()
 void
 additionalArgsWidget::updateWindow_periodic()
 {
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState stat = JVX_STATE_INIT;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxCallManagerProperties callGate;
@@ -1122,7 +1122,7 @@ additionalArgsWidget::new_input_loop()
 void
 additionalArgsWidget::new_select_auto_stop()
 {
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState stat = JVX_STATE_INIT;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxInt16 valI16 = c_false;;
@@ -1371,7 +1371,7 @@ additionalArgsWidget::new_format_hw(int sel)
 void
 additionalArgsWidget::new_check_autohw()
 {
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState stat = JVX_STATE_INIT;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSelectionList selList;
@@ -1415,7 +1415,7 @@ additionalArgsWidget::open_cpanel()
 void
 additionalArgsWidget::open_cpanel()
 {
-	IjvxHost* theHost = NULL;
+	AYF::IjvxHost* theHost = NULL;
 	jvxState stat = JVX_STATE_INIT;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSelectionList selList;

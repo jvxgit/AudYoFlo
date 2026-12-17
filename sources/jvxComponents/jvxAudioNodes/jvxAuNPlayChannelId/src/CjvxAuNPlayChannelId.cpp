@@ -1,7 +1,7 @@
 #include "CjvxAuNPlayChannelId.h"
 
 CjvxAuNPlayChannelId::CjvxAuNPlayChannelId(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-	CjvxBareNode1io(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxBareNode1io(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	// Following already set in componentEntry
 	//_common_set.theComponentType.tp = JVX_NODE_TYPE_SPECIFIER_TYPE;
@@ -33,13 +33,13 @@ CjvxAuNPlayChannelId::~CjvxAuNPlayChannelId()
 jvxErrorType
 CjvxAuNPlayChannelId::activate()
 {
-	jvxErrorType res = CjvxBareNode1io::activate();
+	jvxErrorType res = AYF::CjvxBareNode1io::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		genChannelPlayback_node::init_all();
 		genChannelPlayback_node::allocate_all();
-		genChannelPlayback_node::register_all(static_cast<CjvxProperties*>(this));
-		genChannelPlayback_node::register_callbacks(static_cast<CjvxProperties*>(this), 
+		genChannelPlayback_node::register_all(static_cast<AYF::CjvxProperties*>(this));
+		genChannelPlayback_node::register_callbacks(static_cast<AYF::CjvxProperties*>(this), 
 			set_processing_props,
 			reinterpret_cast<jvxHandle*>(this), NULL);
 
@@ -53,10 +53,10 @@ CjvxAuNPlayChannelId::activate()
 jvxErrorType
 CjvxAuNPlayChannelId::deactivate()
 {
-	jvxErrorType res = CjvxBareNode1io::deactivate();
+	jvxErrorType res = AYF::CjvxBareNode1io::deactivate();
 	if (res == JVX_NO_ERROR)
 	{
-		genChannelPlayback_node::unregister_all(static_cast<CjvxProperties*>(this));
+		genChannelPlayback_node::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genChannelPlayback_node::deallocate_all();
 	}
 	return res;
@@ -67,7 +67,7 @@ CjvxAuNPlayChannelId::deactivate()
 jvxErrorType
 CjvxAuNPlayChannelId::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	jvxErrorType res = CjvxBareNode1io::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxBareNode1io::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	jvxErrorType resL = JVX_NO_ERROR;
 	if (res == JVX_NO_ERROR)
 	{
@@ -116,7 +116,7 @@ jvxErrorType
 CjvxAuNPlayChannelId::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
 	jvxErrorType resL = JVX_NO_ERROR;
-	jvxErrorType res = CjvxBareNode1io::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxBareNode1io::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		mixT2S.trigger_stop();
@@ -188,7 +188,7 @@ CjvxAuNPlayChannelId::process_buffers_icon(jvxSize mt_mask, jvxSize idx_stage)
 	}
 
 	// Forward the processed data to next chain element
-	res = CjvxBareNode1io::process_buffers_icon(mt_mask, idx_stage);
+	res = AYF::CjvxBareNode1io::process_buffers_icon(mt_mask, idx_stage);
 	return res;
 }
 
@@ -222,14 +222,14 @@ JVX_PROPERTIES_FORWARD_C_CALLBACK_EXECUTE_FULL(CjvxAuNPlayChannelId, set_process
 
 jvxErrorType
 CjvxAuNPlayChannelId::put_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename,
 	jvxInt32 lineno)
 {
 	jvxSize i;
 	std::vector<std::string> warns;
-	jvxErrorType res = CjvxBareNode1io::put_configuration(callMan,
+	jvxErrorType res = AYF::CjvxBareNode1io::put_configuration(callMan,
 		processor, sectionToContainAllSubsectionsForMe,
 		filename, lineno);
 	if (res == JVX_NO_ERROR)
@@ -250,11 +250,11 @@ CjvxAuNPlayChannelId::put_configuration(jvxCallManagerConfiguration* callMan,
 
 jvxErrorType
 CjvxAuNPlayChannelId::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	std::vector<std::string> warns;
-	jvxErrorType res = CjvxBareNode1io::get_configuration(callMan,
+	jvxErrorType res = AYF::CjvxBareNode1io::get_configuration(callMan,
 		processor, sectionWhereToAddAllSubsections);
 	if (res == JVX_NO_ERROR)
 	{
@@ -270,6 +270,6 @@ CjvxAuNPlayChannelId::get_property(
 	const jvx::propertyAddress::IjvxPropertyAddress& ident,
 	const jvx::propertyDetail::CjvxTranferDetail& trans)
 {
-	return CjvxBareNode1io::get_property(callGate,
+	return AYF::CjvxBareNode1io::get_property(callGate,
 		rawPtr, ident, trans);
 }

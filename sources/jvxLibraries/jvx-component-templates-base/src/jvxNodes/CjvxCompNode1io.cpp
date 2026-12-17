@@ -1,5 +1,7 @@
 #include "jvxNodes/CjvxCompNode1io.h"
 
+namespace AYF {
+
 CjvxCompNode1io::CjvxCompNode1io(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	CjvxNodeBase1io(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
@@ -18,7 +20,7 @@ CjvxCompNode1io::activate()
 
 	if (res == JVX_NO_ERROR)
 	{
-		JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(static_cast<IjvxDataProcessor*>(this) , static_cast<IjvxObject*>(this), 
+		JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(static_cast<AYF::IjvxDataProcessor*>(this) , static_cast<AYF::IjvxObject*>(this), 
 			"default", NULL, _common_set.theModuleName.c_str());
 	}
 	return(res);
@@ -68,7 +70,7 @@ CjvxCompNode1io::postprocess_lock()
 // ====================================================================================
 
 jvxErrorType
-CjvxCompNode1io::reference_object(IjvxObject** refObject)
+CjvxCompNode1io::reference_object(AYF::IjvxObject** refObject)
 {
 	return(_reference_object(refObject));
 };
@@ -203,4 +205,6 @@ CjvxCompNode1io::before_postprocess_receiver_to_sender(jvxLinkDataDescriptor* th
 
 	return(res);
 };
+
+} // namespace AYF
 

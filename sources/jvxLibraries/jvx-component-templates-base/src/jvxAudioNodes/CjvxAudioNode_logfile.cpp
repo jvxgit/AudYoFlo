@@ -1,6 +1,8 @@
 #include "jvx.h"
 #include "jvxAudioNodes/CjvxAudioNode_logfile.h"
 
+namespace AYF {
+
 CjvxAudioNode_logfile::CjvxAudioNode_logfile(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	CjvxAudioNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
@@ -53,7 +55,7 @@ CjvxAudioNode_logfile::deactivate()
 
 jvxErrorType
 CjvxAudioNode_logfile::put_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, 
 	const char* filename,
 	jvxInt32 lineno)
@@ -82,7 +84,7 @@ CjvxAudioNode_logfile::put_configuration(jvxCallManagerConfiguration* callConf,
 
 jvxErrorType
 CjvxAudioNode_logfile::get_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxErrorType res = CjvxAudioNode::get_configuration(callConf, processor,sectionWhereToAddAllSubsections);
@@ -220,4 +222,6 @@ CjvxAudioNode_logfile::set_property(
 	}
 	return res;
 }
+
+} // namespace AYF
 

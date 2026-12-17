@@ -87,7 +87,7 @@ CayfViNCameraConvert::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 		}
 	}
 
-	jvxErrorType res = CjvxVideoNodeTpl<CjvxBareNode1ioRearrange>::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxVideoNodeTpl<AYF::CjvxBareNode1ioRearrange>::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res != JVX_NO_ERROR)
 	{
 		release_conversion_buffers();
@@ -98,7 +98,7 @@ CayfViNCameraConvert::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 jvxErrorType
 CayfViNCameraConvert::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	jvxErrorType res = CjvxVideoNodeTpl<CjvxBareNode1ioRearrange>::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxVideoNodeTpl<AYF::CjvxBareNode1ioRearrange>::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	release_conversion_buffers();
 	return res;
 }

@@ -10,8 +10,8 @@
 
 typedef struct
 {
-	IjvxObject* theObj;
-	IjvxResampler* theHdl;
+	AYF::IjvxObject* theObj;
+	AYF::IjvxResampler* theHdl;
 } oneResampler;
 
 typedef enum
@@ -82,7 +82,7 @@ typedef struct
 	std::string name;
 	std::string friendlyName;
 	jvxBool genericName;
-	IjvxObject* theObj;
+	AYF::IjvxObject* theObj;
 	jvxBool boostPrio;
 	jvxBool pauseOnStart;
 	jvxInt32 samplerate;
@@ -124,7 +124,7 @@ typedef struct
 	jvxCBool flag_restart;
 	jvxData progress;
 
-	IjvxRtAudioFileReader* theReader;
+	AYF::IjvxRtAudioFileReader* theReader;
 	//jvxBool rewind;
 	//jvxBool forward;
 	//jvxBool restart;
@@ -133,7 +133,7 @@ typedef struct
 typedef struct
 {
 	oneAudioFile common;
-	IjvxRtAudioFileWriter* theWriter;
+	AYF::IjvxRtAudioFileWriter* theWriter;
 } oneOutputAudioFile;
 
 typedef struct

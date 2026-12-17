@@ -31,7 +31,7 @@ public:
 	jvxLoadModuleFilterCallback cb_loadfilter;
 	jvxHandle* cb_loadfilter_priv;
 	jvxBool allowOverlayOnly_config;
-	IjvxFactoryHost* fHost = nullptr;
+	AYF::IjvxFactoryHost* fHost = nullptr;
 	struct
 	{
 		// Automation can be used as follows:
@@ -41,8 +41,8 @@ public:
 		// 2) Provide the pointers to if_report_automate and if_autoconnect directly. This is not recommended but used in some
 		// older projects
 		const char* mod_selection = nullptr;
-		IjvxReportSystem* if_report_automate = nullptr;
-		IjvxAutoDataConnect* if_autoconnect = nullptr;
+		AYF::IjvxReportSystem* if_report_automate = nullptr;
+		AYF::IjvxAutoDataConnect* if_autoconnect = nullptr;
 	} automation;
 
 	configureFactoryHost_features()
@@ -82,9 +82,9 @@ public:
 	std::map<jvxComponentIdentification, jvxSize> mapSpecSubSlots;
 
 	jvxHandle* prv_features = nullptr;
-	IjvxReport* if_report = nullptr;
+	AYF::IjvxReport* if_report = nullptr;
 
-	IjvxHost* hHost = nullptr;
+	AYF::IjvxHost* hHost = nullptr;
 
 	configureHost_features()
 	{

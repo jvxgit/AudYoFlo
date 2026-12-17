@@ -7,10 +7,10 @@ namespace CayfAutomationModules
 	};
 
 	jvxErrorType
-		CayfAutomationModulesCommon::activate(IjvxReport* report,
-			IjvxHost* host,
+		CayfAutomationModulesCommon::activate(AYF::IjvxReport* report,
+			AYF::IjvxHost* host,
 			jvxSize purpId,
-			CjvxObjectLog* ptrLog)
+			AYF::CjvxObjectLog* ptrLog)
 	{
 		reportRefPtr = report;
 		refHostRefPtr = host;

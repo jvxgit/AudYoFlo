@@ -7,9 +7,9 @@
 // ==========================================================================
 
 CjvxOfflineAudioDevice::CjvxOfflineAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDevice*>(this));
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxDevice*>(this));
 
 	//resetAsio();
 	//allHandlerPtrs = allHandlers;
@@ -19,7 +19,7 @@ CjvxOfflineAudioDevice::CjvxOfflineAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_D
 	_common_set_audio_device.formats.push_back(JVX_DATAFORMAT_32BIT_LE);
 	_common_set_audio_device.formats.push_back(JVX_DATAFORMAT_64BIT_LE);
 
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	//addme.theType.tp = JVX_COMPONENT_AUDIO_NODE;
 	//addme.theType.slotid = JVX_SIZE_UNSELECTED;
 	//addme.theType.slotsubid = JVX_SIZE_UNSELECTED;
@@ -30,16 +30,16 @@ CjvxOfflineAudioDevice::~CjvxOfflineAudioDevice()
 }
 
 jvxErrorType
-CjvxOfflineAudioDevice::select(IjvxObject* theOwner)
+CjvxOfflineAudioDevice::select(AYF::IjvxObject* theOwner)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	res = CjvxAudioDevice::select( theOwner);
+	res = AYF::CjvxAudioDevice::select( theOwner);
 	if(res == JVX_NO_ERROR)
 	{
 #ifdef JVX_EXTERNAL_CALL_ENABLED
 		_theExtCallHandler = NULL;
 		requestExternalCallHandle(_common_set_min.theHostRef, &_theExtCallHandler);
-		initExternalCallhandler(_theExtCallHandler, static_cast<IjvxExternalCallTarget*>(this), _theExtCallObjectName);
+		initExternalCallhandler(_theExtCallHandler, static_cast<AYF::IjvxExternalCallTarget*>(this), _theExtCallObjectName);
 #endif
 	}
 	return(res);
@@ -49,7 +49,7 @@ jvxErrorType
 CjvxOfflineAudioDevice::unselect()
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	res = CjvxAudioDevice::unselect();
+	res = AYF::CjvxAudioDevice::unselect();
 	if(res == JVX_NO_ERROR)
 	{
 #ifdef JVX_EXTERNAL_CALL_ENABLED
@@ -68,12 +68,12 @@ CjvxOfflineAudioDevice::activate()
 {
 	jvxErrorType res = JVX_NO_ERROR;
 
-	res = CjvxAudioDevice::activate(); 
+	res = AYF::CjvxAudioDevice::activate(); 
 	if(res == JVX_NO_ERROR)
 	{
 		genOfflineAudio_device::init__properties_active();
 		genOfflineAudio_device::allocate__properties_active();
-		genOfflineAudio_device::register__properties_active(static_cast<CjvxProperties*>(this));
+		genOfflineAudio_device::register__properties_active(static_cast<AYF::CjvxProperties*>(this));
 
 		// Align nmber of channels and exposure
 		alignChannelsExposed();
@@ -86,7 +86,7 @@ jvxErrorType
 CjvxOfflineAudioDevice::deactivate()
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	res = CjvxAudioDevice::deactivate();
+	res = AYF::CjvxAudioDevice::deactivate();
 	if(res == JVX_NO_ERROR)
 	{
 		/*
@@ -99,14 +99,14 @@ CjvxOfflineAudioDevice::deactivate()
 
 jvxErrorType
 CjvxOfflineAudioDevice::put_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	std::vector<std::string> warnings;
 
 	// Read all parameters for base class
-	CjvxAudioDevice::put_configuration(callConf, processor, sectionToContainAllSubsectionsForMe, filename, lineno );
+	AYF::CjvxAudioDevice::put_configuration(callConf, processor, sectionToContainAllSubsectionsForMe, filename, lineno );
 	
 	if(this->_common_set_min.theState == JVX_STATE_ACTIVE)
 	{
@@ -132,10 +132,10 @@ CjvxOfflineAudioDevice::put_configuration(jvxCallManagerConfiguration* callConf,
 
 jvxErrorType
 CjvxOfflineAudioDevice::get_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	// Write all parameters from base class
-	CjvxAudioDevice::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
+	AYF::CjvxAudioDevice::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
 	
 	// Write all parameters from this class
 	genOfflineAudio_device::get_configuration__properties_active(callConf, processor, sectionWhereToAddAllSubsections);
@@ -151,7 +151,7 @@ CjvxOfflineAudioDevice::set_property(jvxCallManagerProperties& callGate,
 {
 
 	jvxErrorType res = JVX_NO_ERROR;
-	res = CjvxAudioDevice::set_property(callGate, rawPtr, ident, trans);
+	res = AYF::CjvxAudioDevice::set_property(callGate, rawPtr, ident, trans);
 	if(res == JVX_NO_ERROR)
 	{		
 		JVX_TRANSLATE_PROP_ADDRESS_IDX_CAT(ident, propId, category);
@@ -160,20 +160,20 @@ CjvxOfflineAudioDevice::set_property(jvxCallManagerProperties& callGate,
 		    ((category == JVX_PROPERTY_CATEGORY_UNSPECIFIC) && (propId == genOfflineAudio_device::properties_active.numoutchannelsmat.globalIdx)))
 		{
 			// Copy the current channel selection to the "real" channel handler
-			CjvxAudioDevice::properties_active.inputchannelselection.value =
+			AYF::CjvxAudioDevice::properties_active.inputchannelselection.value =
 				genOfflineAudio_device::properties_active.inputchannelselection_shadow.value;
 
-			CjvxAudioDevice::properties_active.outputchannelselection.value =
+			AYF::CjvxAudioDevice::properties_active.outputchannelselection.value =
 				genOfflineAudio_device::properties_active.outputchannelselection_shadow.value;
 		}
 
 		// Update
 		alignChannelsExposed();
 
-		CjvxAudioDevice::updateDependentVariables_lock(CjvxAudioDevice::properties_active.inputchannelselection.globalIdx, 
-			CjvxAudioDevice::properties_active.inputchannelselection.category, false);
-		CjvxAudioDevice::updateDependentVariables_lock(CjvxAudioDevice::properties_active.outputchannelselection.globalIdx, 
-			CjvxAudioDevice::properties_active.outputchannelselection.category, false);
+		AYF::CjvxAudioDevice::updateDependentVariables_lock(AYF::CjvxAudioDevice::properties_active.inputchannelselection.globalIdx, 
+			AYF::CjvxAudioDevice::properties_active.inputchannelselection.category, false);
+		AYF::CjvxAudioDevice::updateDependentVariables_lock(AYF::CjvxAudioDevice::properties_active.outputchannelselection.globalIdx, 
+			AYF::CjvxAudioDevice::properties_active.outputchannelselection.category, false);
 
 		if (
 		    ((category == JVX_PROPERTY_CATEGORY_UNSPECIFIC) && (propId == genOfflineAudio_device::properties_active.numinchannelsmat.globalIdx)) ||
@@ -183,10 +183,10 @@ CjvxOfflineAudioDevice::set_property(jvxCallManagerProperties& callGate,
 		{
 			// Copy the updated channel selection to the "shadow" channel handler
 			genOfflineAudio_device::properties_active.inputchannelselection_shadow.value =
-				CjvxAudioDevice::properties_active.inputchannelselection.value;
+				AYF::CjvxAudioDevice::properties_active.inputchannelselection.value;
  
 			genOfflineAudio_device::properties_active.outputchannelselection_shadow.value =
-				CjvxAudioDevice::properties_active.outputchannelselection.value;
+				AYF::CjvxAudioDevice::properties_active.outputchannelselection.value;
 		}
 	}
 	return(res);
@@ -400,7 +400,7 @@ CjvxOfflineAudioDevice::processOneBatch( /* One matrix of input samples->*/ cons
 jvxErrorType
 CjvxOfflineAudioDevice::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	jvxErrorType res = CjvxAudioDevice::test_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res = AYF::CjvxAudioDevice::test_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	return res;
 }
 
@@ -416,7 +416,7 @@ CjvxOfflineAudioDevice::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHa
 		}
 		return res;
 	}
-	return CjvxAudioDevice::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	return AYF::CjvxAudioDevice::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 }
 
 #endif

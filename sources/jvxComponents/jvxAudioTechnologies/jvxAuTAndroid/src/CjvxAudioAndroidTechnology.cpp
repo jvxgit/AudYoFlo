@@ -19,14 +19,14 @@ CjvxAudioAndroidTechnology::~CjvxAudioAndroidTechnology()
 // =========================================================================================
 
 jvxErrorType
-CjvxAudioAndroidTechnology::select(IjvxObject* owner)
+CjvxAudioAndroidTechnology::select(AYF::IjvxObject* owner)
 {
-	jvxErrorType res = CjvxTemplateTechnology<CjvxAudioAndroidDevice>::select(owner);
+	jvxErrorType res = AYF::CjvxTemplateTechnology<CjvxAudioAndroidDevice>::select(owner);
 	if (res == JVX_NO_ERROR)
 	{
 		genAndroid_technology::init_all();
 		genAndroid_technology::allocate_all();
-		genAndroid_technology::register_all(static_cast<CjvxProperties*>(this));
+		genAndroid_technology::register_all(static_cast<AYF::CjvxProperties*>(this));
 	}
 	return res;
 }
@@ -34,12 +34,12 @@ CjvxAudioAndroidTechnology::select(IjvxObject* owner)
 jvxErrorType
 CjvxAudioAndroidTechnology::unselect()
 {
-	jvxErrorType res = CjvxTemplateTechnology<CjvxAudioAndroidDevice>::_pre_check_unselect();
+	jvxErrorType res = AYF::CjvxTemplateTechnology<CjvxAudioAndroidDevice>::_pre_check_unselect();
 	if (res == JVX_NO_ERROR)
 	{
-		genAndroid_technology::unregister_all(static_cast<CjvxProperties*>(this));
+		genAndroid_technology::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genAndroid_technology::deallocate_all();
-		res = CjvxTemplateTechnology<CjvxAudioAndroidDevice>::unselect();
+		res = AYF::CjvxTemplateTechnology<CjvxAudioAndroidDevice>::unselect();
 	}
 	return res;
 }
@@ -49,7 +49,7 @@ CjvxAudioAndroidTechnology::unselect()
 jvxErrorType
 CjvxAudioAndroidTechnology::activate()
 {
-	jvxErrorType res = CjvxTemplateTechnology<CjvxAudioAndroidDevice>::activate();
+	jvxErrorType res = AYF::CjvxTemplateTechnology<CjvxAudioAndroidDevice>::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		sys_pointer = reinterpret_cast<jvxNativeHostSysPointers*>(genAndroid_technology::config_select.sys_ptr.value);
@@ -97,7 +97,7 @@ CjvxAudioAndroidTechnology::activate()
 
 			// Whatever to be done for initialization
 			oneDeviceWrapper elmAdd;
-			elmAdd.hdlDev = static_cast<IjvxDevice*>(newDev);
+			elmAdd.hdlDev = static_cast<AYF::IjvxDevice*>(newDev);
 			_common_tech_set.lstDevices.push_back(elmAdd);
 		}		
 	}
@@ -118,7 +118,7 @@ CjvxAudioAndroidTechnology::local_allocate_device(
 jvxErrorType
 CjvxAudioAndroidTechnology::deactivate()
 {
-	jvxErrorType res = CjvxTemplateTechnology<CjvxAudioAndroidDevice>::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxTemplateTechnology<CjvxAudioAndroidDevice>::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
 #ifndef JVX_USE_PART_ANDROIDAUDIO_NO_API
@@ -130,7 +130,7 @@ CjvxAudioAndroidTechnology::deactivate()
 		log << "Releasing sys pointer reference." << std::endl;
 		JVX_STOP_LOCK_LOG(JVX_CREATE_CODE_LOCATION_TAG);
 
-		CjvxTemplateTechnology<CjvxAudioAndroidDevice>::deactivate();
+		AYF::CjvxTemplateTechnology<CjvxAudioAndroidDevice>::deactivate();
 		pendingDevices.clear();
 
 		sys_pointer = nullptr;
@@ -142,7 +142,7 @@ CjvxAudioAndroidTechnology::deactivate()
 
 jvxErrorType
 CjvxAudioAndroidTechnology::put_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename, jvxInt32 lineno)
 {
@@ -156,7 +156,7 @@ CjvxAudioAndroidTechnology::put_configuration(jvxCallManagerConfiguration* callM
 
 jvxErrorType
 CjvxAudioAndroidTechnology::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	genAndroid_technology::get_configuration__config_select(

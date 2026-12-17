@@ -6,7 +6,7 @@
 
 class CjvxSectionOriginList;
 
-class CjvxConfigProcessor: public IjvxConfigProcessor, public CjvxObject
+class CjvxConfigProcessor: public AYF::IjvxConfigProcessor, public AYF::CjvxObject
 {
 public:
 
@@ -38,7 +38,7 @@ private:
 	//std::vector<rtpConfigData*> lstReferences;
 	std::list<jvxReturnToken*> garbage;
 
-	std::map< IjvxSectionOriginList*, CjvxSectionOriginList*> allocated_SectionOrigins;
+	std::map< AYF::IjvxSectionOriginList*, CjvxSectionOriginList*> allocated_SectionOrigins;
 
 public:
 	
@@ -158,7 +158,7 @@ public:
 	jvxErrorType JVX_CALLINGCONVENTION getOriginSection(jvxConfigData* dataIn, jvxApiString* fName, jvxInt32* lineno)override;
 
 	// Tranform representation into string
-	jvxErrorType JVX_CALLINGCONVENTION printConfiguration(jvxConfigData* print, jvxApiString* str, bool compactForm, const char* fNameOut = "", IjvxSectionOriginList * decomposeIntoFiles = nullptr)override;
+	jvxErrorType JVX_CALLINGCONVENTION printConfiguration(jvxConfigData* print, jvxApiString* str, bool compactForm, const char* fNameOut = "", AYF::IjvxSectionOriginList * decomposeIntoFiles = nullptr)override;
 
 	// Remove handle
 	jvxErrorType JVX_CALLINGCONVENTION removeHandle(jvxConfigData* toBeRemoved)override;
@@ -171,10 +171,10 @@ public:
 
 	jvxErrorType JVX_CALLINGCONVENTION getIfdef_id(jvxApiString* lst, jvxSize idx)override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION generate_section_origin_list(IjvxSectionOriginList** lst, jvxConfigData* cfgData) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION generate_section_origin_list(AYF::IjvxSectionOriginList** lst, jvxConfigData* cfgData) override;
 	static jvxErrorType generate_section_origin_list(const std::string& path, CjvxSectionOriginList* lst, treeListElement* elm);
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION release_section_origin_list(IjvxSectionOriginList* lst) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION release_section_origin_list(AYF::IjvxSectionOriginList* lst) override;
 
 	jvxErrorType replaceFileOriginSections(const std::string& fName, const std::string& fNameOld) override;
 

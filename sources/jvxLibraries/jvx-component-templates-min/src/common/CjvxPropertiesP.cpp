@@ -1,6 +1,8 @@
 #include "common/CjvxPropertiesP.h"
 
-CjvxProperties::CjvxProperties(const std::string& moduleName, IjvxObject* objRef ):
+namespace AYF {
+
+CjvxProperties::CjvxProperties(const std::string& moduleName, AYF::IjvxObject* objRef ):
 	theObjReference(objRef)
 {
 	JVX_INITIALIZE_MUTEX(_common_set_properties.csec);
@@ -414,7 +416,7 @@ jvxErrorType
 		jvxSize* num,
 		jvxSize* handleIdx,
 		jvxPropertyCategoryType* category,
-		IjvxObject* theObj)
+		AYF::IjvxObject* theObj)
 {
    std::vector<oneProperty>::iterator selection;
    jvxSize idx;
@@ -660,7 +662,7 @@ CjvxProperties::set_property(
 					}
 					else if (selection->propDescriptor->decTp == JVX_PROPERTY_DECODER_LOCAL_TEXT_LOG)
 					{
-						IjvxLocalTextLog* localLog = (IjvxLocalTextLog*)selection->references.fld;
+						AYF::IjvxLocalTextLog* localLog = (AYF::IjvxLocalTextLog*)selection->references.fld;
 						jvxApiString* fldIn = (jvxApiString*)fld;
 						if (localLog && fldIn)
 						{
@@ -997,7 +999,7 @@ CjvxProperties::set_property(
 			case JVX_DATAFORMAT_PROPERTY_EXTENDER_INTERFACE:
 
 				// Pass pointer to field
-				*((IjvxPropertyExtender**)selection->references.fld) = reinterpret_cast<IjvxPropertyExtender*>(fld);
+				*((AYF::IjvxPropertyExtender**)selection->references.fld) = reinterpret_cast<AYF::IjvxPropertyExtender*>(fld);
 				break;
 			default:
 				maxSpace = (selection->propDescriptor->num - tune.offsetStart);
@@ -1071,7 +1073,7 @@ CjvxProperties::set_property(
 			case JVX_DATAFORMAT_PROPERTY_EXTENDER_INTERFACE:
 
 				// Reset pointer to field
-				*((IjvxPropertyExtender**)selection->references.fld) = nullptr;
+				*((AYF::IjvxPropertyExtender**)selection->references.fld) = nullptr;
 				break;
 			default:
 				res = JVX_ERROR_NOT_READY;
@@ -1396,7 +1398,7 @@ CjvxProperties::get_property(
 							}
 							else if (selection->propDescriptor->decTp == JVX_PROPERTY_DECODER_LOCAL_TEXT_LOG)
 							{
-								IjvxLocalTextLog* localLog = (IjvxLocalTextLog*)selection->references.fld;
+								AYF::IjvxLocalTextLog* localLog = (AYF::IjvxLocalTextLog*)selection->references.fld;
 								jvxApiString* fldRet = (jvxApiString*)fld;
 								jvxSize numCharsLost = 0;
 								jvxBool newReadStarted = false;
@@ -2197,7 +2199,7 @@ jvxErrorType
 		jvxCallManager* callGate,
 		jvxSize propId,
 		jvxPropertyCategoryType category, jvxFlagTag* value_return,
-		IjvxObject* theObj)
+		AYF::IjvxObject* theObj)
 {
 	std::vector<oneProperty>::iterator selection;
 	jvxState stat = JVX_STATE_NONE;
@@ -2245,7 +2247,7 @@ jvxErrorType
 	jvxPropertyCategoryType category, jvxFlagTag* value_return,
 		jvxFlagTag accessFlags,
 		jvxAccessProtocol* accProt,
-		IjvxObject* theObj)
+		AYF::IjvxObject* theObj)
 {
 	std::vector<oneProperty>::iterator selection;
 	jvxState stat = JVX_STATE_NONE;
@@ -2292,7 +2294,7 @@ leave_error:
 // ================================================================
 
 jvxErrorType
-CjvxProperties::_initialize_properties(IjvxObject * hObj, bool useLock)
+CjvxProperties::_initialize_properties(AYF::IjvxObject * hObj, bool useLock)
 {
 	_common_set_properties.useLock = useLock;
 	return JVX_NO_ERROR;
@@ -2758,7 +2760,7 @@ CjvxProperties::_unregister_property(jvxPropertyCategoryType cat, jvxSize idProp
 jvxErrorType
 CjvxProperties::request_takeover_property(
 	jvxCallManagerProperties * callGate,
-	const jvxComponentIdentification & thisismytype, IjvxObject * thisisme,
+	const jvxComponentIdentification & thisismytype, AYF::IjvxObject * thisisme,
 	jvxHandle * fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent,
 	jvxPropertyCategoryType category, jvxSize propId)
 {
@@ -2768,7 +2770,7 @@ CjvxProperties::request_takeover_property(
  jvxErrorType CjvxProperties::_freeze_properties(jvxSize* idProps, jvxPropertyCategoryType* category, jvxSize num,
 	 jvxFlagTag flagtag,
 	 jvxAccessProtocol* accProt ,
-	 IjvxObject* theObj)
+	 AYF::IjvxObject* theObj)
 {
 	jvxSize i;
 	jvxErrorType res = JVX_NO_ERROR;
@@ -2803,7 +2805,7 @@ CjvxProperties::request_takeover_property(
 	 CjvxProperties::_unfreeze_properties(jvxSize* idProps, jvxPropertyCategoryType* category, jvxSize num,
 		 jvxFlagTag flagtag,
 		 jvxAccessProtocol* accProt,
-		 IjvxObject* theObj)
+		 AYF::IjvxObject* theObj)
 {
 	jvxSize i;
 	jvxErrorType res = JVX_NO_ERROR;
@@ -2892,7 +2894,7 @@ CjvxProperties::_update_properties_on_stop()
 }
 
 jvxErrorType
-CjvxProperties::_register_sub_module(IjvxProperties* theProps, IjvxObject* theObj, jvxSize offsetShft, std::string propDescriptorTag, std::string propDescriptionPrefix)
+CjvxProperties::_register_sub_module(AYF::IjvxProperties* theProps, AYF::IjvxObject* theObj, jvxSize offsetShft, std::string propDescriptorTag, std::string propDescriptionPrefix)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	_lock_properties_local();
@@ -3456,3 +3458,5 @@ CjvxProperties::_run_hook(
 	}
 	return res;
 }
+
+} // namespace AYF

@@ -4,6 +4,8 @@
 #include "CjvxJson.h"
 #endif
 
+namespace AYF {
+
 CjvxSingleMaster::CjvxSingleMaster()
 {
 }
@@ -22,7 +24,7 @@ CjvxSingleMaster::data_delivery_type(jvxCBitField* delTp)
 }
 
 jvxErrorType 
-CjvxSingleMaster::select_master(IjvxDataConnectionProcess* ref) 
+CjvxSingleMaster::select_master(AYF::IjvxDataConnectionProcess* ref) 
 {
 	if (runtime.proc == nullptr)
 	{
@@ -54,7 +56,7 @@ CjvxSingleMaster::available_master(jvxBool* isAvail)
 }
 
 jvxErrorType 
-CjvxSingleMaster::associated_process(IjvxDataConnectionProcess** ref)
+CjvxSingleMaster::associated_process(AYF::IjvxDataConnectionProcess** ref)
 {
 	if (ref)
 	{
@@ -64,14 +66,14 @@ CjvxSingleMaster::associated_process(IjvxDataConnectionProcess** ref)
 }
 
 jvxErrorType 
-CjvxSingleMaster::set_connection_context(IjvxDataConnectionCommon* ctxt)
+CjvxSingleMaster::set_connection_context(AYF::IjvxDataConnectionCommon* ctxt)
 {
 	runtime.connCtx = ctxt;
 	return JVX_NO_ERROR;
 }
 
 jvxErrorType 
-CjvxSingleMaster::connection_context(IjvxDataConnectionCommon** ctxt)
+CjvxSingleMaster::connection_context(AYF::IjvxDataConnectionCommon** ctxt)
 {
 	if (ctxt) *ctxt = runtime.connCtx;
 	return JVX_NO_ERROR;
@@ -380,7 +382,7 @@ CjvxSingleMaster::stop_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 }
 
 jvxErrorType 
-CjvxSingleMaster::parent_master_factory(IjvxConnectionMasterFactory** my_parent) 
+CjvxSingleMaster::parent_master_factory(AYF::IjvxConnectionMasterFactory** my_parent) 
 {
 	if (my_parent) *my_parent = _common_set_ma_common.myParent;
 	return JVX_NO_ERROR;
@@ -394,7 +396,7 @@ CjvxSingleMaster::descriptor_master(jvxApiString* name)
 }
 
 jvxErrorType 
-CjvxSingleMaster::iterator_chain(IjvxConnectionIterator** it) 
+CjvxSingleMaster::iterator_chain(AYF::IjvxConnectionIterator** it) 
 {
 	if (it) *it = this;
 	return JVX_NO_ERROR;
@@ -430,7 +432,7 @@ jvxErrorType CjvxSingleMaster::number_next(jvxSize* num)
 }
 
 jvxErrorType 
-CjvxSingleMaster::reference_next_handle(jvxSize idx, IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon)
+CjvxSingleMaster::reference_next_handle(jvxSize idx, AYF::IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon)
 {
 	jvxErrorType res = JVX_ERROR_ID_OUT_OF_BOUNDS;
 	if(next) *next = nullptr;
@@ -443,12 +445,12 @@ CjvxSingleMaster::reference_next_handle(jvxSize idx, IjvxConnectionIterator** ne
 			if (_common_set_ma_common.conn_out)
 			{
 				_common_set_ma_common.conn_out->descriptor_connector(nmOcon);
-				IjvxInputConnector* icon = nullptr;
+				AYF::IjvxInputConnector* icon = nullptr;
 				_common_set_ma_common.conn_out->connected_icon(&icon);
 				if (icon)
 				{
 					icon->descriptor_connector(nmIcon);
-					*next = static_cast<IjvxConnectionIterator*>(icon);
+					*next = static_cast<AYF::IjvxConnectionIterator*>(icon);
 					res = JVX_NO_ERROR;
 				}
 			}
@@ -458,7 +460,7 @@ CjvxSingleMaster::reference_next_handle(jvxSize idx, IjvxConnectionIterator** ne
 }
 
 jvxErrorType
-CjvxSingleMaster::reference_component(IjvxObject** ptrObjRet, jvxApiString* lContext)
+CjvxSingleMaster::reference_component(AYF::IjvxObject** ptrObjRet, jvxApiString* lContext)
 {
 	if (ptrObjRet) *ptrObjRet = _common_set_ma_common.object;
 	if(lContext) lContext->assign(_common_set_ma_common.descriptor);
@@ -466,7 +468,9 @@ CjvxSingleMaster::reference_component(IjvxObject** ptrObjRet, jvxApiString* lCon
 }
 
 jvxErrorType
-CjvxSingleMaster::return_reference_component(IjvxObject* ptrObjRet)
+CjvxSingleMaster::return_reference_component(AYF::IjvxObject* ptrObjRet)
 {
 	return JVX_NO_ERROR;
 }
+
+} // namespace AYF

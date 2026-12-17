@@ -1,5 +1,7 @@
 #include "common/CjvxPropertiesTypeConvert.h"
 
+namespace AYF {
+
 CjvxPropertiesTypeConvert::CjvxPropertiesTypeConvert()
 {
   memset(&v, 0, sizeof(v));
@@ -431,3 +433,5 @@ CjvxPropertiesTypeConvert::convertFilterCancel()
 	formInStore = JVX_DATAFORMAT_NONE;	
 	fldInStore = nullptr;
 }
+
+} // namespace AYF

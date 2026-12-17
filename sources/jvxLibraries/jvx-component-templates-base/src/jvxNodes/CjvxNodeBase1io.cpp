@@ -2,13 +2,15 @@
 
 
 
+namespace AYF {
+
 CjvxNodeBase1io::CjvxNodeBase1io(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) : 
 	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
 {
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxNode*>(this));
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
-	_common_set.theInterfaceFactory = static_cast<IjvxInterfaceFactory*>(this);
+	_common_set.theInterfaceFactory = static_cast<AYF::IjvxInterfaceFactory*>(this);
 	forward_complain = true;
 	_common_set_ldslave.zeroCopyBuffering_cfg = true;
 	// jvx_test_settings::init_connect_icon_flex(&_common_set_node_params_1io);
@@ -49,7 +51,7 @@ CjvxNodeBase1io::reportRequestTestChainMaster()
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSize processId = JVX_SIZE_UNSELECTED;
-	IjvxDataConnectionCommon* dataConn = NULL;
+	AYF::IjvxDataConnectionCommon* dataConn = NULL;
 
 	// Inform the secondary chain to be updated
 	this->associated_connection_icon(&dataConn);
@@ -85,7 +87,7 @@ CjvxNodeBase1io::is_ready(jvxBool* suc, jvxApiString* reasonIfNot)
 
 jvxErrorType
 CjvxNodeBase1io::put_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename,
 	jvxInt32 lineno)
@@ -111,7 +113,7 @@ CjvxNodeBase1io::put_configuration(jvxCallManagerConfiguration* callConf,
 	return JVX_NO_ERROR;
 }
 jvxErrorType
-CjvxNodeBase1io::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxNodeBase1io::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	node_inout.get_configuration_all(callConf, processor, sectionWhereToAddAllSubsections);
@@ -138,7 +140,7 @@ CjvxNodeBase1io::accept_input_parameters_start(JVX_CONNECTION_FEEDBACK_TYPE(fdb)
 	jvxErrorType res = JVX_NO_ERROR;
 
 	res = neg_input._negotiate_connect_icon(_common_set_icon.theData_in,
-		static_cast<IjvxObject*>(this),
+		static_cast<AYF::IjvxObject*>(this),
 		_common_set_io_common.descriptor.c_str()
 		JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	if (res == JVX_NO_ERROR)
@@ -212,7 +214,7 @@ CjvxNodeBase1io::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHandle* d
 			jvxCBitField modFlags = 0;
 			// There is only room to negotiate 
 			res = neg_input._negotiate_transfer_backward_ocon(ld,
-				&_common_set_ocon.theData_out, static_cast<IjvxObject*>(this), &modFlags
+				&_common_set_ocon.theData_out, static_cast<AYF::IjvxObject*>(this), &modFlags
 				JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 		}
 		break;
@@ -288,7 +290,7 @@ CjvxNodeBase1io::inform_chain_test(jvxBool oldMethod)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSize processId = JVX_SIZE_UNSELECTED;
-	IjvxDataConnectionCommon* dataConn = NULL;
+	AYF::IjvxDataConnectionCommon* dataConn = NULL;
 
 	// Inform the secondary chain to be updated
 	associated_connection_icon(&dataConn);
@@ -559,20 +561,20 @@ CjvxNodeBase1io::get_manipulate_value(jvxSize id, jvxVariant* varray)
 void
 CjvxNodeBase1io::activate_connectors()
 {
-	JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<IjvxObject*>(this),
+	JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<AYF::IjvxObject*>(this),
 		"default", NULL, _common_set.theModuleName.c_str());
 
 /*
 #define JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS((1), (2), (3), (4), (5)) \
 	{ 
 		oneOutputConnectorElement newElmOut; 
-		newElmOut.theConnector = static_cast<IjvxOutputConnectorSelect*>(this); 		
+		newElmOut.theConnector = static_cast<AYF::IjvxOutputConnectorSelect*>(this); 		
 		_common_set_conn_factory.input_connectors[newElmIn.theConnector] = newElmIn; 
 		_common_set_conn_factory.output_connectors[newElmOut.theConnector] = newElmOut; 
 		CjvxInputOutputConnector::lds_activate((1), (2), 
-			static_cast<IjvxConnectorFactory*>(this), (4), 
-			(3), static_cast<IjvxInputConnector*>(this), 
-			static_cast<IjvxOutputConnector*>(this)); 
+			static_cast<AYF::IjvxConnectorFactory*>(this), (4), 
+			(3), static_cast<AYF::IjvxInputConnector*>(this), 
+			static_cast<AYF::IjvxOutputConnector*>(this)); 
 		CjvxConnectorFactory::_activate_factory((2)); 
 	}
 #endif
@@ -584,3 +586,5 @@ CjvxNodeBase1io::deactivate_connectors()
 {
 	JVX_DEACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS();
 }
+
+} // namespace AYF

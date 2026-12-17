@@ -4,7 +4,7 @@ extern "C"
 {
 	jvxErrorType jvx_default_connection_rules_add_specialization(jvxComponentIdentification* tpEnque, jvxBool is1dev);
 
-	jvxErrorType jvx_default_connection_rules_add(IjvxDataConnections* theDataConnectionDefRule)
+	jvxErrorType jvx_default_connection_rules_add(AYF::IjvxDataConnections* theDataConnectionDefRule)
 	{
 		std::cout << __FUNCTION__ << ": Custom connection rules hook function, located in " << __FILE__ << std::endl;
 
@@ -26,7 +26,7 @@ extern "C"
 				jvxComponentIdentification tpEnqueue = jvxComponentIdentification(JVX_COMPONENT_SIGNAL_PROCESSING_NODE, 1, 0);
 				jvx_default_connection_rules_add_specialization(&tpEnqueue, true);
 
-				IjvxDataConnectionRule* theDataConnectionDefRuleHdl = NULL;
+				AYF::IjvxDataConnectionRule* theDataConnectionDefRuleHdl = NULL;
 				jvxSize theDataConnectionDefRule_id_master = JVX_SIZE_UNSELECTED;
 				jvxSize theDataConnectionDefRule_id_slave = JVX_SIZE_UNSELECTED;
 				res = theDataConnectionDefRule->reference_connection_rule_uid(theDataConnectionDefRule_id, &theDataConnectionDefRuleHdl);

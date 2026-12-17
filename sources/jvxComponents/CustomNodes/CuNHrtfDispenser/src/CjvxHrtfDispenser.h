@@ -5,14 +5,14 @@
 #include "ayf-hrtf.h"
 #include "pcg_exports_node.h"
 
-class CjvxHrtfDispenser : public CjvxNodeBase, public genHrtfDispenser_node,
-	public IjvxPropertyExtender
+class CjvxHrtfDispenser : public AYF::CjvxNodeBase, public genHrtfDispenser_node,
+	public AYF::IjvxPropertyExtender
 {
 public:
 	JVX_CALLINGCONVENTION CjvxHrtfDispenser(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE);
 	virtual JVX_CALLINGCONVENTION ~CjvxHrtfDispenser() {};
 
-	jvxErrorType select(IjvxObject* owner) override;
+	jvxErrorType select(AYF::IjvxObject* owner) override;
 	jvxErrorType unselect() override;
 
 	jvxErrorType activate() override;
@@ -23,13 +23,13 @@ public:
 
 	jvxErrorType put_configuration(
 		jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename,
 		jvxInt32 lineno) override;
 	jvxErrorType get_configuration(
 		jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	JVX_PROPERTIES_FORWARD_C_CALLBACK_DECLARE(select_sofa_file);

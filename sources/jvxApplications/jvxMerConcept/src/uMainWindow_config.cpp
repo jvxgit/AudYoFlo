@@ -25,15 +25,15 @@ uMainWindow::configureFromFile(std::string fName)
 	std::string content;
 	jvxConfigData* datTmp1 = NULL, *datTmp2 = NULL;
 	jvxString* fldStr = NULL;
-	IjvxConfiguration* cfg = NULL;
+	AYF::IjvxConfiguration* cfg = NULL;
 	std::string secName;
 	std::vector<std::string> warnings;
 	jvxInt16 valI;
 	res = jvx_readContentFromFile(fName, content);
 	if(res == JVX_NO_ERROR)
 	{
-		IjvxObject* obj = NULL;
-		IjvxConfigProcessor* cfgProc = NULL;
+		AYF::IjvxObject* obj = NULL;
+		AYF::IjvxConfigProcessor* cfgProc = NULL;
 
 		this->involvedComponents.theTools.hTools->reference_tool(JVX_COMPONENT_CONFIG_PROCESSOR, 0, &obj);
 		if(obj)
@@ -160,9 +160,9 @@ uMainWindow::configurationToFile(std::string& fName)
 
 	if(res == JVX_NO_ERROR)
 	{
-		IjvxObject* obj = NULL;
-		IjvxConfigProcessor* cfgProc = NULL;
-		IjvxConfiguration* cfg = NULL;
+		AYF::IjvxObject* obj = NULL;
+		AYF::IjvxConfigProcessor* cfgProc = NULL;
+		AYF::IjvxConfiguration* cfg = NULL;
 		jvxConfigData* datTmp1 = NULL, * datTmp2 = NULL;
 		jvxString* fldStr = NULL;
 

@@ -23,8 +23,12 @@
 #include "typedefs/TjvxTypes_cpp.h"
 #endif
 
-JVX_INTERFACE IjvxObject;
-JVX_INTERFACE IjvxGlobalInstance;
+// Forward declarations
+namespace AYF { 
+
+	JVX_INTERFACE IjvxObject; 
+	JVX_INTERFACE IjvxGlobalInstance; 
+}
 
 #include "typedefs/TjvxLinkDataDescriptor.h"
 #include "typedefs/TjvxConnector.h"
@@ -104,7 +108,6 @@ JVX_INTERFACE IjvxGlobalInstance;
 // Main System interfaces
 #include "interfaces/IjvxInformation.h"
 #include "interfaces/IjvxObject.h"
-#include "interfaces/IjvxInterface.h"
 #include "interfaces/IjvxHiddenInterface.h"
 #include "interfaces/IjvxInterfaceFactory.h"
 #include "interfaces/IjvxProperties.h"
@@ -138,7 +141,7 @@ JVX_INTERFACE IjvxGlobalInstance;
 #include "interfaces/tools/IjvxGlobalLock.h"
 
 
-// Dependency for this header: IjvxRemoteCall uses IjvxConnection!!
+// Dependency for this header: AYF::IjvxRemoteCall uses AYF::IjvxConnection!!
 #include "interfaces/tools/IjvxRemoteCall.h"
 
 // Hidden interfaces
@@ -210,7 +213,7 @@ JVX_INTERFACE IjvxGlobalInstance;
 // =============================================================
 // MORE TYPEDEFS MORE TYPEDEFS MORE TYPEDEFS MORE TYPEDEFS MORE TYPEDEFS
 // =============================================================
-// Access to components and interfaces (must be here as it requires definition on IjvxObject)
+// Access to components and interfaces (must be here as it requires definition on AYF::IjvxObject)
 #include "typedefs/TjvxModuleOnStart.h"
 
 #include "typedefs/TjvxAccess.h"

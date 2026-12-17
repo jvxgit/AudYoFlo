@@ -1,8 +1,8 @@
 #ifndef __TJVXPROPERTYRAWPOINTER_H__
 #define __TJVXPROPERTYRAWPOINTER_H__
 
-JVX_INTERFACE IjvxLocalTextLog;
-JVX_INTERFACE IjvxPropertyExtender;
+namespace AYF { JVX_INTERFACE IjvxLocalTextLog; }
+namespace AYF { JVX_INTERFACE IjvxPropertyExtender; }
 
 namespace jvx
 {
@@ -375,12 +375,12 @@ namespace jvx
 					eTp = elementType::JVX_FIELD_RAW_POINTER_EXTERNAL_BUFFER;
 					// form = JVX_DATAFORMAT_POINTER; <- taken from reset/constructor
 				}
-				if (std::is_same<T, IjvxLocalTextLog>::value)
+				if (std::is_same<T, AYF::IjvxLocalTextLog>::value)
 				{
 					eTp = elementType::JVX_FIELD_RAW_POINTER_TEXT_LOG;
 					form = JVX_DATAFORMAT_STRING;
 				}
-				if (std::is_same<T, IjvxPropertyExtender>::value)
+				if (std::is_same<T, AYF::IjvxPropertyExtender>::value)
 				{
 					eTp = elementType::JVX_FIELD_RAW_POINTER_EXTENSION_INTERFACE;
 					form = JVX_DATAFORMAT_INTERFACE;
@@ -430,12 +430,12 @@ namespace jvx
 					eTp = elementType::JVX_FIELD_RAW_POINTER_EXTERNAL_BUFFER_POINTER;
 					//form = JVX_DATAFORMAT_POINTER; <- taken from reset/constructor
 				}
-				if (std::is_same<T, IjvxLocalTextLog>::value)
+				if (std::is_same<T, AYF::IjvxLocalTextLog>::value)
 				{
 					eTp = elementType::JVX_FIELD_RAW_POINTER_TEXT_LOG_POINTER;
 					form = JVX_DATAFORMAT_STRING;
 				}
-				if (std::is_same<T, IjvxPropertyExtender>::value)
+				if (std::is_same<T, AYF::IjvxPropertyExtender>::value)
 				{
 					eTp = elementType::JVX_FIELD_RAW_POINTER_EXTENSION_INTERFACE_POINTER;
 					form = JVX_DATAFORMAT_INTERFACE;

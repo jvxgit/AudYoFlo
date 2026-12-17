@@ -40,11 +40,11 @@ namespace jvxGlobalLock
 	// ======================================================================
 
 	CjvxGlobalLock::CjvxGlobalLock(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-		CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+		AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 	{
 		_common_set.theComponentType.unselected(JVX_COMPONENT_GLOBAL_LOCK);
-		_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxGlobalLock*>(this));
-		_common_set.thisisme = static_cast<IjvxObject*>(this);
+		_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxGlobalLock*>(this));
+		_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 		_common_set.theComponentSubTypeDescriptor = "/";
 		_common_set.theComponentSubTypeDescriptor += "JVX_GLOBAL_LOCK_OBJECT";
 		_common_set_min.theDescription = "JVX global lock";
@@ -57,7 +57,7 @@ namespace jvxGlobalLock
 	}
 
 	jvxErrorType
-	CjvxGlobalLock::reference_global_lock(const char* idToken, IjvxLock** lock, jvxBool* installedOnRequest)
+	CjvxGlobalLock::reference_global_lock(const char* idToken, AYF::IjvxLock** lock, jvxBool* installedOnRequest)
 	{
 		// Make sure we getthe reference in the main thread
 		jvxErrorType res = JVX_ERROR_INVALID_ARGUMENT;
@@ -74,7 +74,7 @@ namespace jvxGlobalLock
 				JVX_SAFE_ALLOCATE_OBJECT(newLock, oneLock);
 				newLock->refId++;
 				allLocks[idToken] = newLock;
-				*lock = static_cast<IjvxLock*>(newLock);
+				*lock = static_cast<AYF::IjvxLock*>(newLock);
 				if (installedOnRequest)
 				{
 					*installedOnRequest = true;
@@ -91,13 +91,13 @@ namespace jvxGlobalLock
 	}
 
 	jvxErrorType
-		CjvxGlobalLock::return_reference_global_lock(IjvxLock* lock)
+		CjvxGlobalLock::return_reference_global_lock(AYF::IjvxLock* lock)
 	{
 		jvxErrorType res = JVX_ERROR_ELEMENT_NOT_FOUND;
 		auto elm = allLocks.begin();
 		for (; elm != allLocks.end(); elm++)
 		{
-			if (static_cast<IjvxLock*>(elm->second) == lock)
+			if (static_cast<AYF::IjvxLock*>(elm->second) == lock)
 			{
 				break;
 			}

@@ -9,7 +9,7 @@ CjvxComponentTempConfig::CjvxComponentTempConfig()
 }
 
 jvxErrorType
-CjvxComponentTempConfig::init_tc(IjvxHiddenInterface* theHost)
+CjvxComponentTempConfig::init_tc(AYF::IjvxHiddenInterface* theHost)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxComponentIdentification cpTp = JVX_COMPONENT_CONFIG_PROCESSOR;
@@ -43,7 +43,7 @@ CjvxComponentTempConfig::init_tc(IjvxHiddenInterface* theHost)
 }
 
 jvxErrorType 
-CjvxComponentTempConfig::put_configuration_tc(IjvxConfiguration* cfgComp, const char* description_comp)
+CjvxComponentTempConfig::put_configuration_tc(AYF::IjvxConfiguration* cfgComp, const char* description_comp)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxApiString fldStr;
@@ -75,7 +75,7 @@ CjvxComponentTempConfig::put_configuration_tc(IjvxConfiguration* cfgComp, const 
 }
 
 jvxErrorType
-CjvxComponentTempConfig::get_configuration_tc(IjvxConfiguration* cfgComp, const char* description_comp)
+CjvxComponentTempConfig::get_configuration_tc(AYF::IjvxConfiguration* cfgComp, const char* description_comp)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxCallManagerConfiguration confCall;

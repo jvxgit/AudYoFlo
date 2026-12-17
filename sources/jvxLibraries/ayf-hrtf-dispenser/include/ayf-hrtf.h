@@ -47,7 +47,7 @@ struct oneDBaslot
 	std::string description;
 };
 
-class ayfHrtfDispenser : public IjvxPropertyExtender, public IjvxPropertyExtenderHrtfDispenser
+class ayfHrtfDispenser : public AYF::IjvxPropertyExtender, public AYF::IjvxPropertyExtenderHrtfDispenser
 {
 private:
 
@@ -67,7 +67,7 @@ private:
 	jvxSize samplerate = JVX_SIZE_UNSELECTED;
 	JVX_MUTEX_HANDLE safeAccess;
 	
-	std::list<IjvxPropertyExtenderHrtfDispenser_report*> registeredListeners;
+	std::list<AYF::IjvxPropertyExtenderHrtfDispenser_report*> registeredListeners;
 	std::vector<oneDBaslot> dataBaseSlots;
 
 public: 
@@ -94,8 +94,8 @@ public:
 
 	// ==============================================================================
 
-	jvxErrorType register_change_listener(IjvxPropertyExtenderHrtfDispenser_report* ref) override;
-	jvxErrorType unregister_change_listener(IjvxPropertyExtenderHrtfDispenser_report* ref) override;
+	jvxErrorType register_change_listener(AYF::IjvxPropertyExtenderHrtfDispenser_report* ref) override;
+	jvxErrorType unregister_change_listener(AYF::IjvxPropertyExtenderHrtfDispenser_report* ref) override;
 
 	jvxErrorType is_ready(jvxBool* isReady, jvxApiString* reason) override;
 

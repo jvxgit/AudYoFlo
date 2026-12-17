@@ -1,6 +1,8 @@
 #ifndef __CJVXSINGLECONNECTORCOMMON_H__
 #define __CJVXSINGLECONNECTORCOMMON_H__
 
+namespace AYF {
+
 class CjvxConnectorOffsetAndMaxChans
 {
 public:
@@ -90,7 +92,7 @@ public:
 		return res;
 	};
 
-	jvxErrorType _reference_component(IjvxObject** ptrObjRet, jvxApiString* linkName)
+	jvxErrorType _reference_component(AYF::IjvxObject** ptrObjRet, jvxApiString* linkName)
 	{
 		if (ptrObjRet) *ptrObjRet = T1::_common_set_io_common_ptr->_common_set_io_common.object;
 		if (linkName && T1::_common_set_io_common_ptr->_common_set_io_common.object)
@@ -101,7 +103,7 @@ public:
 		return JVX_NO_ERROR;
 	};
 
-	jvxErrorType _return_reference_component(IjvxObject* ptrObjRet)
+	jvxErrorType _return_reference_component(AYF::IjvxObject* ptrObjRet)
 	{
 		return JVX_NO_ERROR;
 	};
@@ -146,4 +148,6 @@ public:
 	}
 };
 
+
+} // namespace AYF
 #endif

@@ -5,7 +5,7 @@ namespace JVX_PROJECT_NAMESPACE {
 #endif
 
 CjvxNetworkTechnology::CjvxNetworkTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxAudioTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxAudioTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	tp = JVX_CONNECT_SOCKET_TYPE_NONE;
 	numReqDevices = 0;
@@ -18,16 +18,16 @@ CjvxNetworkTechnology::~CjvxNetworkTechnology()
 }
 
 jvxErrorType
-CjvxNetworkTechnology::select(IjvxObject* theOwner)
+CjvxNetworkTechnology::select(AYF::IjvxObject* theOwner)
 {
 	jvxErrorType resL = JVX_NO_ERROR;
-	jvxErrorType res = CjvxAudioTechnology::select(theOwner);
+	jvxErrorType res = AYF::CjvxAudioTechnology::select(theOwner);
 
 	if(res == JVX_NO_ERROR)
 	{
 		genNetworkMaster_technology::init_all();
 		genNetworkMaster_technology::allocate_all();
-		genNetworkMaster_technology::register_all(static_cast<CjvxProperties*>(this));
+		genNetworkMaster_technology::register_all(static_cast<AYF::CjvxProperties*>(this));
 
 		// Different connction types
 		genNetworkMaster_technology::integrateiplink.properties_sockets.socketTypeSelection.value.entries.push_back("TCP");
@@ -57,9 +57,9 @@ CjvxNetworkTechnology::unselect()
 	jvxErrorType res = JVX_ERROR_WRONG_STATE;
 	if(_common_set_min.theState == JVX_STATE_SELECTED)
 	{
-		genNetworkMaster_technology::unregister_all(static_cast<CjvxProperties*>(this));
+		genNetworkMaster_technology::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genNetworkMaster_technology::deallocate_all();
-		res = CjvxAudioTechnology::unselect();
+		res = AYF::CjvxAudioTechnology::unselect();
 	}
 	return(res);
 }
@@ -70,13 +70,13 @@ CjvxNetworkTechnology::activate()
 	int i;
 	
 	jvxErrorType resL = JVX_NO_ERROR;
-	jvxErrorType res = CjvxAudioTechnology::activate();
+	jvxErrorType res = AYF::CjvxAudioTechnology::activate();
 	
 	int cnt = 0;
 	if(res == JVX_NO_ERROR)
 	{
 		init_tc(_common_set_min.theHostRef);
-		put_configuration_tc(static_cast<IjvxConfiguration*>(this), _common_set_min.theDescription.c_str());
+		put_configuration_tc(static_cast<AYF::IjvxConfiguration*>(this), _common_set_min.theDescription.c_str());
 
 		if(jvx_bitTest(genNetworkMaster_technology::integrateiplink.properties_sockets.socketTypeSelection.value.selection(), cnt))
 		{
@@ -124,7 +124,7 @@ jvxErrorType
 	jvxErrorType res = _pre_check_deactivate();
 	if(res == JVX_NO_ERROR)
 	{
-		get_configuration_tc(static_cast<IjvxConfiguration*>(this), _common_set_min.theDescription.c_str());
+		get_configuration_tc(static_cast<AYF::IjvxConfiguration*>(this), _common_set_min.theDescription.c_str());
 
 		terminate_tc();
 
@@ -144,7 +144,7 @@ CjvxNetworkTechnology::informDeviceSelected()
 {
 	if (numReqDevices == 0)
 	{
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
 			genNetworkMaster_technology::integrateiplink.properties_sockets.socketTypeSelection);
 	}
 	numReqDevices++;
@@ -157,7 +157,7 @@ CjvxNetworkTechnology::informDeviceUnselected()
 	numReqDevices--;
 	if (numReqDevices == 0)
 	{
-		CjvxProperties::_undo_update_property_access_type(
+		AYF::CjvxProperties::_undo_update_property_access_type(
 			genNetworkMaster_technology::integrateiplink.properties_sockets.socketTypeSelection);
 	}
 }
@@ -168,7 +168,7 @@ CjvxNetworkTechnology::set_property(jvxCallManagerProperties& callGate,
 	const jvx::propertyAddress::IjvxPropertyAddress& ident,
 	const jvx::propertyDetail::CjvxTranferDetail& trans)
 {
-	jvxErrorType res = CjvxAudioTechnology::set_property(
+	jvxErrorType res = AYF::CjvxAudioTechnology::set_property(
 		callGate,
 		rawPtr, ident, trans);
 	
@@ -207,7 +207,7 @@ CjvxNetworkTechnology::set_property(jvxCallManagerProperties& callGate,
 
 jvxErrorType 
 CjvxNetworkTechnology::put_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename, jvxInt32 lineno)
 {
@@ -222,7 +222,7 @@ CjvxNetworkTechnology::put_configuration(jvxCallManagerConfiguration* callConf,
 
 jvxErrorType 
 CjvxNetworkTechnology::get_configuration(jvxCallManagerConfiguration* callConf, 
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	genNetworkMaster_technology::get_configuration_all(callConf, processor, sectionWhereToAddAllSubsections);

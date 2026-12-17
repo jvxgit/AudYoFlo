@@ -657,7 +657,7 @@ CjvxGenericWrapperDevice::updateChannelInternal_nolock()
 void
 CjvxGenericWrapperDevice::updateDependentVariables_lock(jvxSize propId, jvxPropertyCategoryType category, jvxBool updateAll, jvxPropertyCallPurpose callpurp)
 {
-	CjvxAudioDevice::updateDependentVariables_lock(propId, category, updateAll, callpurp);
+	AYF::CjvxAudioDevice::updateDependentVariables_lock(propId, category, updateAll, callpurp);
 };
 
 /*
@@ -1175,7 +1175,7 @@ CjvxGenericWrapperDevice::number_properties(jvxCallManagerProperties& callGate, 
 	{
 		if(onInit.connectedDevice)
 		{
-			IjvxProperties* theProps = NULL;
+			AYF::IjvxProperties* theProps = NULL;
 			resL = onInit.connectedDevice->request_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle**>(&theProps));
 			if((resL == JVX_NO_ERROR) && theProps)
 			{
@@ -1206,7 +1206,7 @@ CjvxGenericWrapperDevice::description_property(
 		{
 			res = forwardPropertyRequest(callGate,
 				&descr, idProp,
-				[&](IjvxProperties* theProps, const jvx::propertyAddress::IjvxPropertyAddress& locident)
+				[&](AYF::IjvxProperties* theProps, const jvx::propertyAddress::IjvxPropertyAddress& locident)
 				{
 					jvxErrorType res = theProps->description_property(callGate, descr, locident);
 					return res;
@@ -1272,7 +1272,7 @@ CjvxGenericWrapperDevice::description_property(
 			idx -= numL;
 			if(onInit.connectedDevice)
 			{
-				IjvxProperties* theProps = NULL;
+				AYF::IjvxProperties* theProps = NULL;
 				resL = onInit.connectedDevice->request_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle**>(&theProps));
 				if((resL == JVX_NO_ERROR) && theProps)
 				{
@@ -1354,7 +1354,7 @@ CjvxGenericWrapperDevice::description_property(
 
 jvxErrorType
 CjvxGenericWrapperDevice::request_takeover_property(jvxCallManagerProperties& callGate,
-	const jvxComponentIdentification& thisismytype, IjvxObject* thisisme, jvxHandle* fld, jvxSize numElements,
+	const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme, jvxHandle* fld, jvxSize numElements,
 	jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent, jvxPropertyCategoryType cat, jvxSize propId)
 {
 	jvxSize i;
@@ -1749,7 +1749,7 @@ CjvxGenericWrapperDevice::set_property(jvxCallManagerProperties& callGate,
 			// Forward these parameters
 			if (onInit.connectedDevice)
 			{
-				IjvxProperties* theProps = NULL;
+				AYF::IjvxProperties* theProps = NULL;
 				resL = onInit.connectedDevice->request_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle**>(&theProps));
 				if ((resL == JVX_NO_ERROR) && theProps)
 				{
@@ -1797,7 +1797,7 @@ CjvxGenericWrapperDevice::set_property(jvxCallManagerProperties& callGate,
 			/*
 				propId -= JVX_PROPERTIES_OFFSET_SUBCOMPONENT;
 
-				IjvxProperties* theProps = NULL;
+				AYF::IjvxProperties* theProps = NULL;
 				resL = onInit.connectedDevice->request_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle**>(&theProps));
 				if ((resL == JVX_NO_ERROR) && theProps)
 				{
@@ -1832,7 +1832,7 @@ CjvxGenericWrapperDevice::set_property(jvxCallManagerProperties& callGate,
 
 			res = forwardPropertyRequest(callGate,
 				nullptr, ident,
-				[&](IjvxProperties* theProps, const jvx::propertyAddress::IjvxPropertyAddress& locident)
+				[&](AYF::IjvxProperties* theProps, const jvx::propertyAddress::IjvxPropertyAddress& locident)
 				{
 					jvxErrorType res = theProps->set_property(callGate, rawPtr, locident, trans);
 					return res;
@@ -1876,7 +1876,7 @@ CjvxGenericWrapperDevice::get_property(jvxCallManagerProperties& callGate,
 		{
 			res = forwardPropertyRequest(callGate,
 				nullptr, ident,
-				[&](IjvxProperties* theProps, const jvx::propertyAddress::IjvxPropertyAddress& locident)
+				[&](AYF::IjvxProperties* theProps, const jvx::propertyAddress::IjvxPropertyAddress& locident)
 				{
 					jvxErrorType res = theProps->get_property(callGate, rawPtr, locident, trans);
 					return res;
@@ -1902,7 +1902,7 @@ CjvxGenericWrapperDevice::get_property_extended_info(
 		{
 			res = forwardPropertyRequest(callGate,
 				nullptr, ident,
-				[&](IjvxProperties* theProps, const jvx::propertyAddress::IjvxPropertyAddress& locident)
+				[&](AYF::IjvxProperties* theProps, const jvx::propertyAddress::IjvxPropertyAddress& locident)
 				{
 					jvxErrorType res = theProps->get_property_extended_info(callGate, fld, requestId, locident);
 					return res;
@@ -1916,13 +1916,13 @@ CjvxGenericWrapperDevice::get_property_extended_info(
 jvxErrorType
 CjvxGenericWrapperDevice::stop_property_group(jvxCallManagerProperties& callGate)
 {
-	jvxErrorType res = CjvxAudioDevice::stop_property_group(callGate);
+	jvxErrorType res = AYF::CjvxAudioDevice::stop_property_group(callGate);
 	if (res == JVX_NO_ERROR)
 	{
 		if (onInit.connectedDevice)
 		{
 			jvxErrorType resL = JVX_NO_ERROR;
-			IjvxProperties* theProps = NULL;
+			AYF::IjvxProperties* theProps = NULL;
 			resL = onInit.connectedDevice->request_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle**>(&theProps));
 			if ((resL == JVX_NO_ERROR) && theProps)
 			{
@@ -1939,13 +1939,13 @@ CjvxGenericWrapperDevice::stop_property_group(jvxCallManagerProperties& callGate
 jvxErrorType
 CjvxGenericWrapperDevice::start_property_group(jvxCallManagerProperties& callGate)
 {
-	jvxErrorType res = CjvxAudioDevice::start_property_group(callGate);
+	jvxErrorType res = AYF::CjvxAudioDevice::start_property_group(callGate);
 	if (res == JVX_NO_ERROR)
 	{
 		if (onInit.connectedDevice)
 		{
 			jvxErrorType resL = JVX_NO_ERROR;
-			IjvxProperties* theProps = NULL;
+			AYF::IjvxProperties* theProps = NULL;
 			resL = onInit.connectedDevice->request_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle**>(&theProps));
 			if ((resL == JVX_NO_ERROR) && theProps)
 			{
@@ -2008,19 +2008,19 @@ CjvxGenericWrapperDevice::forwardPropertyRequest(
 	jvxCallManagerProperties& callGate,
 	jvx::propertyDescriptor::IjvxPropertyDescriptor* descr,
 	const jvx::propertyAddress::IjvxPropertyAddress& idProp,
-	std::function<jvxErrorType(IjvxProperties* theProps, const jvx::propertyAddress::IjvxPropertyAddress& ident)> func,
+	std::function<jvxErrorType(AYF::IjvxProperties* theProps, const jvx::propertyAddress::IjvxPropertyAddress& ident)> func,
 	std::function<void(jvx::propertyDescriptor::CjvxPropertyDescriptorFull* dnms, jvx::propertyDescriptor::CjvxPropertyDescriptorMin* nmin)> funcSuccess)
 {
 	jvxErrorType res = JVX_ERROR_ELEMENT_NOT_FOUND;
 
-	IjvxProperties* theProps = NULL;
+	AYF::IjvxProperties* theProps = NULL;
 	jvxErrorType resL = onInit.connectedDevice->request_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle**>(&theProps));
 	if ((resL == JVX_NO_ERROR) && theProps)
 	{
-		CjvxProperties::propAddressing addresses;
+		AYF::CjvxProperties::propAddressing addresses;
 		addresses.cast(&idProp);
 
-		propDescriptors descrs;
+		AYF::propDescriptors descrs;
 		descrs.cast(descr);
 
 		if (addresses.addrDescr)
@@ -2187,7 +2187,7 @@ JVX_PROPERTIES_FORWARD_C_CALLBACK_EXECUTE_FULL(CjvxGenericWrapperDevice, set_cha
 JVX_PROPERTIES_FORWARD_C_CALLBACK_EXECUTE_FULL(CjvxGenericWrapperDevice, get_device_cap_avail)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxProperties* theProps = NULL;
+	AYF::IjvxProperties* theProps = NULL;
 	if (onInit.connectedDevice)
 	{
 		onInit.connectedDevice->request_hidden_interface(JVX_INTERFACE_PROPERTIES, reinterpret_cast<jvxHandle**>(&theProps));

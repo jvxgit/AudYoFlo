@@ -19,7 +19,7 @@
 #define JVX_DEFAULT_TIMEOUT_PACKET_DELAY_MS 20
 #define JVX_PCAP_NUM_FLDS_QUEUE 5
 
-class uMainWindow: public QMainWindow, public Ui::MainWindow, public IjvxReport, 
+class uMainWindow: public QMainWindow, public Ui::MainWindow, public AYF::IjvxReport, 
 	public JVX_APP_FACTORY_HOST_CLASSNAME
 {
 
@@ -39,9 +39,9 @@ private:
 
 	struct oneFilterInstance
 	{
-		IjvxObject* theRule_obj = NULL;
-		IjvxPacketFilterRule* thRule_core;
-		IjvxProperties* theRule_properties;
+		AYF::IjvxObject* theRule_obj = NULL;
+		AYF::IjvxPacketFilterRule* thRule_core;
+		AYF::IjvxProperties* theRule_properties;
 	} ;
 
 	struct
@@ -86,7 +86,7 @@ private:
 		std::list<oneFilterInstance> fRules;
 
 	} filters;
-	CjvxCommandLine commLine;
+	AYF::CjvxCommandLine commLine;
 public:
 
 	uMainWindow();
@@ -123,27 +123,27 @@ public:
 	virtual void inform_config_read_start(const char* nmfile, jvxHandle* context) override;
 	virtual void inform_config_read_stop(jvxErrorType resRead, const char* nmfile, jvxHandle* context)override;
 
-	virtual void get_configuration_specific_ext(jvxCallManagerConfiguration* callConf, IjvxConfigurationExtender* ext)override;
-	virtual void get_configuration_specific(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* cfg, jvxConfigData* data) override;
-	virtual void put_configuration_specific(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* cfg, jvxConfigData* data, const char* fName) override;
-	virtual void put_configuration_specific_ext(jvxCallManagerConfiguration* callConf, IjvxConfigurationExtender* ext) override;
+	virtual void get_configuration_specific_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigurationExtender* ext)override;
+	virtual void get_configuration_specific(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* cfg, jvxConfigData* data) override;
+	virtual void put_configuration_specific(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* cfg, jvxConfigData* data, const char* fName) override;
+	virtual void put_configuration_specific_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigurationExtender* ext) override;
 
 	virtual void report_config_file_read_successful(jvxCallManagerConfiguration* callConf, const char* fName) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_simple_text_message(const char* txt, jvxReportPriority prio) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_internals_have_changed(const jvxComponentIdentification&, IjvxObject*, jvxPropertyCategoryType cat,
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_internals_have_changed(const jvxComponentIdentification&, AYF::IjvxObject*, jvxPropertyCategoryType cat,
 		jvxSize propId, bool ctOnly, jvxSize offs, jvxSize num, const jvxComponentIdentification&, jvxPropertyCallPurpose callpurpose = JVX_PROPERTY_CALL_PURPOSE_NONE_SPECIFIC) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_command_request(
 		jvxCBitField request, 
 		jvxHandle* caseSpecificData, 
 		jvxSize szSpecificData) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION request_command(const CjvxReportCommandRequest& request) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_take_over_property(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_take_over_property(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 		jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent,
 		jvxPropertyCategoryType cat, jvxSize propId, const jvxComponentIdentification& tpTo,
 		jvxPropertyCallPurpose callpurpose = JVX_PROPERTY_CALL_PURPOSE_NONE_SPECIFIC)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_os_specific(jvxSize commandId, void* context) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION interface_sub_report(IjvxSubReport** subReport) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION interface_sub_report(AYF::IjvxSubReport** subReport) override;
 
 	void closeEvent(QCloseEvent* event);
 	

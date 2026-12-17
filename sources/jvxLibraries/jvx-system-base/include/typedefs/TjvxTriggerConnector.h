@@ -1,13 +1,13 @@
 #ifndef __TJVXTRIGGERCONNECTOR_H__
 #define __TJVXTRIGGERCONNECTOR_H__
 
-JVX_INTERFACE IjvxConnectionIterator;
+namespace AYF { JVX_INTERFACE IjvxConnectionIterator; }
 
 class CjvxIteratorOconIcon
 {
 public:
 	jvxSize idx = 0;
-	IjvxConnectionIterator** onReturn = nullptr;
+	AYF::IjvxConnectionIterator** onReturn = nullptr;
 	jvxApiString* nmOcon = nullptr;
 	jvxApiString* nmIcon = nullptr;
 };

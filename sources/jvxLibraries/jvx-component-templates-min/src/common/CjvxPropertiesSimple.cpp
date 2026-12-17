@@ -1,5 +1,7 @@
 #include "common/CjvxPropertiesSimple.h"
 
+namespace AYF {
+
 CjvxPropertiesSimple::CjvxPropertiesSimple()
 {
 	// set pointers in triple-node to NULL
@@ -301,7 +303,7 @@ CjvxPropertiesSimple::CjvxPropertiesSimple()
 	}
 
 	jvxErrorType 
-		CjvxPropertiesSimple::init_properties(IjvxAccessProperties* thePropRefLoc)
+		CjvxPropertiesSimple::init_properties(AYF::IjvxAccessProperties* thePropRefLoc)
 	{
 		jvxErrorType res = JVX_NO_ERROR;;
 
@@ -399,3 +401,5 @@ CjvxPropertiesSimple::CjvxPropertiesSimple()
 		}
 		return JVX_NO_ERROR;
 	}
+
+} // namespace AYF

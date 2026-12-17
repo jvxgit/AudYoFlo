@@ -1,6 +1,8 @@
 #ifndef __CJVXDATACONNECTIONS_TYPES_H__
 #define __CJVXDATACONNECTIONS_TYPES_H__
 
+namespace AYF {
+
 template <typename T>
 struct oneEntrySomething
 {
@@ -10,4 +12,6 @@ struct oneEntrySomething
 	jvxSize refCnt = 0;
 };
 
+
+} // namespace AYF
 #endif

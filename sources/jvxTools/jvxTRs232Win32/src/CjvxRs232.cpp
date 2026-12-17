@@ -76,11 +76,11 @@ oneRs232Port::copy(const oneRs232Port& other)
 // ==============================================================================
 
 CjvxRs232::CjvxRs232(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_CONNECTION);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxConnection*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConnection*>(this));
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	_common_set.theComponentSubTypeDescriptor = "/";
 	_common_set.theComponentSubTypeDescriptor += JVX_CONNECTION_TAG_RS232;
 
@@ -94,13 +94,13 @@ CjvxRs232::~CjvxRs232()
 {
 	// If we reach here, all ports MUST be closed
 	this->terminate();
-	CjvxObject::_terminate();
+	AYF::CjvxObject::_terminate();
 
 	JVX_TERMINATE_MUTEX(_system.safeAccess);
 }
 
 jvxErrorType 
-CjvxRs232::initialize(IjvxHiddenInterface* hostRef, jvxHandle* priv, jvxConnectionPrivateTypeEnum whatsthis)
+CjvxRs232::initialize(AYF::IjvxHiddenInterface* hostRef, jvxHandle* priv, jvxConnectionPrivateTypeEnum whatsthis)
 {	
 	int id = 0;
 	jvxSize jj;
@@ -239,7 +239,7 @@ CjvxRs232::state_port(jvxSize idPort, jvxState* theState)
 }
 
 jvxErrorType 
-CjvxRs232::start_port(jvxSize idPort, jvxHandle* cfgIn, jvxConnectionPrivateTypeEnum whatsthis, IjvxConnection_report* theReport)
+CjvxRs232::start_port(jvxSize idPort, jvxHandle* cfgIn, jvxConnectionPrivateTypeEnum whatsthis, AYF::IjvxConnection_report* theReport)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	JVX_LOCK_MUTEX(_system.safeAccess);
@@ -991,7 +991,7 @@ CjvxRs232::terminate()
 				this->stop_port(i);
 			}
 			_system.thePorts.clear();
-			CjvxObject::_terminate(); // This modifies the state to NONE
+			AYF::CjvxObject::_terminate(); // This modifies the state to NONE
 			//_common_set_min.theState = JVX_STATE_NONE;
 		}
 		_system.refCount--;

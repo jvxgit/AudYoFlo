@@ -16,13 +16,13 @@
 #include "CjvxWebControlNodeWsHandle.h"
 
 
-class CjvxWebControlNode: public CjvxApplicationControllerNode,
-	public IjvxProperties, public CjvxProperties,
-	public IjvxWebServerHost_hooks,
-	public IjvxSchedule,
-	public CjvxWebServerHost,
+class CjvxWebControlNode: public AYF::CjvxApplicationControllerNode,
+	public AYF::IjvxProperties, public AYF::CjvxProperties,
+	public AYF::IjvxWebServerHost_hooks,
+	public AYF::IjvxSchedule,
+	public AYF::CjvxWebServerHost,
 	public genAppCtrWeb_device
-	// public IjvxConfiguration
+	// public AYF::IjvxConfiguration
 {
 	struct oneThreadWorker
 	{
@@ -34,9 +34,9 @@ class CjvxWebControlNode: public CjvxApplicationControllerNode,
 		jvxSize endCnt = 0;
 	};
 
-	IjvxCommandInterpreter* cmdInterpreter = nullptr;
-	IjvxHost* hostRef = nullptr;
-	refComp<IjvxWebServer> webServ;
+	AYF::IjvxCommandInterpreter* cmdInterpreter = nullptr;
+	AYF::IjvxHost* hostRef = nullptr;
+	refComp<AYF::IjvxWebServer> webServ;
 	jvxState statWSInit = JVX_STATE_NONE;	 
 	jvxBool silentMode = false;
 
@@ -54,7 +54,7 @@ public:
 	
 	JVX_CALLINGCONVENTION ~CjvxWebControlNode();
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* owner) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* owner) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION activate() override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION deactivate()override;
@@ -96,7 +96,7 @@ public:
 	virtual jvxErrorType hook_ws_started() override;
 	virtual jvxErrorType hook_ws_stopped() override;
 
-#define JVX_INTERFACE_SUPPORT_BASE_CLASS CjvxApplicationControllerNode
+#define JVX_INTERFACE_SUPPORT_BASE_CLASS AYF::CjvxApplicationControllerNode
 #define JVX_INTERFACE_SUPPORT_PROPERTIES
 // #define JVX_INTERFACE_SUPPORT_CONFIGURATION
 #define JVX_INTERFACE_SUPPORT_SCHEDULE

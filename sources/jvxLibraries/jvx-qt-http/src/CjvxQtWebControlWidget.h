@@ -6,7 +6,7 @@
 #include "jvxQtWebControlWidget.h"
 
 class CjvxQtWebControlWidget: public QWidget, public Ui::directWebControlWidget, public CjvxWebHostControl_hooks, 
-	public IjvxQtWebControlWidget, public IjvxConfigurationExtender_report, public IjvxHttpApi_wsreport
+	public IjvxQtWebControlWidget, public AYF::IjvxConfigurationExtender_report, public AYF::IjvxHttpApi_wsreport
 {
 private:
 	jvxSize myWsId;
@@ -15,10 +15,10 @@ private:
 
 	CjvxWebHostControl* myControl;
 	IjvxQtWebControlWidget_report* bwdRef;
-	IjvxQtSpecificWidget_report* bwdMainUi;
-	IjvxHost* theHost;
+	AYF::IjvxQtSpecificWidget_report* bwdMainUi;
+	AYF::IjvxHost* theHost;
 
-	virtual void init(IjvxFactoryHost* theHost, jvxCBitField mode = 0, jvxHandle* specPtr = NULL, IjvxQtSpecificWidget_report* bwd = NULL) override;
+	virtual void init(AYF::IjvxFactoryHost* theHost, jvxCBitField mode = 0, jvxHandle* specPtr = NULL, AYF::IjvxQtSpecificWidget_report* bwd = NULL) override;
 	virtual void getMyQWidget(QWidget** retWidget, jvxSize id = 0) override;
 	virtual void terminate() override;
 	virtual void activate() override;
@@ -33,20 +33,20 @@ private:
 	virtual void webcontrol_print_text_return(const std::string& txt) override;
 	virtual void webcontrol_report_error() override;
 
-	virtual jvxErrorType request_http_api(IjvxHttpApi** theHttpRef) override;
-	virtual jvxErrorType return_http_api(IjvxHttpApi* theHttpRef) override;
+	virtual jvxErrorType request_http_api(AYF::IjvxHttpApi** theHttpRef) override;
+	virtual jvxErrorType return_http_api(AYF::IjvxHttpApi* theHttpRef) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration_ext(jvxCallManagerConfiguration* callConf, 
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration_ext(jvxCallManagerConfiguration* callConf, 
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, 
 		const char* filename, jvxInt32 lineno) override;
 
-	virtual jvxErrorType request_configuration_ext_report(IjvxConfigurationExtender_report** theConfigExtenderReport) override;
-	virtual jvxErrorType return_configuration_ext_report(IjvxConfigurationExtender_report* theConfigExtenderReport) override;
+	virtual jvxErrorType request_configuration_ext_report(AYF::IjvxConfigurationExtender_report** theConfigExtenderReport) override;
+	virtual jvxErrorType return_configuration_ext_report(AYF::IjvxConfigurationExtender_report* theConfigExtenderReport) override;
 	virtual jvxErrorType set_report(IjvxQtWebControlWidget_report* ptr)override;
 
 	virtual jvxErrorType websocket_connected(jvxSize uId, jvxHandle* priv)override;

@@ -10,14 +10,14 @@
 
 #define JVX_NUM_LANES 2
 
-class CjvxAuNCodec: public CjvxAudioNode, public genEncoderDecoder_node
+class CjvxAuNCodec: public AYF::CjvxAudioNode, public genEncoderDecoder_node
 {
 private:
 
 	typedef struct
 	{
-		IjvxObject* codecObj;
-		IjvxAudioCodec* theCodec;
+		AYF::IjvxObject* codecObj;
+		AYF::IjvxAudioCodec* theCodec;
 		std::string description;
 		std::string descriptor;
 		jvxSize id;
@@ -26,19 +26,19 @@ private:
 	typedef struct
 	{
 		jvxData* inputBuffer;
-		IjvxAudioEncoder* theEncoder;
-		IjvxAudioDecoder* theDecoder;
-		IjvxProperties* theEncProps;
-		IjvxProperties* theDecProps;
-		IjvxObject* theEncObj;
-		IjvxObject* theDecObj;
+		AYF::IjvxAudioEncoder* theEncoder;
+		AYF::IjvxAudioDecoder* theDecoder;
+		AYF::IjvxProperties* theEncProps;
+		AYF::IjvxProperties* theDecProps;
+		AYF::IjvxObject* theEncObj;
+		AYF::IjvxObject* theDecObj;
 		jvxSize id;
 	} oneEncDecLaneEntry;
 
 	typedef struct
 	{
-		IjvxDataProcessor* theEncDp;
-		IjvxDataProcessor* theDecDp;
+		AYF::IjvxDataProcessor* theEncDp;
+		AYF::IjvxDataProcessor* theDecDp;
 	} myActiveMods;
 
 	struct oneConnectionLane
@@ -47,8 +47,8 @@ private:
 		jvxLinkDataDescriptor descr_encoder_in;
 		jvxLinkDataDescriptor descr_decoder_out;
 		jvxState stat;
-		IjvxAudioEncoder* theEncoder;
-		IjvxAudioDecoder* theDecoder;
+		AYF::IjvxAudioEncoder* theEncoder;
+		AYF::IjvxAudioDecoder* theDecoder;
 		oneConnectionLane()
 		{
 			micro_connection = NULL;

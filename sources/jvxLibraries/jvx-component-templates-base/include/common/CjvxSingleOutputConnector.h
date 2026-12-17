@@ -7,9 +7,11 @@
 #include "common/CjvxSingleConnectorCommon.h"
 #include "common/CjvxNegotiate.h"
 
+namespace AYF {
+
 class CjvxSingleOutputConnector;
 
-class CjvxSingleOutputTriggerConnector : public CjvxSingleTriggerConnector<IjvxTriggerInputConnector, IjvxTriggerOutputConnector>
+class CjvxSingleOutputTriggerConnector : public CjvxSingleTriggerConnector<AYF::IjvxTriggerInputConnector, AYF::IjvxTriggerOutputConnector>
 {
 public:
 	CjvxSingleOutputConnector* bwdRef = nullptr;
@@ -17,7 +19,7 @@ public:
 	virtual jvxErrorType trigger(jvxTriggerConnectorPurpose purp, jvxHandle* data JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 };
 
-class CjvxSingleOutputConnector : public IjvxOutputConnector, public IjvxConnectionIterator, public CjvxConnector<CjvxOutputConnectorLink, CjvxSingleOutputTriggerConnector>
+class CjvxSingleOutputConnector : public AYF::IjvxOutputConnector, public AYF::IjvxConnectionIterator, public CjvxConnector<CjvxOutputConnectorLink, CjvxSingleOutputTriggerConnector>
 {
 	friend class CjvxSingleOutputTriggerConnector;
 
@@ -34,7 +36,7 @@ public:
 	jvxErrorType connect_connect_ocon(const jvxChainConnectArguments& args  JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 	jvxErrorType disconnect_connect_ocon(const jvxChainConnectArguments& args  JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 
-	jvxErrorType activate(IjvxObject* theObj, IjvxConnectorFactory* conFac, const std::string& nm, 
+	jvxErrorType activate(AYF::IjvxObject* theObj, AYF::IjvxConnectorFactory* conFac, const std::string& nm, 
 		CjvxSingleConnector_report<CjvxSingleOutputConnector>* reportArg, jvxSize conIdArg);
 	jvxErrorType deactivate();
 
@@ -48,13 +50,13 @@ public:
 
 	jvxErrorType trigger_put_data();
 
-	virtual jvxErrorType request_trigger_itcon(IjvxTriggerInputConnector** otcon) override;
-	virtual jvxErrorType return_trigger_itcon(IjvxTriggerInputConnector* otcon) override;
+	virtual jvxErrorType request_trigger_itcon(AYF::IjvxTriggerInputConnector** otcon) override;
+	virtual jvxErrorType return_trigger_itcon(AYF::IjvxTriggerInputConnector* otcon) override;
 
 	jvxErrorType number_next(jvxSize*) override;
-	jvxErrorType reference_next_handle(jvxSize, IjvxConnectionIterator**, jvxApiString* nmOcon, jvxApiString* nmIcon) override;
-	jvxErrorType reference_component(IjvxObject** objRefRet, jvxApiString*)override;
-	jvxErrorType return_reference_component(IjvxObject* objRefRet)override;
+	jvxErrorType reference_next_handle(jvxSize, AYF::IjvxConnectionIterator**, jvxApiString* nmOcon, jvxApiString* nmIcon) override;
+	jvxErrorType reference_component(AYF::IjvxObject** objRefRet, jvxApiString*)override;
+	jvxErrorType return_reference_component(AYF::IjvxObject* objRefRet)override;
 
 	jvxErrorType available_to_connect_ocon() override;
 
@@ -94,26 +96,28 @@ public:
 #undef JVX_INPUT_CONNECTOR_WITH_UID
 };
 
-class CjvxSingleOutputConnectorMulti : public CjvxConnectorMulti< IjvxOutputConnector, CjvxSingleOutputConnector>
+class CjvxSingleOutputConnectorMulti : public CjvxConnectorMulti< AYF::IjvxOutputConnector, CjvxSingleOutputConnector>
 {
 public:
 	CjvxSingleOutputConnectorMulti(jvxBool withTriggerConnectorArg) :
-		CjvxConnectorMulti< IjvxOutputConnector, CjvxSingleOutputConnector>(withTriggerConnectorArg) {};
+		CjvxConnectorMulti< AYF::IjvxOutputConnector, CjvxSingleOutputConnector>(withTriggerConnectorArg) {};
 
 	jvxErrorType available_to_connect_ocon() override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION select_connect_ocon(IjvxConnectorBridge* obj, IjvxConnectionMaster* master,
-		IjvxDataConnectionCommon* ass_connection_common, IjvxOutputConnector** replace_connector) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION unselect_connect_ocon(IjvxConnectorBridge* obj,
-		IjvxOutputConnector* replace_connector) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select_connect_ocon(AYF::IjvxConnectorBridge* obj, AYF::IjvxConnectionMaster* master,
+		AYF::IjvxDataConnectionCommon* ass_connection_common, AYF::IjvxOutputConnector** replace_connector) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION unselect_connect_ocon(AYF::IjvxConnectorBridge* obj,
+		AYF::IjvxOutputConnector* replace_connector) override;
 
-	virtual IjvxOutputConnectorMulti* request_references_ocon(jvxHandle** ctxt) override;
-	virtual jvxErrorType return_references_ocon(IjvxOutputConnectorMulti* ocon, jvxHandle* ctxt) override;
+	virtual AYF::IjvxOutputConnectorMulti* request_references_ocon(jvxHandle** ctxt) override;
+	virtual jvxErrorType return_references_ocon(AYF::IjvxOutputConnectorMulti* ocon, jvxHandle* ctxt) override;
 
 	virtual jvxSize number_connected_ocon(jvxConnectorSelectType sel, jvxHandle* ctxt) override;
-	virtual IjvxOutputConnector* reference_connected_ocon(jvxSize idx, jvxConnectorSelectType sel, jvxHandle* ctxt) override;
-	virtual jvxErrorType return_connected_ocon(IjvxOutputConnector* icon, jvxConnectorSelectType sel, jvxHandle* ctxt) override;
+	virtual AYF::IjvxOutputConnector* reference_connected_ocon(jvxSize idx, jvxConnectorSelectType sel, jvxHandle* ctxt) override;
+	virtual jvxErrorType return_connected_ocon(AYF::IjvxOutputConnector* icon, jvxConnectorSelectType sel, jvxHandle* ctxt) override;
 };
 
 
+
+} // namespace AYF
 #endif

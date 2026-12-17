@@ -13,12 +13,14 @@
 #include "common/CjvxSimplePropsPars.h"
 #include "pcg_CjvxNode_pcg.h"
 
-class CjvxNodeBase1io : public IjvxNode, public CjvxObject,
-	public IjvxProperties, public CjvxProperties,
-	public IjvxSequencerControl, public CjvxSequencerControl,
-	public IjvxConnectorFactory, public CjvxConnectorFactory,
-	public IjvxInputConnector, public IjvxOutputConnector, public CjvxInputOutputConnector,
-	public IjvxConfiguration, public IjvxManipulate
+namespace AYF {
+
+class CjvxNodeBase1io : public AYF::IjvxNode, public CjvxObject,
+	public AYF::IjvxProperties, public CjvxProperties,
+	public AYF::IjvxSequencerControl, public CjvxSequencerControl,
+	public AYF::IjvxConnectorFactory, public CjvxConnectorFactory,
+	public AYF::IjvxInputConnector, public AYF::IjvxOutputConnector, public CjvxInputOutputConnector,
+	public AYF::IjvxConfiguration, public AYF::IjvxManipulate
 {
 protected:
 
@@ -68,17 +70,17 @@ public:
 #include "codeFragments/simplify/jvxConnectorFactory_simplify.h"
 
 	// ===================================================================================================
-	// Interface IjvxConfiguration
+	// Interface AYF::IjvxConfiguration
 	// ===================================================================================================
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, 
 		const char* filename,
 		jvxInt32 lineno)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	// ===================================================================================================
@@ -145,7 +147,7 @@ jvxErrorType classname::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(var)) \
 jvxErrorType classname::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHandle* data JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) \
 { \
 	jvxSize i; \
-	jvxErrorType res = CjvxNodeBase1io::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb)); \
+	jvxErrorType res = AYF::CjvxNodeBase1io::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb)); \
 	if (res == JVX_NO_ERROR) \
 	{ \
 		update_interfaces(); \
@@ -154,4 +156,6 @@ jvxErrorType classname::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHa
 } \
 void classname::update_interfaces() 
 */
+
+} // namespace AYF
 #endif

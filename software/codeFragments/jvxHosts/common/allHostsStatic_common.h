@@ -4,12 +4,12 @@
 class oneAddedStaticComponent
 {
 public:
-	IjvxObject* theStaticObject = nullptr;
-	IjvxGlobalInstance* theStaticGlobal = nullptr;
+	AYF::IjvxObject* theStaticObject = nullptr;
+	AYF::IjvxGlobalInstance* theStaticGlobal = nullptr;
 	jvxInitObject_tp funcInit = nullptr;
 	jvxTerminateObject_tp funcTerm = nullptr;
 	jvxBool run_init;
-	IjvxObject* packageRef = nullptr;
+	AYF::IjvxObject* packageRef = nullptr;
 	jvxBool allowMulti = false;
 	oneAddedStaticComponent()
 	{

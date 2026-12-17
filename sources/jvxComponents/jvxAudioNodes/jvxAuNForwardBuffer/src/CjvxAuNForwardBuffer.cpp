@@ -4,7 +4,7 @@
 #define ALPHA_SMOOTH 0.95
 
 CjvxAuNForwardBuffer::CjvxAuNForwardBuffer(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-	CjvxBareNode1ioRearrange(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxBareNode1ioRearrange(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_NODE_TYPE_SPECIFIER_TYPE);
 	_common_set.theComponentSubTypeDescriptor = JVX_NODE_TYPE_SPECIFIER_DESCRIPTOR;
@@ -22,7 +22,7 @@ CjvxAuNForwardBuffer::~CjvxAuNForwardBuffer()
 
 /*
 jvxErrorType
-CjvxAuNForwardBuffer::select(IjvxObject* owner)
+CjvxAuNForwardBuffer::select(AYF::IjvxObject* owner)
 {
 	jvxErrorType res = CjvxBareNode1ioRearrange::select(owner);
 	if (res == JVX_NO_ERROR)
@@ -52,17 +52,17 @@ CjvxAuNForwardBuffer::unselect()
 jvxErrorType
 CjvxAuNForwardBuffer::activate()
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::activate();
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		genForwardBuffer_node::init_all();
 		genForwardBuffer_node::allocate_all();
-		genForwardBuffer_node::register_all(static_cast<CjvxProperties*>(this));
+		genForwardBuffer_node::register_all(static_cast<AYF::CjvxProperties*>(this));
 
-		genForwardBuffer_node::register_callbacks(static_cast<CjvxProperties*>(this),
+		genForwardBuffer_node::register_callbacks(static_cast<AYF::CjvxProperties*>(this),
 			set_bypass_buffer, set_buffer_mode, this, nullptr);
 		// Obtain the thread handle here
-		refThreads = reqInstTool<IjvxThreads, IjvxToolsHost>(
+		refThreads = reqInstTool<AYF::IjvxThreads, AYF::IjvxToolsHost>(
 			_common_set.theToolsHost,
 			JVX_COMPONENT_THREADS);
 		assert(refThreads.cpPtr);
@@ -73,27 +73,27 @@ CjvxAuNForwardBuffer::activate()
 jvxErrorType
 CjvxAuNForwardBuffer::deactivate()
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
 		// There may be some allocated parameters allocated on "test_connect_icon" that need to be removed
 		if (reRouting.numChannels)
 		{
-			genForwardBuffer_node::deassociate__convert(static_cast<CjvxProperties*>(this));
+			genForwardBuffer_node::deassociate__convert(static_cast<AYF::CjvxProperties*>(this));
 			JVX_DSP_SAFE_DELETE_FIELD(reRouting.selChannels);
 			reRouting.selChannels = nullptr;
 			reRouting.numChannels = 0;
 		}
 
-		retInstTool<IjvxThreads>(
+		retInstTool<AYF::IjvxThreads>(
 			_common_set.theToolsHost,
 			JVX_COMPONENT_THREADS,
 			refThreads);
 
 		genForwardBuffer_node::deallocate_all();
-		genForwardBuffer_node::unregister_all(static_cast<CjvxProperties*>(this));
+		genForwardBuffer_node::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 
-		CjvxBareNode1ioRearrange::deactivate();
+		AYF::CjvxBareNode1ioRearrange::deactivate();
 	}
 	return res;
 }
@@ -106,7 +106,7 @@ CjvxAuNForwardBuffer::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 	std::string token;
 	std::string tokenDecoder;
 	jvxErrorType res = JVX_NO_ERROR;
-	res = CjvxBareNode1ioRearrange::test_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	res = AYF::CjvxBareNode1ioRearrange::test_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res == JVX_NO_ERROR)
 	{
 		if (
@@ -158,7 +158,7 @@ CjvxAuNForwardBuffer::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 
 			if (reRouting.numChannels)
 			{
-				genForwardBuffer_node::deassociate__convert(static_cast<CjvxProperties*>(this));
+				genForwardBuffer_node::deassociate__convert(static_cast<AYF::CjvxProperties*>(this));
 				JVX_DSP_SAFE_DELETE_FIELD(reRouting.selChannels);
 				reRouting.selChannels = nullptr;
 				reRouting.numChannels = 0;
@@ -168,7 +168,7 @@ CjvxAuNForwardBuffer::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 			{
 				reRouting.numChannels = newNumChannels;
 				reRouting.selChannels = newSelChannels;
-				genForwardBuffer_node::associate__convert(static_cast<CjvxProperties*>(this), reRouting.selChannels, reRouting.numChannels);
+				genForwardBuffer_node::associate__convert(static_cast<AYF::CjvxProperties*>(this), reRouting.selChannels, reRouting.numChannels);
 			}
 		}
 
@@ -251,7 +251,7 @@ CjvxAuNForwardBuffer::test_set_output_parameters()
 		(jvxDataflow)node_output._common_set_node_params_a_1io.data_flow);
 
 	// Use the default implementation
-	CjvxBareNode1ioRearrange::test_set_output_parameters();
+	AYF::CjvxBareNode1ioRearrange::test_set_output_parameters();
 
 	// Create the link between input and output channel number
 	// node_output._common_set_node_params_a_1io.number_channels = node_inout._common_set_node_params_a_1io.number_channels;
@@ -273,7 +273,7 @@ CjvxAuNForwardBuffer::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 
 	// Fix the bypass_buffer_mode selection - it should not be changed during processing!
 	bypass_buffer_mode = genForwardBuffer_node::config_select.bypass_buffer.value;
-	CjvxProperties::_update_property_access_type(
+	AYF::CjvxProperties::_update_property_access_type(
 		JVX_PROPERTY_ACCESS_READ_ONLY,
 		genForwardBuffer_node::config_select.bypass_buffer);
 	if (!bypass_buffer_mode)
@@ -288,7 +288,7 @@ CjvxAuNForwardBuffer::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 	{
 		// Bypass buffer in bypass-buffer-mode
 		_common_set_ldslave.zeroCopyBuffering_cfg = true;
-		res = CjvxBareNode1ioRearrange::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+		res = AYF::CjvxBareNode1ioRearrange::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	}
 	else
 	{
@@ -416,7 +416,7 @@ CjvxAuNForwardBuffer::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 				{
 					// Start the secondary thread to collect data on input side
 					resL = AYF_ITHREAD_INITIALIZE(refThreads.cpPtr,
-						static_cast<IjvxThreads_report*>(this), "CjvxAuNForwardBuffer#2");
+						static_cast<AYF::IjvxThreads_report*>(this), "CjvxAuNForwardBuffer#2");
 					assert(resL == JVX_NO_ERROR);
 				}
 			}
@@ -425,7 +425,7 @@ CjvxAuNForwardBuffer::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 				if (dataFlowOperation_output == JVX_DATAFLOW_PUSH_ASYNC)
 				{
 					// Start the secondary thread for output
-					resL = AYF_ITHREAD_INITIALIZE(refThreads.cpPtr, static_cast<IjvxThreads_report*>(this), "CjvxAuNForwardBuffer#1");
+					resL = AYF_ITHREAD_INITIALIZE(refThreads.cpPtr, static_cast<AYF::IjvxThreads_report*>(this), "CjvxAuNForwardBuffer#1");
 					assert(resL == JVX_NO_ERROR);
 				}
 			}
@@ -446,7 +446,7 @@ CjvxAuNForwardBuffer::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb)
 	jvxErrorType resL = JVX_NO_ERROR;
 	if (bypass_buffer_mode)
 	{
-		res = CjvxBareNode1ioRearrange::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+		res = AYF::CjvxBareNode1ioRearrange::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	}
 	else
 	{
@@ -488,7 +488,7 @@ CjvxAuNForwardBuffer::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb)
 
 	}
 
-	CjvxProperties::_undo_update_property_access_type(
+	AYF::CjvxProperties::_undo_update_property_access_type(
 		genForwardBuffer_node::config_select.bypass_buffer);
 
 	return res;
@@ -501,11 +501,11 @@ CjvxAuNForwardBuffer::start_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 	jvxErrorType resL = JVX_NO_ERROR;
 	if (bypass_buffer_mode)
 	{
-		res = CjvxBareNode1ioRearrange::start_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+		res = AYF::CjvxBareNode1ioRearrange::start_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	}
 	else
 	{
-		res = CjvxBareNode1ioRearrange::start_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+		res = AYF::CjvxBareNode1ioRearrange::start_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 		if (res == JVX_NO_ERROR)
 		{
 			if (buffermode == jvxOperationMode::JVX_FORWARDBUFFER_BUFFER_INPUT)
@@ -543,7 +543,7 @@ CjvxAuNForwardBuffer::stop_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 	jvxErrorType resL = JVX_NO_ERROR;
 	if (bypass_buffer_mode)
 	{
-		res = CjvxBareNode1ioRearrange::stop_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+		res = AYF::CjvxBareNode1ioRearrange::stop_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	}
 	else
 	{
@@ -562,7 +562,7 @@ CjvxAuNForwardBuffer::stop_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 			resL = refThreads.cpPtr->stop(5000);
 			assert(resL == JVX_NO_ERROR);
 		}
-		res = CjvxBareNode1ioRearrange::stop_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+		res = AYF::CjvxBareNode1ioRearrange::stop_connect_icon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	}
 	return res;
 }
@@ -580,7 +580,7 @@ CjvxAuNForwardBuffer::process_start_icon(
 	jvxErrorType res = JVX_NO_ERROR;
 	if (bypass_buffer_mode)
 	{
-		res = CjvxBareNode1ioRearrange::process_start_icon(
+		res = AYF::CjvxBareNode1ioRearrange::process_start_icon(
 			pipeline_offset,
 			idx_stage,
 			tobeAccessedByStage,
@@ -605,7 +605,7 @@ CjvxAuNForwardBuffer::process_stop_icon(
 	jvxErrorType res = JVX_NO_ERROR;
 	if (bypass_buffer_mode)
 	{
-		res = CjvxBareNode1ioRearrange::process_stop_icon(
+		res = AYF::CjvxBareNode1ioRearrange::process_stop_icon(
 			idx_stage,
 			operate_first_call,
 			tobeAccessedByStage,
@@ -631,7 +631,7 @@ CjvxAuNForwardBuffer::process_buffers_icon(jvxSize mt_mask, jvxSize idx_stage)
 	jvxErrorType res = JVX_NO_ERROR;
 	if (bypass_buffer_mode)
 	{
-		res = CjvxBareNode1ioRearrange::process_buffers_icon(mt_mask, idx_stage);
+		res = AYF::CjvxBareNode1ioRearrange::process_buffers_icon(mt_mask, idx_stage);
 	}
 	else
 	{
@@ -750,7 +750,7 @@ CjvxAuNForwardBuffer::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHand
 					{
 						// There is only room to negotiate 
 						res = neg_output._negotiate_transfer_backward_ocon(ld,
-							&_common_set_ocon.theData_out, static_cast<IjvxObject*>(this), NULL
+							&_common_set_ocon.theData_out, static_cast<AYF::IjvxObject*>(this), NULL
 							JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 					}
 					*/
@@ -761,7 +761,7 @@ CjvxAuNForwardBuffer::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHand
 		else
 		{
 			// To do at this position
-			res = CjvxBareNode1ioRearrange::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+			res = AYF::CjvxBareNode1ioRearrange::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 			if (res == JVX_NO_ERROR)
 			{
 				// If new parameters were set, forward those to the current status variable for output
@@ -776,7 +776,7 @@ CjvxAuNForwardBuffer::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHand
 		{
 			if (_common_set_icon.theData_in->con_link.connect_from)
 			{
-				return CjvxBareNode1ioRearrange::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+				return AYF::CjvxBareNode1ioRearrange::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 			}
 		}
 		else
@@ -805,7 +805,7 @@ CjvxAuNForwardBuffer::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHand
 		}
 		break;
 	default:
-		res = CjvxBareNode1ioRearrange::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+		res = AYF::CjvxBareNode1ioRearrange::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	}
 	return res;
 }
@@ -1121,7 +1121,7 @@ CjvxAuNForwardBuffer::accept_negotiate_output(jvxLinkDataTransferType tp, jvxLin
 
 jvxErrorType
 CjvxAuNForwardBuffer::put_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename,
 	jvxInt32 lineno)
@@ -1135,7 +1135,7 @@ CjvxAuNForwardBuffer::put_configuration(jvxCallManagerConfiguration* callMan,
 
 jvxErrorType
 CjvxAuNForwardBuffer::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	std::vector<std::string> warns;
@@ -1205,10 +1205,10 @@ CjvxAuNForwardBuffer::request_hidden_interface(jvxInterfaceType tp, jvxHandle** 
 	switch (tp)
 	{
 	case JVX_INTERFACE_MANIPULATE:
-		*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxManipulate*>(this));
+		*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxManipulate*>(this));
 		break;
 	default:
-		res = CjvxBareNode1ioRearrange::request_hidden_interface(tp, hdl);
+		res = AYF::CjvxBareNode1ioRearrange::request_hidden_interface(tp, hdl);
 	}
 	return res;
 }
@@ -1221,7 +1221,7 @@ CjvxAuNForwardBuffer::return_hidden_interface(jvxInterfaceType tp, jvxHandle* hd
 	switch (tp)
 	{
 	case JVX_INTERFACE_MANIPULATE:
-		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxManipulate*>(this)))
+		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxManipulate*>(this)))
 		{
 			res = JVX_NO_ERROR;
 		}
@@ -1231,7 +1231,7 @@ CjvxAuNForwardBuffer::return_hidden_interface(jvxInterfaceType tp, jvxHandle* hd
 		}
 		break;
 	default:
-		res = CjvxBareNode1ioRearrange::return_hidden_interface(tp, hdl);
+		res = AYF::CjvxBareNode1ioRearrange::return_hidden_interface(tp, hdl);
 	}
 	return res;
 }

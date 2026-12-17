@@ -41,7 +41,7 @@ uMainWindow::initSystem(QApplication* hdlApp, char* clStr[], int clNum)
 		theHostFeatures.config_ui.ftsize_splash, theHostFeatures.config_ui.italic_splash);
 #endif
 
-	IjvxConfigurationExtender* cfgExt = NULL;
+	AYF::IjvxConfigurationExtender* cfgExt = NULL;
 
 	std::string exec = jvx_extractFileFromFilePath(clStr[0]);
 	commLine.assign_args((const char**)&clStr[1], clNum-1, exec.c_str());
@@ -70,8 +70,8 @@ uMainWindow::initSystem(QApplication* hdlApp, char* clStr[], int clNum)
 	// signals Connect for different purposes
 	connect(this, SIGNAL(emit_postMessage(QString, jvxReportPriority)), this, SLOT(postMessage_inThread(QString, jvxReportPriority)), Qt::QueuedConnection);
 	connect(this, SIGNAL(emit_bootDelayed()), this, SLOT(bootDelayed()), Qt::QueuedConnection);
-	connect(this, SIGNAL(emit_report_internals_have_changed_inThread(jvxComponentIdentification, IjvxObject*, jvxPropertyCategoryType, jvxSize, bool, jvxComponentIdentification, jvxPropertyCallPurpose)), this,
-		SLOT(report_internals_have_changed_inThread(jvxComponentIdentification, IjvxObject*, jvxPropertyCategoryType, jvxSize, bool, jvxComponentIdentification, jvxPropertyCallPurpose)), Qt::QueuedConnection);
+	connect(this, SIGNAL(emit_report_internals_have_changed_inThread(jvxComponentIdentification, AYF::IjvxObject*, jvxPropertyCategoryType, jvxSize, bool, jvxComponentIdentification, jvxPropertyCallPurpose)), this,
+		SLOT(report_internals_have_changed_inThread(jvxComponentIdentification, AYF::IjvxObject*, jvxPropertyCategoryType, jvxSize, bool, jvxComponentIdentification, jvxPropertyCallPurpose)), Qt::QueuedConnection);
 	connect(this, SIGNAL(emit_report_command_request(jvxCBitField, jvxHandle* , jvxSize)), this, 
 		SLOT(report_command_request_inThread(jvxCBitField, jvxHandle* , jvxSize)), Qt::QueuedConnection);
 	connect(this, SIGNAL(emit_request_command(CjvxReportCommandRequest*)), this,
@@ -103,8 +103,8 @@ uMainWindow::initSystem(QApplication* hdlApp, char* clStr[], int clNum)
 	}
 	qApp->processEvents();
 #endif
-	res = this->boot_configure(&errMess, static_cast<IjvxCommandLine*>(&commLine), static_cast<IjvxReport*>(this), 
-		static_cast<IjvxReportOnConfig*>(this), static_cast<IjvxReportStateSwitch*>(this), NULL);
+	res = this->boot_configure(&errMess, static_cast<AYF::IjvxCommandLine*>(&commLine), static_cast<AYF::IjvxReport*>(this), 
+		static_cast<AYF::IjvxReportOnConfig*>(this), static_cast<AYF::IjvxReportStateSwitch*>(this), NULL);
 	if (res != JVX_NO_ERROR)
 	{
 		this->fatalStop("Fatal Error", errMess.c_str());
@@ -163,14 +163,14 @@ uMainWindow::initSystem(QApplication* hdlApp, char* clStr[], int clNum)
 
 	jvxValue val;
 	theControl.register_functional_callback(JVX_MAINWINDOWCONTROLLER_REGISTER_MENU_ITEM_INT_VALUE,
-		static_cast<IjvxMainWindowController_report*>(this),
+		static_cast<AYF::IjvxMainWindowController_report*>(this),
 		reinterpret_cast<jvxHandle*>(this),
 		"Timeout Period Sequencer [ms]",
 		&id_period_seq_ms,
 		false, JVX_REGISTER_FUNCTION_MENU_SEPARATOR_IF_NOT_FIRST);
 
 	theControl.register_functional_callback(JVX_MAINWINDOWCONTROLLER_REGISTER_MENU_ITEM_INT_VALUE,
-		static_cast<IjvxMainWindowController_report*>(this),
+		static_cast<AYF::IjvxMainWindowController_report*>(this),
 		reinterpret_cast<jvxHandle*>(this),
 		"Timeout Period Main Central [ms]",
 		&id_rtview_period_maincentral_ms,
@@ -179,7 +179,7 @@ uMainWindow::initSystem(QApplication* hdlApp, char* clStr[], int clNum)
 	val.assign(genQtAudioHost::host_params.autostart.value);
 	theControl.register_functional_callback(
 		JVX_MAINWINDOWCONTROLLER_REGISTER_MENU_ITEM_ONOFF,
-		static_cast<IjvxMainWindowController_report*>(this),
+		static_cast<AYF::IjvxMainWindowController_report*>(this),
 		reinterpret_cast<jvxHandle*>(this),
 		"Auto Start",
 		&id_autostart_id,
@@ -189,7 +189,7 @@ uMainWindow::initSystem(QApplication* hdlApp, char* clStr[], int clNum)
 	val.assign(genQtAudioHost::host_params.autostop.value);
 	theControl.register_functional_callback(
 		JVX_MAINWINDOWCONTROLLER_REGISTER_MENU_ITEM_ONOFF,
-		static_cast<IjvxMainWindowController_report*>(this),
+		static_cast<AYF::IjvxMainWindowController_report*>(this),
 		reinterpret_cast<jvxHandle*>(this),
 		"Auto Stop",
 		&id_autostop_id,
@@ -301,7 +301,7 @@ uMainWindow::setup_widgets()
 
 	if (subWidgets.main.theWidget)
 	{
-		subWidgets.main.theWidget->init_extend_specific_widgets(static_cast<IjvxMainWindowControl*>(&theControl), static_cast<IjvxQtSpecificWidget_report*>(this));
+		subWidgets.main.theWidget->init_extend_specific_widgets(static_cast<AYF::IjvxMainWindowControl*>(&theControl), static_cast<IjvxQtSpecificWidget_report*>(this));
 	}
 }
 
@@ -326,7 +326,7 @@ uMainWindow::finalize_widgets()
 void
 uMainWindow::postbootup_widgets()
 {
-	subWidgets.theSequencerWidget->set_control_ref(static_cast<IjvxMainWindowControl*>(&theControl), static_cast<IjvxQtSequencerWidget_report*>(this));
+	subWidgets.theSequencerWidget->set_control_ref(static_cast<AYF::IjvxMainWindowControl*>(&theControl), static_cast<IjvxQtSequencerWidget_report*>(this));
 	subWidgets.theSequencerWidget->update_window_rebuild();
 
 	if (theHostFeatures.viewerUpdateAlways)

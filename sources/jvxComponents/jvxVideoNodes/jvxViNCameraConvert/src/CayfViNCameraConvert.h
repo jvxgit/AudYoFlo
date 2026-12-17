@@ -3,7 +3,7 @@
 
 #include "pcg_exports_node.h"
 
-class CayfViNCameraConvert: public CjvxVideoNodeTpl<CjvxBareNode1ioRearrange>, public genCameraConvert_node
+class CayfViNCameraConvert: public AYF::CjvxVideoNodeTpl<AYF::CjvxBareNode1ioRearrange>, public genCameraConvert_node
 {
 	struct
 	{

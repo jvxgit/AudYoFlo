@@ -15,11 +15,11 @@ JVX_THREAD_ENTRY_FUNCTION(theThreadEntry, param)
 }
 
 CjvxEStandalone::CjvxEStandalone(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
-	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_EVENTLOOP);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxEventLoopObject*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxEventLoopObject*>(this));
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	JVX_INITIALIZE_MUTEX(safeAccessQueues);
 	JVX_INITIALIZE_RW_MUTEX(safeAccessThreadId);
 	unique_id = 1; // Definitely larger than 0!
@@ -33,7 +33,7 @@ CjvxEStandalone::~CjvxEStandalone()
 
 jvxErrorType 
 CjvxEStandalone::initialize(
-	IjvxHiddenInterface* theHost,
+	AYF::IjvxHiddenInterface* theHost,
 	jvxSize maxNum_lowprioqueue,
 	jvxSize maxNum_highprioqueue,
 	jvxSize maxNum_timerqueue,
@@ -41,15 +41,15 @@ CjvxEStandalone::initialize(
 {
 	jvxErrorType res = JVX_NO_ERROR;
 
-	res = CjvxObject::_initialize(theHost);
+	res = AYF::CjvxObject::_initialize(theHost);
 	if (res != JVX_NO_ERROR)
 		return res;
 	
 	maxTimerWait = maxNumberWait_msec; // 1sec
-	res = CjvxObject::_select();
+	res = AYF::CjvxObject::_select();
 	if (res != JVX_NO_ERROR)
 		return res;
-	res = CjvxObject::_activate();
+	res = AYF::CjvxObject::_activate();
 	return res;
 }
 
@@ -57,10 +57,10 @@ jvxErrorType
 CjvxEStandalone::start()
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	res = CjvxObject::_prepare();
+	res = AYF::CjvxObject::_prepare();
 	if (res != JVX_NO_ERROR)
 		return res;
-	res = CjvxObject::_start();
+	res = AYF::CjvxObject::_start();
 	if (res != JVX_NO_ERROR)
 		return res;
 
@@ -120,12 +120,12 @@ CjvxEStandalone::event_schedule(TjvxEventLoopElement* newElm, jvxErrorType* res_
 	jvxTick tStampNow = JVX_GET_TICKCOUNT_US_GET_CURRENT(&myTimestamp);
 	TjvxEventLoopElementSync myBlockingStruct;
 
-	std::list<IjvxEventLoop_backend*>::iterator elmbe;
-	std::list<IjvxEventLoop_frontend*>::iterator elmfe;
+	std::list<AYF::IjvxEventLoop_backend*>::iterator elmbe;
+	std::list<AYF::IjvxEventLoop_frontend*>::iterator elmfe;
 
 	/*
-	(IjvxEventLoop_frontend* origin, jvxHandle* priv_fe,
-		IjvxEventLoop_backend* target, jvxHandle* priv_be,
+	(AYF::IjvxEventLoop_frontend* origin, jvxHandle* priv_fe,
+		AYF::IjvxEventLoop_backend* target, jvxHandle* priv_be,
 		jvxSize* message_id, jvxHandle* param, jvxSize paramType,
 		jvxSize event_type, jvxOneEventClass event_class,
 		jvxOneEventPriority event_priority,
@@ -397,7 +397,7 @@ CjvxEStandalone::event_schedule(TjvxEventLoopElement* newElm, jvxErrorType* res_
 
 jvxErrorType 
 CjvxEStandalone::event_clear(jvxSize event_id,
-	IjvxEventLoop_frontend* fe_filter, IjvxEventLoop_backend* be_filter)
+	AYF::IjvxEventLoop_frontend* fe_filter, AYF::IjvxEventLoop_backend* be_filter)
 {
 	jvxBool foundOne = false;
 
@@ -429,7 +429,7 @@ CjvxEStandalone::event_clear(jvxSize event_id,
 
 void
 CjvxEStandalone::removeAllEvents(std::list<TjvxEventLoopElement>& queue, jvxSize event_id,
-	IjvxEventLoop_frontend* fe_filter, IjvxEventLoop_backend* be_filter)
+	AYF::IjvxEventLoop_frontend* fe_filter, AYF::IjvxEventLoop_backend* be_filter)
 {
 	while (1)
 	{
@@ -526,8 +526,8 @@ CjvxEStandalone::stop()
 #endif
 			JVX_TERMINATE_THREAD(inThread.theThreadHdl, -1);
 		}
-		CjvxObject::_stop();
-		CjvxObject::_postprocess();
+		AYF::CjvxObject::_stop();
+		AYF::CjvxObject::_postprocess();
 
 		// Clear the blacklists
 		lstBlockedFrontends.clear();
@@ -551,8 +551,8 @@ CjvxEStandalone::wait_stop(jvxSize timeout_msec)
 #endif
 			JVX_TERMINATE_THREAD(inThread.theThreadHdl, -1);
 		}
-		CjvxObject::_stop();
-		CjvxObject::_postprocess();
+		AYF::CjvxObject::_stop();
+		AYF::CjvxObject::_postprocess();
 
 		// Clear the blacklists
 		lstBlockedFrontends.clear();
@@ -574,9 +574,9 @@ CjvxEStandalone::terminate()
 	if (_common_set_min.theState == JVX_STATE_ACTIVE)
 	{
 		jvxErrorType res = JVX_NO_ERROR;
-		res = CjvxObject::_deactivate();
-		res = CjvxObject::_unselect();
-		res = CjvxObject::_terminate();
+		res = AYF::CjvxObject::_deactivate();
+		res = AYF::CjvxObject::_unselect();
+		res = AYF::CjvxObject::_terminate();
 		_common_set_min.theHostRef = NULL;
 
 		maxTimerWait = JVX_SIZE_UNSELECTED; // 1sec
@@ -984,11 +984,11 @@ CjvxEStandalone::deleteMessageContent(jvxHandle** ptr, jvxSize paramType, jvxSiz
 }
 
 jvxErrorType
-CjvxEStandalone::frontend_block(IjvxEventLoop_frontend* fe_filter)
+CjvxEStandalone::frontend_block(AYF::IjvxEventLoop_frontend* fe_filter)
 {
 	if (JVX_GET_CURRENT_THREAD_ID() == this->inThread.theThreadId)
 	{
-		std::list<IjvxEventLoop_frontend*>::iterator elm = lstBlockedFrontends.begin();
+		std::list<AYF::IjvxEventLoop_frontend*>::iterator elm = lstBlockedFrontends.begin();
 		elm = std::find(lstBlockedFrontends.begin(), lstBlockedFrontends.end(), fe_filter);
 		if (elm == lstBlockedFrontends.end())
 		{
@@ -1005,11 +1005,11 @@ CjvxEStandalone::frontend_block(IjvxEventLoop_frontend* fe_filter)
 }
 
 jvxErrorType 
-CjvxEStandalone::frontend_unblock(IjvxEventLoop_frontend* fe_filter)
+CjvxEStandalone::frontend_unblock(AYF::IjvxEventLoop_frontend* fe_filter)
 {
 	if (JVX_GET_CURRENT_THREAD_ID() == this->inThread.theThreadId)
 	{
-		std::list<IjvxEventLoop_frontend*>::iterator elm = lstBlockedFrontends.begin();
+		std::list<AYF::IjvxEventLoop_frontend*>::iterator elm = lstBlockedFrontends.begin();
 		elm = std::find(lstBlockedFrontends.begin(), lstBlockedFrontends.end(), fe_filter);
 		if (elm == lstBlockedFrontends.end())
 		{
@@ -1026,11 +1026,11 @@ CjvxEStandalone::frontend_unblock(IjvxEventLoop_frontend* fe_filter)
 }
 
 jvxErrorType
-CjvxEStandalone::backend_block(IjvxEventLoop_backend* be_filter)
+CjvxEStandalone::backend_block(AYF::IjvxEventLoop_backend* be_filter)
 {
 	if (JVX_GET_CURRENT_THREAD_ID() == this->inThread.theThreadId)
 	{
-		std::list<IjvxEventLoop_backend*>::iterator elm = lstBlockedBackends.begin();
+		std::list<AYF::IjvxEventLoop_backend*>::iterator elm = lstBlockedBackends.begin();
 		elm = std::find(lstBlockedBackends.begin(), lstBlockedBackends.end(), be_filter);
 		if (elm == lstBlockedBackends.end())
 		{
@@ -1047,11 +1047,11 @@ CjvxEStandalone::backend_block(IjvxEventLoop_backend* be_filter)
 }
 
 jvxErrorType
-CjvxEStandalone::backend_unblock(IjvxEventLoop_backend* be_filter)
+CjvxEStandalone::backend_unblock(AYF::IjvxEventLoop_backend* be_filter)
 {
 	if (JVX_GET_CURRENT_THREAD_ID() == this->inThread.theThreadId)
 	{
-		std::list<IjvxEventLoop_backend*>::iterator elm = lstBlockedBackends.begin();
+		std::list<AYF::IjvxEventLoop_backend*>::iterator elm = lstBlockedBackends.begin();
 		elm = std::find(lstBlockedBackends.begin(), lstBlockedBackends.end(), be_filter);
 		if (elm == lstBlockedBackends.end())
 		{

@@ -20,11 +20,13 @@
 #define JVX_NODE_TYPE_SPECIFIER_DESCRIPTOR "signal_processing_node/audio_node"
 #endif
 
-class CjvxNodeBaseNio : public IjvxNode, public CjvxObject,
-	public IjvxProperties, public CjvxProperties,
-	public IjvxSequencerControl, public CjvxSequencerControl,
-	public IjvxConnectorFactory, public CjvxConnectorFactory,
-	public IjvxConfiguration, 
+namespace AYF {
+
+class CjvxNodeBaseNio : public AYF::IjvxNode, public CjvxObject,
+	public AYF::IjvxProperties, public CjvxProperties,
+	public AYF::IjvxSequencerControl, public CjvxSequencerControl,
+	public AYF::IjvxConnectorFactory, public CjvxConnectorFactory,
+	public AYF::IjvxConfiguration, 
 	public CjvxNode_genpcg
 {
 protected:
@@ -32,8 +34,8 @@ protected:
 public:
 	JVX_CALLINGCONVENTION CjvxNodeBaseNio(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 	{
-		_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
-		_common_set.thisisme = static_cast<IjvxObject*>(this);
+		_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxNode*>(this));
+		_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	};
 
 
@@ -62,15 +64,15 @@ public:
 #include "codeFragments/simplify/jvxConnectorFactory_simplify.h"
 
 	// ===================================================================================================
-	// Interface IjvxConfiguration
+	// Interface AYF::IjvxConfiguration
 	// ===================================================================================================
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(IjvxConfigProcessor* processor,
+	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, jvxFlagTag flagtag,
 		const char* filename,
 		jvxInt32 lineno, jvxConfigurationPurpose = JVX_CONFIGURATION_PURPOSE_CONFIG_ON_SYSTEM_STARTSTOP)override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(IjvxConfigProcessor* processor,
+	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections, jvxFlagTag flagtag, jvxConfigurationPurpose = JVX_CONFIGURATION_PURPOSE_CONFIG_ON_SYSTEM_STARTSTOP)override;
 
 	// ===================================================================================================
@@ -86,4 +88,6 @@ public:
 };
 
 
+
+} // namespace AYF
 #endif

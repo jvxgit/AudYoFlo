@@ -23,7 +23,7 @@ jvxIosCppHost::bootup_specific()
     //=================================================================
     // Add the configuration lines here
     //=================================================================
-    IjvxConfigurationLine* theConfigLines = NULL;
+    AYF::IjvxConfigurationLine* theConfigLines = NULL;
     
     res = theSystemRefs.hHost->request_hidden_interface(JVX_INTERFACE_CONFIGURATIONLINE, reinterpret_cast<jvxHandle**>(&theConfigLines));
     if((res == JVX_NO_ERROR) && theConfigLines)
@@ -47,7 +47,7 @@ jvxIosCppHost::bootup_specific()
     //=================================================================
     // Add the types to be handled by host
     //=================================================================
-    IjvxHostTypeHandler* theTypeHandler = NULL;
+    AYF::IjvxHostTypeHandler* theTypeHandler = NULL;
     res = theSystemRefs.hHost->request_hidden_interface(JVX_INTERFACE_HOSTTYPEHANDLER, reinterpret_cast<jvxHandle**>(&theTypeHandler));
     if((res == JVX_NO_ERROR) && theTypeHandler)
     {
@@ -129,7 +129,7 @@ jvxIosCppHost::shutdown_specific()
     //=================================================================
     // Remove the types to be handled by host
     //=================================================================
-    IjvxHostTypeHandler* theTypeHandler = NULL;
+    AYF::IjvxHostTypeHandler* theTypeHandler = NULL;
     res = theSystemRefs.hHost->request_hidden_interface(JVX_INTERFACE_HOSTTYPEHANDLER, reinterpret_cast<jvxHandle**>(&theTypeHandler));
     if((res == JVX_NO_ERROR) && theTypeHandler)
     {
@@ -141,7 +141,7 @@ jvxIosCppHost::shutdown_specific()
     //=================================================================
     // Remove the configuration lines
     //=================================================================
-    IjvxConfigurationLine* theConfigLines = NULL;
+    AYF::IjvxConfigurationLine* theConfigLines = NULL;
     
     res = theSystemRefs.hHost->request_hidden_interface(JVX_INTERFACE_CONFIGURATIONLINE, reinterpret_cast<jvxHandle**>(&theConfigLines));
     if((res == JVX_NO_ERROR) && theConfigLines)
@@ -159,7 +159,7 @@ jvxIosCppHost::bootup_finalize_specific()
 {
     jvxState stat = JVX_STATE_NONE;
     jvxErrorType res = JVX_NO_ERROR;
-    IjvxObject* theObject = NULL;
+    AYF::IjvxObject* theObject = NULL;
     jvxString* fldStr = NULL;
     jvxSize num = 0;
     int foundComp = -1;
@@ -247,7 +247,7 @@ jvxIosCppHost::prepare_shutdown_specific()
 void
 jvxIosCppHost::addDefaultSequence(bool	onlyIfNoSequence)
 {
-    IjvxSequencer* sequencer = NULL;
+    AYF::IjvxSequencer* sequencer = NULL;
     jvxErrorType res = JVX_NO_ERROR;
     jvxSize numSeq = 0;
     jvxSize numStepsRun = 0;
@@ -403,7 +403,7 @@ jvxIosCppHost::deactivateDefaultAlgorithm()
 void
 jvxIosCppHost::removeAllSequencer()
 {
-    IjvxSequencer* sequencer = NULL;
+    AYF::IjvxSequencer* sequencer = NULL;
     jvxErrorType res = JVX_NO_ERROR;
     
     // If so, go ahead

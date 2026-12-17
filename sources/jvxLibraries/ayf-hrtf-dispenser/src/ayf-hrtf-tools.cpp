@@ -1,39 +1,39 @@
 #include "ayf-hrtf-tools.h"
 
 void
-CayfConnectToHrtfDispenser::try_obtain_reference_hrtfdispenser(IjvxToolsHost* tHost, std::function<void(IjvxPropertyExtenderHrtfDispenser* pExt)> onPropObtained)
+CayfConnectToHrtfDispenser::try_obtain_reference_hrtfdispenser(AYF::IjvxToolsHost* tHost, std::function<void(AYF::IjvxPropertyExtenderHrtfDispenser* pExt)> onPropObtained)
 {
 	if (propExtProvide == nullptr)
 	{
-		ptrNode = reqRefTool<IjvxNode>(tHost, tpNode, 0, nullptr, JVX_STATE_ACTIVE);
+		ptrNode = reqRefTool<AYF::IjvxNode>(tHost, tpNode, 0, nullptr, JVX_STATE_ACTIVE);
 		if (ptrNode.objPtr)
 		{
-			IjvxPropertyExtender* propExt = nullptr;
+			AYF::IjvxPropertyExtender* propExt = nullptr;
 			jvxApiString astr;
 			ptrNode.objPtr->descriptor(nullptr, &astr); // <- get the subtype component descriptor
 			if (astr.std_str() == "custom_node/hrtf_dispenser_node")
 			{
-				IjvxProperties* props = reqInterfaceObj<IjvxProperties>(ptrNode.objPtr);
+				AYF::IjvxProperties* props = reqInterfaceObj<AYF::IjvxProperties>(ptrNode.objPtr);
 				if (props)
 				{
-					jvx::propertyRawPointerType::CjvxRawPointerTypeExternalPointer<IjvxPropertyExtender> rPtr(&propExt);
+					jvx::propertyRawPointerType::CjvxRawPointerTypeExternalPointer<AYF::IjvxPropertyExtender> rPtr(&propExt);
 					jvxErrorType resL = props->get_property(lval<jvxCallManagerProperties>(jvxCallManagerProperties()),
 						rPtr, jPAD("/ext/ex_interface"), jPD(true));
 					if (propExt)
 					{
 						// Here we obtain the property extender interface and the extender chain control interface
-						propExtProvide = castPropIfExtender< IjvxPropertyExtenderHrtfDispenser>(propExt);
+						propExtProvide = castPropIfExtender< AYF::IjvxPropertyExtenderHrtfDispenser>(propExt);
 
 						if (propExtProvide && onPropObtained)
 						{
 							onPropObtained(propExtProvide);							
 						}
 					}
-					retInterfaceObj<IjvxProperties>(ptrNode.objPtr, props);
+					retInterfaceObj<AYF::IjvxProperties>(ptrNode.objPtr, props);
 					props = nullptr;
 				}
 			}
-			retRefTool<IjvxNode>(tHost, ptrNode, tpNode.tp);
+			retRefTool<AYF::IjvxNode>(tHost, ptrNode, tpNode.tp);
 		}
 	}
 }

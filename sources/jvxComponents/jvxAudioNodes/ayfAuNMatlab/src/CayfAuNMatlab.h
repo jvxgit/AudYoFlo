@@ -18,10 +18,10 @@
 
 #ifdef JVX_ZEROCOPY_BASE_CLASS
 #include "jvxNodes/CjvxBareNode1io.h"
-#define JVX_LOCAL_BASE_CLASS CjvxBareNode1io
+#define JVX_LOCAL_BASE_CLASS AYF::CjvxBareNode1io
 #else
 #include "jvxNodes/CjvxBareNode1ioRearrange.h"
-#define JVX_LOCAL_BASE_CLASS CjvxBareNode1ioRearrange
+#define JVX_LOCAL_BASE_CLASS AYF::CjvxBareNode1ioRearrange
 #endif
 // #include "jvxAudioNodes/CjvxAudioNode.h"
 
@@ -61,19 +61,19 @@ public:
 		jvxErrorType transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHandle* data JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))override;
 
 		virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan,
-			IjvxConfigProcessor* processor,
+			AYF::IjvxConfigProcessor* processor,
 			jvxHandle* sectionToContainAllSubsectionsForMe,
 			const char* filename,
 			jvxInt32 lineno)override;
 
 		virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan,
-			IjvxConfigProcessor* processor,
+			AYF::IjvxConfigProcessor* processor,
 			jvxHandle* sectionWhereToAddAllSubsections)override;
 
 		// =======================================================================================
 #ifdef JVX_EXTERNAL_CALL_ENABLED
 
-		virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* theOwner)override;
+		virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* theOwner)override;
 		virtual jvxErrorType JVX_CALLINGCONVENTION unselect()override;
 		virtual jvxErrorType JVX_CALLINGCONVENTION prepare()override;
 		virtual jvxErrorType JVX_CALLINGCONVENTION postprocess()override;
@@ -110,16 +110,16 @@ public:
 		virtual jvxErrorType JVX_CALLINGCONVENTION process_st(jvxLinkDataDescriptor* theData, jvxSize idx_sender_to_receiver, jvxSize idx_receiver_to_sender)override;
 
 
-		virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+		virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 			jvxHandle* sectionToContainAllSubsectionsForMe,
 			const char* filename = "", jvxInt32 lineno = -1) override;
 		virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callConf,
-			IjvxConfigProcessor* processor,
+			AYF::IjvxConfigProcessor* processor,
 			jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	#ifdef JVX_EXTERNAL_CALL_ENABLED
 
-		virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* theOwner)override;
+		virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* theOwner)override;
 		virtual jvxErrorType JVX_CALLINGCONVENTION unselect()override;
 		virtual jvxErrorType JVX_CALLINGCONVENTION prepare()override;
 		virtual jvxErrorType JVX_CALLINGCONVENTION postprocess()override;

@@ -35,14 +35,14 @@ jvxLibHost::request_command_fwd(const CjvxReportCommandRequest& request, jvxBool
 		jvxReportCommandBroadcastType broadcastType = request.broadcast();
 		jvxComponentIdentification cp;
 		jvxCBitField prio = 0;
-		IjvxObject* theObj = NULL;
-		IjvxInterfaceFactory* theFac = NULL;
+		AYF::IjvxObject* theObj = NULL;
+		AYF::IjvxInterfaceFactory* theFac = NULL;
 		jvxComponentIdentification cpId = request.origin();
 		jvxSize schedId = JVX_SIZE_UNSELECTED;
 		jvxErrorType resL = JVX_NO_ERROR;
-		IjvxDataConnections* theDataConnections = NULL;
-		IjvxDataConnectionProcess* theRef = NULL;
-		IjvxConnectionMaster* theMas = NULL;
+		AYF::IjvxDataConnections* theDataConnections = NULL;
+		AYF::IjvxDataConnectionProcess* theRef = NULL;
+		AYF::IjvxConnectionMaster* theMas = NULL;
 		JVX_CONNECTION_FEEDBACK_TYPE_DEFINE(fdb);
 		jvxBool testOk = false;
 
@@ -95,7 +95,7 @@ jvxLibHost::request_command_fwd(const CjvxReportCommandRequest& request, jvxBool
 							theObj->interface_factory(&theFac);
 							if (theFac)
 							{
-								IjvxSchedule* theSchedule = NULL;
+								AYF::IjvxSchedule* theSchedule = NULL;
 								theFac->request_hidden_interface(JVX_INTERFACE_SCHEDULE, reinterpret_cast<jvxHandle**>(&theSchedule));
 								if (theSchedule)
 								{
@@ -198,11 +198,11 @@ jvxErrorType
 jvxLibHost::request_test_chain(const CjvxReportCommandRequest_uid& req)
 {
 	jvxErrorType res = JVX_ERROR_NOT_READY;
-	IjvxDataConnections* theDataConnections = NULL;
+	AYF::IjvxDataConnections* theDataConnections = NULL;
 	if (involvedComponents.theHost.hFHost)
 	{
 		res = JVX_NO_ERROR;
-		theDataConnections = reqInterfaceObj<IjvxDataConnections>(involvedComponents.theHost.hFHost);
+		theDataConnections = reqInterfaceObj<AYF::IjvxDataConnections>(involvedComponents.theHost.hFHost);
 		if (theDataConnections)
 		{
 			jvxSize num = 0;
@@ -210,7 +210,7 @@ jvxLibHost::request_test_chain(const CjvxReportCommandRequest_uid& req)
 			req.uid(&uId);
 
 			res = theDataConnections->add_process_test(uId, &num, req.immediate());
-			retInterfaceObj<IjvxDataConnections>(involvedComponents.theHost.hFHost, theDataConnections);
+			retInterfaceObj<AYF::IjvxDataConnections>(involvedComponents.theHost.hFHost, theDataConnections);
 		}
 	}
 	return res;

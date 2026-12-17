@@ -3,13 +3,15 @@
 #include "jvxGenericConnectionTechnologies/CjvxGenericConnectionTechnology.h"
 #include "jvxGenericRs232Technologies/CjvxGenericRs232Device.h"
 
+namespace AYF {
+
 CjvxGenericConnectionTechnology::CjvxGenericConnectionTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	CjvxTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
 {
-	JVX_DECLARE_OBJECT_REFERENCES(tpComp, IjvxTechnology);
+	JVX_DECLARE_OBJECT_REFERENCES(tpComp, AYF::IjvxTechnology);
 	/*
 	_common_set.theComponentType.unselected(JVX_COMPONENT_UNKNOWN);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxTechnology*>(this));
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxTechnology*>(this));
 	JVX_OBJECT_ASSIGN_BASIC_REFERENCES
 	*/
 }
@@ -31,7 +33,7 @@ CjvxGenericConnectionTechnology::activate()
 
 		// Whatever to be done for initialization
 		oneDeviceWrapper elm;
-		elm.hdlDev= static_cast<IjvxDevice*>(newDevice);
+		elm.hdlDev= static_cast<AYF::IjvxDevice*>(newDevice);
 
 		_common_tech_set.lstDevices.push_back(elm);
 #else
@@ -78,7 +80,7 @@ CjvxGenericConnectionTechnology::activate()
 									newDevice->setParent(this);
 
 									oneDeviceWrapper elm;
-									elm.hdlDev = static_cast<IjvxDevice*>(newDevice);
+									elm.hdlDev = static_cast<AYF::IjvxDevice*>(newDevice);
 									_common_tech_set.lstDevices.push_back(elm);
 								}
 							}
@@ -109,7 +111,7 @@ CjvxGenericConnectionTechnology::deactivate()
 		auto elm = _common_tech_set.lstDevices.begin();
 		for (; elm != _common_tech_set.lstDevices.end(); elm++)
 		{
-			IjvxDevice* theDevice = elm->hdlDev;
+			AYF::IjvxDevice* theDevice = elm->hdlDev;
 			theDevice->terminate();
 			delete(theDevice);
 		}
@@ -133,4 +135,6 @@ CjvxGenericConnectionTechnology::deactivate()
 
 	return(res);
 }
+
+} // namespace AYF
 

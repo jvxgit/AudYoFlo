@@ -229,8 +229,8 @@ uMainWindow::pushed_Enhance()
 void 
 uMainWindow::timeout_rtViewer()
 {
-	IjvxProperties* theProps = NULL;
-	IjvxObject* theObj = NULL;
+	AYF::IjvxProperties* theProps = NULL;
+	AYF::IjvxObject* theObj = NULL;
 	jvxData container[JVX_STANDALONE_HOST_NUMBER_INPUT_CHANNELS];
 	jvxBool isValid = false;
 	jvxData level_dB;
@@ -318,8 +318,8 @@ uMainWindow::timeout_rtPlot()
 void 
 uMainWindow::newValue_level()
 {
-	IjvxProperties* theProps = NULL;
-	IjvxObject* theObj = NULL;
+	AYF::IjvxProperties* theProps = NULL;
+	AYF::IjvxObject* theObj = NULL;
 	jvxData container[JVX_STANDALONE_HOST_NUMBER_INPUT_CHANNELS];
 	jvxBool isValid = false;
 	std::string txt;
@@ -413,8 +413,8 @@ uMainWindow::toggled_mute()
 		}
 	}
 	
-	IjvxProperties* theProps = NULL;
-	IjvxObject* theObj = NULL;
+	AYF::IjvxProperties* theProps = NULL;
+	AYF::IjvxObject* theObj = NULL;
 	jvxData container[JVX_STANDALONE_HOST_NUMBER_INPUT_CHANNELS];
 	jvxBool isValid = false;
 	std::string txt;

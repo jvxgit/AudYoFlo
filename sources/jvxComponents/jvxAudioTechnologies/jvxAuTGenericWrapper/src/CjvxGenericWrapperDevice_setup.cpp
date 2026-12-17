@@ -11,7 +11,7 @@ CjvxGenericWrapperDevice::updateSWSamplerateAndBuffersize_nolock(jvxLinkDataDesc
 	jvxInt32 delta = JVX_MAX_INT_32_INT32;
 	jvxData relation = 1.0;
 	jvxBool mayFindValidSetup = false;
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<IjvxObject*>(this));
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<AYF::IjvxObject*>(this));
 	JVX_CONNECTION_FEEDBACK_ON_ENTER_LINKDATA_TEXT_I(fdb, fromDevice);
 
 	// Force to use the provided parameters

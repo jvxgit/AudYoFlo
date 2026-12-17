@@ -9,16 +9,16 @@
 #define JVX_UPDATE_UI_ELEMENTS 0
 #define JVX_UPDATE_STATUS_SEQUENCER 1
 
-class jvx_sequencer_widget: public QWidget, public IjvxQtSequencerWidget, public Ui::Form_sequence_editor, public IjvxSequencer_report
+class jvx_sequencer_widget: public QWidget, public IjvxQtSequencerWidget, public Ui::Form_sequence_editor, public AYF::IjvxSequencer_report
 {
 protected:
 
-	IjvxHost* theHostRef;
-	IjvxQtSpecificWidget_report* theBwdRef;
-	IjvxSequencer* theSequencer;
-	IjvxReport* theReport;
+	AYF::IjvxHost* theHostRef;
+	AYF::IjvxQtSpecificWidget_report* theBwdRef;
+	AYF::IjvxSequencer* theSequencer;
+	AYF::IjvxReport* theReport;
 
-	IjvxMainWindowControl* theControl;
+	AYF::IjvxMainWindowControl* theControl;
 	IjvxQtSequencerWidget_report* theSeqRep;
 
 	struct
@@ -89,7 +89,7 @@ public:
 	QSize sizeHint() const override;
 	QSize minimumSizeHint() const override;
 
-	virtual void init(IjvxHost* theHost, jvxCBitField mode = 0, jvxHandle* specPtr = NULL, IjvxQtSpecificWidget_report* bwd = NULL) override;
+	virtual void init(AYF::IjvxHost* theHost, jvxCBitField mode = 0, jvxHandle* specPtr = NULL, AYF::IjvxQtSpecificWidget_report* bwd = NULL) override;
 	virtual void getMyQWidget(QWidget** retWidget, jvxSize id = 0) override;
 	virtual void terminate()override;
 	virtual void activate() override;
@@ -100,7 +100,7 @@ public:
 	virtual void update_window_periodic() override;
 
 	virtual void update_window_rebuild() override;
-	virtual void set_control_ref(IjvxMainWindowControl* cntrl, IjvxQtSequencerWidget_report* seqRep)override;
+	virtual void set_control_ref(AYF::IjvxMainWindowControl* cntrl, IjvxQtSequencerWidget_report* seqRep)override;
 	virtual void unset_control_ref() override;
 	virtual jvxErrorType control_start_process(jvxSize period_msec, jvxSize granularity_state_report) override;
 	virtual jvxErrorType control_stop_process() override;
@@ -132,8 +132,8 @@ public:
 
 	void updateStateSequencer_outThread(jvxCBitField event_mask, jvxSize sequenceId, jvxSize stepId, jvxSequencerQueueType queuetp);
 
-	void getReferenceComponentType(jvxComponentIdentification tp, IjvxObject*& theObj, bool isStandardCommand);
-	void returnReferenceComponentType(jvxComponentIdentification tp, IjvxObject* theObj, bool isStandardCommand);
+	void getReferenceComponentType(jvxComponentIdentification tp, AYF::IjvxObject*& theObj, bool isStandardCommand);
+	void returnReferenceComponentType(jvxComponentIdentification tp, AYF::IjvxObject* theObj, bool isStandardCommand);
 	//void listComponentsInComboBox(bool isStandardCommand);
 	void listConditionsInComboBox(jvxComponentIdentification tp, jvxBool& allowApply);
 	void listCommandsInComboBox(jvxComponentIdentification tp, jvxBool& allowApply);

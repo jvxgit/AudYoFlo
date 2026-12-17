@@ -10,7 +10,7 @@
 
 extern "C"
 {
-	void jvx_command_line_specify(IjvxCommandLine* cmdLine)
+	void jvx_command_line_specify(AYF::IjvxCommandLine* cmdLine)
 	{
 		jvxErrorType resL;
 		if (cmdLine)
@@ -19,7 +19,7 @@ extern "C"
 		}
 	}
 
-	void jvx_command_line_read(IjvxCommandLine* cmdLine)
+	void jvx_command_line_read(AYF::IjvxCommandLine* cmdLine)
 	{
 		jvxApiString opt_text;
 		jvxErrorType resL;

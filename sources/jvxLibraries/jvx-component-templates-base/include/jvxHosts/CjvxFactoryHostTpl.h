@@ -15,9 +15,8 @@
 #include "jvxHosts/CjvxInterfaceHostTpl.h"
 #include "jvx-helpers.h"
 
-#ifdef JVX_PROJECT_NAMESPACE
-namespace JVX_PROJECT_NAMESPACE {
-#endif
+
+namespace AYF {
 
 template <class T>
 class CjvxFactoryHostTpl : public T
@@ -37,7 +36,7 @@ protected:
 	typedef struct
 	{
 		std::string selector;
-		IjvxConfigurationExtender_report* ref;
+		AYF::IjvxConfigurationExtender_report* ref;
 	} oneExternalConfigHook;
 
 	std::vector<oneExternalConfigEntry> externalConfigEntries;
@@ -52,7 +51,7 @@ public:
 		myUniqueId = 1;
 
 		// Attach cross link to initialize CjvxHostInteraction
-		CjvxHostInteraction::hostRefPass = static_cast<IjvxHiddenInterface*>(this);
+		CjvxHostInteraction::hostRefPass = static_cast<AYF::IjvxHiddenInterface*>(this);
 	};
 
 	virtual JVX_CALLINGCONVENTION ~CjvxFactoryHostTpl()
@@ -60,9 +59,9 @@ public:
 	};
 
 	// ===================================================================================================
-	// Interface <IjvxStateMachine>
+	// Interface <AYF::IjvxStateMachine>
 	// ===================================================================================================
-	jvxErrorType initialize(IjvxHiddenInterface* theOtherHost) override
+	jvxErrorType initialize(AYF::IjvxHiddenInterface* theOtherHost) override
 	{
 		jvxErrorType res = T::_initialize(theOtherHost);
 		if (res == JVX_NO_ERROR)
@@ -73,7 +72,7 @@ public:
 		return(res);
 	};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* theOwner) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* theOwner) override
 	{
 		jvxErrorType res = T::_select(theOwner);
 		if (res == JVX_NO_ERROR)
@@ -90,7 +89,7 @@ public:
 		jvxErrorType res = JVX_NO_ERROR;
 		jvxSize i;
 
-		T::_common_set_min.theHostRef = static_cast<IjvxHiddenInterface*>(this);
+		T::_common_set_min.theHostRef = static_cast<AYF::IjvxHiddenInterface*>(this);
 		res = T::_activate_no_text_log();
 		if (res == JVX_NO_ERROR)
 		{
@@ -138,7 +137,7 @@ public:
 					std::cout << " --> Log output cout = " << CjvxHost_genpcg::properties_selected.textLog_dbgCout.value << std::endl;
 
 					T::embLog.jvxrtst_bkp.theTextLogger_hdl->initialize(
-						static_cast<IjvxHiddenInterface*>(this),
+						static_cast<AYF::IjvxHiddenInterface*>(this),
 						CjvxHost_genpcg::properties_selected.textLog_filename.value.c_str(),
 						CjvxHost_genpcg::properties_selected.textLog_sizeInternBufferFile.value,
 						CjvxHost_genpcg::properties_selected.textLog_sizeTransferFile.value,
@@ -249,13 +248,13 @@ public:
 		return JVX_NO_ERROR;
 	};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION owner(IjvxObject** dependsOn) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION owner(AYF::IjvxObject** dependsOn) override
 	{
 		return T::_owner(dependsOn);
 	}
 
 	// ===================================================================================================
-	// Interface <IjvxToolsHost>
+	// Interface <AYF::IjvxToolsHost>
 	// ===================================================================================================
 	jvxErrorType number_tools(const jvxComponentIdentification& tp, jvxSize* num)override
 	{
@@ -267,8 +266,8 @@ public:
 		return T::_identification_tool(tp, idx, description, descriptor, mulInst);
 	};
 
-	jvxErrorType reference_tool(const jvxComponentIdentification& tp, IjvxObject** theObject, jvxSize filter_id, const char* filter_descriptor,
-		jvxBitField filter_stateMask = (jvxBitField)JVX_STATE_DONTCARE, IjvxReferenceSelector* decider = nullptr) override
+	jvxErrorType reference_tool(const jvxComponentIdentification& tp, AYF::IjvxObject** theObject, jvxSize filter_id, const char* filter_descriptor,
+		jvxBitField filter_stateMask = (jvxBitField)JVX_STATE_DONTCARE, AYF::IjvxReferenceSelector* decider = nullptr) override
 	{
 		// If there is a filter, deactivate id return
 		if (filter_descriptor)
@@ -281,7 +280,7 @@ public:
 			decider);
 	};
 
-	jvxErrorType return_reference_tool(const jvxComponentIdentification& tp, IjvxObject* theObject) override
+	jvxErrorType return_reference_tool(const jvxComponentIdentification& tp, AYF::IjvxObject* theObject) override
 	{
 		jvxErrorType res = JVX_ERROR_ELEMENT_NOT_FOUND;
 		jvxSize i;
@@ -295,26 +294,26 @@ public:
 		return T::_return_reference_tool(tp, theObject);
 	}
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION instance_tool(jvxComponentType tp, IjvxObject** theObject, jvxSize filter_id, const char* filter_descriptor) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION instance_tool(jvxComponentType tp, AYF::IjvxObject** theObject, jvxSize filter_id, const char* filter_descriptor) override
 	{
 		return T::_instance_tool(tp, theObject, filter_id, filter_descriptor);
 	};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION return_instance_tool(jvxComponentType tp, IjvxObject* theObject, jvxSize filter_id, const char* filter_descriptor) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION return_instance_tool(jvxComponentType tp, AYF::IjvxObject* theObject, jvxSize filter_id, const char* filter_descriptor) override
 	{
 		return T::_return_instance_tool(tp, theObject, filter_id, filter_descriptor);
 	};
 
 
 	// ===================================================================================================
-	// Interface <IjvxConfiguration>
+	// Interface <AYF::IjvxConfiguration>
 	// ===================================================================================================
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename = "", jvxInt32 lineno = -1)override
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename = "", jvxInt32 lineno = -1)override
 	{
 		jvxConfigData* datTmp = NULL, * datTmpLoc = NULL, * datTmpOut = NULL;
 		jvxApiValueList datLst;
-		IjvxConfiguration* config_local = NULL;
+		AYF::IjvxConfiguration* config_local = NULL;
 		jvxErrorType res = JVX_NO_ERROR;
 		jvxSize targetStateIdx = 0;
 		jvxApiString fldStr;
@@ -425,12 +424,12 @@ public:
 	};
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)override
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)override
 	{
 		jvxSize i, j, k, h;
 		jvxConfigData* datTmp = NULL;
 		jvxConfigData* datTmp_add = NULL;
-		IjvxConfiguration* config_local = NULL;
+		AYF::IjvxConfiguration* config_local = NULL;
 		jvxApiString fldStr;
 		jvxBool errorDetected = false;
 		std::string entry;
@@ -512,7 +511,7 @@ public:
 
 
 	// ===================================================================================================
-	// Interface <IjvxConfigurationExtender>
+	// Interface <AYF::IjvxConfigurationExtender>
 	// ===================================================================================================
 	virtual jvxErrorType JVX_CALLINGCONVENTION clear_configuration_entries()override
 	{
@@ -699,7 +698,7 @@ public:
 		return(res);
 	};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION register_extension(IjvxConfigurationExtender_report* bwd, const char* sectionName)override
+	virtual jvxErrorType JVX_CALLINGCONVENTION register_extension(AYF::IjvxConfigurationExtender_report* bwd, const char* sectionName)override
 	{
 		std::string entryStr = sectionName;
 		auto elm = jvx_findItemSelectorInList<oneExternalConfigHook, std::string>(externalConfigHooks, entryStr);
@@ -731,4 +730,6 @@ public:
 #include "codeFragments/simplify/jvxInterfaceReference_simplify.h"
 };
 
+
+} // namespace AYF
 #endif

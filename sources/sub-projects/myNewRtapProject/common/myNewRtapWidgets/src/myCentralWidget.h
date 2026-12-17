@@ -22,7 +22,7 @@ class myCentralWidget: public JVX_MAINCENTRAL_CLASSNAME, public Ui::Form_myMainW
 {
 private:
 
-	IjvxAccessProperties* thePropRef;
+	AYF::IjvxAccessProperties* thePropRef;
 	Q_OBJECT
 
 public:
@@ -31,14 +31,14 @@ public:
 	~myCentralWidget(){};
 
 #ifdef JVX_COMPILE_REMOTE_CONTROL
-	virtual void init_submodule(IjvxFactoryHost* theHost) override;
+	virtual void init_submodule(AYF::IjvxFactoryHost* theHost) override;
 #else
-	virtual void init_submodule(IjvxHost* theHost) override;
+	virtual void init_submodule(AYF::IjvxHost* theHost) override;
 #endif
 
-	virtual void inform_active(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)override;
+	virtual void inform_active(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)override;
 
-	virtual void inform_inactive(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)override;
+	virtual void inform_inactive(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)override;
 
 	virtual void inform_sequencer_about_to_start()override;
 

@@ -22,7 +22,7 @@ CjvxAuCPcmEncoder::activate()
 	{
 		CjvxAudioCodec_genpcg::init_all();
 		CjvxAudioCodec_genpcg::allocate_all();
-		CjvxAudioCodec_genpcg::register_all(static_cast<CjvxProperties*>(this));
+		CjvxAudioCodec_genpcg::register_all(static_cast<AYF::CjvxProperties*>(this));
 		//CjvxAudioCodec_genpcg::general_init_all();
 	}
 	return res;
@@ -34,7 +34,7 @@ CjvxAuCPcmEncoder::deactivate()
 	jvxErrorType res = CjvxAudioEncoder::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
-		CjvxAudioCodec_genpcg::unregister_all(static_cast<CjvxProperties*>(this));
+		CjvxAudioCodec_genpcg::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		CjvxAudioCodec_genpcg::deallocate_all();
 	}
 	return res;

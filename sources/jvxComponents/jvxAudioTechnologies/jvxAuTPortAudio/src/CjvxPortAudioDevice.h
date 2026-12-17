@@ -15,7 +15,7 @@
 #include "pcg_exports_device.h"
 
 class CjvxPortAudioDevice: 
-	public CjvxAudioDevice,  
+	public AYF::CjvxAudioDevice,  
 	public genPortAudio_device
 {
 	/*
@@ -51,11 +51,11 @@ private:
 
 		struct
 		{
-			IjvxToolsHost* theToolsHost;
+			AYF::IjvxToolsHost* theToolsHost;
 			struct
 			{
-				IjvxObject* object;
-				IjvxThreadController* hdl;
+				AYF::IjvxObject* object;
+				AYF::IjvxThreadController* hdl;
 			} coreHdl;
 
 			jvxBool syncAudioThreadAssoc;
@@ -114,14 +114,14 @@ public:
 		const jvx::propertyDetail::CjvxTranferDetail& trans
 	)override;
 
-	// Interface IjvxConfiguration
+	// Interface AYF::IjvxConfiguration
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe,
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename = "", jvxInt32 lineno = -1)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)override;
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	// ===================================================================================
 	// New linkdata connection interface

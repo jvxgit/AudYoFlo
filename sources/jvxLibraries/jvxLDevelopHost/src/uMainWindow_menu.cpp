@@ -104,49 +104,49 @@ void
 uMainWindow::setup_ext_menu_system()
 {
 	theControl.register_functional_callback(JVX_MAINWINDOWCONTROLLER_REGISTER_MENU_ITEM_INT_VALUE,
-		static_cast<IjvxMainWindowController_report*>(this),
+		static_cast<AYF::IjvxMainWindowController_report*>(this),
 		reinterpret_cast<jvxHandle*>(this),
 		"Timeout Period Realtime Properties - properties [ms]",
 		&id_rtview_period_props_ms,
 		false, JVX_REGISTER_FUNCTION_MENU_SEPARATOR_IF_NOT_FIRST);
 
 	theControl.register_functional_callback(JVX_MAINWINDOWCONTROLLER_REGISTER_MENU_ITEM_INT_VALUE,
-		static_cast<IjvxMainWindowController_report*>(this),
+		static_cast<AYF::IjvxMainWindowController_report*>(this),
 		reinterpret_cast<jvxHandle*>(this),
 		"Timeout Period Realtime Properties - plots [ms]",
 		&id_rtview_period_plots_ms,
 		false, JVX_REGISTER_FUNCTION_MENU_NO_SEPARATOR);
 
 	theControl.register_functional_callback(JVX_MAINWINDOWCONTROLLER_REGISTER_MENU_ITEM_INT_VALUE,
-		static_cast<IjvxMainWindowController_report*>(this),
+		static_cast<AYF::IjvxMainWindowController_report*>(this),
 		reinterpret_cast<jvxHandle*>(this),
 		"Timeout Period Sequencer [ms]",
 		&id_period_seq_ms,
 		false, JVX_REGISTER_FUNCTION_MENU_NO_SEPARATOR);
 	
 	theControl.register_functional_callback(JVX_MAINWINDOWCONTROLLER_REGISTER_MENU_ITEM_INT_VALUE,
-		static_cast<IjvxMainWindowController_report*>(this),
+		static_cast<AYF::IjvxMainWindowController_report*>(this),
 		reinterpret_cast<jvxHandle*>(this),
 		"Timeout Period Main Central [ms]",
 		&id_rtview_period_maincentral_ms,
 		false, JVX_REGISTER_FUNCTION_MENU_NO_SEPARATOR);
 
 	theControl.register_functional_callback(JVX_MAINWINDOWCONTROLLER_REGISTER_MENU_ITEM_ONOFF,
-		static_cast<IjvxMainWindowController_report*>(this),
+		static_cast<AYF::IjvxMainWindowController_report*>(this),
 		reinterpret_cast<jvxHandle*>(this),
 		"Autostart",
 		&id_autoc_id,
 		false, JVX_REGISTER_FUNCTION_MENU_SEPARATOR);
 
 	theControl.register_functional_callback(JVX_MAINWINDOWCONTROLLER_REGISTER_MENU_ITEM_ONOFF,
-		static_cast<IjvxMainWindowController_report*>(this),
+		static_cast<AYF::IjvxMainWindowController_report*>(this),
 		reinterpret_cast<jvxHandle*>(this),
 		"Skip State Selected",
 		&id_skip_ssel_id,
 		false, JVX_REGISTER_FUNCTION_MENU_SEPARATOR);
 
 	theControl.register_functional_callback(JVX_MAINWINDOWCONTROLLER_REGISTER_MENU_ITEM_ONOFF,
-		static_cast<IjvxMainWindowController_report*>(this),
+		static_cast<AYF::IjvxMainWindowController_report*>(this),
 		reinterpret_cast<jvxHandle*>(this),
 		"Encrypt Configuration",
 		&id_enc_config_id,

@@ -8,6 +8,8 @@
 // Control sub components
 // ================================================================
 
+namespace AYF {
+
 jvxErrorType
 CjvxFullHost::system_ready()
 {
@@ -130,7 +132,7 @@ CjvxFullHost::system_about_to_shutdown()
 }
 
 jvxErrorType
-CjvxFullHost::owner(IjvxObject** ownerOnReturn)
+CjvxFullHost::owner(AYF::IjvxObject** ownerOnReturn)
 {
 	return CjvxObject::_owner(ownerOnReturn);
 }
@@ -198,7 +200,7 @@ CjvxFullHost::myRegisteredHostId()
 }
 
 jvxErrorType 
-CjvxFullHost::attach_external_component(IjvxObject* toBeAttached, jvxComponentType cpTpOrig, const char* moduleGroup, const char* registerToken, jvxBool regConnFactory, jvxBool noCfgSave, jvxSize desiredSlotId, jvxSize desiredSlotSubId)
+CjvxFullHost::attach_external_component(AYF::IjvxObject* toBeAttached, jvxComponentType cpTpOrig, const char* moduleGroup, const char* registerToken, jvxBool regConnFactory, jvxBool noCfgSave, jvxSize desiredSlotId, jvxSize desiredSlotSubId)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxHandle* refSpec = nullptr;
@@ -210,8 +212,8 @@ CjvxFullHost::attach_external_component(IjvxObject* toBeAttached, jvxComponentTy
 	toBeAttached->request_specialization(&refSpec, &tp, nullptr);
 
 	toBeAttached->module_reference(&modStr, nullptr);
-	IjvxNode* node = castFromObject<IjvxNode>(toBeAttached);
-	IjvxNode* tech = castFromObject<IjvxTechnology>(toBeAttached);
+	AYF::IjvxNode* node = castFromObject<AYF::IjvxNode>(toBeAttached);
+	AYF::IjvxNode* tech = castFromObject<AYF::IjvxTechnology>(toBeAttached);
 	if (tech)
 	{
 		auto elmIt_tech = jvx_findItemSelectorInList_one<oneTechnologyType, jvxComponentType>(_common_set_types.registeredTechnologyTypes, tp.tp, 0);
@@ -226,10 +228,10 @@ CjvxFullHost::attach_external_component(IjvxObject* toBeAttached, jvxComponentTy
 		tp.slotsubid = 0;
 		tp.slotid = desiredSlotId;
 		res = JVX_ERROR_ELEMENT_NOT_FOUND;
-		auto elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
+		auto elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
 		if (elmIt_ep != _common_set_types.registeredNodeTypes.end())
 		{
-			oneExternalObj<IjvxNode> newElm;
+			oneExternalObj<AYF::IjvxNode> newElm;
 			newElm.theHandle_single = node;
 			newElm.moduleName = modStr.std_str();			
 			res = JVX_ERROR_DUPLICATE_ENTRY;
@@ -333,7 +335,7 @@ CjvxFullHost::attach_external_component(IjvxObject* toBeAttached, jvxComponentTy
 					// If we do not have enough slots, expand!
 					for (h = elmIt_ep->instances.theHandle_shortcut.size(); h <= tp.slotid; h++)
 					{
-						oneSelectedObj<IjvxNode> oneElm;
+						oneSelectedObj<AYF::IjvxNode> oneElm;
 						oneElm.obj = NULL;
 						oneElm.cfac = NULL;
 						oneElm.mfac = NULL;
@@ -471,7 +473,7 @@ CjvxFullHost::attach_external_component(IjvxObject* toBeAttached, jvxComponentTy
 }
 
 jvxErrorType 
-CjvxFullHost::detach_external_component(IjvxObject* toBeDetached, const char* moduleGroup, jvxState statOnLeave)
+CjvxFullHost::detach_external_component(AYF::IjvxObject* toBeDetached, const char* moduleGroup, jvxState statOnLeave)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxHandle* refSpec = nullptr;
@@ -480,8 +482,8 @@ CjvxFullHost::detach_external_component(IjvxObject* toBeDetached, const char* mo
 	jvxApiString modStr;
 	toBeDetached->request_specialization(&refSpec, &tp, nullptr);
 	toBeDetached->module_reference(&modStr, nullptr);
-	IjvxNode* node = castFromObject<IjvxNode>(toBeDetached);
-	IjvxNode* tech = castFromObject<IjvxTechnology>(toBeDetached);
+	AYF::IjvxNode* node = castFromObject<AYF::IjvxNode>(toBeDetached);
+	AYF::IjvxNode* tech = castFromObject<AYF::IjvxTechnology>(toBeDetached);
 	if (tech)
 	{
 		auto elmIt_tech = jvx_findItemSelectorInList_one<oneTechnologyType, jvxComponentType>(_common_set_types.registeredTechnologyTypes, tp.tp, 0);
@@ -493,7 +495,7 @@ CjvxFullHost::detach_external_component(IjvxObject* toBeDetached, const char* mo
 	if (node)
 	{
 		res = JVX_ERROR_ELEMENT_NOT_FOUND;
-		auto elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
+		auto elmIt_ep = jvx_findItemSelectorInList_one<oneObjType<AYF::IjvxNode>, jvxComponentType>(_common_set_types.registeredNodeTypes, tp.tp, 0);
 		if (elmIt_ep != _common_set_types.registeredNodeTypes.end())
 		{
 			res = JVX_ERROR_ELEMENT_NOT_FOUND;
@@ -562,7 +564,7 @@ CjvxFullHost::detach_external_component(IjvxObject* toBeDetached, const char* mo
 									elmIt_ep->instances.theHandle_shortcut[tp.slotid].uid = JVX_SIZE_UNSELECTED;
 									elmIt_ep->instances.theHandle_shortcut[tp.slotid].obj = nullptr;
 
-									shrinkGridList<IjvxNode>(elmIt_ep->instances.theHandle_shortcut);
+									shrinkGridList<AYF::IjvxNode>(elmIt_ep->instances.theHandle_shortcut);
 								} // if (stat == JVX_STATE_ACTIVE)
 								else
 								{
@@ -643,7 +645,7 @@ CjvxFullHost::load_config_content_module(const char* modName, jvxConfigData** cf
 		if (!inst->second.cfgString.empty())
 		{
 			jvxComponentIdentification tpCfg(JVX_COMPONENT_CONFIG_PROCESSOR, JVX_SIZE_UNSELECTED, JVX_SIZE_UNSELECTED);
-			auto cfg = reqRefTool<IjvxConfigProcessor>(this, tpCfg);
+			auto cfg = reqRefTool<AYF::IjvxConfigProcessor>(this, tpCfg);
 			if (cfg.cpPtr)
 			{
 
@@ -653,7 +655,7 @@ CjvxFullHost::load_config_content_module(const char* modName, jvxConfigData** cf
 					cfg.cpPtr->getConfigurationHandle(cfgData);
 				}
 			}
-			retRefTool<IjvxConfigProcessor>(this, cfg, tpCfg.tp);
+			retRefTool<AYF::IjvxConfigProcessor>(this, cfg, tpCfg.tp);
 		}
 		res = JVX_NO_ERROR;
 	}
@@ -670,7 +672,7 @@ CjvxFullHost::release_config_content_module(const char* modName, jvxConfigData* 
 		if (cfgData)
 		{
 			jvxComponentIdentification tpCfg(JVX_COMPONENT_CONFIG_PROCESSOR, JVX_SIZE_UNSELECTED, JVX_SIZE_UNSELECTED);
-			auto cfg = reqRefTool<IjvxConfigProcessor>(this, tpCfg);
+			auto cfg = reqRefTool<AYF::IjvxConfigProcessor>(this, tpCfg);
 			if (cfg.cpPtr)
 			{
 				cfg.cpPtr->removeHandle(cfgData);
@@ -680,3 +682,5 @@ CjvxFullHost::release_config_content_module(const char* modName, jvxConfigData* 
 	}
 	return res;
 }
+
+} // namespace AYF

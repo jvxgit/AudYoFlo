@@ -3,12 +3,14 @@
 
 #include "CjvxNodeBaseNio.h"
 
+namespace AYF {
+
 #if 0 // <- module not ready currently
 struct jvxOneConnectorDefine
 {
 	jvxSize idCon;
 	std::string nmConnector;
-	IjvxConnectionMaster* assocMaster;
+	AYF::IjvxConnectionMaster* assocMaster;
 
 	jvxOneConnectorDefine()
 	{
@@ -66,4 +68,6 @@ public:
 };
 
 #endif
+
+} // namespace AYF
 #endif

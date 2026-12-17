@@ -5,8 +5,8 @@ CayfAuNStarter::CayfAuNStarter(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	AYF_AUDIO_NODE_BASE_CLASS(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_AUDIO_NODE);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);	
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxNode*>(this));
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);	
 
 	memset(&processing_lib, 0, sizeof(processing_lib));
 }
@@ -27,12 +27,12 @@ CayfAuNStarter::activate()
 		// Added for step III
 		genStarter_node::init_all();
 		genStarter_node::allocate_all();
-		genStarter_node::register_all(static_cast<CjvxProperties*>(this));
+		genStarter_node::register_all(static_cast<AYF::CjvxProperties*>(this));
 
-		genStarter_node::associate__properties(static_cast<CjvxProperties*>(this),
+		genStarter_node::associate__properties(static_cast<AYF::CjvxProperties*>(this),
 			&processing_lib.prmAsync.volume, 1);
 
-		genStarter_node::register_callbacks(static_cast<CjvxProperties*>(this), cb_async_set, this);
+		genStarter_node::register_callbacks(static_cast<AYF::CjvxProperties*>(this), cb_async_set, this);
 	}
 	return res;
 }
@@ -44,9 +44,9 @@ CayfAuNStarter::deactivate()
 	if (res == JVX_NO_ERROR)
 	{
 		// Added for step III
-		genStarter_node::unregister_callbacks(static_cast<CjvxProperties*>(this));
-		genStarter_node::deassociate__properties(static_cast<CjvxProperties*>(this));
-		genStarter_node::unregister_all(static_cast<CjvxProperties*>(this));
+		genStarter_node::unregister_callbacks(static_cast<AYF::CjvxProperties*>(this));
+		genStarter_node::deassociate__properties(static_cast<AYF::CjvxProperties*>(this));
+		genStarter_node::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genStarter_node::deallocate_all();
 			
 		res = AYF_AUDIO_NODE_BASE_CLASS::deactivate();

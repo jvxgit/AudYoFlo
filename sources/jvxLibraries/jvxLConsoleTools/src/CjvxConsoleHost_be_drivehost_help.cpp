@@ -1,7 +1,7 @@
 #include "CjvxConsoleHost_be_drivehost.h"
 
 void 
-CjvxConsoleHost_be_drivehost::process_help_command(IjvxEventLoop_frontend* origin)
+CjvxConsoleHost_be_drivehost::process_help_command(AYF::IjvxEventLoop_frontend* origin)
 {
 	jvxSize i;   
 	std::cout << std::endl;

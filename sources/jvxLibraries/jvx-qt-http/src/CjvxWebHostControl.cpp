@@ -14,8 +14,8 @@
 #define QT_PROP_TAG_PRIV "REF_PRIV"
 #define QT_PROP_TAG_WS_ID "REF_WS_ID"
 
-Q_DECLARE_METATYPE(IjvxHttpApi_httpreport*);
-Q_DECLARE_METATYPE(IjvxHttpApi_wsreport*);
+Q_DECLARE_METATYPE(AYF::IjvxHttpApi_httpreport*);
+Q_DECLARE_METATYPE(AYF::IjvxHttpApi_wsreport*);
 
 CjvxWebHostControl::CjvxWebHostControl(QObject* parent): QObject(parent)
 {
@@ -36,7 +36,7 @@ CjvxWebHostControl::~CjvxWebHostControl()
 };
 
 jvxErrorType
-CjvxWebHostControl::initialize(CjvxWebHostControl_hooks* hooks, IjvxFactoryHost* theSysHost)
+CjvxWebHostControl::initialize(CjvxWebHostControl_hooks* hooks, AYF::IjvxFactoryHost* theSysHost)
 {
 	myTimer = new QTimer(this);
 
@@ -266,7 +266,7 @@ CjvxWebHostControl::set_request_wsocket(const std::string& in)
 // ==========================================================================
 
 jvxErrorType 
-CjvxWebHostControl::trigger_send_put_request(jvxSize GunId, jvxSize IGunId, IjvxHttpApi_httpreport* rep, jvxHandle* priv)
+CjvxWebHostControl::trigger_send_put_request(jvxSize GunId, jvxSize IGunId, AYF::IjvxHttpApi_httpreport* rep, jvxHandle* priv)
 {
 	std::string uri = this->get_uri_request();
 	QString uriQStr;
@@ -324,7 +324,7 @@ CjvxWebHostControl::trigger_send_put_request(jvxSize GunId, jvxSize IGunId, Ijvx
 };
 
 jvxErrorType 
-CjvxWebHostControl::trigger_send_get_request(jvxSize GunId, jvxSize IGunId, IjvxHttpApi_httpreport* rep, jvxHandle* priv)
+CjvxWebHostControl::trigger_send_get_request(jvxSize GunId, jvxSize IGunId, AYF::IjvxHttpApi_httpreport* rep, jvxHandle* priv)
 {
 	std::string uri = this->get_uri_request();
 	QString uriQStr;
@@ -381,7 +381,7 @@ CjvxWebHostControl::trigger_send_get_request(jvxSize GunId, jvxSize IGunId, Ijvx
 };
 
 jvxErrorType
-CjvxWebHostControl::trigger_send_post_request(jvxSize GunId, jvxSize IGunId, IjvxHttpApi_httpreport* rep, jvxHandle* priv)
+CjvxWebHostControl::trigger_send_post_request(jvxSize GunId, jvxSize IGunId, AYF::IjvxHttpApi_httpreport* rep, jvxHandle* priv)
 {
 	std::string uri = this->get_uri_request();
 	QString uriQStr;
@@ -439,7 +439,7 @@ CjvxWebHostControl::trigger_send_post_request(jvxSize GunId, jvxSize IGunId, Ijv
 };
 
 jvxErrorType 
-CjvxWebHostControl::open_websocket(jvxSize* uId, IjvxHttpApi_wsreport* rep, jvxHandle* priv)
+CjvxWebHostControl::open_websocket(jvxSize* uId, AYF::IjvxHttpApi_wsreport* rep, jvxHandle* priv)
 {
 	std::string uriL = get_uri_wsocket();
 	if(uId)
@@ -558,7 +558,7 @@ CjvxWebHostControl::message_complete(QNetworkReply* reply)
 	QVariant varGUId;
 	QVariant varIGUId;
 	QVariant varReqTp;
-	IjvxHttpApi_httpreport* rep = NULL;
+	AYF::IjvxHttpApi_httpreport* rep = NULL;
 	jvxHandle* priv = NULL;
 	jvxSize GunId = JVX_SIZE_UNSELECTED;
 	jvxSize IGunId = JVX_SIZE_UNSELECTED;
@@ -587,7 +587,7 @@ CjvxWebHostControl::message_complete(QNetworkReply* reply)
 
 		if (varPtr.isValid() && varPriv.isValid() && varGUId.isValid() && varIGUId.isValid())
 		{
-			rep = varPtr.value<IjvxHttpApi_httpreport*>();
+			rep = varPtr.value<AYF::IjvxHttpApi_httpreport*>();
 			priv = varPriv.value<jvxHandle*>();
 			GunId = varGUId.value<jvxSize>();
 			IGunId = varIGUId.value<jvxSize>();
@@ -667,7 +667,7 @@ CjvxWebHostControl::message_complete(QNetworkReply* reply)
 
 		if(varPtr.isValid() && varPriv.isValid() && varGUId.isValid() && varIGUId.isValid())
 		{
-			rep = varPtr.value<IjvxHttpApi_httpreport*>();
+			rep = varPtr.value<AYF::IjvxHttpApi_httpreport*>();
 			priv = varPriv.value<jvxHandle*>();
 			GunId = varGUId.value<jvxSize>();
 			IGunId = varIGUId.value<jvxSize>();
@@ -702,13 +702,13 @@ CjvxWebHostControl::onWsConnect()
 	QVariant varPtr = sendit->property(QT_PROP_TAG_HDL);
 	QVariant varId = sendit->property(QT_PROP_TAG_WS_ID);
 	QVariant varPriv = sendit->property(QT_PROP_TAG_PRIV);
-	IjvxHttpApi_wsreport* ref = NULL;
+	AYF::IjvxHttpApi_wsreport* ref = NULL;
 	jvxHandle* priv = NULL;
 	jvxSize id = JVX_SIZE_UNSELECTED;
 
 	if (varPtr.isValid() && varPriv.isValid() && varId.isValid() )
 	{
-		ref = varPtr.value<IjvxHttpApi_wsreport*>();
+		ref = varPtr.value<AYF::IjvxHttpApi_wsreport*>();
 		priv = varPriv.value<jvxHandle*>();
 		id = varId.value<jvxSize>();
 	}
@@ -730,14 +730,14 @@ CjvxWebHostControl::onWsDisconnect()
 	QVariant varPtr = sendit->property(QT_PROP_TAG_HDL);
 	QVariant varId = sendit->property(QT_PROP_TAG_WS_ID);
 	QVariant varPriv = sendit->property(QT_PROP_TAG_PRIV);
-	IjvxHttpApi_wsreport* ref = NULL;
+	AYF::IjvxHttpApi_wsreport* ref = NULL;
 	jvxHandle* priv = NULL;
 		jvxSize id = JVX_SIZE_UNSELECTED;
 
 
 	if (varPtr.isValid() && varPriv.isValid() && varId.isValid())
 	{
-		ref = varPtr.value<IjvxHttpApi_wsreport*>();
+		ref = varPtr.value<AYF::IjvxHttpApi_wsreport*>();
 		priv = varPriv.value<jvxHandle*>();
 		id = varId.value<jvxSize>();
 	}
@@ -759,14 +759,14 @@ CjvxWebHostControl::onWsError(QAbstractSocket::SocketError error)
 	QVariant varPtr = sendit->property(QT_PROP_TAG_HDL);
 	QVariant varId = sendit->property(QT_PROP_TAG_WS_ID);
 	QVariant varPriv = sendit->property(QT_PROP_TAG_PRIV);
-	IjvxHttpApi_wsreport* ref = NULL;
+	AYF::IjvxHttpApi_wsreport* ref = NULL;
 	jvxHandle* priv = NULL;
 	jvxSize id = JVX_SIZE_UNSELECTED;
 
 
 	if (varPtr.isValid() && varPriv.isValid() && varId.isValid())
 	{
-		ref = varPtr.value<IjvxHttpApi_wsreport*>();
+		ref = varPtr.value<AYF::IjvxHttpApi_wsreport*>();
 		priv = varPriv.value<jvxHandle*>();
 		id = varId.value<jvxSize>();
 	}
@@ -931,14 +931,14 @@ CjvxWebHostControl::binaryMessageReceived(const QByteArray & messPayload)
 	QVariant varPtr = sendit->property(QT_PROP_TAG_HDL);
 	QVariant varId = sendit->property(QT_PROP_TAG_WS_ID);
 	QVariant varPriv = sendit->property(QT_PROP_TAG_PRIV);
-	IjvxHttpApi_wsreport* ref = NULL;
+	AYF::IjvxHttpApi_wsreport* ref = NULL;
 	jvxHandle* priv = NULL;
 		jvxSize id = JVX_SIZE_UNSELECTED;
 
 
 	if (varPtr.isValid() && varPriv.isValid() && varId.isValid())
 	{
-		ref = varPtr.value<IjvxHttpApi_wsreport*>();
+		ref = varPtr.value<AYF::IjvxHttpApi_wsreport*>();
 		priv = varPriv.value<jvxHandle*>();
 		id = varId.value<jvxSize>();
 	}
@@ -1015,7 +1015,7 @@ CjvxWebHostControl::convertQJsonToJvxJson(CjvxJsonElementList& jelmlst, const QJ
 }
 
 jvxErrorType
-CjvxWebHostControl::request_connect_websocket(const std::string& uri, jvxSize* id, IjvxHttpApi_wsreport* rep, jvxHandle* priv)
+CjvxWebHostControl::request_connect_websocket(const std::string& uri, jvxSize* id, AYF::IjvxHttpApi_wsreport* rep, jvxHandle* priv)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	set_request_wsocket(uri);
@@ -1031,7 +1031,7 @@ CjvxWebHostControl::request_disconnect_websocket(jvxSize uId)
 }
 
 jvxErrorType
-CjvxWebHostControl::request_transfer_get(const std::string& uri, jvxSize GuniqueId, jvxSize IGuniqueId, IjvxHttpApi_httpreport* rep, jvxHandle* priv)
+CjvxWebHostControl::request_transfer_get(const std::string& uri, jvxSize GuniqueId, jvxSize IGuniqueId, AYF::IjvxHttpApi_httpreport* rep, jvxHandle* priv)
 {
 	set_request_get(uri);
 	trigger_send_get_request(GuniqueId, IGuniqueId, rep, priv);
@@ -1039,7 +1039,7 @@ CjvxWebHostControl::request_transfer_get(const std::string& uri, jvxSize Gunique
 }
 
 jvxErrorType
-CjvxWebHostControl::request_transfer_put(const std::string& uri, const std::string& content, jvxSize GuniqueId, jvxSize IGuniqueId, IjvxHttpApi_httpreport* rep, jvxHandle* priv)
+CjvxWebHostControl::request_transfer_put(const std::string& uri, const std::string& content, jvxSize GuniqueId, jvxSize IGuniqueId, AYF::IjvxHttpApi_httpreport* rep, jvxHandle* priv)
 {
 	set_request_put(uri);
 	set_content_put(content);
@@ -1048,7 +1048,7 @@ CjvxWebHostControl::request_transfer_put(const std::string& uri, const std::stri
 }
 
 jvxErrorType
-CjvxWebHostControl::request_transfer_post(const std::string& uri, const std::string& content, jvxSize GuniqueId, jvxSize IGuniqueId, IjvxHttpApi_httpreport* rep, jvxHandle* priv)
+CjvxWebHostControl::request_transfer_post(const std::string& uri, const std::string& content, jvxSize GuniqueId, jvxSize IGuniqueId, AYF::IjvxHttpApi_httpreport* rep, jvxHandle* priv)
 {
 	set_request_post(uri);
 	set_content_post(content);

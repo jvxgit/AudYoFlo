@@ -371,8 +371,8 @@ void browseLayout(QLayout* theLayout)
 */
 void 
 CjvxQtSaWidgetWrapper::browseWidgets(oneAssociationList& addto, QWidget* theWidget, 
-	const std::string& selector_lst, const std::string& tag, IjvxAccessProperties* propRefIn, QWidget* crossReferences,
-	jvxBool verboseLoc, const std::string& prefix, IjvxHiddenInterface* hostRef)
+	const std::string& selector_lst, const std::string& tag, AYF::IjvxAccessProperties* propRefIn, QWidget* crossReferences,
+	jvxBool verboseLoc, const std::string& prefix, AYF::IjvxHiddenInterface* hostRef)
 {
 	QString myClassName;
 	QString myObjectName;
@@ -969,9 +969,9 @@ CjvxQtSaWidgetWrapper::~CjvxQtSaWidgetWrapper()
 }
 
 jvxErrorType 
-CjvxQtSaWidgetWrapper::associateAutoWidgets(QWidget* theWidget, IjvxAccessProperties* propRefIn,
+CjvxQtSaWidgetWrapper::associateAutoWidgets(QWidget* theWidget, AYF::IjvxAccessProperties* propRefIn,
 	IjvxQtSaWidgetWrapper_report* report, std::string selector_lst, jvxBool verboseLoc, jvxWwSearchMode wwSearchMode,
-	std::string prefix, std::string tag_key, IjvxHiddenInterface* hostRef)
+	std::string prefix, std::string tag_key, AYF::IjvxHiddenInterface* hostRef)
 {
 	jvxSize i;
 	QString myClassName;
@@ -1298,7 +1298,7 @@ CjvxQtSaWidgetWrapper::trigger_updateProperty(const std::string& selector_lst,
 				myPriv->externalUId = uIdExt;
 			}
 
-			res = elm->propRef->property_start_delayed_group(callGate, static_cast<IjvxAccessProperties_delayed_report*>(this), myPriv, jPSCH(theUidPtr));
+			res = elm->propRef->property_start_delayed_group(callGate, static_cast<AYF::IjvxAccessProperties_delayed_report*>(this), myPriv, jPSCH(theUidPtr));
 			if (res == JVX_ERROR_COMPONENT_BUSY)
 			{
 				std::cout << __FUNCTION__ << ", widget wrapper: warning: operation has been triggered before and is still waiting for results." << std::endl;
@@ -1373,7 +1373,7 @@ CjvxQtSaWidgetWrapper::trigger_updateWindow_core(const std::string& selector_lst
 			myPriv->externalUId = uIdExt;
 		}
 
-		res = elm->propRef->property_start_delayed_group(callGate, static_cast<IjvxAccessProperties_delayed_report*>(this), myPriv, jPSCH(theUidPtr));
+		res = elm->propRef->property_start_delayed_group(callGate, static_cast<AYF::IjvxAccessProperties_delayed_report*>(this), myPriv, jPSCH(theUidPtr));
 		if (res == JVX_ERROR_COMPONENT_BUSY)
 		{
 			std::cout << __FUNCTION__ << ", widget wrapper: warning: operation has been triggered before and is still waiting for results." << std::endl;
@@ -1513,7 +1513,7 @@ CjvxQtSaWidgetWrapper::trigger_updatePropertyStatus(const std::string& selector_
 				myPriv->externalUId = uIdExt;
 			}
 
-			res = elm->propRef->property_start_delayed_group(callGate, static_cast<IjvxAccessProperties_delayed_report*>(this), myPriv, jPSCH(theUidPtr));
+			res = elm->propRef->property_start_delayed_group(callGate, static_cast<AYF::IjvxAccessProperties_delayed_report*>(this), myPriv, jPSCH(theUidPtr));
 			if (res == JVX_ERROR_COMPONENT_BUSY)
 			{
 				std::cout << __FUNCTION__ << ", widget wrapper: warning: operation has been triggered before and is still waiting for results." << std::endl;
@@ -1586,7 +1586,7 @@ CjvxQtSaWidgetWrapper::trigger_updateWindow_periodic(const std::string& selector
 				myPriv->externalUId = uIdExt;
 			}
 
-			res = elm->propRef->property_start_delayed_group(callGate, static_cast<IjvxAccessProperties_delayed_report*>(this), myPriv, jPSCH(theUidPtr));
+			res = elm->propRef->property_start_delayed_group(callGate, static_cast<AYF::IjvxAccessProperties_delayed_report*>(this), myPriv, jPSCH(theUidPtr));
 			if (res == JVX_ERROR_COMPONENT_BUSY)
 			{
 				std::cout << __FUNCTION__ << ", widget wrapper: warning: operation has been triggered before and is still waiting for results." << std::endl;

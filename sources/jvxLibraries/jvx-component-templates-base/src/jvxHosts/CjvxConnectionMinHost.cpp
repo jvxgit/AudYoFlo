@@ -9,15 +9,17 @@
 /**
  * Constructor: Only those commands required on this class derivation level.
  */
+namespace AYF {
+
 CjvxConnectionMinHost::CjvxConnectionMinHost(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
-	CjvxDefaultInterfaceFactory<IjvxMinHost>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	CjvxDefaultInterfaceFactory<AYF::IjvxMinHost>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.tp = JVX_COMPONENT_MIN_HOST;
 	_common_set.theComponentType.slotid = 0;
 	_common_set.theComponentType.slotsubid = 0;
 
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxMinHost*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxMinHost*>(this));
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 	this->_set_unique_descriptor("min host");
 }
@@ -38,12 +40,12 @@ CjvxConnectionMinHost::~CjvxConnectionMinHost()
  * Initialize the current component
  */
 jvxErrorType
-CjvxConnectionMinHost::initialize(IjvxHiddenInterface* theOtherhost)
+CjvxConnectionMinHost::initialize(AYF::IjvxHiddenInterface* theOtherhost)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	if (theOtherhost == NULL)
 	{
-		theOtherhost = static_cast<IjvxHiddenInterface*>(this);
+		theOtherhost = static_cast<AYF::IjvxHiddenInterface*>(this);
 	}
 	else
 	{
@@ -56,7 +58,7 @@ CjvxConnectionMinHost::initialize(IjvxHiddenInterface* theOtherhost)
 }
 
 jvxErrorType
-CjvxConnectionMinHost::select(IjvxObject* theOwner)
+CjvxConnectionMinHost::select(AYF::IjvxObject* theOwner)
 {
 	jvxErrorType res = _select(theOwner);
 	return(res);
@@ -124,7 +126,7 @@ CjvxConnectionMinHost::terminate()
 }
 
 jvxErrorType 
-CjvxConnectionMinHost::owner(IjvxObject** dependsOn)
+CjvxConnectionMinHost::owner(AYF::IjvxObject** dependsOn)
 {
 	return _owner(dependsOn);
 }
@@ -132,11 +134,11 @@ CjvxConnectionMinHost::owner(IjvxObject** dependsOn)
 // ====================================================================
 
 jvxErrorType
-CjvxConnectionMinHost::object_hidden_interface(IjvxObject** objRef)
+CjvxConnectionMinHost::object_hidden_interface(AYF::IjvxObject** objRef)
 {
 	if (objRef)
 	{
-		*objRef = static_cast<IjvxObject*>(this);
+		*objRef = static_cast<AYF::IjvxObject*>(this);
 	}
 	return JVX_NO_ERROR;
 }
@@ -151,21 +153,21 @@ CjvxConnectionMinHost::request_hidden_interface(jvxInterfaceType tp, jvxHandle**
 	case JVX_INTERFACE_DATA_CONNECTIONS:
 		if (hdl)
 		{
-			*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxDataConnections*>(this));
+			*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxDataConnections*>(this));
 		}
 		break;
 
 	case JVX_INTERFACE_UNIQUE_ID:
 		if (hdl)
 		{
-			*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxUniqueId*>(this));
+			*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxUniqueId*>(this));
 		}
 		break;
 
 	case JVX_INTERFACE_REPORT_SYSTEM:
 		if (hdl)
 		{
-			*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxReportSystem*>(this));
+			*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxReportSystem*>(this));
 		}
 		break;
 	default:
@@ -182,7 +184,7 @@ CjvxConnectionMinHost::return_hidden_interface(jvxInterfaceType tp, jvxHandle* h
 	switch (tp)
 	{
 	case JVX_INTERFACE_DATA_CONNECTIONS:
-		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxDataConnections*>(this)))
+		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxDataConnections*>(this)))
 		{
 			res = JVX_NO_ERROR;
 		}
@@ -192,7 +194,7 @@ CjvxConnectionMinHost::return_hidden_interface(jvxInterfaceType tp, jvxHandle* h
 		}
 		break;
 	case JVX_INTERFACE_UNIQUE_ID:
-		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxUniqueId*>(this)))
+		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxUniqueId*>(this)))
 		{
 			res = JVX_NO_ERROR;
 		}
@@ -202,7 +204,7 @@ CjvxConnectionMinHost::return_hidden_interface(jvxInterfaceType tp, jvxHandle* h
 		}
 		break;
 	case JVX_INTERFACE_REPORT_SYSTEM:
-		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxReportSystem*>(this)))
+		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxReportSystem*>(this)))
 		{
 			res = JVX_NO_ERROR;
 		}
@@ -240,3 +242,5 @@ CjvxConnectionMinHost::request_command(const CjvxReportCommandRequest& request)
 	}
 	return res;
 }
+
+} // namespace AYF

@@ -20,7 +20,7 @@ CjvxLogSignalsToFile::~CjvxLogSignalsToFile()
 }
 	
 jvxErrorType 
-CjvxLogSignalsToFile::init_logging(IjvxHiddenInterface* theHostIn, jvxSize numFramesMemoryLoc, jvxSize stopTimeout_msecLoc)
+CjvxLogSignalsToFile::init_logging(AYF::IjvxHiddenInterface* theHostIn, jvxSize numFramesMemoryLoc, jvxSize stopTimeout_msecLoc)
 {
 	jvxErrorType resL = JVX_NO_ERROR;
 	
@@ -556,7 +556,7 @@ CjvxLogSignalsToFile::reportText(std::string txt)
 	jvxErrorType res;
 	if(theHost)
 	{
-		IjvxReport* theReport = NULL;
+		AYF::IjvxReport* theReport = NULL;
 		res = theHost->request_hidden_interface(JVX_INTERFACE_REPORT, reinterpret_cast<jvxHandle**>(&theReport));
 		if((res == JVX_NO_ERROR) && theReport)
 		{

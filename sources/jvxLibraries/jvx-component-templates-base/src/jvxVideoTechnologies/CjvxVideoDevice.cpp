@@ -1,16 +1,15 @@
 #include "jvxVideoTechnologies/CjvxVideoDevice.h"
 
-#ifdef JVX_PROJECT_NAMESPACE
-namespace JVX_PROJECT_NAMESPACE {
-#endif
+
+namespace AYF {
 
 CjvxVideoDevice::CjvxVideoDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
 	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_VIDEO_DEVICE);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDevice*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
-	_common_set.theInterfaceFactory = static_cast<IjvxInterfaceFactory*>(this);
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxDevice*>(this));
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
+	_common_set.theInterfaceFactory = static_cast<AYF::IjvxInterfaceFactory*>(this);
 }
 
 CjvxVideoDevice::~CjvxVideoDevice()
@@ -26,8 +25,8 @@ CjvxVideoDevice::activate()
 	res = _activate();
 	if(res == JVX_NO_ERROR)
 	{
-		JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<IjvxObject*>(this), 
-			"default", static_cast<IjvxConnectionMaster*>(this), _common_set.theModuleName.c_str());
+		JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<AYF::IjvxObject*>(this), 
+			"default", static_cast<AYF::IjvxConnectionMaster*>(this), _common_set.theModuleName.c_str());
 		JVX_ACTIVATE_DEFAULT_ONE_CONNECTOR_MASTER(static_cast<CjvxObject*>(this), "default");
 
 		init_all();
@@ -80,7 +79,7 @@ CjvxVideoDevice::set_property(jvxCallManagerProperties& callGate,
 
 jvxErrorType
 CjvxVideoDevice::put_configuration(jvxCallManagerConfiguration* callConf, 
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno)
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -112,7 +111,7 @@ CjvxVideoDevice::put_configuration(jvxCallManagerConfiguration* callConf,
 }
 
 jvxErrorType
-CjvxVideoDevice::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxVideoDevice::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 
@@ -233,6 +232,5 @@ CjvxVideoDevice::updateDependentVariables_nolock(jvxSize propId, jvxPropertyCate
 	}
 }
 
-#ifdef JVX_PROJECT_NAMESPACE
-}
-#endif
+} // namespace AYF
+

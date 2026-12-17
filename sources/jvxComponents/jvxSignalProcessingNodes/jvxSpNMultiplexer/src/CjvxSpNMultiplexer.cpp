@@ -1,7 +1,7 @@
 #include "CjvxSpNMultiplexer.h"
 
 CjvxSpNMultiplexer::CjvxSpNMultiplexer(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-	CjvxBareNode1ioRearrange(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxBareNode1ioRearrange(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_SIGNAL_PROCESSING_NODE);
 	_common_set.theComponentSubTypeDescriptor = "signal_processing_node";
@@ -24,7 +24,7 @@ CjvxSpNMultiplexer::~CjvxSpNMultiplexer()
 jvxErrorType
 CjvxSpNMultiplexer::activate()
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::activate();
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		genMultiplexer_node::init_all();
@@ -35,7 +35,7 @@ CjvxSpNMultiplexer::activate()
 		// The output connector "default" of the base class is not exposed: all connections
 		// on the output side involve the connectors out#<idx>. The connector remains in
 		// operation as an unconnected (terminated) output of the base class
-		_common_set_conn_factory.output_connectors.erase(static_cast<IjvxOutputConnectorSelect*>(this));
+		_common_set_conn_factory.output_connectors.erase(static_cast<AYF::IjvxOutputConnectorSelect*>(this));
 
 		res = update_output_connectors(genMultiplexer_node::config.number_output_connectors.value);
 		if (res != JVX_NO_ERROR)
@@ -51,13 +51,13 @@ CjvxSpNMultiplexer::activate()
 jvxErrorType
 CjvxSpNMultiplexer::deactivate()
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::_pre_check_deactivate();
 	if (res == JVX_NO_ERROR)
 	{
 		// Remove all output connectors
 		for (auto& elm : outputConnectors)
 		{
-			_common_set_conn_factory.output_connectors.erase(static_cast<IjvxOutputConnectorSelect*>(elm));
+			_common_set_conn_factory.output_connectors.erase(static_cast<AYF::IjvxOutputConnectorSelect*>(elm));
 			elm->deactivate();
 			JVX_SAFE_DELETE_OBJECT(elm);
 		}
@@ -67,7 +67,7 @@ CjvxSpNMultiplexer::deactivate()
 		genMultiplexer_node::unregister_all(this);
 		genMultiplexer_node::deallocate_all();
 
-		res = CjvxBareNode1ioRearrange::deactivate();
+		res = AYF::CjvxBareNode1ioRearrange::deactivate();
 	}
 	return res;
 }
@@ -75,7 +75,7 @@ CjvxSpNMultiplexer::deactivate()
 // =====================================================================================
 
 jvxErrorType
-CjvxSpNMultiplexer::check_output_connector_available(CjvxSpNMultiplexerOutputConnector* oconn, IjvxDataConnectionCommon* ass_connection_common)
+CjvxSpNMultiplexer::check_output_connector_available(CjvxSpNMultiplexerOutputConnector* oconn, AYF::IjvxDataConnectionCommon* ass_connection_common)
 {
 	// Connectors can only be involved in a connection as long as nothing is in operation
 	if (_common_set_min.theState != JVX_STATE_ACTIVE)
@@ -139,7 +139,7 @@ CjvxSpNMultiplexer::update_output_connectors(jvxSize numConnectorsNew)
 		CjvxSpNMultiplexerOutputConnector* oconn = outputConnectors.back();
 		outputConnectors.pop_back();
 
-		_common_set_conn_factory.output_connectors.erase(static_cast<IjvxOutputConnectorSelect*>(oconn));
+		_common_set_conn_factory.output_connectors.erase(static_cast<AYF::IjvxOutputConnectorSelect*>(oconn));
 		oconn->deactivate();
 		JVX_SAFE_DELETE_OBJECT(oconn);
 	}
@@ -150,7 +150,7 @@ CjvxSpNMultiplexer::update_output_connectors(jvxSize numConnectorsNew)
 		CjvxSpNMultiplexerOutputConnector* oconn = nullptr;
 		JVX_SAFE_ALLOCATE_OBJECT(oconn, CjvxSpNMultiplexerOutputConnector(this, idx));
 
-		oconn->activate(static_cast<IjvxObject*>(this), static_cast<IjvxConnectorFactory*>(this),
+		oconn->activate(static_cast<AYF::IjvxObject*>(this), static_cast<AYF::IjvxConnectorFactory*>(this),
 			"out#" + jvx_size2String(idx), this, idx);
 		oconn->report_trans = this;
 
@@ -194,7 +194,7 @@ JVX_PROPERTIES_FORWARD_C_CALLBACK_EXECUTE_FULL(CjvxSpNMultiplexer, set_config)
 		{
 			// Not possible in the current state, fall back to what is currently there
 			genMultiplexer_node::config.number_output_connectors.value = outputConnectors.size();
-			CjvxProperties::add_property_report_collect(genMultiplexer_node::config.number_output_connectors.descriptor.std_str(), false);
+			AYF::CjvxProperties::add_property_report_collect(genMultiplexer_node::config.number_output_connectors.descriptor.std_str(), false);
 		}
 	}
 
@@ -208,12 +208,12 @@ JVX_PROPERTIES_FORWARD_C_CALLBACK_EXECUTE_FULL(CjvxSpNMultiplexer, set_config)
 
 jvxErrorType
 CjvxSpNMultiplexer::put_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename,
 	jvxInt32 lineno)
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::put_configuration(callMan,
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::put_configuration(callMan,
 		processor, sectionToContainAllSubsectionsForMe,
 		filename, lineno);
 	if (res == JVX_NO_ERROR)
@@ -236,10 +236,10 @@ CjvxSpNMultiplexer::put_configuration(jvxCallManagerConfiguration* callMan,
 
 jvxErrorType
 CjvxSpNMultiplexer::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::get_configuration(callMan,
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::get_configuration(callMan,
 		processor, sectionWhereToAddAllSubsections);
 	if (res == JVX_NO_ERROR)
 	{

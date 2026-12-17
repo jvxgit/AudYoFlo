@@ -211,7 +211,7 @@ private:
 
 	IjvxFlexibleTextControlDevice_interact* interact;
 	std::string fname;
-	CjvxProperties* propRef = nullptr;
+	AYF::CjvxProperties* propRef = nullptr;
 	jvxBool verbose_out;
 
 	std::map<std::string, oneDefinitionPropRef> lst_proprefs;
@@ -244,10 +244,10 @@ public:
 	virtual JVX_CALLINGCONVENTION ~CjvxFlexibleTextControlDevice();	
 
 	jvxErrorType JVX_CALLINGCONVENTION init(
-		IjvxConfigProcessor* confProc, 
+		AYF::IjvxConfigProcessor* confProc, 
 		const std::string& fname_config, 
 		IjvxFlexibleTextControlDevice_interact* report, 
-		CjvxProperties* propRef,
+		AYF::CjvxProperties* propRef,
 		std::vector<std::string>& errs, jvxSize* desired_mqueue_size,
 		jvxBool verbose_out,
 		oneDefinitionSeperatorChar* elms_sep = NULL, 
@@ -278,8 +278,8 @@ public:
 	void report_observer_timeout();
 
 private:
-	jvxErrorType parse_input(IjvxConfigProcessor* confProc, std::vector<std::string>& errs);
-	jvxErrorType process_input(CjvxProperties* propRef, std::vector<std::string>& errs);
+	jvxErrorType parse_input(AYF::IjvxConfigProcessor* confProc, std::vector<std::string>& errs);
+	jvxErrorType process_input(AYF::CjvxProperties* propRef, std::vector<std::string>& errs);
 	jvxErrorType link_references(std::vector<std::string>& errs);
 
 	bool check_sep_character(char c, const std::list<oneDefinitionSeperatorChar> & lst_seps, std::string& replace);
@@ -290,9 +290,9 @@ private:
 	jvxErrorType command_2_string(const std::list<oneElementList>& lst, std::string& txtOut, jvxSize callback_id, jvxSize ext_conversion_id);
 	jvxBool parse_text_message(std::string message, const std::list<oneElementList>& lst, jvxSize command_id);
 
-	jvxBool check_verbose(jvxConfigData* datTmp, IjvxConfigProcessor* confProc);
-	jvxSize check_callback_id(jvxConfigData* datTmp, IjvxConfigProcessor* confProc);
-	jvxSize check_length(jvxConfigData* datTmp, IjvxConfigProcessor* confProc);
+	jvxBool check_verbose(jvxConfigData* datTmp, AYF::IjvxConfigProcessor* confProc);
+	jvxSize check_callback_id(jvxConfigData* datTmp, AYF::IjvxConfigProcessor* confProc);
+	jvxSize check_length(jvxConfigData* datTmp, AYF::IjvxConfigProcessor* confProc);
 
 	std::string repair_backslash(const std::string& in);
 

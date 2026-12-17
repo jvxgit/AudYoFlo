@@ -11,7 +11,7 @@
 // https://github.com/JochenKalmbach/StackWalker
 #endif
 
-class CjvxTextLog: public IjvxTextLog, public CjvxObject
+class CjvxTextLog: public AYF::IjvxTextLog, public AYF::CjvxObject
 {
 	enum
 	{
@@ -74,7 +74,7 @@ public:
 	CjvxTextLog(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE);
 	~CjvxTextLog();
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxHiddenInterface* hostRef, const char* strFileName, 
+	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxHiddenInterface* hostRef, const char* strFileName, 
 		jvxSize loclBuffer, jvxSize writeAtOnce, jvxSize circBufferSize, jvxSize dbgLevel, jvxBool dbgOutCout) override;
 
 	jvxErrorType modify_debug_config(jvxSize* dbgLevel_internal, jvxBool* dbgOutCout_internal) override;

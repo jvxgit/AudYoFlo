@@ -6,6 +6,8 @@
 #include "common/CjvxSingleOutputConnector.h"
 #include "common/CjvxSingleMaster.h"
 
+namespace AYF {
+
 class CjvxAddVideo 
 {
 public:
@@ -75,5 +77,7 @@ public:
 
 };
 
+
+} // namespace AYF
 #endif
 	

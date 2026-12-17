@@ -19,7 +19,7 @@ uMainWindow::initSystem(QApplication* hdlApp, char* clStr[], int clNum)
 	spl = jvx_start_splash_qt();
 #endif
 	
-	IjvxConfigurationExtender* cfgExt = NULL;
+	AYF::IjvxConfigurationExtender* cfgExt = NULL;
 
 #ifndef JVX_SPLASH_SUPPRESSED
 	if(spl)

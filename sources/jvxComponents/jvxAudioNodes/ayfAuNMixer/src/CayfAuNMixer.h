@@ -16,13 +16,13 @@
 #define AYF_TEMPLATE_PARENT_CLASS CjvxMexCallsProfileTpl
 #else
 #include "CjvxMexCallsProfileNoMexTpl.h"
-#define AYF_TEMPLATE_PARENT_CLASS CjvxMexCallsProfileNoMexTpl
+#define AYF_TEMPLATE_PARENT_CLASS AYF::CjvxMexCallsProfileNoMexTpl
 #endif
 
 #ifdef AYF_INVOLVE_CHANNEL_REARRANGE
-#define AYF_AUDIO_NODE_NODE_CLASS CjvxBareNode1ioRearrange
+#define AYF_AUDIO_NODE_NODE_CLASS AYF::CjvxBareNode1ioRearrange
 #else
-#define AYF_AUDIO_NODE_NODE_CLASS CjvxBareNode1io
+#define AYF_AUDIO_NODE_NODE_CLASS AYF::CjvxBareNode1io
 #endif
 #define AYF_AUDIO_NODE_BASE_CLASS AYF_TEMPLATE_PARENT_CLASS<AYF_AUDIO_NODE_NODE_CLASS>
 
@@ -64,7 +64,7 @@ public:
 	JVX_CALLINGCONVENTION CayfAuNMixer(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE);
 	virtual JVX_CALLINGCONVENTION ~CayfAuNMixer();
 
-	jvxErrorType select(IjvxObject* owner) override;
+	jvxErrorType select(AYF::IjvxObject* owner) override;
 	jvxErrorType unselect() override;
 
 	jvxErrorType activate() override;

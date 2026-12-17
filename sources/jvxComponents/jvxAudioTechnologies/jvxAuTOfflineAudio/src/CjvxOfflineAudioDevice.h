@@ -9,11 +9,11 @@
 #include "CjvxMexCalls.h"
 #endif
 
-class CjvxOfflineAudioDevice: public CjvxAudioDevice
+class CjvxOfflineAudioDevice: public AYF::CjvxAudioDevice
 #ifdef JVX_EXTERNAL_CALL_ENABLED
 	, public CjvxMexCallsMin
 #endif
-	, public IjvxExternalCallTarget
+	, public AYF::IjvxExternalCallTarget
 	, public genOfflineAudio_device
 {
 private:
@@ -26,17 +26,17 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION activate()override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION deactivate()override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* theOwner)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* theOwner)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION unselect()override;
 
-	// Interface IjvxConfiguration
+	// Interface AYF::IjvxConfiguration
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe,
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename = "", jvxInt32 lineno = -1)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)override;
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	jvxErrorType set_property(jvxCallManagerProperties& callGate,
 		const jvx::propertyRawPointerType::IjvxRawPointerType& rawPtr,

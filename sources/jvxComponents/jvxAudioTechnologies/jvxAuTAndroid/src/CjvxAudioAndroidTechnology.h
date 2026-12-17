@@ -24,16 +24,16 @@ struct JvxAndroidDeviceInfo
 };
 
 class CjvxAudioAndroidTechnology;
-#define LOCAL_TEMPLATE_BASE_CLASS CjvxTemplateTechnologyInit<CjvxAudioAndroidDevice, CjvxAudioAndroidTechnology*>
+#define LOCAL_TEMPLATE_BASE_CLASS AYF::CjvxTemplateTechnologyInit<CjvxAudioAndroidDevice, CjvxAudioAndroidTechnology*>
 
 class CjvxAudioAndroidTechnology :
 	public LOCAL_TEMPLATE_BASE_CLASS,
-	public IjvxConfiguration, public genAndroid_technology
+	public AYF::IjvxConfiguration, public genAndroid_technology
 {
 	friend class CjvxAudioAndroidDevice;
 
 protected:
-	std::map<IjvxDevice*, CjvxAudioAndroidDevice*> lstDevType;
+	std::map<AYF::IjvxDevice*, CjvxAudioAndroidDevice*> lstDevType;
 
 	// Device list built by enumerateAndroidDevices() during activate();
 	// consumed one entry per call to local_allocate_device()
@@ -58,7 +58,7 @@ public:
 	JVX_CALLINGCONVENTION CjvxAudioAndroidTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE);
 	JVX_CALLINGCONVENTION ~CjvxAudioAndroidTechnology();
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* owner)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* owner)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION unselect()override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION activate()override;
@@ -67,11 +67,11 @@ public:
 	// ===============================================================
 	// ===============================================================
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor,
+	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename = "", jvxInt32 lineno = -1) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
 
 #define JVX_INTERFACE_SUPPORT_CONFIGURATION
 #define JVX_INTERFACE_SUPPORT_PROPERTIES

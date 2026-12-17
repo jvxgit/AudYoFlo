@@ -1,6 +1,8 @@
 
 #include "common/CjvxConfigurationLine.h"
 
+namespace AYF {
+
 CjvxConfigurationLine::CjvxConfigurationLine()
 {
 	
@@ -303,7 +305,7 @@ CjvxConfigurationLine::_remove_line(const jvxComponentIdentification& tp_master)
 
 jvxErrorType
 CjvxConfigurationLine::_report_property_was_set(const jvxComponentIdentification& tp_master, jvxPropertyCategoryType cat, jvxSize propIdx,
-		IjvxHost* theHost, jvxBool onlyContent, const jvxComponentIdentification& tpTo)
+		AYF::IjvxHost* theHost, jvxBool onlyContent, const jvxComponentIdentification& tpTo)
 	{
 		jvxCallManagerProperties callGate;
 		jvxSize j, k;
@@ -580,7 +582,7 @@ CjvxConfigurationLine::_report_property_was_set(const jvxComponentIdentification
 	}
 
 	jvxErrorType
-		CjvxConfigurationLine::_refresh_all(IjvxHost* theHost)
+		CjvxConfigurationLine::_refresh_all(AYF::IjvxHost* theHost)
 	{
 		jvxSize i, j, k;
 		jvxDataFormat form = JVX_DATAFORMAT_NONE;
@@ -749,7 +751,7 @@ CjvxConfigurationLine::_report_property_was_set(const jvxComponentIdentification
 	}
 
 	jvxErrorType
-		CjvxConfigurationLine::_updateAllAfterStateChanged(jvxComponentIdentification tp, jvxState newState, IjvxHost* theHost)
+		CjvxConfigurationLine::_updateAllAfterStateChanged(jvxComponentIdentification tp, jvxState newState, AYF::IjvxHost* theHost)
 	{
 		jvxSize i,j,k;
 		switch(newState)
@@ -783,3 +785,5 @@ CjvxConfigurationLine::_report_property_was_set(const jvxComponentIdentification
 		_common_configurationline.theLines.clear();
 		return(JVX_NO_ERROR);
 	}
+
+} // namespace AYF

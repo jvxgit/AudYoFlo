@@ -2,12 +2,12 @@
 
 jvxErrorType
 CjvxSpNMixChainEnterLeave::put_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename,
 	jvxInt32 lineno)
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::put_configuration(callMan,
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::put_configuration(callMan,
 		processor, sectionToContainAllSubsectionsForMe,
 		filename, lineno);
 	if (res == JVX_NO_ERROR)
@@ -22,10 +22,10 @@ CjvxSpNMixChainEnterLeave::put_configuration(jvxCallManagerConfiguration* callMa
 
 jvxErrorType 
 CjvxSpNMixChainEnterLeave::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
-	jvxErrorType res = CjvxBareNode1ioRearrange::get_configuration(callMan,
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::get_configuration(callMan,
 		processor,sectionWhereToAddAllSubsections );
 	if (res == JVX_NO_ERROR)
 	{

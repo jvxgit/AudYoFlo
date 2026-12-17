@@ -1,4 +1,4 @@
-	virtual jvxErrorType JVX_CALLINGCONVENTION uid_for_reference(IjvxDataConnectionProcess* ref, jvxSize* uid) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION uid_for_reference(AYF::IjvxDataConnectionProcess* ref, jvxSize* uid) override
 	{
 		return this->_uid_for_reference(ref, uid);
 	}; 
@@ -18,17 +18,17 @@
 		return this->_number_connections_process(num);
 	};
 	
-	virtual jvxErrorType JVX_CALLINGCONVENTION reference_connection_process(jvxSize idx, IjvxDataConnectionProcess** connected) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION reference_connection_process(jvxSize idx, AYF::IjvxDataConnectionProcess** connected) override
 	{
 		return this->_reference_connection_process(idx, connected);
 	};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION reference_connection_process_uid(jvxSize uid, IjvxDataConnectionProcess** connected) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION reference_connection_process_uid(jvxSize uid, AYF::IjvxDataConnectionProcess** connected) override
 	{
 		return this->_reference_connection_process_uid(uid, connected);
 	};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_connection_process(IjvxDataConnectionProcess* connected) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_connection_process(AYF::IjvxDataConnectionProcess* connected) override
 	{
 		return this->_return_reference_connection_process(connected);
 	};
@@ -52,7 +52,7 @@
 
 	// ==========================================================================================
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION uid_for_reference(IjvxDataConnectionGroup* ref, jvxSize* uid) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION uid_for_reference(AYF::IjvxDataConnectionGroup* ref, jvxSize* uid) override
 	{
 		return this->_uid_for_reference(ref, uid);
 	};
@@ -62,17 +62,17 @@
 		return this->_number_connections_group(num);
 	};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION reference_connection_group(jvxSize idx, IjvxDataConnectionGroup** connected) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION reference_connection_group(jvxSize idx, AYF::IjvxDataConnectionGroup** connected) override
 	{
 		return this->_reference_connection_group(idx, connected);
 	};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION reference_connection_group_uid(jvxSize uid, IjvxDataConnectionGroup** connected) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION reference_connection_group_uid(jvxSize uid, AYF::IjvxDataConnectionGroup** connected) override
 	{
 		return this->_reference_connection_group_uid(uid, connected);
 	};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_connection_group(IjvxDataConnectionGroup* connected) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_connection_group(AYF::IjvxDataConnectionGroup* connected) override
 	{
 		return this->_return_reference_connection_group(connected);
 	};
@@ -93,13 +93,13 @@
 
 	// =======================================================================================================
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION register_connection_factory(IjvxConnectorFactory* theFac) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION register_connection_factory(AYF::IjvxConnectorFactory* theFac) override
 	{
 		return this->_register_connection_factory(  theFac);
 	};
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION unregister_connection_factory(
-		IjvxConnectorFactory* theFac) override
+		AYF::IjvxConnectorFactory* theFac) override
 	{
 		return this->_unregister_connection_factory( theFac);
 	};
@@ -109,30 +109,30 @@
 		return this->_number_connection_factories( num);
 	};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION reference_connection_factory(jvxSize idx, IjvxConnectorFactory** theFac, jvxSize* unique_id) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION reference_connection_factory(jvxSize idx, AYF::IjvxConnectorFactory** theFac, jvxSize* unique_id) override
 	{
 		return this->_reference_connection_factory( idx, theFac, unique_id);
 	};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION reference_connection_factory_uid(jvxSize unique_id, IjvxConnectorFactory** theFac) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION reference_connection_factory_uid(jvxSize unique_id, AYF::IjvxConnectorFactory** theFac) override
 	{
 		return this->_reference_connection_factory_uid(unique_id, theFac);
 	};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_connection_factory(IjvxConnectorFactory* theFac) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_connection_factory(AYF::IjvxConnectorFactory* theFac) override
 	{
 		return this->_return_reference_connection_factory(theFac);
 	};
 
 	// ============================================================================================================
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION register_connection_master_factory(IjvxConnectionMasterFactory* theFac) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION register_connection_master_factory(AYF::IjvxConnectionMasterFactory* theFac) override
 	{
 		return this->_register_connection_master_factory(theFac);
 	};
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION unregister_connection_master_factory(
-		IjvxConnectionMasterFactory* theFac) override
+		AYF::IjvxConnectionMasterFactory* theFac) override
 	{
 		return this->_unregister_connection_master_factory(theFac);
 	};
@@ -142,17 +142,17 @@
 		return this->_number_connection_master_factories(num);
 	};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION reference_connection_master_factory(jvxSize idx, IjvxConnectionMasterFactory** theFac, jvxSize* unique_id) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION reference_connection_master_factory(jvxSize idx, AYF::IjvxConnectionMasterFactory** theFac, jvxSize* unique_id) override
 	{
 		return this->_reference_connection_master_factory(idx, theFac, unique_id);
 	};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION reference_connection_master_factory_uid(jvxSize unique_id, IjvxConnectionMasterFactory** theFac ) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION reference_connection_master_factory_uid(jvxSize unique_id, AYF::IjvxConnectionMasterFactory** theFac ) override
 	{
 		return this->_reference_connection_master_factory_uid(unique_id, theFac);
 	};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_connection_master_factory(IjvxConnectionMasterFactory* theFac) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_connection_master_factory(AYF::IjvxConnectionMasterFactory* theFac) override
 	{
 		return this->_return_reference_connection_master_factory(theFac);
 	};
@@ -164,22 +164,22 @@
 		return this->_number_connection_rules(num);
 	};
 	
-	virtual jvxErrorType JVX_CALLINGCONVENTION reference_connection_rule(jvxSize idx, IjvxDataConnectionRule** rule_on_return)override
+	virtual jvxErrorType JVX_CALLINGCONVENTION reference_connection_rule(jvxSize idx, AYF::IjvxDataConnectionRule** rule_on_return)override
 	{
 		return this->_reference_connection_rule(idx, rule_on_return);
 	};
 	
-	virtual jvxErrorType JVX_CALLINGCONVENTION reference_connection_rule_uid(jvxSize uId, IjvxDataConnectionRule** rule_on_return)override
+	virtual jvxErrorType JVX_CALLINGCONVENTION reference_connection_rule_uid(jvxSize uId, AYF::IjvxDataConnectionRule** rule_on_return)override
 	{
 		return this->_reference_connection_rule_uid(uId, rule_on_return);
 	};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION uid_for_reference(IjvxDataConnectionRule* ref, jvxSize* uid) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION uid_for_reference(AYF::IjvxDataConnectionRule* ref, jvxSize* uid) override
 	{
 		return this->_uid_for_reference(ref, uid);
 	};
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_connection_rule(IjvxDataConnectionRule* rule_to_return)override
+	virtual jvxErrorType JVX_CALLINGCONVENTION return_reference_connection_rule(AYF::IjvxDataConnectionRule* rule_to_return)override
 	{
 		return this->_return_reference_connection_rule(rule_to_return);
 	};
@@ -216,7 +216,7 @@
 	}
 	*/
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION uid_for_reference(IjvxDataConnectionCommon* ref, jvxSize* uid, jvxBool* isProcess) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION uid_for_reference(AYF::IjvxDataConnectionCommon* ref, jvxSize* uid, jvxBool* isProcess) override
 	{
 		return this->_uid_for_reference(ref,  uid, isProcess);
 	}
@@ -231,7 +231,7 @@
 		return this->_ready_for_start(uid, reason_if_not);
 	}
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION set_ready_handler(IjvxDataConnections_checkready* ptr) override
+	virtual jvxErrorType JVX_CALLINGCONVENTION set_ready_handler(AYF::IjvxDataConnections_checkready* ptr) override
 	{
 		return this->_set_ready_handler(ptr);
 	}

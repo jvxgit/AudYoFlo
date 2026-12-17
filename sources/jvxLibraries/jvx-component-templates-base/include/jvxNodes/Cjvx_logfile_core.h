@@ -4,6 +4,8 @@
 #include "pcg_CjvxNode_logfile_pcg.h"
 #include "CjvxLogSignalsToFile.h"
 
+namespace AYF {
+
 class Cjvx_logfile_core: public CjvxNode_logfile_genpcg
 {
 protected:
@@ -16,9 +18,9 @@ protected:
 		jvxDataFormat format;
 	};
 
-	IjvxObject* objRef = nullptr;
+	AYF::IjvxObject* objRef = nullptr;
 	CjvxProperties* propRef = nullptr;
-	IjvxHiddenInterface* theHostRef = nullptr;
+	AYF::IjvxHiddenInterface* theHostRef = nullptr;
 	
 	CjvxLogSignalsToFile theLogger;
 
@@ -30,8 +32,8 @@ public:
 	JVX_CALLINGCONVENTION Cjvx_logfile_core();
 	virtual JVX_CALLINGCONVENTION ~Cjvx_logfile_core();
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION lfc_activate(IjvxObject* objRef,
-		CjvxProperties* prpRef, IjvxHiddenInterface* hRef,
+	virtual jvxErrorType JVX_CALLINGCONVENTION lfc_activate(AYF::IjvxObject* objRef,
+		CjvxProperties* prpRef, AYF::IjvxHiddenInterface* hRef,
 		const std::string& logger_prop_prefix, jvxSize numFramesLog, jvxSize timeoutMsec, 
 		const char* gTitle_spec = NULL, const char* fPrefix_spec = NULL,
 		const char* textActivate_spec = NULL, const char* textLogfilePrefix_spec = NULL);
@@ -40,14 +42,14 @@ public:
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION lfc_put_configuration_active(
 		jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename,
 		jvxInt32 lineno,
 		std::vector<std::string>& warns);
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION lfc_get_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections);
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION lfc_set_property(
@@ -69,4 +71,6 @@ public:
 	//jvxSize lookup_uid(const std::string& description);
 };
 
+
+} // namespace AYF
 #endif

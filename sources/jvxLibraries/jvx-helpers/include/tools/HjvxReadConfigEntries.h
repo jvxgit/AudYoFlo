@@ -16,27 +16,27 @@ struct oneFlagSetEntry
 };
 
 jvxErrorType
-HjvxConfigProcessor_readEntry_nameEntry(IjvxConfigProcessor* theReader, jvxConfigData* theSection, std::string& entry);
+HjvxConfigProcessor_readEntry_nameEntry(AYF::IjvxConfigProcessor* theReader, jvxConfigData* theSection, std::string& entry);
 
 jvxErrorType
-HjvxConfigProcessor_readEntry_originEntry(IjvxConfigProcessor* theReader, jvxConfigData* theSection, std::string nmToken, std::string& fileName, jvxInt32& lineno);
+HjvxConfigProcessor_readEntry_originEntry(AYF::IjvxConfigProcessor* theReader, jvxConfigData* theSection, std::string nmToken, std::string& fileName, jvxInt32& lineno);
 
 jvxErrorType
-HjvxConfigProcessor_readEntry_originEntry(IjvxConfigProcessor* theReader, jvxConfigData* theSection, std::string& fileName, jvxInt32& lineno);
+HjvxConfigProcessor_readEntry_originEntry(AYF::IjvxConfigProcessor* theReader, jvxConfigData* theSection, std::string& fileName, jvxInt32& lineno);
 
 jvxErrorType
-HjvxConfigProcessor_readEntries_originEntry(IjvxConfigProcessor* theReader, jvxConfigData* theSection, std::string nmToken, std::vector<oneOriginCfgEntry>& origins);
+HjvxConfigProcessor_readEntries_originEntry(AYF::IjvxConfigProcessor* theReader, jvxConfigData* theSection, std::string nmToken, std::vector<oneOriginCfgEntry>& origins);
 
 jvxErrorType
-HjvxConfigProcessor_readEntry_references(IjvxConfigProcessor* theReader, jvxConfigData* theSection, std::string nmToken, std::string& nmKey, 
+HjvxConfigProcessor_readEntry_references(AYF::IjvxConfigProcessor* theReader, jvxConfigData* theSection, std::string nmToken, std::string& nmKey, 
 	jvxBool* isAbsolute, std::vector<std::string>& lstReference);
 
 jvxErrorType
-HjvxConfigProcessor_readEntries_assignmentStringList(IjvxConfigProcessor* theReader, jvxConfigData* theSection, const std::string& nmToken, std::vector<std::string>& entries,
+HjvxConfigProcessor_readEntries_assignmentStringList(AYF::IjvxConfigProcessor* theReader, jvxConfigData* theSection, const std::string& nmToken, std::vector<std::string>& entries,
 	std::vector< oneFlagSetEntry>* flags = nullptr, jvxCBitField whattodo = JVX_PROPERTY_FLAGTAG_OPERATE_READ_CONTENT);
 
 template <typename T> jvxErrorType
-HjvxConfigProcessor_readEntry_assignment(IjvxConfigProcessor* theReader, jvxConfigData* theSection, std::string nmToken, T* entries, 
+HjvxConfigProcessor_readEntry_assignment(AYF::IjvxConfigProcessor* theReader, jvxConfigData* theSection, std::string nmToken, T* entries, 
 	jvxAccessRightFlags_rwcd* acc_flags = NULL, jvxConfigModeFlags* cfg_flags = NULL, jvxCBitField whattodo = JVX_PROPERTY_FLAGTAG_OPERATE_READ_CONTENT)
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -97,7 +97,7 @@ HjvxConfigProcessor_readEntry_assignment(IjvxConfigProcessor* theReader, jvxConf
 }
 
 template <typename T> jvxErrorType
-HjvxConfigProcessor_readEntry_1dList(IjvxConfigProcessor* theReader, jvxConfigData* theSection, std::string nmToken, jvxSize idx, T* entries, jvxSize numValues, 
+HjvxConfigProcessor_readEntry_1dList(AYF::IjvxConfigProcessor* theReader, jvxConfigData* theSection, std::string nmToken, jvxSize idx, T* entries, jvxSize numValues, 
 	jvxAccessRightFlags_rwcd* acc_flags = NULL, jvxConfigModeFlags* cfg_flags = NULL, jvxCBitField whattodo = JVX_PROPERTY_FLAGTAG_OPERATE_READ_CONTENT)
 {
 	jvxSize i;
@@ -210,7 +210,7 @@ HjvxConfigProcessor_readEntry_1dList(IjvxConfigProcessor* theReader, jvxConfigDa
 }
   
 template <typename T> jvxErrorType
-HjvxConfigProcessor_readEntry_1dList(IjvxConfigProcessor* theReader, jvxConfigData* theSection, std::string nmToken, T* entries, jvxSize numValues, 
+HjvxConfigProcessor_readEntry_1dList(AYF::IjvxConfigProcessor* theReader, jvxConfigData* theSection, std::string nmToken, T* entries, jvxSize numValues, 
 	jvxAccessRightFlags_rwcd* acc_flags = NULL, jvxConfigModeFlags* cfg_flags = NULL, jvxCBitField whattodo = JVX_PROPERTY_FLAGTAG_OPERATE_READ_CONTENT)
 {
 	return(HjvxConfigProcessor_readEntry_1dList<T>(theReader, theSection, nmToken, 0, entries, numValues, acc_flags, cfg_flags, whattodo));
@@ -221,11 +221,11 @@ HjvxConfigProcessor_readEntry_1dList(IjvxConfigProcessor* theReader, jvxConfigDa
  *********************************************************************************/
 
 jvxErrorType
-HjvxConfigProcessor_readEntry_assignmentBitField(IjvxConfigProcessor* theReader, jvxConfigData* theSection, std::string nmToken, jvxBitField* entry, 
+HjvxConfigProcessor_readEntry_assignmentBitField(AYF::IjvxConfigProcessor* theReader, jvxConfigData* theSection, std::string nmToken, jvxBitField* entry, 
 	jvxAccessRightFlags_rwcd* acc_flags = NULL, jvxConfigModeFlags* cfg_flags = NULL, jvxCBitField whattodo = JVX_PROPERTY_FLAGTAG_OPERATE_READ_CONTENT);
 
 template <typename T>  jvxErrorType
-HjvxConfigProcessor_readEntry_assignmentSpec(IjvxConfigProcessor* theReader, jvxConfigData* theSection, std::string nmToken, T* entry, 
+HjvxConfigProcessor_readEntry_assignmentSpec(AYF::IjvxConfigProcessor* theReader, jvxConfigData* theSection, std::string nmToken, T* entry, 
 	jvxAccessRightFlags_rwcd* acc_flags = NULL, jvxConfigModeFlags* cfg_flags = NULL, jvxCBitField whattodo = JVX_PROPERTY_FLAGTAG_OPERATE_READ_CONTENT)
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -289,7 +289,7 @@ HjvxConfigProcessor_readEntry_assignmentSpec(IjvxConfigProcessor* theReader, jvx
  *********************************************************************************/
 
 jvxErrorType
-HjvxConfigProcessor_readEntry_1dList_allocate(IjvxConfigProcessor* theReader, jvxConfigData* theSection, std::string nmToken,  jvxApiValueList* entries, jvxSize* num, 
+HjvxConfigProcessor_readEntry_1dList_allocate(AYF::IjvxConfigProcessor* theReader, jvxConfigData* theSection, std::string nmToken,  jvxApiValueList* entries, jvxSize* num, 
 	jvxAccessRightFlags_rwcd* acc_flags = NULL, jvxConfigModeFlags* cfg_flags = NULL, jvxCBitField whattodo = JVX_PROPERTY_FLAGTAG_OPERATE_READ_CONTENT);
 
 /**********************************************************************************
@@ -297,7 +297,7 @@ HjvxConfigProcessor_readEntry_1dList_allocate(IjvxConfigProcessor* theReader, jv
  *********************************************************************************/
 
 template <typename T>  jvxErrorType
-HjvxConfigProcessor_readEntry_1dList(IjvxConfigProcessor* theReader, jvxConfigData* theSection, std::string nmToken, jvxSize idx, std::vector<T>& entries, 
+HjvxConfigProcessor_readEntry_1dList(AYF::IjvxConfigProcessor* theReader, jvxConfigData* theSection, std::string nmToken, jvxSize idx, std::vector<T>& entries, 
 	jvxAccessRightFlags_rwcd* acc_flags = NULL, jvxConfigModeFlags* cfg_flags = NULL, jvxCBitField whattodo = JVX_PROPERTY_FLAGTAG_OPERATE_READ_CONTENT)
 {
 	jvxSize i;
@@ -396,14 +396,14 @@ HjvxConfigProcessor_readEntry_1dList(IjvxConfigProcessor* theReader, jvxConfigDa
 }
 
 template <typename T>  jvxErrorType
-HjvxConfigProcessor_readEntry_1dList(IjvxConfigProcessor* theReader, jvxConfigData* theSection, std::string nmToken, std::vector<T>& entries, 
+HjvxConfigProcessor_readEntry_1dList(AYF::IjvxConfigProcessor* theReader, jvxConfigData* theSection, std::string nmToken, std::vector<T>& entries, 
 	jvxAccessRightFlags_rwcd* acc_flags = NULL, jvxConfigModeFlags* cfg_flags = NULL, jvxCBitField whattodo = JVX_PROPERTY_FLAGTAG_OPERATE_READ_CONTENT)
 {
 	return(HjvxConfigProcessor_readEntry_1dList<T>(theReader, theSection, nmToken, 0, entries));
 }
 
 template <typename T>  jvxErrorType
-HjvxConfigProcessor_readEntry_1dSpecList(IjvxConfigProcessor* theReader, jvxConfigData* theSection, const std::string& nmToken, std::vector<T>& entries, 
+HjvxConfigProcessor_readEntry_1dSpecList(AYF::IjvxConfigProcessor* theReader, jvxConfigData* theSection, const std::string& nmToken, std::vector<T>& entries, 
 	jvxAccessRightFlags_rwcd* acc_flags = NULL, jvxConfigModeFlags* cfg_flags = NULL, jvxCBitField whattodo = JVX_PROPERTY_FLAGTAG_OPERATE_READ_CONTENT)
 {
 	jvxSize i;
@@ -498,25 +498,25 @@ HjvxConfigProcessor_readEntry_1dSpecList(IjvxConfigProcessor* theReader, jvxConf
  * Read string/string list entries in config file 
  *********************************************************************************/
  jvxErrorType
-HjvxConfigProcessor_readEntry_assignmentStringList(IjvxConfigProcessor* theReader, jvxConfigData* theSection, std::string nmToken, std::vector<std::string>* entries, 
+HjvxConfigProcessor_readEntry_assignmentStringList(AYF::IjvxConfigProcessor* theReader, jvxConfigData* theSection, std::string nmToken, std::vector<std::string>* entries, 
 	jvxAccessRightFlags_rwcd* acc_flags = NULL, jvxConfigModeFlags* cfg_flags = NULL, jvxCBitField whattodo = JVX_PROPERTY_FLAGTAG_OPERATE_READ_CONTENT);
 
  jvxErrorType
-HjvxConfigProcessor_readEntry_assignmentSelectionList(IjvxConfigProcessor* theReader, jvxConfigData* theSection, 
+HjvxConfigProcessor_readEntry_assignmentSelectionList(AYF::IjvxConfigProcessor* theReader, jvxConfigData* theSection, 
 	std::string nmToken, jvxSelectionList_cpp* entries, bool onlySelectionToConfig = false, jvxBool ignoreProblems = true,
 	jvxAccessRightFlags_rwcd* acc_flags = NULL, jvxConfigModeFlags* cfg_flags = NULL, jvxCBitField whattodo = JVX_PROPERTY_FLAGTAG_OPERATE_READ_CONTENT,
 	std::vector<std::string>* entriesOnReturnIfNotAssigned = nullptr);
 
 jvxErrorType
-HjvxConfigProcessor_readEntry_assignmentString(IjvxConfigProcessor* theReader, jvxConfigData* theSection, std::string nmToken, std::string* entry, 
+HjvxConfigProcessor_readEntry_assignmentString(AYF::IjvxConfigProcessor* theReader, jvxConfigData* theSection, std::string nmToken, std::string* entry, 
 	jvxAccessRightFlags_rwcd* acc_flags = NULL, jvxConfigModeFlags* cfg_flags = NULL, jvxCBitField whattodo = JVX_PROPERTY_FLAGTAG_OPERATE_READ_CONTENT);
 
 jvxErrorType
-HjvxConfigProcessor_readEntry_assignmentValueInRange(IjvxConfigProcessor* theReader, jvxConfigData* theSection, std::string nmToken, jvxValueInRange* entries, bool onlySelectionToConfig = false, 
+HjvxConfigProcessor_readEntry_assignmentValueInRange(AYF::IjvxConfigProcessor* theReader, jvxConfigData* theSection, std::string nmToken, jvxValueInRange* entries, bool onlySelectionToConfig = false, 
 	jvxAccessRightFlags_rwcd* acc_flags = NULL, jvxConfigModeFlags* cfg_flags = NULL, jvxCBitField whattodo = JVX_PROPERTY_FLAGTAG_OPERATE_READ_CONTENT);
 
 template <typename T> jvxErrorType
-HjvxConfigProcessor_readEntry_1dList_allocate_circ(IjvxConfigProcessor* theReader, jvxConfigData* theSection, std::string nmToken, T** entries, jvxSize* numValues, jvxSize& idxEntry, 
+HjvxConfigProcessor_readEntry_1dList_allocate_circ(AYF::IjvxConfigProcessor* theReader, jvxConfigData* theSection, std::string nmToken, T** entries, jvxSize* numValues, jvxSize& idxEntry, 
 	jvxAccessRightFlags_rwcd* acc_flags = NULL, jvxConfigModeFlags* cfg_flags = NULL, jvxCBitField whattodo = JVX_PROPERTY_FLAGTAG_OPERATE_READ_CONTENT)
 {
 	jvxSize i;

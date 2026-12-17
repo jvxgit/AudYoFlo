@@ -30,8 +30,8 @@ class mexConfigReader: public CjvxCToMatlabConverter
 {
 	struct
 	{
-		IjvxConfigProcessor* theHdl;
-		IjvxObject* theObj;
+		AYF::IjvxConfigProcessor* theHdl;
+		AYF::IjvxObject* theObj;
 	} theReader;
 
 

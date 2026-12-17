@@ -28,7 +28,7 @@ static oneColor givenColors[NUM_COLORS] =
 	{Qt::magenta, "magenta"}
 };
 
-JVX_QT_WIDGET_INIT_DEFINE(IjvxQtSpecificHWidget, jvxQtMeasureAudioJitter, CjvxQtMeasureAudio_jitter)
+JVX_QT_WIDGET_INIT_DEFINE(AYF::IjvxQtSpecificHWidget, jvxQtMeasureAudioJitter, CjvxQtMeasureAudio_jitter)
 /*
 jvxErrorType init_IjvxQtMeasureAudio_jitter(IjvxQtSpecificWidget** returnWidget, QWidget* parent)
 {
@@ -40,7 +40,7 @@ jvxErrorType init_IjvxQtMeasureAudio_jitter(IjvxQtSpecificWidget** returnWidget,
 	return(JVX_ERROR_INVALID_ARGUMENT);
 }
 */
-JVX_QT_WIDGET_TERMINATE_DEFINE(IjvxQtSpecificHWidget, jvxQtMeasureAudioJitter)
+JVX_QT_WIDGET_TERMINATE_DEFINE(AYF::IjvxQtSpecificHWidget, jvxQtMeasureAudioJitter)
 
 /*jvxErrorType terminate_IjvxQtMeasureAudio_jitter(IjvxQtSpecificWidget* returnWidget)
 {
@@ -65,7 +65,7 @@ CjvxQtMeasureAudio_jitter::~CjvxQtMeasureAudio_jitter()
 }
 
 void
-CjvxQtMeasureAudio_jitter::init(IjvxHost* theHostRef, jvxCBitField mode, jvxHandle* specPtr, IjvxQtSpecificWidget_report* bwd )
+CjvxQtMeasureAudio_jitter::init(AYF::IjvxHost* theHostRef, jvxCBitField mode, jvxHandle* specPtr, AYF::IjvxQtSpecificWidget_report* bwd )
 {
 	jvxSize i;
 	this->setupUi(this);
@@ -193,7 +193,7 @@ CjvxQtMeasureAudio_jitter::terminate()
 }
 
 jvxErrorType
-CjvxQtMeasureAudio_jitter::addPropertyReference(IjvxAccessProperties* propRefIn, const std::string& prefixArg, const std::string& identArg)
+CjvxQtMeasureAudio_jitter::addPropertyReference(AYF::IjvxAccessProperties* propRefIn, const std::string& prefixArg, const std::string& identArg)
 {
 	if (propRef == NULL)
 	{
@@ -217,7 +217,7 @@ CjvxQtMeasureAudio_jitter::deactivate()
 }
 
 jvxErrorType
-CjvxQtMeasureAudio_jitter::removePropertyReference(IjvxAccessProperties* propRefIn)
+CjvxQtMeasureAudio_jitter::removePropertyReference(AYF::IjvxAccessProperties* propRefIn)
 {
 	if (propRef)
 	{

@@ -97,7 +97,7 @@ CjvxMainWindowControl::trigger_operation(
 jvxErrorType 
 CjvxMainWindowControl::register_functional_callback(
 	jvxMainWindowController_register_functional_ids id_operation,
-	IjvxMainWindowController_report* bwd,
+	AYF::IjvxMainWindowController_report* bwd,
 	jvxHandle* privData,
 	const char* contentData,
 	jvxSize* id, jvxBool is_parameter, 
@@ -323,7 +323,7 @@ CjvxMainWindowControl::action_value_selection_slot()
 				varsPD = senderO->property("private");
 				if (varsCB.isValid() && varsPD.isValid())
 				{
-					IjvxMainWindowController_report* cbPtr = reinterpret_cast<IjvxMainWindowController_report*>(varsCB.value<void*>());
+					AYF::IjvxMainWindowController_report* cbPtr = reinterpret_cast<AYF::IjvxMainWindowController_report*>(varsCB.value<void*>());
 					jvxHandle* prPtr = varsPD.value<void*>();
 					jvxValue var;
 					if (cbPtr)
@@ -391,7 +391,7 @@ CjvxMainWindowControl::action_value_selection_slot()
 }
 
 jvxErrorType
-CjvxMainWindowControl::register_action_widget(const std::string& descr, IjvxQtSpecificWidget_base* widget, IjvxQtWidgetFrameDialog* fwidget,
+CjvxMainWindowControl::register_action_widget(const std::string& descr, AYF::IjvxQtSpecificWidget_base* widget, AYF::IjvxQtWidgetFrameDialog* fwidget,
 	jvxMainWindowController_register_separator_ids sepEnum)
 {
 	std::map<std::string, subWidgetAndAction>::iterator elm = registeredSubwidgets.find(descr);
@@ -446,7 +446,7 @@ CjvxMainWindowControl::register_action_widget(const std::string& descr, IjvxQtSp
 }
 
 jvxErrorType
-CjvxMainWindowControl::unregister_action_widget(const std::string& descr, IjvxQtSpecificWidget_base* widget, IjvxQtWidgetFrameDialog* fwidget)
+CjvxMainWindowControl::unregister_action_widget(const std::string& descr, AYF::IjvxQtSpecificWidget_base* widget, AYF::IjvxQtWidgetFrameDialog* fwidget)
 {
 	std::map<std::string, subWidgetAndAction>::iterator elm = registeredSubwidgets.find(descr);
 	if (elm != registeredSubwidgets.end())
@@ -491,7 +491,7 @@ CjvxMainWindowControl::updateSingleAction(QAction* act)
 			varsPD = act->property("private");
 			if (varsCB.isValid() && varsPD.isValid())
 			{
-				IjvxMainWindowController_report* cbPtr = reinterpret_cast<IjvxMainWindowController_report*>(varsCB.value<void*>());
+				AYF::IjvxMainWindowController_report* cbPtr = reinterpret_cast<AYF::IjvxMainWindowController_report*>(varsCB.value<void*>());
 				jvxHandle* prPtr = varsPD.value<void*>();
 				jvxValue var;
 				if (cbPtr)

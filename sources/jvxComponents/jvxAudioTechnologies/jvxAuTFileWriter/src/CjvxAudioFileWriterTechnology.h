@@ -9,14 +9,14 @@
 #include "pcg_exports_technology.h"
 
 class CjvxAudioFileWriterTechnology : 
-	public CjvxTemplateTechnologyVD<CjvxAudioFileWriterDevice>,
-	public IjvxConfiguration, public IjvxConfigurationDone,
+	public AYF::CjvxTemplateTechnologyVD<CjvxAudioFileWriterDevice>,
+	public AYF::IjvxConfiguration, public AYF::IjvxConfigurationDone,
 	public genFileWriter_technology
 {
 private:
 
 	// We keep a secondary map to store the pointers to the "real" pointers
-	std::map<IjvxDevice*, CjvxAudioFileWriterDevice*> lstDevType;
+	std::map<AYF::IjvxDevice*, CjvxAudioFileWriterDevice*> lstDevType;
 
 	std::string selectedFile;
 
@@ -40,23 +40,23 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION activate()override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION deactivate()override;
 
-	virtual jvxErrorType return_device(IjvxDevice* dev) override;
+	virtual jvxErrorType return_device(AYF::IjvxDevice* dev) override;
 
 	// ===============================================================
 	// ===============================================================
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor,
+	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename = "", jvxInt32 lineno = -1) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION done_configuration() override;
 
 #define JVX_INTERFACE_SUPPORT_CONFIGURATION
 #define JVX_INTERFACE_SUPPORT_CONFIGURATION_DONE
 #define JVX_INTERFACE_SUPPORT_PROPERTIES
-#define JVX_INTERFACE_SUPPORT_BASE_CLASS CjvxTemplateTechnologyVD<CjvxAudioFileWriterDevice>
+#define JVX_INTERFACE_SUPPORT_BASE_CLASS AYF::CjvxTemplateTechnologyVD<CjvxAudioFileWriterDevice>
 #include "codeFragments/simplify/jvxHiddenInterface_simplify.h"
 #undef JVX_INTERFACE_SUPPORT_BASE_CLASS
 #undef JVX_INTERFACE_SUPPORT_CONFIGURATION
@@ -86,7 +86,7 @@ public:
 		jvxSize& idSelectNew,
 		const std::string& cfg_compact = "" );
 	void update_local_properties(jvxBool trig_host, jvxSize idSelectNew);
-	void trigger_close_file_core(std::pair<IjvxDevice*, CjvxAudioFileWriterDevice*> elm);
+	void trigger_close_file_core(std::pair<AYF::IjvxDevice*, CjvxAudioFileWriterDevice*> elm);
 	void update_wav_params_from_props();
 };
 

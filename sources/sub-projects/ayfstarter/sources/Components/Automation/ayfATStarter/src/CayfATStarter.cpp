@@ -13,7 +13,7 @@
 #define JVX_ID_TRIGGER_FORWARD 1
 
 CayfATStarter::CayfATStarter(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-	CjvxAutomationReportConnect(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
+	CjvxAutomationReportConnect(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), AYF::CjvxProperties(module_name, *this)
 {
 	nmComponent = "CayfATStarter";
 }
@@ -232,9 +232,9 @@ CayfATStarter::handle_report_ss(
 	jvxStateSwitch ss,
 	CjvxAutomationReport::callSpecificParameters* params)
 {
-	IjvxObject* theObj = nullptr;
-	IjvxProperties* props = nullptr;
-	IjvxManipulate* manIf = nullptr;
+	AYF::IjvxObject* theObj = nullptr;
+	AYF::IjvxProperties* props = nullptr;
+	AYF::IjvxManipulate* manIf = nullptr;
 	jvxVariant val;
 	jvxErrorType resL = JVX_NO_ERROR;
 	jvxApiString astr;
@@ -552,7 +552,7 @@ CayfATStarter::handle_report_ss(
 jvxErrorType
 CayfATStarter::adapt_single_property_on_event(jvxSize purposeId,
 	const std::string& nmChain, const std::string& modName,
-	const std::string& cpDescription, jvxReportCommandRequest req, IjvxProperties* props)
+	const std::string& cpDescription, jvxReportCommandRequest req, AYF::IjvxProperties* props)
 {
 	jvxCallManagerProperties cGate;
 	jvxCBool valB = c_false;
@@ -793,7 +793,7 @@ CayfATStarter::allow_master_connect(
 jvxErrorType
 CayfATStarter::report_connection_factory_to_be_added(
 	jvxComponentIdentification tp_activated,
-	IjvxConnectorFactory* add)
+	AYF::IjvxConnectorFactory* add)
 {
 	return CjvxAutomationReportConnect::report_connection_factory_to_be_added(
 		tp_activated, add);
@@ -802,7 +802,7 @@ CayfATStarter::report_connection_factory_to_be_added(
 jvxErrorType
 CayfATStarter::report_connection_factory_removed(
 	jvxComponentIdentification tp_deactivated,
-	IjvxConnectorFactory* toremove)
+	AYF::IjvxConnectorFactory* toremove)
 {
 	return CjvxAutomationReportConnect::report_connection_factory_removed(
 		tp_deactivated, toremove);
@@ -846,12 +846,12 @@ CayfATStarter::request_hidden_interface(jvxInterfaceType tp, jvxHandle** hdl)
 	{
 	case JVX_INTERFACE_PROPERTIES:
 
-		*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxProperties*>(this));
+		*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxProperties*>(this));
 		break;
 
 	case JVX_INTERFACE_CONFIGURATION:
 
-		*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxConfiguration*>(this));
+		*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfiguration*>(this));
 		break;
 
 	default:
@@ -868,7 +868,7 @@ CayfATStarter::return_hidden_interface(jvxInterfaceType tp, jvxHandle* hdl)
 	switch (tp)
 	{
 	case JVX_INTERFACE_PROPERTIES:
-		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxProperties*>(this)))
+		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxProperties*>(this)))
 		{
 			res = JVX_NO_ERROR;
 		}
@@ -878,7 +878,7 @@ CayfATStarter::return_hidden_interface(jvxInterfaceType tp, jvxHandle* hdl)
 		}
 		break;
 	case JVX_INTERFACE_CONFIGURATION:
-		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxConfiguration*>(this)))
+		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfiguration*>(this)))
 		{
 			res = JVX_NO_ERROR;
 		}
@@ -894,7 +894,7 @@ CayfATStarter::return_hidden_interface(jvxInterfaceType tp, jvxHandle* hdl)
 }
 
 jvxErrorType 
-CayfATStarter::put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor,
+CayfATStarter::put_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno)
 {
 	if (_common_set_min.theState == JVX_STATE_ACTIVE)
@@ -906,7 +906,7 @@ CayfATStarter::put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfi
 
 jvxErrorType 
 CayfATStarter::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	if (_common_set_min.theState >= JVX_STATE_ACTIVE)
 	{

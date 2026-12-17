@@ -6,7 +6,7 @@
 #include "pcg_exports_node.h"
 #include "jvx_resampler/jvx_resampler_plotter.h"
 
-class CjvxAudioNodeViewer: public CjvxAudioNode, public genViewer_node
+class CjvxAudioNodeViewer: public AYF::CjvxAudioNode, public genViewer_node
 {
 
 private:

@@ -3,9 +3,9 @@
 
 struct jvx_propertyReferenceTriple
 {
-	IjvxObject* theObj;
+	AYF::IjvxObject* theObj;
 	jvxHandle* theHdl;
-	IjvxProperties* theProps;
+	AYF::IjvxProperties* theProps;
 	jvxComponentIdentification cpId;
 	jvx_propertyReferenceTriple()
 	{
@@ -19,7 +19,7 @@ class jvx_componentIdPropsCombo
 {
 public:
 	jvx_propertyReferenceTriple* refTriple;
-	IjvxAccessProperties* accProps;
+	AYF::IjvxAccessProperties* accProps;
 public:
 	jvx_componentIdPropsCombo()
 	{
@@ -49,7 +49,7 @@ bool jvx_findPropertyDescriptorId(jvxSize id, jvxDataFormat* form, jvxInt32* num
 bool jvx_findPropertyNameId(jvxSize id, std::string& name);
 
 jvxErrorType jvx_componentIdentification_properties_direct_add(
-	IjvxHost* hHost,
+	AYF::IjvxHost* hHost,
 	std::map<jvxComponentIdentification, jvx_componentIdPropsCombo>& theRegisteredComponentReferenceTriples,
 	jvxComponentIdentification tp, jvx_componentIdPropsCombo* newRefElm);
 
@@ -58,7 +58,7 @@ jvxErrorType jvx_componentIdentification_properties_find(
 	jvxComponentIdentification tp, jvx_componentIdPropsCombo& newRefElm);
 
 jvxErrorType jvx_componentIdentification_properties_erase(
-	IjvxHost* hHost,
+	AYF::IjvxHost* hHost,
 	std::map<jvxComponentIdentification, jvx_componentIdPropsCombo>& theRegisteredComponentReferenceTriples,
 	jvxComponentIdentification tp);
 
@@ -66,31 +66,31 @@ bool JVX_CHECK_STATUS_PROPERTY_ONLY_READ(jvxBool isValid, jvxPropertyAccessType 
 bool JVX_CHECK_STATUS_PROPERTY_ONLY_READ(jvxPropertyAccessType accessTp);
 
  jvxErrorType
-jvx_pushPropertyStringList(std::vector<std::string>& entries, IjvxObject* obj, IjvxProperties* prop, 
+jvx_pushPropertyStringList(std::vector<std::string>& entries, AYF::IjvxObject* obj, AYF::IjvxProperties* prop, 
 	jvxSize id, jvxPropertyCategoryType cat,
 	jvxCallManagerProperties& callGate);
 
  jvxErrorType
-jvx_pushPullPropertyStringList(std::vector<std::string>& entries, IjvxObject* obj, IjvxProperties* prop, jvxSize id, 
+jvx_pushPullPropertyStringList(std::vector<std::string>& entries, AYF::IjvxObject* obj, AYF::IjvxProperties* prop, jvxSize id, 
 	jvxPropertyCategoryType cat, jvxCallManagerProperties& callGate);
 
 jvxErrorType
-jvx_pushPullPropertyStringList(std::list<std::string>& entries, IjvxObject* obj, IjvxProperties* prop, jvxSize id, jvxPropertyCategoryType cat,
+jvx_pushPullPropertyStringList(std::list<std::string>& entries, AYF::IjvxObject* obj, AYF::IjvxProperties* prop, jvxSize id, jvxPropertyCategoryType cat,
 		 jvxCallManagerProperties& callGate);
 
 jvxErrorType
-jvx_pullPropertyStringList(std::vector<std::string>& entries,  IjvxObject* obj, IjvxProperties* prop, jvxSize id, jvxPropertyCategoryType cat, 
+jvx_pullPropertyStringList(std::vector<std::string>& entries,  AYF::IjvxObject* obj, AYF::IjvxProperties* prop, jvxSize id, jvxPropertyCategoryType cat, 
 	jvxCallManagerProperties& callGate);
 
  jvxErrorType
-jvx_pushPropertyString(std::string& entry,  IjvxObject* obj, IjvxProperties* prop, jvxSize id, jvxPropertyCategoryType cat,
+jvx_pushPropertyString(std::string& entry,  AYF::IjvxObject* obj, AYF::IjvxProperties* prop, jvxSize id, jvxPropertyCategoryType cat,
 	jvxCallManagerProperties& callGate);
 
  jvxErrorType
-jvx_pushPullPropertyString(std::string& entry,  IjvxObject* obj, IjvxProperties* prop, jvxSize id, jvxPropertyCategoryType cat, jvxCallManagerProperties& callGate);
+jvx_pushPullPropertyString(std::string& entry,  AYF::IjvxObject* obj, AYF::IjvxProperties* prop, jvxSize id, jvxPropertyCategoryType cat, jvxCallManagerProperties& callGate);
 
  jvxErrorType
-jvx_pullPropertyString(std::string& entry,  IjvxObject* obj, IjvxProperties* prop, jvxSize id, jvxPropertyCategoryType cat, jvxCallManagerProperties& callGate);
+jvx_pullPropertyString(std::string& entry,  AYF::IjvxObject* obj, AYF::IjvxProperties* prop, jvxSize id, jvxPropertyCategoryType cat, jvxCallManagerProperties& callGate);
 
  jvxExternalBuffer* jvx_allocate2DFieldExternalBuffer_full(jvxSize bLength,
 	 jvxSize numChannels, jvxDataFormat form, jvxDataFormatGroup subform,
@@ -116,19 +116,19 @@ jvx_pullPropertyString(std::string& entry,  IjvxObject* obj, IjvxProperties* pro
  void jvx_initPropertyDescription(jvxPropertyDescriptor& theStr);
 
 jvxErrorType jvx_getPropertyDescription(
-	IjvxProperties* theProps, 
+	AYF::IjvxProperties* theProps, 
 	jvx::propertyDescriptor::IjvxPropertyDescriptor& theStr, 
 	jvx::propertyAddress::IjvxPropertyAddress& ident,
 	jvxCallManagerProperties& callGate);
 
 jvxErrorType jvx_getPropertyDescription(
-	IjvxHost* theHost, 
+	AYF::IjvxHost* theHost, 
 	jvx::propertyDescriptor::IjvxPropertyDescriptor& theStr, 
 	jvxComponentIdentification tp, 
 	jvx::propertyAddress::IjvxPropertyAddress& ident,
 	jvxCallManagerProperties& callGate);
 
-jvxErrorType jvx_get_property(IjvxProperties* theProps, jvxHandle* fld, 
+jvxErrorType jvx_get_property(AYF::IjvxProperties* theProps, jvxHandle* fld, 
 	jvxSize offsetStart,
 	jvxSize numElements,
 	jvxDataFormat format,
@@ -136,7 +136,7 @@ jvxErrorType jvx_get_property(IjvxProperties* theProps, jvxHandle* fld,
 	const char* descriptor,
 	jvxCallManagerProperties& callGate);
 
-jvxErrorType jvx_get_property(IjvxProperties* theProps, jvxHandle* fld,
+jvxErrorType jvx_get_property(AYF::IjvxProperties* theProps, jvxHandle* fld,
 	jvxSize offsetStart,
 	jvxSize numElements,
 	jvxDataFormat format,
@@ -144,13 +144,13 @@ jvxErrorType jvx_get_property(IjvxProperties* theProps, jvxHandle* fld,
 	jvxSize idxprop,
 	jvxCallManagerProperties& callGate);
 
-jvxErrorType jvx_props_property(IjvxProperties* theProps,
+jvxErrorType jvx_props_property(AYF::IjvxProperties* theProps,
 	jvxSize* numElements,
 	jvxDataFormat* format,
 	const char* descriptor,
 	jvxCallManagerProperties& callGate);
 
- jvxErrorType jvx_get_property(IjvxHost* theHost, jvxHandle* fld, 
+ jvxErrorType jvx_get_property(AYF::IjvxHost* theHost, jvxHandle* fld, 
 	jvxSize offsetStart,
 	jvxSize numElements,
 	jvxDataFormat format,
@@ -159,7 +159,7 @@ jvxErrorType jvx_props_property(IjvxProperties* theProps,
 	const char* descriptor,
 	 jvxCallManagerProperties& callGate);
 
- jvxErrorType jvx_set_property(IjvxProperties* theProps, jvxHandle* fld, 
+ jvxErrorType jvx_set_property(AYF::IjvxProperties* theProps, jvxHandle* fld, 
 	jvxSize offsetStart,
 	jvxSize numElements,
 	jvxDataFormat format,
@@ -168,17 +168,17 @@ jvxErrorType jvx_props_property(IjvxProperties* theProps,
 	 jvxCallManagerProperties& callGate);
 
 
-// jvxErrorType jvx_status_get_property(IjvxProperties* theProps, const char* descriptor);
+// jvxErrorType jvx_status_get_property(AYF::IjvxProperties* theProps, const char* descriptor);
  
-//jvxErrorType jvx_status_set_property(IjvxProperties* theProps, const char* descriptor);
+//jvxErrorType jvx_status_set_property(AYF::IjvxProperties* theProps, const char* descriptor);
  jvxErrorType jvx_install_property_reference(
-	 IjvxProperties* theProps,
+	 AYF::IjvxProperties* theProps,
 	 jvxCallManagerProperties& callGate,
 	 jvx::propertyRawPointerType::IjvxRawPointerType& ptrRaw,
 	 jvx::propertyAddress::IjvxPropertyAddress& ident);
 
  jvxErrorType jvx_uninstall_property_reference(
-	 IjvxProperties* theProps,
+	 AYF::IjvxProperties* theProps,
 	 jvxCallManagerProperties& callGate,
 	 jvx::propertyRawPointerType::IjvxRawPointerType& ptrRaw,
 	 jvx::propertyAddress::IjvxPropertyAddress& ident);
@@ -221,7 +221,7 @@ namespace jvx {
 				jvxBool& contentOnly, jvxPropertyDecoderHintType decTp, std::string loadTarget, std::string loadTargetPP,
 				jvxCBitField fineTuningParams = 0, jvxSize llsel = 0);
 
-			jvxErrorType fromString(IjvxAccessProperties* propRef,
+			jvxErrorType fromString(AYF::IjvxAccessProperties* propRef,
 				jvxCallManagerProperties& callGate,
 				const jvx::propertyDescriptor::CjvxPropertyDescriptorCore& theDescr,
 				std::string loadTarget, std::string loadTargetPP,
@@ -243,7 +243,7 @@ namespace jvx {
 
 
 			/* Function used to convert an array into a string */
-			jvxErrorType toString(IjvxAccessProperties* propRef, jvxCallManagerProperties& callGate,
+			jvxErrorType toString(AYF::IjvxAccessProperties* propRef, jvxCallManagerProperties& callGate,
 				const jvxPropertyDescriptor& theDescr, std::string& retVal,
 				std::string& retValPostProcess,
 				jvxSize numDigits, jvxBool binList = false, jvxSize offStart = 0, 
@@ -310,7 +310,7 @@ baseclass::callbackname( \
 	const jvx::propertyRawPointerType::IjvxRawPointerType*& rawPtr, \
 	const jvx::propertyAddress::CjvxPropertyAddressGlobalId& ident, \
 	jvx::propertyDetail::CjvxTranferDetail& tune, jvxExtendedProps* extProps, \
-	jvxPropertyCallbackPurpose purp, jvxHandle* privateData) \
+	AYF::jvxPropertyCallbackPurpose purp, jvxHandle* privateData) \
 { \
 	if (privateData) \
 	{ \
@@ -324,14 +324,14 @@ baseclass::ic_ ## callbackname(jvxCallManagerProperties& callGate, \
 	const jvx::propertyRawPointerType::IjvxRawPointerType*& rawPtr, \
 	const jvx::propertyAddress::CjvxPropertyAddressGlobalId& ident, \
 	jvx::propertyDetail::CjvxTranferDetail& tune, jvxExtendedProps* extProps, \
-	jvxPropertyCallbackPurpose purp)
+	AYF::jvxPropertyCallbackPurpose purp)
 
 #define JVX_PROPERTIES_FORWARD_C_CALLBACK_EXECUTE_FULL_H(baseclass, callbackname) static jvxErrorType \
 callbackname(jvxCallManagerProperties& callGate, \
 	const jvx::propertyRawPointerType::IjvxRawPointerType*& rawPtr, \
 	const jvx::propertyAddress::CjvxPropertyAddressGlobalId& ident, \
 	jvx::propertyDetail::CjvxTranferDetail& tune, jvxExtendedProps* extProps, \
-	jvxPropertyCallbackPurpose purp, jvxHandle* privateData) \
+	AYF::jvxPropertyCallbackPurpose purp, jvxHandle* privateData) \
 { \
 	if (privateData) \
 	{ \
@@ -345,7 +345,7 @@ ic_ ## callbackname(jvxCallManagerProperties& callGate, \
 	const jvx::propertyRawPointerType::IjvxRawPointerType*& rawPtr, \
 	const jvx::propertyAddress::CjvxPropertyAddressGlobalId& ident, \
 	jvx::propertyDetail::CjvxTranferDetail& tune, jvxExtendedProps* extProps, \
-	jvxPropertyCallbackPurpose purp)
+	AYF::jvxPropertyCallbackPurpose purp)
 
 
 #define JVX_PROPERTIES_FORWARD_C_CALLBACK_DECLARE(callbackname) \
@@ -354,15 +354,15 @@ callbackname(jvxCallManagerProperties& callGate, \
 	const jvx::propertyRawPointerType::IjvxRawPointerType*& rawPtr, \
 	const jvx::propertyAddress::CjvxPropertyAddressGlobalId& ident, \
 	jvx::propertyDetail::CjvxTranferDetail& tune, jvxExtendedProps* extProps, \
-	jvxPropertyCallbackPurpose purp, jvxHandle* privateData); \
+	AYF::jvxPropertyCallbackPurpose purp, jvxHandle* privateData); \
 jvxErrorType \
 ic_ ## callbackname(jvxCallManagerProperties& callGate, \
 	const jvx::propertyRawPointerType::IjvxRawPointerType*& rawPtr, \
 	const jvx::propertyAddress::CjvxPropertyAddressGlobalId& ident, \
 	jvx::propertyDetail::CjvxTranferDetail& tune, jvxExtendedProps* extProps, \
-	jvxPropertyCallbackPurpose purp)
+	AYF::jvxPropertyCallbackPurpose purp)
 
-#define JVX_PROPERTIES_FORWARD_C_CALLBACK_REGISTER(CLASS, mess, ...) CLASS::register_callbacks(static_cast<CjvxProperties*>(this), __VA_ARGS__, reinterpret_cast<jvxHandle*>(this), mess);
+#define JVX_PROPERTIES_FORWARD_C_CALLBACK_REGISTER(CLASS, mess, ...) CLASS::register_callbacks(static_cast<AYF::CjvxProperties*>(this), __VA_ARGS__, reinterpret_cast<jvxHandle*>(this), mess);
 
 #define JVX_PROPERTY_CHECK_ID_CAT(idi, cati, genTp) ((idi == genTp.globalIdx) && (cati == genTp.category))
 #define JVX_PROPERTY_CHECK_ID_CAT_SIMPLE(prop) JVX_PROPERTY_CHECK_ID_CAT(ident.id, ident.cat, prop)

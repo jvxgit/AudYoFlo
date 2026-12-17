@@ -106,7 +106,7 @@ public:
 
 	// static bool mexReturnNumericMatrix(mxArray*& plhs, void** content, jvxDataFormat form, int dimY, int dimX);
 
-	static bool mexReturnStructSection(mxArray*& plhs, jvxConfigData* theSection, IjvxConfigProcessor* proc);
+	static bool mexReturnStructSection(mxArray*& plhs, jvxConfigData* theSection, AYF::IjvxConfigProcessor* proc);
 
 	static bool mexReturnDataFieldCell(mxArray*& plhs, std::vector<jvxData*> lstDbls, std::vector<jvxSize> lengths);
 

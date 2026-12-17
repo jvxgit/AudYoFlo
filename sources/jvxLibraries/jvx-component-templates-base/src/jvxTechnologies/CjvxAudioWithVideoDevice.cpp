@@ -1,5 +1,7 @@
 #include "jvxTechnologies/CjvxAudioWithVideoDevice.h"
 
+namespace AYF {
+
 CjvxAudioWithVideoDevice::CjvxAudioWithVideoDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 	CjvxAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
@@ -16,7 +18,7 @@ CjvxAudioWithVideoDevice::activate_connectors_master()
 
 	oneInputConnectorElement newElmIn;
 
-	newElmIn.theConnector = static_cast<IjvxInputConnectorSelect*>(this);
+	newElmIn.theConnector = static_cast<AYF::IjvxInputConnectorSelect*>(this);
 	_common_set_conn_factory.input_connectors[newElmIn.theConnector] = newElmIn;
 
 	plusVideo.icon.activate(this, this,"video", this, 1);
@@ -25,14 +27,14 @@ CjvxAudioWithVideoDevice::activate_connectors_master()
 	plusVideo.icon.report = this;
 	plusVideo.icon.report_trans = this;
 
-	newElmIn.theConnector = static_cast<IjvxInputConnectorSelect*>(&plusVideo.icon);
+	newElmIn.theConnector = static_cast<AYF::IjvxInputConnectorSelect*>(&plusVideo.icon);
 	_common_set_conn_factory.input_connectors[newElmIn.theConnector] = newElmIn;
 
 	// ===================================================================
 
 	oneOutputConnectorElement newElmOut;
 
-	newElmOut.theConnector = static_cast<IjvxOutputConnectorSelect*>(this);
+	newElmOut.theConnector = static_cast<AYF::IjvxOutputConnectorSelect*>(this);
 	_common_set_conn_factory.output_connectors[newElmOut.theConnector] = newElmOut;
 
 	plusVideo.ocon.activate(this, this, "video", this, 1);
@@ -42,15 +44,15 @@ CjvxAudioWithVideoDevice::activate_connectors_master()
 	plusVideo.ocon.report = this;
 	plusVideo.ocon.report_trans = this;
 
-	newElmOut.theConnector = static_cast<IjvxOutputConnectorSelect*>(&plusVideo.ocon);
+	newElmOut.theConnector = static_cast<AYF::IjvxOutputConnectorSelect*>(&plusVideo.ocon);
 	_common_set_conn_factory.output_connectors[newElmOut.theConnector] = newElmOut;
 
 	// ===================================================================
 
-	CjvxInputOutputConnector::lds_activate(nullptr, static_cast<IjvxObject*>(this),
-		static_cast<IjvxConnectorFactory*>(this), static_cast<IjvxConnectionMaster*>(this),
-		"audio", static_cast<IjvxInputConnector*>(this),
-		static_cast<IjvxOutputConnector*>(this));
+	CjvxInputOutputConnector::lds_activate(nullptr, static_cast<AYF::IjvxObject*>(this),
+		static_cast<AYF::IjvxConnectorFactory*>(this), static_cast<AYF::IjvxConnectionMaster*>(this),
+		"audio", static_cast<AYF::IjvxInputConnector*>(this),
+		static_cast<AYF::IjvxOutputConnector*>(this));
 	CjvxConnectorFactory::_activate_factory(this);
 	
 	// ===================================================================
@@ -58,10 +60,10 @@ CjvxAudioWithVideoDevice::activate_connectors_master()
 	oneMasterElement newElm;
 
 	CjvxConnectionMaster::_init_master(static_cast<CjvxObject*>(this), "audio",
-		static_cast<IjvxConnectionMasterFactory*>(this)); 			
+		static_cast<AYF::IjvxConnectionMasterFactory*>(this)); 			
 	
 	newElm.descror = "audio"; 
-	newElm.theMaster = static_cast<IjvxConnectionMaster*>(this); 
+	newElm.theMaster = static_cast<AYF::IjvxConnectionMaster*>(this); 
 	_common_set_conn_master_factory.masters[newElm.theMaster] = newElm; 
 
 	plusVideo.mas._common_set_ma_common.myParent = this;
@@ -73,10 +75,10 @@ CjvxAudioWithVideoDevice::activate_connectors_master()
 	plusVideo.mas._common_set_ma_common.cbRef = this;
 
 	newElm.descror = "video";
-	newElm.theMaster = static_cast<IjvxConnectionMaster*>(&plusVideo.mas);
+	newElm.theMaster = static_cast<AYF::IjvxConnectionMaster*>(&plusVideo.mas);
 	_common_set_conn_master_factory.masters[newElm.theMaster] = newElm;
 
-	CjvxConnectionMasterFactory::_activate_master_factory(static_cast<IjvxObject*>(this)); 	
+	CjvxConnectionMasterFactory::_activate_master_factory(static_cast<AYF::IjvxObject*>(this)); 	
 }
 
 void
@@ -197,3 +199,5 @@ CjvxAudioWithVideoDevice::before_connect_chain()
 {
 
 }
+
+} // namespace AYF

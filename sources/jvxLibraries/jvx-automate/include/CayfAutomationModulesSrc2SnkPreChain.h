@@ -61,15 +61,15 @@ namespace CayfAutomationModules
 	public:
 		CayfAutomationModulesSrc2SnkPreChain();
 
-		jvxErrorType activate(IjvxReport* report,
-			IjvxHost* host,
+		jvxErrorType activate(AYF::IjvxReport* report,
+			AYF::IjvxHost* host,
 			ayfAutoConnect_callbacks* cb,
 			jvxSize purpId,
 			const ayfConnectConfigSrc2SnkPreChain& cfg,
-			CjvxObjectLog* ptrLog = nullptr);
+			AYF::CjvxObjectLog* ptrLog = nullptr);
 
 		void create_bridges(
-			IjvxDataConnectionRule* theDataConnectionDefRuleHdl,
+			AYF::IjvxDataConnectionRule* theDataConnectionDefRuleHdl,
 			jvxComponentIdentification tp_src,
 			jvxComponentIdentification tp_sink,
 			std::list<ayfConnectConfigCpEntryRuntime>& elm,
@@ -84,7 +84,7 @@ namespace CayfAutomationModules
 
 		virtual IayfEstablishedProcessesCommon* allocate_chain_realization() override;
 		virtual void deallocate_chain_realization(IayfEstablishedProcessesCommon* ptr) override;
-		jvxErrorType pre_run_chain_prepare(IjvxObject* obj_dev, IayfEstablishedProcessesCommon* realizeChain) override;
+		jvxErrorType pre_run_chain_prepare(AYF::IjvxObject* obj_dev, IayfEstablishedProcessesCommon* realizeChain) override;
 		jvxErrorType post_run_chain_prepare(IayfEstablishedProcessesCommon* realizeChain) override;
 
 		void print(std::ostream& out) override;

@@ -26,11 +26,11 @@
  * Constructor: Allocate all internal data.
  *///==========================================================
 CjvxRemoteCall::CjvxRemoteCall(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_REMOTE_CALL);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxRemoteCall*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxRemoteCall*>(this));
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	myConnection = NULL;
 
 	ram.fld = NULL;
@@ -81,11 +81,11 @@ CjvxRemoteCall::supportsOperationMode(jvxRCOperationMode mode, jvxBool* doesSupp
 }
 
 jvxErrorType
-CjvxRemoteCall::initialize(IjvxHiddenInterface* hostRef, IjvxConnection* conn, jvxRCOperationMode mode, jvxHandle* configStruct, IjvxRemoteCall_callback* backRef)
+CjvxRemoteCall::initialize(AYF::IjvxHiddenInterface* hostRef, AYF::IjvxConnection* conn, jvxRCOperationMode mode, jvxHandle* configStruct, AYF::IjvxRemoteCall_callback* backRef)
 {
 	jvxErrorType res = _initialize(hostRef);
 	jvxApiString fldStr ;
-	IjvxPrintf* myPrintfRef = NULL;
+	AYF::IjvxPrintf* myPrintfRef = NULL;
 	if (res == JVX_NO_ERROR)
 	{
 		locptf = printf;
@@ -216,7 +216,7 @@ CjvxRemoteCall::start(jvxHandle* connectionPrivate, jvxConnectionPrivateTypeEnum
 		resL = jvx_remote_call_init(&hdlRemoteCall);
 		assert(resL == JVX_DSP_NO_ERROR);
 		portId = idPortIn;
-		res = myConnection->start_port(portId, connectionPrivate, whatsthis, static_cast<IjvxConnection_report*>(this));
+		res = myConnection->start_port(portId, connectionPrivate, whatsthis, static_cast<AYF::IjvxConnection_report*>(this));
 		assert(res == JVX_NO_ERROR);
 		if (whatToAddress == JVX_REMOTE_CALL_ADDRESS_RS232)
 		{
@@ -473,7 +473,7 @@ CjvxRemoteCall::terminate()
 	
 	if (_common_set_min.theState == JVX_STATE_INIT)
 	{
-		CjvxObject::_terminate();
+		AYF::CjvxObject::_terminate();
 	}
 
 	return(JVX_NO_ERROR);

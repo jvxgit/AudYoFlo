@@ -25,8 +25,8 @@ struct one_property_comp* ffi_properties_request_handle(void* opaque_hdl, struct
 
     JRE;
 
-    IjvxObject* obj_ptr = nullptr;
-    IjvxProperties* prop_ptr = nullptr;
+    AYF::IjvxObject* obj_ptr = nullptr;
+    AYF::IjvxProperties* prop_ptr = nullptr;
     jvxErrorType res = ll->property_request_handle(cpId, &obj_ptr, &prop_ptr);
     if (res == JVX_NO_ERROR)
     {
@@ -70,8 +70,8 @@ int ffi_properties_return_handle(void* opaque_hdl, one_property_comp* prop_hdl)
     ll = reinterpret_cast<jvxLibHost*>(opaque_hdl);
 #endif
     jvxErrorType res = ll->property_return_handle(cpId, 
-        reinterpret_cast<IjvxObject*>(prop_hdl->obj_ptr), 
-        reinterpret_cast<IjvxProperties*>(prop_hdl->prop_ptr));
+        reinterpret_cast<AYF::IjvxObject*>(prop_hdl->obj_ptr), 
+        reinterpret_cast<AYF::IjvxProperties*>(prop_hdl->prop_ptr));
     
     ffi_host_delete(prop_hdl, JVX_DELETE_DATATYPE_ONE_PROP_HANDLER);
     JSE;
@@ -100,11 +100,11 @@ int ffi_properties_number_properties(void* opaque_hdl, struct one_property_comp*
 #else
     ll = reinterpret_cast<jvxLibHost*>(opaque_hdl);
 #endif
-    jvxErrorType res = ll->verify_property_handle(cpId, (IjvxObject*)prop_hdl->obj_ptr,
-        (IjvxProperties*)prop_hdl->prop_ptr);
+    jvxErrorType res = ll->verify_property_handle(cpId, (AYF::IjvxObject*)prop_hdl->obj_ptr,
+        (AYF::IjvxProperties*)prop_hdl->prop_ptr);
     if (res == JVX_NO_ERROR)
     {
-        IjvxProperties* props = reinterpret_cast<IjvxProperties*>(prop_hdl->prop_ptr);
+        AYF::IjvxProperties* props = reinterpret_cast<AYF::IjvxProperties*>(prop_hdl->prop_ptr);
         if (props)
         {
             jvxCallManagerProperties callGate;
@@ -138,11 +138,11 @@ struct one_property_full_plus* ffi_properties_descriptor_property_lin(void* opaq
 #else
     ll = reinterpret_cast<jvxLibHost*>(opaque_hdl);
 #endif
-    jvxErrorType res = ll->verify_property_handle(cpId, (IjvxObject*)prop_hdl->obj_ptr,
-        (IjvxProperties*)prop_hdl->prop_ptr);
+    jvxErrorType res = ll->verify_property_handle(cpId, (AYF::IjvxObject*)prop_hdl->obj_ptr,
+        (AYF::IjvxProperties*)prop_hdl->prop_ptr);
     if (res == JVX_NO_ERROR)
     {
-		IjvxProperties* props = reinterpret_cast<IjvxProperties*>(prop_hdl->prop_ptr);
+		AYF::IjvxProperties* props = reinterpret_cast<AYF::IjvxProperties*>(prop_hdl->prop_ptr);
 		if (props)
 		{
             jvxCallManagerProperties callGate;
@@ -181,11 +181,11 @@ struct one_property_full_plus* ffi_properties_descriptor_property_descr(void* op
 #else
     ll = reinterpret_cast<jvxLibHost*>(opaque_hdl);
 #endif
-    jvxErrorType res = ll->verify_property_handle(cpId, (IjvxObject*)prop_hdl->obj_ptr,
-        (IjvxProperties*)prop_hdl->prop_ptr);
+    jvxErrorType res = ll->verify_property_handle(cpId, (AYF::IjvxObject*)prop_hdl->obj_ptr,
+        (AYF::IjvxProperties*)prop_hdl->prop_ptr);
     if (res == JVX_NO_ERROR)
     {
-        IjvxProperties* props = reinterpret_cast<IjvxProperties*>(prop_hdl->prop_ptr);
+        AYF::IjvxProperties* props = reinterpret_cast<AYF::IjvxProperties*>(prop_hdl->prop_ptr);
         if (props)
         {
 
@@ -237,11 +237,11 @@ struct one_property_string_list* ffi_properties_get_string_list(void* opaque_hdl
 #else
     ll = reinterpret_cast<jvxLibHost*>(opaque_hdl);
 #endif
-    jvxErrorType res = ll->verify_property_handle(cpId, (IjvxObject*)prop_hdl->obj_ptr,
-        (IjvxProperties*)prop_hdl->prop_ptr);
+    jvxErrorType res = ll->verify_property_handle(cpId, (AYF::IjvxObject*)prop_hdl->obj_ptr,
+        (AYF::IjvxProperties*)prop_hdl->prop_ptr);
     if (res == JVX_NO_ERROR)
     {
-        IjvxProperties* props = reinterpret_cast<IjvxProperties*>(prop_hdl->prop_ptr);
+        AYF::IjvxProperties* props = reinterpret_cast<AYF::IjvxProperties*>(prop_hdl->prop_ptr);
         if (props)
         {
             jvxApiStringList strLst;
@@ -288,11 +288,11 @@ struct one_property_string_list* ffi_properties_get_selection_list(
 #else
     ll = reinterpret_cast<jvxLibHost*>(opaque_hdl);
 #endif
-    jvxErrorType res = ll->verify_property_handle(cpId, (IjvxObject*)prop_hdl->obj_ptr,
-        (IjvxProperties*)prop_hdl->prop_ptr);
+    jvxErrorType res = ll->verify_property_handle(cpId, (AYF::IjvxObject*)prop_hdl->obj_ptr,
+        (AYF::IjvxProperties*)prop_hdl->prop_ptr);
     if (res == JVX_NO_ERROR)
     {
-        IjvxProperties* props = reinterpret_cast<IjvxProperties*>(prop_hdl->prop_ptr);
+        AYF::IjvxProperties* props = reinterpret_cast<AYF::IjvxProperties*>(prop_hdl->prop_ptr);
         if (props)
         {
             jvxSelectionList selLst(0);
@@ -376,11 +376,11 @@ int ffi_properties_get_content_property_fld(
 #else
     ll = reinterpret_cast<jvxLibHost*>(opaque_hdl);
 #endif
-    jvxErrorType res = ll->verify_property_handle(cpId, (IjvxObject*)prop_hdl->obj_ptr,
-        (IjvxProperties*)prop_hdl->prop_ptr);
+    jvxErrorType res = ll->verify_property_handle(cpId, (AYF::IjvxObject*)prop_hdl->obj_ptr,
+        (AYF::IjvxProperties*)prop_hdl->prop_ptr);
     if (res == JVX_NO_ERROR)
     {
-        IjvxProperties* props = reinterpret_cast<IjvxProperties*>(prop_hdl->prop_ptr);
+        AYF::IjvxProperties* props = reinterpret_cast<AYF::IjvxProperties*>(prop_hdl->prop_ptr);
         if (props)
         {
             jvxCallManagerProperties callGate;
@@ -417,11 +417,11 @@ char* ffi_properties_get_string(void* opaque_hdl, struct one_property_comp* prop
 #else
     ll = reinterpret_cast<jvxLibHost*>(opaque_hdl);
 #endif
-    jvxErrorType res = ll->verify_property_handle(cpId, (IjvxObject*)prop_hdl->obj_ptr,
-        (IjvxProperties*)prop_hdl->prop_ptr);
+    jvxErrorType res = ll->verify_property_handle(cpId, (AYF::IjvxObject*)prop_hdl->obj_ptr,
+        (AYF::IjvxProperties*)prop_hdl->prop_ptr);
     if (res == JVX_NO_ERROR)
     {
-        IjvxProperties* props = reinterpret_cast<IjvxProperties*>(prop_hdl->prop_ptr);
+        AYF::IjvxProperties* props = reinterpret_cast<AYF::IjvxProperties*>(prop_hdl->prop_ptr);
         if (props)
         {
             jvxApiString astr;
@@ -472,7 +472,7 @@ one_property_value_in_range* ffi_properties_get_value_in_range(
     jvxCallManagerProperties callGate;
     jvx::propertyAddress::CjvxPropertyAddressDescriptor ident(desror);
     jPD trans(contentOnly != 0, offset);
-    IjvxProperties* props = reinterpret_cast<IjvxProperties*>(opaque_prop->prop_ptr);
+    AYF::IjvxProperties* props = reinterpret_cast<AYF::IjvxProperties*>(opaque_prop->prop_ptr);
     if (props)
     {
         res = props->get_property(callGate, jPROVR(valRg), ident, trans);
@@ -520,8 +520,8 @@ int ffi_properties_set_content_property_fld(
 	jvx::propertyAddress::CjvxPropertyAddressDescriptor ident(descror);
 	jPD trans(contentOnly != 0, offset);
 	res = ll->set_property(callGate, cpId,
-		reinterpret_cast<IjvxObject*>(prop_hdl->obj_ptr),
-		reinterpret_cast<IjvxProperties*>(prop_hdl->prop_ptr),
+		reinterpret_cast<AYF::IjvxObject*>(prop_hdl->obj_ptr),
+		reinterpret_cast<AYF::IjvxProperties*>(prop_hdl->prop_ptr),
 		jPRG(fld, numEntries, (jvxDataFormat)format), ident, trans,
         (AyfBackendReportPropertySet)reportSetMode);
 	JSE;
@@ -574,8 +574,8 @@ int ffi_properties_set_selection_list(
 	jvx::propertyAddress::CjvxPropertyAddressDescriptor ident(descror);
 	jPD trans(true, offset);
 	res = ll->set_property(callGate,
-		cpId, reinterpret_cast<IjvxObject*>(prop_hdl->obj_ptr),
-		reinterpret_cast<IjvxProperties*>(prop_hdl->prop_ptr),
+		cpId, reinterpret_cast<AYF::IjvxObject*>(prop_hdl->obj_ptr),
+		reinterpret_cast<AYF::IjvxProperties*>(prop_hdl->prop_ptr),
 		jPROSL(selLst), ident, trans, (AyfBackendReportPropertySet)reportSetMode);
     
     JSE;
@@ -624,8 +624,8 @@ int ffi_properties_set_value_range(void* opaque_hdl, struct one_property_comp* p
     jvx::propertyAddress::CjvxPropertyAddressDescriptor ident(desror);
     jPD trans(true, offset);
     res = ll->set_property(callGate,
-        cpId, reinterpret_cast<IjvxObject*>(prop_hdl->obj_ptr),
-        reinterpret_cast<IjvxProperties*>(prop_hdl->prop_ptr),
+        cpId, reinterpret_cast<AYF::IjvxObject*>(prop_hdl->obj_ptr),
+        reinterpret_cast<AYF::IjvxProperties*>(prop_hdl->prop_ptr),
         jPROVR(valRg), ident, trans, (AyfBackendReportPropertySet)reportSetMode);
 
     JSE;
@@ -666,8 +666,8 @@ int ffi_properties_set_single_string(void* opaque_hdl, struct one_property_comp*
 	jvx::propertyAddress::CjvxPropertyAddressDescriptor ident(descror);
 	jPD trans(true);
 	res = ll->set_property(callGate,
-		cpId, reinterpret_cast<IjvxObject*>(prop_hdl->obj_ptr),
-		reinterpret_cast<IjvxProperties*>(prop_hdl->prop_ptr),
+		cpId, reinterpret_cast<AYF::IjvxObject*>(prop_hdl->obj_ptr),
+		reinterpret_cast<AYF::IjvxProperties*>(prop_hdl->prop_ptr),
 		jPROS(astr), ident, trans, (AyfBackendReportPropertySet)reportSetMode);
 
 	JSE;
@@ -706,8 +706,8 @@ ffi_properties_set_collect_start(void* opaque_hdl, struct one_property_comp* pro
     
     jPD trans(true);
     res = ll->start_property_set_collect(callGate,
-        cpId, reinterpret_cast<IjvxObject*>(prop_hdl->obj_ptr),
-        reinterpret_cast<IjvxProperties*>(prop_hdl->prop_ptr));
+        cpId, reinterpret_cast<AYF::IjvxObject*>(prop_hdl->obj_ptr),
+        reinterpret_cast<AYF::IjvxProperties*>(prop_hdl->prop_ptr));
 
     JSE;
     return res;
@@ -743,8 +743,8 @@ ffi_properties_set_collect_stop(void* opaque_hdl, struct one_property_comp* prop
 
     jPD trans(true);
     res = ll->stop_property_set_collect(callGate,
-        cpId, reinterpret_cast<IjvxObject*>(prop_hdl->obj_ptr),
-        reinterpret_cast<IjvxProperties*>(prop_hdl->prop_ptr));
+        cpId, reinterpret_cast<AYF::IjvxObject*>(prop_hdl->obj_ptr),
+        reinterpret_cast<AYF::IjvxProperties*>(prop_hdl->prop_ptr));
 
     JSE;
     return res;
@@ -758,7 +758,7 @@ ffi_properties_set_collect_stop(void* opaque_hdl, struct one_property_comp* prop
 
 jvxErrorType ffi_properties_descriptor_property_core(
     struct one_property_full_plus*& propRef,
-    IjvxProperties* props, jvxCallManagerProperties& callGate,
+    AYF::IjvxProperties* props, jvxCallManagerProperties& callGate,
     jvx::propertyAddress::IjvxPropertyAddress& ident,
     int descr_depth)
 {

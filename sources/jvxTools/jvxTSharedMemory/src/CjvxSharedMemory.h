@@ -12,11 +12,11 @@ class oneAreaShared
 public:
 	std::string name;
 	std::string description;
-	IjvxSharedMemoryOwner* owner;
-	std::list<IjvxSharedMemoryListener*> listeners;
+	AYF::IjvxSharedMemoryOwner* owner;
+	std::list<AYF::IjvxSharedMemoryListener*> listeners;
 	jvxComponentIdentification origin;
 
-	IjvxSharedMemoryListener* theListener;
+	AYF::IjvxSharedMemoryListener* theListener;
 
 	jvxByte* fld;
 	jvxDataFormat format;
@@ -49,7 +49,7 @@ class oneMemoryListener
 public:
 	std::string wc_memory;
 	jvxComponentIdentification id;
-	IjvxSharedMemoryListener* theListener;
+	AYF::IjvxSharedMemoryListener* theListener;
 	oneMemoryListener()
 	{
 		id = JVX_COMPONENT_UNKNOWN;
@@ -59,7 +59,7 @@ public:
 
 // =====================================================================================
 
-class CjvxSharedMemory : public IjvxSharedMemory, public IjvxGlobalInstance, public CjvxObject
+class CjvxSharedMemory : public AYF::IjvxSharedMemory, public AYF::IjvxGlobalInstance, public AYF::CjvxObject
 {
 public:
 
@@ -69,7 +69,7 @@ private:
 
 	std::map<jvxSize, oneAreaShared> allocated_areas;
 
-	std::map<IjvxSharedMemoryListener*, oneMemoryListener> global_listener;
+	std::map<AYF::IjvxSharedMemoryListener*, oneMemoryListener> global_listener;
 
 	jvxSize myUniqueSeed;
 
@@ -92,11 +92,11 @@ public:
 		jvxSize* uId, 
 		jvxDataFormat format, 
 		jvxSize numElements, 
-		IjvxSharedMemoryOwner* theOwner,
+		AYF::IjvxSharedMemoryOwner* theOwner,
 		jvxComponentIdentification origin,
 		jvxSharedMemoryAccessMode mode) override;
 
-	virtual jvxErrorType destroy_area(jvxSize uId, IjvxSharedMemoryOwner* theOwner) override;
+	virtual jvxErrorType destroy_area(jvxSize uId, AYF::IjvxSharedMemoryOwner* theOwner) override;
 
 	// ====================================================================================
 
@@ -106,18 +106,18 @@ public:
 
 	// ====================================================================================
 
-	virtual jvxErrorType start_observe_shared_memory(IjvxSharedMemoryListener* theOwner, const char* wc_report, jvxComponentIdentification cp_id)override;
-	virtual jvxErrorType stop_observe_shared_memory(IjvxSharedMemoryListener* theOwner)override;
+	virtual jvxErrorType start_observe_shared_memory(AYF::IjvxSharedMemoryListener* theOwner, const char* wc_report, jvxComponentIdentification cp_id)override;
+	virtual jvxErrorType stop_observe_shared_memory(AYF::IjvxSharedMemoryListener* theOwner)override;
 
-	virtual jvxErrorType start_observe_area(jvxSize uId, IjvxSharedMemoryListener* theOwner)override;
-	virtual jvxErrorType stop_observe_area(jvxSize uId, IjvxSharedMemoryListener* theOwner) override;
+	virtual jvxErrorType start_observe_area(jvxSize uId, AYF::IjvxSharedMemoryListener* theOwner)override;
+	virtual jvxErrorType stop_observe_area(jvxSize uId, AYF::IjvxSharedMemoryListener* theOwner) override;
 
 	// ====================================================================================
 
 	virtual jvxErrorType try_lock_area(jvxSize uId, 
-		IjvxSharedMemoryListener* listener, 
+		AYF::IjvxSharedMemoryListener* listener, 
 		jvxSharedMemoryAccessMode acc,
-		IjvxSharedMemoryOwner** owner,
+		AYF::IjvxSharedMemoryOwner** owner,
 		jvxHandle** mem,
 		jvxDataFormat* form = NULL,
 		jvxSize* num = NULL,
@@ -126,7 +126,7 @@ public:
 		jvxSharedMemoryAccessMode* mode = NULL) override;
 
 	virtual jvxErrorType unlock_area(jvxSize uId, 
-		IjvxSharedMemoryListener* theListener, 
+		AYF::IjvxSharedMemoryListener* theListener, 
 		jvxBool content_written) override;
 
 	// ===========================================================================================
@@ -135,7 +135,7 @@ public:
 #include "codeFragments/simplify/jvxObjects_simplify.h"
 #undef JVX_OBJECT_SKIP_GLOBALPREPOST_CALLBACKS
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION single_instance_post_bootup(IjvxHiddenInterface* hostRef) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION single_instance_post_bootup(AYF::IjvxHiddenInterface* hostRef) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION single_instance_pre_shutdown() override;
 
 	// ===========================================================================================

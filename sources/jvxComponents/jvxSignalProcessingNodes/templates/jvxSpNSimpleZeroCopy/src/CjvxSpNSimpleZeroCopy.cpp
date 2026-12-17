@@ -1,7 +1,7 @@
 #include "CjvxSpNSimpleZeroCopy.h"
 
 CjvxSpNSimpleZeroCopy::CjvxSpNSimpleZeroCopy(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-	CjvxBareNode1io(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxBareNode1io(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	/*
 	 * Configurations:
@@ -34,7 +34,7 @@ CjvxSpNSimpleZeroCopy::~CjvxSpNSimpleZeroCopy()
 jvxErrorType
 CjvxSpNSimpleZeroCopy::activate()
 {
-	jvxErrorType res = CjvxBareNode1io::activate();
+	jvxErrorType res = AYF::CjvxBareNode1io::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		/*
@@ -42,7 +42,7 @@ CjvxSpNSimpleZeroCopy::activate()
 		 */
 		genSimpleZeroCopy_node::init_all();
 		genSimpleZeroCopy_node::allocate_all();
-		genSimpleZeroCopy_node::register_all(static_cast<CjvxProperties*>(this));
+		genSimpleZeroCopy_node::register_all(static_cast<AYF::CjvxProperties*>(this));
 	}
 	return res;
 }
@@ -56,7 +56,7 @@ CjvxSpNSimpleZeroCopy::deactivate()
 		/*
 		 * Deactivate all properties
 		 */
-		res = CjvxBareNode1io::deactivate();
+		res = AYF::CjvxBareNode1io::deactivate();
 	}
 	return res;
 }
@@ -86,12 +86,12 @@ CjvxSpNSimpleZeroCopy::process_buffers_icon(jvxSize mt_mask, jvxSize idx_stage)
 
 jvxErrorType
 CjvxSpNSimpleZeroCopy::put_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename,
 	jvxInt32 lineno)
 {
-	jvxErrorType res = CjvxBareNode1io::put_configuration(
+	jvxErrorType res = AYF::CjvxBareNode1io::put_configuration(
 		callMan,
 		processor,
 		sectionToContainAllSubsectionsForMe,
@@ -115,10 +115,10 @@ CjvxSpNSimpleZeroCopy::put_configuration(jvxCallManagerConfiguration* callMan,
 
 jvxErrorType
 CjvxSpNSimpleZeroCopy::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
-	jvxErrorType res = CjvxBareNode1io::get_configuration(
+	jvxErrorType res = AYF::CjvxBareNode1io::get_configuration(
 		callMan,
 		processor,
 		sectionWhereToAddAllSubsections);

@@ -3,6 +3,8 @@
 
 #include "CjvxAudioNodeBase.h"
 
+namespace AYF {
+
 class CjvxBareAudioNode: public CjvxAudioNodeBase
 {
 public:
@@ -70,4 +72,6 @@ public:
 
 };
 
+
+} // namespace AYF
 #endif

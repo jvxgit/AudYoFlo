@@ -8,10 +8,12 @@
 #include "jvxHosts/CjvxMinHost.h"
 #include "jvxHosts/CjvxUniqueId.h"
 
+namespace AYF {
+
 class CjvxConnectionMinHost: 
-	public CjvxDefaultInterfaceFactory<IjvxMinHost>,
-	public IjvxDataConnections, public CjvxDataConnections,
-	public IjvxReportSystem
+	public CjvxDefaultInterfaceFactory<AYF::IjvxMinHost>,
+	public AYF::IjvxDataConnections, public CjvxDataConnections,
+	public AYF::IjvxReportSystem
 {
 public:
 
@@ -19,27 +21,27 @@ public:
 	virtual JVX_CALLINGCONVENTION ~CjvxConnectionMinHost();
 
 	// ================================================================================================
-	// Interface IjvxCoreStateMachine
+	// Interface AYF::IjvxCoreStateMachine
 	// ================================================================================================
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(IjvxHiddenInterface* theOtherHost) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* theOwner) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION initialize(AYF::IjvxHiddenInterface* theOtherHost) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* theOwner) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION activate() override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION deactivate() override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION unselect() override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION terminate() override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION owner(IjvxObject** dependsOn) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION owner(AYF::IjvxObject** dependsOn) override;
 
 	// ====================================================================================
-	// Interface IjvxHiddenInterface
+	// Interface AYF::IjvxHiddenInterface
 	// ====================================================================================
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION object_hidden_interface(IjvxObject** objRef) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION object_hidden_interface(AYF::IjvxObject** objRef) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION request_hidden_interface(jvxInterfaceType tp, jvxHandle** hdl) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION return_hidden_interface(jvxInterfaceType tp, jvxHandle* hdl) override;
 
 	// ====================================================================================
-	// Interface IjvxReportSystem
+	// Interface AYF::IjvxReportSystem
 	// ====================================================================================
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION request_command(const CjvxReportCommandRequest& request) override;
@@ -52,4 +54,6 @@ public:
 
 };
 
+
+} // namespace AYF
 #endif

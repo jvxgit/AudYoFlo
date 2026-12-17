@@ -3,12 +3,14 @@
 #include "jvxSignalProcessingTechnologies/CjvxSignalProcessingTechnology.h"
 #include "jvxSignalProcessingTechnologies/CjvxSignalProcessingDevice.h"
 
+namespace AYF {
+
 CjvxSignalProcessingTechnology::CjvxSignalProcessingTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
 	CjvxTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_SIGNAL_PROCESSING_TECHNOLOGY);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxTechnology*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxTechnology*>(this));
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 }
 
 CjvxSignalProcessingTechnology::~CjvxSignalProcessingTechnology()
@@ -29,7 +31,7 @@ CjvxSignalProcessingTechnology::activate()
 
 		// Whatever to be done for initialization
 		oneDeviceWrapper elm;
-		elm.hdlDev = static_cast<IjvxDevice*>(newDevice);
+		elm.hdlDev = static_cast<AYF::IjvxDevice*>(newDevice);
 		_common_tech_set.lstDevices.push_back(elm);
 #endif
 	}
@@ -53,3 +55,5 @@ CjvxSignalProcessingTechnology::deactivate()
 	}
 	return(res);
 }
+
+} // namespace AYF

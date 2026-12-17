@@ -1,5 +1,7 @@
 #include "common/CjvxWebServerHost.h"
 
+namespace AYF {
+
 CjvxWebServerHost::CjvxWebServerHost()
 {
 	hdl = NULL;
@@ -24,7 +26,7 @@ CjvxWebServerHost::right_before_start()
 }
 
 jvxErrorType
-CjvxWebServerHost::start_webserver(IjvxWebServer* server, IjvxHost* hostRef,
+CjvxWebServerHost::start_webserver(AYF::IjvxWebServer* server, AYF::IjvxHost* hostRef,
 	IjvxWebServerHost_hooks* theHooksPass)
 {
 	jvxSize i;
@@ -82,7 +84,7 @@ CjvxWebServerHost::start_webserver(IjvxWebServer* server, IjvxHost* hostRef,
 					resL = hdl->register_co_handler(&Uid,
 						theJvxWebServerCoHostDefinitions[i].purp,
 						(jvxHandle*)expressionSeed.c_str(),
-						static_cast<IjvxWebServerCo_report*>(this));
+						static_cast<AYF::IjvxWebServerCo_report*>(this));
 					assert(resL == JVX_NO_ERROR);
 
 					entry.linkToHelper = JVX_SIZE_UNSELECTED;
@@ -113,7 +115,7 @@ CjvxWebServerHost::start_webserver(IjvxWebServer* server, IjvxHost* hostRef,
 						resL = hdl->register_co_handler(&Uid,
 							theJvxWebServerCoHostDefinitions[i].purp,
 							(jvxHandle*)theComponentName.c_str(),
-							static_cast<IjvxWebServerCo_report*>(this));
+							static_cast<AYF::IjvxWebServerCo_report*>(this));
 						assert(resL == JVX_NO_ERROR);
 
 						entry.linkToHelper = j;
@@ -168,7 +170,7 @@ CjvxWebServerHost::start_webserver(IjvxWebServer* server, IjvxHost* hostRef,
 					resL = hdl->register_ws_handler(&Uid,
 						theJvxWebServerWsHostDefinitions[i].purp,
 						(jvxHandle*)expressionSeed.c_str(),
-						static_cast<IjvxWebServerWs_report*>(this));
+						static_cast<AYF::IjvxWebServerWs_report*>(this));
 					assert(resL == JVX_NO_ERROR);
 
 					entry.linkToHelper = JVX_SIZE_UNSELECTED;
@@ -204,7 +206,7 @@ CjvxWebServerHost::start_webserver(IjvxWebServer* server, IjvxHost* hostRef,
 						resL = hdl->register_ws_handler(&Uid,
 							theJvxWebServerWsHostDefinitions[i].purp,
 							(jvxHandle*)theComponentName.c_str(),
-							static_cast<IjvxWebServerWs_report*>(this));
+							static_cast<AYF::IjvxWebServerWs_report*>(this));
 						assert(resL == JVX_NO_ERROR);
 
 						entry.linkToHelper = j;
@@ -1847,7 +1849,7 @@ CjvxWebServerHost::postPropertyStreams()
 				if (obtainDescriptionProp)
 				{
 					jvx::propertyAddress::CjvxPropertyAddressDescriptor ident(this->theWebserver.openConnectionsWs[i].theStreams[j].prop_descr.c_str());
-					// IjvxHost* theHost, jvxPropertyDescriptor& theStr, jvxComponentIdentification tp, const char* descriptor)
+					// AYF::IjvxHost* theHost, jvxPropertyDescriptor& theStr, jvxComponentIdentification tp, const char* descriptor)
 					resL = jvx_getPropertyDescription(hostHdl,
 						this->theWebserver.openConnectionsWs[i].theStreams[j].descriptorPropertyHandle,
 						this->theWebserver.openConnectionsWs[i].theStreams[j].selector[0],
@@ -2241,7 +2243,7 @@ CjvxWebServerHost::response_sequencer__state(jvxHandle* server, jvxHandle* conn)
 	jvxState stat = JVX_STATE_NONE;
 	std::string token;
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxSequencer* theSeq = NULL;
+	AYF::IjvxSequencer* theSeq = NULL;
 	jvxSequencerStatus stats = JVX_SEQUENCER_STATUS_NONE;
 	jvxSize idxSeq = 0;
 	jvxSequencerQueueType qTp;
@@ -2890,3 +2892,4 @@ jvxErrorType CjvxWebServerHost::check_status_all_websockets_closed()
 	return(JVX_ERROR_NOT_READY);
 };
 
+} // namespace AYF

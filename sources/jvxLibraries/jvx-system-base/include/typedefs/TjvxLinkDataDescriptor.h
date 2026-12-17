@@ -1,10 +1,10 @@
 #ifndef __TJVXDATAPROCESSOR_H__
 #define __TJVXDATAPROCESSOR_H__
 
-JVX_INTERFACE IjvxObject;
-JVX_INTERFACE IjvxInputConnector;
-JVX_INTERFACE IjvxOutputConnector;
-JVX_INTERFACE IjvxConnectionMaster;
+namespace AYF { JVX_INTERFACE IjvxObject; }
+namespace AYF { JVX_INTERFACE IjvxInputConnector; }
+namespace AYF { JVX_INTERFACE IjvxOutputConnector; }
+namespace AYF { JVX_INTERFACE IjvxConnectionMaster; }
 
 enum class jvxDataLinkDescriptorAllocFlags
 {
@@ -234,9 +234,9 @@ struct jvxLinkDataCombinedInformation
 struct jvxLinkDataDescriptor_con_link
 {
 	jvxSize uIdConn = JVX_SIZE_UNSELECTED;
-	IjvxInputConnector* connect_to = nullptr;
-	IjvxOutputConnector* connect_from = nullptr;
-	IjvxConnectionMaster* master = nullptr;
+	AYF::IjvxInputConnector* connect_to = nullptr;
+	AYF::IjvxOutputConnector* connect_from = nullptr;
+	AYF::IjvxConnectionMaster* master = nullptr;
 	// jvxComponentIdentification tp_master = JVX_COMPONENT_UNKNOWN;
 	//jvxDataLinkDescriptorAddressFlags address_flags;
 	jvxBool allows_mt = false;

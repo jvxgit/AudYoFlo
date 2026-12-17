@@ -23,7 +23,7 @@ enum class jvxResamplerQuality
 
 #include "pcg_exports_node.h"
 
-class CjvxAuNConvert: public CjvxBareNode1ioRearrange, 
+class CjvxAuNConvert: public AYF::CjvxBareNode1ioRearrange, 
 	public genConvert_node
 {
 private:
@@ -89,7 +89,7 @@ private:
 
 	jvxCBitField checkRequestUpdate = 0;
 
-	CjvxInputOutputSettings currNegoStat;
+	AYF::CjvxInputOutputSettings currNegoStat;
 
 public:
 
@@ -125,13 +125,13 @@ public:
 	JVX_PROPERTIES_FORWARD_C_CALLBACK_DECLARE(set_config);
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename,
 		jvxInt32 lineno)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections)override;
 
 };

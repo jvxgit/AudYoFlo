@@ -2,14 +2,16 @@
 
 #define JVX_SIZE_GENERIC_CONNECTION_MESSAGE 128
 
+namespace AYF {
+
 CjvxGenericConnectionDevice::CjvxGenericConnectionDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	CjvxObject(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
 	// , embLog.embLog.jvxrtst_local(&embLog.embLog.jvxrtst_bkp_local.jvxos)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_UNKNOWN);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDevice*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
-	_common_set.theInterfaceFactory = static_cast<IjvxInterfaceFactory*>(this);
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxDevice*>(this));
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
+	_common_set.theInterfaceFactory = static_cast<AYF::IjvxInterfaceFactory*>(this);
 
 	theConnectionTool = NULL;
 	theConnectionObj = NULL;
@@ -62,7 +64,7 @@ CjvxGenericConnectionDevice::~CjvxGenericConnectionDevice()
 }
 
 void
-CjvxGenericConnectionDevice::setPortId(int id, IjvxConnection* theRs232ToolArg, IjvxObject* theRs232ObjArg)
+CjvxGenericConnectionDevice::setPortId(int id, AYF::IjvxConnection* theRs232ToolArg, AYF::IjvxObject* theRs232ObjArg)
 {
 	theConnectionTool = theRs232ToolArg;
 	theConnectionObj = theRs232ObjArg;
@@ -71,7 +73,7 @@ CjvxGenericConnectionDevice::setPortId(int id, IjvxConnection* theRs232ToolArg, 
 
 // ====================================================================================================
 jvxErrorType
-CjvxGenericConnectionDevice::select(IjvxObject* theOwner)
+CjvxGenericConnectionDevice::select(AYF::IjvxObject* theOwner)
 {
 	jvxSize i = 0;
 	// oneEventTransfer theTransfer;
@@ -84,7 +86,7 @@ CjvxGenericConnectionDevice::select(IjvxObject* theOwner)
 
 		if (_common_set_device.report)
 		{
-			_common_set_device.report->on_device_caps_changed(static_cast<IjvxDevice*>(this));
+			_common_set_device.report->on_device_caps_changed(static_cast<AYF::IjvxDevice*>(this));
 		}
 	}
 	return res;
@@ -119,7 +121,7 @@ CjvxGenericConnectionDevice::unselect()
 	{
 		if (_common_set_device.report)
 		{
-			_common_set_device.report->on_device_caps_changed(static_cast<IjvxDevice*>(this));
+			_common_set_device.report->on_device_caps_changed(static_cast<AYF::IjvxDevice*>(this));
 		}
 	}
 	return res;
@@ -226,7 +228,7 @@ CjvxGenericConnectionDevice::activate()
 
 		if (_common_set_device.report)
 		{
-			_common_set_device.report->on_device_caps_changed(static_cast<IjvxDevice*>(this));
+			_common_set_device.report->on_device_caps_changed(static_cast<AYF::IjvxDevice*>(this));
 		}
 	}
 	return(res);
@@ -296,7 +298,7 @@ CjvxGenericConnectionDevice::deactivate()
 
 			if (_common_set_device.report)
 			{
-				_common_set_device.report->on_device_caps_changed(static_cast<IjvxDevice*>(this));
+				_common_set_device.report->on_device_caps_changed(static_cast<AYF::IjvxDevice*>(this));
 			}
 		}
 		
@@ -999,3 +1001,5 @@ CjvxGenericConnectionDevice::unlock_channel()
 {
 	JVX_UNLOCK_MUTEX(safeAccessChannel);
 }
+
+} // namespace AYF

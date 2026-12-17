@@ -29,7 +29,7 @@ extern "C"
 {
 #define FUNC_CORE_PROT_DECLARE jvx_preconfigure_host
 #define FUNC_CORE_PROT_DECLARE_LOCAL jvx_preconfigure_host_local
-#define FUNC_CORE_PROT_ARGS IjvxFactoryHost* fhost, jvxBool onBoot
+#define FUNC_CORE_PROT_ARGS AYF::IjvxFactoryHost* fhost, jvxBool onBoot
 #define FUNC_CORE_PROT_RETURNVAL jvxErrorType
 
 #if defined(JVX_SYS_WINDOWS_MSVC_64BIT)
@@ -584,7 +584,7 @@ mexJvxHost::initialize(int nlhs, mxArray* plhs[], int nrhs, const mxArray* prhs[
 	std::string internalErrorMessage = ERROR_MESSAGE_REPORT(__FUNCTION__);
 	jvxState theState = JVX_STATE_NONE;
 	jvxComponentIdentification tp;
-	IjvxProperties* theProps = NULL;
+	AYF::IjvxProperties* theProps = NULL;
 	jvxBool isValid = false;
 	jvxSize id = 0;
 	jvxCBool cout_mess = c_false;
@@ -647,8 +647,8 @@ mexJvxHost::initialize(int nlhs, mxArray* plhs[], int nrhs, const mxArray* prhs[
 			commLine.assign_args((const char**)NULL, 0, "--unknown--");
 		}
 
-		res = boot_configure(&errMess, static_cast<IjvxCommandLine*>(&commLine), static_cast<IjvxReport*>(this), NULL, 
-			static_cast<IjvxReportStateSwitch*>(this), NULL);
+		res = boot_configure(&errMess, static_cast<AYF::IjvxCommandLine*>(&commLine), static_cast<AYF::IjvxReport*>(this), NULL, 
+			static_cast<AYF::IjvxReportStateSwitch*>(this), NULL);
 		if (res != JVX_NO_ERROR)
 		{
 			if (nlhs > 0)
@@ -818,9 +818,9 @@ mexJvxHost::initialize(int nlhs, mxArray* plhs[], int nrhs, const mxArray* prhs[
 				res = this->involvedComponents.theHost.hFHost->return_hidden_interface(JVX_INTERFACE_PROPERTIES, theProps);
 			}
 
-			this->involvedComponents.theHost.hFHost->set_external_report_target(static_cast<IjvxReport*>(this));
+			this->involvedComponents.theHost.hFHost->set_external_report_target(static_cast<AYF::IjvxReport*>(this));
 
-			this->involvedComponents.theHost.hFHost->add_external_interface(reinterpret_cast<jvxHandle*>(static_cast<IjvxPrintf*>(this)), JVX_INTERFACE_PRINTF);
+			this->involvedComponents.theHost.hFHost->add_external_interface(reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxPrintf*>(this)), JVX_INTERFACE_PRINTF);
 
 			// Project specific initialization
 			this->initialize_specific();
@@ -1185,7 +1185,7 @@ mexJvxHost::terminate(int nlhs, mxArray* plhs[], int nrhs, const mxArray* prhs[]
 			// Project specific termination
 			this->terminate_specific();
 
-			this->involvedComponents.theHost.hFHost->remove_external_interface(reinterpret_cast<jvxHandle*>(static_cast<IjvxPrintf*>(this)), JVX_INTERFACE_PRINTF);
+			this->involvedComponents.theHost.hFHost->remove_external_interface(reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxPrintf*>(this)), JVX_INTERFACE_PRINTF);
 
 			if(externalCall.theObj)
 			{
@@ -2683,7 +2683,7 @@ mexJvxHost::external_call(int nlhs, mxArray* plhs[], int nrhs, const mxArray* pr
 			{
 				int nlhsloc = JVX_MAX(nlhs - 1, 0);
 				int nrhsloc = JVX_MAX(nrhs - 1, 0);
-				res = ((IjvxExternalCall*)externalCall.fromHost.theHdl)->external_call(nlhsloc, (jvxExternalDataType**)(&plhs[1]), nrhsloc, (const jvxExternalDataType**)(&prhs[1]), 1, 1);
+				res = ((AYF::IjvxExternalCall*)externalCall.fromHost.theHdl)->external_call(nlhsloc, (jvxExternalDataType**)(&plhs[1]), nrhsloc, (const jvxExternalDataType**)(&prhs[1]), 1, 1);
 				if(res == JVX_NO_ERROR)
 				{
 					if(nlhs > 0)
@@ -2772,7 +2772,7 @@ mexJvxHost::report_simple_text_message(const char* txt, jvxReportPriority prio)
 }
 
 jvxErrorType
-mexJvxHost::report_internals_have_changed(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+mexJvxHost::report_internals_have_changed(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 		jvxPropertyCategoryType cat, jvxSize propId, bool onlyContent, jvxSize off, jvxSize num,  const jvxComponentIdentification& tpTo,
 		jvxPropertyCallPurpose callpurpose)
 {
@@ -2780,7 +2780,7 @@ mexJvxHost::report_internals_have_changed(const jvxComponentIdentification& this
 	jvxErrorType res = JVX_NO_ERROR;
 
 	// Follow deployment of properties as specified in the configuration lines
-	IjvxConfigurationLine* theConfigLine = NULL;
+	AYF::IjvxConfigurationLine* theConfigLine = NULL;
 
 	if(involvedComponents.theHost.hFHost)
 	{
@@ -2805,7 +2805,7 @@ mexJvxHost::report_internals_have_changed(const jvxComponentIdentification& this
 }
 
 jvxErrorType
-mexJvxHost::report_take_over_property(const jvxComponentIdentification& tpFrom, IjvxObject* objRef,
+mexJvxHost::report_take_over_property(const jvxComponentIdentification& tpFrom, AYF::IjvxObject* objRef,
 		jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent,
 		jvxPropertyCategoryType cat, jvxSize propId, const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose callpurpose)
 {
@@ -2841,7 +2841,7 @@ mexJvxHost::request_command(const CjvxReportCommandRequest& request)
 }
 
 jvxErrorType 
-mexJvxHost::interface_sub_report(IjvxSubReport** subReport) 
+mexJvxHost::interface_sub_report(AYF::IjvxSubReport** subReport) 
 {
 	return JVX_ERROR_UNSUPPORTED;
 }
@@ -2966,7 +2966,7 @@ mexJvxHost::boot_initialize_specific(jvxApiString* errloc)
 	// Setting redirected output
 	jvx_set_printf(reinterpret_cast<jvxHandle*>(this), myMexPrintfC);
 
-	this->involvedComponents.theHost.hFHost->add_external_interface(reinterpret_cast<jvxHandle*>(static_cast<IjvxPrintf*>(this)), JVX_INTERFACE_PRINTF);
+	this->involvedComponents.theHost.hFHost->add_external_interface(reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxPrintf*>(this)), JVX_INTERFACE_PRINTF);
 
 	// Configure slots
 	JVX_START_SLOTS_BASE(theHostFeatures.numSlotsComponents, _command_line_parameters_hosttype.num_slots_max, _command_line_parameters_hosttype.num_subslots_max);
@@ -3091,7 +3091,7 @@ mexJvxHost::shutdown_terminate_specific(jvxApiString* errloc)
 
 	shutdown_terminate_base();
 
-	this->involvedComponents.theHost.hFHost->remove_external_interface(reinterpret_cast<jvxHandle*>(static_cast<IjvxPrintf*>(this)), JVX_INTERFACE_PRINTF);
+	this->involvedComponents.theHost.hFHost->remove_external_interface(reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxPrintf*>(this)), JVX_INTERFACE_PRINTF);
 
 	if (externalCall.theObj)
 	{
@@ -3168,19 +3168,19 @@ mexJvxHost::inform_config_read_stop(jvxErrorType resRead, const char* nmFile, jv
 }
 
 void 
-mexJvxHost::get_configuration_specific_ext(jvxCallManagerConfiguration* callConf, IjvxConfigurationExtender* ext)
+mexJvxHost::get_configuration_specific_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigurationExtender* ext)
 {
 }
 
 void
-mexJvxHost::get_configuration_specific(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* cfgProc, jvxConfigData* datTmp1)
+mexJvxHost::get_configuration_specific(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* cfgProc, jvxConfigData* datTmp1)
 {
 	viewer_plots._get_configuration(callConf, cfgProc, datTmp1, involvedHost.hHost, static_getConfiguration, "plots");
 	viewer_props._get_configuration(callConf, cfgProc, datTmp1, involvedHost.hHost, static_getConfiguration, "props");
 }
 
 void
-mexJvxHost::put_configuration_specific(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* cfgProc, jvxConfigData* datTmp1, const char* fName)
+mexJvxHost::put_configuration_specific(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* cfgProc, jvxConfigData* datTmp1, const char* fName)
 {
 	/*
  * Realtime viewer does not make sense in Matlab host. However, we handle it here to keep those entries in the
@@ -3194,7 +3194,7 @@ mexJvxHost::put_configuration_specific(jvxCallManagerConfiguration* callConf, Ij
 }
 
 void
-mexJvxHost::put_configuration_specific_ext(jvxCallManagerConfiguration* callConf, IjvxConfigurationExtender* ext)
+mexJvxHost::put_configuration_specific_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigurationExtender* ext)
 {
 }
 

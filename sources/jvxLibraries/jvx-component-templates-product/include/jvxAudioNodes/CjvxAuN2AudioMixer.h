@@ -7,6 +7,8 @@
 
 // #define JVX_AUDIOMIXER_DEBUG_SPECIFIC
 
+namespace AYF {
+
 class CjvxChannelSpecificAttach
 {
 public:
@@ -28,14 +30,14 @@ public:
 	virtual void reallocateLinearFields(jvxBool isInput, jvxSize lenField) = 0;
 	virtual void fillLinearFields(jvxBool isInput, jvxSize cnt, std::shared_ptr<CjvxChannelSpecificAttach>&) = 0;
 	virtual void propUpdateLinearFields(CjvxProperties* props, jvxBool isInput) = 0;
-	virtual void putConfiguration_attached(jvxBool isInput, std::shared_ptr<CjvxChannelSpecificAttach>&, IjvxConfigProcessor* processor,
+	virtual void putConfiguration_attached(jvxBool isInput, std::shared_ptr<CjvxChannelSpecificAttach>&, AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, const std::string& prefix) = 0;
-	virtual void getConfiguration_attached(jvxBool isInput, std::shared_ptr<CjvxChannelSpecificAttach>&, IjvxConfigProcessor* processor,
+	virtual void getConfiguration_attached(jvxBool isInput, std::shared_ptr<CjvxChannelSpecificAttach>&, AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, const std::string& prefix) = 0;
 	virtual void reportPropertyUpdateChannels(jvxBool isInput) = 0;
 };
 
-class CjvxAuN2AudioMixer : public CjvxNVTasks, public IjvxDirectMixerControl, public gen2AudioMixer_node
+class CjvxAuN2AudioMixer : public AYF::CjvxNVTasks, public IjvxDirectMixerControl, public gen2AudioMixer_node
 {
 protected:
 	// jvxSize mixBufferChannels_fixed = 2; // <- This implementation always uses stereo buffering
@@ -204,7 +206,7 @@ public:
 		jvxLinkDataDescriptor* theData_in,
 		jvxLinkDataDescriptor* theData_out,
 		jvxSize idCtxt,
-		CjvxOutputConnectorNtask* refto
+		AYF::CjvxOutputConnectorNtask* refto
 		JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 
 	jvxErrorType test_connect_icon_vtask(
@@ -232,7 +234,7 @@ public:
 		jvxLinkDataDescriptor* theData_in, 
 		jvxLinkDataDescriptor* theData_out,
 		jvxSize idCtxt, 
-		CjvxOutputConnectorNtask* refto
+		AYF::CjvxOutputConnectorNtask* refto
 		JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 
 	jvxErrorType test_connect_icon_vtask(
@@ -244,32 +246,32 @@ public:
 	// =============================================================================
 
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename,
 		jvxInt32 lineno)override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections)override;
 
-	void addChannelsStorageConfig(IjvxConfigProcessor* processor,
+	void addChannelsStorageConfig(AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections, const std::string& prefix,
 		std::map<std::string, std::list<oneEntryChannel> >& channelsInStorage,
 		jvxBool isInput);
 
-	void getChannelsStorageConfig(IjvxConfigProcessor* processor,
+	void getChannelsStorageConfig(AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, const std::string& prefix,
 		std::map<std::string, std::list<oneEntryChannel> >& channelsInStorage,
 		jvxBool isInput);
 	// =============================================================================
 	
 	virtual jvxErrorType JVX_CALLINGCONVENTION prepare_connect_icon_ntask(jvxLinkDataDescriptor* theData_in, jvxLinkDataDescriptor* theData_out,
-		jvxSize idCtxt, CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
+		jvxSize idCtxt, AYF::CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION postprocess_connect_icon_ntask(jvxLinkDataDescriptor* theData_in, jvxLinkDataDescriptor* theData_out,
-		jvxSize idCtxt, CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
+		jvxSize idCtxt, AYF::CjvxOutputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb)) override;
 
 	jvxErrorType process_buffers_icon_ntask(jvxLinkDataDescriptor* theData_in, jvxLinkDataDescriptor* theData_out, jvxSize idCtxt,
-			CjvxOutputConnectorNtask* refto, jvxSize mt_mask, jvxSize idx_stage) override;
+			AYF::CjvxOutputConnectorNtask* refto, jvxSize mt_mask, jvxSize idx_stage) override;
 
 	/*
 	virtual jvxErrorType process_buffers_icon_nvtask_master(
@@ -313,4 +315,6 @@ public:
 
 };
 
+
+} // namespace AYF
 #endif

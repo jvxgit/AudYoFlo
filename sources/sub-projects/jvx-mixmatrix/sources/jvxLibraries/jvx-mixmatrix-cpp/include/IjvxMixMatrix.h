@@ -7,7 +7,7 @@ JVX_INTERFACE IjvxMixMatrix
 public:
 	virtual JVX_CALLINGCONVENTION ~IjvxMixMatrix(){};
 
-	virtual JVX_CALLINGCONVENTION jvxErrorType activate(CjvxProperties* theProps, const char* propertyPrefix) = 0;
+	virtual JVX_CALLINGCONVENTION jvxErrorType activate(AYF::CjvxProperties* theProps, const char* propertyPrefix) = 0;
 	virtual JVX_CALLINGCONVENTION jvxErrorType deactivate() = 0;
 
 	virtual JVX_CALLINGCONVENTION jvxErrorType setParameters(jvxSize bSize_param, jvxSize numchansin_param, jvxSize numchansout_param, jvxBool* updateUi ) = 0;
@@ -18,12 +18,12 @@ public:
 		jvxSize offsetStart, jvxBool contentOnly, jvxPropertyCallPurpose callPurpose,
 		jvxBool* updateUi) = 0;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 								     jvxHandle* sectionToContainAllSubsectionsForMe, 
 								     const char* filename,
 								     jvxInt32 lineno) = 0;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 								     jvxHandle* sectionWhereToAddAllSubsections) = 0;
 
 	virtual JVX_CALLINGCONVENTION jvxErrorType start() = 0;

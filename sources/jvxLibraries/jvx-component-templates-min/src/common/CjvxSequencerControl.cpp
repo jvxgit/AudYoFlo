@@ -1,5 +1,7 @@
 #include "common/CjvxSequencerControl.h"
 
+namespace AYF {
+
 CjvxSequencerControl::CjvxSequencerControl()
 {
 }
@@ -44,7 +46,7 @@ CjvxSequencerControl::_description_condition(jvxSize idx, jvxSize* uniqueId, jvx
 }
 
 jvxErrorType
-CjvxSequencerControl::_status_condition(jvxSize uniqueId, jvxBool* fulfilled, jvxSize* oper_state_on_return, IjvxObject* theObj)
+CjvxSequencerControl::_status_condition(jvxSize uniqueId, jvxBool* fulfilled, jvxSize* oper_state_on_return, AYF::IjvxObject* theObj)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxState stat = JVX_STATE_NONE;
@@ -115,7 +117,7 @@ CjvxSequencerControl::_description_command(jvxSize idx, jvxSize* uniqueId, jvxAp
 }
 
 jvxErrorType
-CjvxSequencerControl::_trigger_command(jvxSize uniqueId, jvxSize* oper_state_on_return, IjvxObject* theObj)
+CjvxSequencerControl::_trigger_command(jvxSize uniqueId, jvxSize* oper_state_on_return, AYF::IjvxObject* theObj)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxState stat = JVX_STATE_NONE;
@@ -182,7 +184,7 @@ CjvxSequencerControl::_description_relative_jump(jvxSize idx, jvxSize* uniqueId,
 }
 
 jvxErrorType
-CjvxSequencerControl::_trigger_relative_jump(jvxSize uniqueId, jvxSize* pc_increment, jvxSize* oper_state_on_return, IjvxObject* theObj)
+CjvxSequencerControl::_trigger_relative_jump(jvxSize uniqueId, jvxSize* pc_increment, jvxSize* oper_state_on_return, AYF::IjvxObject* theObj)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxState stat = JVX_STATE_NONE;
@@ -320,3 +322,5 @@ CjvxSequencerControl::remAllRelativeJumps()
 	_common_set_sequencerControl.registeredJumps.clear();
 	return JVX_NO_ERROR;
 }
+
+} // namespace AYF

@@ -3,6 +3,8 @@
 
 #define JVX_BUFFERING_LOGFILE
 
+namespace AYF {
+
 JVX_INTERFACE IjvxReportTimingLogfile
 {
 	virtual jvxErrorType JVX_CALLINGCONVENTION register_instance(const std::string& descr, jvxSize& id_write) = 0;
@@ -34,4 +36,6 @@ JVX_INTERFACE IjvxReportTimingLogfile
 #define JVX_LOG_PROC_GROUPS_SUCCESS_BUFFER_LOST 0x1
 #define JVX_LOG_PROC_GROUPS_SUCCESS_BUFFER_NOT_READY 0x2
 
+
+} // namespace AYF
 #endif

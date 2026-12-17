@@ -6,13 +6,13 @@ CjvxConnectionDropzone::CjvxConnectionDropzone()
 }
 
 jvxErrorType 
-CjvxConnectionDropzone::connect_process_from_dropzone(IjvxDataConnections* allConnections, 
-	IjvxDataConnectionProcess* theProc JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
+CjvxConnectionDropzone::connect_process_from_dropzone(AYF::IjvxDataConnections* allConnections, 
+	AYF::IjvxDataConnectionProcess* theProc JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxErrorType resL = JVX_NO_ERROR;
-	IjvxConnectionMasterFactory* theMasterFactory = NULL;
-	IjvxConnectionMaster* theMaster = NULL;
+	AYF::IjvxConnectionMasterFactory* theMasterFactory = NULL;
+	AYF::IjvxConnectionMaster* theMaster = NULL;
 	jvxBool errInBridge = false;
 	std::list<lst_elm_bidges>::iterator elmB = lst_bridges.begin();
 	std::list<lst_elm_master>::iterator elmMas = lst_masters.begin();
@@ -58,10 +58,10 @@ CjvxConnectionDropzone::connect_process_from_dropzone(IjvxDataConnections* allCo
 
 	for (; elmB != lst_bridges.end(); elmB++)
 	{
-		IjvxConnectorFactory* theConFacO = NULL;
-		IjvxConnectorFactory* theConFacI = NULL;
-		IjvxInputConnectorSelect* icon = NULL;
-		IjvxOutputConnectorSelect* ocon = NULL;
+		AYF::IjvxConnectorFactory* theConFacO = NULL;
+		AYF::IjvxConnectorFactory* theConFacI = NULL;
+		AYF::IjvxInputConnectorSelect* icon = NULL;
+		AYF::IjvxOutputConnectorSelect* ocon = NULL;
 		jvxSize uIdB = JVX_SIZE_UNSELECTED;
 
 		res = allConnections->reference_connection_factory_uid(elmB->identify_out.fac_uid, &theConFacO);
@@ -179,8 +179,8 @@ exit_fail_I:
 }
 
 jvxErrorType
-CjvxConnectionDropzone::connect_group_from_dropzone(IjvxDataConnections* allConnections,
-	IjvxDataConnectionGroup* theGroup JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
+CjvxConnectionDropzone::connect_group_from_dropzone(AYF::IjvxDataConnections* allConnections,
+	AYF::IjvxDataConnectionGroup* theGroup JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxErrorType resL = JVX_NO_ERROR;
@@ -190,10 +190,10 @@ CjvxConnectionDropzone::connect_group_from_dropzone(IjvxDataConnections* allConn
 
 	for (; elmB != lst_bridges.end(); elmB++)
 	{
-		IjvxConnectorFactory* theConFacO = NULL;
-		IjvxConnectorFactory* theConFacI = NULL;
-		IjvxInputConnectorSelect* icon = NULL;
-		IjvxOutputConnectorSelect* ocon = NULL;
+		AYF::IjvxConnectorFactory* theConFacO = NULL;
+		AYF::IjvxConnectorFactory* theConFacI = NULL;
+		AYF::IjvxInputConnectorSelect* icon = NULL;
+		AYF::IjvxOutputConnectorSelect* ocon = NULL;
 		jvxSize uIdB = JVX_SIZE_UNSELECTED;
 
 		if (JVX_CHECK_SIZE_SELECTED(elmB->identify_out.fac_uid))
@@ -311,7 +311,7 @@ CjvxConnectionDropzone::connect_group_from_dropzone(IjvxDataConnections* allConn
 	return res;
 }
 void 
-CjvxConnectionDropzone::jvx_cleanup_candidates_dropzone(IjvxDataConnections* allConnections)
+CjvxConnectionDropzone::jvx_cleanup_candidates_dropzone(AYF::IjvxDataConnections* allConnections)
 {
 	jvxBool someWorkDone = false;
 	do
@@ -320,8 +320,8 @@ CjvxConnectionDropzone::jvx_cleanup_candidates_dropzone(IjvxDataConnections* all
 		std::list<lst_elm_icons>::iterator elmIc = lst_inputs.begin();
 		for (; elmIc != lst_inputs.end(); elmIc++)
 		{
-			IjvxConnectorFactory* theConFac = NULL;
-			IjvxInputConnectorSelect* icons = NULL;			
+			AYF::IjvxConnectorFactory* theConFac = NULL;
+			AYF::IjvxInputConnectorSelect* icons = NULL;			
 			allConnections->reference_connection_factory_uid(elmIc->identify.fac_uid, &theConFac);
 			if (theConFac == NULL)
 			{
@@ -335,7 +335,7 @@ CjvxConnectionDropzone::jvx_cleanup_candidates_dropzone(IjvxDataConnections* all
 				allConnections->return_reference_connection_factory(theConFac);
 				break;
 			}
-			IjvxInputConnector* iconc = icons->reference_icon();
+			AYF::IjvxInputConnector* iconc = icons->reference_icon();
 			if (iconc && (iconc->available_to_connect_icon() == JVX_NO_ERROR))
 			{
 				someWorkDone = true;
@@ -359,9 +359,9 @@ CjvxConnectionDropzone::jvx_cleanup_candidates_dropzone(IjvxDataConnections* all
 		std::list<lst_elm_ocons>::iterator elmOc = lst_outputs.begin();
 		for (; elmOc != lst_outputs.end(); elmOc++)
 		{
-			IjvxConnectorFactory* theConFac = NULL;
-			IjvxOutputConnectorSelect* ocons = NULL;
-			// IjvxDataConnectionCommon* com = NULL;
+			AYF::IjvxConnectorFactory* theConFac = NULL;
+			AYF::IjvxOutputConnectorSelect* ocons = NULL;
+			// AYF::IjvxDataConnectionCommon* com = NULL;
 			allConnections->reference_connection_factory_uid(elmOc->identify.fac_uid, &theConFac);
 			if (theConFac == NULL)
 			{
@@ -375,7 +375,7 @@ CjvxConnectionDropzone::jvx_cleanup_candidates_dropzone(IjvxDataConnections* all
 				allConnections->return_reference_connection_factory(theConFac);
 				break;
 			}
-			IjvxOutputConnector* oconc = ocons->reference_ocon();
+			AYF::IjvxOutputConnector* oconc = ocons->reference_ocon();
 			if (oconc && (oconc->available_to_connect_ocon() == JVX_NO_ERROR))
 			{
 				someWorkDone = true;
@@ -399,8 +399,8 @@ CjvxConnectionDropzone::jvx_cleanup_candidates_dropzone(IjvxDataConnections* all
 		std::list<lst_elm_master>::iterator elmMa = lst_masters.begin();
 		for (; elmMa != lst_masters.end(); elmMa++)
 		{
-			IjvxConnectionMasterFactory* theMasFac = NULL;
-			IjvxConnectionMaster* mas = NULL;
+			AYF::IjvxConnectionMasterFactory* theMasFac = NULL;
+			AYF::IjvxConnectionMaster* mas = NULL;
 			jvxBool isAvail = false;
 			allConnections->reference_connection_master_factory_uid(elmMa->identify.mas_fac_uid, &theMasFac);
 			if (theMasFac == NULL)

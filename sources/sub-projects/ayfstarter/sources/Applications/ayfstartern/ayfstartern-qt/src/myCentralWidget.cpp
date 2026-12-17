@@ -7,7 +7,7 @@ namespace JVX_PROJECT_NAMESPACE {
 #endif
 
 void
-myCentralWidget::init_submodule(IjvxHost* theHost)
+myCentralWidget::init_submodule(AYF::IjvxHost* theHost)
 {
 	QWidget* theQWidget = NULL;
 
@@ -54,7 +54,7 @@ myCentralWidget::terminate_submodule()
 // ===================================================================================
 
 void 
-myCentralWidget::inform_active(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)
+myCentralWidget::inform_active(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)
 {
 	mainCentral_host_ww::inform_active(tp, theProps);
 	std::string tag_cp = jvxComponentIdentification_txt(tp);
@@ -120,7 +120,7 @@ myCentralWidget::inform_active(const jvxComponentIdentification& tp, IjvxAccessP
 }
 
 void 
-myCentralWidget::inform_inactive(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)
+myCentralWidget::inform_inactive(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)
 {
 	std::string tag_cp = jvxComponentIdentification_txt(tp);
 	mainCentral_host_ww::inform_inactive(tp, theProps);

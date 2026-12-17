@@ -9,7 +9,7 @@
 #define JVX_APPHOST_CLASSNAME CjvxAppHostBase
 #endif
 
-class JVX_APPHOST_CLASSNAME : public JVX_APP_FACTORY_HOST_CLASSNAME, public IjvxReportStateSwitch, public IjvxBootSteps
+class JVX_APPHOST_CLASSNAME : public JVX_APP_FACTORY_HOST_CLASSNAME, public AYF::IjvxReportStateSwitch, public AYF::IjvxBootSteps
 {
 protected:
 	
@@ -21,7 +21,7 @@ protected:
 	
 	struct
 	{
-		IjvxHost* hHost;
+		AYF::IjvxHost* hHost;
 	} involvedHost;
 
 	std::map<jvxComponentIdentification, jvx_componentIdPropsCombo> theRegisteredComponentReferenceTriples;
@@ -36,8 +36,8 @@ protected:
 	jvxBool onSequencerStarted = false;
 	jvxBool onConnectionsStarted = false;
 
-	IjvxReportSystem* if_report_automate_ = nullptr;
-	IjvxAutoDataConnect* if_autoconnect_ = nullptr;	
+	AYF::IjvxReportSystem* if_report_automate_ = nullptr;
+	AYF::IjvxAutoDataConnect* if_autoconnect_ = nullptr;	
 
 	std::string modSelectionStringAutomate;
 
@@ -49,9 +49,9 @@ public:
 	virtual jvxErrorType closeHostFactory(jvxApiString* errorMessage, jvxHandle* context)override;
 	virtual jvxErrorType shutdownHostFactory(jvxApiString* errorMessage, jvxHandle* context)override;
 
-	virtual void init_command_line_parameters(IjvxCommandLine* commLine)override;
-	virtual void register_command_line_parameters(IjvxCommandLine* commLine)override;
-	virtual void read_command_line_parameters(IjvxCommandLine* commLine)override;
+	virtual void init_command_line_parameters(AYF::IjvxCommandLine* commLine)override;
+	virtual void register_command_line_parameters(AYF::IjvxCommandLine* commLine)override;
+	virtual void read_command_line_parameters(AYF::IjvxCommandLine* commLine)override;
 
 	virtual jvxErrorType boot_initialize_base(jvxSize* numSlots, const std::map<jvxComponentIdentification, jvxSize>& specSubSlots);
 	virtual jvxErrorType boot_initialize_product() = 0;
@@ -65,7 +65,7 @@ public:
 
 	jvxBool check_system_build_integrity();
 
-	jvxErrorType reference_properties(const jvxComponentIdentification& tpId, IjvxAccessProperties** accProps);
+	jvxErrorType reference_properties(const jvxComponentIdentification& tpId, AYF::IjvxAccessProperties** accProps);
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION on_connection_rules_started()  override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION on_components_before_configure() override;

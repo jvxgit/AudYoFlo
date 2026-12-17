@@ -14,9 +14,9 @@ CjvxGenericWrapperDevice::CjvxGenericWrapperDevice(JVX_CONSTRUCTOR_ARGUMENTS_MAC
 
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_AUDIO_DEVICE);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDevice*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
-	//_common_spec_proc_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxDevice*>(this));
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
+	//_common_spec_proc_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 	onInit.connectedDevice = NULL;
 	onInit.parentRef = NULL;
@@ -133,19 +133,19 @@ CjvxGenericWrapperDevice::request_hidden_interface(jvxInterfaceType tp, jvxHandl
 	switch(tp)
 	{
 	case JVX_INTERFACE_PROPERTIES:
-		*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxProperties*>(this));
+		*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxProperties*>(this));
 		break;
 
 	case JVX_INTERFACE_SEQUENCERCONTROL:
-		*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxSequencerControl*>(this));
+		*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxSequencerControl*>(this));
 		break;
 
 	case JVX_INTERFACE_CONFIGURATION:
-		*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxConfiguration*>(this));
+		*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfiguration*>(this));
 		break;
 
 	case JVX_INTERFACE_CONNECTOR_FACTORY:
-		*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxConnectorFactory*>(this));
+		*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConnectorFactory*>(this));
 		break;
 
 	default:
@@ -162,7 +162,7 @@ CjvxGenericWrapperDevice::return_hidden_interface(jvxInterfaceType tp, jvxHandle
 	switch(tp)
 	{
 	case JVX_INTERFACE_PROPERTIES:
-		if(hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxProperties*>(this)))
+		if(hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxProperties*>(this)))
 		{
 			res = JVX_NO_ERROR;
 		}
@@ -173,7 +173,7 @@ CjvxGenericWrapperDevice::return_hidden_interface(jvxInterfaceType tp, jvxHandle
 		break;
 
 	case JVX_INTERFACE_SEQUENCERCONTROL:
-		if(hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxSequencerControl*>(this)))
+		if(hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxSequencerControl*>(this)))
 		{
 			res = JVX_NO_ERROR;
 		}
@@ -184,7 +184,7 @@ CjvxGenericWrapperDevice::return_hidden_interface(jvxInterfaceType tp, jvxHandle
 		break;
 
 	case JVX_INTERFACE_CONFIGURATION:
-		if(hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxConfiguration*>(this)))
+		if(hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfiguration*>(this)))
 		{
 			res = JVX_NO_ERROR;
 		}
@@ -195,7 +195,7 @@ CjvxGenericWrapperDevice::return_hidden_interface(jvxInterfaceType tp, jvxHandle
 		break;
 
 	case JVX_INTERFACE_CONNECTOR_FACTORY:
-		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxConnectorFactory*>(this)))
+		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConnectorFactory*>(this)))
 		{
 			res = JVX_NO_ERROR;
 		}
@@ -212,7 +212,7 @@ CjvxGenericWrapperDevice::return_hidden_interface(jvxInterfaceType tp, jvxHandle
 }
 
 jvxErrorType
-CjvxGenericWrapperDevice::select(IjvxObject* theOwner)
+CjvxGenericWrapperDevice::select(AYF::IjvxObject* theOwner)
 {
 	jvxErrorType res = JVX_MY_BASE_CLASS_D::select(theOwner);
 	jvxErrorType resL = JVX_NO_ERROR;
@@ -221,7 +221,7 @@ CjvxGenericWrapperDevice::select(IjvxObject* theOwner)
 		theRelocator.setReference(this);
 		if(onInit.connectedDevice)
 		{
-			res = onInit.connectedDevice->initialize(static_cast<IjvxHiddenInterface*>(&theRelocator)); //_common_set_min.theHostRef);
+			res = onInit.connectedDevice->initialize(static_cast<AYF::IjvxHiddenInterface*>(&theRelocator)); //_common_set_min.theHostRef);
 			if(res == JVX_NO_ERROR)
 			{
 				// Select the referenced device
@@ -240,7 +240,7 @@ CjvxGenericWrapperDevice::select(IjvxObject* theOwner)
 		if (res == JVX_NO_ERROR)
 		{
 			_common_set_device.caps.selectable = false;
-			onInit.parentRef->on_device_caps_changed(static_cast<IjvxDevice*>(this));
+			onInit.parentRef->on_device_caps_changed(static_cast<AYF::IjvxDevice*>(this));
 		}
 		else
 		{
@@ -253,14 +253,14 @@ CjvxGenericWrapperDevice::select(IjvxObject* theOwner)
 jvxErrorType 
 CjvxGenericWrapperDevice::set_location_info(const jvxComponentIdentification& tp) 
 {
-	jvxErrorType res = CjvxObject::_set_location_info(tp);
+	jvxErrorType res = AYF::CjvxObject::_set_location_info(tp);
 	if (res == JVX_NO_ERROR)
 	{
 		if (onInit.connectedDevice)
 		{
 			res = onInit.connectedDevice->set_location_info(tp);
 		}
-		onInit.parentRef->on_device_caps_changed(static_cast<IjvxDevice*>(this));
+		onInit.parentRef->on_device_caps_changed(static_cast<AYF::IjvxDevice*>(this));
 	}
 	return res;
 };
@@ -289,7 +289,7 @@ CjvxGenericWrapperDevice::unselect()
 		}
 
 		theRelocator.resetReference();
-		onInit.parentRef->on_device_caps_changed(static_cast<IjvxDevice*>(this));
+		onInit.parentRef->on_device_caps_changed(static_cast<AYF::IjvxDevice*>(this));
 
 		_common_set_device.caps.selectable = true;
 	}
@@ -328,14 +328,14 @@ CjvxGenericWrapperDevice::activate()
 		// Expose properties
 		genGenericWrapper_device::init__properties_active();
 		genGenericWrapper_device::allocate__properties_active();
-		genGenericWrapper_device::register__properties_active(static_cast<CjvxProperties*>(this));
+		genGenericWrapper_device::register__properties_active(static_cast<AYF::CjvxProperties*>(this));
 
 		genGenericWrapper_device::init__properties_active_higher();
 		genGenericWrapper_device::allocate__properties_active_higher();
-		genGenericWrapper_device::register__properties_active_higher(static_cast<CjvxProperties*>(this));
+		genGenericWrapper_device::register__properties_active_higher(static_cast<AYF::CjvxProperties*>(this));
 
 		genGenericWrapper_device::register_callbacks(
-			static_cast<CjvxProperties*>(this), 
+			static_cast<AYF::CjvxProperties*>(this), 
 			set_channel_gain,
 			set_channel_index,
 			get_channel_gain,
@@ -439,7 +439,7 @@ CjvxGenericWrapperDevice::activate()
 		}
 		else
 		{
-			onInit.parentRef->on_device_caps_changed(static_cast<IjvxDevice*>(this));
+			onInit.parentRef->on_device_caps_changed(static_cast<AYF::IjvxDevice*>(this));
 		}
 
 	}
@@ -483,23 +483,23 @@ CjvxGenericWrapperDevice::deactivate()
 		onInit.theExtRef = &dummyRefs.theExt;
 		onInit.theDummyRef = &dummyRefs.theDummy;
 
-		genGenericWrapper_device::unregister__properties_active_higher(static_cast<CjvxProperties*>(this));
+		genGenericWrapper_device::unregister__properties_active_higher(static_cast<AYF::CjvxProperties*>(this));
 		genGenericWrapper_device::deallocate__properties_active_higher();
 
-		genGenericWrapper_device::unregister__properties_active(static_cast<CjvxProperties*>(this));
+		genGenericWrapper_device::unregister__properties_active(static_cast<AYF::CjvxProperties*>(this));
 		genGenericWrapper_device::deallocate__properties_active();
 		unlock_state();
 
 		// Stop secondary link structures
 		theRelocator.deactivate();
 
-		onInit.parentRef->on_device_caps_changed(static_cast<IjvxDevice*>(this));
+		onInit.parentRef->on_device_caps_changed(static_cast<AYF::IjvxDevice*>(this));
 	}
 	return(res);
 }
 
 jvxErrorType
-CjvxGenericWrapperDevice::setDeviceReferences(IjvxDevice* theDevice, CjvxGenericWrapperTechnology* theParent, jvxDeviceCapabilities caps, const std::string& name)
+CjvxGenericWrapperDevice::setDeviceReferences(AYF::IjvxDevice* theDevice, CjvxGenericWrapperTechnology* theParent, jvxDeviceCapabilities caps, const std::string& name)
 {
 	onInit.connectedDevice = theDevice;
 	onInit.parentRef = theParent;
@@ -512,7 +512,7 @@ CjvxGenericWrapperDevice::setDeviceReferences(IjvxDevice* theDevice, CjvxGeneric
 }
 
 jvxErrorType
-CjvxGenericWrapperDevice::deviceReference(IjvxDevice** theDevice)
+CjvxGenericWrapperDevice::deviceReference(AYF::IjvxDevice** theDevice)
 {
 	if (theDevice)
 	{
@@ -650,7 +650,7 @@ CjvxGenericWrapperDevice::feature_class(jvxBitField* ft)
 jvxErrorType
 CjvxGenericWrapperDevice::is_ready(jvxBool* suc, jvxApiString* reasonIfNot)
 {
-	jvxErrorType res = CjvxAudioDevice::is_ready(suc, reasonIfNot);
+	jvxErrorType res = AYF::CjvxAudioDevice::is_ready(suc, reasonIfNot);
 	if(res == JVX_NO_ERROR)
 	{
 		assert(suc);
@@ -936,9 +936,9 @@ CjvxGenericWrapperDevice::reconstructExposedParameters()
 */
 
 jvxErrorType
-CjvxGenericWrapperDevice::select_master(IjvxDataConnectionProcess* ref)
+CjvxGenericWrapperDevice::select_master(AYF::IjvxDataConnectionProcess* ref)
 {
-	jvxErrorType res = CjvxConnectionMaster::_select_master(ref);
+	jvxErrorType res = AYF::CjvxConnectionMaster::_select_master(ref);
 
 	if (onInit.connectedDevice)
 	{
@@ -959,12 +959,12 @@ CjvxGenericWrapperDevice::unselect_master()
 		res = theRelocator.x_unselect_master();
 		assert(res == JVX_NO_ERROR);
 	}
-	CjvxConnectionMaster::_unselect_master();
+	AYF::CjvxConnectionMaster::_unselect_master();
 	return res;
 }
 
 jvxErrorType
-CjvxGenericWrapperDevice::associated_process(IjvxDataConnectionProcess** ref)
+CjvxGenericWrapperDevice::associated_process(AYF::IjvxDataConnectionProcess** ref)
 {
 	return _associated_process(ref);
 }
@@ -976,7 +976,7 @@ CjvxGenericWrapperDevice::connect_chain_master(const jvxChainConnectArguments& a
 	jvxErrorType res = JVX_NO_ERROR;
 	if (onInit.connectedDevice)
 	{
-		res = CjvxConnectionMaster::_activate_master(NULL, NULL);
+		res = AYF::CjvxConnectionMaster::_activate_master(NULL, NULL);
 		if (res != JVX_NO_ERROR)
 		{
 			goto leave_error;
@@ -1001,15 +1001,15 @@ CjvxGenericWrapperDevice::connect_chain_master(const jvxChainConnectArguments& a
 		// If return value is UNSUPPORTED, no hw device is involved.
 		// We need to start all the connections ourself and not via the 
 		// connected device
-		res = CjvxConnectionMaster::_activate_master(static_cast<IjvxOutputConnector*>(this), static_cast<IjvxConnectionMaster*>(this));
+		res = AYF::CjvxConnectionMaster::_activate_master(static_cast<AYF::IjvxOutputConnector*>(this), static_cast<AYF::IjvxConnectionMaster*>(this));
 		if (res != JVX_NO_ERROR)
 		{
 			goto leave_error;
 		}
-		res = CjvxConnectionMaster::_connect_chain_master(args JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+		res = AYF::CjvxConnectionMaster::_connect_chain_master(args JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 		if (res != JVX_NO_ERROR)
 		{
-			res = CjvxConnectionMaster::_disconnect_chain_master(args JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+			res = AYF::CjvxConnectionMaster::_disconnect_chain_master(args JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 			assert(res == JVX_NO_ERROR);
 		}
 	}
@@ -1028,13 +1028,13 @@ CjvxGenericWrapperDevice::disconnect_chain_master(const jvxChainConnectArguments
 		res = theRelocator.x_disconnect_chain(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 		assert(res == JVX_NO_ERROR);
 		uIdMain = JVX_SIZE_UNSELECTED;
-		res = CjvxConnectionMaster::_deactivate_master(NULL, NULL);
+		res = AYF::CjvxConnectionMaster::_deactivate_master(NULL, NULL);
 	}
 	else
 	{		
-		res = CjvxConnectionMaster::_disconnect_chain_master(args JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+		res = AYF::CjvxConnectionMaster::_disconnect_chain_master(args JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 		assert(res == JVX_NO_ERROR);
-		res = CjvxConnectionMaster::_deactivate_master(static_cast<IjvxOutputConnector*>(this), static_cast<IjvxConnectionMaster*>(this));
+		res = AYF::CjvxConnectionMaster::_deactivate_master(static_cast<AYF::IjvxOutputConnector*>(this), static_cast<AYF::IjvxConnectionMaster*>(this));
 	}
 	return res;
 }
@@ -1064,8 +1064,8 @@ CjvxGenericWrapperDevice::inform_changed_master(jvxMasterChangedEventType tp JVX
 	}
 	else
 	{
-		CjvxConnectionMaster::_activate_master(static_cast<IjvxOutputConnector*>(this), static_cast<IjvxConnectionMaster*>(this));
-		res = CjvxConnectionMaster::_inform_changed_master(tp JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+		AYF::CjvxConnectionMaster::_activate_master(static_cast<AYF::IjvxOutputConnector*>(this), static_cast<AYF::IjvxConnectionMaster*>(this));
+		res = AYF::CjvxConnectionMaster::_inform_changed_master(tp JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	}
 	return res;
 }
@@ -1081,7 +1081,7 @@ CjvxGenericWrapperDevice::transfer_chain_forward_master(jvxLinkDataTransferType 
 	else
 	{
 		
-		res = CjvxConnectionMaster::_transfer_chain_forward_master(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+		res = AYF::CjvxConnectionMaster::_transfer_chain_forward_master(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	}
 
 	if (res == JVX_NO_ERROR)
@@ -1100,7 +1100,7 @@ jvxErrorType
 CjvxGenericWrapperDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<IjvxObject*>(this));
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<AYF::IjvxObject*>(this));
 	if (onInit.connectedDevice)
 	{
 		res = theRelocator.x_test_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
@@ -1108,7 +1108,7 @@ CjvxGenericWrapperDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 	else
 	{
 		updateSWSamplerateAndBuffersize_nolock(NULL, NULL JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
-		res = CjvxAudioDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+		res = AYF::CjvxAudioDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	}
 
 	return res;
@@ -1120,7 +1120,7 @@ CjvxGenericWrapperDevice::connect_connect_icon(jvxLinkDataDescriptor* theData JV
 	jvxErrorType res = JVX_NO_ERROR;
 
 	// Terminate local processing chain
-	res = CjvxAudioDevice::connect_connect_icon(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	res = AYF::CjvxAudioDevice::connect_connect_icon(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 
 	if (onInit.connectedDevice)
 	{
@@ -1143,7 +1143,7 @@ CjvxGenericWrapperDevice::disconnect_connect_icon(jvxLinkDataDescriptor* theData
 		assert(res == JVX_NO_ERROR);
 	}
 	// Disconnect local chaning side
-	res = CjvxAudioDevice::disconnect_connect_icon(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	res = AYF::CjvxAudioDevice::disconnect_connect_icon(theData JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	return res;
 }
 
@@ -1153,7 +1153,7 @@ CjvxGenericWrapperDevice::test_connect_icon_core(JVX_CONNECTION_FEEDBACK_TYPE(fd
 	jvxErrorType res = JVX_NO_ERROR;
 	std::string txt;
 	local_proc_params params;
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<IjvxObject*>(this));
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<AYF::IjvxObject*>(this));
 	populate_countchannels_datatype(params);
 	if (
 		(_common_set_icon.theData_in->con_params.buffersize != params.buffersize) ||
@@ -1378,7 +1378,7 @@ jvxErrorType
 CjvxGenericWrapperDevice::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<IjvxObject*>(this),
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<AYF::IjvxObject*>(this),
 		_common_set_io_common.descriptor.c_str(),
 		"Entering CjvxGenericWrapperDevice default input connector");
 	JVX_CONNECTION_FEEDBACK_ON_ENTER_LINKDATA_TEXT_I(fdb, _common_set_icon.theData_in);
@@ -1389,7 +1389,7 @@ CjvxGenericWrapperDevice::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 		return res;
 
 	// Terminate local processing chain
-	CjvxAudioDevice::_test_connect_icon(false JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	AYF::CjvxAudioDevice::_test_connect_icon(false JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 
 	if (onInit.connectedDevice)
 	{
@@ -1405,7 +1405,7 @@ CjvxGenericWrapperDevice::transfer_forward_icon(jvxLinkDataTransferType tp, jvxH
 	jvxErrorType res = JVX_NO_ERROR;
 
 	// Terminate local processing chain
-	res = CjvxAudioDevice::transfer_forward_icon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	res = AYF::CjvxAudioDevice::transfer_forward_icon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 
 	switch (tp)
 	{
@@ -1698,7 +1698,7 @@ CjvxGenericWrapperDevice::transfer_backward_ocon(jvxLinkDataTransferType tp, jvx
 		break;
 	default:
 		// Terminate local processing chain
-		res = CjvxAudioDevice::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+		res = AYF::CjvxAudioDevice::transfer_backward_ocon(tp, data JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 
 		switch (tp)
 		{
@@ -1721,7 +1721,7 @@ CjvxGenericWrapperDevice::transfer_backward_ocon(jvxLinkDataTransferType tp, jvx
 // ===================================================================================
 
 jvxErrorType 
-CjvxGenericWrapperDevice::iterator_chain(IjvxConnectionIterator** it)
+CjvxGenericWrapperDevice::iterator_chain(AYF::IjvxConnectionIterator** it)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 
@@ -1767,7 +1767,7 @@ CjvxGenericWrapperDevice::number_next(jvxSize* num)
 }
 
 jvxErrorType
-CjvxGenericWrapperDevice::reference_next_handle(jvxSize idx, IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon)
+CjvxGenericWrapperDevice::reference_next_handle(jvxSize idx, AYF::IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	if (onInit.connectedDevice)
@@ -1783,14 +1783,14 @@ CjvxGenericWrapperDevice::reference_next_handle(jvxSize idx, IjvxConnectionItera
 }
 
 jvxErrorType 
-CjvxGenericWrapperDevice::reference_component(IjvxObject** refPtrRet, jvxApiString* lContext)
+CjvxGenericWrapperDevice::reference_component(AYF::IjvxObject** refPtrRet, jvxApiString* lContext)
 {
 	jvxErrorType res = JVX_MY_BASE_CLASS_D::reference_component(refPtrRet, lContext);
 	return res;
 }
 
 jvxErrorType
-CjvxGenericWrapperDevice::return_reference_component(IjvxObject* refPtrRet)
+CjvxGenericWrapperDevice::return_reference_component(AYF::IjvxObject* refPtrRet)
 {
 	jvxErrorType res = JVX_MY_BASE_CLASS_D::return_reference_component(refPtrRet);
 	return res;
@@ -1820,13 +1820,13 @@ CjvxGenericWrapperDevice::number_next_x(jvxSize* num)
 }
 
 jvxErrorType
-CjvxGenericWrapperDevice::reference_next_handle_x(jvxSize idx, IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon)
+CjvxGenericWrapperDevice::reference_next_handle_x(jvxSize idx, AYF::IjvxConnectionIterator** next, jvxApiString* nmOcon, jvxApiString* nmIcon)
 {
 	return _reference_next_handle(idx, next, nmOcon, nmIcon);
 }
 
 void
-CjvxGenericWrapperDevice::addPropertyChanged(CjvxProperties* props)
+CjvxGenericWrapperDevice::addPropertyChanged(AYF::CjvxProperties* props)
 {
 	if (_common_set_min.theState >= JVX_STATE_ACTIVE)
 	{

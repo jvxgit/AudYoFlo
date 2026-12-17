@@ -578,7 +578,7 @@ CjvxCToMatlabConverter::mexReturnValueInRangeStruct(mxArray*& plhs, const jvxVal
 }
 
 bool 
-CjvxCToMatlabConverter::mexReturnStructSection(mxArray*& plhs, jvxConfigData* theSection, IjvxConfigProcessor* proc)
+CjvxCToMatlabConverter::mexReturnStructSection(mxArray*& plhs, jvxConfigData* theSection, AYF::IjvxConfigProcessor* proc)
 {
 	signed i,j,k;
 	SZ_MAT_TYPE ndim = 2;

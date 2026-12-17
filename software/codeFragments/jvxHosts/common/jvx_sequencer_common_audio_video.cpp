@@ -42,7 +42,7 @@ static jvxOneSequencerStepDefinition defaultSteps_audio_video_leave[JVX_NUMBER_D
 
 extern "C"
 {
-	jvxErrorType jvx_default_sequence_add(IjvxSequencer* theSeq)
+	jvxErrorType jvx_default_sequence_add(AYF::IjvxSequencer* theSeq)
 	{
 		std::cout << __FUNCTION__ << ": Custom sequencer hook function, located in " << __FILE__ << std::endl;
 

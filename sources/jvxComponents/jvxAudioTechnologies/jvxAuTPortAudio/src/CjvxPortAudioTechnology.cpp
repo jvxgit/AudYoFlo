@@ -7,10 +7,10 @@
 #endif
 
 CjvxPortAudioTechnology::CjvxPortAudioTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxAudioTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxAudioTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxTechnology*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxTechnology*>(this));
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 }
 
 CjvxPortAudioTechnology::~CjvxPortAudioTechnology()
@@ -18,10 +18,10 @@ CjvxPortAudioTechnology::~CjvxPortAudioTechnology()
 }
 
 jvxErrorType
-CjvxPortAudioTechnology::select(IjvxObject* theOwner)
+CjvxPortAudioTechnology::select(AYF::IjvxObject* theOwner)
 {
 	jvxSize i;
-	jvxErrorType res = CjvxAudioTechnology::select( theOwner);
+	jvxErrorType res = AYF::CjvxAudioTechnology::select( theOwner);
 	if(res == JVX_NO_ERROR)
 	{
 		genPortAudio_technology::allocate__properties_selected();
@@ -41,7 +41,7 @@ CjvxPortAudioTechnology::select(IjvxObject* theOwner)
 		genPortAudio_technology::properties_selected.platformFilters.value.exclusive = 0;
 		genPortAudio_technology::properties_selected.platformFilters.value.selection() = ((jvxBitField)1 << numApis) - 1; // Select all!
 
-		genPortAudio_technology::register__properties_selected(static_cast<CjvxProperties*>(this));
+		genPortAudio_technology::register__properties_selected(static_cast<AYF::CjvxProperties*>(this));
 	}
 	return(res);
 }
@@ -51,7 +51,7 @@ CjvxPortAudioTechnology::activate()
 {
 	jvxSize i;
 	jvxErrorType res = JVX_NO_ERROR;
-	res = CjvxAudioTechnology::activate();
+	res = AYF::CjvxAudioTechnology::activate();
 	if(res == JVX_NO_ERROR)
 	{
 		// For each available device, allocate one object. The device specific part is handled in device objects
@@ -74,7 +74,7 @@ CjvxPortAudioTechnology::activate()
 					CjvxPortAudioDevice* ptrDev = new CjvxPortAudioDevice(device_name.c_str(), false, _common_set.theDescriptor.c_str(), _common_set.theFeatureClass,
 						_common_set.theModuleName.c_str(), JVX_COMPONENT_ACCESS_SUB_COMPONENT, JVX_COMPONENT_AUDIO_DEVICE, "", NULL);
 					ptrDev->props_init(i, deviceInfo);
-					CjvxTechnology::oneDeviceWrapper elm;
+					AYF::CjvxTechnology::oneDeviceWrapper elm;
 					elm.hdlDev = ptrDev;
 					_common_tech_set.lstDevices.push_back(elm);
 				}
@@ -89,7 +89,7 @@ jvxErrorType
 CjvxPortAudioTechnology::deactivate()
 {
 	jvxSize i;
-	jvxErrorType res = CjvxAudioTechnology::_pre_check_deactivate();
+	jvxErrorType res = AYF::CjvxAudioTechnology::_pre_check_deactivate();
 	if(res == JVX_NO_ERROR)
 	{
 		auto elm = _common_tech_set.lstDevices.begin();
@@ -98,7 +98,7 @@ CjvxPortAudioTechnology::deactivate()
 			delete(elm->hdlDev);
 		}
 		_common_tech_set.lstDevices.clear();
-		CjvxAudioTechnology::deactivate();
+		AYF::CjvxAudioTechnology::deactivate();
 	}
 	return(res);
 }
@@ -110,7 +110,7 @@ CjvxPortAudioTechnology::unselect()
 	if(_common_set_min.theState == JVX_STATE_SELECTED)
 	{
 		Pa_Terminate();
-		res = CjvxAudioTechnology::unselect();
+		res = AYF::CjvxAudioTechnology::unselect();
 	}
 	return(res);
 }

@@ -41,8 +41,8 @@ class mexFileReader: public CjvxCToMatlabConverter
 	//! Reference to underlying fileReader functionality module
 	struct
 	{
-		IjvxDataLogReader* theHdl;
-		IjvxObject* theObj;
+		AYF::IjvxDataLogReader* theHdl;
+		AYF::IjvxObject* theObj;
 	} dataLogReader;
 public:
 

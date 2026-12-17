@@ -14,8 +14,8 @@
  * 
  *  The following must be static instances since multiple objects share the access
  */
-static IjvxObject* objHost = nullptr; // jvxHMin_init
-static IjvxFactoryHost* facHost = nullptr;
+static AYF::IjvxObject* objHost = nullptr; // jvxHMin_init
+static AYF::IjvxFactoryHost* facHost = nullptr;
 static std::vector<oneAddedStaticComponent> addedStaticObjects;
 
 /*******************************************************************/
@@ -31,7 +31,7 @@ CjvxPluginProcessor::~CjvxPluginProcessor()
 }
 
 jvxErrorType
-CjvxPluginProcessor::initialize(IjvxPropertyExtenderStreamAudioPlugin* ext)
+CjvxPluginProcessor::initialize(AYF::IjvxPropertyExtenderStreamAudioPlugin* ext)
 {
 	parameter_reset();
 
@@ -218,7 +218,7 @@ CjvxPluginProcessor::initialize_connection(jvxSize numPluginInChannels, jvxSize 
 
 		/*
 		numNodes = registeredComponents.size();
-		JVX_DSP_SAFE_ALLOCATE_FIELD_CPP_Z(lstNodes, IjvxHiddenInterface*, numNodes);
+		JVX_DSP_SAFE_ALLOCATE_FIELD_CPP_Z(lstNodes, AYF::IjvxHiddenInterface*, numNodes);
 
 		cnt = 0;
 		for (CjvxPluginProcessor::oneComponentDescriptor& descr : registeredComponents)
@@ -405,7 +405,7 @@ CjvxPluginProcessor::stop_connection()
 }
 
 jvxErrorType 
-CjvxPluginProcessor::request_property_reference(IjvxProperties** theProp, const std::string& name)
+CjvxPluginProcessor::request_property_reference(AYF::IjvxProperties** theProp, const std::string& name)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	for (const oneComponentDescriptor& elm : registeredComponents)
@@ -425,7 +425,7 @@ CjvxPluginProcessor::request_property_reference(IjvxProperties** theProp, const 
 }
 
 jvxErrorType
-CjvxPluginProcessor::return_property_reference(IjvxProperties* theProp, const std::string& name)
+CjvxPluginProcessor::return_property_reference(AYF::IjvxProperties* theProp, const std::string& name)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	for (const oneComponentDescriptor& elm : registeredComponents)
@@ -454,7 +454,7 @@ CjvxPluginProcessor::configure_host()
 {
 	jvxApiString theStr;
 	jvxApiStringList theStrLst;
-	IjvxProperties* theProps = NULL;
+	AYF::IjvxProperties* theProps = NULL;
 	jvxSize id = 0;
 	jvxCallManagerProperties callGate;
 	jvxErrorType res = facHost->request_hidden_interface(JVX_INTERFACE_PROPERTIES, (jvxHandle**)&theProps);
@@ -629,8 +629,8 @@ jvxErrorType
 CjvxPluginProcessor::getConfiguration(std::string& txtOut)
 {	
 	
-	IjvxToolsHost* tHost = reqInterface<IjvxToolsHost>(facHost);
-	refComp<IjvxConfigProcessor> cfg = reqRefTool< IjvxConfigProcessor>(
+	AYF::IjvxToolsHost* tHost = reqInterface<AYF::IjvxToolsHost>(facHost);
+	refComp<AYF::IjvxConfigProcessor> cfg = reqRefTool< AYF::IjvxConfigProcessor>(
 		tHost, JVX_COMPONENT_CONFIG_PROCESSOR);
 	if (cfg.cpPtr)
 	{
@@ -641,7 +641,7 @@ CjvxPluginProcessor::getConfiguration(std::string& txtOut)
 		{
 			for (const oneComponentDescriptor& cp: registeredComponents)
 			{
-				IjvxConfiguration* locCfg = reqInterface<IjvxConfiguration>(cp.theNode);
+				AYF::IjvxConfiguration* locCfg = reqInterface<AYF::IjvxConfiguration>(cp.theNode);
 				if (locCfg)
 				{
 					jvxConfigData* locSec = nullptr;
@@ -663,7 +663,7 @@ CjvxPluginProcessor::getConfiguration(std::string& txtOut)
 			txtOut = astr.std_str();
 		}
 	}
-	retRefTool<IjvxConfigProcessor>(tHost, cfg, JVX_COMPONENT_CONFIG_PROCESSOR);
+	retRefTool<AYF::IjvxConfigProcessor>(tHost, cfg, JVX_COMPONENT_CONFIG_PROCESSOR);
 	return JVX_NO_ERROR;
 }
 
@@ -671,8 +671,8 @@ jvxErrorType
 CjvxPluginProcessor::putConfiguration(const std::string& txtOut)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxToolsHost* tHost = reqInterface<IjvxToolsHost>(facHost);
-	refComp<IjvxConfigProcessor> cfg = reqRefTool< IjvxConfigProcessor>(
+	AYF::IjvxToolsHost* tHost = reqInterface<AYF::IjvxToolsHost>(facHost);
+	refComp<AYF::IjvxConfigProcessor> cfg = reqRefTool< AYF::IjvxConfigProcessor>(
 		tHost, JVX_COMPONENT_CONFIG_PROCESSOR);
 	if (cfg.cpPtr)
 	{
@@ -689,7 +689,7 @@ CjvxPluginProcessor::putConfiguration(const std::string& txtOut)
 			{
 				for (const oneComponentDescriptor& cp : registeredComponents)
 				{
-					IjvxConfiguration* locCfg = reqInterface<IjvxConfiguration>(cp.theNode);
+					AYF::IjvxConfiguration* locCfg = reqInterface<AYF::IjvxConfiguration>(cp.theNode);
 					if (locCfg)
 					{
 						jvxConfigData* locSec = nullptr;
@@ -712,7 +712,7 @@ CjvxPluginProcessor::putConfiguration(const std::string& txtOut)
 		}
 		unlock_processing();
 	}
-	retRefTool<IjvxConfigProcessor>(tHost, cfg, JVX_COMPONENT_CONFIG_PROCESSOR);
+	retRefTool<AYF::IjvxConfigProcessor>(tHost, cfg, JVX_COMPONENT_CONFIG_PROCESSOR);
 	return JVX_NO_ERROR;
 }
 // ===========================================================================
@@ -733,7 +733,7 @@ CjvxPluginProcessor::handle_message_from_controller(
 	jvxApiStringList strl; 
 	jvxAudioPluginBinaryParamHeader* hdr = (jvxAudioPluginBinaryParamHeader*)bHdr;
 	jvxAudioPluginBinaryLinFieldHeader* hdrlf = (jvxAudioPluginBinaryLinFieldHeader*)hdr;
-	IjvxAudioPluginReport* rep_ref = nullptr;
+	AYF::IjvxAudioPluginReport* rep_ref = nullptr;
 	jvxAudioPluginBinaryField_trigger* trigger_ids = nullptr;
 	jvxAudioPluginBinaryField_sync_norm* update_ids = nullptr;
 	jvxAudioPluginBinaryField_sync_norm* ptrParam = nullptr;

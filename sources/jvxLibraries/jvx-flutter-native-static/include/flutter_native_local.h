@@ -46,7 +46,7 @@ void ffi_host_allocate_process_handle(struct one_process** ptrRet);
 // For local use in flutter_native_properties.cpp
 jvxErrorType ffi_properties_descriptor_property_core(
 	struct one_property_full_plus*& propRef,
-	IjvxProperties* props, jvxCallManagerProperties& callGate,
+	AYF::IjvxProperties* props, jvxCallManagerProperties& callGate,
 	jvx::propertyAddress::IjvxPropertyAddress& ident,
 	int descr_depth);
 

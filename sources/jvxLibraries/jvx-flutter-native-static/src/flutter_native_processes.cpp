@@ -6,7 +6,7 @@ struct one_process* ffi_process_handle_for_uid(void* opaque_hdl, int uId)
 	jvxLibHost* ll = nullptr;
 	jvxApiString astr;
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxConnectionIterator* it = nullptr;
+	AYF::IjvxConnectionIterator* it = nullptr;
 	jvxSize catId = JVX_SIZE_UNSELECTED;
 
 #ifdef JVX_SECURE_OPAQUE_PTR
@@ -48,7 +48,7 @@ int ffi_process_decode_iterator_number_branches(void* opaque_hdl, void* it_handl
 {
 	jvxLibHost* ll = nullptr;
 	jvxErrorType res = JVX_ERROR_INVALID_ARGUMENT;
-	IjvxConnectionIterator* it = nullptr;
+	AYF::IjvxConnectionIterator* it = nullptr;
 	jvxSize numBranches = 0;
 
 #ifdef JVX_SECURE_OPAQUE_PTR
@@ -66,7 +66,7 @@ int ffi_process_decode_iterator_number_branches(void* opaque_hdl, void* it_handl
 
 	if (opaque_hdl)
 	{
-		it = (IjvxConnectionIterator*)it_handle;
+		it = (AYF::IjvxConnectionIterator*)it_handle;
 		ll->process_decode_iterator(it, nullptr, &numBranches, nullptr, nullptr, nullptr);		
 	}
 	return numBranches;
@@ -77,7 +77,7 @@ char* ffi_process_iterator_next_ocon_name(void* opaque_hdl, void* it_handle, siz
 {
 	jvxLibHost* ll = nullptr;
 	jvxErrorType res = JVX_ERROR_INVALID_ARGUMENT;
-	IjvxConnectionIterator* it = nullptr;
+	AYF::IjvxConnectionIterator* it = nullptr;
 	jvxApiString nmVia;
 	char* retVal;
 
@@ -96,7 +96,7 @@ char* ffi_process_iterator_next_ocon_name(void* opaque_hdl, void* it_handle, siz
 
 	if (opaque_hdl)
 	{
-		it = (IjvxConnectionIterator*)it_handle;
+		it = (AYF::IjvxConnectionIterator*)it_handle;
 		res = ll->process_next_iterator_ocon_name(it, &nmVia, idNext);
 		if (res == JVX_NO_ERROR)
 		{
@@ -112,7 +112,7 @@ struct connector_bridge* ffi_process_iterator_next_handle(void* opaque_hdl, void
 {
 	jvxLibHost* ll = nullptr;
 	jvxErrorType res = JVX_ERROR_INVALID_ARGUMENT;
-	IjvxConnectionIterator* it = nullptr;	
+	AYF::IjvxConnectionIterator* it = nullptr;	
 	struct connector_bridge* retBrdge = nullptr;
 
 #ifdef JVX_SECURE_OPAQUE_PTR
@@ -132,9 +132,9 @@ struct connector_bridge* ffi_process_iterator_next_handle(void* opaque_hdl, void
 	{
 		jvxApiString nmOcon;
 		jvxApiString nmIcon;
-		it = (IjvxConnectionIterator*)it_handle;
+		it = (AYF::IjvxConnectionIterator*)it_handle;
 		ffi_host_allocate_connector_bridge(&retBrdge);
-		IjvxConnectionIterator* next_ptr = nullptr;
+		AYF::IjvxConnectionIterator* next_ptr = nullptr;
 		res = ll->process_next_iterator_handle(it, &next_ptr, idNext, &nmOcon, &nmIcon);
 		if (next_ptr)
 		{
@@ -154,7 +154,7 @@ struct connector_bridge* ffi_process_iterator_next_handle(void* opaque_hdl, void
 struct component_ident* ffi_process_decode_iterator_component(void* opaque_hdl, void* it_handle)
 {
 	jvxLibHost* ll = nullptr;
-	IjvxConnectionIterator* it = nullptr;
+	AYF::IjvxConnectionIterator* it = nullptr;
 	jvxComponentIdentification cpTp;
 	jvxSize numBranches = 0;
 	struct component_ident* retPtr = nullptr;
@@ -174,7 +174,7 @@ struct component_ident* ffi_process_decode_iterator_component(void* opaque_hdl, 
 
 	if (opaque_hdl)
 	{
-		it = (IjvxConnectionIterator*)it_handle;
+		it = (AYF::IjvxConnectionIterator*)it_handle;
 		ll->process_decode_iterator(it, &cpTp, nullptr, nullptr, nullptr, nullptr);
 		ffi_host_allocate_component_ident(&retPtr, cpTp);
 	}
@@ -186,7 +186,7 @@ char* ffi_process_decode_iterator_module(void* opaque_hdl, void* it_handle)
 {
 	jvxLibHost* ll = nullptr;
 	jvxErrorType res = JVX_ERROR_INVALID_ARGUMENT;
-	IjvxConnectionIterator* it = nullptr;
+	AYF::IjvxConnectionIterator* it = nullptr;
 	jvxComponentIdentification cpTp;
 	jvxSize numBranches = 0;
 	char* retPtr = nullptr;
@@ -207,7 +207,7 @@ char* ffi_process_decode_iterator_module(void* opaque_hdl, void* it_handle)
 
 	if (opaque_hdl)
 	{
-		it = (IjvxConnectionIterator*)it_handle;
+		it = (AYF::IjvxConnectionIterator*)it_handle;
 		ll->process_decode_iterator(it, nullptr, nullptr, &astr, nullptr, nullptr);
 		ffi_host_allocate_char_array(astr.std_str(), &retPtr);
 	}
@@ -218,7 +218,7 @@ char* ffi_process_decode_iterator_descriptor(void* opaque_hdl, void* it_handle)
 {
 	jvxLibHost* ll = nullptr;
 	jvxErrorType res = JVX_ERROR_INVALID_ARGUMENT;
-	IjvxConnectionIterator* it = nullptr;
+	AYF::IjvxConnectionIterator* it = nullptr;
 	jvxComponentIdentification cpTp;
 	jvxSize numBranches = 0;
 	char* retPtr = nullptr;
@@ -239,7 +239,7 @@ char* ffi_process_decode_iterator_descriptor(void* opaque_hdl, void* it_handle)
 
 	if (opaque_hdl)
 	{
-		it = (IjvxConnectionIterator*)it_handle;
+		it = (AYF::IjvxConnectionIterator*)it_handle;
 		ll->process_decode_iterator(it, nullptr, nullptr, nullptr, &astr, nullptr);
 		ffi_host_allocate_char_array(astr.std_str(), &retPtr);
 	}
@@ -251,7 +251,7 @@ char* ffi_process_decode_iterator_connector(void* opaque_hdl, void* it_handle)
 {
 	jvxLibHost* ll = nullptr;
 	jvxErrorType res = JVX_ERROR_INVALID_ARGUMENT;
-	IjvxConnectionIterator* it = nullptr;
+	AYF::IjvxConnectionIterator* it = nullptr;
 	jvxComponentIdentification cpTp;
 	jvxSize numBranches = 0;
 	char* retPtr = nullptr;
@@ -272,7 +272,7 @@ char* ffi_process_decode_iterator_connector(void* opaque_hdl, void* it_handle)
 
 	if (it_handle)
 	{
-		it = (IjvxConnectionIterator*)it_handle;
+		it = (AYF::IjvxConnectionIterator*)it_handle;
 		ll->process_decode_iterator(it, nullptr, nullptr, nullptr, nullptr, &astr);
 		ffi_host_allocate_char_array(astr.std_str(), &retPtr);
 	}

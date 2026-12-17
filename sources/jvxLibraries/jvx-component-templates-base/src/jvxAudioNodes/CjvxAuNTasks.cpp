@@ -5,6 +5,8 @@
 
 // =======================================================================
 
+namespace AYF {
+
 CjvxAuNTasks::CjvxAuNTasks(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): CjvxBareNtask(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	JVX_NBARETASK_ATTACH_TASK(JVX_DEFAULT_CON_VAR_OFF, "async-secondary-n", NULL);
@@ -40,7 +42,7 @@ CjvxAuNTasks::activate()
 	jvxApiString strDescror;
 	jvxBool multInst = false;
 	jvxComponentIdentification tpId;
-	IjvxDataConnections* theConnections = NULL;
+	AYF::IjvxDataConnections* theConnections = NULL;
 	jvxVariant var;
 	jvxApiString apiStr;
 	std::string txt;
@@ -48,7 +50,7 @@ CjvxAuNTasks::activate()
 	if (res == JVX_NO_ERROR)
 	{
 		sec_input = nullptr;
-		IjvxInputConnectorSelect* sec_input_sel = connector_input_name("async-secondary-n");
+		AYF::IjvxInputConnectorSelect* sec_input_sel = connector_input_name("async-secondary-n");
 		if (sec_input_sel)
 		{
 			sec_input = sec_input_sel->reference_icon();
@@ -56,7 +58,7 @@ CjvxAuNTasks::activate()
 		assert(sec_input);
 
 		pri_input = nullptr;
-		IjvxInputConnectorSelect* pri_input_sel = connector_input_name("default");
+		AYF::IjvxInputConnectorSelect* pri_input_sel = connector_input_name("default");
 		if (pri_input_sel)
 		{
 			pri_input = pri_input_sel->reference_icon();
@@ -125,7 +127,7 @@ CjvxAuNTasks::test_connect_icon_ntask(jvxLinkDataDescriptor* theData_in, jvxLink
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxBool request_chain = false;
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<IjvxObject*>(this));
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<AYF::IjvxObject*>(this));
 	if (idCtxt == JVX_DEFAULT_CON_VAR_OFF)
 	{
 		// This is the test function from the secondary chain. The secondary slave is slave from
@@ -225,10 +227,10 @@ CjvxAuNTasks::test_connect_icon_ntask(jvxLinkDataDescriptor* theData_in, jvxLink
 
 jvxErrorType
 CjvxAuNTasks::test_connect_ocon_ntask(jvxLinkDataDescriptor* theData_out, jvxSize idCtxt,
-	IjvxInputConnector* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
+	AYF::IjvxInputConnector* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<IjvxObject*>(this));
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<AYF::IjvxObject*>(this));
 
 	if (idCtxt == JVX_DEFAULT_CON_VAR_OFF)
 	{
@@ -258,7 +260,7 @@ CjvxAuNTasks::transfer_backward_ocon_ntask(jvxLinkDataTransferType tp, jvxHandle
 	jvxLinkDataDescriptor* theData_in, jvxSize idCtxt, CjvxInputConnectorNtask* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<IjvxObject*>(this));
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<AYF::IjvxObject*>(this));
 
 	switch (tp)
 	{
@@ -523,4 +525,6 @@ CjvxAuNTasks::process_io(jvxLinkDataDescriptor* pri_in, jvxSize idx_stage_pri_in
 	}
 	return res;
 }
+
+} // namespace AYF
 

@@ -5,9 +5,11 @@
 #include "common/CjvxObject.h"
 #include "common/CjvxProperties.h"
 
-class CjvxNodeBase : public IjvxNode, public CjvxObject,
-	public IjvxProperties, public CjvxProperties,
-	public IjvxConfiguration, public IjvxManipulate
+namespace AYF {
+
+class CjvxNodeBase : public AYF::IjvxNode, public CjvxObject,
+	public AYF::IjvxProperties, public CjvxProperties,
+	public AYF::IjvxConfiguration, public AYF::IjvxManipulate
 {
 protected:
 
@@ -42,18 +44,18 @@ public:
 	// ============================================================================================
 
 	// ===================================================================================================
-	// Interface IjvxConfiguration
+	// Interface AYF::IjvxConfiguration
 	// ===================================================================================================
 	jvxErrorType put_configuration(
 		jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, 
 		const char* filename,
 		jvxInt32 lineno)override;
 
 	jvxErrorType get_configuration(
 		jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	// ===================================================================================================
@@ -65,4 +67,6 @@ public:
 
 };
 
+
+} // namespace AYF
 #endif

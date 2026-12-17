@@ -1,6 +1,8 @@
 #include "jvx.h"
 #include "jvxNodes/CjvxBareNode1io_logtofile.h"
 
+namespace AYF {
+
 Cjvx_logfile_core::Cjvx_logfile_core()
 {
 	propRef = NULL;
@@ -12,8 +14,8 @@ Cjvx_logfile_core::~Cjvx_logfile_core()
 }
 
 jvxErrorType
-Cjvx_logfile_core::lfc_activate(IjvxObject* objPtr, 
-	CjvxProperties* pRef, IjvxHiddenInterface* hRef, const std::string& logger_prop_prefix,
+Cjvx_logfile_core::lfc_activate(AYF::IjvxObject* objPtr, 
+	CjvxProperties* pRef, AYF::IjvxHiddenInterface* hRef, const std::string& logger_prop_prefix,
 	jvxSize numFramesLog, jvxSize timeoutMsec, const char* gTitle_spec, const char* fPrefix_spec,
 	const char* textActivate_spec, const char* textLogfilePrefix_spec)
 {
@@ -62,7 +64,7 @@ Cjvx_logfile_core::lfc_deactivate()
 
 jvxErrorType
 Cjvx_logfile_core::lfc_put_configuration_active(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, 
 	const char* filename,
 	jvxInt32 lineno,
@@ -82,7 +84,7 @@ Cjvx_logfile_core::lfc_put_configuration_active(jvxCallManagerConfiguration* cal
 
 jvxErrorType
 Cjvx_logfile_core::lfc_get_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	CjvxNode_logfile_genpcg::get_configuration_all(callConf, processor, sectionWhereToAddAllSubsections);
@@ -212,4 +214,6 @@ Cjvx_logfile_core::lfc_set_property(
 	}
 	return JVX_NO_ERROR;
 }
+
+} // namespace AYF
 

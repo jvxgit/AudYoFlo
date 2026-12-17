@@ -1,5 +1,7 @@
 #include "common/CjvxSequencer.h"
 
+namespace AYF {
+
 CjvxSequencer::CjvxSequencer()
 {
 
@@ -623,7 +625,7 @@ CjvxSequencer::_mark_sequence_process(jvxSize idxsequence, jvxBool runit)
 
 // Run a process which is composed of a list of sequences
 jvxErrorType
-CjvxSequencer::_run_process(IjvxSequencer_report* report, jvxHandle* privateData,
+CjvxSequencer::_run_process(AYF::IjvxSequencer_report* report, jvxHandle* privateData,
 	jvxCBitField eventMask, jvxInt64 timestamp_us, jvxSize gran_report_state_wait)
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -1160,7 +1162,7 @@ CjvxSequencer::_switch_sequences(jvxSize idx1, jvxSize idx2)
 // ==========================================================================================
 jvxErrorType
 CjvxSequencer::_put_configuration_seq(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllEntries, 
 	const char* filename, jvxInt32 lineno)
 {
@@ -1196,7 +1198,7 @@ CjvxSequencer::_put_configuration_seq(jvxCallManagerConfiguration* callConf,
 jvxErrorType
 CjvxSequencer::put_configuration_seq_v1_0(
 	jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionAll, 
 	const char* filename, jvxInt32 lineno)
 {
@@ -1455,7 +1457,7 @@ CjvxSequencer::put_configuration_seq_v1_0(
 }
 
 void
-CjvxSequencer::addOneStepSequencerConfig(IjvxConfigProcessor* processor, 
+CjvxSequencer::addOneStepSequencerConfig(AYF::IjvxConfigProcessor* processor, 
 	jvxConfigData* oneStep, const std::string& nameSeq, 
 	jvxSize idSeq, jvxSequencerQueueType qTp)
 {
@@ -1604,7 +1606,7 @@ CjvxSequencer::addOneStepSequencerConfig(IjvxConfigProcessor* processor,
 
 jvxErrorType
 CjvxSequencer::put_configuration_seq_v2_0(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxConfigData* sectionAll, 
 	const char* filename, jvxInt32 lineno)
 {
@@ -1759,9 +1761,9 @@ CjvxSequencer::_update_config_sequences()
 
 jvxErrorType
 CjvxSequencer::get_configuration_seq_v2_0(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections, 
-	IjvxObject* me_object)
+	AYF::IjvxObject* me_object)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxConfigData* datTmp = NULL;
@@ -1979,8 +1981,8 @@ CjvxSequencer::get_configuration_seq_v2_0(jvxCallManagerConfiguration* callConf,
 
 jvxErrorType
 CjvxSequencer::get_configuration_seq_v1_0(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
-	jvxHandle* sectionWhereToAddAllSubsections, IjvxObject* me_object)
+	AYF::IjvxConfigProcessor* processor,
+	jvxHandle* sectionWhereToAddAllSubsections, AYF::IjvxObject* me_object)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSize i, j;
@@ -2212,8 +2214,8 @@ CjvxSequencer::get_configuration_seq_v1_0(jvxCallManagerConfiguration* callConf,
 
 jvxErrorType
 CjvxSequencer::_get_configuration_seq(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
-	jvxHandle* sectionWhereToAddAllSubsections, IjvxObject* me_object)
+	AYF::IjvxConfigProcessor* processor,
+	jvxHandle* sectionWhereToAddAllSubsections, AYF::IjvxObject* me_object)
 {
 	switch (_common_set_sequencer.version_cfg_major)
 	{
@@ -2447,7 +2449,7 @@ CjvxSequencer::findNextSequenceStack()
 {
 	if (_common_set_sequencer.operationStack.size() > 1)
 	{
-		IjvxSequencerTask* task = _common_set_sequencer.inOperation->sequencer_task;
+		AYF::IjvxSequencerTask* task = _common_set_sequencer.inOperation->sequencer_task;
 
 		_common_set_sequencer.inOperation = NULL;
 		_common_set_sequencer.operationStack.pop_back();
@@ -2475,7 +2477,7 @@ CjvxSequencer::findNextSequenceStack()
 // ==============================================================================
 
 jvxErrorType
-CjvxSequencer::_add_sequencer_task(IjvxSequencerTask* theTask, jvxSize* uIdTask)
+CjvxSequencer::_add_sequencer_task(AYF::IjvxSequencerTask* theTask, jvxSize* uIdTask)
 {
 	if (uIdTask)
 	{
@@ -2509,3 +2511,4 @@ CjvxSequencer::_remove_sequencer_task(jvxSize uIdTask)
 	return JVX_ERROR_ELEMENT_NOT_FOUND;
 }
 
+} // namespace AYF

@@ -1,6 +1,8 @@
 #include "jvx.h"
 #include "jvxAudioNodes/CjvxAudioNode.h"
 
+namespace AYF {
+
 CjvxAudioNode::CjvxAudioNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	CjvxAudioNodeBase(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
@@ -20,8 +22,8 @@ CjvxAudioNode::activate()
 	if (res == JVX_NO_ERROR)
 	{
 		// Will be deactivated in base class "CjvxAudioNodeBase"
-		JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(static_cast<IjvxDataProcessor*>(this) , 
-			static_cast<IjvxObject*>(this), "default", NULL, _common_set.theModuleName.c_str());
+		JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(static_cast<AYF::IjvxDataProcessor*>(this) , 
+			static_cast<AYF::IjvxObject*>(this), "default", NULL, _common_set.theModuleName.c_str());
 	}
 	return(res);
 };
@@ -85,7 +87,7 @@ CjvxAudioNode::postprocess_lock()
 // ====================================================================================
 
 jvxErrorType
-CjvxAudioNode::reference_object(IjvxObject** refObject)
+CjvxAudioNode::reference_object(AYF::IjvxObject** refObject)
 {
 	return(_reference_object(refObject));
 };
@@ -226,4 +228,6 @@ CjvxAudioNode::before_postprocess_receiver_to_sender(jvxLinkDataDescriptor* theD
 
 	return(res);
 };
+
+} // namespace AYF
 

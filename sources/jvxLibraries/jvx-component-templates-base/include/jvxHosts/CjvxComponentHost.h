@@ -4,13 +4,15 @@
 
 #include "jvxHosts/CjvxHostTypeHandler.h"
 
+namespace AYF {
+
 class CjvxComponentHost: public CjvxHostTypeHandler
 {
 protected:
-	IjvxDataConnections* datConns = nullptr;
-	IjvxUniqueId* uIdInst = nullptr;
-	IjvxHiddenInterface* hIfRef = nullptr;
-	IjvxObject* myObjectRef_ = nullptr;
+	AYF::IjvxDataConnections* datConns = nullptr;
+	AYF::IjvxUniqueId* uIdInst = nullptr;
+	AYF::IjvxHiddenInterface* hIfRef = nullptr;
+	AYF::IjvxObject* myObjectRef_ = nullptr;
 	CjvxObjectLog* loggerRef = nullptr;
 
 	// Store the vm sys pointers to pass all around the newly selected components
@@ -55,7 +57,7 @@ public:
 	jvxErrorType _feature_class_selected_component(const jvxComponentIdentification& tp, jvxBitField* ft);
 
 	jvxErrorType _select_component(jvxComponentIdentification& tp, jvxSize idx,
-			IjvxObject* theOwner, jvxBool extend_if_necessary, jvxComponentType tpRemap);
+			AYF::IjvxObject* theOwner, jvxBool extend_if_necessary, jvxComponentType tpRemap);
 
 	jvxErrorType _selection_component(const jvxComponentIdentification& tp, jvxSize* idRet, jvxApiString* modNmRet);
 	jvxErrorType _activate_selected_component(const jvxComponentIdentification& tp);
@@ -76,29 +78,29 @@ public:
 	
 	jvxErrorType _return_hidden_interface_selected_component(const jvxComponentIdentification& tp, jvxInterfaceType ifTp, jvxHandle* iface);
 
-	jvxErrorType _request_object_selected_component(const jvxComponentIdentification& tp, IjvxObject** theObj);
+	jvxErrorType _request_object_selected_component(const jvxComponentIdentification& tp, AYF::IjvxObject** theObj);
 
-	jvxErrorType _return_object_selected_component(const jvxComponentIdentification& tp, IjvxObject* theObj);
+	jvxErrorType _return_object_selected_component(const jvxComponentIdentification& tp, AYF::IjvxObject* theObj);
 
 	// Virtual abstract functions to embed part of the code
-	virtual jvxErrorType connection_factory_to_be_added(jvxComponentIdentification tp_activated, IjvxConnectorFactory* add_this, IjvxConnectionMasterFactory* and_this) = 0;
-	virtual jvxErrorType connection_factory_to_be_removed(jvxComponentIdentification tp_activated, IjvxConnectorFactory* rem_this, IjvxConnectionMasterFactory* and_this) = 0;
+	virtual jvxErrorType connection_factory_to_be_added(jvxComponentIdentification tp_activated, AYF::IjvxConnectorFactory* add_this, AYF::IjvxConnectionMasterFactory* and_this) = 0;
+	virtual jvxErrorType connection_factory_to_be_removed(jvxComponentIdentification tp_activated, AYF::IjvxConnectorFactory* rem_this, AYF::IjvxConnectionMasterFactory* and_this) = 0;
 	virtual jvxErrorType prerun_stateswitch(jvxStateSwitch ss, jvxComponentIdentification tp) = 0;
 	virtual jvxErrorType postrun_stateswitch(jvxStateSwitch ss, jvxComponentIdentification tp, jvxErrorType res) = 0;
 	virtual jvxState myState() = 0;
 	virtual void reportErrorDescription(const std::string& descr, jvxBool isWarning = false) = 0;
 	virtual jvxSize myRegisteredHostId() = 0;
 
-	virtual jvxErrorType map_reference_tool(const jvxComponentIdentification& tp, IjvxObject** theObject, jvxSize filter_id,
+	virtual jvxErrorType map_reference_tool(const jvxComponentIdentification& tp, AYF::IjvxObject** theObject, jvxSize filter_id,
 		const char* filter_descriptor, jvxBitField filter_stateMask = (jvxBitField)JVX_STATE_DONTCARE,
-		IjvxReferenceSelector* decider = nullptr) = 0;
+		AYF::IjvxReferenceSelector* decider = nullptr) = 0;
 	virtual jvxErrorType map_return_reference_tool(const jvxComponentIdentification&, 
-		IjvxObject* theObject) = 0;
+		AYF::IjvxObject* theObject) = 0;
 
 	// File CjvxHost_components-tpl.cpp
 	template <class T> jvxErrorType t_select_component(std::vector<oneObjType<T>>& registeredObjs,
 		jvxComponentIdentification& tp, jvxSize idx,
-		IjvxObject* theOwner, jvxBool extend_if_necessary, jvxComponentType tp_store_type = JVX_COMPONENT_UNKNOWN);
+		AYF::IjvxObject* theOwner, jvxBool extend_if_necessary, jvxComponentType tp_store_type = JVX_COMPONENT_UNKNOWN);
 
 	template <class T> jvxErrorType t_activate_component(std::vector<oneObjType<T>>& registeredObjs,
 		const jvxComponentIdentification& tp);
@@ -109,16 +111,18 @@ public:
 	template <class T> jvxErrorType t_unselect_component(std::vector<oneObjType<T>>& registeredObjs,
 		jvxComponentIdentification& tp);
 
-	static jvxErrorType static_local_select(IjvxHiddenInterface* theHinterface,
-		IjvxCoreStateMachine* theObjectSm,
-		IjvxObject* theObject,
+	static jvxErrorType static_local_select(AYF::IjvxHiddenInterface* theHinterface,
+		AYF::IjvxCoreStateMachine* theObjectSm,
+		AYF::IjvxObject* theObject,
 		const jvxComponentIdentification& tpId,
-		IjvxObject* theOwner);
+		AYF::IjvxObject* theOwner);
 
-	static jvxErrorType static_local_unselect(IjvxHiddenInterface* theHinterface,
-		IjvxObject* theObject, const jvxComponentIdentification& tpIdOld,
-		IjvxCoreStateMachine* theObjectSm, jvxComponentType tpRemapped = JVX_COMPONENT_UNKNOWN);
+	static jvxErrorType static_local_unselect(AYF::IjvxHiddenInterface* theHinterface,
+		AYF::IjvxObject* theObject, const jvxComponentIdentification& tpIdOld,
+		AYF::IjvxCoreStateMachine* theObjectSm, jvxComponentType tpRemapped = JVX_COMPONENT_UNKNOWN);
 };
 
+
+} // namespace AYF
 #endif
 

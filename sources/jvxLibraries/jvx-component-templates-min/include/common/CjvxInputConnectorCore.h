@@ -3,21 +3,23 @@
 
 #include "jvx.h"
 
+namespace AYF {
+
 class CjvxInputOutputConnectorCore;
 
-class CjvxInputConnectorCore: public IjvxInputConnectorMulti
+class CjvxInputConnectorCore: public AYF::IjvxInputConnectorMulti
 {
 public:
 
 	class common_set_icon_t
 	{
 	public:
-		IjvxConnectorBridge* conn_in = nullptr;
+		AYF::IjvxConnectorBridge* conn_in = nullptr;
 		jvxLinkDataDescriptor* theData_in = nullptr;
-		IjvxDataConnectionCommon* theCommon_to = nullptr;
+		AYF::IjvxDataConnectionCommon* theCommon_to = nullptr;
 
 		// "Outside" representation of this input connector
-		IjvxInputConnector* icon = nullptr;
+		AYF::IjvxInputConnector* icon = nullptr;
 
 		struct
 		{
@@ -33,10 +35,10 @@ public:
 public:
 	CjvxInputConnectorCore();
 
-	jvxErrorType activate(CjvxInputOutputConnectorCore* commRef, IjvxInputConnector* icon);
+	jvxErrorType activate(CjvxInputOutputConnectorCore* commRef, AYF::IjvxInputConnector* icon);
 	jvxErrorType deactivate();
 
-	jvxErrorType _associated_connection_icon(IjvxDataConnectionCommon** ref);
+	jvxErrorType _associated_connection_icon(AYF::IjvxDataConnectionCommon** ref);
 	jvxErrorType _available_to_connect_icon();
 
 
@@ -46,11 +48,11 @@ public:
 
 	// ===============================================================================
 
-	jvxErrorType _select_connect_icon(IjvxConnectorBridge* bri, IjvxConnectionMaster* master,
-			IjvxDataConnectionCommon* ass_connection_common,
-			IjvxInputConnector** replace_connector);
+	jvxErrorType _select_connect_icon(AYF::IjvxConnectorBridge* bri, AYF::IjvxConnectionMaster* master,
+			AYF::IjvxDataConnectionCommon* ass_connection_common,
+			AYF::IjvxInputConnector** replace_connector);
 
-	jvxErrorType _unselect_connect_icon(IjvxConnectorBridge* bri, IjvxInputConnector* replace_connector);
+	jvxErrorType _unselect_connect_icon(AYF::IjvxConnectorBridge* bri, AYF::IjvxInputConnector* replace_connector);
 
 	// ===============================================================================
 
@@ -110,12 +112,12 @@ public:
 
 	// ===============================================================================
 	
-	jvxErrorType _connected_ocon(IjvxOutputConnector** ocon);
+	jvxErrorType _connected_ocon(AYF::IjvxOutputConnector** ocon);
 
 	// ===============================================================================
 
 		// ===============================================================================
-		virtual jvxErrorType _check_common_icon(IjvxDataConnectionCommon* ass_connection_common, IjvxConnectionMaster* master) = 0;
+		virtual jvxErrorType _check_common_icon(AYF::IjvxDataConnectionCommon* ass_connection_common, AYF::IjvxConnectionMaster* master) = 0;
 
 	// ===============================================================================
 
@@ -133,12 +135,14 @@ public:
 		jvxErrorType deallocate_pipeline_and_buffers_postprocess_to();
 		jvxErrorType deallocate_pipeline_and_buffers_postprocess_to_zerocopy();
 
-		virtual IjvxInputConnectorMulti* _request_references_icon();
-		virtual jvxErrorType _return_references_icon(IjvxInputConnectorMulti* ptr);
+		virtual AYF::IjvxInputConnectorMulti* _request_references_icon();
+		virtual jvxErrorType _return_references_icon(AYF::IjvxInputConnectorMulti* ptr);
 
 		virtual jvxSize number_connected_icon(jvxConnectorSelectType sel, jvxHandle* ctxt) override;
-		virtual IjvxInputConnector* reference_connected_icon(jvxSize idx, jvxConnectorSelectType sel, jvxHandle* ctxt) override;
-		virtual jvxErrorType return_connected_icon(IjvxInputConnector* icon, jvxConnectorSelectType sel, jvxHandle* ctxt) override;
+		virtual AYF::IjvxInputConnector* reference_connected_icon(jvxSize idx, jvxConnectorSelectType sel, jvxHandle* ctxt) override;
+		virtual jvxErrorType return_connected_icon(AYF::IjvxInputConnector* icon, jvxConnectorSelectType sel, jvxHandle* ctxt) override;
 };
 
+
+} // namespace AYF
 #endif

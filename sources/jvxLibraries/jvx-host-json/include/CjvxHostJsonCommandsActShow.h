@@ -15,7 +15,7 @@ protected:
 
 public:
 
-	CjvxHostJsonCommandsActShow(IjvxHost*& hHostRefArg) :
+	CjvxHostJsonCommandsActShow(AYF::IjvxHost*& hHostRefArg) :
 		CjvxHostJsonCommandsShow(hHostRefArg) 
 	{
 	};
@@ -61,23 +61,23 @@ public:
 			CjvxJsonElementList& jelmret);
 
 	jvxErrorType act_add_master_dz(const std::string& arg2, const std::string& arg3, const std::string& arg4,
-			IjvxDataConnections* connections, std::string& errTxt);
+			AYF::IjvxDataConnections* connections, std::string& errTxt);
 
 	jvxErrorType act_add_ocon_dz(const std::string& arg2, const std::string& arg3, const std::string& arg4,
-			IjvxDataConnections* connections, std::string& errTxt);
+			AYF::IjvxDataConnections* connections, std::string& errTxt);
 
 	jvxErrorType act_create_bridge_dz(const std::string& arg2, const std::string& arg3,
 			const std::string& arg4, std::string& errTxt);
 
 	jvxErrorType act_disconnect_bridge_dz(const std::string& arg2, std::string& errTxt);
 
-	jvxErrorType act_process_connect_dz(const std::string& arg2, const std::string& arg3, IjvxDataConnections* connections, std::string& errTxt);
+	jvxErrorType act_process_connect_dz(const std::string& arg2, const std::string& arg3, AYF::IjvxDataConnections* connections, std::string& errTxt);
 
 	jvxErrorType act_connection_create_connect_dz(const std::string& arg2, const std::string& arg3,
-			const std::string& arg4, const std::string& arg5, IjvxDataConnections* connections, std::string& errTxt);
+			const std::string& arg4, const std::string& arg5, AYF::IjvxDataConnections* connections, std::string& errTxt);
 
 	jvxErrorType act_add_icon_dz(const std::string& arg2, const std::string& arg3, const std::string& arg4,
-			IjvxDataConnections* connections, std::string& errTxt);
+			AYF::IjvxDataConnections* connections, std::string& errTxt);
 
 	jvxErrorType act_get_property_component(const oneDrivehostCommand& dh_command, 
 		const std::vector<std::string>& args, jvxSize off, CjvxJsonElementList& jelmret,

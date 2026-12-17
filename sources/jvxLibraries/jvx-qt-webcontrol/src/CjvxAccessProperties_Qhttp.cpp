@@ -35,10 +35,10 @@ CjvxAccessProperties_Qhttp::descriptor_object(jvxApiString* astr, jvxApiString* 
 }
 
 jvxErrorType
-CjvxAccessProperties_Qhttp::initialize(IjvxHttpApi* httpRef, 
+CjvxAccessProperties_Qhttp::initialize(AYF::IjvxHttpApi* httpRef, 
 	jvxComponentIdentification tp, const char* description, 
 	const char* descriptor, const char* tag,
-	IjvxFactoryHost* hFHostRef)
+	AYF::IjvxFactoryHost* hFHostRef)
 {
 	if (theState == JVX_STATE_NONE)
 	{
@@ -76,7 +76,7 @@ CjvxAccessProperties_Qhttp::initialize(IjvxHttpApi* httpRef,
 }
 
 jvxErrorType
-CjvxAccessProperties_Qhttp::terminate(IjvxHttpApi** httpRef, jvxComponentIdentification* tp)
+CjvxAccessProperties_Qhttp::terminate(AYF::IjvxHttpApi** httpRef, jvxComponentIdentification* tp)
 {
 	if (theState == JVX_STATE_INIT)
 	{
@@ -1118,7 +1118,7 @@ CjvxAccessProperties_Qhttp::translate_group_id(jvxCallManagerProperties& callGat
 
 jvxErrorType 
 CjvxAccessProperties_Qhttp::property_start_delayed_group(jvxCallManagerProperties& callGate,
-	IjvxAccessProperties_delayed_report* theRef, jvxHandle* priv,
+	AYF::IjvxAccessProperties_delayed_report* theRef, jvxHandle* priv,
 	const jvx::propertySpecifics::IjvxConnectionType& spec)
 {
 	oneAssociatedGroup theNewGroup;
@@ -1227,11 +1227,11 @@ CjvxAccessProperties_Qhttp::property_stop_delayed_group(jvxCallManagerProperties
 
 				// This comes in via <create_refresh_property_cache> which is used in <trigger_transfer_property_list>
 				// It returns all properties as requested by the "wildcard" string as passed in the descriptor
-				httpRefPtr->request_transfer_get(uri, elm->first, elmI->first, static_cast<IjvxHttpApi_httpreport*>(this), NULL);
+				httpRefPtr->request_transfer_get(uri, elm->first, elmI->first, static_cast<AYF::IjvxHttpApi_httpreport*>(this), NULL);
 				break;
 
 			case JVX_ACCESS_PROPERTY_OPERATION_PROPERTY_SET_CONTENT:
-				httpRefPtr->request_transfer_post(uri, elmI->second.http_arg, elm->first, elmI->first, static_cast<IjvxHttpApi_httpreport*>(this), NULL);
+				httpRefPtr->request_transfer_post(uri, elmI->second.http_arg, elm->first, elmI->first, static_cast<AYF::IjvxHttpApi_httpreport*>(this), NULL);
 				break;
 			default:
 				assert(0);

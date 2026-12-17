@@ -3,6 +3,8 @@
 
 #define JVX_ALPHA_RATE 0.95
 
+namespace AYF {
+
 void
 CjvxNVTasks::accept_input_settings_vtask_start(jvxLinkDataDescriptor* datIn, 
 	oneConnectorVTask_use<CjvxInputConnectorVtask, CjvxNegotiate_input>* & icon,
@@ -523,7 +525,7 @@ CjvxNVTasks::start_connect_icon_vtask_core(
 		jvxSize uid = JVX_SIZE_UNSELECTED;
 
 		jvxLinkDataDescriptor* theData_in = nullptr;
-		IjvxDataConnectionCommon* ctxt = nullptr;
+		AYF::IjvxDataConnectionCommon* ctxt = nullptr;
 		if (icon->con)
 		{
 			theData_in = icon->con->_common_set_icon_nvtask.theData_in;
@@ -563,7 +565,7 @@ CjvxNVTasks::start_connect_icon_vtask_core(
 			{
 				if (icon->con->_common_set_icon_nvtask.theData_in->con_link.master)
 				{
-					IjvxDataConnectionCommon* ctxt = nullptr;
+					AYF::IjvxDataConnectionCommon* ctxt = nullptr;
 					icon->con->_common_set_icon_nvtask.theData_in->con_link.master->connection_context(&ctxt);
 					if (ctxt)
 					{
@@ -580,7 +582,7 @@ CjvxNVTasks::start_connect_icon_vtask_core(
 			{
 				if (elmLoc->con->_common_set_ocon_nvtask.theData_out.con_link.master)
 				{
-					IjvxDataConnectionCommon* ctxt = nullptr;
+					AYF::IjvxDataConnectionCommon* ctxt = nullptr;
 					elmLoc->con->_common_set_ocon_nvtask.theData_out.con_link.master->connection_context(&ctxt);
 					if (ctxt)
 					{
@@ -753,4 +755,6 @@ CjvxNVTasks::postprocess_connect_icon_vtask_core(
 	}
 	return res;
 }
+
+} // namespace AYF
 

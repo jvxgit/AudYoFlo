@@ -14,7 +14,7 @@ class CjvxQtComponentWidget_socket_master_dev: public QObject, public IjvxQtComp
 	public IjvxQtSaWidgetWrapper_report
 {
 private:
-	IjvxHost* theHostRef;
+	AYF::IjvxHost* theHostRef;
 	jvxQtSaNetworkMasterDevice* theNetworkW;
 	std::string addConfigToken;
 	CjvxQtSaWidgetWrapper widgetWrapper;
@@ -24,10 +24,10 @@ public:
 	CjvxQtComponentWidget_socket_master_dev(const char* additionalUiConfigTokens = "");
 	~CjvxQtComponentWidget_socket_master_dev();
 	
-	void init_submodule(IjvxHost* theHost ) override;
+	void init_submodule(AYF::IjvxHost* theHost ) override;
 	void terminate_submodule() override;
 
-	virtual void start_show(IjvxAccessProperties* propRef, QFrame* placeHere,
+	virtual void start_show(AYF::IjvxAccessProperties* propRef, QFrame* placeHere,
 		const char* propPrefix) override;
 	virtual void stop_show(QFrame* placeHere) override;
 

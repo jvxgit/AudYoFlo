@@ -7,7 +7,7 @@
 #include "IjvxSignalProcessingDeploy.h"
 
 
-class CjvxSignalProcessingDeviceDeploy : public CjvxFullMasterDevice, 
+class CjvxSignalProcessingDeviceDeploy : public AYF::CjvxFullMasterDevice, 
 	public CjvxSignalProcessingDeviceDeploy_genpcg,
 	public IjvxSignalProcessingDeploy
 {

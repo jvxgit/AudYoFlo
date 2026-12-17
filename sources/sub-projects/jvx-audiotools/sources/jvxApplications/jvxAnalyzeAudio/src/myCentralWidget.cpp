@@ -7,7 +7,7 @@ namespace JVX_PROJECT_NAMESPACE {
 
 // ===============================================================
 void
-myCentralWidget::init_submodule(IjvxHost* theHost)
+myCentralWidget::init_submodule(AYF::IjvxHost* theHost)
 {
 	QWidget* theQWidget = NULL;
 	this->setupUi(this);
@@ -48,7 +48,7 @@ myCentralWidget::~myCentralWidget()
 }
 
 void 
-myCentralWidget::inform_active(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)
+myCentralWidget::inform_active(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	mainCentral_host_ww_log::inform_active(tp, theProps);
@@ -95,7 +95,7 @@ myCentralWidget::inform_active(const jvxComponentIdentification& tp, IjvxAccessP
 }
 
 void 
-myCentralWidget::inform_inactive(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)
+myCentralWidget::inform_inactive(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)
 {		
 	JVX_MAIN_CENTRAL_TREE_WIDGET_INACTIVE(theProps, propertyTreeWidget);
 	switch(tp.tp)

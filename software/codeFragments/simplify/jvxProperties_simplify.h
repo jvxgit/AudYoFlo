@@ -58,7 +58,7 @@ virtual jvxErrorType get_flagtag_property(jvxSize propId,
 	jvxAccessProtocol* accProt )override
 {
 	return(_get_flagtag_property(propId, category, value_return, flagtag, accProt,
-		static_cast<IjvxObject*>(this)));
+		static_cast<AYF::IjvxObject*>(this)));
 };
 
 virtual jvxErrorType set_flagtag_property(jvxSize propId,
@@ -67,7 +67,7 @@ virtual jvxErrorType set_flagtag_property(jvxSize propId,
 	jvxAccessProtocol* accProt )override
 {
 	return(_set_flagtag_property(propId, category, value_return,
-		flagtag , accProt, static_cast<IjvxObject*>(this)));
+		flagtag , accProt, static_cast<AYF::IjvxObject*>(this)));
 };
 */
 
@@ -96,7 +96,7 @@ virtual jvxErrorType JVX_CALLINGCONVENTION description_property(
 		callGate,
 		&theDescr,
 		&ident,
-		static_cast<IjvxObject*>(this));
+		static_cast<AYF::IjvxObject*>(this));
 	if (res == JVX_NO_ERROR)
 	{
 		if (category) *category = theDescr.category;
@@ -131,7 +131,7 @@ virtual jvxErrorType JVX_CALLINGCONVENTION description_property(
 				     descriptor,
 				     isValid,
 		accessFlags,
-		static_cast<IjvxObject*>(this)));
+		static_cast<AYF::IjvxObject*>(this)));
 		*/
 }
 #endif
@@ -220,7 +220,7 @@ virtual jvxErrorType JVX_CALLINGCONVENTION get_property(
 virtual jvxErrorType JVX_CALLINGCONVENTION request_takeover_property(
 	jvxCallManagerProperties& callGate,
 	const jvxComponentIdentification& tpFrom,
-	IjvxObject* objFrom,
+	AYF::IjvxObject* objFrom,
 	jvxHandle* fld,
 	jvxSize numElements,
 	jvxDataFormat format,
@@ -252,7 +252,7 @@ virtual jvxErrorType JVX_CALLINGCONVENTION freeze_properties(jvxSize *props,
 {
 	return(_freeze_properties(props,
 				  cats,
-				  num, flagtag, accProt, static_cast<IjvxObject*>(this)));
+				  num, flagtag, accProt, static_cast<AYF::IjvxObject*>(this)));
 }
 
 virtual jvxErrorType JVX_CALLINGCONVENTION unfreeze_properties(jvxSize *props,
@@ -263,7 +263,7 @@ virtual jvxErrorType JVX_CALLINGCONVENTION unfreeze_properties(jvxSize *props,
 {
 	return(_unfreeze_properties(props,
 				    cats,
-				    num, flagtag, accProt, static_cast<IjvxObject*>(this)));
+				    num, flagtag, accProt, static_cast<AYF::IjvxObject*>(this)));
 }
 */
 
@@ -289,12 +289,12 @@ virtual jvxErrorType JVX_CALLINGCONVENTION stop_property_group(jvxCallManagerPro
 }
 #endif
 
-virtual jvxErrorType JVX_CALLINGCONVENTION install_ref_property_report_collect(jvxCallManagerProperties& callGate, IjvxProperties_report* extReport, const char* prefix) override
+virtual jvxErrorType JVX_CALLINGCONVENTION install_ref_property_report_collect(jvxCallManagerProperties& callGate, AYF::IjvxProperties_report* extReport, const char* prefix) override
 {
 	return _install_ref_property_report_collect(callGate, extReport, prefix);
 }
 
-virtual jvxErrorType JVX_CALLINGCONVENTION uninstall_ref_property_report_collect(jvxCallManagerProperties& callGate, IjvxProperties_report* extReport) override
+virtual jvxErrorType JVX_CALLINGCONVENTION uninstall_ref_property_report_collect(jvxCallManagerProperties& callGate, AYF::IjvxProperties_report* extReport) override
 {
 	return _uninstall_ref_property_report_collect(callGate, extReport);
 }

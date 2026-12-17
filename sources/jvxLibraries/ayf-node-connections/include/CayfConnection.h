@@ -19,8 +19,8 @@ namespace AyfConnection
 
 	public:		
 		jvxComponentIdentification cpTp = JVX_COMPONENT_UNKNOWN;
-		IjvxObject* theObj = nullptr;
-		IjvxSimpleNode* theNode = nullptr;
+		AYF::IjvxObject* theObj = nullptr;
+		AYF::IjvxSimpleNode* theNode = nullptr;
 		jvxBool activatedInSystem = false;
 		std::string modName = "not-set";
 		std::string inputConnectorName = "default";
@@ -28,7 +28,7 @@ namespace AyfConnection
 		jvxState statOnInit = JVX_STATE_NONE;
 		jvxSize uId = JVX_SIZE_UNSELECTED;
 		CayfOneNode();
-		CayfOneNode(IjvxObject* theObjArg, 
+		CayfOneNode(AYF::IjvxObject* theObjArg, 
 			const std::string& inConnName = "default", 
 			const std::string& outConnName = "default") :theObj(theObjArg),
 			inputConnectorName(outConnName),
@@ -49,13 +49,13 @@ namespace AyfConnection
 		CayfConnectionComponent(const std::string& modNameArg, jvxComponentType tpArg, 
 			jvxBool tryActivateArg = false, 
 			jvxSize uIdArg = JVX_SIZE_UNSELECTED,
-			IjvxReferenceSelector* deciderArg = nullptr,
+			AYF::IjvxReferenceSelector* deciderArg = nullptr,
 			const std::string& outputConnectorNameArg = "default") :
 			modName(modNameArg), tp(tpArg), tryActivateComponent(tryActivateArg), 
 			uId(uIdArg), decider(deciderArg),
 			outputConnectorName(outputConnectorNameArg) {};
-		CayfConnectionComponent(const std::string& modNameArg, IjvxObject* theObjArg, jvxBool tryActivateArg = false, jvxSize uIdArg = JVX_SIZE_UNSELECTED,
-			IjvxReferenceSelector* deciderArg = nullptr,
+		CayfConnectionComponent(const std::string& modNameArg, AYF::IjvxObject* theObjArg, jvxBool tryActivateArg = false, jvxSize uIdArg = JVX_SIZE_UNSELECTED,
+			AYF::IjvxReferenceSelector* deciderArg = nullptr,
 			const std::string& outputConnectorNameArg = "default") :
 			modName(modNameArg), theObj(theObjArg), tryActivateComponent(tryActivateArg), uId(uIdArg),
 			decider(deciderArg),
@@ -65,8 +65,8 @@ namespace AyfConnection
 		std::string modName;
 		jvxBool tryActivateComponent = false;
 		jvxComponentType tp = JVX_COMPONENT_UNKNOWN;
-		IjvxObject* theObj = nullptr;
-		IjvxReferenceSelector* decider = nullptr;
+		AYF::IjvxObject* theObj = nullptr;
+		AYF::IjvxReferenceSelector* decider = nullptr;
 		std::string outputConnectorName = "default";		
 	};
 
@@ -74,8 +74,8 @@ namespace AyfConnection
 	{
 	public:
 		CayfConnectionConfig() {};
-		CayfConnectionConfig(IjvxHiddenInterface* hostRefArg,
-			IjvxObject* ownerArg,
+		CayfConnectionConfig(AYF::IjvxHiddenInterface* hostRefArg,
+			AYF::IjvxObject* ownerArg,
 			std::list<CayfConnectionComponent> modSpecLinearArg,
 			jvxLinkDataDescriptor* anchorInArg,
 			jvxLinkDataDescriptor* anchorOutArg,
@@ -103,8 +103,8 @@ namespace AyfConnection
 			descrorProcess(descrorProcessArg),
 			copyAttachedData(copyAttachedDataArg) {};
 
-		IjvxHiddenInterface* hostRef = nullptr;
-		IjvxObject* owner = nullptr;
+		AYF::IjvxHiddenInterface* hostRef = nullptr;
+		AYF::IjvxObject* owner = nullptr;
 		std::list<CayfConnectionComponent> modSpecLinear;
 		HjvxMicroConnection_hooks_simple* bwdRefSpl = nullptr;
 		HjvxMicroConnection_hooks_fwd* bwdRefFwd = nullptr;
@@ -120,8 +120,8 @@ namespace AyfConnection
 	};
 
 	class CayfConnection: 
-		// public IjvxHiddenInterface, // We must be a hidden interface to become the owner of the nodes
-		public CjvxObjectMin
+		// public AYF::IjvxHiddenInterface, // We must be a hidden interface to become the owner of the nodes
+		public AYF::CjvxObjectMin
 	{
 	private:
 		CayfConnectionConfig cfg;
@@ -132,7 +132,7 @@ namespace AyfConnection
 		std::string nameProcess;
 		jvxSize numAttemptsNewProcess = 100; // Limit the number of simpe connections with the same name
 		HjvxMicroConnection* microConn = nullptr;
-		IayfConnectionStateSwitchNode* ssCb = nullptr;
+		AYF::IayfConnectionStateSwitchNode* ssCb = nullptr;
 		jvxSize idProcDepends = JVX_SIZE_UNSELECTED;
 		jvxBool fwdTestToDepend = false;
 		jvxBool allowSeqCtrl = true;
@@ -156,7 +156,7 @@ namespace AyfConnection
 		 * outside chain. This typically is desired on EFFICIENT connections.
 		 */
 		jvxErrorType init_connect(const CayfConnectionConfig& cfg,
-			IayfConnectionStateSwitchNode* cbSs = nullptr,
+			AYF::IayfConnectionStateSwitchNode* cbSs = nullptr,
 			jvxSize idConnDependsOn = JVX_SIZE_UNSELECTED, 
 			jvxBool fwdTestChain = false, jvxBool allowSeqCtrlArg = true);
 
@@ -213,15 +213,15 @@ namespace AyfConnection
 			jvxSize mt_mask, jvxSize idx_stage,
 			jvxLinkDataDescriptor* lkDataOut);
 
-		// Interface "IjvxHiddenInterface"
+		// Interface "AYF::IjvxHiddenInterface"
 		/*
 		virtual jvxErrorType JVX_CALLINGCONVENTION request_hidden_interface(jvxInterfaceType, jvxHandle**)override;
 		virtual jvxErrorType JVX_CALLINGCONVENTION return_hidden_interface(jvxInterfaceType, jvxHandle*)override;
-		virtual jvxErrorType JVX_CALLINGCONVENTION object_hidden_interface(IjvxObject** objRef) override;
+		virtual jvxErrorType JVX_CALLINGCONVENTION object_hidden_interface(AYF::IjvxObject** objRef) override;
 		*/
 
 		jvxSize numRegisteredObjects();
-		IjvxObject* objectAtPosition(jvxSize idx);
+		AYF::IjvxObject* objectAtPosition(jvxSize idx);
 
 	private:
 
@@ -232,18 +232,18 @@ namespace AyfConnection
 		jvxErrorType reset_constraints();
 
 		void test_run_complete(jvxErrorType lastResult);
-		jvxErrorType register_node(const std::string& modName, IjvxObject* theObj, jvxBool activatedInSystem = false,
-			IjvxConfigProcessor* confProc = nullptr, jvxConfigData* secConfig = nullptr, jvxSize uid = JVX_SIZE_UNSELECTED,
+		jvxErrorType register_node(const std::string& modName, AYF::IjvxObject* theObj, jvxBool activatedInSystem = false,
+			AYF::IjvxConfigProcessor* confProc = nullptr, jvxConfigData* secConfig = nullptr, jvxSize uid = JVX_SIZE_UNSELECTED,
 			const std::string& inConnName = "default", const std::string& outConnName = "default");
-		jvxErrorType unregister_node(IjvxObject* theObj);
+		jvxErrorType unregister_node(AYF::IjvxObject* theObj);
 
 		jvxErrorType register_node(const std::string& modName, jvxComponentType tp, jvxBool activateNode = true, jvxSize uid = JVX_SIZE_UNSELECTED, 
-			IjvxReferenceSelector* decider = nullptr, const std::string& inConnName = "default", const std::string& outConnName = "default");
+			AYF::IjvxReferenceSelector* decider = nullptr, const std::string& inConnName = "default", const std::string& outConnName = "default");
 		jvxErrorType unregister_nodes(const std::string& modName);
 
-		// Interface "IjvxCoreStateMachine"
-		jvxErrorType initialize(IjvxHiddenInterface* hostRef);
-		jvxErrorType select(IjvxObject* owner) ;
+		// Interface "AYF::IjvxCoreStateMachine"
+		jvxErrorType initialize(AYF::IjvxHiddenInterface* hostRef);
+		jvxErrorType select(AYF::IjvxObject* owner) ;
 		jvxErrorType activate() ;
 		jvxErrorType deactivate() ;
 		jvxErrorType unselect() ;

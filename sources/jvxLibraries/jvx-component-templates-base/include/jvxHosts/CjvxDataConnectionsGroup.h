@@ -23,10 +23,12 @@
 // =====================================================================================
 // ====================================================================================================
 
-class CjvxDataConnectionsGroup: public IjvxDataConnectionGroup, public CjvxDataConnectionCommon,
-	public IjvxProperties, public CjvxProperties, 
-	public IjvxConfiguration,
-	public IjvxDataChainInterceptorReport,
+namespace AYF {
+
+class CjvxDataConnectionsGroup: public AYF::IjvxDataConnectionGroup, public CjvxDataConnectionCommon,
+	public AYF::IjvxProperties, public CjvxProperties, 
+	public AYF::IjvxConfiguration,
+	public AYF::IjvxDataChainInterceptorReport,
 #ifdef JVX_BUFFERING_LOGFILE
 	public IjvxReportTimingLogfile, public HjvxDataLogger,
 #endif
@@ -93,8 +95,8 @@ protected:
 	jvxDataConnectionsThreadParameters threadMode;
 
 #ifdef JVX_BUFFERING_LOGFILE
-	IjvxObject* logFileObj;
-	IjvxDataLogger* logFileHdl;
+	AYF::IjvxObject* logFileObj;
+	AYF::IjvxDataLogger* logFileHdl;
 #endif
 
 protected:
@@ -124,21 +126,21 @@ public:
 #define JVX_DATACONNECTION_SUPPRESS_CONNECTOR_FACTORY_INVOLVED
 #include "codeFragments/simplify/jvxDataConnectionCommon_simplify.h"
 #undef JVX_DATACONNECTION_SUPPRESS_CONNECTOR_FACTORY_INVOLVED
-	virtual jvxErrorType connector_factory_is_involved(IjvxConnectorFactory* rem_this)override;
+	virtual jvxErrorType connector_factory_is_involved(AYF::IjvxConnectorFactory* rem_this)override;
 
 #include "codeFragments/simplify/jvxObjects_simplify.h"
 #include "codeFragments/simplify/jvxProperties_simplify.h"
 #include "codeFragments/simplify/jvxInterfaceReference_simplify.h"
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION create_bridge(IjvxOutputConnectorSelect* conn_from, 
-		IjvxInputConnectorSelect* conn_to, const char* nm, jvxSize* unique_id, jvxBool dedicatedThread, jvxBool boostThread,
+	virtual jvxErrorType JVX_CALLINGCONVENTION create_bridge(AYF::IjvxOutputConnectorSelect* conn_from, 
+		AYF::IjvxInputConnectorSelect* conn_to, const char* nm, jvxSize* unique_id, jvxBool dedicatedThread, jvxBool boostThread,
 		jvxSize oconIdTrigger, jvxSize iconIdTrigger)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION connect_chain(JVX_CONNECTION_FEEDBACK_TYPE(fdb))override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION disconnect_chain(JVX_CONNECTION_FEEDBACK_TYPE(fdb)) override;
 
-	virtual void get_configuration_local(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section)override;
+	virtual void get_configuration_local(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section)override;
 	virtual jvxErrorType create_bridge_check()override;
-	virtual IjvxConnectionMaster* get_master_ref()override;
+	virtual AYF::IjvxConnectionMaster* get_master_ref()override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION remove_bridge_local(jvxSize unique_id)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION remove_all_bridges_local() override;
@@ -146,7 +148,7 @@ public:
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION request_hidden_interface(jvxInterfaceType, jvxHandle**) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION return_hidden_interface(jvxInterfaceType, jvxHandle*) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION object_hidden_interface(IjvxObject** objRef) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION object_hidden_interface(AYF::IjvxObject** objRef) override;
 	
 	jvxErrorType link_triggers_connection()override;
 	jvxErrorType unlink_triggers_connection()override;
@@ -154,11 +156,11 @@ public:
 	// ===============================================================================
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename = "", jvxInt32 lineno = -1) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
 
 	// ===============================================================================
 
@@ -173,7 +175,7 @@ public:
 	void about_release_intereptor(CjvxDataChainInterceptor* ptr) override;
 
 	/*
-	jvxErrorType trigger_thread_interceptors(IjvxConnectionMaster* master);
+	jvxErrorType trigger_thread_interceptors(AYF::IjvxConnectionMaster* master);
 	jvxErrorType get_thread_mode(jvxDataConnectionsThreadParameters* threadParameters);
 	*/
 
@@ -198,4 +200,6 @@ public:
 	JVX_PROPERTIES_FORWARD_C_CALLBACK_DECLARE(get_chain_prehook);
 };
 
+
+} // namespace AYF
 #endif

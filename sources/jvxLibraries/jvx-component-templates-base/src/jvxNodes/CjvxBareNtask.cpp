@@ -1,5 +1,7 @@
 #include "jvxNodes/CjvxBareNtask.h"
 
+namespace AYF {
+
 CjvxBareNtask::CjvxBareNtask(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 	CjvxNodeBaseNtask(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
@@ -50,7 +52,7 @@ CjvxBareNtask::activate()
 	{
 		activate_local_tasks();
 
-		res = CjvxConnectorFactory::_activate_factory(static_cast<IjvxObject*>(this));
+		res = CjvxConnectorFactory::_activate_factory(static_cast<AYF::IjvxObject*>(this));
 
 		if (res != JVX_NO_ERROR)
 		{
@@ -95,18 +97,18 @@ CjvxBareNtask::activate_local_tasks()
 		CjvxInputConnectorNtask* theNewIcon = new CjvxInputConnectorNtask(
 			_common_set_node_ntask.fixedTasks[i].inputConnector.idCon,
 			_common_set_node_ntask.fixedTasks[i].inputConnector.nmConnector.c_str(),
-			static_cast<IjvxConnectorFactory*>(this),
+			static_cast<AYF::IjvxConnectorFactory*>(this),
 			static_cast<IjvxInputOutputConnectorNtask*>(this),
 			_common_set_node_ntask.fixedTasks[i].inputConnector.assocMaster,
-			static_cast<IjvxObject*>(this), 0);
+			static_cast<AYF::IjvxObject*>(this), 0);
 
 		CjvxOutputConnectorNtask* theNewOcon = new CjvxOutputConnectorNtask(
 			_common_set_node_ntask.fixedTasks[i].outputConnector.idCon,
 			_common_set_node_ntask.fixedTasks[i].outputConnector.nmConnector.c_str(),
-			static_cast<IjvxConnectorFactory*>(this),
+			static_cast<AYF::IjvxConnectorFactory*>(this),
 			static_cast<IjvxInputOutputConnectorNtask*>(this),
 			_common_set_node_ntask.fixedTasks[i].outputConnector.assocMaster,
-			static_cast<IjvxObject*>(this), 0);
+			static_cast<AYF::IjvxObject*>(this), 0);
 
 		theNewIcon->set_reference(theNewOcon);
 		theNewOcon->set_reference(theNewIcon);
@@ -173,11 +175,11 @@ CjvxBareNtask::postprocess()
 
 jvxErrorType
 CjvxBareNtask::test_connect_ocon_ntask(jvxLinkDataDescriptor* theData_out,
-	jvxSize idCtxt, IjvxInputConnector* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
+	jvxSize idCtxt, AYF::IjvxInputConnector* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	std::string txt;
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<IjvxObject*>(this));
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<AYF::IjvxObject*>(this));
 	if (idCtxt == JVX_DEFAULT_CON_ID)
 	{
 		if (refto)
@@ -355,13 +357,13 @@ CjvxBareNtask::transfer_backward_ocon_ntask(jvxLinkDataTransferType tp, jvxHandl
 	jvxErrorType res = JVX_NO_ERROR;
 	std::string txt;
 	
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<IjvxObject*>(this),
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<AYF::IjvxObject*>(this),
 		getConnectorName(idCtxt).c_str(),
 		"Entering output connector for prameter negotiations.");
 
 	if (idCtxt == JVX_DEFAULT_CON_ID)
 	{
-		JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<IjvxObject*>(this),
+		JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<AYF::IjvxObject*>(this),
 			_common_set_node_ntask.fixedTasks[0].outputConnector.nmConnector.c_str(), 
 			"Entering CjvxAudioDevice default input connector");
 
@@ -439,11 +441,11 @@ CjvxBareNtask::process_buffers_ocon_ntask(jvxSize idCtxt, jvxSize mt_mask, jvxSi
 }
 
 jvxErrorType
-CjvxBareNtask::inform_chain_test(IjvxInputConnector* icon)
+CjvxBareNtask::inform_chain_test(AYF::IjvxInputConnector* icon)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSize processId = JVX_SIZE_UNSELECTED;
-	IjvxDataConnectionCommon* dataConn = NULL;
+	AYF::IjvxDataConnectionCommon* dataConn = NULL;
 
 	// Inform the secondary chain to be updated
 	if (icon)
@@ -470,7 +472,7 @@ CjvxBareNtask::prepare_connect_icon_ntask_core(jvxLinkDataDescriptor* theData_in
 	CjvxOutputConnectorNtask* refto, jvxBool& zeroCopyBuffering_rt, buffer_cfg& cfg_buffer, jvxSize id_task JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxHost* hh = nullptr;
+	AYF::IjvxHost* hh = nullptr;
 	if (refto)
 	{
 		// Handle automatic prepare
@@ -479,7 +481,7 @@ CjvxBareNtask::prepare_connect_icon_ntask_core(jvxLinkDataDescriptor* theData_in
 		case JVX_STATE_ACTIVE:
 			assert(_common_set.stateChecks.prepare_flags == 0);
 
-			hh = reqInterface<IjvxHost>(_common_set_min.theHostRef);
+			hh = reqInterface<AYF::IjvxHost>(_common_set_min.theHostRef);
 			if (hh)
 			{
 				res = hh->switch_state_component(_common_set.theComponentType, JVX_STATE_SWITCH_PREPARE);
@@ -491,7 +493,7 @@ CjvxBareNtask::prepare_connect_icon_ntask_core(jvxLinkDataDescriptor* theData_in
 
 			if (hh)
 			{
-				retInterface<IjvxHost>(_common_set_min.theHostRef, hh);
+				retInterface<AYF::IjvxHost>(_common_set_min.theHostRef, hh);
 			}
 
 			if (res != JVX_NO_ERROR)
@@ -604,7 +606,7 @@ CjvxBareNtask::start_connect_icon_ntask_core(jvxLinkDataDescriptor* theData_in, 
 	CjvxOutputConnectorNtask* refto, jvxSize id_task JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxHost* hh = nullptr;
+	AYF::IjvxHost* hh = nullptr;
 
 	if (refto)
 	{
@@ -614,7 +616,7 @@ CjvxBareNtask::start_connect_icon_ntask_core(jvxLinkDataDescriptor* theData_in, 
 		case JVX_STATE_PREPARED:
 			assert(_common_set.stateChecks.start_flags == 0);
 
-			hh = reqInterface<IjvxHost>(_common_set_min.theHostRef);
+			hh = reqInterface<AYF::IjvxHost>(_common_set_min.theHostRef);
 			if (hh)
 			{
 				res = hh->switch_state_component(_common_set.theComponentType, JVX_STATE_SWITCH_START);
@@ -625,7 +627,7 @@ CjvxBareNtask::start_connect_icon_ntask_core(jvxLinkDataDescriptor* theData_in, 
 			}
 			if (hh)
 			{
-				retInterface<IjvxHost>(_common_set_min.theHostRef, hh);
+				retInterface<AYF::IjvxHost>(_common_set_min.theHostRef, hh);
 			}
 			
 			if (res != JVX_NO_ERROR)
@@ -660,7 +662,7 @@ CjvxBareNtask::stop_connect_icon_ntask_core(jvxLinkDataDescriptor* theData_in, j
 	CjvxOutputConnectorNtask* refto, jvxSize id_task JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxHost* hh = nullptr;
+	AYF::IjvxHost* hh = nullptr;
 	if (refto)
 	{
 		res = refto->stop_connect_ocon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
@@ -678,7 +680,7 @@ CjvxBareNtask::stop_connect_icon_ntask_core(jvxLinkDataDescriptor* theData_in, j
 			// Very last instance shuts down state PROCESSING
 			if (_common_set.stateChecks.start_flags == 0)
 			{
-				hh = reqInterface<IjvxHost>(_common_set_min.theHostRef);
+				hh = reqInterface<AYF::IjvxHost>(_common_set_min.theHostRef);
 				if (hh)
 				{
 					res = hh->switch_state_component(_common_set.theComponentType, JVX_STATE_SWITCH_STOP);
@@ -689,7 +691,7 @@ CjvxBareNtask::stop_connect_icon_ntask_core(jvxLinkDataDescriptor* theData_in, j
 				}
 				if (hh)
 				{
-					retInterface<IjvxHost>(_common_set_min.theHostRef, hh);
+					retInterface<AYF::IjvxHost>(_common_set_min.theHostRef, hh);
 				}
 
 				if (res != JVX_NO_ERROR)
@@ -707,7 +709,7 @@ CjvxBareNtask::postprocess_connect_icon_ntask_core(jvxLinkDataDescriptor* theDat
 	CjvxOutputConnectorNtask* refto, jvxBool& zeroCopyBuffering_rt, jvxSize id_task JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxHost* hh = nullptr;
+	AYF::IjvxHost* hh = nullptr;
 	if (refto)
 	{
 		res = refto->postprocess_connect_ocon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
@@ -742,7 +744,7 @@ CjvxBareNtask::postprocess_connect_icon_ntask_core(jvxLinkDataDescriptor* theDat
 			jvx_bitClear(_common_set.stateChecks.prepare_flags, id_task);
 			if (_common_set.stateChecks.prepare_flags == 0)
 			{
-				hh = reqInterface<IjvxHost>(_common_set_min.theHostRef);
+				hh = reqInterface<AYF::IjvxHost>(_common_set_min.theHostRef);
 				if (hh)
 				{
 					res = hh->switch_state_component(_common_set.theComponentType, JVX_STATE_SWITCH_POSTPROCESS);
@@ -956,3 +958,5 @@ CjvxBareNtask::process_buffers_icon_ntask_attached(
 {
 	return JVX_NO_ERROR;
 }
+
+} // namespace AYF

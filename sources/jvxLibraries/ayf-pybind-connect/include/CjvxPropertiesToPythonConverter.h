@@ -29,7 +29,7 @@ class CjvxCToPythonConverter;
 // ==============================================================================
 // Python analog of CjvxPropertiesToMatlabConverter. Same dispatch structure on
 // jvxDataFormat/jvxPropertyCategoryType and the same jvx property API
-// (IjvxProperties::get_property/set_property et al.) - only the marshalling
+// (AYF::IjvxProperties::get_property/set_property et al.) - only the marshalling
 // layer changes from mxArray* to pybind11::object.
 //
 // Functions that only *produce* a value (no separate error channel in the

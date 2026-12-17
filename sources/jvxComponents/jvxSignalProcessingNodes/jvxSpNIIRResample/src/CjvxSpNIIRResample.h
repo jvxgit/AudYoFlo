@@ -49,7 +49,7 @@ enum class jvxIIRResamplerFilterPresets
  * that requires both interpolation and decimation (e.g. 44.1 kHz <-> 48 kHz) is out of
  * scope and rejected during connect.
  */
-class CjvxSpNIIRResample : public CjvxBareNode1ioRearrange,
+class CjvxSpNIIRResample : public AYF::CjvxBareNode1ioRearrange,
 	public genIIRResample_node
 {
 private:
@@ -81,7 +81,7 @@ private:
 
 	jvxBool configAccepted = false;
 
-	CjvxInputOutputSettings currNegoStat;
+	AYF::CjvxInputOutputSettings currNegoStat;
 
 public:
 
@@ -118,13 +118,13 @@ public:
 	JVX_PROPERTIES_FORWARD_C_CALLBACK_DECLARE(set_preset);
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename,
 		jvxInt32 lineno)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections)override;
 
 };

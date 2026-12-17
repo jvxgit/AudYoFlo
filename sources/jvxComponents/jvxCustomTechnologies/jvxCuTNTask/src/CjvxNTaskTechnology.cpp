@@ -5,7 +5,7 @@
 //#define JVX_DARWIN_VERBOSE
 
 CjvxNTaskTechnology::CjvxNTaskTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxCustomTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxCustomTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 }
 
@@ -17,7 +17,7 @@ jvxErrorType
 CjvxNTaskTechnology::activate()
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	res = CjvxCustomTechnology::activate();
+	res = AYF::CjvxCustomTechnology::activate();
 	if (res == JVX_NO_ERROR)
 	{
 
@@ -27,7 +27,7 @@ CjvxNTaskTechnology::activate()
 			_common_set.theModuleName.c_str(), JVX_COMPONENT_ACCESS_SUB_COMPONENT, JVX_COMPONENT_CUSTOM_DEVICE, "", NULL);
 
 		oneDeviceWrapper elm;
-		elm.hdlDev = static_cast<IjvxDevice*>(newDevice);
+		elm.hdlDev = static_cast<AYF::IjvxDevice*>(newDevice);
 		_common_tech_set.lstDevices.push_back(elm);
 	}
 	return res;
@@ -39,7 +39,7 @@ CjvxNTaskTechnology::deactivate()
 
 	jvxSize i;
 	jvxErrorType res = JVX_NO_ERROR;
-	res = CjvxCustomTechnology::deactivate();
+	res = AYF::CjvxCustomTechnology::deactivate();
 	if (res == JVX_NO_ERROR)
 	{
 		auto elm = _common_tech_set.lstDevices.begin();

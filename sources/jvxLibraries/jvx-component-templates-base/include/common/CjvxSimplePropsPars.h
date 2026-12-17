@@ -9,6 +9,8 @@
  * This class combines exposed properties and internal property values. In addition, it
  * associates the property containers directly to the actual values.
  */
+namespace AYF {
+
 class CjvxSimplePropsPars : public CjvxSimplePropsAss_genpcg
 {
 public: 
@@ -110,4 +112,6 @@ public:
 	to.segmentation.x = (from)->con_params.segmentation.x; \
 	to.segmentation.y = (from)->con_params.segmentation.y; 
 
+
+} // namespace AYF
 #endif

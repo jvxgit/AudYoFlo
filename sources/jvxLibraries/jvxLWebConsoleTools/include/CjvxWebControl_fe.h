@@ -18,10 +18,10 @@
 // ===================================================================
 // ============================================================================
 
-class CjvxWebControl_fe: public IjvxEventLoop_frontend_ctrl,
-	public CjvxWebServerHost, public IjvxWebServerHost_hooks,
-	public IjvxEventLoop_backend, public IjvxReport, public IjvxConfigurationExtender_report,
-	public IjvxReportSystemForward	
+class CjvxWebControl_fe: public AYF::IjvxEventLoop_frontend_ctrl,
+	public AYF::CjvxWebServerHost, public AYF::IjvxWebServerHost_hooks,
+	public AYF::IjvxEventLoop_backend, public AYF::IjvxReport, public AYF::IjvxConfigurationExtender_report,
+	public AYF::IjvxReportSystemForward	
 	//public IjvxEventLoop_threadcleanup
 
 {
@@ -52,7 +52,7 @@ private:
 		jvxSize selector;
 	} oneAllocatedField;
 
-	IjvxEventLoopObject* evLop;
+	AYF::IjvxEventLoopObject* evLop;
 	jvxOnePriBackendAndState linkedPriBackend;
 	std::list<jvxOneBackendAndState> linkedSecBackends;
 
@@ -68,20 +68,20 @@ private:
 	JVX_MUTEX_HANDLE safeAccessMemList;
 	jvxSize timerCount;
 	jvxState theState;
-	IjvxHost* myHostRef;
-	IjvxToolsHost* myToolsHost;
+	AYF::IjvxHost* myHostRef;
+	AYF::IjvxToolsHost* myToolsHost;
 
 	struct
 	{
-		IjvxObject* obj;
-		IjvxWebServer* hdl;
+		AYF::IjvxObject* obj;
+		AYF::IjvxWebServer* hdl;
 		jvxInt16 closeProcedureState;
 	} myWebServer;
 
 	struct
 	{
 		jvxCBool silent_mode;
-		IjvxConfigurationExtender* hostRefConfigExtender;
+		AYF::IjvxConfigurationExtender* hostRefConfigExtender;
 		jvxSize numThreads;
 		jvxSize listeningPort;
 		std::string docRoot;
@@ -96,29 +96,29 @@ public:
 	CjvxWebControl_fe();
 	~CjvxWebControl_fe();
 
-	// Interface IjvxEventLoop_frontend_ctrl
-	// void set_reference(IjvxEventLoopObject* eventLoop, IjvxEventLoop_backend* theBackend);
-	virtual jvxErrorType JVX_CALLINGCONVENTION add_reference_event_loop(IjvxEventLoopObject* eventLoop) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION clear_reference_event_loop(IjvxEventLoopObject* eventLoop)override;
+	// Interface AYF::IjvxEventLoop_frontend_ctrl
+	// void set_reference(AYF::IjvxEventLoopObject* eventLoop, AYF::IjvxEventLoop_backend* theBackend);
+	virtual jvxErrorType JVX_CALLINGCONVENTION add_reference_event_loop(AYF::IjvxEventLoopObject* eventLoop) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION clear_reference_event_loop(AYF::IjvxEventLoopObject* eventLoop)override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION set_pri_reference_event_backend(IjvxEventLoop_backend_ctrl* theBackend)override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION clear_pri_reference_event_backend(IjvxEventLoop_backend_ctrl* theBackend)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION set_pri_reference_event_backend(AYF::IjvxEventLoop_backend_ctrl* theBackend)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION clear_pri_reference_event_backend(AYF::IjvxEventLoop_backend_ctrl* theBackend)override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION add_sec_reference_event_backend(IjvxEventLoop_backend* theBackend)override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION clear_sec_reference_event_backend(IjvxEventLoop_backend* theBackend)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION add_sec_reference_event_backend(AYF::IjvxEventLoop_backend* theBackend)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION clear_sec_reference_event_backend(AYF::IjvxEventLoop_backend* theBackend)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION returns_from_start(jvxBool* doesReturn)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION start(int argc, char* argv[])override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION stop()override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION wants_restart(jvxBool *)override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_register_fe_commandline(IjvxCommandLine* comLine)override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_readout_fe_commandline(IjvxCommandLine* comLine)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_register_fe_commandline(AYF::IjvxCommandLine* comLine)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_readout_fe_commandline(AYF::IjvxCommandLine* comLine)override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_register_be_commandline(IjvxCommandLine* comLine)override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_readout_be_commandline(IjvxCommandLine* comLine)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_register_be_commandline(AYF::IjvxCommandLine* comLine)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_readout_be_commandline(AYF::IjvxCommandLine* comLine)override;
 
-	// Interface IjvxEventLoop_frontend
+	// Interface AYF::IjvxEventLoop_frontend
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_process_event(TjvxEventLoopElement* theQueueElement)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_cancel_event(TjvxEventLoopElement* theQueueElement)override;
@@ -135,7 +135,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION trigger_sync(jvxFrontendTriggerType tp, jvxHandle* load, jvxBool blockedRun)override;
 	// =========================================================================
 
-	jvxErrorType request_if_command_forward(IjvxReportSystemForward** fwdCalls) override;
+	jvxErrorType request_if_command_forward(AYF::IjvxReportSystemForward** fwdCalls) override;
 	void request_command_in_main_thread(CjvxReportCommandRequest* request, jvxBool removeAfterHandle = true) override;
 	// =========================================================================
 
@@ -173,7 +173,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION process_event(
 		TjvxEventLoopElement* elm
 		/*jvxSize message_id,
-		IjvxEventLoop_frontend* origin, jvxHandle* priv_fe,
+		AYF::IjvxEventLoop_frontend* origin, jvxHandle* priv_fe,
 		jvxHandle* param, jvxSize paramType,
 		jvxSize event_type, jvxOneEventClass event_class,
 		jvxOneEventPriority event_priority,
@@ -185,12 +185,12 @@ public:
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_simple_text_message(const char* txt, jvxReportPriority prio) override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_internals_have_changed(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_internals_have_changed(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 		jvxPropertyCategoryType cat, jvxSize propId, bool onlyContent, 
 		jvxSize offsetStart, jvxSize numElements, const jvxComponentIdentification& tpTo,
 		jvxPropertyCallPurpose callpurpose = JVX_PROPERTY_CALL_PURPOSE_NONE_SPECIFIC)override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_take_over_property(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_take_over_property(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 		jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent,
 		jvxPropertyCategoryType cat, jvxSize propId, const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose callpurpose = JVX_PROPERTY_CALL_PURPOSE_NONE_SPECIFIC) override;
 
@@ -200,18 +200,18 @@ public:
 		jvxSize szSpecificData = 0) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION request_command(const CjvxReportCommandRequest& request) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION interface_sub_report(IjvxSubReport** subReport) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION interface_sub_report(AYF::IjvxSubReport** subReport) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_os_specific(jvxSize commandId, void* context)override;
 
 	// ===================================================================
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration_ext(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections)override;
 	 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration_ext(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, 
 		const char* filename, jvxInt32 lineno)override;
 

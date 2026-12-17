@@ -345,7 +345,7 @@ static oneEntryProperties jvxProperties[] =
 	{	"jvx_sys_ptr"							,	JVX_PROPERTIES_OFFSET_SYSTEM + 35				,	JVX_DATAFORMAT_POINTER			,	1	, JVX_PROPERTY_DECODER_NONE					,"sys_ptr"},
 
 	/*
-	* No longer in use. Use the interface IjvxManipulate to change the name of a component!!
+	* No longer in use. Use the interface AYF::IjvxManipulate to change the name of a component!!
 	{"jvx_component_nickname"				,	JVX_PROPERTIES_OFFSET_SYSTEM + 33				,	JVX_DATAFORMAT_STRING			,	1	, JVX_PROPERTY_DECODER_NONE					,"system/nickname"},
 	*/
 #ifndef JVX_NO_SYSTEM_EXTENSIONS	

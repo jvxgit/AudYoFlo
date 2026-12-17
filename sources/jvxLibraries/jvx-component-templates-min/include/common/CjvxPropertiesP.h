@@ -3,6 +3,8 @@
 
 #include "jvx.h"
 
+namespace AYF {
+
 typedef enum
 {
 	JVX_PROPERTY_CALLBACK_SET,
@@ -39,7 +41,7 @@ static oneEntryTranslate entriesTranslateExtBuffers[] =
 
 
 
-class CjvxProperties: public IjvxProperties
+class CjvxProperties: public AYF::IjvxProperties
 {
 public:
 
@@ -47,8 +49,8 @@ public:
 	class oneSubModule
 	{
 	public:
-		IjvxProperties* propRef = nullptr;
-		IjvxObject* objRef = nullptr;
+		AYF::IjvxProperties* propRef = nullptr;
+		AYF::IjvxObject* objRef = nullptr;
 		jvxSize offsetShift = 0;
 		std::string propDescriptorTag;
 		std::string propDescriptionPrefix;
@@ -250,11 +252,11 @@ protected:
 	};
 	_common_set_properties_t _common_set_properties;
 
-	IjvxObject* theObjReference = nullptr;
+	AYF::IjvxObject* theObjReference = nullptr;
 
 public:
 
-	CjvxProperties(const std::string& moduleName, IjvxObject* objRef );
+	CjvxProperties(const std::string& moduleName, AYF::IjvxObject* objRef );
 
 	 ~CjvxProperties();
 
@@ -317,7 +319,7 @@ public:
 
 	  virtual jvxErrorType JVX_CALLINGCONVENTION request_takeover_property(
 		  jvxCallManagerProperties* callGate,
-		  const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+		  const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 		  jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent,
 		  jvxPropertyCategoryType category, jvxSize propId) override;
 
@@ -327,7 +329,7 @@ public:
 
 	// ================================================================
 
-	 jvxErrorType _initialize_properties(IjvxObject* hObj, bool useLock);
+	 jvxErrorType _initialize_properties(AYF::IjvxObject* hObj, bool useLock);
 
 	 jvxErrorType _setThreadId_properties(JVX_THREAD_ID theThreadId);
 
@@ -365,7 +367,7 @@ public:
 	 
 	 jvxErrorType _update_properties_on_stop();
 
-	 jvxErrorType _register_sub_module(IjvxProperties* theProps, IjvxObject* theObj, jvxSize offsetShft, std::string propDescriptorTag, std::string propDescriptionPrefix);
+	 jvxErrorType _register_sub_module(AYF::IjvxProperties* theProps, AYF::IjvxObject* theObj, jvxSize offsetShft, std::string propDescriptorTag, std::string propDescriptionPrefix);
 
 	 jvxSize _update_max_prop_id();
 
@@ -439,8 +441,8 @@ protected:
 	if((res == JVX_NO_ERROR) && (callGate->on_set.modification_impact == true))
 
 
-#define UPDATE_PROPERTY_ACCESS_TYPE(accTp, prop) CjvxProperties::_update_property_access_type(accTp, prop.category, prop.globalIdx)
-#define UNDO_UPDATE_PROPERTY_ACCESS_TYPE(prop) CjvxProperties::_undo_update_property_access_type(prop.category, prop.globalIdx)
+#define UPDATE_PROPERTY_ACCESS_TYPE(accTp, prop) AYF::CjvxProperties::_update_property_access_type(accTp, prop.category, prop.globalIdx)
+#define UNDO_UPDATE_PROPERTY_ACCESS_TYPE(prop) AYF::CjvxProperties::_undo_update_property_access_type(prop.category, prop.globalIdx)
 
 #define JVX_TRANSLATE_PROP_ADDRESS_IDX_CAT(ident, propId, category, obj) \
 	jvxSize propId = JVX_SIZE_UNSELECTED; \
@@ -460,6 +462,8 @@ protected:
 			format = ptrArgs->ftype(); \
 		} 
 
+
+} // namespace AYF
 #endif
 
 

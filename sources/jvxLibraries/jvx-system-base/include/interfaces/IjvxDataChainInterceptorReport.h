@@ -11,12 +11,14 @@ typedef enum
 	JVX_INTERCEPTOR_REPORT_PROCESS_STOP_LEAVE
 } jvxDataChainReportType;
 
-JVX_INTERFACE IjvxDataChainInterceptorReport
-{
-public:
-	virtual JVX_CALLINGCONVENTION ~IjvxDataChainInterceptorReport() {};
+namespace AYF {
+	JVX_INTERFACE IjvxDataChainInterceptorReport
+	{
+	public:
+		virtual JVX_CALLINGCONVENTION ~IjvxDataChainInterceptorReport() {};
 	
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_event_interceptor(jvxDataChainReportType tp, jvxSize interceptorid) = 0;
-};
+		virtual jvxErrorType JVX_CALLINGCONVENTION report_event_interceptor(jvxDataChainReportType tp, jvxSize interceptorid) = 0;
+	};
+}
 
 #endif

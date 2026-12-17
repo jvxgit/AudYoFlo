@@ -25,7 +25,7 @@ CjvxMexCalls_prv::~CjvxMexCalls_prv()
 }
 
 jvxErrorType
-CjvxMexCalls_prv::select(IjvxHiddenInterface* theHost, CjvxProperties* theProps, const char* c_postfix, const char* componentName)
+CjvxMexCalls_prv::select(AYF::IjvxHiddenInterface* theHost, AYF::CjvxProperties* theProps, const char* c_postfix, const char* componentName)
 {
 #ifdef JVX_EXTERNAL_CALL_ENABLED
 
@@ -42,7 +42,7 @@ CjvxMexCalls_prv::select(IjvxHiddenInterface* theHost, CjvxProperties* theProps,
 	
 	if (!parent._theExtCallHandler)
 		std::cerr << "[CjvxMexCalls_prv] WARNING: could not obtain mex call handler, disabling external call interface." << std::endl;
-	initExternalCallhandler(parent._theExtCallHandler, static_cast<IjvxExternalCallTarget*>(this), parent._theExtCallObjectName);
+	initExternalCallhandler(parent._theExtCallHandler, static_cast<AYF::IjvxExternalCallTarget*>(this), parent._theExtCallObjectName);
 	runtime.idThread = JVX_GET_CURRENT_THREAD_ID();
 
 #else
@@ -119,7 +119,7 @@ CjvxMexCalls_prv::deactivate()
 
 jvxErrorType
 CjvxMexCalls_prv::put_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxState theState,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename,
@@ -196,7 +196,7 @@ CjvxMexCalls_prv::put_configuration(jvxCallManagerConfiguration* callConf,
 
 jvxErrorType
 CjvxMexCalls_prv::get_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 

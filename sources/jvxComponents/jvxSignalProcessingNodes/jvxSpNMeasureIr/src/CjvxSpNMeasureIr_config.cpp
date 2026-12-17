@@ -5,14 +5,14 @@
 
 jvxErrorType
 CjvxSpNMeasureIr::put_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename,
 	jvxInt32 lineno)
 {
 	jvxSize selNew = JVX_SIZE_UNSELECTED;
 	std::vector<std::string> warns;
-	jvxErrorType res = CjvxBareNode1ioRearrange::put_configuration(callMan,
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::put_configuration(callMan,
 		processor, sectionToContainAllSubsectionsForMe,
 		filename, lineno);
 	if (res == JVX_NO_ERROR)
@@ -69,13 +69,13 @@ CjvxSpNMeasureIr::put_configuration(jvxCallManagerConfiguration* callMan,
 
 jvxErrorType
 CjvxSpNMeasureIr::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxSize cnt = 0;
 	jvxConfigData* secWrite = NULL;
 	jvxConfigData* subSecWrite = NULL;
-	jvxErrorType res = CjvxBareNode1ioRearrange::get_configuration(callMan,
+	jvxErrorType res = AYF::CjvxBareNode1ioRearrange::get_configuration(callMan,
 		processor, sectionWhereToAddAllSubsections);
 	if (res == JVX_NO_ERROR)
 	{
@@ -114,7 +114,7 @@ CjvxSpNMeasureIr::get_configuration(jvxCallManagerConfiguration* callMan,
 
 void
 CjvxSpNMeasureIr::get_configuration_one_measurement(CjvxSpNMeasureIr_oneMeasurement* oneM, jvxSize cnt,
-	jvxConfigData* secWrite, IjvxConfigProcessor* processor)
+	jvxConfigData* secWrite, AYF::IjvxConfigProcessor* processor)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxConfigData* subSecWrite = NULL;
@@ -169,7 +169,7 @@ CjvxSpNMeasureIr::get_configuration_one_measurement(CjvxSpNMeasureIr_oneMeasurem
 }
 
 void
-CjvxSpNMeasureIr::put_configuration_all_measurements(jvxConfigData* secRead, IjvxConfigProcessor* processor)
+CjvxSpNMeasureIr::put_configuration_all_measurements(jvxConfigData* secRead, AYF::IjvxConfigProcessor* processor)
 {
 	jvxSize i;
 	jvxSize cnt = 0;

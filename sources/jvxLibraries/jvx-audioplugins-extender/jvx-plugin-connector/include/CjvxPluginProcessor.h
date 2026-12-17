@@ -13,7 +13,7 @@
 
 #include "CayfConnection.h"
 
-class CjvxPluginProcessor: public IjvxAudioPluginRuntime
+class CjvxPluginProcessor: public AYF::IjvxAudioPluginRuntime
 {
 protected:
 	class oneComponentDescriptor
@@ -22,13 +22,13 @@ protected:
 		std::string name;
 		jvxInitObject_tp funcInit = nullptr;
 		jvxTerminateObject_tp funcTerm = nullptr;
-		IjvxObject* objNode = nullptr; 
-		IjvxNode* theNode = nullptr;
+		AYF::IjvxObject* objNode = nullptr; 
+		AYF::IjvxNode* theNode = nullptr;
 		jvxSize uIdComp = JVX_SIZE_UNSELECTED;
 	};
 
 	jvxSize refCountHost = 0;
-	IjvxDataConnections* intfCons = nullptr;
+	AYF::IjvxDataConnections* intfCons = nullptr;
 
 	// List of components to be chained
 	std::list<AyfConnection::CayfConnectionComponent> lstChainedComponents;
@@ -36,13 +36,13 @@ protected:
 	// This object holds the chain
 	AyfConnection::CayfConnection theConnection;
 
-	CjvxNegotiate_input neg_input;
-	CjvxNegotiate_output neg_output;
+	AYF::CjvxNegotiate_input neg_input;
+	AYF::CjvxNegotiate_output neg_output;
 	jvxLinkDataDescriptor descr_conn_in;
 	jvxLinkDataDescriptor descr_conn_out;
 	std::list< oneComponentDescriptor> registeredComponents;
 
-	IjvxPropertyExtenderStreamAudioPlugin* theExtender = nullptr;
+	AYF::IjvxPropertyExtenderStreamAudioPlugin* theExtender = nullptr;
 
 	struct
 	{
@@ -80,7 +80,7 @@ public:
 
 	// =====================================================================
 
-	jvxErrorType initialize(IjvxPropertyExtenderStreamAudioPlugin* extender);
+	jvxErrorType initialize(AYF::IjvxPropertyExtenderStreamAudioPlugin* extender);
 	jvxErrorType terminate();
 
 	jvxErrorType add_config_text(const std::string& config, const std::string& text);
@@ -98,8 +98,8 @@ public:
 	jvxErrorType start_connection();
 	jvxErrorType stop_connection();
 
-	jvxErrorType request_property_reference(IjvxProperties** theProp, const std::string& name);
-	jvxErrorType return_property_reference(IjvxProperties* theProp, const std::string& name);
+	jvxErrorType request_property_reference(AYF::IjvxProperties** theProp, const std::string& name);
+	jvxErrorType return_property_reference(AYF::IjvxProperties* theProp, const std::string& name);
 
 	jvxErrorType configure_host();
 	void parameter_reset();

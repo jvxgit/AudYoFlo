@@ -11,7 +11,7 @@ jvx_deriveRunArgsJvx(std::vector<std::string>& lst, const std::string& argv0);
 // ========================================================================
 // ========================================================================
 
-jvxLibHost::jvxLibHost(): CjvxProperties("jvxLibHost", *this)
+jvxLibHost::jvxLibHost(): AYF::CjvxProperties("jvxLibHost", *this)
 {
 	JVX_INITIALIZE_MUTEX(safeAccessEngineThreads);
 	JVX_INITIALIZE_MUTEX(safeAccessSubReports);
@@ -74,7 +74,7 @@ jvxLibHost::initSystem(const char* argv[] , int argc, callbacks_capi* cbks, bool
 
 			/* Start splash screen if desired */
 
-			IjvxConfigurationExtender* cfgExt = NULL;
+			AYF::IjvxConfigurationExtender* cfgExt = NULL;
 			if (generatedArgs)
 			{
 				commLine.assign_args((const char**)newArgv, newArgc, exec_name.c_str());
@@ -92,10 +92,10 @@ jvxLibHost::initSystem(const char* argv[] , int argc, callbacks_capi* cbks, bool
 
 
 			res = boot_configure(&errMess,
-				static_cast<IjvxCommandLine*>(&commLine),
-				static_cast<IjvxReport*>(this),
-				static_cast<IjvxReportOnConfig*>(this),
-				static_cast<IjvxReportStateSwitch*>(this),
+				static_cast<AYF::IjvxCommandLine*>(&commLine),
+				static_cast<AYF::IjvxReport*>(this),
+				static_cast<AYF::IjvxReportOnConfig*>(this),
+				static_cast<AYF::IjvxReportStateSwitch*>(this),
 				NULL);
 			if (res != JVX_NO_ERROR)
 			{
@@ -137,28 +137,28 @@ jvxLibHost::initSystem(const char* argv[] , int argc, callbacks_capi* cbks, bool
 
 			/*
 			theControl.register_functional_callback(JVX_MAINWINDOWCONTROLLER_REGISTER_MENU_ITEM_INT_VALUE,
-				static_cast<IjvxMainWindowController_report*>(this),
+				static_cast<AYF::IjvxMainWindowController_report*>(this),
 				reinterpret_cast<jvxHandle*>(this),
 				"Timeout Period Sequencer [ms]",
 				&id_period_seq_ms,
 				false, JVX_REGISTER_FUNCTION_MENU_SEPARATOR_IF_NOT_FIRST);
 
 			theControl.register_functional_callback(JVX_MAINWINDOWCONTROLLER_REGISTER_MENU_ITEM_INT_VALUE,
-				static_cast<IjvxMainWindowController_report*>(this),
+				static_cast<AYF::IjvxMainWindowController_report*>(this),
 				reinterpret_cast<jvxHandle*>(this),
 				"Timeout Period Main Central [ms]",
 				&id_rtview_period_maincentral_ms,
 				false, JVX_REGISTER_FUNCTION_MENU_NO_SEPARATOR);
 			theControl.register_functional_callback(
 				JVX_MAINWINDOWCONTROLLER_REGISTER_MENU_ITEM_ONOFF,
-				static_cast<IjvxMainWindowController_report*>(this),
+				static_cast<AYF::IjvxMainWindowController_report*>(this),
 				reinterpret_cast<jvxHandle*>(this),
 				"Auto Start",
 				&id_autostart_id,
 				false, JVX_REGISTER_FUNCTION_MENU_SEPARATOR_IF_NOT_FIRST);
 			theControl.register_functional_callback(
 				JVX_MAINWINDOWCONTROLLER_REGISTER_MENU_ITEM_ONOFF,
-				static_cast<IjvxMainWindowController_report*>(this),
+				static_cast<AYF::IjvxMainWindowController_report*>(this),
 				reinterpret_cast<jvxHandle*>(this),
 				"Auto Stop",
 				&id_autostop_id,
@@ -276,7 +276,7 @@ jvxLibHost::report_config_file_read_successful(jvxCallManagerConfiguration* call
 void 
 jvxLibHost::get_configuration_specific_ext(
 	jvxCallManagerConfiguration* callConf,
-	IjvxConfigurationExtender* ext)
+	AYF::IjvxConfigurationExtender* ext)
 {
 	// Forward towards GUI host
 	jvxValue val;
@@ -299,14 +299,14 @@ jvxLibHost::get_configuration_specific_ext(
 }
 
 void 
-jvxLibHost::command_line_specify_specific(IjvxCommandLine* cmdLine)
+jvxLibHost::command_line_specify_specific(AYF::IjvxCommandLine* cmdLine)
 {
 	cmdLine->register_option("--pixbufm", "", "Specifc the pixbuffer lib to register rendering callbacks.", "", true, JVX_DATAFORMAT_STRING);
 	cmdLine->register_option("--pixbufs", "", "Specifc the pixbuffer entry symbol to register rendering callbacks.", "", true, JVX_DATAFORMAT_STRING);
 }
 
 void 
-jvxLibHost::command_line_read_specific(IjvxCommandLine* cmdLine)
+jvxLibHost::command_line_read_specific(AYF::IjvxCommandLine* cmdLine)
 {
 	jvxApiString entry;
 	if (cmdLine->content_entry_option("--pixbufm", 0, &entry, JVX_DATAFORMAT_STRING) == JVX_NO_ERROR)
@@ -322,21 +322,21 @@ jvxLibHost::command_line_read_specific(IjvxCommandLine* cmdLine)
 
 void 
 jvxLibHost::get_configuration_specific(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* cfg, jvxConfigData* data)
+	AYF::IjvxConfigProcessor* cfg, jvxConfigData* data)
 {
 	// Forward towards GUI host
 }
 
 void 
 jvxLibHost::put_configuration_specific(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* cfg, jvxConfigData* data, const char* fName)
+	AYF::IjvxConfigProcessor* cfg, jvxConfigData* data, const char* fName)
 {
 	// Forward towards GUI host
 }
 
 void 
 jvxLibHost::put_configuration_specific_ext(jvxCallManagerConfiguration* callConf,
-	IjvxConfigurationExtender* ext)
+	AYF::IjvxConfigurationExtender* ext)
 {
 	jvxValue val;
 	jvxConfigSectionTypes myCfgTp = JVX_CONFIG_SECTION_TYPE_UNKNOWN;
@@ -375,7 +375,7 @@ jvxLibHost::put_configuration_specific_ext(jvxCallManagerConfiguration* callConf
 }
 
 // =============================================================================
-// IjvxReportStateSwitch IjvxReportStateSwitch IjvxReportStateSwitch IjvxReportStateSwitch
+// AYF::IjvxReportStateSwitch AYF::IjvxReportStateSwitch AYF::IjvxReportStateSwitch AYF::IjvxReportStateSwitch
 // =============================================================================
 #if 0 
 jvxErrorType

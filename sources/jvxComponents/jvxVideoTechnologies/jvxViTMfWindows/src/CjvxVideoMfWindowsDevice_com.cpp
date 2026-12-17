@@ -274,11 +274,11 @@ CjvxVideoMfWindowsDevice::OnReadSample(
 			}
 			else
 			{
-				CjvxVideoDevice::rt_info_vd.number_lost_frames.value++;
+				AYF::CjvxVideoDevice::rt_info_vd.number_lost_frames.value++;
 			}
 			stoptt = JVX_GET_TICKCOUNT_US_GET_CURRENT(&tStamp);
 			deltat = stoptt - startt;
-			CjvxVideoDevice::rt_info_vd.delta_t_copy.value = CjvxVideoDevice::rt_info_vd.delta_t_copy.value * ALPHA +
+			AYF::CjvxVideoDevice::rt_info_vd.delta_t_copy.value = AYF::CjvxVideoDevice::rt_info_vd.delta_t_copy.value * ALPHA +
 				(1 - ALPHA) * deltat;
 		}
 	}

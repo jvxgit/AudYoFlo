@@ -1,5 +1,7 @@
 #include "jvxHosts/CjvxDataConnectionsCommon.h"
 
+namespace AYF {
+
 CjvxDataConnectionCommon::CjvxDataConnectionCommon(
 	CjvxDataConnections* parentArg, 
 	const std::string& nm, 
@@ -110,11 +112,11 @@ CjvxDataConnectionCommon::_number_bridges(jvxSize* num)
 }
 
 jvxErrorType
-CjvxDataConnectionCommon::_connector_factory_is_involved(IjvxConnectorFactory* rem_this)
+CjvxDataConnectionCommon::_connector_factory_is_involved(AYF::IjvxConnectorFactory* rem_this)
 {
-	IjvxOutputConnector* oCon = NULL;
-	IjvxConnectorFactory* par = NULL;
-	IjvxInputConnector* iCon = NULL;
+	AYF::IjvxOutputConnector* oCon = NULL;
+	AYF::IjvxConnectorFactory* par = NULL;
+	AYF::IjvxInputConnector* iCon = NULL;
 	jvxErrorType resL = JVX_NO_ERROR;
 	jvxErrorType res = JVX_ERROR_ELEMENT_NOT_FOUND;
 
@@ -165,7 +167,7 @@ CjvxDataConnectionCommon::_connector_factory_is_involved(IjvxConnectorFactory* r
 };
 
 jvxErrorType
-CjvxDataConnectionCommon::_reference_bridge(jvxSize idx, IjvxConnectorBridge** theBridge)
+CjvxDataConnectionCommon::_reference_bridge(jvxSize idx, AYF::IjvxConnectorBridge** theBridge)
 {
 	std::map<jvxSize, oneEntrySomething<CjvxConnectorBridge<CjvxDataConnectionCommon> > >::iterator elm = _common_set_conn_comm.bridges.begin();
 	std::advance(elm, idx);
@@ -173,7 +175,7 @@ CjvxDataConnectionCommon::_reference_bridge(jvxSize idx, IjvxConnectorBridge** t
 	{
 		if (theBridge)
 		{
-			*theBridge = static_cast<IjvxConnectorBridge*>(elm->second.ptr);
+			*theBridge = static_cast<AYF::IjvxConnectorBridge*>(elm->second.ptr);
 			elm->second.refCnt++;
 		}
 		return JVX_NO_ERROR;
@@ -182,12 +184,12 @@ CjvxDataConnectionCommon::_reference_bridge(jvxSize idx, IjvxConnectorBridge** t
 }
 
 jvxErrorType
-CjvxDataConnectionCommon::_return_reference_bridge(IjvxConnectorBridge* theBridge)
+CjvxDataConnectionCommon::_return_reference_bridge(AYF::IjvxConnectorBridge* theBridge)
 {
 	std::map<jvxSize, oneEntrySomething<CjvxConnectorBridge<CjvxDataConnectionCommon> > >::iterator elm = _common_set_conn_comm.bridges.begin();
 	for (; elm != _common_set_conn_comm.bridges.end(); elm++)
 	{
-		if (static_cast<IjvxConnectorBridge*>(elm->second.ptr) == theBridge)
+		if (static_cast<AYF::IjvxConnectorBridge*>(elm->second.ptr) == theBridge)
 		{
 			break;
 		}
@@ -261,7 +263,7 @@ CjvxDataConnectionCommon::_remove_connection()
 
 jvxErrorType
 CjvxDataConnectionCommon::_get_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section)
+	AYF::IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section)
 {
 	
 	jvxConfigData* datBridge = NULL;
@@ -305,7 +307,7 @@ CjvxDataConnectionCommon::_get_configuration(jvxCallManagerConfiguration* callCo
 }
 
 jvxErrorType
-CjvxDataConnectionCommon::_set_connection_context(IjvxDataConnections* context)
+CjvxDataConnectionCommon::_set_connection_context(AYF::IjvxDataConnections* context)
 {
 	if (context)
 	{
@@ -328,7 +330,7 @@ CjvxDataConnectionCommon::_set_connection_context(IjvxDataConnections* context)
 }
 
 jvxErrorType
-CjvxDataConnectionCommon::_connection_context(IjvxDataConnections** context)
+CjvxDataConnectionCommon::_connection_context(AYF::IjvxDataConnections** context)
 {
 	if (context)
 		*context = theContext;
@@ -374,8 +376,8 @@ jvxErrorType
 CjvxDataConnectionCommon::_remove_bridge_local(jvxSize unique_id)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxInputConnector* icon = NULL;
-	IjvxOutputConnector* ocon = NULL;
+	AYF::IjvxInputConnector* icon = NULL;
+	AYF::IjvxOutputConnector* ocon = NULL;
 	if (_common_set_conn_comm.interceptors)
 	{
 		jvxBool noErr = true;
@@ -474,8 +476,8 @@ jvxErrorType
 CjvxDataConnectionCommon::_remove_all_bridges_local()
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	IjvxInputConnector* icon = NULL;
-	IjvxOutputConnector* ocon = NULL;
+	AYF::IjvxInputConnector* icon = NULL;
+	AYF::IjvxOutputConnector* ocon = NULL;
 	auto elm = _common_set_conn_comm.bridges.begin();
 	while (_common_set_conn_comm.bridges.size())
 	{
@@ -514,18 +516,18 @@ CjvxDataConnectionCommon::_remove_all_bridges_local()
 };
 
 void
-CjvxDataConnectionCommon::remove_interceptor_if(IjvxInputConnector* icon, IjvxOutputConnector* ocon)
+CjvxDataConnectionCommon::remove_interceptor_if(AYF::IjvxInputConnector* icon, AYF::IjvxOutputConnector* ocon)
 {
-	IjvxDataConnectionCommon* refI = NULL;
-	IjvxDataConnectionCommon* refO = NULL;
+	AYF::IjvxDataConnectionCommon* refI = NULL;
+	AYF::IjvxDataConnectionCommon* refO = NULL;
 	auto elmI = theInterceptors.begin();
 	for (; elmI != theInterceptors.end(); elmI++)
 	{
-		if (icon == static_cast<IjvxInputConnector*>(elmI->ptr))
+		if (icon == static_cast<AYF::IjvxInputConnector*>(elmI->ptr))
 		{
 			elmI->fromConnected = false;
 		}
-		if (ocon == static_cast<IjvxOutputConnector*>(elmI->ptr))
+		if (ocon == static_cast<AYF::IjvxOutputConnector*>(elmI->ptr))
 		{
 			elmI->toConnected = false;
 		}
@@ -554,11 +556,11 @@ CjvxDataConnectionCommon::_link_triggers_connection()
 {
 	for (auto& elm : _common_set_conn_comm.bridges)
 	{
-		IjvxInputConnector* icon = nullptr;
-		IjvxTriggerOutputConnector* otcon = nullptr;
+		AYF::IjvxInputConnector* icon = nullptr;
+		AYF::IjvxTriggerOutputConnector* otcon = nullptr;
 
-		IjvxOutputConnector* ocon = nullptr;
-		IjvxTriggerInputConnector* itcon = nullptr;
+		AYF::IjvxOutputConnector* ocon = nullptr;
+		AYF::IjvxTriggerInputConnector* itcon = nullptr;
 
 		jvxSize itrigId = JVX_SIZE_UNSELECTED;
 		jvxSize otrigId = JVX_SIZE_UNSELECTED;
@@ -665,7 +667,7 @@ CjvxDataConnectionCommon::_unlink_triggers_connection()
 }
 
 jvxErrorType 
-CjvxDataConnectionCommon::_add_dependency(IjvxDataConnectionCommon* dependent)
+CjvxDataConnectionCommon::_add_dependency(AYF::IjvxDataConnectionCommon* dependent)
 {
 	auto elm = dependencies.begin();
 	for (; elm != dependencies.end(); elm++)
@@ -685,7 +687,7 @@ CjvxDataConnectionCommon::_add_dependency(IjvxDataConnectionCommon* dependent)
 }
 
 jvxErrorType 
-CjvxDataConnectionCommon::_remove_dependency(IjvxDataConnectionCommon* dependent)
+CjvxDataConnectionCommon::_remove_dependency(AYF::IjvxDataConnectionCommon* dependent)
 {
 	auto elm = dependencies.begin();
 	for (; elm != dependencies.end(); elm++)
@@ -703,3 +705,5 @@ CjvxDataConnectionCommon::_remove_dependency(IjvxDataConnectionCommon* dependent
 	dependencies.erase(elm);
 	return JVX_NO_ERROR;
 }
+
+} // namespace AYF

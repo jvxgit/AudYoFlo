@@ -7,7 +7,9 @@
 
 #include "common/CjvxProperties.h"
 
-class CjvxApplicationControllerNode : public IjvxNode, public CjvxObject
+namespace AYF {
+
+class CjvxApplicationControllerNode : public AYF::IjvxNode, public CjvxObject
 {
 protected:
 
@@ -40,5 +42,7 @@ public:
 
 };
 
+
+} // namespace AYF
 #endif
 

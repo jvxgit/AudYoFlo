@@ -2,12 +2,12 @@
 #include "CjvxAuNSynthesizer.h"
 
 CjvxAuNSynthesizer::CjvxAuNSynthesizer(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE): 
-	CjvxAudioNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxAudioNode(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_AUDIO_NODE);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxNode*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);	
-	_common_spec_proc_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxNode*>(this));
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);	
+	_common_spec_proc_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 	myWaveGenerators = NULL;
 }
 
@@ -19,11 +19,11 @@ jvxErrorType
 CjvxAuNSynthesizer::activate()
 {
 	jvxBool updateUi1 = false;
-	jvxErrorType res = CjvxAudioNode::activate();
+	jvxErrorType res = AYF::CjvxAudioNode::activate();
 	if(res == JVX_NO_ERROR)
 	{
 		jvx_factory_allocate_jvxIntegrateWaveGenerators(&myWaveGenerators);
-		res = myWaveGenerators->activate(static_cast<CjvxProperties*>(this), "WaveGenerators");
+		res = myWaveGenerators->activate(static_cast<AYF::CjvxProperties*>(this), "WaveGenerators");
 		myWaveGenerators->setParameters(
 				CjvxAudioNode_genpcg::properties_parameters.samplerate.value,
 				CjvxAudioNode_genpcg::properties_parameters.buffersize.value,
@@ -43,7 +43,7 @@ CjvxAuNSynthesizer::activate()
 jvxErrorType 
 CjvxAuNSynthesizer::deactivate()
 {
-	jvxErrorType res = CjvxAudioNode::deactivate();
+	jvxErrorType res = AYF::CjvxAudioNode::deactivate();
 	if(res == JVX_NO_ERROR)
 	{
 		res = myWaveGenerators->deactivate();
@@ -60,7 +60,7 @@ CjvxAuNSynthesizer::set_property(jvxHandle* fld,
 {
 	jvxBool updateUi1 = false;
 	jvxBool updateUi2 = false;
-	jvxErrorType res = CjvxAudioNode::set_property(fld, numElements, format,
+	jvxErrorType res = AYF::CjvxAudioNode::set_property(fld, numElements, format,
 							propId, category,
 							offsetStart, contentOnly, callPurpose);
 
@@ -135,7 +135,7 @@ jvxErrorType
 CjvxAuNSynthesizer::prepare_sender_to_receiver(jvxLinkDataDescriptor* theData)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	res = CjvxAudioNode::prepare_sender_to_receiver(theData);
+	res = AYF::CjvxAudioNode::prepare_sender_to_receiver(theData);
 	if(res == JVX_NO_ERROR)
 	{
 		res = myWaveGenerators->startAll();
@@ -148,7 +148,7 @@ jvxErrorType
 CjvxAuNSynthesizer::postprocess_sender_to_receiver(jvxLinkDataDescriptor* theData)
 {
 	jvxErrorType res = JVX_NO_ERROR;
-	res = CjvxAudioNode::postprocess_sender_to_receiver(theData);
+	res = AYF::CjvxAudioNode::postprocess_sender_to_receiver(theData);
 	if(res == JVX_NO_ERROR)
 	{
 		res = myWaveGenerators->stopAll();
@@ -157,7 +157,7 @@ CjvxAuNSynthesizer::postprocess_sender_to_receiver(jvxLinkDataDescriptor* theDat
 }
 
 jvxErrorType 
-CjvxAuNSynthesizer::put_configuration(IjvxConfigProcessor* processor,
+CjvxAuNSynthesizer::put_configuration(AYF::IjvxConfigProcessor* processor,
 								     jvxHandle* sectionToContainAllSubsectionsForMe, jvxFlagTag flagtag,
 								     const char* filename,
 								     jvxInt32 lineno)
@@ -174,7 +174,7 @@ CjvxAuNSynthesizer::put_configuration(IjvxConfigProcessor* processor,
 	return(res);}
 
 jvxErrorType 
-CjvxAuNSynthesizer::get_configuration(IjvxConfigProcessor* processor,
+CjvxAuNSynthesizer::get_configuration(AYF::IjvxConfigProcessor* processor,
 								     jvxHandle* sectionWhereToAddAllSubsections, jvxFlagTag flagtag)
 {
 	jvxErrorType res = JVX_NO_ERROR;

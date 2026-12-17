@@ -1,5 +1,7 @@
 #include "common/CjvxSingleOutputConnector.h"
 
+namespace AYF {
+
 jvxErrorType
 CjvxSingleOutputTriggerConnector::trigger(jvxTriggerConnectorPurpose purp, jvxHandle* data JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
@@ -103,7 +105,7 @@ CjvxSingleOutputConnector::number_next(jvxSize* num)
 }
 
 jvxErrorType 
-CjvxSingleOutputConnector::reference_next_handle(jvxSize idx, IjvxConnectionIterator** outReturn, jvxApiString* nmOcon, jvxApiString* nmIcon)
+CjvxSingleOutputConnector::reference_next_handle(jvxSize idx, AYF::IjvxConnectionIterator** outReturn, jvxApiString* nmOcon, jvxApiString* nmIcon)
 {
 	*outReturn = nullptr;
 	this->descriptor_connector(nmOcon);
@@ -116,13 +118,13 @@ CjvxSingleOutputConnector::reference_next_handle(jvxSize idx, IjvxConnectionIter
 }
 
 jvxErrorType
-CjvxSingleOutputConnector::reference_component(IjvxObject** objRefRet, jvxApiString* linkName)
+CjvxSingleOutputConnector::reference_component(AYF::IjvxObject** objRefRet, jvxApiString* linkName)
 {
 	return _reference_component(objRefRet, linkName);
 }
 
 jvxErrorType
-CjvxSingleOutputConnector::return_reference_component(IjvxObject* objRefRet)
+CjvxSingleOutputConnector::return_reference_component(AYF::IjvxObject* objRefRet)
 {
 	return _return_reference_component(objRefRet);
 }
@@ -166,8 +168,8 @@ CjvxSingleOutputConnector::disconnect_connect_ocon(const jvxChainConnectArgument
 }
 
 jvxErrorType
-CjvxSingleOutputConnector::activate(IjvxObject* theObj,
-	IjvxConnectorFactory* conFac, const std::string& nm,
+CjvxSingleOutputConnector::activate(AYF::IjvxObject* theObj,
+	AYF::IjvxConnectorFactory* conFac, const std::string& nm,
 	CjvxSingleConnector_report<CjvxSingleOutputConnector>* reportArg,
 	jvxSize conIdArg)
 {
@@ -291,7 +293,7 @@ CjvxSingleOutputConnector::trigger_put_data()
 }
 
 jvxErrorType
-CjvxSingleOutputConnector::request_trigger_itcon(IjvxTriggerInputConnector** otcon)
+CjvxSingleOutputConnector::request_trigger_itcon(AYF::IjvxTriggerInputConnector** otcon)
 {
 	if (trig_con)
 	{
@@ -302,7 +304,7 @@ CjvxSingleOutputConnector::request_trigger_itcon(IjvxTriggerInputConnector** otc
 }
 
 jvxErrorType
-CjvxSingleOutputConnector::return_trigger_itcon(IjvxTriggerInputConnector* otcon)
+CjvxSingleOutputConnector::return_trigger_itcon(AYF::IjvxTriggerInputConnector* otcon)
 {
 	if (trig_con)
 	{
@@ -382,8 +384,8 @@ CjvxSingleOutputConnectorMulti::available_to_connect_ocon()
 }
 
 jvxErrorType
-CjvxSingleOutputConnectorMulti::select_connect_ocon(IjvxConnectorBridge* obj, IjvxConnectionMaster* master,
-	IjvxDataConnectionCommon* ass_connection_common, IjvxOutputConnector** replace_connector)
+CjvxSingleOutputConnectorMulti::select_connect_ocon(AYF::IjvxConnectorBridge* obj, AYF::IjvxConnectionMaster* master,
+	AYF::IjvxDataConnectionCommon* ass_connection_common, AYF::IjvxOutputConnector** replace_connector)
 {
 	CjvxSingleOutputConnector* newConnector = nullptr;
 	if (numConnectorsInUse < acceptNumberConnectors)
@@ -424,8 +426,8 @@ CjvxSingleOutputConnectorMulti::select_connect_ocon(IjvxConnectorBridge* obj, Ij
 }
 
 jvxErrorType
-CjvxSingleOutputConnectorMulti::unselect_connect_ocon(IjvxConnectorBridge* obj,
-	IjvxOutputConnector* replace_connector)
+CjvxSingleOutputConnectorMulti::unselect_connect_ocon(AYF::IjvxConnectorBridge* obj,
+	AYF::IjvxOutputConnector* replace_connector)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	CjvxSingleOutputConnector* remConnector = nullptr;
@@ -438,7 +440,7 @@ CjvxSingleOutputConnectorMulti::unselect_connect_ocon(IjvxConnectorBridge* obj,
 			report->report_unselected_connector(elm->second);
 		}
 
-		assert(replace_connector != static_cast<IjvxOutputConnector*>(this));
+		assert(replace_connector != static_cast<AYF::IjvxOutputConnector*>(this));
 		
 		elm->second->deactivate();
 
@@ -452,14 +454,14 @@ CjvxSingleOutputConnectorMulti::unselect_connect_ocon(IjvxConnectorBridge* obj,
 	return JVX_ERROR_ELEMENT_NOT_FOUND;
 }
 
-IjvxOutputConnectorMulti* CjvxSingleOutputConnectorMulti::request_references_ocon(jvxHandle** ctxt)
+AYF::IjvxOutputConnectorMulti* CjvxSingleOutputConnectorMulti::request_references_ocon(jvxHandle** ctxt)
 {
-	return static_cast<IjvxOutputConnectorMulti*>(this);
+	return static_cast<AYF::IjvxOutputConnectorMulti*>(this);
 }
 
-jvxErrorType CjvxSingleOutputConnectorMulti::return_references_ocon(IjvxOutputConnectorMulti* ocon, jvxHandle* ctxt)
+jvxErrorType CjvxSingleOutputConnectorMulti::return_references_ocon(AYF::IjvxOutputConnectorMulti* ocon, jvxHandle* ctxt)
 {
-	if (ocon == static_cast<IjvxOutputConnectorMulti*>(this))
+	if (ocon == static_cast<AYF::IjvxOutputConnectorMulti*>(this))
 	{
 		return JVX_NO_ERROR;
 	}
@@ -473,12 +475,12 @@ CjvxSingleOutputConnectorMulti::number_connected_ocon(jvxConnectorSelectType sel
 	switch (sel)
 	{
 	case jvxConnectorSelectType::JVX_CONNECTOR_SELECT_CONNECTABLE:
-		return CjvxConnectorMulti< IjvxOutputConnector, CjvxSingleOutputConnector>::number_connected_ocon(sel, ctxt);
+		return CjvxConnectorMulti< AYF::IjvxOutputConnector, CjvxSingleOutputConnector>::number_connected_ocon(sel, ctxt);
 		break;
 	}
 	for (auto& elm : allocatedConnectors)
 	{
-		IjvxDataConnectionCommon* refDat = nullptr;
+		AYF::IjvxDataConnectionCommon* refDat = nullptr;
 		elm.second->associated_connection_ocon(&refDat);
 		if (refDat)
 		{
@@ -488,20 +490,20 @@ CjvxSingleOutputConnectorMulti::number_connected_ocon(jvxConnectorSelectType sel
 	return num;
 }
 
-IjvxOutputConnector*
+AYF::IjvxOutputConnector*
 CjvxSingleOutputConnectorMulti::reference_connected_ocon(jvxSize idx, jvxConnectorSelectType sel, jvxHandle* ctxt)
 {
-	IjvxOutputConnector* retVal = nullptr;
+	AYF::IjvxOutputConnector* retVal = nullptr;
 	jvxSize num = 0;
 	switch (sel)
 	{
 	case jvxConnectorSelectType::JVX_CONNECTOR_SELECT_CONNECTABLE:
-		return CjvxConnectorMulti< IjvxOutputConnector, CjvxSingleOutputConnector>::reference_connected_ocon(idx, sel, ctxt);
+		return CjvxConnectorMulti< AYF::IjvxOutputConnector, CjvxSingleOutputConnector>::reference_connected_ocon(idx, sel, ctxt);
 		break;
 	}
 	for (auto& elm : allocatedConnectors)
 	{
-		IjvxDataConnectionCommon* refDat = nullptr;
+		AYF::IjvxDataConnectionCommon* refDat = nullptr;
 		elm.second->associated_connection_ocon(&refDat);
 		if (refDat)
 		{
@@ -517,11 +519,11 @@ CjvxSingleOutputConnectorMulti::reference_connected_ocon(jvxSize idx, jvxConnect
 }
 
 jvxErrorType
-CjvxSingleOutputConnectorMulti::return_connected_ocon(IjvxOutputConnector* ocon, jvxConnectorSelectType sel, jvxHandle* ctxt)
+CjvxSingleOutputConnectorMulti::return_connected_ocon(AYF::IjvxOutputConnector* ocon, jvxConnectorSelectType sel, jvxHandle* ctxt)
 {
 	for (auto& elm : allocatedConnectors)
 	{
-		IjvxDataConnectionCommon* refDat = nullptr;
+		AYF::IjvxDataConnectionCommon* refDat = nullptr;
 		elm.second->associated_connection_ocon(&refDat);
 		if (refDat)
 		{
@@ -531,5 +533,7 @@ CjvxSingleOutputConnectorMulti::return_connected_ocon(IjvxOutputConnector* ocon,
 			}
 		}
 	}
-	return CjvxConnectorMulti< IjvxOutputConnector, CjvxSingleOutputConnector>::return_connected_ocon(ocon, sel, ctxt);
+	return CjvxConnectorMulti< AYF::IjvxOutputConnector, CjvxSingleOutputConnector>::return_connected_ocon(ocon, sel, ctxt);
 }
+
+} // namespace AYF

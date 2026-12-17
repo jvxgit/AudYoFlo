@@ -3,6 +3,8 @@
 
 #include "jvxAudioTechnologies/CjvxAudioMasterDevice.h"
 
+namespace AYF {
+
 template <class T> class CjvxMixDevicesAudioDevice: public CjvxAudioMasterDevice
 {
 public:
@@ -47,4 +49,6 @@ public:
  	};
 };
 
+
+} // namespace AYF
 #endif

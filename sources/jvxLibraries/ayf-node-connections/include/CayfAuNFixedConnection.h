@@ -39,7 +39,7 @@ namespace AyfConnection
 		// ===================================================================================
 		virtual jvxErrorType JVX_CALLINGCONVENTION test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb)) override
 		{
-			JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<IjvxObject*>(CayfAuNConnection<S>::_common_set_io_common.object),
+			JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<AYF::IjvxObject*>(CayfAuNConnection<S>::_common_set_io_common.object),
 				CayfAuNConnection<S>::_common_set_io_common.descriptor.c_str(), "Entering input connector <CayfAuNFixedConnection>");
 
 			JVX_CONNECTION_FEEDBACK_ON_ENTER_LINKDATA_TEXT_I(fdb, (CayfAuNConnection<S>::_common_set_icon.theData_in));
@@ -330,7 +330,7 @@ namespace AyfConnection
 				// If we have a booting host, we need to wait until system has been bootet since 
 				// components may be deactivated during boot process
 				jvxBool allowConnect = true;
-				IjvxHost* theHost = reqInterface<IjvxHost>(CayfAuNConnection<S>::_common_set_min.theHostRef);
+				AYF::IjvxHost* theHost = reqInterface<AYF::IjvxHost>(CayfAuNConnection<S>::_common_set_min.theHostRef);
 				if (theHost)
 				{
 					theHost->status_system_ready(&allowConnect);

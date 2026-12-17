@@ -7,14 +7,14 @@
 #include "pcg_exports_technology.h"
 
 class CjvxAudioFileReaderTechnology : 
-	public CjvxTemplateTechnologyVD<CjvxAudioFileReaderDevice>,
-	public IjvxConfiguration, public IjvxConfigurationDone,
+	public AYF::CjvxTemplateTechnologyVD<CjvxAudioFileReaderDevice>,
+	public AYF::IjvxConfiguration, public AYF::IjvxConfigurationDone,
 	public genFileReader_technology
 {
 private:
 
 	// We keep a secondary map to store the pointers to the "real" pointers
-	std::map<IjvxDevice*, CjvxAudioFileReaderDevice*> lstDevType;
+	std::map<AYF::IjvxDevice*, CjvxAudioFileReaderDevice*> lstDevType;
 
 	std::list<std::string> fNamesOnConfig;
 	std::string selectedFile;
@@ -26,23 +26,23 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION activate()override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION deactivate()override;
 
-	virtual jvxErrorType return_device(IjvxDevice* dev) override;
+	virtual jvxErrorType return_device(AYF::IjvxDevice* dev) override;
 
 	// ===============================================================
 	// ===============================================================
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor,
+	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename = "", jvxInt32 lineno = -1) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections) override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION done_configuration() override;
 
 #define JVX_INTERFACE_SUPPORT_CONFIGURATION
 #define JVX_INTERFACE_SUPPORT_CONFIGURATION_DONE
 #define JVX_INTERFACE_SUPPORT_PROPERTIES
-#define JVX_INTERFACE_SUPPORT_BASE_CLASS CjvxTemplateTechnologyVD<CjvxAudioFileReaderDevice>
+#define JVX_INTERFACE_SUPPORT_BASE_CLASS AYF::CjvxTemplateTechnologyVD<CjvxAudioFileReaderDevice>
 #include "codeFragments/simplify/jvxHiddenInterface_simplify.h"
 #undef JVX_INTERFACE_SUPPORT_BASE_CLASS
 #undef JVX_INTERFACE_SUPPORT_CONFIGURATION
@@ -67,7 +67,7 @@ public:
 		std::string& devSpec,
 		jvxSize& idSelectNew);
 	void update_local_properties(jvxBool trig_host, jvxSize idSelectNew);
-	void trigger_close_file_core(std::pair<IjvxDevice*, CjvxAudioFileReaderDevice*> elm);
+	void trigger_close_file_core(std::pair<AYF::IjvxDevice*, CjvxAudioFileReaderDevice*> elm);
 };
 
 #endif

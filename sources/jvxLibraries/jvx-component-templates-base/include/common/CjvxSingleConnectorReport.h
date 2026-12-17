@@ -1,6 +1,8 @@
 #ifndef __CJVXSINGLECONNECTOR_REPORT_H__
 #define __CJVXSINGLECONNECTOR_REPORT_H__
 
+namespace AYF {
+
 template <class T>
 JVX_INTERFACE CjvxSingleConnector_report
 {
@@ -36,4 +38,6 @@ public:
 };
 
 
+
+} // namespace AYF
 #endif

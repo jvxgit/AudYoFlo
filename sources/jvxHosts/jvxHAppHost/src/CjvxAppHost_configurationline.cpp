@@ -122,7 +122,7 @@ CjvxAppHost::report_property_was_set(const jvxComponentIdentification& tpFrom, j
 	{
 		if (_common_set_min.theState > JVX_STATE_SELECTED)
 		{
-			return(_report_property_was_set(tpFrom, cat, propIdx, static_cast<IjvxHost*>(this), onlyContent, tpTo));
+			return(_report_property_was_set(tpFrom, cat, propIdx, static_cast<AYF::IjvxHost*>(this), onlyContent, tpTo));
 		}
 		return(JVX_ERROR_WRONG_STATE);
 	};
@@ -132,7 +132,7 @@ CjvxAppHost::refresh_all()
 	{
 		if (_common_set_min.theState > JVX_STATE_SELECTED)
 		{
-			return(_refresh_all(static_cast<IjvxHost*>(this)));
+			return(_refresh_all(static_cast<AYF::IjvxHost*>(this)));
 		}
 		return(JVX_ERROR_WRONG_STATE);
 	};

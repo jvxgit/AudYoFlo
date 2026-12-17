@@ -11,7 +11,7 @@ namespace JVX_PROJECT_NAMESPACE {
 
 
 void
-myCentralWidget::init_submodule(IjvxHost* theHost)
+myCentralWidget::init_submodule(AYF::IjvxHost* theHost)
 {
 	this->setupUi(this);
 	mainCentral_host::init_submodule(theHost);
@@ -33,7 +33,7 @@ myCentralWidget::init_submodule(IjvxHost* theHost)
 }
 
 void
-myCentralWidget::inform_active(const jvxComponentIdentification& tp, IjvxAccessProperties* propRef)
+myCentralWidget::inform_active(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* propRef)
 {
 	mainCentral_host::inform_active(tp, propRef);
 	switch (tp.tp)
@@ -54,7 +54,7 @@ myCentralWidget::inform_active(const jvxComponentIdentification& tp, IjvxAccessP
 
 
 void
-myCentralWidget::inform_inactive(const jvxComponentIdentification& tp, IjvxAccessProperties* propRef)
+myCentralWidget::inform_inactive(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* propRef)
 {
 	switch (tp.tp)
 	{

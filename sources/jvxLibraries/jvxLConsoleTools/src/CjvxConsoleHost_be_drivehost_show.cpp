@@ -102,7 +102,7 @@ CjvxConsoleHost_be_drivehost::show_dropzone(const oneDrivehostCommand& dh_comman
 	std::string values;
 	jvxCBitField pMode = 0;
 	jsec.deleteAll();
-	IjvxDataConnections* connections = NULL;
+	AYF::IjvxDataConnections* connections = NULL;
 	jvxSize specId = JVX_SIZE_UNSELECTED;
 	std::string specName;
 	jvxBool err = false;;
@@ -113,13 +113,13 @@ CjvxConsoleHost_be_drivehost::show_dropzone(const oneDrivehostCommand& dh_comman
 	CjvxJsonElementList jelmall;
 	CjvxJsonElement jelml;
 	jvxComponentIdentification tpId;
-	IjvxConnectionMasterFactory* masFac = NULL;
-	IjvxConnectionMaster* mas = NULL;
-	IjvxConnectorFactory* iconFac = NULL;
-	IjvxInputConnectorSelect* icon = NULL;
-	IjvxConnectorFactory* oconFac = NULL;
-	IjvxOutputConnectorSelect* ocon = NULL;
-	IjvxConnectorFactory* conFac = NULL;
+	AYF::IjvxConnectionMasterFactory* masFac = NULL;
+	AYF::IjvxConnectionMaster* mas = NULL;
+	AYF::IjvxConnectorFactory* iconFac = NULL;
+	AYF::IjvxInputConnectorSelect* icon = NULL;
+	AYF::IjvxConnectorFactory* oconFac = NULL;
+	AYF::IjvxOutputConnectorSelect* ocon = NULL;
+	AYF::IjvxConnectorFactory* conFac = NULL;
 	std::string commandExt;
 	std::string filterExp;
 
@@ -341,7 +341,7 @@ CjvxConsoleHost_be_drivehost::show_dropzone(const oneDrivehostCommand& dh_comman
 					masFac->reference_connector_master(elm->identify.mas_id, &mas);
 					if (mas)
 					{
-						IjvxDataConnectionProcess* proc = NULL;
+						AYF::IjvxDataConnectionProcess* proc = NULL;
 						mas->descriptor_master(&fldStr);
 						JVX_CREATE_CONNECTION_DROPZONE_MASTER_NAME(jelmarrelml, fldStr.std_str());
 						jelmarrelmll.addConsumeElement(jelmarrelml);
@@ -404,7 +404,7 @@ CjvxConsoleHost_be_drivehost::show_dropzone(const oneDrivehostCommand& dh_comman
 						JVX_CREATE_CONNECTION_DROPZONE_ICON_NAME(jelmarrelml, fldStr.std_str());
 						jelmarrelmll.addConsumeElement(jelmarrelml);
 
-						IjvxInputConnector* iconc = icon->reference_icon();
+						AYF::IjvxInputConnector* iconc = icon->reference_icon();
 						if (iconc && (iconc->available_to_connect_icon() == JVX_NO_ERROR))
 						{
 							JVX_CREATE_CONNECTION_DROPZONE_ICON_AVAIL(jelmarrelml, JVX_INDICATE_TRUE_SHORT);
@@ -462,7 +462,7 @@ CjvxConsoleHost_be_drivehost::show_dropzone(const oneDrivehostCommand& dh_comman
 						ocon->descriptor_connector(&fldStr);
 						JVX_CREATE_CONNECTION_DROPZONE_OCON_NAME(jelmarrelml, fldStr.std_str());
 						jelmarrelmll.addConsumeElement(jelmarrelml);
-						IjvxOutputConnector* oconc = ocon->reference_ocon();
+						AYF::IjvxOutputConnector* oconc = ocon->reference_ocon();
 						if (oconc && (oconc->available_to_connect_ocon() == JVX_NO_ERROR))
 						{
 							JVX_CREATE_CONNECTION_DROPZONE_OCON_AVAIL(jelmarrelml, JVX_INDICATE_TRUE_SHORT);

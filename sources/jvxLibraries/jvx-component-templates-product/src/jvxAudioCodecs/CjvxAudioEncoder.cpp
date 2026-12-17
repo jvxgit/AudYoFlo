@@ -9,8 +9,8 @@ CjvxAudioEncoder::CjvxAudioEncoder(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_AUDIO_ENCODER);
 	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxAudioEncoder*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
-	_common_set.theInterfaceFactory = static_cast<IjvxInterfaceFactory*>(this);	
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
+	_common_set.theInterfaceFactory = static_cast<AYF::IjvxInterfaceFactory*>(this);	
 }
 
 CjvxAudioEncoder::~CjvxAudioEncoder()
@@ -24,7 +24,7 @@ CjvxAudioEncoder::activate()
 	jvxErrorType res = CjvxObject::_activate();
 	if (res == JVX_NO_ERROR)
 	{
-		JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<IjvxObject*>(this), "default", NULL, _common_set.theModuleName);
+		JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<AYF::IjvxObject*>(this), "default", NULL, _common_set.theModuleName);
 
 		// Set the codec parameters based on the properties
 		// Default: accept JVX_DATAFORMAT_DATA with JVX_DATAFORMAT_GROUP_AUDIO_PCM_DEINTERLEAVED
@@ -119,7 +119,7 @@ CjvxAudioEncoder::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	res = neg_input._negotiate_connect_icon(_common_set_icon.theData_in,
-		static_cast<IjvxObject*>(this),
+		static_cast<AYF::IjvxObject*>(this),
 		_common_set_io_common.descriptor.c_str()
 		JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	if (res == JVX_NO_ERROR)
@@ -161,7 +161,7 @@ CjvxAudioEncoder::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHandle* 
 					// Here, we need to refresh all connection parameters.
 					// We do take a shortcut here and do not run the negotiation					
 					res = neg_input._negotiate_connect_icon(_common_set_icon.theData_in,
-						static_cast<IjvxObject*>(this),
+						static_cast<AYF::IjvxObject*>(this),
 						_common_set_io_common.descriptor.c_str()
 						JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 					if (res == JVX_NO_ERROR)

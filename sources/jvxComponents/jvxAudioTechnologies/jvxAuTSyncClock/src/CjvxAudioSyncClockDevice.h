@@ -6,9 +6,9 @@
 
 class CjvxAudioSyncClockTechnology;
 
-class CjvxAudioSyncClockDevice : public CjvxAudioDevice, public IjvxConfigurationDone,
+class CjvxAudioSyncClockDevice : public AYF::CjvxAudioDevice, public AYF::IjvxConfigurationDone,
 #ifndef JVX_SYNCED_CLOCK_WINDOWS
-	public IjvxThreads_report,
+	public AYF::IjvxThreads_report,
 #endif
 	public genSyncClock_device
 {
@@ -45,7 +45,7 @@ private:
 	// jvxTick tStampAbsolute;
 
 #ifndef JVX_SYNCED_CLOCK_WINDOWS
-	refComp<IjvxThreads> threads;
+	refComp<AYF::IjvxThreads> threads;
 #else
 	MMRESULT timerId = 0;
 #endif
@@ -116,7 +116,7 @@ public:
 
 
 #define JVX_INTERFACE_SUPPORT_CONFIGURATION_DONE
-#define JVX_INTERFACE_SUPPORT_BASE_CLASS CjvxAudioDevice
+#define JVX_INTERFACE_SUPPORT_BASE_CLASS AYF::CjvxAudioDevice
 
 #include "codeFragments/simplify/jvxHiddenInterface_simplify.h"
 

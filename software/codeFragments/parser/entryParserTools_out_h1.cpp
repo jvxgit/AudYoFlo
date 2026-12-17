@@ -314,8 +314,8 @@ main(int argc, char** argv)
 
 
 
-	IjvxObject* theObject = NULL;
-	IjvxConfigProcessor* theReader = NULL;
+	AYF::IjvxObject* theObject = NULL;
+	AYF::IjvxConfigProcessor* theReader = NULL;
 	jvxErrorType res = jvxTconfigProcessor_init(&theObject);
 	jvxComponentIdentification tp = JVX_COMPONENT_UNKNOWN;
 

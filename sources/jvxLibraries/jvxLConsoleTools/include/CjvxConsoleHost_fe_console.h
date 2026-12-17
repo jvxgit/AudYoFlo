@@ -9,7 +9,7 @@
 
 #define JVX_NUMBER_CTRLC_EXIT 6
 
-class CjvxConsoleHost_fe_console: public IjvxEventLoop_frontend_ctrl
+class CjvxConsoleHost_fe_console: public AYF::IjvxEventLoop_frontend_ctrl
 {
 	typedef struct
 	{
@@ -17,7 +17,7 @@ class CjvxConsoleHost_fe_console: public IjvxEventLoop_frontend_ctrl
 		jvxSize selector;
 	} oneAllocatedField;
 
-	IjvxEventLoopObject* evLop;
+	AYF::IjvxEventLoopObject* evLop;
 	jvxOnePriBackendAndState linkedPriBackend;
 	std::list<jvxOneBackendAndState> linkedSecBackends;
 
@@ -40,30 +40,30 @@ private:
 	jvxState theState;
 	jvxBool printAllRequestsOutput;
 	jvxBool wantsRestart;
-	CjvxCommandLine commLine;
+	AYF::CjvxCommandLine commLine;
 	jvxSize ctrlccounter;
 public:
 
 	CjvxConsoleHost_fe_console();
 	~CjvxConsoleHost_fe_console();
 
-	// Interface IjvxEventLoop_frontend_ctrl
-	// void set_reference(IjvxEventLoopObject* eventLoop, IjvxEventLoop_backend* theBackend);
-	virtual jvxErrorType JVX_CALLINGCONVENTION add_reference_event_loop(IjvxEventLoopObject* eventLoop)override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION clear_reference_event_loop(IjvxEventLoopObject* eventLoop)override;
+	// Interface AYF::IjvxEventLoop_frontend_ctrl
+	// void set_reference(AYF::IjvxEventLoopObject* eventLoop, AYF::IjvxEventLoop_backend* theBackend);
+	virtual jvxErrorType JVX_CALLINGCONVENTION add_reference_event_loop(AYF::IjvxEventLoopObject* eventLoop)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION clear_reference_event_loop(AYF::IjvxEventLoopObject* eventLoop)override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION set_pri_reference_event_backend(IjvxEventLoop_backend_ctrl* theBackend)override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION clear_pri_reference_event_backend(IjvxEventLoop_backend_ctrl* theBackend)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION set_pri_reference_event_backend(AYF::IjvxEventLoop_backend_ctrl* theBackend)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION clear_pri_reference_event_backend(AYF::IjvxEventLoop_backend_ctrl* theBackend)override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION add_sec_reference_event_backend(IjvxEventLoop_backend* theBackend)override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION clear_sec_reference_event_backend(IjvxEventLoop_backend* theBackend)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION add_sec_reference_event_backend(AYF::IjvxEventLoop_backend* theBackend)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION clear_sec_reference_event_backend(AYF::IjvxEventLoop_backend* theBackend)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION returns_from_start(jvxBool* doesReturn)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION start(int argc, char* argv[])override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION stop()override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION wants_restart(jvxBool *)override;
 
-	// Interface IjvxEventLoop_frontend
+	// Interface AYF::IjvxEventLoop_frontend
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_process_event(TjvxEventLoopElement* theQueueElement)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_cancel_event(TjvxEventLoopElement* theQueueElement)override;
@@ -74,8 +74,8 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_assign_output(TjvxEventLoopElement* theQueueElement, jvxErrorType sucOperation, jvxHandle* priv) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_special_event(TjvxEventLoopElement* theQueueElement, jvxHandle* priv) override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_register_fe_commandline(IjvxCommandLine* comLine)override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_readout_fe_commandline(IjvxCommandLine* comLine)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_register_fe_commandline(AYF::IjvxCommandLine* comLine)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_readout_fe_commandline(AYF::IjvxCommandLine* comLine)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_want_to_shutdown_ext(jvxBool restart) override;
 
@@ -83,7 +83,7 @@ public:
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION trigger_sync(jvxFrontendTriggerType tp, jvxHandle* load, jvxBool blockedRun) override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION request_if_command_forward(IjvxReportSystemForward** fwdCalls) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION request_if_command_forward(AYF::IjvxReportSystemForward** fwdCalls) override;
 
 	jvxErrorType cleanup(
 		jvxSize message_id,

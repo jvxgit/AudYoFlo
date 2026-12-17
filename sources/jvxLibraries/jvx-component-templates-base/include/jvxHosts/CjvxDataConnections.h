@@ -21,6 +21,8 @@
 // ========================================================================================================
 // ========================================================================================================
 
+namespace AYF {
+
 class CjvxDataConnections
 {
 	friend class CjvxDataConnectionsCommon;
@@ -34,17 +36,17 @@ protected:
 	public:
 		std::map<jvxSize, oneEntrySomething<CjvxDataConnectionsProcess> > connections_process;
 		std::map<jvxSize, oneEntrySomething<CjvxDataConnectionsGroup> > connections_group;
-		std::map<IjvxConnectorFactory*, oneEntrySomething<IjvxConnectorFactory> > connection_factories;
-		std::map<IjvxConnectionMasterFactory*, oneEntrySomething<IjvxConnectionMasterFactory> > connection_master_factories;
+		std::map<AYF::IjvxConnectorFactory*, oneEntrySomething<AYF::IjvxConnectorFactory> > connection_factories;
+		std::map<AYF::IjvxConnectionMasterFactory*, oneEntrySomething<AYF::IjvxConnectionMasterFactory> > connection_master_factories;
 		std::map<jvxSize, oneEntrySomething<CjvxDataConnectionRule> > connection_rules;
 		jvxSize unique_id = JVX_SIZE_UNSELECTED;
-		IjvxHiddenInterface* theHost = nullptr;
-		IjvxReport* theReport = nullptr;
+		AYF::IjvxHiddenInterface* theHost = nullptr;
+		AYF::IjvxReport* theReport = nullptr;
 		// IjvxDataConnection_report* connReport = nullptr;
 	} _common_set_data_connection;
 	
 	std::string unique_descriptor;
-	IjvxDataConnections_checkready* checkReadyRef = nullptr;
+	AYF::IjvxDataConnections_checkready* checkReadyRef = nullptr;
 
 	// ================================================================
 	class _pending_test_requests
@@ -67,7 +69,7 @@ public:
 	
 	~CjvxDataConnections();
 	
-	void _set_system_refs(IjvxHiddenInterface* theHostRef, IjvxReport* theReportArg);
+	void _set_system_refs(AYF::IjvxHiddenInterface* theHostRef, AYF::IjvxReport* theReportArg);
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION _unique_descriptor(jvxApiString* str);
 
@@ -75,19 +77,19 @@ public:
 	// virtual jvxErrorType JVX_CALLINGCONVENTION _set_reference_report(IjvxDataConnection_report* hdlArg);
 	virtual jvxErrorType JVX_CALLINGCONVENTION _remove_all_connection();
 
-	jvxErrorType _uid_for_reference(IjvxDataConnectionCommon* ref, jvxSize* uid, jvxBool* isProcess);
+	jvxErrorType _uid_for_reference(AYF::IjvxDataConnectionCommon* ref, jvxSize* uid, jvxBool* isProcess);
 
 	// =============================================================================================================
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION _uid_for_reference(IjvxDataConnectionProcess* ref, jvxSize* uid);
+	virtual jvxErrorType JVX_CALLINGCONVENTION _uid_for_reference(AYF::IjvxDataConnectionProcess* ref, jvxSize* uid);
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION _number_connections_process(jvxSize* num);
 	
-	virtual jvxErrorType JVX_CALLINGCONVENTION _reference_connection_process(jvxSize idx, IjvxDataConnectionProcess** theProc);
+	virtual jvxErrorType JVX_CALLINGCONVENTION _reference_connection_process(jvxSize idx, AYF::IjvxDataConnectionProcess** theProc);
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION _reference_connection_process_uid(jvxSize uid, IjvxDataConnectionProcess** theProc);
+	virtual jvxErrorType JVX_CALLINGCONVENTION _reference_connection_process_uid(jvxSize uid, AYF::IjvxDataConnectionProcess** theProc);
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION _return_reference_connection_process(IjvxDataConnectionProcess* theProc);
+	virtual jvxErrorType JVX_CALLINGCONVENTION _return_reference_connection_process(AYF::IjvxDataConnectionProcess* theProc);
 	
 	virtual jvxErrorType JVX_CALLINGCONVENTION _create_connection_process(
 		const char* nm,
@@ -100,21 +102,21 @@ public:
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION _remove_connection_process(jvxSize unique_id);
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION _set_ready_handler(IjvxDataConnections_checkready* ptr);
+	virtual jvxErrorType JVX_CALLINGCONVENTION _set_ready_handler(AYF::IjvxDataConnections_checkready* ptr);
 	virtual jvxErrorType JVX_CALLINGCONVENTION _ready_for_start(jvxApiString* reason_if_not);
 	virtual jvxErrorType JVX_CALLINGCONVENTION _ready_for_start(jvxSize uId, jvxApiString* reason_if_not);
 
 	// ========================================================================================
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION _uid_for_reference(IjvxDataConnectionGroup* ref, jvxSize* uid);
+	virtual jvxErrorType JVX_CALLINGCONVENTION _uid_for_reference(AYF::IjvxDataConnectionGroup* ref, jvxSize* uid);
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION _number_connections_group(jvxSize* num);
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION _reference_connection_group(jvxSize idx, IjvxDataConnectionGroup** connected);
+	virtual jvxErrorType JVX_CALLINGCONVENTION _reference_connection_group(jvxSize idx, AYF::IjvxDataConnectionGroup** connected);
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION _reference_connection_group_uid(jvxSize uid, IjvxDataConnectionGroup** theProc);
+	virtual jvxErrorType JVX_CALLINGCONVENTION _reference_connection_group_uid(jvxSize uid, AYF::IjvxDataConnectionGroup** theProc);
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION _return_reference_connection_group(IjvxDataConnectionGroup* connected);
+	virtual jvxErrorType JVX_CALLINGCONVENTION _return_reference_connection_group(AYF::IjvxDataConnectionGroup* connected);
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION _create_connection_group(
 		const char* nm, 
@@ -126,31 +128,31 @@ public:
 
 	// ========================================================================================
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION _register_connection_factory(IjvxConnectorFactory* theFac);
+	virtual jvxErrorType JVX_CALLINGCONVENTION _register_connection_factory(AYF::IjvxConnectorFactory* theFac);
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION _unregister_connection_factory(IjvxConnectorFactory* theFac);
+	virtual jvxErrorType JVX_CALLINGCONVENTION _unregister_connection_factory(AYF::IjvxConnectorFactory* theFac);
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION _number_connection_factories(jvxSize* num);
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION _reference_connection_factory(jvxSize idx, IjvxConnectorFactory** theFac, jvxSize* unique_id);
+	virtual jvxErrorType JVX_CALLINGCONVENTION _reference_connection_factory(jvxSize idx, AYF::IjvxConnectorFactory** theFac, jvxSize* unique_id);
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION _reference_connection_factory_uid(jvxSize unique_id, IjvxConnectorFactory** theFac);
+	virtual jvxErrorType JVX_CALLINGCONVENTION _reference_connection_factory_uid(jvxSize unique_id, AYF::IjvxConnectorFactory** theFac);
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION _return_reference_connection_factory(IjvxConnectorFactory* theFac);
+	virtual jvxErrorType JVX_CALLINGCONVENTION _return_reference_connection_factory(AYF::IjvxConnectorFactory* theFac);
 
 	// ========================================================================================
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION _register_connection_master_factory(IjvxConnectionMasterFactory* theFac);
+	virtual jvxErrorType JVX_CALLINGCONVENTION _register_connection_master_factory(AYF::IjvxConnectionMasterFactory* theFac);
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION _unregister_connection_master_factory(IjvxConnectionMasterFactory* theFac);
+	virtual jvxErrorType JVX_CALLINGCONVENTION _unregister_connection_master_factory(AYF::IjvxConnectionMasterFactory* theFac);
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION _number_connection_master_factories(jvxSize* num);
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION _reference_connection_master_factory(jvxSize idx, IjvxConnectionMasterFactory** theFac, jvxSize* unique_id);
+	virtual jvxErrorType JVX_CALLINGCONVENTION _reference_connection_master_factory(jvxSize idx, AYF::IjvxConnectionMasterFactory** theFac, jvxSize* unique_id);
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION _reference_connection_master_factory_uid(jvxSize unique_id, IjvxConnectionMasterFactory** theFac);
+	virtual jvxErrorType JVX_CALLINGCONVENTION _reference_connection_master_factory_uid(jvxSize unique_id, AYF::IjvxConnectionMasterFactory** theFac);
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION _return_reference_connection_master_factory(IjvxConnectionMasterFactory* theFac);
+	virtual jvxErrorType JVX_CALLINGCONVENTION _return_reference_connection_master_factory(AYF::IjvxConnectionMasterFactory* theFac);
 	
 	// ============================================================================
 
@@ -158,18 +160,18 @@ public:
 		jvxSize* num);
 		
 	virtual jvxErrorType JVX_CALLINGCONVENTION _reference_connection_rule(
-		jvxSize idx, IjvxDataConnectionRule** rule_on_return);
+		jvxSize idx, AYF::IjvxDataConnectionRule** rule_on_return);
 
 	
 	virtual jvxErrorType JVX_CALLINGCONVENTION _reference_connection_rule_uid(
 		jvxSize uId, 
-		IjvxDataConnectionRule** rule_on_return);
+		AYF::IjvxDataConnectionRule** rule_on_return);
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION _uid_for_reference(
-		IjvxDataConnectionRule* ref, jvxSize* uid) ;
+		AYF::IjvxDataConnectionRule* ref, jvxSize* uid) ;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION _return_reference_connection_rule(
-		IjvxDataConnectionRule* rule_to_return);
+		AYF::IjvxDataConnectionRule* rule_to_return);
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION _create_connection_rule(
 		const char* rule_name, 
@@ -185,16 +187,18 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION _trigger_process_test_all(jvxSize* numTested);
 
 	// =============================================================================================
-	jvxErrorType _try_auto_connect(IjvxDataConnections* allConnections, IjvxHost* theHost);
+	jvxErrorType _try_auto_connect(AYF::IjvxDataConnections* allConnections, AYF::IjvxHost* theHost);
 
 	jvxErrorType get_configuration_dataproc(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* theWriter, jvxConfigData* sectionWhereToAddAllSubsections);
+		AYF::IjvxConfigProcessor* theWriter, jvxConfigData* sectionWhereToAddAllSubsections);
 
 	jvxErrorType get_configuration_dataproc_rules(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* theWriter, jvxConfigData* sectionWhereToAddAllSubsections);
+		AYF::IjvxConfigProcessor* theWriter, jvxConfigData* sectionWhereToAddAllSubsections);
 
-	jvxErrorType remove_connections_involved_factories(IjvxConnectorFactory* rem_this, 
-		IjvxConnectionMasterFactory* and_this);
+	jvxErrorType remove_connections_involved_factories(AYF::IjvxConnectorFactory* rem_this, 
+		AYF::IjvxConnectionMasterFactory* and_this);
 };
 
+
+} // namespace AYF
 #endif

@@ -22,9 +22,9 @@ protected:
 	struct
 	{
 		std::string description;
-		IjvxHost* theHostRef;
-		CjvxRealtimeViewer* theRef;
-		IjvxReport* report;
+		AYF::IjvxHost* theHostRef;
+		AYF::CjvxRealtimeViewer* theRef;
+		AYF::IjvxReport* report;
 
 		jvxSize sectionId;
 		jvxSize groupId;
@@ -33,7 +33,7 @@ protected:
 	} references;
 
 public:
-	realtimeViewer_base(std::string description, IjvxHost* theHostRef, CjvxRealtimeViewer* theRef, IjvxReport* report)
+	realtimeViewer_base(std::string description, AYF::IjvxHost* theHostRef, AYF::CjvxRealtimeViewer* theRef, AYF::IjvxReport* report)
 	{
 		references.description = description;
 		references.theHostRef = theHostRef;

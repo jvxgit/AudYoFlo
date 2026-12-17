@@ -11,13 +11,15 @@
 // Important: Put this header INTO the name space, otherwise, we get name clashes
 #include "pcg_CjvxAudioNode_pcg.h"
 
+namespace AYF {
+
 class CjvxAudioNodeBase : 
-	public IjvxNode, public CjvxObject,
-	public IjvxProperties, public CjvxProperties,
-	public IjvxSequencerControl, public CjvxSequencerControl,
-	public IjvxConnectorFactory, public CjvxConnectorFactory,
-	public IjvxInputConnector, public IjvxOutputConnector, public CjvxInputOutputConnector,
-	public IjvxConfiguration, public CjvxAudioNode_genpcg
+	public AYF::IjvxNode, public CjvxObject,
+	public AYF::IjvxProperties, public CjvxProperties,
+	public AYF::IjvxSequencerControl, public CjvxSequencerControl,
+	public AYF::IjvxConnectorFactory, public CjvxConnectorFactory,
+	public AYF::IjvxInputConnector, public AYF::IjvxOutputConnector, public CjvxInputOutputConnector,
+	public AYF::IjvxConfiguration, public CjvxAudioNode_genpcg
 {
 protected:
 	jvxCommonSetNodeParams _common_set_node_params_1io;
@@ -54,17 +56,17 @@ public:
 #include "codeFragments/simplify/jvxSystemStatus_simplify.h"
 
 	// ===================================================================================================
-	// Interface IjvxConfiguration
+	// Interface AYF::IjvxConfiguration
 	// ===================================================================================================
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan, 
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename,
 		jvxInt32 lineno)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan, 
-		IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)override;
+		AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	// ===================================================================================================
 	// Interface 
@@ -107,4 +109,6 @@ jvxErrorType classname::transfer_backward_ocon(jvxLinkDataTransferType tp, jvxHa
 } \
 void classname::update_interfaces() 
 
+
+} // namespace AYF
 #endif

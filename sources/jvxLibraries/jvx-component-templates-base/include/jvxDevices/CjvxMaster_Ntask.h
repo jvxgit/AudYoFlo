@@ -6,6 +6,8 @@
 #include "common/CjvxConnectionMaster.h"
 #include "jvxNodes/CjvxInputOutputConnector_Ntask.h"
 
+namespace AYF {
+
 class CjvxMasterNtask;
 
 JVX_INTERFACE CjvxMasterNtask_report
@@ -40,7 +42,7 @@ public:
 class CjvxOutputConnectorNtask;
 class CjvxInputConnectorNtask;
 
-class CjvxMasterNtask: public IjvxConnectionMaster, public CjvxConnectionMaster
+class CjvxMasterNtask: public AYF::IjvxConnectionMaster, public CjvxConnectionMaster
 {
 public:
 
@@ -53,7 +55,7 @@ public:
 	} _common_set_ld_master_ntask;
 
 public:
-	CjvxMasterNtask(jvxSize ctxId, const char* descr, IjvxConnectionMasterFactory* par,
+	CjvxMasterNtask(jvxSize ctxId, const char* descr, AYF::IjvxConnectionMasterFactory* par,
 		CjvxMasterNtask_report* report, CjvxObject* objRef);
 	
 	~CjvxMasterNtask();
@@ -93,4 +95,6 @@ public:
 	jvxErrorType unlink_master();
 };
 
+
+} // namespace AYF
 #endif

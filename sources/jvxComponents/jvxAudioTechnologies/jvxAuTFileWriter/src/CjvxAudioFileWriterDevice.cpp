@@ -5,15 +5,15 @@
 
 
 CjvxAudioFileWriterDevice::CjvxAudioFileWriterDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-		CjvxAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+		AYF::CjvxAudioDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDevice*>(this));
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxDevice*>(this));
 	_common_set_audio_device.formats.push_back(JVX_DATAFORMAT_BYTE);
 	
 	_common_set_properties.moduleReference = _common_set.theModuleName;
 	//_config.reportMissedCallbacks = false;
 
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 }
 
 
@@ -62,7 +62,7 @@ CjvxAudioFileWriterDevice::init_parameters(
 		}
 	}
 
-	_common_set_min.theOwner = static_cast<IjvxObject*>(parentTech);
+	_common_set_min.theOwner = static_cast<AYF::IjvxObject*>(parentTech);
 	return res;
 }
 
@@ -87,9 +87,9 @@ CjvxAudioFileWriterDevice::get_last_error()
 // =============================================================================
 
 jvxErrorType
-CjvxAudioFileWriterDevice::select(IjvxObject* owner)
+CjvxAudioFileWriterDevice::select(AYF::IjvxObject* owner)
 {
-	jvxErrorType res = CjvxAudioDevice::select(owner);
+	jvxErrorType res = AYF::CjvxAudioDevice::select(owner);
 	if (res == JVX_NO_ERROR)
 	{		
 			
@@ -101,7 +101,7 @@ CjvxAudioFileWriterDevice::select(IjvxObject* owner)
 jvxErrorType
 CjvxAudioFileWriterDevice::unselect()
 {
-	jvxErrorType res = CjvxAudioDevice::unselect();
+	jvxErrorType res = AYF::CjvxAudioDevice::unselect();
 	if (res == JVX_NO_ERROR)
 	{
 	}
@@ -111,14 +111,14 @@ CjvxAudioFileWriterDevice::unselect()
 jvxErrorType
 CjvxAudioFileWriterDevice::activate()
 {
-	jvxErrorType res = CjvxAudioDevice::activate();
+	jvxErrorType res = AYF::CjvxAudioDevice::activate();
 	if (res == JVX_NO_ERROR)
 	{
 		genFileWriter_device::init_all();
 		genFileWriter_device::allocate_all();
-		genFileWriter_device::register_all(static_cast<CjvxProperties*>(this));
+		genFileWriter_device::register_all(static_cast<AYF::CjvxProperties*>(this));
 		genFileWriter_device::register_callbacks(
-			static_cast<CjvxProperties*>(this),
+			static_cast<AYF::CjvxProperties*>(this),
 			set_fixed, set_wav_parameters,
 			reinterpret_cast<jvxHandle*>(this),			
 			nullptr);
@@ -128,9 +128,9 @@ CjvxAudioFileWriterDevice::activate()
 		if (!config_compact.empty())
 		{
 			jvxComponentIdentification tp = JVX_COMPONENT_CONFIG_PROCESSOR;
-			refComp<IjvxConfigProcessor> cfg;
+			refComp<AYF::IjvxConfigProcessor> cfg;
 			tp.slotid = JVX_SIZE_SLOT_OFF_SYSTEM;
-			cfg = reqRefTool<IjvxConfigProcessor>(_common_set.theToolsHost, JVX_COMPONENT_CONFIG_PROCESSOR);
+			cfg = reqRefTool<AYF::IjvxConfigProcessor>(_common_set.theToolsHost, JVX_COMPONENT_CONFIG_PROCESSOR);
 			if (cfg.cpPtr)
 			{
 				jvxErrorType resL = cfg.cpPtr->parseTextField(config_compact.c_str(), "STORED", 0);
@@ -148,7 +148,7 @@ CjvxAudioFileWriterDevice::activate()
 						cfg.cpPtr->removeHandle(datSec);
 					}
 				}
-				retRefTool<IjvxConfigProcessor>(_common_set.theToolsHost, cfg, JVX_COMPONENT_CONFIG_PROCESSOR);
+				retRefTool<AYF::IjvxConfigProcessor>(_common_set.theToolsHost, cfg, JVX_COMPONENT_CONFIG_PROCESSOR);
 			}
 		}
     }
@@ -162,11 +162,11 @@ CjvxAudioFileWriterDevice::deactivate()
 	if (res == JVX_NO_ERROR)
 	{
 		genFileWriter_device::unregister_callbacks(
-			static_cast<CjvxProperties*>(this),
+			static_cast<AYF::CjvxProperties*>(this),
 			nullptr);
-		genFileWriter_device::unregister_all(static_cast<CjvxProperties*>(this));
+		genFileWriter_device::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 		genFileWriter_device::deallocate_all();
-		res = CjvxAudioDevice::deactivate();
+		res = AYF::CjvxAudioDevice::deactivate();
 
 
 	}
@@ -199,7 +199,7 @@ this->updateDependentVariables_lock(-1, JVX_PROPERTY_CATEGORY_PREDEFINED, true);
 jvxErrorType
 CjvxAudioFileWriterDevice::prepare()
 {
-	jvxErrorType res = CjvxAudioDevice::prepare();
+	jvxErrorType res = AYF::CjvxAudioDevice::prepare();
 
 	if (res == JVX_NO_ERROR)
 	{        		
@@ -211,7 +211,7 @@ CjvxAudioFileWriterDevice::prepare()
 jvxErrorType
 CjvxAudioFileWriterDevice::postprocess()
 {
-	jvxErrorType res = CjvxAudioDevice::postprocess();
+	jvxErrorType res = AYF::CjvxAudioDevice::postprocess();
 	jvxSize numNotDeallocated = 0;
 	jvxErrorType resL;
 	if (res == JVX_NO_ERROR)
@@ -223,14 +223,14 @@ CjvxAudioFileWriterDevice::postprocess()
 // ===============================================================================
 
 jvxErrorType
-CjvxAudioFileWriterDevice::put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+CjvxAudioFileWriterDevice::put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	std::vector<std::string> warnings;
 
 	// Read all parameters for base class
-	CjvxAudioDevice::put_configuration(callConf, processor, sectionToContainAllSubsectionsForMe, filename, lineno);
+	AYF::CjvxAudioDevice::put_configuration(callConf, processor, sectionToContainAllSubsectionsForMe, filename, lineno);
 
 	if (this->_common_set_min.theState == JVX_STATE_ACTIVE)
 	{
@@ -240,10 +240,10 @@ CjvxAudioFileWriterDevice::put_configuration(jvxCallManagerConfiguration* callCo
 }
 
 jvxErrorType
-CjvxAudioFileWriterDevice::get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+CjvxAudioFileWriterDevice::get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	// Write all parameters from base class
-    CjvxAudioDevice::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
+    AYF::CjvxAudioDevice::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
 
 	return (JVX_NO_ERROR);
 }
@@ -251,10 +251,10 @@ CjvxAudioFileWriterDevice::get_configuration(jvxCallManagerConfiguration* callCo
 jvxErrorType 
 CjvxAudioFileWriterDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	jvxErrorType res =  CjvxAudioDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	jvxErrorType res =  AYF::CjvxAudioDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	if (res == JVX_ERROR_REQUEST_CALL_AGAIN)
 	{
-		res = CjvxAudioDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+		res = AYF::CjvxAudioDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 	}
 	return res;
 }
@@ -681,7 +681,7 @@ CjvxAudioFileWriterDevice::set_property(jvxCallManagerProperties& callGate,
 	const jvx::propertyAddress::IjvxPropertyAddress& ident,
 	const jvx::propertyDetail::CjvxTranferDetail& trans)
 {
-	return CjvxAudioDevice::set_property(callGate,
+	return AYF::CjvxAudioDevice::set_property(callGate,
 		rawPtr, ident, trans);	
 }
 

@@ -28,11 +28,11 @@ jvxLibHost::number_devices_selected_technology(jvxComponentIdentification cpTp, 
 	jvxErrorType res = JVX_ERROR_INVALID_SETTING;
 	if (involvedHost.hHost)
 	{
-		IjvxObject* theObj = nullptr;
+		AYF::IjvxObject* theObj = nullptr;
 		res = involvedHost.hHost->request_object_selected_component(cpTp, &theObj);
 		if ((res == JVX_NO_ERROR) && theObj)
 		{
-			IjvxTechnology* tech = castFromObject<IjvxTechnology>(theObj);
+			AYF::IjvxTechnology* tech = castFromObject<AYF::IjvxTechnology>(theObj);
 			if (tech)
 			{
 				res = tech->number_devices(num);
@@ -49,11 +49,11 @@ jvxLibHost::desciptor_device_selected_technology(jvxComponentIdentification cpTp
 	jvxErrorType res = JVX_ERROR_INVALID_SETTING;
 	if (involvedHost.hHost)
 	{
-		IjvxObject* theObj = nullptr;
+		AYF::IjvxObject* theObj = nullptr;
 		res = involvedHost.hHost->request_object_selected_component(cpTp, &theObj);
 		if ((res == JVX_NO_ERROR) && theObj)
 		{
-			IjvxTechnology* tech = castFromObject<IjvxTechnology>(theObj);
+			AYF::IjvxTechnology* tech = castFromObject<AYF::IjvxTechnology>(theObj);
 			if (tech)
 			{
 				res = tech->descriptor_device(idx, descror);
@@ -70,11 +70,11 @@ jvxLibHost::desciption_device_selected_technology(jvxComponentIdentification cpT
 	jvxErrorType res = JVX_ERROR_INVALID_SETTING;
 	if (involvedHost.hHost)
 	{
-		IjvxObject* theObj = nullptr;
+		AYF::IjvxObject* theObj = nullptr;
 		res = involvedHost.hHost->request_object_selected_component(cpTp, &theObj);
 		if ((res == JVX_NO_ERROR) && theObj)
 		{
-			IjvxTechnology* tech = castFromObject<IjvxTechnology>(theObj);
+			AYF::IjvxTechnology* tech = castFromObject<AYF::IjvxTechnology>(theObj);
 			if (tech)
 			{
 				res = tech->description_device(idx, description);
@@ -91,11 +91,11 @@ jvxLibHost::capability_device_selected_technology(jvxComponentIdentification cpT
 	jvxErrorType res = JVX_ERROR_INVALID_SETTING;
 	if (involvedHost.hHost)
 	{
-		IjvxObject* theObj = nullptr;
+		AYF::IjvxObject* theObj = nullptr;
 		res = involvedHost.hHost->request_object_selected_component(cpTp, &theObj);
 		if ((res == JVX_NO_ERROR) && theObj)
 		{
-			IjvxTechnology* tech = castFromObject<IjvxTechnology>(theObj);
+			AYF::IjvxTechnology* tech = castFromObject<AYF::IjvxTechnology>(theObj);
 			if (tech)
 			{
 				res = tech->capabilities_device(idx, caps);
@@ -116,11 +116,11 @@ jvxLibHost::state_device_selected_technology(jvxComponentIdentification cpTp, jv
 	jvxErrorType res = JVX_ERROR_INVALID_SETTING;
 	if (involvedHost.hHost)
 	{
-		IjvxObject* theObj = nullptr;
+		AYF::IjvxObject* theObj = nullptr;
 		res = involvedHost.hHost->request_object_selected_component(cpTp, &theObj);
 		if ((res == JVX_NO_ERROR) && theObj)
 		{
-			IjvxTechnology* tech = castFromObject<IjvxTechnology>(theObj);
+			AYF::IjvxTechnology* tech = castFromObject<AYF::IjvxTechnology>(theObj);
 			if (tech)
 			{
 				res = tech->status_device(idx, stat);
@@ -139,7 +139,7 @@ jvxLibHost::descriptor_component_system(jvxComponentIdentification cpTp, jvxSize
 	jvxErrorType res = JVX_ERROR_INVALID_SETTING;
 	if (involvedHost.hHost)
 	{
-		IjvxObject* theObj = nullptr;
+		AYF::IjvxObject* theObj = nullptr;
 		res = involvedHost.hHost->descriptor_component_system(cpTp, idx, descror);
 	}
 	return res;
@@ -151,7 +151,7 @@ jvxLibHost::description_component_system(jvxComponentIdentification cpTp, jvxSiz
 	jvxErrorType res = JVX_ERROR_INVALID_SETTING;
 	if (involvedHost.hHost)
 	{
-		IjvxObject* theObj = nullptr;
+		AYF::IjvxObject* theObj = nullptr;
 		res = involvedHost.hHost->description_component_system(cpTp, idx, description);
 	}
 	return res;
@@ -163,7 +163,7 @@ jvxLibHost::selection_component(const jvxComponentIdentification& cpTp, jvxSize*
 	jvxErrorType res = JVX_ERROR_INVALID_SETTING;
 	if (involvedHost.hHost)
 	{
-		IjvxObject* theObj = nullptr;
+		AYF::IjvxObject* theObj = nullptr;
 		res = involvedHost.hHost->selection_component(cpTp, idx);
 	}
 	return res;
@@ -175,7 +175,7 @@ jvxLibHost::number_slots_component_system(const jvxComponentIdentification& cpTp
 	jvxErrorType res = JVX_ERROR_INVALID_SETTING;
 	if (involvedHost.hHost)
 	{
-		IjvxObject* theObj = nullptr;
+		AYF::IjvxObject* theObj = nullptr;
 		res = involvedHost.hHost->number_slots_component_system(cpTp, szSlots, szSubslots, nullptr, nullptr);
 	}
 	return res;
@@ -191,15 +191,15 @@ jvxLibHost::connectors_selected_component(jvxComponentIdentification cpTp, jvxCo
 	jvxErrorType res = JVX_ERROR_INVALID_SETTING;
 	if (involvedHost.hHost)
 	{
-		IjvxObject* theObj = nullptr;
+		AYF::IjvxObject* theObj = nullptr;
 		res = involvedHost.hHost->request_object_selected_component(cpTp, &theObj);
 		if ((res == JVX_NO_ERROR) && theObj)
 		{
-			IjvxConnectorFactory* conFac = reqInterfaceObj<IjvxConnectorFactory>(theObj);
+			AYF::IjvxConnectorFactory* conFac = reqInterfaceObj<AYF::IjvxConnectorFactory>(theObj);
 			if (conFac)
 			{
 				if(out) *out = jvx::helper::create_factoryConnectorList(conFac, isInput, sel);
-				retInterfaceObj<IjvxConnectorFactory>(theObj, conFac);
+				retInterfaceObj<AYF::IjvxConnectorFactory>(theObj, conFac);
 			}
 			else
 			{
@@ -218,15 +218,15 @@ jvxLibHost::number_input_connectors_selected_component(jvxComponentIdentificatio
 	jvxErrorType res = JVX_ERROR_INVALID_SETTING;
 	if (involvedHost.hHost)
 	{
-		IjvxObject* theObj = nullptr;
+		AYF::IjvxObject* theObj = nullptr;
 		res = involvedHost.hHost->request_object_selected_component(cpTp, &theObj);
 		if ((res == JVX_NO_ERROR) && theObj)
 		{
-			IjvxConnectorFactory* conFac = reqInterfaceObj<IjvxConnectorFactory>(theObj);
+			AYF::IjvxConnectorFactory* conFac = reqInterfaceObj<AYF::IjvxConnectorFactory>(theObj);
 			if (conFac)
 			{
 				res = conFac->number_input_connectors(num);
-				retInterfaceObj<IjvxConnectorFactory>(theObj, conFac);
+				retInterfaceObj<AYF::IjvxConnectorFactory>(theObj, conFac);
 			}
 			else
 			{
@@ -244,15 +244,15 @@ jvxLibHost::number_output_connectors_selected_component(jvxComponentIdentificati
 	jvxErrorType res = JVX_ERROR_INVALID_SETTING;
 	if (involvedHost.hHost)
 	{
-		IjvxObject* theObj = nullptr;
+		AYF::IjvxObject* theObj = nullptr;
 		res = involvedHost.hHost->request_object_selected_component(cpTp, &theObj);
 		if ((res == JVX_NO_ERROR) && theObj)
 		{
-			IjvxConnectorFactory* conFac = reqInterfaceObj<IjvxConnectorFactory>(theObj);
+			AYF::IjvxConnectorFactory* conFac = reqInterfaceObj<AYF::IjvxConnectorFactory>(theObj);
 			if (conFac)
 			{
 				res = conFac->number_output_connectors(num);
-				retInterfaceObj<IjvxConnectorFactory>(theObj, conFac);
+				retInterfaceObj<AYF::IjvxConnectorFactory>(theObj, conFac);
 			}
 			else
 			{
@@ -270,21 +270,21 @@ jvxLibHost::descriptor_input_connector_selected_component(jvxComponentIdentifica
 	jvxErrorType res = JVX_ERROR_INVALID_SETTING;
 	if (involvedHost.hHost)
 	{
-		IjvxObject* theObj = nullptr;
+		AYF::IjvxObject* theObj = nullptr;
 		res = involvedHost.hHost->request_object_selected_component(cpTp, &theObj);
 		if ((res == JVX_NO_ERROR) && theObj)
 		{
-			IjvxConnectorFactory* conFac = reqInterfaceObj<IjvxConnectorFactory>(theObj);
+			AYF::IjvxConnectorFactory* conFac = reqInterfaceObj<AYF::IjvxConnectorFactory>(theObj);
 			if (conFac)
 			{
-				IjvxInputConnectorSelect* icS = nullptr;
+				AYF::IjvxInputConnectorSelect* icS = nullptr;
 				res = conFac->reference_input_connector(idx, &icS);
 				if ((res == JVX_NO_ERROR) && icS)
 				{
 					res = icS->descriptor_connector(descror);
 					conFac->return_reference_input_connector(icS);
 				}
-				retInterfaceObj<IjvxConnectorFactory>(theObj, conFac);
+				retInterfaceObj<AYF::IjvxConnectorFactory>(theObj, conFac);
 			}
 			else
 			{
@@ -302,21 +302,21 @@ jvxLibHost::descriptor_output_connector_selected_component(jvxComponentIdentific
 	jvxErrorType res = JVX_ERROR_INVALID_SETTING;
 	if (involvedHost.hHost)
 	{
-		IjvxObject* theObj = nullptr;
+		AYF::IjvxObject* theObj = nullptr;
 		res = involvedHost.hHost->request_object_selected_component(cpTp, &theObj);
 		if ((res == JVX_NO_ERROR) && theObj)
 		{
-			IjvxConnectorFactory* conFac = reqInterfaceObj<IjvxConnectorFactory>(theObj);
+			AYF::IjvxConnectorFactory* conFac = reqInterfaceObj<AYF::IjvxConnectorFactory>(theObj);
 			if (conFac)
 			{
-				IjvxOutputConnectorSelect* ocS = nullptr;
+				AYF::IjvxOutputConnectorSelect* ocS = nullptr;
 				res = conFac->reference_output_connector(idx, &ocS);
 				if ((res == JVX_NO_ERROR) && ocS)
 				{
 					res = ocS->descriptor_connector(descror);
 					conFac->return_reference_output_connector(ocS);
 				}
-				retInterfaceObj<IjvxConnectorFactory>(theObj, conFac);
+				retInterfaceObj<AYF::IjvxConnectorFactory>(theObj, conFac);
 			}
 			else
 			{
@@ -334,18 +334,18 @@ jvxLibHost::connection_params_input_connector_selected_component(jvxComponentIde
 	jvxErrorType res = JVX_ERROR_INVALID_SETTING;
 	if (involvedHost.hHost)
 	{
-		IjvxObject* theObj = nullptr;
+		AYF::IjvxObject* theObj = nullptr;
 		res = involvedHost.hHost->request_object_selected_component(cpTp, &theObj);
 		if ((res == JVX_NO_ERROR) && theObj)
 		{
-			IjvxConnectorFactory* conFac = reqInterfaceObj<IjvxConnectorFactory>(theObj);
+			AYF::IjvxConnectorFactory* conFac = reqInterfaceObj<AYF::IjvxConnectorFactory>(theObj);
 			if (conFac)
 			{
-				IjvxInputConnectorSelect* icS = nullptr;
+				AYF::IjvxInputConnectorSelect* icS = nullptr;
 				res = conFac->reference_input_connector(idx, &icS);
 				if ((res == JVX_NO_ERROR) && icS)
 				{
-					IjvxInputConnector* ic = icS->reference_icon();
+					AYF::IjvxInputConnector* ic = icS->reference_icon();
 					if (ic)
 					{
 						res = ic->read_connect_parameters_icon(params);
@@ -356,7 +356,7 @@ jvxLibHost::connection_params_input_connector_selected_component(jvxComponentIde
 					}
 					conFac->return_reference_input_connector(icS);
 				}
-				retInterfaceObj<IjvxConnectorFactory>(theObj, conFac);
+				retInterfaceObj<AYF::IjvxConnectorFactory>(theObj, conFac);
 			}
 			else
 			{
@@ -374,18 +374,18 @@ jvxLibHost::connection_params_output_connector_selected_component(jvxComponentId
 	jvxErrorType res = JVX_ERROR_INVALID_SETTING;
 	if (involvedHost.hHost)
 	{
-		IjvxObject* theObj = nullptr;
+		AYF::IjvxObject* theObj = nullptr;
 		res = involvedHost.hHost->request_object_selected_component(cpTp, &theObj);
 		if ((res == JVX_NO_ERROR) && theObj)
 		{
-			IjvxConnectorFactory* conFac = reqInterfaceObj<IjvxConnectorFactory>(theObj);
+			AYF::IjvxConnectorFactory* conFac = reqInterfaceObj<AYF::IjvxConnectorFactory>(theObj);
 			if (conFac)
 			{
-				IjvxOutputConnectorSelect* ocS = nullptr;
+				AYF::IjvxOutputConnectorSelect* ocS = nullptr;
 				res = conFac->reference_output_connector(idx, &ocS);
 				if ((res == JVX_NO_ERROR) && ocS)
 				{
-					IjvxOutputConnector* oc = ocS->reference_ocon();
+					AYF::IjvxOutputConnector* oc = ocS->reference_ocon();
 					if (oc)
 					{
 						res = oc->read_connect_parameters_ocon(params);
@@ -396,7 +396,7 @@ jvxLibHost::connection_params_output_connector_selected_component(jvxComponentId
 					}
 					conFac->return_reference_output_connector(ocS);
 				}
-				retInterfaceObj<IjvxConnectorFactory>(theObj, conFac);
+				retInterfaceObj<AYF::IjvxConnectorFactory>(theObj, conFac);
 			}
 			else
 			{

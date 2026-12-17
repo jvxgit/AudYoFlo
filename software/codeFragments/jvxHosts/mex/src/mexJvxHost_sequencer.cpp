@@ -59,7 +59,7 @@ jvxErrorType
 	jvxErrorType res = JVX_NO_ERROR;
 	std::string internalErrorMessage = ERROR_MESSAGE_REPORT("jvxJvxHost::add_sequence");
 	jvxState theState = JVX_STATE_NONE;
-	IjvxSequencer* theSequencer = NULL;
+	AYF::IjvxSequencer* theSequencer = NULL;
 
 	if(involvedComponents.theHost.hFHost)
 	{
@@ -176,7 +176,7 @@ mexJvxHost::mark_sequence_default(int nlhs, mxArray* plhs[], int nrhs, const mxA
 	jvxErrorType res = JVX_NO_ERROR;
 	std::string internalErrorMessage = ERROR_MESSAGE_REPORT("jvxJvxHost::add_sequence");
 	jvxState theState = JVX_STATE_NONE;
-	IjvxSequencer* theSequencer = NULL;
+	AYF::IjvxSequencer* theSequencer = NULL;
 	jvxSize num = 0;
 	if (involvedComponents.theHost.hFHost)
 	{
@@ -306,7 +306,7 @@ jvxErrorType
 	jvxErrorType res = JVX_NO_ERROR;
 	std::string internalErrorMessage = ERROR_MESSAGE_REPORT("jvxJvxHost::add_sequence");
 	jvxState theState = JVX_STATE_NONE;
-	IjvxSequencer* theSequencer = NULL;
+	AYF::IjvxSequencer* theSequencer = NULL;
 
 	if(involvedComponents.theHost.hFHost)
 	{
@@ -424,7 +424,7 @@ jvxErrorType
 	jvxErrorType res = JVX_NO_ERROR;
 	std::string internalErrorMessage = ERROR_MESSAGE_REPORT("jvxJvxHost::add_sequence");
 	jvxState theState = JVX_STATE_NONE;
-	IjvxSequencer* theSequencer = NULL;
+	AYF::IjvxSequencer* theSequencer = NULL;
 
 	if(involvedComponents.theHost.hFHost)
 	{
@@ -508,7 +508,7 @@ jvxErrorType
 	jvxErrorType res = JVX_NO_ERROR;
 	std::string internalErrorMessage = ERROR_MESSAGE_REPORT("jvxJvxHost::add_sequence");
 	jvxState theState = JVX_STATE_NONE;
-	IjvxSequencer* theSequencer = NULL;
+	AYF::IjvxSequencer* theSequencer = NULL;
 	std::string nm;
 	jvxCBitField assoc_mode = JVX_SEQUENCER_MODE_ALL;
 
@@ -817,7 +817,7 @@ jvxErrorType
 	jvxErrorType res = JVX_NO_ERROR;
 	std::string internalErrorMessage = ERROR_MESSAGE_REPORT("jvxJvxHost::add_sequence");
 	jvxState theState = JVX_STATE_NONE;
-	IjvxSequencer* theSequencer = NULL;
+	AYF::IjvxSequencer* theSequencer = NULL;
 	jvxCBitField assoc_mode = JVX_SEQUENCER_MODE_ALL;
 
 	if(involvedComponents.theHost.hFHost)
@@ -1066,7 +1066,7 @@ jvxErrorType
 	jvxErrorType res = JVX_NO_ERROR;
 	std::string internalErrorMessage = ERROR_MESSAGE_REPORT("jvxJvxHost::add_sequence");
 	jvxState theState = JVX_STATE_NONE;
-	IjvxSequencer* theSequencer = NULL;
+	AYF::IjvxSequencer* theSequencer = NULL;
 
 	if(involvedComponents.theHost.hFHost)
 	{
@@ -1220,7 +1220,7 @@ jvxErrorType
 	jvxErrorType res = JVX_NO_ERROR;
 	std::string internalErrorMessage = ERROR_MESSAGE_REPORT("jvxJvxHost::add_sequence");
 	jvxState theState = JVX_STATE_NONE;
-	IjvxSequencer* theSequencer = NULL;
+	AYF::IjvxSequencer* theSequencer = NULL;
 
 	if(involvedComponents.theHost.hFHost)
 	{
@@ -1379,7 +1379,7 @@ jvxErrorType
 	jvxErrorType res = JVX_NO_ERROR;
 	std::string internalErrorMessage = ERROR_MESSAGE_REPORT("jvxJvxHost::add_sequence");
 	jvxState theState = JVX_STATE_NONE;
-	IjvxSequencer* theSequencer = NULL;
+	AYF::IjvxSequencer* theSequencer = NULL;
 
 	if(involvedComponents.theHost.hFHost)
 	{
@@ -1507,7 +1507,7 @@ jvxErrorType
 	jvxErrorType res = JVX_NO_ERROR;
 	std::string internalErrorMessage = ERROR_MESSAGE_REPORT("jvxJvxHost::start_process_sequence");
 	jvxState theState = JVX_STATE_NONE;
-	IjvxSequencer* theSequencer = NULL;
+	AYF::IjvxSequencer* theSequencer = NULL;
 
 	if(involvedComponents.theHost.hFHost)
 	{
@@ -1546,7 +1546,7 @@ jvxErrorType
 
 				if(theSequencer)
 				{
-					jvxErrorType res = theSequencer->run_process(static_cast<IjvxSequencer_report*>(this), eventMask, granStateReport);
+					jvxErrorType res = theSequencer->run_process(static_cast<AYF::IjvxSequencer_report*>(this), eventMask, granStateReport);
 
 					involvedComponents.theHost.hFHost->return_hidden_interface(JVX_INTERFACE_SEQUENCER, reinterpret_cast<jvxHandle*>(theSequencer));
 
@@ -1633,7 +1633,7 @@ jvxErrorType
 	jvxErrorType res = JVX_NO_ERROR;
 	std::string internalErrorMessage = ERROR_MESSAGE_REPORT("jvxJvxHost::trigger_stop_process");
 	jvxState theState = JVX_STATE_NONE;
-	IjvxSequencer* theSequencer = NULL;
+	AYF::IjvxSequencer* theSequencer = NULL;
 
 	if(involvedComponents.theHost.hFHost)
 	{
@@ -1716,7 +1716,7 @@ mexJvxHost::trigger_stop_sequence(int nlhs, mxArray* plhs[], int nrhs, const mxA
 	jvxErrorType res = JVX_NO_ERROR;
 	std::string internalErrorMessage = ERROR_MESSAGE_REPORT(__FUNCTION__);
 	jvxState theState = JVX_STATE_NONE;
-	IjvxSequencer* theSequencer = NULL;
+	AYF::IjvxSequencer* theSequencer = NULL;
 
 	if (involvedComponents.theHost.hFHost)
 	{
@@ -1799,7 +1799,7 @@ mexJvxHost::wait_completion_process(int nlhs, mxArray* plhs[], int nrhs, const m
 	jvxErrorType res = JVX_NO_ERROR;
 	std::string internalErrorMessage = ERROR_MESSAGE_REPORT("jvxJvxHost::wait_complete_process");
 	jvxState theState = JVX_STATE_NONE;
-	IjvxSequencer* theSequencer = NULL;
+	AYF::IjvxSequencer* theSequencer = NULL;
 
 	if(involvedComponents.theHost.hFHost)
 	{
@@ -1910,7 +1910,7 @@ jvxErrorType
 	jvxErrorType res = JVX_NO_ERROR;
 	std::string internalErrorMessage = ERROR_MESSAGE_REPORT("jvxJvxHost::status_process_sequence");
 	jvxState theState = JVX_STATE_NONE;
-	IjvxSequencer* theSequencer = NULL;
+	AYF::IjvxSequencer* theSequencer = NULL;
 
 	if(involvedComponents.theHost.hFHost)
 	{
@@ -2003,7 +2003,7 @@ jvxErrorType
 	jvxErrorType res = JVX_NO_ERROR;
 	std::string internalErrorMessage = ERROR_MESSAGE_REPORT("jvxBdxHost::trigger_external_process");
 	jvxState theState = JVX_STATE_NONE;
-	IjvxSequencer* theSequencer = NULL;
+	AYF::IjvxSequencer* theSequencer = NULL;
 	jvxSequencerElementType last_step_type = JVX_SEQUENCER_TYPE_COMMAND_NONE;
 
 	if(involvedComponents.theHost.hFHost)
@@ -2121,7 +2121,7 @@ jvxErrorType
 	jvxErrorType res = JVX_NO_ERROR;
 	std::string internalErrorMessage = ERROR_MESSAGE_REPORT("jvxJvxHost::trigger_external_process");
 	jvxState theState = JVX_STATE_NONE;
-	IjvxSequencer* theSequencer = NULL;
+	AYF::IjvxSequencer* theSequencer = NULL;
 
 	if(involvedComponents.theHost.hFHost)
 	{

@@ -2,12 +2,10 @@
 
 #define TIMEOUT_THREAD 3000
 
-#ifdef JVX_PROJECT_NAMESPACE
-namespace JVX_PROJECT_NAMESPACE
-{
-#endif
 
 #define strsize 32
+namespace AYF {
+
 static char str[strsize] = { 0 };
 #define JVX_DARWIN_VERBOSE
 #define JVX_TIMEOUT_EREIGNIS_GET_MS 200
@@ -32,7 +30,7 @@ CjvxNBareTaskDevice::~CjvxNBareTaskDevice()
 
 jvxErrorType
 CjvxNBareTaskDevice::put_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 				    jvxHandle* sectionToContainAllSubsectionsForMe, 
 				    const char* filename, jvxInt32 lineno)
 {
@@ -50,7 +48,7 @@ CjvxNBareTaskDevice::put_configuration(jvxCallManagerConfiguration* callConf,
 
 jvxErrorType
 CjvxNBareTaskDevice::get_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 					jvxHandle* sectionWhereToAddAllSubsections)
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -63,7 +61,7 @@ CjvxNBareTaskDevice::get_configuration(jvxCallManagerConfiguration* callConf,
 
 jvxErrorType
 CjvxNBareTaskDevice::test_connect_ocon_ntask(jvxLinkDataDescriptor* theData_out, jvxSize idTask,
-	IjvxInputConnector* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
+	AYF::IjvxInputConnector* refto JVX_CONNECTION_FEEDBACK_TYPE_A(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	if (refto)
@@ -118,7 +116,6 @@ CjvxNBareTaskDevice::process_buffers_ocon_ntask(jvxSize idTask, jvxSize mt_mask,
 
 // ======================================================================================================
 
-#ifdef JVX_PROJECT_NAMESPACE
-}
-#endif
+} // namespace AYF
+
 

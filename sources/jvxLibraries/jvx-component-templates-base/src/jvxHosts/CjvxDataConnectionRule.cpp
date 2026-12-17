@@ -1,6 +1,8 @@
 #include "jvxHosts/CjvxDataConnectionRule.h"
 #include <sstream>
 
+namespace AYF {
+
 CjvxDataConnectionRule::CjvxDataConnectionRule(jvxDataConnectionRuleParameters* params, jvxSize id_category)
 {
 	reset_master();
@@ -220,10 +222,10 @@ CjvxDataConnectionRule::status(jvxSize* numMatched)
 
 jvxErrorType
 CjvxDataConnectionRule::try_connect_direct(
-	IjvxDataConnections* allConnections, 
-	IjvxHost* theHost, 
+	AYF::IjvxDataConnections* allConnections, 
+	AYF::IjvxHost* theHost, 
 	jvxBool* connection_established, 
-	IjvxReport* rep, 
+	AYF::IjvxReport* rep, 
 	jvxSize* proc_id,
 	jvxBool* report_automation,
 	jvxSize ruleId)
@@ -231,14 +233,14 @@ CjvxDataConnectionRule::try_connect_direct(
 	jvxSize i, j, k, l, m, n;
 	jvxErrorType resL = JVX_NO_ERROR;
 
-	IjvxConnectionMasterFactory* theMF = NULL;
-	IjvxConnectionMaster* theCM = NULL;
+	AYF::IjvxConnectionMasterFactory* theMF = NULL;
+	AYF::IjvxConnectionMaster* theCM = NULL;
 
 	jvxSize uIdMF = JVX_SIZE_UNSELECTED;
-	IjvxConnectionMaster* theM = NULL;
-	IjvxConnectorFactory* theConnFac = NULL;
+	AYF::IjvxConnectionMaster* theM = NULL;
+	AYF::IjvxConnectorFactory* theConnFac = NULL;
 
-	IjvxConnectorFactory* theCF = NULL;
+	AYF::IjvxConnectorFactory* theCF = NULL;
 	jvxSize uIdCF = JVX_SIZE_UNSELECTED;
 
 	jvxSize checkFailed = false;
@@ -329,7 +331,7 @@ CjvxDataConnectionRule::try_connect_direct(
 						}
 						if (jvx_compareStringsWildcard(theMaster.sel_expression_macon, strCM.std_str()))
 						{
-							IjvxDataConnectionProcess* proc = NULL;
+							AYF::IjvxDataConnectionProcess* proc = NULL;
 							theCM->associated_process(&proc);
 
 							if (proc == NULL)
@@ -387,7 +389,7 @@ CjvxDataConnectionRule::try_connect_direct(
 											 * OLD CODE::
 											if (JVX_CHECK_SIZE_SELECTED(catId))
 											{
-												IjvxDataConnectionProcess* proc = nullptr;
+												AYF::IjvxDataConnectionProcess* proc = nullptr;
 												allConnections->reference_connection_process_uid(
 													*proc_id, &proc);
 												if (proc)
@@ -554,16 +556,16 @@ CjvxDataConnectionRule::try_connect_direct(
 };
 
 jvxBool
-CjvxDataConnectionRule::_try_auto_connect_bridge_part(IjvxDataConnections* allConnections, CjvxConnectionDescription& theNewConnection, IjvxHost* theHost, IjvxReport* rep)
+CjvxDataConnectionRule::_try_auto_connect_bridge_part(AYF::IjvxDataConnections* allConnections, CjvxConnectionDescription& theNewConnection, AYF::IjvxHost* theHost, AYF::IjvxReport* rep)
 {
 	jvxSize i, j, k, l, m, n;
 	jvxErrorType resL = JVX_NO_ERROR;
 	jvxSize numCF = 0;
 	jvxApiString strCF_F;
-	IjvxConnectorFactory* theCF_F = NULL;
+	AYF::IjvxConnectorFactory* theCF_F = NULL;
 
 	jvxSize numOC_F = 0;
-	IjvxOutputConnectorSelect* theOcon_F = NULL;
+	AYF::IjvxOutputConnectorSelect* theOcon_F = NULL;
 	jvxApiString strOc_F;
 
 	jvxComponentIdentification ptTp_F;
@@ -735,8 +737,8 @@ CjvxDataConnectionRule::_try_auto_connect_bridge_part(IjvxDataConnections* allCo
 									}
 									if (jvx_compareStringsWildcard(elmB->conn_from.sel_expression_macon, strOc_F.std_str()))
 									{
-										IjvxDataConnectionCommon* ref = NULL;
-										IjvxOutputConnector* ocon = theOcon_F->reference_ocon();
+										AYF::IjvxDataConnectionCommon* ref = NULL;
+										AYF::IjvxOutputConnector* ocon = theOcon_F->reference_ocon();
 										if (ocon)
 										{
 											if (ocon->available_to_connect_ocon() == JVX_NO_ERROR)
@@ -876,21 +878,21 @@ CjvxDataConnectionRule::_try_auto_connect_bridge_part(IjvxDataConnections* allCo
 }
 
 jvxBool
-CjvxDataConnectionRule::_try_auto_connect_bridge_part_finalize(IjvxDataConnections* allConnections,
+CjvxDataConnectionRule::_try_auto_connect_bridge_part_finalize(AYF::IjvxDataConnections* allConnections,
 	CjvxConnectionDescription& theNewConnection, 
-	IjvxHost* theHost,
+	AYF::IjvxHost* theHost,
 	std::list<idAndBridge>::iterator& elmB,
-	CjvxDescriptBridge& theBridge, IjvxReport* rep)
+	CjvxDescriptBridge& theBridge, AYF::IjvxReport* rep)
 {
 	jvxSize m,n;
 	jvxBool bridgeCreated = false;
 	jvxSize numCF = 0;
 	jvxErrorType resL = JVX_NO_ERROR;
 	jvxApiString strCF_T;
-	IjvxConnectorFactory* theCF_T = NULL;
+	AYF::IjvxConnectorFactory* theCF_T = NULL;
 
 	jvxSize numIC_T = 0;
-	IjvxInputConnectorSelect* theIcon_T = NULL;
+	AYF::IjvxInputConnectorSelect* theIcon_T = NULL;
 	jvxApiString strIc_T;
 	jvxComponentIdentification ptTp_T;
 	jvxComponentIdentification tpCompare;
@@ -983,8 +985,8 @@ CjvxDataConnectionRule::_try_auto_connect_bridge_part_finalize(IjvxDataConnectio
 							if (jvx_compareStringsWildcard(elmB->conn_to.sel_expression_macon,
 								strIc_T.std_str()))
 							{
-								IjvxDataConnectionCommon* ref = NULL;
-								IjvxInputConnector* icon = theIcon_T->reference_icon();
+								AYF::IjvxDataConnectionCommon* ref = NULL;
+								AYF::IjvxInputConnector* icon = theIcon_T->reference_icon();
 								if (icon && (icon->available_to_connect_icon() == JVX_NO_ERROR))
 								{
 									theBridge.to.connector_name = strIc_T.std_str();
@@ -1052,7 +1054,7 @@ CjvxDataConnectionRule::_try_auto_connect_bridge_part_finalize(IjvxDataConnectio
 	return bridgeCreated;
 }
 /*
-jvxErrorType _try_auto_disconnect(IjvxDataConnections* allConnections, IjvxConnectorFactory* rem_this, IjvxConnectionMasterFactory* and_this)
+jvxErrorType _try_auto_disconnect(AYF::IjvxDataConnections* allConnections, AYF::IjvxConnectorFactory* rem_this, AYF::IjvxConnectionMasterFactory* and_this)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxBool runitagain = true;
@@ -1109,7 +1111,7 @@ jvxErrorType _try_auto_disconnect(IjvxDataConnections* allConnections, IjvxConne
 };
 */
 
-jvxErrorType cleanup_containers(IjvxDataConnections* allConnections, oneStartedConnection& theContainer)
+jvxErrorType cleanup_containers(AYF::IjvxDataConnections* allConnections, oneStartedConnection& theContainer)
 {
 	jvxErrorType resL = JVX_NO_ERROR;
 	assert(0);
@@ -1121,10 +1123,10 @@ jvxErrorType cleanup_containers(IjvxDataConnections* allConnections, oneStartedC
 // + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + + 
 
 jvxErrorType
-CjvxDataConnectionRule::get_master_factory(IjvxDataConnections* allConnections, IjvxConnectionMasterFactory** theMF,
+CjvxDataConnectionRule::get_master_factory(AYF::IjvxDataConnections* allConnections, AYF::IjvxConnectionMasterFactory** theMF,
 	jvxSize* uIdMF, jvxComponentIdentification& idTarget)
 {
-	IjvxConnectionMasterFactory* theFactory = NULL;
+	AYF::IjvxConnectionMasterFactory* theFactory = NULL;
 	jvxSize numMF = 0;
 	jvxSize i;
 	jvxComponentIdentification tpId;
@@ -1172,7 +1174,7 @@ CjvxDataConnectionRule::get_master_factory(IjvxDataConnections* allConnections, 
 }
 
 jvxErrorType
-CjvxDataConnectionRule::release_master_factory(IjvxDataConnections* allConnections, IjvxConnectionMasterFactory* theMF)
+CjvxDataConnectionRule::release_master_factory(AYF::IjvxDataConnections* allConnections, AYF::IjvxConnectionMasterFactory* theMF)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	assert(allConnections);
@@ -1187,10 +1189,10 @@ CjvxDataConnectionRule::release_master_factory(IjvxDataConnections* allConnectio
 // + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + + 
 
 jvxErrorType
-CjvxDataConnectionRule::get_connector_factory(IjvxDataConnections* allConnections, IjvxConnectorFactory** theCF,
+CjvxDataConnectionRule::get_connector_factory(AYF::IjvxDataConnections* allConnections, AYF::IjvxConnectorFactory** theCF,
 	jvxSize* uIdCF, jvxComponentIdentification& idTarget)
 {
-	IjvxConnectorFactory* theFactory = NULL;
+	AYF::IjvxConnectorFactory* theFactory = NULL;
 	jvxSize numCF = 0;
 	jvxSize i;
 	jvxComponentIdentification tpId;
@@ -1238,7 +1240,7 @@ CjvxDataConnectionRule::get_connector_factory(IjvxDataConnections* allConnection
 }
 
 jvxErrorType
-CjvxDataConnectionRule::release_connector_factory(IjvxDataConnections* allConnections, IjvxConnectorFactory* theCF)
+CjvxDataConnectionRule::release_connector_factory(AYF::IjvxDataConnections* allConnections, AYF::IjvxConnectorFactory* theCF)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	assert(allConnections);
@@ -1253,11 +1255,11 @@ CjvxDataConnectionRule::release_connector_factory(IjvxDataConnections* allConnec
 // + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + + 
 
 jvxErrorType
-CjvxDataConnectionRule::get_master(IjvxConnectionMasterFactory* theFactory, IjvxConnectionMaster** theM, const std::string & expression)
+CjvxDataConnectionRule::get_master(AYF::IjvxConnectionMasterFactory* theFactory, AYF::IjvxConnectionMaster** theM, const std::string & expression)
 {
 	jvxSize numMI = 0;
 	jvxSize j;
-	IjvxConnectionMaster* theMaster = NULL;
+	AYF::IjvxConnectionMaster* theMaster = NULL;
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxBool isAvail = false;
 	jvxApiString strMI;
@@ -1294,7 +1296,7 @@ CjvxDataConnectionRule::get_master(IjvxConnectionMasterFactory* theFactory, Ijvx
 }
 
 jvxErrorType
-CjvxDataConnectionRule::release_master(IjvxConnectionMasterFactory* theFactory, IjvxConnectionMaster* theM)
+CjvxDataConnectionRule::release_master(AYF::IjvxConnectionMasterFactory* theFactory, AYF::IjvxConnectionMaster* theM)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 
@@ -1311,7 +1313,7 @@ CjvxDataConnectionRule::release_master(IjvxConnectionMasterFactory* theFactory, 
 // + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + +  + + 
 
 jvxErrorType
-CjvxDataConnectionRule::get_configuration(IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section, jvxFlagTag flagtag)
+CjvxDataConnectionRule::get_configuration(AYF::IjvxConfigProcessor* theWriter, jvxConfigData* add_to_this_section, jvxFlagTag flagtag)
 {
 	jvxConfigData* datTmp = NULL;
 	jvxConfigData* datBridge = NULL;
@@ -1452,3 +1454,5 @@ CjvxDataConnectionRule::ready_for_start(jvxApiString* reason_if_not)
 	}
 	return JVX_NO_ERROR;
 }
+
+} // namespace AYF

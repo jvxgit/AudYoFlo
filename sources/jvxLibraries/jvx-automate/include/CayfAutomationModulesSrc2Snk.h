@@ -5,7 +5,7 @@
 #include "CayfAutomationModules.h"
 #include "CayfAutomationModuleHandler.h"
 
-class CjvxObjectLog;
+namespace AYF { class CjvxObjectLog; }
 
 namespace CayfAutomationModules
 {
@@ -132,12 +132,12 @@ namespace CayfAutomationModules
 		{
 		};
 
-		jvxErrorType activate(IjvxReport* report,
-			IjvxHost* host,
+		jvxErrorType activate(AYF::IjvxReport* report,
+			AYF::IjvxHost* host,
 			ayfAutoConnect_callbacks* cb,
 			jvxSize purpId,
 			const ayfConnectConfigSrc2Snk& cfg,
-			CjvxObjectLog* ptrLog = nullptr);
+			AYF::CjvxObjectLog* ptrLog = nullptr);
 		jvxErrorType deactivate();
 
 		/* Build the chain as follows:
@@ -163,7 +163,7 @@ namespace CayfAutomationModules
 		virtual void report_to_be_disconnected(jvxSize uidProcess, IayfEstablishedProcessesCommon* realizeChainPtr) {};
 
 		virtual void create_bridges(
-			IjvxDataConnectionRule* theDataConnectionDefRuleHdl, 
+			AYF::IjvxDataConnectionRule* theDataConnectionDefRuleHdl, 
 			jvxComponentIdentification tp_src,
 			jvxComponentIdentification tp_sink,
 			std::list<ayfConnectConfigCpEntryRuntime>& elm,
@@ -178,7 +178,7 @@ namespace CayfAutomationModules
 
 		void pre_run_chain_connect(
 			jvxComponentIdentification tp_reg,
-			IjvxDataConnections* con,
+			AYF::IjvxDataConnections* con,
 			IayfEstablishedProcessesCommon* sglElmPtr) override;
 
 		// Depending on the use-case, derive the sinks and sources
@@ -186,7 +186,7 @@ namespace CayfAutomationModules
 
 		virtual IayfEstablishedProcessesCommon* allocate_chain_realization() override;
 		virtual void deallocate_chain_realization(IayfEstablishedProcessesCommon* deallocMe) override;
-		virtual jvxErrorType pre_run_chain_prepare(IjvxObject* obj_dev, IayfEstablishedProcessesCommon* realizeChain) override;
+		virtual jvxErrorType pre_run_chain_prepare(AYF::IjvxObject* obj_dev, IayfEstablishedProcessesCommon* realizeChain) override;
 		virtual jvxErrorType post_run_chain_prepare(IayfEstablishedProcessesCommon* realizeChain) override;
 
 		virtual void report_connection_established(jvxSize proId, ayfEstablishedProcessType, IayfEstablishedProcessesCommon* realizeChainPtr) override;

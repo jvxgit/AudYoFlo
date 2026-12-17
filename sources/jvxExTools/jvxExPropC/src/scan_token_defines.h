@@ -180,7 +180,7 @@
 #define MACRO_TYPE_SIZE "jvxSize"
 #define MACRO_TYPE_HANDLE "jvxHandle*"
 #define MACRO_TYPE_CALLBACK "jvxCallbackPrivate*"
-#define MACRO_TYPE_PROPERTY_EXTENDER_INTERFACE "IjvxPropertyExtender*"
+#define MACRO_TYPE_PROPERTY_EXTENDER_INTERFACE "AYF::IjvxPropertyExtender*"
 
 #define MACRO_CALLBACKS "CALLBACKS"
 #define MACRO_CALLBACK_POSTHOOK "CALLBACK_POSTHOOK" // alias CALLBACK_SET_POSTHOOK
@@ -252,7 +252,7 @@
 #define NO "no"
 
 // Code generation
-#define EXTERNAL_CALL_HANDLE_TYPE "IjvxExternalCall"
+#define EXTERNAL_CALL_HANDLE_TYPE "AYF::IjvxExternalCall"
 #define INIT_EXTERNAL_CALL_HANDLE "initExternalCallhandler"
 #define TERMINATE_EXTERNAL_CALL_HANDLE "terminateExternalCallhandler"
 #define THE_EXTERNAL_CALL_HANDLER "theExtCallHandler"

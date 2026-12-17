@@ -1,12 +1,14 @@
 #include "jvxAudioTechnologies/CjvxAudioMasterDevice.h"
 
+namespace AYF {
+
 CjvxAudioMasterDevice::CjvxAudioMasterDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 	CjvxSimpleMasterDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
 {
 	_common_set.theComponentType.unselected(JVX_COMPONENT_AUDIO_DEVICE);
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxDevice*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
-	_common_set.theInterfaceFactory = static_cast<IjvxInterfaceFactory*>(this);
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxDevice*>(this));
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
+	_common_set.theInterfaceFactory = static_cast<AYF::IjvxInterfaceFactory*>(this);
 
 	last_user_interaction.last_selection_user_input_channels = JVX_SIZE_UNSELECTED;
 	last_user_interaction.last_selection_user_output_channels = JVX_SIZE_UNSELECTED;
@@ -103,7 +105,7 @@ JVX_PROPERTIES_FORWARD_C_CALLBACK_EXECUTE_FULL(CjvxAudioMasterDevice, base_param
 
 jvxErrorType
 CjvxAudioMasterDevice::put_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe,
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionToContainAllSubsectionsForMe,
 	const char* filename, jvxInt32 lineno)
 {
 	jvxErrorType res = JVX_NO_ERROR;
@@ -143,7 +145,7 @@ CjvxAudioMasterDevice::put_configuration(jvxCallManagerConfiguration* callConf,
 
 jvxErrorType
 CjvxAudioMasterDevice::get_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 
 	// Write all parameters from this class
@@ -253,7 +255,7 @@ CjvxAudioMasterDevice::test_chain_master(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
 	jvxErrorType res = JVX_NO_ERROR;	
 
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<IjvxObject*>(this));
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<AYF::IjvxObject*>(this));
 
 	// Prepare the component-to-component data parameters
 	
@@ -291,11 +293,11 @@ CjvxAudioMasterDevice::test_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxLinkDataDescriptor ld_con;
 	std::list<std::string> modProps;
-	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<IjvxObject*>(this),
+	JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_COMM_CONN(fdb, static_cast<AYF::IjvxObject*>(this),
 		_common_set_io_common.descriptor.c_str(), "Entering CjvxAudioMasterDevice default input connector");
 
 	res = neg_input._negotiate_connect_icon(_common_set_icon.theData_in,
-		static_cast<IjvxObject*>(this), _common_set.theDescriptor.c_str()
+		static_cast<AYF::IjvxObject*>(this), _common_set.theDescriptor.c_str()
 		JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	if(res == JVX_NO_ERROR)
 	{
@@ -448,16 +450,16 @@ CjvxAudioMasterDevice::transfer_forward_icon(jvxLinkDataTransferType tp, jvxHand
 void
 CjvxAudioMasterDevice::activate_connectors_master()
 {
-	JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<IjvxObject*>(this), "default",
-		static_cast<IjvxConnectionMaster*>(this), _common_set.theModuleName.c_str());
+	JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<AYF::IjvxObject*>(this), "default",
+		static_cast<AYF::IjvxConnectionMaster*>(this), _common_set.theModuleName.c_str());
 	JVX_ACTIVATE_DEFAULT_ONE_CONNECTOR_MASTER(static_cast<CjvxObject*>(this), "default");
 }
 
 void
 CjvxAudioMasterDevice::deactivate_connectors_master()
 {
-	JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<IjvxObject*>(this), "default",
-		static_cast<IjvxConnectionMaster*>(this), _common_set.theModuleName.c_str());
+	JVX_ACTIVATE_DEFAULT_ONE_IN_ONE_OUT_CONNECTORS(NULL, static_cast<AYF::IjvxObject*>(this), "default",
+		static_cast<AYF::IjvxConnectionMaster*>(this), _common_set.theModuleName.c_str());
 	JVX_ACTIVATE_DEFAULT_ONE_CONNECTOR_MASTER(static_cast<CjvxObject*>(this), "default");
 }
 
@@ -474,7 +476,7 @@ CjvxAudioMasterDevice::try_match_settings_backward_ocon(jvxLinkDataDescriptor* l
 
 	res = neg_output._negotiate_transfer_backward_ocon(ld_con,
 		&_common_set_ocon.theData_out,
-		static_cast<IjvxObject*>(this), &whatWasModified
+		static_cast<AYF::IjvxObject*>(this), &whatWasModified
 		JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 	if(res == JVX_NO_ERROR)
 	{
@@ -616,3 +618,5 @@ CjvxAudioMasterDevice::try_match_settings_backward_ocon(jvxLinkDataDescriptor* l
 	}
 	return res;
 }
+
+} // namespace AYF

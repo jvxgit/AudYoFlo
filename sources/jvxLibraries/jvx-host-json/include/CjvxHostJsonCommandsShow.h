@@ -8,9 +8,9 @@ class CjvxHostJsonCommandsShow: public CjvxHostJsonCommandsProperties, public Cj
 public:
 	CjvxHostJsonCommandsConfigShow config_show;
 protected:
-	IjvxHost*& hHost;
+	AYF::IjvxHost*& hHost;
 public:
-	CjvxHostJsonCommandsShow(IjvxHost*& hHostRefArg) : CjvxHostJsonCommandsProperties(config_show), hHost(hHostRefArg)
+	CjvxHostJsonCommandsShow(AYF::IjvxHost*& hHostRefArg) : CjvxHostJsonCommandsProperties(config_show), hHost(hHostRefArg)
 	{
 		
 	};
@@ -29,27 +29,27 @@ public:
 	jvxErrorType show_system_compact(const oneDrivehostCommand& dh_command, const std::vector<std::string>& args, jvxSize off, CjvxJsonElementList& jsec);
 	jvxErrorType show_sequencer(const oneDrivehostCommand& dh_command, const std::vector<std::string>& args, jvxSize off, CjvxJsonElementList& jelmlst);
 	jvxErrorType show_version(const oneDrivehostCommand& dh_command, const std::vector<std::string>& args, jvxSize off, CjvxJsonElementList& jsec);
-	jvxErrorType output_one_sequence(IjvxSequencer* sequencer, jvxSize i, jvxBool showRunQueue, jvxBool showLeaveQueue, jvxSize idSS, CjvxJsonElementList& lstelmr);
-	jvxErrorType output_one_step_sequence(IjvxSequencer* sequencer, jvxSize i, jvxSize j, jvxSequencerQueueType qTp, CjvxJsonElementList& fillme);
-	jvxErrorType output_one_process(IjvxDataConnections* connections, jvxSize idx, const std::string& specName, CjvxJsonElementList& lstelmr,
+	jvxErrorType output_one_sequence(AYF::IjvxSequencer* sequencer, jvxSize i, jvxBool showRunQueue, jvxBool showLeaveQueue, jvxSize idSS, CjvxJsonElementList& lstelmr);
+	jvxErrorType output_one_step_sequence(AYF::IjvxSequencer* sequencer, jvxSize i, jvxSize j, jvxSequencerQueueType qTp, CjvxJsonElementList& fillme);
+	jvxErrorType output_one_process(AYF::IjvxDataConnections* connections, jvxSize idx, const std::string& specName, CjvxJsonElementList& lstelmr,
 		std::string& errTxt, jvxDrivehostConnectionShow showmode);
-	jvxErrorType output_one_connection_rule(IjvxDataConnections* connections, jvxSize idx, const std::string& specName, CjvxJsonElementList& lstelmr,
+	jvxErrorType output_one_connection_rule(AYF::IjvxDataConnections* connections, jvxSize idx, const std::string& specName, CjvxJsonElementList& lstelmr,
 		std::string& errTxt);
 	
 	jvxErrorType output_connection_processes_core(
-		IjvxDataConnections* connections, CjvxJsonArray& jarr,
+		AYF::IjvxDataConnections* connections, CjvxJsonArray& jarr,
 		jvxDrivehostConnectionShow showmode = JVX_DRIVEHOST_CONNECTION_SHOW_NORMAL,
 		jvxBool arg2set = false, jvxSize specId = JVX_SIZE_UNSELECTED, 
 		const std::string& specName = "");
 
-	jvxErrorType output_one_process_details(IjvxDataConnectionProcess* oneProcess, CjvxJsonElement& lstelmr);
-	jvxErrorType output_process_iterator_path(IjvxConnectionIterator* itRet, CjvxJsonElementList& elmlp, const std::string& oconName, const std::string& iconName);
-	jvxErrorType output_one_rule_details(IjvxDataConnectionRule* oneRule, CjvxJsonElement& elmr);
+	jvxErrorType output_one_process_details(AYF::IjvxDataConnectionProcess* oneProcess, CjvxJsonElement& lstelmr);
+	jvxErrorType output_process_iterator_path(AYF::IjvxConnectionIterator* itRet, CjvxJsonElementList& elmlp, const std::string& oconName, const std::string& iconName);
+	jvxErrorType output_one_rule_details(AYF::IjvxDataConnectionRule* oneRule, CjvxJsonElement& elmr);
 	jvxErrorType output_sequencer_status(CjvxJsonElementList& jelmlst, jvxBool showRunQueue, jvxBool showLeaveQueue, jvxSize idS, jvxSize idSS);
 	jvxErrorType output_sequencer_queues(CjvxJsonElementList& jelmlst, jvxBool showRunQueue, jvxBool showLeaveQueue, jvxSize idS, jvxSize idSS);
 
 	jvxErrorType show_single_component(const oneDrivehostCommand& dh_command, const std::vector<std::string>& args, const std::string& addArg, jvxSize off, CjvxJsonElementList& jelmret);
-	jvxErrorType output_connectors_list(IjvxConnectorFactory* conFac, jvxBool isInput, jvxConnectorSelectType sel, CjvxJsonArray& jarr);
+	jvxErrorType output_connectors_list(AYF::IjvxConnectorFactory* conFac, jvxBool isInput, jvxConnectorSelectType sel, CjvxJsonArray& jarr);
 	jvxErrorType show_hosttype_handler(const oneDrivehostCommand& dh_command, const std::vector<std::string>& args, jvxSize off, CjvxJsonElementList& jelmret);
 	jvxErrorType show_config_line(const oneDrivehostCommand& dh_command, const std::vector<std::string>& args, jvxSize off, CjvxJsonElementList& jelmlstret);
 	jvxErrorType show_system(const oneDrivehostCommand& dh_command, const std::vector<std::string>& args, jvxSize off, CjvxJsonElementList& jsec);

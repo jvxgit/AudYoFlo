@@ -24,7 +24,7 @@ CjvxWebControlNodeWsEvent::CjvxWebControlNodeWsEvent(const std::string& argTxt, 
 	txt = argTxt;
 }
 
-CjvxWebControlNodeWsHandle::CjvxWebControlNodeWsHandle(IjvxWebServer* serv, jvxHandle* connArg)
+CjvxWebControlNodeWsHandle::CjvxWebControlNodeWsHandle(AYF::IjvxWebServer* serv, jvxHandle* connArg)
 {
 	wsOut = serv;
 	wsConn = connArg;
@@ -53,7 +53,7 @@ CjvxWebControlNodeWsHandle::clear_ws_container()
 {
 	if (subReport)
 	{
-		subReport->unregister_sub_report(static_cast<IjvxReportSystem*>(this));
+		subReport->unregister_sub_report(static_cast<AYF::IjvxReportSystem*>(this));
 	}
 	subReport = nullptr;
 	JVX_TERMINATE_MUTEX(safeAccessCommands);

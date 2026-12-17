@@ -25,11 +25,11 @@
 
 class uMainWindow:
 	public uMainWindow_specific, public Ui::MainWindow,
-	public IjvxReport, public IjvxReportOnConfig,
-	public IjvxQtSpecificWidget_report,
+	public AYF::IjvxReport, public AYF::IjvxReportOnConfig,
+	public AYF::IjvxQtSpecificWidget_report,
 	public IjvxQtSequencerWidget_report,
 	public IjvxMainWindowControl_connect,
-	public IjvxMainWindowController_report,
+	public AYF::IjvxMainWindowController_report,
 	public jvx_menu_host_bridge_components_report,
 	public CjvxHandleRequestCommands_callbacks,
 	public JVX_APPHOST_PRODUCT_CLASSNAME
@@ -65,12 +65,12 @@ private:
 		configureAudio* theAudioDialog;
 		additionalArgsWidget* theAudioArgs;
 
-		IjvxQtWidgetFrameDialog* theConnectionsFrame;
+		AYF::IjvxQtWidgetFrameDialog* theConnectionsFrame;
 		QDialog* theConnectionsFrameDialog;
 		IjvxQtConnectionWidget* theConnectionsWidget;
 		QWidget* theConnectionsQWidget;
 
-		IjvxQtWidgetFrameDialog* theSequencerFrame;
+		AYF::IjvxQtWidgetFrameDialog* theSequencerFrame;
 		QDialog* theSequencerFrameDialog;
 		IjvxQtSequencerWidget* theSequencerWidget;
 		QWidget* theSequencerQWidget;
@@ -80,8 +80,8 @@ private:
 	} subWidgets;
 
 
-	CjvxRealtimeViewer viewer_props;
-	CjvxRealtimeViewer viewer_plots;
+	AYF::CjvxRealtimeViewer viewer_props;
+	AYF::CjvxRealtimeViewer viewer_plots;
 
 	configureQtAudioHost_features theHostFeatures;
 
@@ -93,7 +93,7 @@ private:
 	jvxInt32 progress;
 	jvxTimeStampData tstamp;
 
-	CjvxCommandLine commLine;
+	AYF::CjvxCommandLine commLine;
 
 	CjvxMainWindowControl theControl;
 	CjvxQtEventLoop theEventLoop;
@@ -146,7 +146,7 @@ public:
 	/* = = = = = = = = = = = = = = = = = */
 	void postMessage_outThread(const char* txt, jvxReportPriority prio);
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_simple_text_message(const char* txt, jvxReportPriority prio) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_internals_have_changed(const jvxComponentIdentification&, IjvxObject*, jvxPropertyCategoryType cat, 
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_internals_have_changed(const jvxComponentIdentification&, AYF::IjvxObject*, jvxPropertyCategoryType cat, 
 		jvxSize propId , bool ctOnly, jvxSize offs, jvxSize num,
 		const jvxComponentIdentification&, jvxPropertyCallPurpose callpurp)override;
 	
@@ -157,9 +157,9 @@ public:
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION request_command(const CjvxReportCommandRequest& request)override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION interface_sub_report(IjvxSubReport** subReport) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION interface_sub_report(AYF::IjvxSubReport** subReport) override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_take_over_property(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_take_over_property(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 		jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent,
 		jvxPropertyCategoryType cat, jvxSize propId, const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose callpurp)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_os_specific(jvxSize commandId, void* context)override;
@@ -182,9 +182,9 @@ public:
 	*/
 
 	jvxErrorType rtv_get_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost, CjvxRealtimeViewer& theViewer, jvxRealtimeViewerType configurationType);
+		AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, AYF::IjvxHost* theHost, AYF::CjvxRealtimeViewer& theViewer, AYF::jvxRealtimeViewerType configurationType);
 	jvxErrorType rtv_put_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* theReader, jvxHandle* ir, IjvxHost* theHost, const char* fName, int lineno, std::vector<std::string>& warnings, CjvxRealtimeViewer& theViewer, jvxRealtimeViewerType configurationType);
+		AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, AYF::IjvxHost* theHost, const char* fName, int lineno, std::vector<std::string>& warnings, AYF::CjvxRealtimeViewer& theViewer, AYF::jvxRealtimeViewerType configurationType);
 
 	virtual void report_widget_closed(QWidget* theClosedWidget) override;
 	virtual void report_widget_specific(jvxSize id, jvxHandle* spec) override;
@@ -240,10 +240,10 @@ public:
 	virtual void report_text_output(const char* txt, jvxReportPriority prio, jvxHandle* context) override;
 	virtual void inform_config_read_start(const char* nmfile, jvxHandle* context) override;
 	virtual void inform_config_read_stop(jvxErrorType resRead, const char* nmFile, jvxHandle* context) override;
-	virtual void get_configuration_specific_ext(jvxCallManagerConfiguration* callConf, IjvxConfigurationExtender* ext) override;
-	virtual void get_configuration_specific(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* cfg, jvxConfigData* data) override;
-	virtual void put_configuration_specific(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* cfg, jvxConfigData* data, const char* fName) override;
-	void put_configuration_specific_ext(jvxCallManagerConfiguration* callConf, IjvxConfigurationExtender* ext) override;
+	virtual void get_configuration_specific_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigurationExtender* ext) override;
+	virtual void get_configuration_specific(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* cfg, jvxConfigData* data) override;
+	virtual void put_configuration_specific(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* cfg, jvxConfigData* data, const char* fName) override;
+	void put_configuration_specific_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigurationExtender* ext) override;
 	void report_config_file_read_successful(jvxCallManagerConfiguration* callConf, const char* fName)override;
 
 	virtual jvxErrorType get_variable_edit(jvxHandle* privData, jvxValue& var, jvxSize id) override;
@@ -268,7 +268,7 @@ private:
 	void updatePropertyViewer();
 	void updatePropertyViewerFull();
 
-	void report_internals_have_changed_outThread(const jvxComponentIdentification& tp, IjvxObject* theObj, jvxPropertyCategoryType cat, jvxSize propId, 
+	void report_internals_have_changed_outThread(const jvxComponentIdentification& tp, AYF::IjvxObject* theObj, jvxPropertyCategoryType cat, jvxSize propId, 
 	bool onlyContent, const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose callpurp);
 	void updateStateSequencer_outThread(jvxUInt64 event_mask, int sequenceId, int stepId, int queuetp);
 	void on_request_startstop(jvxStartStopIntendedOperation intendedOperation);
@@ -295,7 +295,7 @@ public slots:
 
 	void buttonPushed_startstop();
 
-	void report_internals_have_changed_inThread(jvxComponentIdentification, IjvxObject*, jvxPropertyCategoryType, jvxSize, bool, jvxComponentIdentification, jvxPropertyCallPurpose);
+	void report_internals_have_changed_inThread(jvxComponentIdentification, AYF::IjvxObject*, jvxPropertyCategoryType, jvxSize, bool, jvxComponentIdentification, jvxPropertyCallPurpose);
 	void report_command_request_inThread(jvxCBitField, jvxHandle* , jvxSize);
 	void request_command_inThread(CjvxReportCommandRequest* request);
 	//void updateStateSequencer_inThread(jvxUInt64 event_mask, int sequenceId, int stepId, int queuetp);
@@ -311,7 +311,7 @@ signals:
 
 	void emit_postMessage(QString txt, jvxReportPriority prio);
 	void emit_bootDelayed();
-	void emit_report_internals_have_changed_inThread(jvxComponentIdentification, IjvxObject*, jvxPropertyCategoryType, jvxSize, bool, jvxComponentIdentification, jvxPropertyCallPurpose);
+	void emit_report_internals_have_changed_inThread(jvxComponentIdentification, AYF::IjvxObject*, jvxPropertyCategoryType, jvxSize, bool, jvxComponentIdentification, jvxPropertyCallPurpose);
 	void emit_report_command_request(jvxCBitField, jvxHandle*, jvxSize);
 	void emit_request_command(CjvxReportCommandRequest* request);
 	void emit_triggerViewer();

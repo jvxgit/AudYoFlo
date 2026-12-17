@@ -44,15 +44,15 @@ public:
 	jvxSize loadId = JVX_SIZE_UNSELECTED;
 };
 
-class CjvxAuNBinauralRender : public CjvxBareNode1ioRearrange, 
-	public IjvxPropertyExtender, public IjvxPropertyExtenderSpatialDirectionDirect,
-	public IjvxPropertyExtenderHrtfDispenser_report, public IjvxThreads_report,
+class CjvxAuNBinauralRender : public AYF::CjvxBareNode1ioRearrange, 
+	public AYF::IjvxPropertyExtender, public AYF::IjvxPropertyExtenderSpatialDirectionDirect,
+	public AYF::IjvxPropertyExtenderHrtfDispenser_report, public AYF::IjvxThreads_report,
 	public genBinauralRender_node
 {
 private:
 
 	// This pointer reference should be non-null on state ACTIVE and higher - it is set in state SELECTED
-	IjvxPropertyExtenderHrtfDispenser* theHrtfDispenser = nullptr;
+	AYF::IjvxPropertyExtenderHrtfDispenser* theHrtfDispenser = nullptr;
 
 	// Property containing azimuth (first array element) and inclination angle (second element) of rendered source.
 	jvxData source_direction_angles_deg_set[2] = { 0.0, 90.0 };
@@ -68,7 +68,7 @@ private:
 	jvxOneRenderCore* render_pri = nullptr;
 	jvxOneRenderCore* render_sec = nullptr;
 
-	refComp<IjvxThreads> threads;
+	refComp<AYF::IjvxThreads> threads;
 	JVX_MUTEX_HANDLE safeAccessUpdateBgrd;
 	
 	jvxRenderingUpdateStatus updateHRir = jvxRenderingUpdateStatus::JVX_RENDERING_UPDATE_OFF;
@@ -84,7 +84,7 @@ public:
 	JVX_CALLINGCONVENTION CjvxAuNBinauralRender(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE);
 	~CjvxAuNBinauralRender();
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION select(IjvxObject* owner)override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION select(AYF::IjvxObject* owner)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION unselect()override;
 
 	// =========================================================================================================
@@ -109,13 +109,13 @@ public:
 	// =========================================================================================================
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename,
 		jvxInt32 lineno)override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	// =========================================================================================================

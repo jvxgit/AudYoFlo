@@ -21,7 +21,7 @@ public:
 
 	myCentralWidget(QWidget* parent): mainCentral_host(parent){};
 	~myCentralWidget(){};
-	virtual void init_submodule(IjvxHost* theHost)override;
+	virtual void init_submodule(AYF::IjvxHost* theHost)override;
 
 signals:
 

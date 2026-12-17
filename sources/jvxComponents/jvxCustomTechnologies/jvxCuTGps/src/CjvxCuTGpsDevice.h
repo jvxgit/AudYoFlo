@@ -18,7 +18,7 @@
  * Class to drive a flow control rs-232 device. Each device sorresponds to one rs-232 connection.
  * Flow control devices do not send any messages but accept incoming messages.
  */
-class CjvxCuTGpsDevice : public CjvxFlexibleConnectionTextDevice<CjvxGenericConnectionTextDevice<CjvxGenericRs232Device>>,
+class CjvxCuTGpsDevice : public CjvxFlexibleConnectionTextDevice<AYF::CjvxGenericConnectionTextDevice<AYF::CjvxGenericRs232Device>>,
 	public genGpsRs232_device
 {
 
@@ -47,13 +47,13 @@ public:
 
 	//! Put configuration to apply specific parameters
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename, jvxInt32 lineno) override;
 
 	//! Get configuration to store specific property values
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callMan,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections) override;
 
 	jvxErrorType set_property(

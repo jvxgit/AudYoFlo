@@ -7,7 +7,7 @@
 #define COMPONENT_TYPE CjvxAuNNtaskm
 #else
 #define COMPONENT_DESCRIPTION "JVX AuNTask"
-#define COMPONENT_TYPE CjvxAuNTasks
+#define COMPONENT_TYPE AYF::CjvxAuNTasks
 #endif
 #define _JVX_ALLOW_MULTIPLE_INSTANCES
 

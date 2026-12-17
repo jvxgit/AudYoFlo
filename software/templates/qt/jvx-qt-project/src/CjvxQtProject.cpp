@@ -19,7 +19,7 @@ CjvxQtProject::~CjvxQtProject()
 
 // Interface <IjvxQtSpecificWidget_h_base>
 void 
-CjvxQtProject::init(IjvxHost* theHostRef, jvxCBitField mode, jvxHandle* specPtr, IjvxQtSpecificWidget_report* bwd)
+CjvxQtProject::init(AYF::IjvxHost* theHostRef, jvxCBitField mode, jvxHandle* specPtr, IjvxQtSpecificWidget_report* bwd)
 {
 	this->setupUi(this);
 	theHost = theHostRef;
@@ -27,7 +27,7 @@ CjvxQtProject::init(IjvxHost* theHostRef, jvxCBitField mode, jvxHandle* specPtr,
 
 // --> Interface <IjvxQtSpecificHWidget>
 jvxErrorType 
-CjvxQtProject::addPropertyReference(IjvxAccessProperties* propRef, const std::string& prefixArg, const std::string& identifierArg)
+CjvxQtProject::addPropertyReference(AYF::IjvxAccessProperties* propRef, const std::string& prefixArg, const std::string& identifierArg)
 {
 	if (theProps == nullptr)
 	{
@@ -38,7 +38,7 @@ CjvxQtProject::addPropertyReference(IjvxAccessProperties* propRef, const std::st
 }
 
 jvxErrorType 
-CjvxQtProject::removePropertyReference(IjvxAccessProperties* propRef)
+CjvxQtProject::removePropertyReference(AYF::IjvxAccessProperties* propRef)
 {
 	if (theProps == propRef)
 	{
@@ -74,8 +74,8 @@ CjvxQtProject::getMyQWidget(QWidget** retWidget, jvxSize id )
 void 
 CjvxQtProject::terminate()
 {
-	IjvxHost* theHost = nullptr;
-	IjvxAccessProperties* theProps = nullptr;
+	AYF::IjvxHost* theHost = nullptr;
+	AYF::IjvxAccessProperties* theProps = nullptr;
 }
 
 void

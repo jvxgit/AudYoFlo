@@ -11,10 +11,12 @@
 // Use a MUTEX or an atmonic to synchronize complete threads
 #define JVX_IC_GROUP_USE_ATOMIC_SYNC
 
+namespace AYF {
+
 class CjvxDataConnectionsGroup;
 
 class CjvxDataChainInterceptorGroup: public CjvxDataChainInterceptor, 
-	public IjvxThreads_report, public IjvxDataConnectionShortcut
+	public AYF::IjvxThreads_report, public IjvxDataConnectionShortcut
 {
 private:
 	
@@ -101,10 +103,10 @@ private:
 	// jvxDataConnectionsObjectIdentification object_id;
 
 	//! Object to realize a thread instance with member function callbacks
-	IjvxObject* theThreadObj;
+	AYF::IjvxObject* theThreadObj;
 
 	//! Handle to realize a thread instance with member function callbacks
-	IjvxThreads* theThreadHandle;
+	AYF::IjvxThreads* theThreadHandle;
 
 	//! Effective number of pipeline stages
 	jvxSize eff_number_pipelinestages;
@@ -139,23 +141,23 @@ private:
 
 public:
 	CjvxDataChainInterceptorGroup(
-		IjvxConnectorFactory* myParentRef, IjvxObject* objPar,
+		AYF::IjvxConnectorFactory* myParentRef, AYF::IjvxObject* objPar,
 		const std::string& name_connection,
 		const std::string& name_bridge,
 		jvxSize cnt_interceptor,
-		IjvxDataChainInterceptorReport* repRef, jvxBool dedicatedThread, 
+		AYF::IjvxDataChainInterceptorReport* repRef, jvxBool dedicatedThread, 
 		jvxBool boostThread, CjvxDataConnectionsGroup* parentRef);
 	~CjvxDataChainInterceptorGroup();
 
 	// Forward test parameters
-	void set_output_connector(IjvxInputConnector* icon);
+	void set_output_connector(AYF::IjvxInputConnector* icon);
 
-	virtual IjvxInputConnector* reference_icon() override
+	virtual AYF::IjvxInputConnector* reference_icon() override
 	{
 		return this;
 	}
 
-	virtual IjvxOutputConnector* reference_ocon() override
+	virtual AYF::IjvxOutputConnector* reference_ocon() override
 	{
 		return this;
 	}
@@ -201,7 +203,7 @@ public:
 	// ===========================================================================
 	jvxErrorType prepare_thread_processing();
 	jvxErrorType run_thread_triggered();
-	jvxErrorType try_run_processing(IjvxConnectionMaster* master_ref)override;
+	jvxErrorType try_run_processing(AYF::IjvxConnectionMaster* master_ref)override;
 	jvxErrorType run_processing_core();
 	void prepare_chain_buffer(jvxSize proc_id, jvxHandle* chain_hdl);
 
@@ -235,4 +237,6 @@ public:
 	virtual void description_bridge(jvxApiString* astr) override;
 };
 
+
+} // namespace AYF
 #endif

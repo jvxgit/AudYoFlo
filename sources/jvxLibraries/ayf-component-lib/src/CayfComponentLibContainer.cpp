@@ -108,7 +108,7 @@ CayfComponentLibContainer::deployProcParametersStartProcessor(CayfComponentLib* 
 			startParams.sRate,
 			startParams.format,
 			startParams.formatGrp,
-			[&](IjvxDataConnectionProcess* process) -> jvxErrorType{
+			[&](AYF::IjvxDataConnectionProcess* process) -> jvxErrorType{
 				if (ptr_callback_multipurpose)
 				{
 					ptr_callback_multipurpose(ayfVoidPvoidDefinition::AYF_VOID_PVOID_ID_BEFORE_START, prv_callback_multipurpose, process);
@@ -206,7 +206,7 @@ CayfComponentLibContainer::stopProcessor(CayfComponentLib* compProc)
 	if (compProc)
 	{
 		res = compProc->stopProcessor(
-			[&](IjvxDataConnectionProcess* process) {
+			[&](AYF::IjvxDataConnectionProcess* process) {
 				if (ptr_callback_multipurpose)
 				{
 					ptr_callback_multipurpose(ayfVoidPvoidDefinition::AYF_VOID_PVOID_ID_STOPPED, prv_callback_multipurpose, process);
@@ -216,11 +216,11 @@ CayfComponentLibContainer::stopProcessor(CayfComponentLib* compProc)
 };
 
 jvxErrorType
-CayfComponentLibContainer::startBindingInner(IjvxHost* hostRef) 
+CayfComponentLibContainer::startBindingInner(AYF::IjvxHost* hostRef) 
 {
 	jvxApiString realRegName = modName;
-	IjvxMinHost* minHostRef = nullptr;
-	IjvxConfigProcessor* confProcHdl = nullptr;
+	AYF::IjvxMinHost* minHostRef = nullptr;
+	AYF::IjvxConfigProcessor* confProcHdl = nullptr;
 	jvxComponentIdentification cpTpOrig;
 
 	CayfComponentLib* deviceEntryObject = allocateDeviceObject(startParams.passthroughMode, this, regToken.c_str());
@@ -247,8 +247,8 @@ CayfComponentLibContainer::startBindingInner(IjvxHost* hostRef)
 	// Add the new component to component host grid structure
 	if (hostRef)
 	{
-		IjvxComponentHostExt* hostExt = nullptr;
-		hostExt = reqInterface<IjvxComponentHostExt>(hostRef);
+		AYF::IjvxComponentHostExt* hostExt = nullptr;
+		hostExt = reqInterface<AYF::IjvxComponentHostExt>(hostRef);
 		if (hostExt)
 		{
 			hostExt->attach_external_component(deviceEntryObject, cpTpOrig.tp, modName.c_str(), regToken.c_str(), true, true, desiredSlotIdDev);
@@ -272,7 +272,7 @@ CayfComponentLibContainer::startBindingInner(IjvxHost* hostRef)
 }
 
 jvxErrorType
-CayfComponentLibContainer::stopBindingInner(IjvxHost* hostRef)
+CayfComponentLibContainer::stopBindingInner(AYF::IjvxHost* hostRef)
 {
 	ayfHostBindingReferencesMinHost* bindOnReturn = nullptr;
 	CayfComponentLib* deviceEntryObject = processorRef;
@@ -290,8 +290,8 @@ CayfComponentLibContainer::stopBindingInner(IjvxHost* hostRef)
 	// Add the new component to component host grid structure
 	if (hostRef)
 	{
-		IjvxComponentHostExt* hostExt = nullptr;
-		hostExt = reqInterface<IjvxComponentHostExt>(hostRef);
+		AYF::IjvxComponentHostExt* hostExt = nullptr;
+		hostExt = reqInterface<AYF::IjvxComponentHostExt>(hostRef);
 		if (hostExt)
 		{
 			hostExt->detach_external_component(deviceEntryObject, modName.c_str(), JVX_STATE_ACTIVE);
@@ -385,7 +385,7 @@ CayfComponentLibContainer::triggerStart()
 		if (processorRef)
 		{
 			res = processorRef->triggerStart(
-				[&](IjvxDataConnectionProcess* process) -> jvxErrorType {
+				[&](AYF::IjvxDataConnectionProcess* process) -> jvxErrorType {
 					if (ptr_callback_multipurpose)
 					{
 						ptr_callback_multipurpose(ayfVoidPvoidDefinition::AYF_VOID_PVOID_ID_BEFORE_START, prv_callback_multipurpose, process);
@@ -407,7 +407,7 @@ CayfComponentLibContainer::triggerStop()
 		if (processorRef)
 		{
 			processorRef->triggerStop(
-				[&](IjvxDataConnectionProcess* process) {
+				[&](AYF::IjvxDataConnectionProcess* process) {
 					if (ptr_callback_multipurpose)
 					{
 						ptr_callback_multipurpose(ayfVoidPvoidDefinition::AYF_VOID_PVOID_ID_STOPPED, prv_callback_multipurpose, process);
@@ -441,9 +441,9 @@ CayfComponentLibContainer::stopBinding()
 }
 
 jvxErrorType
-CayfComponentLibContainer::invite_external_components(IjvxHiddenInterface* hostRefIf, jvxBool inviteToJoin)
+CayfComponentLibContainer::invite_external_components(AYF::IjvxHiddenInterface* hostRefIf, jvxBool inviteToJoin)
 {
- 	IjvxHost* hostRef = reqInterface<IjvxHost>(hostRefIf);
+ 	AYF::IjvxHost* hostRef = reqInterface<AYF::IjvxHost>(hostRefIf);
 	if (hostRef)
 	{
 		if (inviteToJoin)

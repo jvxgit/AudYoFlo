@@ -7,14 +7,14 @@ template <class T> class CjvxQtClass_qt
 protected:
 	struct
 	{
-		IjvxProperties* theProps;
+		AYF::IjvxProperties* theProps;
 		T* ptr_shareWithUi;
 		JVX_THREAD_ID idQtThread;
 	} _common_set_qt;
 
 public:
 
-	CjvxQtClass_qt(IjvxProperties* theProps)
+	CjvxQtClass_qt(AYF::IjvxProperties* theProps)
 	{
 		_common_set_qt.theProps = theProps;
 		_common_set_qt.idQtThread = JVX_GET_CURRENT_THREAD_ID();

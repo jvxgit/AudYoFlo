@@ -15,10 +15,10 @@ class mainCentral_hostfactory : public QWidget,	public mainWindow_UiExtension_ho
 
 protected:
 
-	IjvxFactoryHost* theHostRef;
-	IjvxMainWindowControl* mwCtrlRef;
-	IjvxReport* theReport;
-	IjvxToolsHost* theToolsHost;
+	AYF::IjvxFactoryHost* theHostRef;
+	AYF::IjvxMainWindowControl* mwCtrlRef;
+	AYF::IjvxReport* theReport;
+	AYF::IjvxToolsHost* theToolsHost;
 	jvx::propertyAddress::CjvxPropertyAddressDescriptor ident;
 	jvx::propertyDetail::CjvxTranferDetail trans;
 
@@ -29,21 +29,21 @@ public:
 
 	mainCentral_hostfactory(QWidget* parent);
 
-	virtual void init_submodule(IjvxFactoryHost* theHost) override;
+	virtual void init_submodule(AYF::IjvxFactoryHost* theHost) override;
 
-	virtual void init_extend_specific_widgets(IjvxMainWindowControl* ctrl, IjvxQtSpecificWidget_report* rep_spec_widgets)override;
+	virtual void init_extend_specific_widgets(AYF::IjvxMainWindowControl* ctrl, AYF::IjvxQtSpecificWidget_report* rep_spec_widgets)override;
 
 	virtual void terminate_extend_specific_widgets() override;
 
 	virtual void terminate_submodule() override;
 
-	virtual void inform_select(const jvxComponentIdentification& tp, IjvxAccessProperties* propRef) override;
+	virtual void inform_select(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* propRef) override;
 
-	virtual void inform_active(const jvxComponentIdentification& tp, IjvxAccessProperties* propRef) override;
+	virtual void inform_active(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* propRef) override;
 
-	virtual void inform_inactive(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps) override;
+	virtual void inform_inactive(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps) override;
 
-	virtual void inform_unselect(const jvxComponentIdentification& tp, IjvxAccessProperties* propRef) override;
+	virtual void inform_unselect(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* propRef) override;
 
 	virtual void inform_sequencer_about_to_start() override;
 
@@ -86,7 +86,7 @@ public:
 	virtual void inform_request_shutdown(jvxBool* requestHandled)override;
 
 	virtual void inform_internals_have_changed(const jvxComponentIdentification& tp,
-		IjvxObject* theObj,
+		AYF::IjvxObject* theObj,
 		jvxPropertyCategoryType cat,
 		jvxSize propId,
 		bool onlyContent,

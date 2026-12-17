@@ -66,7 +66,7 @@ CjvxAudioFftEqualizer::clear_config()
 }
 
 jvxErrorType
-CjvxAudioFftEqualizer::allocate_config(IjvxConfigProcessor* theConfigHdl, jvxConfigData* theLocalSection, 
+CjvxAudioFftEqualizer::allocate_config(AYF::IjvxConfigProcessor* theConfigHdl, jvxConfigData* theLocalSection, 
 	std::string& errorDescr, jvxSize delay_max_arg)
 {
 	jvxErrorType resL = JVX_NO_ERROR;

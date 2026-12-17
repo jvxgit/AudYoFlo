@@ -81,7 +81,7 @@ myCentralWidget::~myCentralWidget()
 }
 
 void
-myCentralWidget::init_submodule(IjvxFactoryHost* theHost)
+myCentralWidget::init_submodule(AYF::IjvxFactoryHost* theHost)
 {
 	jvxErrorType res = JVX_NO_ERROR;
 	jvxSize i;// , j;
@@ -137,7 +137,7 @@ myCentralWidget::init_submodule(IjvxFactoryHost* theHost)
 	res = theHostRef->request_hidden_interface(JVX_INTERFACE_CONFIGURATION_EXTENDER, reinterpret_cast<jvxHandle**>(&cfgExtender));
 	if ((res == JVX_NO_ERROR) && cfgExtender)
 	{
-		res = cfgExtender->register_extension(static_cast<IjvxConfigurationExtender_report*>(this), "INSPIRE_MAIN");
+		res = cfgExtender->register_extension(static_cast<AYF::IjvxConfigurationExtender_report*>(this), "INSPIRE_MAIN");
 	}
 
 	inform_update_window((jvxCBitField)1 << JVX_REPORT_REQUEST_UPDATE_WINDOW_SHIFT);
@@ -152,19 +152,19 @@ myCentralWidget::init_submodule(IjvxFactoryHost* theHost)
 	connect(theAliveTimer, SIGNAL(timeout()), this, SLOT(alive_timer_expired()));
 	/*
 	ctrl->register_functional_callback(JVX_MAINWINDOWCONTROLLER_REGISTER_MENU_ITEM_INT_VALUE,
-		static_cast<IjvxMainWindowController_report*>(this),
+		static_cast<AYF::IjvxMainWindowController_report*>(this),
 		reinterpret_cast<jvxHandle*>(this),
 		"Timout Http Transfer Oszi [msec]",
 		& id_ui_timout_oszi_msec);
 
 	ctrl->register_functional_callback(JVX_MAINWINDOWCONTROLLER_REGISTER_MENU_ITEM_INT_VALUE,
-		static_cast<IjvxMainWindowController_report*>(this),
+		static_cast<AYF::IjvxMainWindowController_report*>(this),
 		reinterpret_cast<jvxHandle*>(this),
 		"Length Circular Buffer [bytes]",
 		&id_ereignis_cbuffer_length);
 
 	ctrl->register_functional_callback(JVX_MAINWINDOWCONTROLLER_REGISTER_MENU_ITEM_DATA_VALUE,
-		static_cast<IjvxMainWindowController_report*>(this),
+		static_cast<AYF::IjvxMainWindowController_report*>(this),
 		reinterpret_cast<jvxHandle*>(this),
 		"Bahnkurven-index scale factor",
 		&id_ereignis_scale);
@@ -331,7 +331,7 @@ myCentralWidget::inform_update_window(jvxCBitField prio)
 }
 
 jvxErrorType
-myCentralWidget::get_configuration_ext(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+myCentralWidget::get_configuration_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	/*
@@ -353,7 +353,7 @@ myCentralWidget::get_configuration_ext(jvxCallManagerConfiguration* callConf, Ij
 };
 
 jvxErrorType
-myCentralWidget::put_configuration_ext(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* processor,
+myCentralWidget::put_configuration_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, 
 	const char* filename, jvxInt32 lineno)
 {
@@ -385,7 +385,7 @@ myCentralWidget::put_configuration_ext(jvxCallManagerConfiguration* callConf, Ij
 };
 
 void
-myCentralWidget::inform_active(const jvxComponentIdentification& tp, IjvxAccessProperties* propRef)
+myCentralWidget::inform_active(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* propRef)
 {
 	mainCentral_hostfactory_ww_http::inform_active(tp, propRef);
 	switch (tp.tp)
@@ -411,7 +411,7 @@ myCentralWidget::inform_active(const jvxComponentIdentification& tp, IjvxAccessP
 
 
 void
-myCentralWidget::inform_inactive(const jvxComponentIdentification& tp, IjvxAccessProperties* theProps)
+myCentralWidget::inform_inactive(const jvxComponentIdentification& tp, AYF::IjvxAccessProperties* theProps)
 {
 	switch (tp.tp)
 	{
@@ -659,7 +659,7 @@ myCentralWidget::core_init_alive_retrigger()
 	jvxCallManagerProperties callGate;
 	// Trigger get property on custom device. Values will be available later
 	res = propRef_customdvice->property_start_delayed_group(callGate,
-		static_cast<IjvxAccessProperties_delayed_report*>(this),
+		static_cast<AYF::IjvxAccessProperties_delayed_report*>(this),
 		(jvxHandle*)intptr_t(JVX_ID_TRANSFER_ALIVE_TRIGGER), jPSCH(&localProcid_al));
 	if (res == JVX_ERROR_COMPONENT_BUSY)
 	{

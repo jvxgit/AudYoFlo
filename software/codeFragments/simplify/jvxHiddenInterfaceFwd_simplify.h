@@ -12,11 +12,11 @@ virtual jvxErrorType JVX_CALLINGCONVENTION return_hidden_interface(jvxInterfaceT
 	return(_return_hidden_interface(tp, hdl));
 };
 
-virtual jvxErrorType JVX_CALLINGCONVENTION object_hidden_interface(IjvxObject** objRef)override
+virtual jvxErrorType JVX_CALLINGCONVENTION object_hidden_interface(AYF::IjvxObject** objRef)override
 {
 	if (objRef)
 	{
-		*objRef = static_cast<IjvxObject*>(this);
+		*objRef = static_cast<AYF::IjvxObject*>(this);
 	}
 	return JVX_NO_ERROR;
 }

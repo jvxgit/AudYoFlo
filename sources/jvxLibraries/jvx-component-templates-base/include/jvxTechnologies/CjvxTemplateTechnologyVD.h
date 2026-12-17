@@ -8,6 +8,8 @@
  * or removed at runtime. It is used to report an added and a removed device
  * to host and the automation instance of the application.
  */
+namespace AYF {
+
 template <class T> class CjvxTemplateTechnologyVD : 
 	public CjvxTemplateTechnology<T>
 {
@@ -65,4 +67,6 @@ public:
 	};
 };
 
+
+} // namespace AYF
 #endif

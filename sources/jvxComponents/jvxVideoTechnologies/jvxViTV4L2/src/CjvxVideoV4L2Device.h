@@ -17,7 +17,7 @@
 #include "pcg_exports_device.h"
 class CjvxVideoV4L2Technology;
 
-class CjvxVideoV4L2Device: public CjvxVideoDevice,
+class CjvxVideoV4L2Device: public AYF::CjvxVideoDevice,
 	public genV4L2_device
 {
 	typedef struct
@@ -87,7 +87,7 @@ public:
 
 	virtual JVX_CALLINGCONVENTION ~CjvxVideoV4L2Device();
 
-	jvxErrorType select(IjvxObject* owner) override;
+	jvxErrorType select(AYF::IjvxObject* owner) override;
 	jvxErrorType unselect() override;
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION activate()override;
@@ -102,13 +102,13 @@ public:
 		const jvx::propertyAddress::IjvxPropertyAddress& ident,
 		const jvx::propertyDetail::CjvxTranferDetail& trans)override;
 
-	// Interface IjvxConfiguration
+	// Interface AYF::IjvxConfiguration
 	virtual jvxErrorType JVX_CALLINGCONVENTION put_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionToContainAllSubsectionsForMe,
 		const char* filename = "", jvxInt32 lineno = -1)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION get_configuration(jvxCallManagerConfiguration* callConf,
-		IjvxConfigProcessor* processor,
+		AYF::IjvxConfigProcessor* processor,
 		jvxHandle* sectionWhereToAddAllSubsections)override;
 
 	// ===================================================================================

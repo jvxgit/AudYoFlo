@@ -5,7 +5,7 @@
 CjvxCuTGpsDevice::CjvxCuTGpsDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 	CjvxFlexibleConnectionTextDevice<CjvxGenericConnectionTextDevice>(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
-	CjvxSequencerControl::oneCondition elmCo;
+	AYF::CjvxSequencerControl::oneCondition elmCo;
 
 	_common_set.theComponentType.unselected(JVX_COMPONENT_CUSTOM_DEVICE);
 	fname_config = "instructions_gps_nmea.jif";
@@ -15,7 +15,7 @@ CjvxCuTGpsDevice::CjvxCuTGpsDevice(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 	elmCo.uniqueId = JVX_FLOW_CONDITION_FLOW_BOUNDS_ID;
 	elmCo.priv = reinterpret_cast<jvxHandle*>(this);
 	elmCo.theStaticFunc = check_condition_device;
-	CjvxSequencerControl::addCondition(elmCo);
+	AYF::CjvxSequencerControl::addCondition(elmCo);
 }
 
 CjvxCuTGpsDevice::~CjvxCuTGpsDevice()
@@ -28,7 +28,7 @@ CjvxCuTGpsDevice::activate_specific_connection()
 	jvxErrorType res = JVX_NO_ERROR;
 	genGpsRs232_device::init_all();
 	genGpsRs232_device::allocate_all();
-	genGpsRs232_device::register_all(static_cast<CjvxProperties*>(this));
+	genGpsRs232_device::register_all(static_cast<AYF::CjvxProperties*>(this));
 	
 	return CjvxFlexibleConnectionTextDevice<CjvxGenericConnectionTextDevice>::activate_specific_connection();
 }
@@ -39,7 +39,7 @@ CjvxCuTGpsDevice::deactivate_specific_connection()
 	jvxErrorType res = JVX_NO_ERROR;
 	res = CjvxFlexibleConnectionTextDevice<CjvxGenericConnectionTextDevice>::deactivate_specific_connection();
 
-	genGpsRs232_device::unregister_all(static_cast<CjvxProperties*>(this));
+	genGpsRs232_device::unregister_all(static_cast<AYF::CjvxProperties*>(this));
 	genGpsRs232_device::deallocate_all();
 	genGpsRs232_device::init_all();
 
@@ -61,13 +61,13 @@ CjvxCuTGpsDevice::report_observer_timeout()
 
 jvxErrorType 
 CjvxCuTGpsDevice::put_configuration(jvxCallManagerConfiguration* callConf,
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, 
 	const char* filename, jvxInt32 lineno)
 {
 	jvxSize i;
 	std::vector<std::string> warns;
-	jvxErrorType res = CjvxFlexibleConnectionTextDevice<CjvxGenericConnectionTextDevice<CjvxGenericRs232Device>>::put_configuration(
+	jvxErrorType res = CjvxFlexibleConnectionTextDevice<AYF::CjvxGenericConnectionTextDevice<AYF::CjvxGenericRs232Device>>::put_configuration(
 		callConf, processor, sectionToContainAllSubsectionsForMe, filename, lineno);
 	if (res == JVX_NO_ERROR)
 	{
@@ -85,11 +85,11 @@ CjvxCuTGpsDevice::put_configuration(jvxCallManagerConfiguration* callConf,
 
 jvxErrorType 
 CjvxCuTGpsDevice::get_configuration(jvxCallManagerConfiguration* callConf, 
-	IjvxConfigProcessor* processor,
+	AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionWhereToAddAllSubsections)
 {
 	
-	jvxErrorType res = CjvxFlexibleConnectionTextDevice<CjvxGenericConnectionTextDevice<CjvxGenericRs232Device>>::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
+	jvxErrorType res = CjvxFlexibleConnectionTextDevice<AYF::CjvxGenericConnectionTextDevice<AYF::CjvxGenericRs232Device>>::get_configuration(callConf, processor, sectionWhereToAddAllSubsections);
 	if (res == JVX_NO_ERROR)
 	{
 		genGpsRs232_device::get_configuration_all(callConf, processor, sectionWhereToAddAllSubsections);

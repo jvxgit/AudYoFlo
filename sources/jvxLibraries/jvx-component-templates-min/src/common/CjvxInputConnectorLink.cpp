@@ -1,5 +1,7 @@
 #include "common/CjvxInputConnectorLink.h"
 
+namespace AYF {
+
 CjvxInputConnectorLink::CjvxInputConnectorLink()
 {
 
@@ -54,7 +56,7 @@ CjvxInputConnectorLink::_stop_connect_common(jvxSize* uId)
 }
 
 jvxErrorType 
-CjvxInputConnectorLink::_check_common_icon(IjvxDataConnectionCommon*, IjvxConnectionMaster*)
+CjvxInputConnectorLink::_check_common_icon(AYF::IjvxDataConnectionCommon*, AYF::IjvxConnectionMaster*)
 {
 	return JVX_NO_ERROR;
 }
@@ -88,3 +90,5 @@ CjvxInputConnectorLink::_process_buffers_forward(jvxSize, jvxSize)
 {
 	return JVX_NO_ERROR;
 }
+
+} // namespace AYF

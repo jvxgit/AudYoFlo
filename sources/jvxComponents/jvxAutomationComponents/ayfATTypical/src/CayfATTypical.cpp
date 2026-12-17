@@ -1,7 +1,7 @@
 #include "CayfATTypical.h"
 
 CayfATTypical::CayfATTypical(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
-	CjvxAutomationReportConnect(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), CjvxProperties(module_name, *this)
+	CjvxAutomationReportConnect(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL), AYF::CjvxProperties(module_name, *this)
 {
 	nmComponent = "CayfATTypical";
 }
@@ -13,7 +13,7 @@ CayfATTypical::~CayfATTypical()
 // ==================================================================================================
 
 jvxErrorType 
-CayfATTypical::select(IjvxObject* owner)
+CayfATTypical::select(AYF::IjvxObject* owner)
 {
 	jvxErrorType res = CjvxAutomationReportConnect::select(owner);
 	if (res == JVX_NO_ERROR)
@@ -70,11 +70,11 @@ CayfATTypical::handle_report_ss(
 	jvxErrorType res = JVX_NO_ERROR;
 	if (tp == jvxComponentIdentification(JVX_COMPONENT_AUDIO_TECHNOLOGY, 0, 0))
 	{
-		IjvxObject* theObj = nullptr;
+		AYF::IjvxObject* theObj = nullptr;
 		this->refHostRef->request_object_selected_component(tp, &theObj);
 		if (theObj)
 		{
-			IjvxProperties* theProp = reqInterfaceObj<IjvxProperties>(theObj);
+			AYF::IjvxProperties* theProp = reqInterfaceObj<AYF::IjvxProperties>(theObj);
 			if (theProp)
 			{
 				std::string searchToken = "no-specific";
@@ -103,7 +103,7 @@ CayfATTypical::handle_report_ss(
 #endif
 
 				res = prepareAudioTechnologyOnStateSwitch(ss, theProp, searchToken);
-				retInterfaceObj<IjvxProperties>(theObj, theProp);
+				retInterfaceObj<AYF::IjvxProperties>(theObj, theProp);
 			}
 			this->refHostRef->return_object_selected_component(tp, theObj);
 		}
@@ -114,7 +114,7 @@ CayfATTypical::handle_report_ss(
 jvxErrorType
 CayfATTypical::report_connection_factory_to_be_added(
 	jvxComponentIdentification tp_activated,
-	IjvxConnectorFactory* add)
+	AYF::IjvxConnectorFactory* add)
 {
 	return CjvxAutomationReportConnect::report_connection_factory_to_be_added(
 		tp_activated, add);
@@ -123,7 +123,7 @@ CayfATTypical::report_connection_factory_to_be_added(
 jvxErrorType
 CayfATTypical::report_connection_factory_removed(
 	jvxComponentIdentification tp_deactivated,
-	IjvxConnectorFactory* toremove)
+	AYF::IjvxConnectorFactory* toremove)
 {
 	return CjvxAutomationReportConnect::report_connection_factory_removed(
 		tp_deactivated, toremove);
@@ -167,12 +167,12 @@ CayfATTypical::request_hidden_interface(jvxInterfaceType tp, jvxHandle** hdl)
 	{
 	case JVX_INTERFACE_PROPERTIES:
 
-		*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxProperties*>(this));
+		*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxProperties*>(this));
 		break;
 
 	case JVX_INTERFACE_CONFIGURATION:
 
-		*hdl = reinterpret_cast<jvxHandle*>(static_cast<IjvxConfiguration*>(this));
+		*hdl = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfiguration*>(this));
 		break;
 
 	default:
@@ -189,7 +189,7 @@ CayfATTypical::return_hidden_interface(jvxInterfaceType tp, jvxHandle* hdl)
 	switch (tp)
 	{
 	case JVX_INTERFACE_PROPERTIES:
-		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxProperties*>(this)))
+		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxProperties*>(this)))
 		{
 			res = JVX_NO_ERROR;
 		}
@@ -199,7 +199,7 @@ CayfATTypical::return_hidden_interface(jvxInterfaceType tp, jvxHandle* hdl)
 		}
 		break;
 	case JVX_INTERFACE_CONFIGURATION:
-		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<IjvxConfiguration*>(this)))
+		if (hdl == reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxConfiguration*>(this)))
 		{
 			res = JVX_NO_ERROR;
 		}
@@ -215,7 +215,7 @@ CayfATTypical::return_hidden_interface(jvxInterfaceType tp, jvxHandle* hdl)
 }
 
 jvxErrorType 
-CayfATTypical::put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfigProcessor* processor,
+CayfATTypical::put_configuration(jvxCallManagerConfiguration* callMan, AYF::IjvxConfigProcessor* processor,
 	jvxHandle* sectionToContainAllSubsectionsForMe, const char* filename, jvxInt32 lineno)
 {
 	if (_common_set_min.theState == JVX_STATE_ACTIVE)
@@ -227,7 +227,7 @@ CayfATTypical::put_configuration(jvxCallManagerConfiguration* callMan, IjvxConfi
 
 jvxErrorType 
 CayfATTypical::get_configuration(jvxCallManagerConfiguration* callMan,
-	IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
+	AYF::IjvxConfigProcessor* processor, jvxHandle* sectionWhereToAddAllSubsections)
 {
 	if (_common_set_min.theState >= JVX_STATE_ACTIVE)
 	{
@@ -237,7 +237,7 @@ CayfATTypical::get_configuration(jvxCallManagerConfiguration* callMan,
 }
 
 jvxErrorType
-CayfATTypical::prepareAudioTechnologyOnStateSwitch(jvxStateSwitch ss, IjvxProperties* theProp, const std::string& lookforAudioTechWC)
+CayfATTypical::prepareAudioTechnologyOnStateSwitch(jvxStateSwitch ss, AYF::IjvxProperties* theProp, const std::string& lookforAudioTechWC)
 {
 	jvxSelectionList sel;
 	jPROSL raw(sel);

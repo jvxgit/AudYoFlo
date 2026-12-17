@@ -3,10 +3,10 @@
 #include <QVariant>
 
 CjvxSaWrapperElementListWidget::CjvxSaWrapperElementListWidget(QListWidget* uiRefLoc, CjvxQtSaWidgetWrapper* backRefLoc, 
-	IjvxAccessProperties* propRefIn, std::string propertyGetSetTagLoc,
+	AYF::IjvxAccessProperties* propRefIn, std::string propertyGetSetTagLoc,
 	std::vector<std::string> paramLstLoc, const std::string& tag_cp, const std::string& tag_key, const std::string& uiObjectNameLoc,
 	const std::string & prefix, QWidget* crossRefWidget, jvxBool verboseLoc, jvxSize uId,
-	IjvxHiddenInterface* hostRef):
+	AYF::IjvxHiddenInterface* hostRef):
 	CjvxSaWrapperElementBase(static_cast<QWidget*>(uiRefLoc), backRefLoc, propRefIn, propertyGetSetTagLoc,
 		paramLstLoc, tag_cp, tag_key, uiObjectNameLoc, prefix, verboseLoc, uId, hostRef)
 {

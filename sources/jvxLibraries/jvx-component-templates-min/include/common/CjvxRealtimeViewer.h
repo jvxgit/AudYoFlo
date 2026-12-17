@@ -23,6 +23,8 @@
 
 #define ALLOW_TRIGGER_IN_STATE_ACTIVE
 
+namespace AYF {
+
 typedef enum
 {
 	JVX_REALTIME_VIEWER_VIEW_NONE = 0,
@@ -50,8 +52,8 @@ typedef enum
 } jvxRealtimePrivateMemoryDecoderEnum;
 
 
-typedef jvxErrorType (*getConfigurationPrivateData)(IjvxConfigProcessor* theReader, jvxConfigData* writeEntriesTo, jvxHandle* privateDataItem, jvxSize sz, jvxRealtimePrivateMemoryDecoderEnum typeHint, jvxInt16 itemId);
-typedef jvxErrorType (*putConfigurationPrivateData)(IjvxConfigProcessor* theReader, jvxConfigData* readEntriesFrom, jvxHandle* privateDataItem, jvxSize sz, jvxRealtimePrivateMemoryDecoderEnum typeHint, jvxInt16 itemId);
+typedef jvxErrorType (*getConfigurationPrivateData)(AYF::IjvxConfigProcessor* theReader, jvxConfigData* writeEntriesTo, jvxHandle* privateDataItem, jvxSize sz, jvxRealtimePrivateMemoryDecoderEnum typeHint, jvxInt16 itemId);
+typedef jvxErrorType (*putConfigurationPrivateData)(AYF::IjvxConfigProcessor* theReader, jvxConfigData* readEntriesFrom, jvxHandle* privateDataItem, jvxSize sz, jvxRealtimePrivateMemoryDecoderEnum typeHint, jvxInt16 itemId);
 
 typedef jvxErrorType (*copyHandler)(jvxHandle* copyTo, jvxHandle* copyFrom, jvxSize sz, jvxRealtimePrivateMemoryDecoderEnum decId);
 typedef jvxErrorType (*allocateHandler)(jvxHandle** privateData, jvxSize* sz, jvxRealtimePrivateMemoryDecoderEnum decodeHint);
@@ -208,12 +210,14 @@ public:
 
 	jvxErrorType _get_section_visible(jvxSize sectionId, jvxBool* isVisible);
 
-	jvxErrorType _get_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* theReader, jvxHandle* ir, 
-		IjvxHost* theHost, getConfigurationPrivateData theCallback, std::string postfixMainSection);
+	jvxErrorType _get_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, 
+		AYF::IjvxHost* theHost, getConfigurationPrivateData theCallback, std::string postfixMainSection);
 
-	jvxErrorType _put_configuration(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* theReader, jvxHandle* ir, 
-		IjvxHost* theHost, const char* fName, int lineno, std::vector<std::string>& warnings, putConfigurationPrivateData putConfig, std::string postfixMainSection);
+	jvxErrorType _put_configuration(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* theReader, jvxHandle* ir, 
+		AYF::IjvxHost* theHost, const char* fName, int lineno, std::vector<std::string>& warnings, putConfigurationPrivateData putConfig, std::string postfixMainSection);
 	
 };
 
+
+} // namespace AYF
 #endif

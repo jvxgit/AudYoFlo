@@ -1,5 +1,7 @@
 #include "CjvxBareNodeNio.h"
 
+namespace AYF {
+
 CjvxBareNodeNio::CjvxBareNodeNio(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE) :
 	CjvxNodeBaseNio(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
@@ -28,7 +30,7 @@ CjvxBareNodeNio::activate()
 				CjvxInputConnectorNio* theNewIcon = new CjvxInputConnectorNio(
 					_common_set_node_nio.fixedTasks[i].inputConnectors[jji].idCon,
 					_common_set_node_nio.fixedTasks[i].inputConnectors[jji].nmConnector.c_str(),
-					static_cast<IjvxConnectorFactory*>(this),
+					static_cast<AYF::IjvxConnectorFactory*>(this),
 					static_cast<CjvxCommonNio_report*>(this),
 					_common_set_node_nio.fixedTasks[i].inputConnectors[jji].assocMaster);
 				icons.push_back(theNewIcon);
@@ -39,7 +41,7 @@ CjvxBareNodeNio::activate()
 				CjvxOutputConnectorNio* theNewOcon = new CjvxOutputConnectorNio(
 					_common_set_node_nio.fixedTasks[i].outputConnectors[jjo].idCon,
 					_common_set_node_nio.fixedTasks[i].outputConnectors[jjo].nmConnector.c_str(),
-					static_cast<IjvxConnectorFactory*>(this),
+					static_cast<AYF::IjvxConnectorFactory*>(this),
 					static_cast<CjvxCommonNio_report*>(this),
 					_common_set_node_nio.fixedTasks[i].outputConnectors[jjo].assocMaster);
 				ocons.push_back(theNewOcon);
@@ -77,7 +79,7 @@ CjvxBareNodeNio::activate()
 				_common_set_conn_factory.output_connectors[newElmOut.theConnector] = newElmOut;
 			}
 		}
-		res = CjvxConnectorFactory::_activate_factory(static_cast<IjvxObject*>(this));
+		res = CjvxConnectorFactory::_activate_factory(static_cast<AYF::IjvxObject*>(this));
 
 		if (res != JVX_NO_ERROR)
 		{
@@ -100,3 +102,5 @@ CjvxBareNodeNio::deactivate()
 	return res;
 
 }
+
+} // namespace AYF

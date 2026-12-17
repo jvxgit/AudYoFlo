@@ -6,10 +6,10 @@
 // =========================================================================================
 
 CjvxAudioCoreAudioTechnology::CjvxAudioCoreAudioTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_DECLARE):
-	CjvxAudioTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
+	AYF::CjvxAudioTechnology(JVX_CONSTRUCTOR_ARGUMENTS_MACRO_CALL)
 {
-	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<IjvxTechnology*>(this));
-	_common_set.thisisme = static_cast<IjvxObject*>(this);
+	_common_set.theObjectSpecialization = reinterpret_cast<jvxHandle*>(static_cast<AYF::IjvxTechnology*>(this));
+	_common_set.thisisme = static_cast<AYF::IjvxObject*>(this);
 
 	runtime.numDevices = 0;
 	runtime.devicesHandles = NULL;
@@ -19,7 +19,7 @@ CjvxAudioCoreAudioTechnology::CjvxAudioCoreAudioTechnology(JVX_CONSTRUCTOR_ARGUM
 jvxErrorType
 CjvxAudioCoreAudioTechnology::activate()
 {
-	jvxErrorType res = CjvxAudioTechnology::activate();
+	jvxErrorType res = AYF::CjvxAudioTechnology::activate();
 
 	if(res == JVX_NO_ERROR)
 	{
@@ -117,7 +117,7 @@ CjvxAudioCoreAudioTechnology::initializeCoreAudio()
 							      JVX_COMPONENT_AUDIO_DEVICE, "", NULL
 									  );
 			ptrDev->initialize(descr, i, runtime.devicesHandles[i]);
-			CjvxTechnology::oneDeviceWrapper elm;
+			AYF::CjvxTechnology::oneDeviceWrapper elm;
 			elm.hdlDev = ptrDev;
 			_common_tech_set.lstDevices.push_back(elm);
 		}

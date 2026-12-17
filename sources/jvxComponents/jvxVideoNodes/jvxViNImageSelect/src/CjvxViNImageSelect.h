@@ -27,7 +27,7 @@ namespace JVX_PROJECT_NAMESPACE {
  * The forwarded channel is selected by property config.channel_select and can be changed while processing.
  * Channel #1 (depth) is either converted to a grayscale image or copied unmodified (config.depth_mapping).
  */
-class CjvxViNImageSelect : public CjvxVideoNodeTpl<CjvxBareNode1ioRearrange>, public genImageSelect_node
+class CjvxViNImageSelect : public AYF::CjvxVideoNodeTpl<AYF::CjvxBareNode1ioRearrange>, public genImageSelect_node
 {
 private:
 

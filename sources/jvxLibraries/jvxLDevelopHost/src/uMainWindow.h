@@ -20,11 +20,11 @@ class QDockWidget_ext;
 class mainCentral_local;
 
 class uMainWindow : public QMainWindow, public Ui::MainWindow,
-	public IjvxReport, public IjvxReportOnConfig,
+	public AYF::IjvxReport, public AYF::IjvxReportOnConfig,
 	public IjvxQtSequencerWidget_report,
-	public IjvxQtSpecificWidget_report,
+	public AYF::IjvxQtSpecificWidget_report,
 	public IjvxMainWindowControl_connect,
-	public IjvxMainWindowController_report,
+	public AYF::IjvxMainWindowController_report,
 	public jvx_menu_host_bridge_components_report,
 	public JVX_APPHOST_PRODUCT_CLASSNAME
 {
@@ -117,7 +117,7 @@ private:
 
 	configureQtDevelopHost_features theHostFeatures;
 
-	CjvxCommandLine commLine;
+	AYF::CjvxCommandLine commLine;
 	CjvxMainWindowControl theControl;
 	CjvxQtEventLoop theEventLoop;
 	
@@ -160,7 +160,7 @@ public:
 	void postMessage_outThread(const char* txt, QColor col);
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_simple_text_message(const char* txt, jvxReportPriority prio) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION report_internals_have_changed(const jvxComponentIdentification&, 
-		IjvxObject*, jvxPropertyCategoryType cat,
+		AYF::IjvxObject*, jvxPropertyCategoryType cat,
 		jvxSize propId , bool ctOnly,
 		jvxSize offset_start, jvxSize numElements,const jvxComponentIdentification&,
 		jvxPropertyCallPurpose callpurpose = JVX_PROPERTY_CALL_PURPOSE_NONE_SPECIFIC)override;
@@ -169,9 +169,9 @@ public:
 		jvxHandle* caseSpecificData, 
 		jvxSize szSpecificData)override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION request_command(const CjvxReportCommandRequest& request) override;
-	virtual jvxErrorType JVX_CALLINGCONVENTION interface_sub_report(IjvxSubReport** subReport) override;
+	virtual jvxErrorType JVX_CALLINGCONVENTION interface_sub_report(AYF::IjvxSubReport** subReport) override;
 
-	virtual jvxErrorType JVX_CALLINGCONVENTION report_take_over_property(const jvxComponentIdentification& thisismytype, IjvxObject* thisisme,
+	virtual jvxErrorType JVX_CALLINGCONVENTION report_take_over_property(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
                                                                              jvxHandle* fld, jvxSize numElements, jvxDataFormat format, jvxSize offsetStart, jvxBool onlyContent,
 									     jvxPropertyCategoryType cat, jvxSize propId, const jvxComponentIdentification& tpTo,
 									     jvxPropertyCallPurpose callpurpose = JVX_PROPERTY_CALL_PURPOSE_NONE_SPECIFIC)override;
@@ -186,7 +186,7 @@ public:
 	virtual jvxErrorType JVX_CALLINGCONVENTION pre_hook_stateswitch(jvxStateSwitch ss, const jvxComponentIdentification& tp) override;
 	virtual jvxErrorType JVX_CALLINGCONVENTION post_hook_stateswitch(jvxStateSwitch ss, const jvxComponentIdentification& tp, jvxErrorType suc) override;
 	// ===========================================================
-	// IjvxMainWindowControl
+	// AYF::IjvxMainWindowControl
 	// ===========================================================
 
 	virtual jvxErrorType JVX_CALLINGCONVENTION forward_trigger_operation(
@@ -259,10 +259,10 @@ public:
 	void report_text_output(const char* txt, jvxReportPriority prio, jvxHandle* context)override;
 	void inform_config_read_start(const char* nmfile, jvxHandle* context)override;
 	void inform_config_read_stop(jvxErrorType resRead, const char* nmfile, jvxHandle* context)override;
-	void get_configuration_specific_ext(jvxCallManagerConfiguration* callConf, IjvxConfigurationExtender* ext)override;
-	void get_configuration_specific(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* cfg, jvxConfigData* data)override;
-	void put_configuration_specific(jvxCallManagerConfiguration* callConf, IjvxConfigProcessor* cfg, jvxConfigData* data, const char* fName)override;
-	void put_configuration_specific_ext(jvxCallManagerConfiguration* callConf, IjvxConfigurationExtender* ext)override;
+	void get_configuration_specific_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigurationExtender* ext)override;
+	void get_configuration_specific(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* cfg, jvxConfigData* data)override;
+	void put_configuration_specific(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigProcessor* cfg, jvxConfigData* data, const char* fName)override;
+	void put_configuration_specific_ext(jvxCallManagerConfiguration* callConf, AYF::IjvxConfigurationExtender* ext)override;
 	virtual void report_config_file_read_successful(jvxCallManagerConfiguration* callConf, const char* fName)override;
 
 private:
@@ -286,12 +286,12 @@ private:
 
 	void menuUpdate_tools(QMenu* lstNames);
 	*/
-	void report_internals_have_changed_outThread(const jvxComponentIdentification& tp, IjvxObject* theObj, jvxPropertyCategoryType cat, jvxSize propId, bool onlyContent, const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose callpurp);
+	void report_internals_have_changed_outThread(const jvxComponentIdentification& tp, AYF::IjvxObject* theObj, jvxPropertyCategoryType cat, jvxSize propId, bool onlyContent, const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose callpurp);
 
 	void arrangeTabsRightDock();
 
-	jvxErrorType register_action_widget(const std::string& descr, IjvxQtSpecificWidget_base* widget, IjvxQtWidgetFrameDialog* fwidget);
-	jvxErrorType unregister_action_widget(const std::string& descr, IjvxQtSpecificWidget_base* widget, IjvxQtWidgetFrameDialog* fwidget);
+	jvxErrorType register_action_widget(const std::string& descr, AYF::IjvxQtSpecificWidget_base* widget, AYF::IjvxQtWidgetFrameDialog* fwidget);
+	jvxErrorType unregister_action_widget(const std::string& descr, AYF::IjvxQtSpecificWidget_base* widget, AYF::IjvxQtWidgetFrameDialog* fwidget);
 
 	virtual void updateAllWidgetsOnStateChange() override;
 	virtual void postMessageError(const char* mess) override;
@@ -336,7 +336,7 @@ public slots:
 
 	void bootDelayed();
 
-	void report_internals_have_changed_inThread(jvxComponentIdentification, IjvxObject* , jvxPropertyCategoryType, jvxSize, bool, jvxComponentIdentification, jvxPropertyCallPurpose);
+	void report_internals_have_changed_inThread(jvxComponentIdentification, AYF::IjvxObject* , jvxPropertyCategoryType, jvxSize, bool, jvxComponentIdentification, jvxPropertyCallPurpose);
 	void report_command_request_inThread(
 		jvxCBitField request, 
 		jvxHandle* caseSpecificData, 
@@ -356,7 +356,7 @@ public slots:
 signals:
 	void emit_postMessage(QString txt, QColor col);
 	void emit_bootDelayed();
-	void emit_report_internals_have_changed_inThread(jvxComponentIdentification, IjvxObject*, jvxPropertyCategoryType, jvxSize, bool , 
+	void emit_report_internals_have_changed_inThread(jvxComponentIdentification, AYF::IjvxObject*, jvxPropertyCategoryType, jvxSize, bool , 
 		jvxComponentIdentification, jvxPropertyCallPurpose);
 	void emit_close_app();
 	void emit_report_command_request(

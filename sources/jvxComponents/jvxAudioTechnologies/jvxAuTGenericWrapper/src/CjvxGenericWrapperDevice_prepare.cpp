@@ -15,30 +15,30 @@ CjvxGenericWrapperDevice::prepare()
 		//jvxSize i;
 		//bufferField = NULL;
 
-		CjvxProperties::_lock_properties_local();
+		AYF::CjvxProperties::_lock_properties_local();
 
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
 			genGenericWrapper_device::properties_active.nonBlockingAsync);
 
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
 			genGenericWrapper_device::properties_active.setupAsync);
 
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
 			genGenericWrapper_device::properties_active.setupResampler);
 
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
 			genGenericWrapper_device::properties_active.qualityResamplerIn);
 
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
 			genGenericWrapper_device::properties_active.qualityResamplerOut);
 
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
 			genGenericWrapper_device::properties_active.controlThreads);
 
-		CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
+		AYF::CjvxProperties::_update_property_access_type(JVX_PROPERTY_ACCESS_READ_ONLY,
 			genGenericWrapper_device::properties_active.autoUseHwParams);
 
-		CjvxProperties::_unlock_properties_local();
+		AYF::CjvxProperties::_unlock_properties_local();
 
 		// =====================================================================
 		// Start allocation state machine
@@ -193,7 +193,7 @@ CjvxGenericWrapperDevice::prepare()
 
 		// Associate input/output levels, gains etc
 		associate__properties_active_higher(
-			static_cast<CjvxProperties*>(this),
+			static_cast<AYF::CjvxProperties*>(this),
 			this->processingControl.levels.input_avrg, 
 			this->processingControl.levels.num_entries_input,
 			this->processingControl.levels.output_avrg, 
@@ -213,7 +213,7 @@ CjvxGenericWrapperDevice::prepare()
 			res = onInit.connectedDevice->prepare();
 		}
 
-		onInit.parentRef->on_device_caps_changed(static_cast<IjvxDevice*>(this));
+		onInit.parentRef->on_device_caps_changed(static_cast<AYF::IjvxDevice*>(this));
 	}
 	return(res);
 }
@@ -256,7 +256,7 @@ CjvxGenericWrapperDevice::postprocess()
 			}
 
 			// Associate input/output levels, gains etc
-			deassociate__properties_active_higher(static_cast<CjvxProperties*>(this));
+			deassociate__properties_active_higher(static_cast<AYF::CjvxProperties*>(this));
 
 			if (processingControl.inProc.params_fixed_runtime.chans_in)
 			{
@@ -297,35 +297,35 @@ CjvxGenericWrapperDevice::postprocess()
 		processingControl.stateInPreparation &= ~(jvxUInt32)jvxStatePrepapration::JVX_GENERIC_WRAPPER_PREPARE_STATUS_INIT_BF;
 		// ================================================================================
 
-		CjvxProperties::_lock_properties_local();
+		AYF::CjvxProperties::_lock_properties_local();
 
-		CjvxProperties::_undo_update_property_access_type(
+		AYF::CjvxProperties::_undo_update_property_access_type(
 			genGenericWrapper_device::properties_active.nonBlockingAsync);
 
-		CjvxProperties::_undo_update_property_access_type(
+		AYF::CjvxProperties::_undo_update_property_access_type(
 			genGenericWrapper_device::properties_active.setupAsync);
 
-		CjvxProperties::_undo_update_property_access_type(
+		AYF::CjvxProperties::_undo_update_property_access_type(
 			genGenericWrapper_device::properties_active.setupResampler);
 
-		CjvxProperties::_undo_update_property_access_type(
+		AYF::CjvxProperties::_undo_update_property_access_type(
 			genGenericWrapper_device::properties_active.qualityResamplerIn);
 
-		CjvxProperties::_undo_update_property_access_type(
+		AYF::CjvxProperties::_undo_update_property_access_type(
 			genGenericWrapper_device::properties_active.qualityResamplerOut);
 
-		CjvxProperties::_undo_update_property_access_type(
+		AYF::CjvxProperties::_undo_update_property_access_type(
 			genGenericWrapper_device::properties_active.controlThreads);
 
-		CjvxProperties::_undo_update_property_access_type(
+		AYF::CjvxProperties::_undo_update_property_access_type(
 			genGenericWrapper_device::properties_active.autoUseHwParams);
 
 
-		CjvxProperties::_unlock_properties_local();
+		AYF::CjvxProperties::_unlock_properties_local();
 
 		unlock_state();
 
-		onInit.parentRef->on_device_caps_changed(static_cast<IjvxDevice*>(this));
+		onInit.parentRef->on_device_caps_changed(static_cast<AYF::IjvxDevice*>(this));
 #if 0
 		returnLinkDataSlaveRef();
 		_common_set_audio_device.referene_audio_node = NULL;
@@ -1432,7 +1432,7 @@ CjvxGenericWrapperDevice::prepare_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(fdb)
 
 	// Terminate this link here. This is the place where we reach from the software processing chain.
 	// The buffers must be set lateron depending on quality of the output - file dummy or hardware
-	CjvxInputOutputConnector::_prepare_connect_icon(false JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
+	AYF::CjvxInputOutputConnector::_prepare_connect_icon(false JVX_CONNECTION_FEEDBACK_CALL_A(fdb));
 
 	// Correct the given parameters. The algorithm chain should reach over the same values as it would correct
 	/*
@@ -1587,8 +1587,8 @@ CjvxGenericWrapperDevice::postprocess_connect_icon(JVX_CONNECTION_FEEDBACK_TYPE(
 jvxErrorType 
 CjvxGenericWrapperDevice::test_connect_icon_x(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 {
-	IjvxDataConnectionCommon* conCom = NULL;
-	IjvxDataConnections* conCon = NULL;
+	AYF::IjvxDataConnectionCommon* conCom = NULL;
+	AYF::IjvxDataConnections* conCon = NULL;
 	jvxApiString str;
 	jvxBool validUnDesc = false;
 	if (_common_set_ld_master.refProc)
@@ -1602,14 +1602,14 @@ CjvxGenericWrapperDevice::test_connect_icon_x(JVX_CONNECTION_FEEDBACK_TYPE(fdb))
 	}
 	if (validUnDesc)
 	{
-		JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_CONTEXT(fdb, static_cast<IjvxObject*>(this), str.c_str());
+		JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ_CONTEXT(fdb, static_cast<AYF::IjvxObject*>(this), str.c_str());
 	}
 	else
 	{
-		JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<IjvxObject*>(this));
+		JVX_CONNECTION_FEEDBACK_ON_ENTER_OBJ(fdb, static_cast<AYF::IjvxObject*>(this));
 	}
 
-	return CjvxInputOutputConnector::_test_connect_ocon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
+	return AYF::CjvxInputOutputConnector::_test_connect_ocon(JVX_CONNECTION_FEEDBACK_CALL(fdb));
 };
 
 

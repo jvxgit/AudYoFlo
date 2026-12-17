@@ -532,7 +532,7 @@ CjvxAudioWindowsDevice::setHandle(
     {
         jvx_bitZSet<jvxCBitField16>(_common_set_device.caps.flags, (int)jvxDeviceCapabilityFlagsShift::JVX_DEVICE_CAPABILITY_FLAGS_DEFAULT_DEVICE_SHIFT);
     }
-    _common_set_device.report = static_cast<IjvxDevice_report*>(parentTech);
+    _common_set_device.report = static_cast<AYF::IjvxDevice_report*>(parentTech);
 }
 
 // ==========================================================================
