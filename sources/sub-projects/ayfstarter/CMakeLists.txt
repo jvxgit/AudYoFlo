@@ -68,6 +68,16 @@ set(AYF_STARTER_APPLICATION ${AYF_STARTER_APPLICATION}
 	${CMAKE_CURRENT_SOURCE_DIR}/sources/Applications/ayfstartern/ayfstartern-native-config)
 	
 if(NOT JVX_RELEASE_SDK)
+
+	# Copy some configuration files
+	set(source_folder ${CMAKE_CURRENT_SOURCE_DIR}/install/common)
+	message("--> Trying to find folder <${source_folder}/${host_identification}>")
+	if(EXISTS ${source_folder}/${host_identification})
+		set(source_folder ${source_folder}/${host_identification})
+		message("--> Found system specific folder ${source_folder}, copy content: ${source_folder} -> ${INSTALL_PATH_RUNTIME}")
+		install(DIRECTORY ${source_folder}/ DESTINATION ${INSTALL_PATH_RUNTIME} USE_SOURCE_PERMISSIONS)
+	endif()
+
 	if(JVX_USE_PART_WEBSERVER)
 	
 		set(AYF_STARTER_APPLICATION ${AYF_STARTER_APPLICATION}

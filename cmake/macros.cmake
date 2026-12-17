@@ -158,6 +158,10 @@ macro(jvx_qt_aqt_tokens)
 		set(JVX_QT6_VERSION "6.8.3" CACHE STRING "Qt6 version to be downloaded via aqt if JVX_QT_USE_QT6 is set")
 
 		# Qt6 needs additional add-on modules which are not part of the default aqt installation
+		
+		## We might add qt3d
+		## set(JVX_QT6_AQT_MODULES "qtwebsockets qt3d" CACHE STRING "Qt6 add-on modules (space separated) to be installed via aqt")
+		
 		set(JVX_QT6_AQT_MODULES "qtwebsockets" CACHE STRING "Qt6 add-on modules (space separated) to be installed via aqt")
 
 		# The repository layout of Qt >= 6.8 requires a recent version of aqt
