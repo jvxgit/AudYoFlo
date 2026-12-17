@@ -136,6 +136,7 @@ jobs:
           -DJVX_USE_PART_MPG123=FALSE \
           -DJVX_USE_LIBMYSOFA=TRUE \
           -DJVX_USE_CBMP=TRUE \
+          -DJVX_QT_USE_QT6=TRUE \
           -DJVX_USE_OPENGL=TRUE \
           -DJVX_USE_OPENCV=TRUE \
           -DJVX_USE_FFMPEG=TRUE \
