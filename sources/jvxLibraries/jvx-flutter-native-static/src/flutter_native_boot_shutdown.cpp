@@ -220,9 +220,9 @@ int ffi_host_initialize(
 	*/
 
 	// ======================================================================
-	// Prepare whatever is required for backwards report.
-	/*
+	// Prepare whatever is required for backwards report.	
 	assign_report_functions(&capi);
+	/*
 	if (funcs)
 	{
 		ptrs = *funcs;

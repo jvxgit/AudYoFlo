@@ -21,7 +21,7 @@ jvxLibHost::report_internals_have_changed(const jvxComponentIdentification& this
 	jvxPropertyCategoryType cat, jvxSize propId, bool onlyContent, jvxSize offset_start, jvxSize numElements,
 	const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose callpurpose )
 {
-	jvxErrorType res = JVX_ERROR_UNSUPPORTED;
+	jvxErrorType res = JVX_NO_ERROR; // or better JVX_ERROR_UNSUPPORTED; ?
 
 	// Make a copy of the Text field and transfer via callback
 	/*
