@@ -9,15 +9,8 @@ import 'dart:ffi';
 import 'dart:isolate';
 import '../native-ffi/generated/ayf_ffi_gen_bind.dart';
 import 'ayf_backend_bridge_native_helpers.dart';
-import 'ayf_backend_bridge.dart';
 import 'package:ayf_pack/ayf_pack.dart';
 import 'package:ayf_pack_native/ayf_pack_native.dart';
-
-// =========================================================================
-// Definition of natove callback for sync messages
-// =========================================================================
-typedef callback_tp = Int Function(Pointer<report_callback>);
-typedef callback_report = Int Function(Pointer<report_callback>);
 
 // =========================================================================
 // Class to concentrate all callbacks in the ferncast native bridge component
@@ -121,63 +114,6 @@ abstract class AudioFlowBackendBridgeCallbacks
     final delv = Pointer<Void>.fromAddress(cbk_address);
     natLib!.ffi_host_delete(
         delv, ffiDeleteDatatype.JVX_DELETE_DATATYPE_ASYNC_CALLBACK);
-  }
-
-  // ============================================================
-  // Final mapping goal to forward synchronous and asynchronous callbacks
-  // ============================================================
-  int sync_callback(Pointer<report_callback> cbks) {
-    report_callback cbkref = cbks.ref;
-
-    int id1 = cbkref.callback_id;
-    int id2 = cbkref.callback_subid;
-    int res = jvxErrorType.JVX_NO_ERROR;
-
-    switch (id1) {
-      case ffiCallbackIds.JVX_FFI_CALLBACK_SYNC_REPORT_INTERNALS_CHANGED:
-        break;
-
-      case ffiCallbackIds.JVX_FFI_CALLBACK_REQUEST_COMMAND:
-
-        // Forward the sync call to backend library
-        res = natLib!
-            .ffi_host_request_command_fwd(opaque_host, cbkref.load_fld, 0);
-
-        // The following are tasks that must be run from within the
-        // UI host and within the main thread!
-        jvxReportCommandRequestEnum reqTp =
-            decodeRequestType(natLib!, cbkref.load_fld);
-        switch (reqTp) {
-          case jvxReportCommandRequestEnum
-              .JVX_REPORT_COMMAND_REQUEST_TRIGGER_SEQUENCER_IMMEDIATE:
-
-            // Here, we need to run the sequener step IMMEDIATELY!
-            natLib!.ffi_sequencer_trigger(opaque_host);
-            break;
-
-          default:
-            break;
-        }
-
-        //natLib.ffi_comm
-
-        if (res == jvxErrorType.JVX_NO_ERROR) {
-          // Sync calls must be re-scheduled to enter the UI to keep everything in order
-          res = natLib!.ffi_host_request_command_reschedule(cbkref.load_fld);
-          /*    
-          jvxReportCommandRequestEnum reqCom = decodeReqCommand(id2);
-          process_request_command(
-              reqCom, cbkref.load_fld, cbkref.sz_fld, false);
-          */
-        }
-        break;
-
-      default:
-        res = jvxErrorType.JVX_ERROR_UNSUPPORTED;
-        print('Uncaught synchronous callback.');
-        print(StackTrace.current);
-    }
-    return res;
   }
 
   // =======================================================================
