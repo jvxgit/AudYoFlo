@@ -27,6 +27,7 @@ exit_fail:
 	return JVX_ERROR_CALL_SUB_COMPONENT_FAILED;
 }
 
+#if 0
 jvxErrorType sync_report_internals_have_changed(
 	const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
 	jvxPropertyCategoryType cat, jvxSize propId, bool onlyContent, jvxSize offset_start, jvxSize numElements,
@@ -72,6 +73,7 @@ jvxErrorType sync_report_internals_have_changed(
 exit_fail:
 	return JVX_ERROR_CALL_SUB_COMPONENT_FAILED;
 }
+#endif
 
 jvxErrorType async_report_command_request(
 	jvxCBitField request,
@@ -164,6 +166,10 @@ jvxErrorType request_command(const CjvxReportCommandRequest& request, jvxBool fo
 		}
 		else
 		{
+			// We do not want this: the sync callback into Dart is not a valid option in case of a plugin implementation!!
+			assert(0);
+			
+			/*
 			report_callback cbk;
 			cbk.callback_id = JVX_FFI_CALLBACK_REQUEST_COMMAND;
 			cbk.callback_subid = (int)req;
@@ -172,6 +178,7 @@ jvxErrorType request_command(const CjvxReportCommandRequest& request, jvxBool fo
 
 			// This code to report via dart/ffi
 			return send_sync_dart(&cbk);
+			*/
 		}
 		return res;
 	}
@@ -236,7 +243,7 @@ jvxErrorType request_system_specific_handle(jvxNativeHostSysPointers* sys_ptr)
 void assign_report_functions(callbacks_capi* capi)
 {
 	capi->async_report_simple_text_message = async_report_simple_text_message;
-	capi->sync_report_internals_have_changed = sync_report_internals_have_changed;
+	// capi->sync_report_internals_have_changed = sync_report_internals_have_changed;
 	capi->async_report_command_request = async_report_command_request;
 	capi->request_system_specific_handle = request_system_specific_handle;
 	// capi->request_command = request_command;

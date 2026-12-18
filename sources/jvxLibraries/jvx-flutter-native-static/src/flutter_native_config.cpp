@@ -65,7 +65,9 @@ int ffi_get_compile_flags(void* opaque_hdl, int* dataTpFormat, int* num32BitWord
 	return JVX_NO_ERROR;
 }
 
-int ffi_set_operation_flags(void* opaque_hdl, int reportSetArg, int reportSyncDirectArg)
+int ffi_set_operation_flags(void* opaque_hdl, int reportSetArg
+/*, int reportSyncDirectArg*/
+)
 {
 	jvxLibHost* ll = nullptr;
 	jvxErrorType res = JVX_NO_ERROR;
@@ -90,11 +92,13 @@ int ffi_set_operation_flags(void* opaque_hdl, int reportSetArg, int reportSyncDi
 		reportSet = true;
 	}
 
+	/*
 	if (reportSyncDirectArg != 0)
 	{
 		reportSyncDirect = true;
 	}
-	res = ll->set_operation_flags(reportSet, reportSyncDirect);
+	*/
+	res = ll->set_operation_flags(reportSet /*, reportSyncDirect*/);
 	JSE;
 	return res;
 }

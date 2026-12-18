@@ -801,5 +801,32 @@ macro(windows_to_shell_path WIN_PATH OUTDIR)
 	string(REGEX REPLACE "^([a-zA-Z]):" "/\\1" ${OUTDIR} "${PATH}")
 endmacro()
 
+function(download_git_repository URL COMMIT DEST PATCH)
 
+    if(EXISTS "${DEST}/.git")
+        return()
+    endif()
+
+    message(STATUS "Downloading ${URL}")
+
+    execute_process(
+        COMMAND "${GIT_EXECUTABLE}" clone "${URL}" "${DEST}"
+        COMMAND_ERROR_IS_FATAL ANY
+    )
+
+    execute_process(
+        COMMAND "${GIT_EXECUTABLE}" checkout "${COMMIT}"
+        WORKING_DIRECTORY "${DEST}"
+        COMMAND_ERROR_IS_FATAL ANY
+    )
+
+    if(NOT "${PATCH}" STREQUAL "")
+        execute_process(
+            COMMAND "${GIT_EXECUTABLE}" apply "${PATCH}"
+            WORKING_DIRECTORY "${DEST}"
+            COMMAND_ERROR_IS_FATAL ANY
+        )
+    endif()
+
+endfunction()
 

@@ -194,12 +194,13 @@ class AudioFlowBackendBridge_ extends AudioFlowBackendBridgeCallbacks {
     }
 
     // Allocate the struct and fill it with synchronous callback references
+    /*
     ffi.Pointer<func_pointers> pointers = calloc<func_pointers>(1);
     fill_static_callbacks(pointers);
+    */
 
     // Call the initialize function and pass the callback struct
-    result = natLib!.ffi_host_initialize(opaque_host, lstArgvC, numEntries,
-        pointers, nativePort, executableInBinFolder);
+    result = natLib!.ffi_host_initialize(opaque_host, lstArgvC, numEntries, nativePort, executableInBinFolder);
 
     // Free list of arguments
     calloc.free(lstArgvC);

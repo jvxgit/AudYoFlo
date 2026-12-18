@@ -11,7 +11,10 @@ JVX_FLUTTER_LIB_BEGIN
 void ffi_get_libhost_pointer(void* opaque_hdl, jvxLibHost*& ll);
 void assign_report_functions(callbacks_capi* capi);
 bool send_async_dart(report_callback* cbk);
-jvxErrorType send_sync_dart(report_callback* cbk);
+
+// Sync function not supported!
+// jvxErrorType send_sync_dart(report_callback* cbk);
+
 int ffi_host_allocate_char_array(const std::string& txt, char** txtOnReturn);
 void ffi_host_allocate_property_string_list(struct one_property_string_list** ptrRet, const jvxApiStringList& lst);
 void ffi_host_allocate_device_capabilities(

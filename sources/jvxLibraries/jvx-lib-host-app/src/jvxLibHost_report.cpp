@@ -24,6 +24,7 @@ jvxLibHost::report_internals_have_changed(const jvxComponentIdentification& this
 	jvxErrorType res = JVX_ERROR_UNSUPPORTED;
 
 	// Make a copy of the Text field and transfer via callback
+	/*
 	if (cbks_api.sync_report_internals_have_changed)
 	{
 		if (oConfig.reportSyncDirect)
@@ -43,6 +44,7 @@ jvxLibHost::report_internals_have_changed(const jvxComponentIdentification& this
 				tpTo, callpurpose, nullptr);
 		}
 	}
+	*/
 	return res;
 }
 

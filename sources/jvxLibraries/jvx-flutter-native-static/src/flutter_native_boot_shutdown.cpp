@@ -92,7 +92,7 @@ JVX_FLUTTER_LIB_END
 
 // =========================================================================
 
-struct func_pointers ptrs;
+// struct func_pointers ptrs;
 signed long long naport = 0;
 bool send_async_dart(report_callback* cbk)
 {
@@ -107,6 +107,7 @@ bool send_async_dart(report_callback* cbk)
 	return retVal;
 }
 
+/*
 jvxErrorType send_sync_dart(report_callback* cbk)
 {
 	jvxErrorType ret = JVX_ERROR_UNSUPPORTED;
@@ -116,6 +117,8 @@ jvxErrorType send_sync_dart(report_callback* cbk)
 	}
 	return ret;
 }
+*/
+
 // ==================================================================================
 // ==================================================================================
 
@@ -160,7 +163,9 @@ std::string JVX_GET_MODULE_FILENAME(LPCSTR func)
 }
 */
 
-int ffi_host_initialize(void* opaque_hdl, const char** argv, int argc, func_pointers* funcs, signed long long dart_port, int executableInBinFolder)
+int ffi_host_initialize(
+	void* opaque_hdl, const char** argv, int argc, 
+	signed long long dart_port, int executableInBinFolder)
 {
 	jvxErrorType res = JVX_ERROR_INVALID_ARGUMENT;
 	jvxLibHost* ll = nullptr;
@@ -216,11 +221,14 @@ int ffi_host_initialize(void* opaque_hdl, const char** argv, int argc, func_poin
 
 	// ======================================================================
 	// Prepare whatever is required for backwards report.
+	/*
 	assign_report_functions(&capi);
 	if (funcs)
 	{
 		ptrs = *funcs;
 	}
+	*/
+
 	naport = dart_port;
 	// ======================================================================
 	// ======================================================================

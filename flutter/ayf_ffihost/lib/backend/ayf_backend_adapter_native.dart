@@ -116,7 +116,7 @@ class AudYoFloBackendAdapterNative extends AudYoFloBackendAdapterIf
     }
     */
 
-    int reportSyncDirect = 1;
+    // int reportSyncDirect = 1;
 
     /*
      * This can no longer be chosen, sync message should never be reported 
@@ -129,8 +129,10 @@ class AudYoFloBackendAdapterNative extends AudYoFloBackendAdapterIf
     }
     */
     res = natLib.ffi_set_operation_flags(
-        opaque_host_hdl, reportSet, reportSyncDirect);
-    assert(res == jvxErrorType.JVX_NO_ERROR);
+        opaque_host_hdl, reportSet, 
+        /*reportSyncDirect*/
+        );
+            assert(res == jvxErrorType.JVX_NO_ERROR);
   }
 
   // =========================================================

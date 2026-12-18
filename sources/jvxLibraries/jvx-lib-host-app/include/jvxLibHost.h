@@ -18,19 +18,30 @@ class jvxNativeHostSysPointers;
 class callbacks_capi
 {
 public:
+
+	// Asynchronous calls from backend to show simple text message
 	jvxErrorType(*async_report_simple_text_message)(const char* txt, jvxReportPriority prio) = nullptr;
 	
-	jvxErrorType(*sync_report_internals_have_changed)(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
-		jvxPropertyCategoryType cat, jvxSize propId, bool onlyContent, jvxSize offset_start, jvxSize numElements,
-		const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose callpurpose, jvxLibHost* backref) = nullptr;
-	
+	// Asynchronous calls from backend to report a commend request
 	jvxErrorType(*async_report_command_request)(
 		jvxCBitField request,
 		jvxHandle* caseSpecificData,
 		jvxSize szSpecificData) = nullptr;
 
+	// Function to pass alonmg system specific handles. At the moment, this function return JNI env pointer such as the VM
 	jvxErrorType(*request_system_specific_handle)(jvxNativeHostSysPointers* ptrsOnReturn) = nullptr;
+
+	// ===================================== Previous versions, no longer in use ==========================================
 	// jvxErrorType(*request_command)(const CjvxReportCommandRequest& request, jvxBool forceAsync, jvxLibHost* backRef) = nullptr;
+	/*
+	 * Sync callbacks shall not be used, we therefore exclude the referencing code parts
+	 *
+	jvxErrorType(*sync_report_internals_have_changed)(const jvxComponentIdentification& thisismytype, AYF::IjvxObject* thisisme,
+		jvxPropertyCategoryType cat, jvxSize propId, bool onlyContent, jvxSize offset_start, jvxSize numElements,
+		const jvxComponentIdentification& tpTo, jvxPropertyCallPurpose callpurpose, jvxLibHost* backref) = nullptr;
+	*/
+	// ===================================== Previous versions ==========================================
+
 };
 
 // ==============================================================================
@@ -75,7 +86,7 @@ private:
 	{
 	public:
 		jvxBool reportOnSet = false;
-		jvxBool reportSyncDirect = true;
+		// jvxBool reportSyncDirect = true;
 	} oConfig;
 
 	JVX_MUTEX_HANDLE safeAccessSubReports;
@@ -189,7 +200,7 @@ public:
 
 	jvxErrorType save_config();
 	
-	jvxErrorType set_operation_flags(bool reportOnSet, bool reportSyncDirect);
+	jvxErrorType set_operation_flags(bool reportOnSet /*, bool reportSyncDirect*/);
 	jvxErrorType get_compile_flags(jvxDataTypeSpec& dataTpFormat, jvxSize& num32BitWordsSelection);
 
 	// ======================================================================

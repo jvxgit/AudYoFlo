@@ -153,11 +153,13 @@ struct process_ready
 	char* reason_if_not;
 };
 
+/*
 struct func_pointers
 {
 	// Synchronous callback to come back to dart. Return values indicates error type
 	int (*cb_sync)(struct report_callback* report_hdl);
 };
+*/
 
 // ===========================================================
 // ===========================================================

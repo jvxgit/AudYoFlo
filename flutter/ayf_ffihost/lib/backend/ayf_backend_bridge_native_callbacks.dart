@@ -30,12 +30,14 @@ abstract class AudioFlowBackendBridgeCallbacks
   // Pointer to address the host handle
   Pointer<Void> opaque_host = nullptr;
 
+  /*
   void fill_static_callbacks(Pointer<func_pointers> pointers) {
     func_pointers func_ptrs_assign = pointers.ref;
 
     func_ptrs_assign.cb_sync = Pointer.fromFunction<callback_tp>(
         static_sync_callback, jvxErrorType.JVX_ERROR_INTERNAL);
   }
+*/
 
   int installNativePort() {
     // Install a native port to report to the DART side
@@ -50,6 +52,9 @@ abstract class AudioFlowBackendBridgeCallbacks
   // Intermediate callback functions as given by the Flutter system.
   // We get access to the bridge object by accessing the main bridge singleton
   // ============================================================
+
+  /*
+   * Synchronous callbacks not allowed
   static int static_sync_callback(Pointer<report_callback> ptr) {
     // Access to the main bridge only via global reference since we are not in build tree
     AudioFlowBackendBridge_ inClass = AudioFlowBackendBridge_();
@@ -59,7 +64,7 @@ abstract class AudioFlowBackendBridgeCallbacks
     return 0;
     //inClass.sync_callback(ptr);
   }
-
+*/
   // ===================================================================
   // Async callback as triggered via the native port
   // ===================================================================

@@ -15,10 +15,10 @@ jvxLibHost::save_config()
 }
 
 jvxErrorType 
-jvxLibHost::set_operation_flags(bool reportOnSet, bool reportSyncDirect)
+jvxLibHost::set_operation_flags(bool reportOnSet /*, bool reportSyncDirect*/)
 {
 	oConfig.reportOnSet = reportOnSet;
-	oConfig.reportSyncDirect = reportSyncDirect;
+	// oConfig.reportSyncDirect = reportSyncDirect;
 	return JVX_NO_ERROR;
 }
 

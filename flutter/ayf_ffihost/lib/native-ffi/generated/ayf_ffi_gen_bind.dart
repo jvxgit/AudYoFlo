@@ -48,7 +48,6 @@ class AudioYoFloNative {
     ffi.Pointer<ffi.Void> opaque_hdl,
     ffi.Pointer<ffi.Pointer<ffi.Char>> argv,
     int argc,
-    ffi.Pointer<func_pointers> funcs,
     int dart_port,
     int executableInBinFolder,
   ) {
@@ -56,7 +55,6 @@ class AudioYoFloNative {
       opaque_hdl,
       argv,
       argc,
-      funcs,
       dart_port,
       executableInBinFolder,
     );
@@ -68,12 +66,11 @@ class AudioYoFloNative {
               ffi.Pointer<ffi.Void>,
               ffi.Pointer<ffi.Pointer<ffi.Char>>,
               ffi.Int,
-              ffi.Pointer<func_pointers>,
               ffi.LongLong,
               ffi.Int)>>('ffi_host_initialize');
   late final _ffi_host_initialize = _ffi_host_initializePtr.asFunction<
       int Function(ffi.Pointer<ffi.Void>, ffi.Pointer<ffi.Pointer<ffi.Char>>,
-          int, ffi.Pointer<func_pointers>, int, int)>();
+          int, int, int)>();
 
   int ffi_host_terminate(
     ffi.Pointer<ffi.Void> opaque_hdl,
@@ -1244,21 +1241,18 @@ class AudioYoFloNative {
   int ffi_set_operation_flags(
     ffi.Pointer<ffi.Void> opaque_hdl,
     int reportSet,
-    int reportSyncDirectArg,
   ) {
     return _ffi_set_operation_flags(
       opaque_hdl,
       reportSet,
-      reportSyncDirectArg,
     );
   }
 
   late final _ffi_set_operation_flagsPtr = _lookup<
-      ffi.NativeFunction<
-          ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int,
-              ffi.Int)>>('ffi_set_operation_flags');
+          ffi.NativeFunction<ffi.Int Function(ffi.Pointer<ffi.Void>, ffi.Int)>>(
+      'ffi_set_operation_flags');
   late final _ffi_set_operation_flags = _ffi_set_operation_flagsPtr
-      .asFunction<int Function(ffi.Pointer<ffi.Void>, int, int)>();
+      .asFunction<int Function(ffi.Pointer<ffi.Void>, int)>();
 
   int ffi_translate_enum_string(
     ffi.Pointer<ffi.Void> opaque_hdl,
@@ -1653,12 +1647,6 @@ final class process_ready extends ffi.Struct {
   external int err;
 
   external ffi.Pointer<ffi.Char> reason_if_not;
-}
-
-final class func_pointers extends ffi.Struct {
-  external ffi.Pointer<
-      ffi.NativeFunction<
-          ffi.Int Function(ffi.Pointer<report_callback> report_hdl)>> cb_sync;
 }
 
 final class one_property_string_list extends ffi.Struct {
